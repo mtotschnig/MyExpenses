@@ -1,37 +1,31 @@
 package org.totschnig.myexpenses.util.licence
 
-import androidx.annotation.ColorInt
 import androidx.annotation.ColorRes
+import androidx.annotation.StringRes
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.model.ContribFeature
 
-enum class LicenceStatus(val resId: Int, val isUpgradeable: Boolean = true) {
-    CONTRIB(R.string.contrib_key),
-    EXTENDED(R.string.extended_key),
-    EXTENDED_FALLBACK(R.string.extended_key),
-    PROFESSIONAL(R.string.professional_key, false);
-
-    val color: Int
-        @ColorRes get() = when (this) {
-            CONTRIB -> R.color.premium_licence
-            EXTENDED, EXTENDED_FALLBACK -> R.color.extended_licence
-            PROFESSIONAL -> R.color.professional_licence
-        }
-
-    fun greaterOrEqual(other: LicenceStatus?): Boolean {
-        return other == null || this >= other
-    }
-
-    fun covers(contribFeature: ContribFeature?): Boolean {
-        return if (contribFeature == null) true else this >= contribFeature.licenceStatus
-    }
+enum class LicenceStatus(
+    @StringRes val resId: Int,
+    @ColorRes val color: Int,
+    val isUpgradeable: Boolean = true
+) {
+    CONTRIB(R.string.contrib_key, R.color.premium_licence),
+    EXTENDED(R.string.extended_key, R.color.extended_licence),
+    EXTENDED_FALLBACK(R.string.extended_key, R.color.extended_licence),
+    PROFESSIONAL(R.string.professional_key, R.color.professional_licence, isUpgradeable = false);
 
     /**
-     * for historical reasons, skus for Contrib used "premium"
+     * For historical reasons, SKUs for Contrib use "premium".
      */
-    fun toSkuType(): String {
-        return if (this === CONTRIB) {
-            "premium"
-        } else name.lowercase()
-    }
+    fun toSkuType(): String = if (this == CONTRIB) "premium" else name.lowercase()
 }
+
+infix fun LicenceStatus?.isAtLeast(other: LicenceStatus?): Boolean =
+    other == null || (this != null && this >= other)
+
+infix fun LicenceStatus?.isLowerThan(other: LicenceStatus): Boolean =
+    this == null || this < other
+
+operator fun LicenceStatus?.contains(contribFeature: ContribFeature?): Boolean =
+    this isAtLeast contribFeature?.licenceStatus

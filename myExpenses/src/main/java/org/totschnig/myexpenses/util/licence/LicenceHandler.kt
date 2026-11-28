@@ -18,6 +18,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import com.google.android.vending.licensing.PreferenceObfuscator
+import java.time.Clock
+import java.time.LocalTime
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
+import java.util.Date
+import java.util.Locale
+import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -44,14 +52,6 @@ import org.totschnig.myexpenses.util.distrib.DistributionHelper
 import org.totschnig.myexpenses.util.enumValueOrNull
 import org.totschnig.myexpenses.util.epochMillis2LocalDate
 import timber.log.Timber
-import java.time.Clock
-import java.time.LocalTime
-import java.time.ZoneId
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
-import java.util.Date
-import java.util.Locale
-import java.util.concurrent.TimeUnit
 
 open class LicenceHandler(
     protected val context: Application,
@@ -60,7 +60,7 @@ open class LicenceHandler(
     protected val prefHandler: PrefHandler,
     private val repository: Repository,
     private val currencyFormatter: ICurrencyFormatter,
-    private val clock: Clock = Clock.systemUTC(),
+    private val clock: Clock = Clock.systemUTC()
 ) {
     private var hasOurLicence = false
     private val isSandbox = BuildConfig.DEBUG
@@ -85,7 +85,7 @@ open class LicenceHandler(
     val currencyUnit: CurrencyUnit = CurrencyUnit("EUR", "€", 2)
     fun hasValidKey() = hasOurLicence
 
-    //called from PlayStoreLicenceHandler
+    // called from PlayStoreLicenceHandler
     fun maybeUpgradeAddonFeatures(features: List<ContribFeature>, newPurchase: Boolean) {
         if (!hasOurLicence && !newPurchase) {
             addOnFeatures.clear()
@@ -101,10 +101,10 @@ open class LicenceHandler(
         addOnFeatures.addAll(features)
     }
 
-    //called from PlayStoreLicenceHandler
+    // called from PlayStoreLicenceHandler
     fun maybeUpgradeLicence(licenceStatus: LicenceStatus?) {
-        //we downgrade only if we do not have our own licence
-        if (!hasOurLicence || this.licenceStatus?.greaterOrEqual(licenceStatus) != true) {
+        // we downgrade only if we do not have our own licence
+        if (!hasOurLicence || this.licenceStatus?.isAtLeast(licenceStatus) != true) {
             this.licenceStatus = licenceStatus
         }
     }
@@ -177,9 +177,11 @@ open class LicenceHandler(
     open suspend fun updateLicenceStatus(licence: Licence) {
         hasOurLicence = true
         val licence = licence.let {
-            if (it.type == LicenceStatus.EXTENDED && it.fallback)
+            if (it.type == LicenceStatus.EXTENDED && it.fallback) {
                 it.copy(type = LicenceStatus.EXTENDED_FALLBACK)
-            else it
+            } else {
+                it
+            }
         }
         licenseStatusPrefs.putString(LICENSE_STATUS_KEY, licence.type?.name ?: "null")
         if (licence.validSince != null) {
@@ -213,30 +215,38 @@ open class LicenceHandler(
         update()
     }
 
-    open fun getFormattedPrice(aPackage: Package): String? {
-        return getFormattedPriceWithExtra(aPackage, false)
-    }
+    open fun getFormattedPrice(aPackage: Package): String? = getFormattedPriceWithExtra(
+        aPackage,
+        false
+    )
 
     @Suppress("RedundantNullableReturnType")
-    fun getFormattedPriceWithExtra(aPackage: Package, withExtra: Boolean): String? {
-        return aPackage.getFormattedPrice(
-            context,
-            currencyFormatter,
-            currencyUnit,
-            withExtra,
-            usesSubscriptions
-        )
-    }
+    fun getFormattedPriceWithExtra(
+        aPackage: Package,
+        withExtra: Boolean
+    ): String? = aPackage.getFormattedPrice(
+        context,
+        currencyFormatter,
+        currencyUnit,
+        withExtra,
+        usesSubscriptions
+    )
 
     fun getFormattedPriceWithSaving(aPackage: ProfessionalPackage): String? {
         val withExtra = licenceStatus === LicenceStatus.EXTENDED
         val formattedPrice = getFormattedPriceWithExtra(aPackage, withExtra)
         val base = ProfessionalPackage.Professional_6
-        return if (aPackage == base) formattedPrice else String.format(
-            Locale.ROOT, "%s (- %d %%)", formattedPrice,
-            100 - aPackage.defaultPrice * 100 * base.getDuration(withExtra) /
+        return if (aPackage == base) {
+            formattedPrice
+        } else {
+            String.format(
+                Locale.ROOT,
+                "%s (- %d %%)",
+                formattedPrice,
+                100 - aPackage.defaultPrice * 100 * base.getDuration(withExtra) /
                     (aPackage.getDuration(withExtra) * base.defaultPrice)
-        )
+            )
+        }
     }
 
     open fun getExtendOrSwitchMessage(aPackage: ProfessionalPackage): String {
@@ -253,15 +263,13 @@ open class LicenceHandler(
 
     open fun getProLicenceStatus(context: Context) = getProValidUntil(context)
 
-    @Suppress("MemberVisibilityCanBePrivate") //used from Huawei
-    fun getProValidUntil(context: Context): String? {
-        return validUntilMillis.takeIf { it != 0L }?.let {
-            context.getString(
-                R.string.valid_until,
-                DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
-                    .format(epochMillis2LocalDate(it))
-            )
-        }
+    @Suppress("MemberVisibilityCanBePrivate") // used from Huawei
+    fun getProValidUntil(context: Context): String? = validUntilMillis.takeIf { it != 0L }?.let {
+        context.getString(
+            R.string.valid_until,
+            DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
+                .format(epochMillis2LocalDate(it))
+        )
     }
 
     val validUntilMillis: Long
@@ -278,14 +286,16 @@ open class LicenceHandler(
             ProfessionalPackage.Professional_24
         )
 
-    open fun getExtendedUpgradeGoodyMessage(selectedPackage: ProfessionalPackage): String? {
-        return context.getString(R.string.extended_upgrade_goodie_github, 3)
-    }
+    open fun getExtendedUpgradeGoodyMessage(selectedPackage: ProfessionalPackage): String? =
+        context.getString(
+            R.string.extended_upgrade_goodie_github,
+            3
+        )
 
     open val professionalPriceShortInfo: String
         get() = joinPriceInformation(*proPackages)
 
-    @Suppress("MemberVisibilityCanBePrivate") //used from Amazon
+    @Suppress("MemberVisibilityCanBePrivate") // used from Amazon
     protected fun joinPriceInformation(vararg packages: Package) =
         packages.mapNotNull(::getFormattedPrice)
             .joinToString(" ${context.getString(R.string.joining_or)} ")
@@ -293,31 +303,34 @@ open class LicenceHandler(
     open val proPackagesForExtendOrSwitch: Array<ProfessionalPackage>?
         get() = proPackages
 
-    open fun getProLicenceAction(context: Context): String {
-        return context.getString(R.string.extend_validity)
-    }
+    open fun getProLicenceAction(context: Context): String = context.getString(
+        R.string.extend_validity
+    )
 
     open val purchaseExtraInfo: String?
         get() = null
 
     open val roadmapVoteKey: Pair<String, String>?
-        get() = if (isProfessionalEnabled)
+        get() = if (isProfessionalEnabled) {
             prefHandler.getString(PrefKey.NEW_LICENCE)?.let {
                 DistributionHelper.Distribution.GITHUB.name to it
             }
-        else null
+        } else {
+            null
+        }
 
     /**
      * @return true if licenceStatus has been upEd
      */
-    open fun registerUnlockLegacy(): Boolean {
-        return false
-    }
+    open fun registerUnlockLegacy(): Boolean = false
 
     fun getPaymentOptions(aPackage: Package, userCountry: String) = listOfNotNull(
         R.string.donate_button_paypal,
-        if (aPackage.defaultPrice >= 500 && EU_COUNTRIES.contains(userCountry))
-            R.string.donate_button_invoice else null
+        if (aPackage.defaultPrice >= 500 && EU_COUNTRIES.contains(userCountry)) {
+            R.string.donate_button_invoice
+        } else {
+            null
+        }
     )
 
     open val needsKeyEntry: Boolean
@@ -328,9 +341,12 @@ open class LicenceHandler(
 
     fun getPaypalUri(aPackage: Package): String {
         val host = if (isSandbox) "www.sandbox.paypal.com" else "www.paypal.com"
-        var uri = "https://$host/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=${
-            aPackage.payPalButtonId(isSandbox)
-        }&on0=${aPackage.optionName}&os0=${aPackage::class.java.simpleName}&lc=$paypalLocale&currency_code=EUR"
+        val option = aPackage.optionName
+        val name = aPackage::class.java.simpleName
+        val button = aPackage.payPalButtonId(isSandbox)
+
+        @Suppress("ktlint:standard:max-line-length")
+        var uri = "https://$host/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=$button&on0=$option&os0=$name&lc=$paypalLocale&currency_code=EUR"
         prefHandler.getString(PrefKey.LICENCE_EMAIL, null)?.let {
             uri += "&custom=" + Uri.encode(it)
         }
@@ -411,14 +427,12 @@ open class LicenceHandler(
         )
     }
 
-    open fun initBillingManager(activity: IapActivity, query: Boolean): BillingManager? {
-        return null
-    }
+    open fun initBillingManager(activity: IapActivity, query: Boolean): BillingManager? = null
 
     open suspend fun launchPurchase(
         aPackage: Package,
         shouldReplaceExisting: Boolean,
-        billingManager: BillingManager,
+        billingManager: BillingManager
     ) {
     }
 
@@ -441,7 +455,7 @@ open class LicenceHandler(
     fun updateNewAccountEnabled() {
         val newAccountEnabled =
             hasAccessTo(ContribFeature.ACCOUNTS_UNLIMITED) ||
-                    repository.countAccounts() < ContribFeature.FREE_ACCOUNTS
+                repository.countAccounts() < ContribFeature.FREE_ACCOUNTS
         prefHandler.putBoolean(PrefKey.NEW_ACCOUNT_ENABLED, newAccountEnabled)
     }
 
@@ -454,16 +468,16 @@ open class LicenceHandler(
         }
     }
 
-
     fun usagesLeft(feature: ContribFeature) = when (feature.trialMode) {
         ContribFeature.TrialMode.DURATION -> getEndOfTrial(feature) > clock.millis()
         ContribFeature.TrialMode.UNLIMITED -> true
         else -> false
     }
 
-    private fun getStartOfTrial(feature: ContribFeature): Long {
-        return prefHandler.getLong(feature.prefKey, clock.millis())
-    }
+    private fun getStartOfTrial(feature: ContribFeature): Long = prefHandler.getLong(
+        feature.prefKey,
+        clock.millis()
+    )
 
     fun getEndOfTrial(feature: ContribFeature) =
         getStartOfTrial(feature) + TimeUnit.DAYS.toMillis(TRIAL_DURATION_DAYS)
@@ -473,7 +487,7 @@ open class LicenceHandler(
         contribBuyDo: (ProfessionalPackage?) -> Unit,
         validateLicence: () -> Unit,
         removeLicence: () -> Unit,
-        manageSubscription: (Uri) -> Unit,
+        manageSubscription: (Uri) -> Unit
     ) {
         AppTheme {
             key(licenceStatusFlow.collectAsState().value) {
@@ -533,7 +547,8 @@ open class LicenceHandler(
                 } else {
                     Button(
                         modifier = Modifier.wrapContentSize(),
-                        onClick = { contribBuyDo(null) }) {
+                        onClick = { contribBuyDo(null) }
+                    ) {
                         Text(stringResource(id = R.string.menu_contrib))
                     }
                 }
@@ -544,7 +559,6 @@ open class LicenceHandler(
     open val subscriptionManagementLink: Uri?
         get() = null
 
-
     companion object {
         protected const val LICENSE_STATUS_KEY = "licence_status"
         protected const val LICENSE_FEATURES = "licence_features"
@@ -552,8 +566,6 @@ open class LicenceHandler(
         private const val LICENSE_VALID_UNTIL_KEY = "licence_valid_until"
         const val TAG = "LicenceHandler"
         const val TRIAL_DURATION_DAYS = 60L
-        fun log(): Timber.Tree {
-            return Timber.tag(TAG)
-        }
+        fun log(): Timber.Tree = Timber.tag(TAG)
     }
 }

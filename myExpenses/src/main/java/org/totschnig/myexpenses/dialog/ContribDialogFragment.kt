@@ -35,6 +35,7 @@ import com.evernote.android.state.State
 import com.evernote.android.state.StateSaver
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import eltos.simpledialogfragment.SimpleDialog
+import javax.inject.Inject
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.activity.ContribInfoDialogActivity
 import org.totschnig.myexpenses.activity.ProtectedFragmentActivity
@@ -55,10 +56,14 @@ import org.totschnig.myexpenses.util.licence.LicenceHandler
 import org.totschnig.myexpenses.util.licence.LicenceStatus
 import org.totschnig.myexpenses.util.licence.Package
 import org.totschnig.myexpenses.util.licence.ProfessionalPackage
+import org.totschnig.myexpenses.util.licence.contains
+import org.totschnig.myexpenses.util.licence.isAtLeast
+import org.totschnig.myexpenses.util.licence.isLowerThan
 import org.totschnig.myexpenses.util.tracking.Tracker
-import javax.inject.Inject
 
-class ContribDialogFragment : BaseDialogFragment(), View.OnClickListener,
+class ContribDialogFragment :
+    BaseDialogFragment(),
+    View.OnClickListener,
     SimpleDialog.OnDialogResultListener {
     private var _binding: ContribDialogBinding? = null
     private val binding get() = _binding!!
@@ -143,10 +148,10 @@ class ContribDialogFragment : BaseDialogFragment(), View.OnClickListener,
         val contribFeatureLabelsAsList = getContribFeatureLabelsAsList(ctx, LicenceStatus.CONTRIB)
         val extendedFeatureLabelsAsList = getContribFeatureLabelsAsList(ctx, LicenceStatus.EXTENDED)
 
-        //prepare CONTRIB section
+        // prepare CONTRIB section
         with(binding.contribFeatureContainer) {
             root.setBackgroundColorFromLicenceStatus(LicenceStatus.CONTRIB)
-            if (licenceStatus == null && LicenceStatus.CONTRIB.covers(feature)) {
+            if (licenceStatus == null && LicenceStatus.CONTRIB.contains(feature)) {
                 contribVisible = true
                 val contribList =
                     Utils.makeBulletList(ctx, contribFeatureLabelsAsList, R.drawable.ic_menu_done)
@@ -160,11 +165,11 @@ class ContribDialogFragment : BaseDialogFragment(), View.OnClickListener,
             }
         }
 
-        //prepare EXTENDED section
+        // prepare EXTENDED section
         with(binding.extendedFeatureContainer) {
             root.setBackgroundColorFromLicenceStatus(LicenceStatus.EXTENDED)
-            if (LicenceStatus.CONTRIB.greaterOrEqual(licenceStatus) &&
-                LicenceStatus.EXTENDED.covers(feature)
+            if (licenceStatus isLowerThan LicenceStatus.EXTENDED &&
+                LicenceStatus.EXTENDED.contains(feature)
             ) {
                 extendedVisible = true
                 val lines = ArrayList<CharSequence>()
@@ -175,9 +180,17 @@ class ContribDialogFragment : BaseDialogFragment(), View.OnClickListener,
                 }
                 lines.addAll(extendedFeatureLabelsAsList)
                 packageFeatureList.text = Utils.makeBulletList(ctx, lines, R.drawable.ic_menu_done)
-                packageLabel.setText(R.string.extended_key)
-                packagePrice.text =
-                    licenceHandler.getFormattedPrice(if (licenceStatus == null) Package.Extended else Package.Upgrade)
+                val (aPackage, label) = if (licenceStatus == null) {
+                    Package.Extended to getString(R.string.extended_key)
+                } else {
+                    Package.Upgrade to getString(
+                        R.string.upgrade_licence_status,
+                        getString(licenceStatus.resId),
+                        getString(LicenceStatus.EXTENDED.resId)
+                    )
+                }
+                packageLabel.text = label
+                packagePrice.text = licenceHandler.getFormattedPrice(aPackage)
                 root.setOnClickListener(this@ContribDialogFragment)
                 extendedButton.setOnClickListener(this@ContribDialogFragment)
             } else {
@@ -185,7 +198,7 @@ class ContribDialogFragment : BaseDialogFragment(), View.OnClickListener,
             }
         }
 
-        //prepare PROFESSIONAL section
+        // prepare PROFESSIONAL section
         with(binding.professionalFeatureContainer) {
             packageIntro.isVisible = true
             if (isPlay) {
@@ -201,7 +214,7 @@ class ContribDialogFragment : BaseDialogFragment(), View.OnClickListener,
                 if (licenceStatus == null) {
                     lines.addAll(contribFeatureLabelsAsList)
                 }
-                if (LicenceStatus.CONTRIB.greaterOrEqual(licenceStatus)) {
+                if (LicenceStatus.CONTRIB isAtLeast licenceStatus) {
                     lines.addAll(extendedFeatureLabelsAsList)
                 }
             }
@@ -213,7 +226,7 @@ class ContribDialogFragment : BaseDialogFragment(), View.OnClickListener,
             professionalButton.setOnClickListener(this@ContribDialogFragment)
         }
 
-        //single FEATURE
+        // single FEATURE
         with(binding.singleFeatureContainer) {
             feature?.let {
                 root.setBackgroundColorFromLicenceStatus(it.licenceStatus)
@@ -229,7 +242,7 @@ class ContribDialogFragment : BaseDialogFragment(), View.OnClickListener,
             }
         }
 
-        //FOOTER
+        // FOOTER
         if (isGithub) {
             binding.githubExtraInfo.isVisible = true
             binding.githubExtraInfo.text = getString(R.string.eu_vat_info)
@@ -253,7 +266,9 @@ class ContribDialogFragment : BaseDialogFragment(), View.OnClickListener,
 
         builder.setView(dialogView)
             .setIcon(R.mipmap.ic_launcher_alt)
-            .setPositiveButton( if (canTry) R.string.button_try else R.string.buy, null
+            .setPositiveButton(
+                if (canTry) R.string.button_try else R.string.buy,
+                null
             )
 
         if (licenceHandler.needsKeyEntry) {
@@ -277,11 +292,14 @@ class ContribDialogFragment : BaseDialogFragment(), View.OnClickListener,
                     updateButtons(
                         when (it) {
                             Package.Contrib -> contribButton
+
                             Package.Extended, Package.Upgrade -> extendedButton
+
                             is ProfessionalPackage -> {
                                 updateProPrice(licenceStatus)
                                 professionalButton
                             }
+
                             is AddOnPackage -> singleButton
                         }
                     )
@@ -292,7 +310,7 @@ class ContribDialogFragment : BaseDialogFragment(), View.OnClickListener,
     }
 
     private val canTry
-        get() = feature?.let { licenceHandler.hasTrialAccessTo(it)  } == true
+        get() = feature?.let { licenceHandler.hasTrialAccessTo(it) } == true
 
     private fun View.setBackgroundColorFromLicenceStatus(licenceStatus: LicenceStatus) {
         setBackgroundColor(getColor(resources, licenceStatus.color, null))
@@ -362,7 +380,9 @@ class ContribDialogFragment : BaseDialogFragment(), View.OnClickListener,
                 binding.professionalFeatureContainer.packagePrice.text = formattedPrice
             }
         }
-            ?: CrashHandler.report(java.lang.IllegalStateException("called without selectedPackage being professional"))
+            ?: CrashHandler.report(
+                java.lang.IllegalStateException("called without selectedPackage being professional")
+            )
     }
 
     override fun onClick(v: View) {
@@ -376,7 +396,8 @@ class ContribDialogFragment : BaseDialogFragment(), View.OnClickListener,
             updateButtons(contribButton)
             setSelectedForA11y(binding.contribFeatureContainer.root)
         } else if (v.id == R.id.extended_feature_container || v === extendedButton) {
-            selectedPackageId = (if (licenceStatus == null) Package.Extended else Package.Upgrade).id
+            selectedPackageId =
+                (if (licenceStatus == null) Package.Extended else Package.Upgrade).id
             updateButtons(extendedButton)
             setSelectedForA11y(binding.extendedFeatureContainer.root)
         } else if (v.id == R.id.single_feature_container || v === singleButton) {
@@ -399,8 +420,10 @@ class ContribDialogFragment : BaseDialogFragment(), View.OnClickListener,
                 }
                 for (aPackage in proPackages.withIndex()) {
                     var title = licenceHandler.getFormattedPrice(aPackage.value)
-                    if (title == null) title =
-                        aPackage::class.java.simpleName //fallback if prices have not been loaded
+                    if (title == null) {
+                        // fallback if prices have not been loaded
+                        title = aPackage::class.java.simpleName
+                    }
                     popup.menu.add(Menu.NONE, aPackage.index, Menu.NONE, title)
                 }
                 popup.setOnDismissListener {
@@ -425,12 +448,14 @@ class ContribDialogFragment : BaseDialogFragment(), View.OnClickListener,
                     CrashHandler.throwOrReport("trialButton selected without feature")
                 }
                 R.string.button_try
-            } else R.string.buy
+            } else {
+                R.string.buy
+            }
         )
     }
 
     private fun setSelectedForA11y(packageContainer: View) {
-        packageContainer.isSelected  = true
+        packageContainer.isSelected = true
     }
 
     override fun onDestroyView() {
