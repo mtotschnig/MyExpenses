@@ -1195,7 +1195,6 @@
     <ID>NewLineAtEndOfFile:ContentResolvingAndroidViewModel.kt:org.totschnig.myexpenses.viewmodel.ContentResolvingAndroidViewModel.kt</ID>
     <ID>NewLineAtEndOfFile:ContextHelper.kt:org.totschnig.myexpenses.ui.ContextHelper.kt</ID>
     <ID>NewLineAtEndOfFile:ContextualActionBarFragment.kt:org.totschnig.myexpenses.fragment.ContextualActionBarFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:ContribDialogFragment.kt:org.totschnig.myexpenses.dialog.ContribDialogFragment.kt</ID>
     <ID>NewLineAtEndOfFile:ContribInfoDialogActivity.kt:org.totschnig.myexpenses.activity.ContribInfoDialogActivity.kt</ID>
     <ID>NewLineAtEndOfFile:CoroutineModule.kt:org.totschnig.myexpenses.di.CoroutineModule.kt</ID>
     <ID>NewLineAtEndOfFile:CrStatus.kt:org.totschnig.myexpenses.model.CrStatus.kt</ID>
@@ -1307,12 +1306,9 @@
     <ID>NewLineAtEndOfFile:JSONExporter.kt:org.totschnig.myexpenses.export.JSONExporter.kt</ID>
     <ID>NewLineAtEndOfFile:KotlinResult.kt:org.totschnig.myexpenses.util.KotlinResult.kt</ID>
     <ID>NewLineAtEndOfFile:LaunchActivity.kt:org.totschnig.myexpenses.activity.LaunchActivity.kt</ID>
-    <ID>NewLineAtEndOfFile:LicenceHandler.kt:org.totschnig.myexpenses.util.licence.LicenceHandler.kt</ID>
-    <ID>NewLineAtEndOfFile:LicenceHandlerTest.kt:org.totschnig.myexpenses.util.licence.LicenceHandlerTest.kt</ID>
     <ID>NewLineAtEndOfFile:LicenceKeyDialogFragment.kt:org.totschnig.myexpenses.dialog.LicenceKeyDialogFragment.kt</ID>
     <ID>NewLineAtEndOfFile:LicenceKeyDialogFragmentTest.kt:org.totschnig.myexpenses.fragment.LicenceKeyDialogFragmentTest.kt</ID>
     <ID>NewLineAtEndOfFile:LicenceModule.kt:org.totschnig.myexpenses.di.LicenceModule.kt</ID>
-    <ID>NewLineAtEndOfFile:LicenceStatus.kt:org.totschnig.myexpenses.util.licence.LicenceStatus.kt</ID>
     <ID>NewLineAtEndOfFile:LicenceValidationViewModel.kt:org.totschnig.myexpenses.viewmodel.LicenceValidationViewModel.kt</ID>
     <ID>NewLineAtEndOfFile:LocalizedFormatEditTextPreference.kt:org.totschnig.myexpenses.preference.LocalizedFormatEditTextPreference.kt</ID>
     <ID>NewLineAtEndOfFile:MainPreferenceFragment.kt:org.totschnig.myexpenses.fragment.preferences.MainPreferenceFragment.kt</ID>
