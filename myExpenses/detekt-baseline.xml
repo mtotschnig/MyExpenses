@@ -14,7 +14,7 @@
     <ID>ComplexCondition:SyncDelegate.kt:SyncDelegate$(label != null || categoryInfo != null) &amp;&amp; (merged.label != null || merged.categoryInfo != null) &amp;&amp; (merged.label != label || merged.categoryInfo != categoryInfo)</ID>
     <ID>ComplexCondition:SyncDelegate.kt:SyncDelegate$(pictureUri != null || attachments != null) &amp;&amp; (merged.pictureUri != null || merged.attachments != null) &amp;&amp; (merged.pictureUri != pictureUri || merged.attachments != attachments)</ID>
     <ID>ComplexCondition:SyncDelegate.kt:SyncDelegate$(tags != null || tagsV2 != null) &amp;&amp; (merged.tags != null || merged.tagsV2 != null) &amp;&amp; (merged.tags != tags || merged.tagsV2 != tagsV2)</ID>
-    <ID>ComplexCondition:TransactionList.kt:(sortDirection == SortDirection.ASC &amp;&amp; comparisonResult &gt; 0) || sortDirection == SortDirection.DESC &amp;&amp; comparisonResult &lt; 0</ID>
+    <ID>ComplexCondition:TransactionList.kt:((sortDirection == SortDirection.ASC) &amp;&amp; (comparisonResult &gt; 0)) || ((sortDirection == SortDirection.DESC) &amp;&amp; (comparisonResult &lt; 0))</ID>
     <ID>ConstructorParameterNaming:CoinApi.kt:CoinApi.ExchangeRateResult$val asset_id_quote: String</ID>
     <ID>ConstructorParameterNaming:CoinApi.kt:CoinApi.HistoryResult$val rate_close: Double</ID>
     <ID>ConstructorParameterNaming:CoinApi.kt:CoinApi.HistoryResult$val time_period_start: ZonedDateTime</ID>
@@ -125,7 +125,7 @@
     <ID>CyclomaticComplexMethod:TransactionDetailFragment.kt:TransactionDetailFragment$@OptIn(ExperimentalLayoutApi::class) @Composable fun ExpandedRenderer</ID>
     <ID>CyclomaticComplexMethod:TransactionEditViewModel.kt:TransactionEditViewModel$fun startAutoFill</ID>
     <ID>CyclomaticComplexMethod:TransactionEditViewModel.kt:TransactionEditViewModel$suspend fun read: TransactionEditData?</ID>
-    <ID>CyclomaticComplexMethod:TransactionList.kt:@OptIn(ExperimentalFoundationApi::class) @Composable fun TransactionList</ID>
+    <ID>CyclomaticComplexMethod:TransactionList.kt:@Composable fun TransactionList</ID>
     <ID>CyclomaticComplexMethod:TransactionList.kt:private fun transactionMenu</ID>
     <ID>CyclomaticComplexMethod:TransactionPagingSource.kt:TransactionPagingSource$@SuppressLint("InlinedApi") override suspend fun load: LoadResult&lt;Int, Transaction2&gt;</ID>
     <ID>CyclomaticComplexMethod:TransactionRenderer.kt:ItemRenderer$@Composable fun Transaction2.buildSecondaryInfo: Pair&lt;AnnotatedString, List&lt;String&gt;&gt;</ID>
@@ -211,6 +211,7 @@
     <ID>LargeClass:ExportTest.kt:ExportTest : BaseTestWithRepository</ID>
     <ID>LargeClass:ManageCategories.kt:ManageCategories : ProtectedFragmentActivityContribIFace</ID>
     <ID>LargeClass:MyExpensesV2ViewModel.kt:MyExpensesV2ViewModel : MyExpensesViewModel</ID>
+    <ID>LargeClass:MyExpensesViewModel.kt:MyExpensesViewModel : PrintViewModel</ID>
     <ID>LargeClass:PdfPrinter.kt:PdfPrinter</ID>
     <ID>LargeClass:QifParserTest.kt:QifParserTest</ID>
     <ID>LargeClass:SplitCalculationBugsTest.kt:SplitCalculationBugsTest : BaseTestWithRepository</ID>
@@ -299,6 +300,7 @@
     <ID>LongMethod:FilterDialog.kt:@OptIn(ExperimentalMaterial3Api::class) @Suppress( "MaxLineLength", "ktlint:standard:max-line-length", "ktlint:standard:argument-list-wrapping" ) @Composable fun FilterDialog</ID>
     <ID>LongMethod:FilterHandler.kt:@Composable fun FilterHandler</ID>
     <ID>LongMethod:FloatingActionButtonMenu.kt:@Composable fun &lt;T : FabMenuAction&gt; FloatingActionButtonMenu</ID>
+    <ID>LongMethod:FullAccount.kt:FullAccount.Companion$fun Cursor.fromCursor: FullAccount</ID>
     <ID>LongMethod:HelpDialogHelper.kt:HelpDialogHelper$fun resolveStringOrArray</ID>
     <ID>LongMethod:HelpDialogHelperTest.kt:HelpDialogHelperTest$@Test fun testHelpStringResExists</ID>
     <ID>LongMethod:HistoryChart.kt:HistoryChart$override fun onCreateView: View</ID>
@@ -390,8 +392,8 @@
     <ID>LongMethod:TransactionDetailFragment.kt:TransactionDetailFragment$@Composable fun CondensedRenderer</ID>
     <ID>LongMethod:TransactionDetailFragment.kt:TransactionDetailFragment$@Composable override fun ColumnScope.MainContent</ID>
     <ID>LongMethod:TransactionDetailFragment.kt:TransactionDetailFragment$@OptIn(ExperimentalLayoutApi::class) @Composable fun ExpandedRenderer</ID>
-    <ID>LongMethod:TransactionList.kt:@OptIn(ExperimentalFoundationApi::class) @Composable fun HeaderRenderer</ID>
-    <ID>LongMethod:TransactionList.kt:@OptIn(ExperimentalFoundationApi::class) @Composable fun TransactionList</ID>
+    <ID>LongMethod:TransactionList.kt:@Composable fun HeaderRenderer</ID>
+    <ID>LongMethod:TransactionList.kt:@Composable fun TransactionList</ID>
     <ID>LongMethod:TransactionList.kt:private fun transactionMenu</ID>
     <ID>LongMethod:TransactionPagingSource.kt:TransactionPagingSource$@SuppressLint("InlinedApi") override suspend fun load: LoadResult&lt;Int, Transaction2&gt;</ID>
     <ID>LongMethod:TransactionRenderer.kt:ItemRenderer$@Composable fun TextWithInlineContent</ID>
@@ -605,6 +607,10 @@
     <ID>MagicNumber:Transaction.kt:Transaction$1000</ID>
     <ID>MagicNumber:TransactionDelegate.kt:TransactionDelegate$31</ID>
     <ID>MagicNumber:TransactionDetailFragment.kt:TransactionDetailFragment$4.6f</ID>
+    <ID>MagicNumber:TransactionList.kt:0.25f</ID>
+    <ID>MagicNumber:TransactionList.kt:0.85f</ID>
+    <ID>MagicNumber:TransactionList.kt:300</ID>
+    <ID>MagicNumber:TransactionList.kt:500</ID>
     <ID>MagicNumber:TransactionRenderer.kt:4f</ID>
     <ID>MagicNumber:TransactionRenderer.kt:ItemRenderer$0.5f</ID>
     <ID>MagicNumber:TransactionRenderer.kt:ItemRenderer$100</ID>
@@ -684,7 +690,6 @@
     <ID>MaxLineLength:Archive.kt:"UPDATE $TABLE_TRANSACTIONS SET $KEY_PARENTID = null, $KEY_STATUS = $STATUS_NONE WHERE $KEY_PARENTID = $rowIdSubSelect "</ID>
     <ID>MaxLineLength:Archive.kt://If we archive a cash account, where we find multiple states (which can happen when user updates account type),</ID>
     <ID>MaxLineLength:Archive.kt:query(TABLE_ACCOUNT_TYPES, null, "$KEY_ROWID = (SELECT $KEY_TYPE FROM $TABLE_ACCOUNTS WHERE $KEY_ROWID = ?)", arrayOf(accountId))</ID>
-    <ID>MaxLineLength:BaseMyExpenses.kt:BaseMyExpenses$"Database cannot be downgraded from a newer version. Please either uninstall MyExpenses, before reinstalling, or upgrade to a new version."</ID>
     <ID>MaxLineLength:BasePreferenceIOBRFragmentTest.kt:BasePreferenceIOBRFragmentTest$assertThat(BasePreferenceIOBRFragment.isHttpUrlWithoutCredentials("http://user:pass@example.com/upload")).isFalse()</ID>
     <ID>MaxLineLength:BaseTransactionDatabase.kt:BaseTransactionDatabase$" LEFT JOIN $TABLE_PLAN_INSTANCE_STATUS ON $tableName.$KEY_ROWID = $TABLE_PLAN_INSTANCE_STATUS.$KEY_TRANSACTIONID"</ID>
     <ID>MaxLineLength:BaseTransactionDatabase.kt:BaseTransactionDatabase$", Tree.$KEY_PATH, Tree.$KEY_ICON, Tree.$KEY_TYPE, $KEY_COLOR, $KEY_CURRENCY, $KEY_SEALED, $KEY_EXCLUDE_FROM_TOTALS, $KEY_DYNAMIC, $KEY_IS_PORTFOLIO"</ID>
@@ -845,7 +850,6 @@
     <ID>MaxLineLength:FontAwesomeIcons.kt:"person-walking-dashed-line-arrow-right" to IconInfo('\ue553', R.string.fa_person_walking_dashed_line_arrow_right_label, false)</ID>
     <ID>MaxLineLength:FormAccentUtil.kt:if</ID>
     <ID>MaxLineLength:FullAccount.kt:FullAccount.Companion$// in V2 this is only called for real accounts, in V1 we need to set isSingleCurrency to false for home aggregate</ID>
-    <ID>MaxLineLength:FullAccount.kt:FullAccount.Companion$balanceType = if (portfolioRole == PORTFOLIO_CONTAINER) BalanceType.VALUATION else getEnumIfExists(KEY_BALANCE_TYPE, BalanceType.CURRENT)</ID>
     <ID>MaxLineLength:GroupQueryBreakdownTest.kt:GroupQueryBreakdownTest$// date(date, 'unixepoch', 'localtime', '-${monthDelta} day', 'start of month', '+1 month', '-1 day', '+${monthDelta} day')</ID>
     <ID>MaxLineLength:GroupedSpinnerAdapter.kt:GroupedSpinnerAdapter$fun getFirstSelectable: IndexedValue&lt;SpinnerItem&gt;?</ID>
     <ID>MaxLineLength:HistoryChart.kt:HistoryChart$Grouping.MONTH -&gt; DatabaseConstants.yearOfMonthStart + " = " + x / MONTH_GROUPING_YEAR_X + " AND " + DatabaseConstants.month + " = " + x % MONTH_GROUPING_YEAR_X</ID>
@@ -910,10 +914,8 @@
     <ID>MaxLineLength:MoreDbUtils.kt:throw XmlPullParserException("Invalid or missing 'type' attribute ($typeStr) on &lt;category&gt; at line ${parser.lineNumber}")</ID>
     <ID>MaxLineLength:MoreDbUtils.kt:throw XmlPullParserException("Nested &lt;category&gt; tag is not supported at line ${parser.lineNumber}")</ID>
     <ID>MaxLineLength:MoreInfoDialogFragment.kt:MoreInfoDialogFragment$Utils.makeBulletList(context, resources.getStringArray(R.array.additional_credits).toList(), R.drawable.ic_menu_forward)</ID>
-    <ID>MaxLineLength:MyExpensesV2.kt:MyExpensesV2$IllegalStateException("did not expect stayOpen to be true when editing trade")</ID>
-    <ID>MaxLineLength:MyExpensesV2.kt:MyExpensesV2$viewModel.activeFilter.collectAsState().value</ID>
     <ID>MaxLineLength:MyExpensesV2ViewModel.kt:MyExpensesV2ViewModel$MutableStateFlow(if (startScreen == StartScreen.BalanceSheet) AccountsScreenTab.BALANCE_SHEET else AccountsScreenTab.LIST)</ID>
-    <ID>MaxLineLength:MyExpensesViewModel.kt:MyExpensesViewModel$dataStore.data.first()[prefHandler.getStringPreferencesKey(PrefKey.TRANSACTION_AMOUNT_COLOR_SOURCE)]</ID>
+    <ID>MaxLineLength:MyExpensesViewModel.kt:MyExpensesViewModel$*</ID>
     <ID>MaxLineLength:NetworkModule.kt:NetworkModule.Companion$fun</ID>
     <ID>MaxLineLength:NewDialogUtils.kt:headerToString = { context.getString(if(it) R.string.balance_sheet_section_assets else R.string.balance_sheet_section_liabilities) }</ID>
     <ID>MaxLineLength:NumberFormatPreference.kt:NumberFormatPreference$override fun getDefaultValue: String?</ID>
@@ -1028,9 +1030,7 @@
     <ID>MaxLineLength:TransactionDelegate.kt:TransactionDelegate$valueDate = if (dateEditBinding.Date2Button.isVisible) dateEditBinding.Date2Button.date else date.toLocalDate()</ID>
     <ID>MaxLineLength:TransactionDelegate.kt:TransactionDelegate$}</ID>
     <ID>MaxLineLength:TransactionDetailFragment.kt:TransactionDetailFragment$(requireActivity() as? MyExpensesV2)?.editTrade(transaction.transferPeerParent ?: transaction.id)</ID>
-    <ID>MaxLineLength:TransactionList.kt://paging library requires a stable number of items in order to keep up with refreshes in the middle of the list</ID>
-    <ID>MaxLineLength:TransactionList.kt:IllegalStateException("Category path is null for ${transaction.id} / ${transaction.catId}")</ID>
-    <ID>MaxLineLength:TransactionList.kt:if</ID>
+    <ID>MaxLineLength:TransactionList.kt:// paging library requires a stable number of items in order to keep up with refreshes in the middle of the list</ID>
     <ID>MaxLineLength:TransactionListViewModel.kt:TransactionListViewModel$withTransfers -&gt; effectiveTypeExpressionIncludeTransfers(typeWithFallback) + " = " + type.asCategoryType</ID>
     <ID>MaxLineLength:TransactionPagingSource.kt:TransactionPagingSource$if</ID>
     <ID>MaxLineLength:TransactionRenderer.kt:ItemRenderer$is ResolvedExtraInfo.Trade -&gt; context.getString(resolvedExtraInfo.trade.type.label) + " " + resolvedExtraInfo.trade.assetSymbol</ID>
@@ -1118,7 +1118,6 @@
     <ID>NewLineAtEndOfFile:AppNameLocalizationTest.kt:org.totschnig.myexpenses.util.AppNameLocalizationTest.kt</ID>
     <ID>NewLineAtEndOfFile:AppScrollbars.kt:org.totschnig.myexpenses.compose.scrollbar.AppScrollbars.kt</ID>
     <ID>NewLineAtEndOfFile:Archive.kt:org.totschnig.myexpenses.provider.Archive.kt</ID>
-    <ID>NewLineAtEndOfFile:ArchiveDialogFragment.kt:org.totschnig.myexpenses.dialog.ArchiveDialogFragment.kt</ID>
     <ID>NewLineAtEndOfFile:ArchiveTest.kt:org.totschnig.myexpenses.provider.ArchiveTest.kt</ID>
     <ID>NewLineAtEndOfFile:ArrayUtils.kt:org.totschnig.myexpenses.util.ArrayUtils.kt</ID>
     <ID>NewLineAtEndOfFile:AttachmentInfo.kt:org.totschnig.myexpenses.viewmodel.data.AttachmentInfo.kt</ID>
@@ -1277,7 +1276,6 @@
     <ID>NewLineAtEndOfFile:FractionDigitsInputFilter.kt:org.totschnig.myexpenses.ui.FractionDigitsInputFilter.kt</ID>
     <ID>NewLineAtEndOfFile:FractionDigitsInputFilterTest.kt:org.totschnig.myexpenses.ui.FractionDigitsInputFilterTest.kt</ID>
     <ID>NewLineAtEndOfFile:Frankfurter.kt:org.totschnig.myexpenses.retrofit.Frankfurter.kt</ID>
-    <ID>NewLineAtEndOfFile:FullAccount.kt:org.totschnig.myexpenses.viewmodel.data.FullAccount.kt</ID>
     <ID>NewLineAtEndOfFile:GrisbiImportHelper.kt:org.totschnig.myexpenses.task.GrisbiImportHelper.kt</ID>
     <ID>NewLineAtEndOfFile:GrisbiSourcesDialogFragment.kt:org.totschnig.myexpenses.dialog.GrisbiSourcesDialogFragment.kt</ID>
     <ID>NewLineAtEndOfFile:GroupQueryTest.kt:org.totschnig.myexpenses.repository.GroupQueryTest.kt</ID>
@@ -1334,7 +1332,6 @@
     <ID>NewLineAtEndOfFile:MultiSelectListPreferenceDialogFragment2.kt:androidx.preference.MultiSelectListPreferenceDialogFragment2.kt</ID>
     <ID>NewLineAtEndOfFile:MyApplicationExt.kt:org.totschnig.myexpenses.MyApplicationExt.kt</ID>
     <ID>NewLineAtEndOfFile:MyBackupAgent.kt:org.totschnig.myexpenses.MyBackupAgent.kt</ID>
-    <ID>NewLineAtEndOfFile:MyExpensesV2.kt:org.totschnig.myexpenses.activity.MyExpensesV2.kt</ID>
     <ID>NewLineAtEndOfFile:MyTextWatcher.kt:org.totschnig.myexpenses.ui.MyTextWatcher.kt</ID>
     <ID>NewLineAtEndOfFile:NestedScrollableHost.kt:org.totschnig.myexpenses.ui.NestedScrollableHost.kt</ID>
     <ID>NewLineAtEndOfFile:NetworkModule.kt:org.totschnig.myexpenses.di.NetworkModule.kt</ID>
@@ -1392,7 +1389,6 @@
     <ID>NewLineAtEndOfFile:PreferencesPrintFragment.kt:org.totschnig.myexpenses.fragment.preferences.PreferencesPrintFragment.kt</ID>
     <ID>NewLineAtEndOfFile:PreferencesProtectionFragment.kt:org.totschnig.myexpenses.fragment.preferences.PreferencesProtectionFragment.kt</ID>
     <ID>NewLineAtEndOfFile:PreferencesWebUiFragment.kt:org.totschnig.myexpenses.fragment.preferences.PreferencesWebUiFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:Price.kt:org.totschnig.myexpenses.viewmodel.data.Price.kt</ID>
     <ID>NewLineAtEndOfFile:PriceCalculationViewModel.kt:org.totschnig.myexpenses.viewmodel.PriceCalculationViewModel.kt</ID>
     <ID>NewLineAtEndOfFile:PriceCalculationViewModelTest.kt:org.totschnig.myexpenses.viewmodel.PriceCalculationViewModelTest.kt</ID>
     <ID>NewLineAtEndOfFile:PriceHistoryViewModel.kt:org.totschnig.myexpenses.viewmodel.PriceHistoryViewModel.kt</ID>
@@ -1529,7 +1525,6 @@
     <ID>NewLineAtEndOfFile:TransactionDetailFragment.kt:org.totschnig.myexpenses.dialog.TransactionDetailFragment.kt</ID>
     <ID>NewLineAtEndOfFile:TransactionDetailViewModel.kt:org.totschnig.myexpenses.viewmodel.TransactionDetailViewModel.kt</ID>
     <ID>NewLineAtEndOfFile:TransactionEditData.kt:org.totschnig.myexpenses.viewmodel.data.TransactionEditData.kt</ID>
-    <ID>NewLineAtEndOfFile:TransactionList.kt:org.totschnig.myexpenses.compose.transactions.TransactionList.kt</ID>
     <ID>NewLineAtEndOfFile:TransactionMapper.kt:org.totschnig.myexpenses.viewmodel.data.mapper.TransactionMapper.kt</ID>
     <ID>NewLineAtEndOfFile:TransactionPagingSource.kt:org.totschnig.myexpenses.adapter.TransactionPagingSource.kt</ID>
     <ID>NewLineAtEndOfFile:TransactionProviderBaseTest.kt:org.totschnig.myexpenses.provider.TransactionProviderBaseTest.kt</ID>
@@ -1825,7 +1820,6 @@
     <ID>TopLevelPropertyNaming:Budget.kt:const val numberFraction = 0.2f</ID>
     <ID>TopLevelPropertyNaming:DbConstants.kt:/** * we check if the object is linked to a sealed debt. * This can be used for queries that also include parts, where we do not need to include the parts here */ const val checkForSealedDebt = "coalesce((SELECT $KEY_SEALED FROM $TABLE_DEBTS WHERE $KEY_ROWID = $KEY_DEBT_ID), 0)"</ID>
     <ID>TopLevelPropertyNaming:DbConstants.kt:const val categoryTreeSelectForTrigger = """ WITH Tree AS ( SELECT $KEY_ROWID, $KEY_PARENTID, 1 AS $KEY_LEVEL FROM $TABLE_CATEGORIES main WHERE $KEY_ROWID= new.$KEY_ROWID UNION ALL SELECT subtree.$KEY_ROWID, subtree.$KEY_PARENTID, level + 1 FROM $TABLE_CATEGORIES subtree JOIN Tree ON Tree.$KEY_ROWID = subtree.$KEY_PARENTID ORDER BY $KEY_LEVEL DESC ) SELECT $KEY_ROWID From Tree """</ID>
-    <ID>TopLevelPropertyNaming:MyExpensesViewModel.kt:const val pageSize = 150</ID>
     <ID>TopLevelPropertyNaming:QifReduceTransfersTest.kt:const val account1 = "Konto 1"</ID>
     <ID>TopLevelPropertyNaming:QifReduceTransfersTest.kt:const val account2 = "Konto 2"</ID>
     <ID>UnusedParameter:Licence.kt:Licence$context: Context</ID>
