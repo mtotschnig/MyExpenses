@@ -135,11 +135,37 @@ data class ScrollCalculationResult(
     }
 }
 
+private inline fun LazyPagingItems<Transaction2>.getPositionByPredicate(
+    start: ScrollCalculationResult,
+    headerData: HeaderData,
+    predicate: (Transaction2) -> Boolean
+): ScrollCalculationResult {
+    var (index, visibleIndex, lastHeader) = start
+    var found = false
+    while (index < itemCount) {
+        val transaction2 = get(index) ?: break
+        log("Comparing: %d (%d)", index, transaction2.id)
+        if (predicate(transaction2)) {
+            found = true
+            break
+        }
+        val headerId = headerData.calculateGroupId(transaction2)
+        if (headerId != lastHeader) {
+            visibleIndex++
+            log("increasing visibleIndex %d for header: %d", visibleIndex, headerId)
+            lastHeader = headerId
+        }
+        index++
+        visibleIndex++
+    }
+    log("index/visibleIndex: %d/%d; found %b", index, visibleIndex, found)
+    return ScrollCalculationResult(index, visibleIndex, lastHeader, found)
+}
+
 private fun LazyPagingItems<Transaction2>.getCurrentPosition(
     start: ScrollCalculationResult,
     headerData: HeaderData
 ): ScrollCalculationResult {
-    var (index, visibleIndex, lastHeader) = start
     val sortDirection = headerData.account.sortDirection
     val limit = when (sortDirection) {
         SortDirection.ASC -> LocalDateTime.now()
@@ -153,29 +179,18 @@ private fun LazyPagingItems<Transaction2>.getCurrentPosition(
             .toEpoch() // endOfToday
     }
     log("limit: %d", limit)
-    var found = false
-    while (index < itemCount) {
-        val transaction2 = get(index) ?: break
-        log("Comparing: %d", index)
+    return getPositionByPredicate(start, headerData) { transaction2 ->
         val comparisonResult = transaction2._date.compareTo(limit)
-        if ((sortDirection == SortDirection.ASC && comparisonResult > 0) ||
+        (sortDirection == SortDirection.ASC && comparisonResult > 0) ||
             (sortDirection == SortDirection.DESC && comparisonResult < 0)
-        ) {
-            found = true
-            break
-        }
-        val headerId = headerData.calculateGroupId(transaction2)
-        if (headerId != lastHeader) {
-            visibleIndex++
-            log("increasing visibleIndex %d for header: %d", visibleIndex, headerId)
-            lastHeader = headerId
-        }
-        index++
-        visibleIndex++
     }
-    log("index/visibleIndex: %d/%d", index, visibleIndex)
-    return ScrollCalculationResult(index, visibleIndex, lastHeader, found)
 }
+
+private fun LazyPagingItems<Transaction2>.getPositionForTransaction(
+    start: ScrollCalculationResult,
+    headerData: HeaderData,
+    transactionId: Long
+): ScrollCalculationResult = getPositionByPredicate(start, headerData) { it.id == transactionId }
 
 const val COMMENT_SEPARATOR = " / "
 
@@ -252,27 +267,6 @@ fun TransactionList(
     }
     val scope = rememberCoroutineScope()
 
-    if (highlightedTransactionId != null) {
-        LaunchedEffect(
-            highlightedTransactionId,
-            lazyPagingItems.itemCount,
-            lazyPagingItems.loadState,
-            collapsedIds
-        ) {
-            val collapsedGroups = collapsedIds ?: return@LaunchedEffect
-            val snapshot = lazyPagingItems.itemSnapshotList
-            val index = snapshot.indexOfFirst { it?.id == highlightedTransactionId }
-            if (index >= 0) {
-                val groupId = snapshot[index]?.headerId?.toString()
-                if (groupId != null && groupId in collapsedGroups) {
-                    expansionHandler?.toggle(groupId)
-                } else {
-                    listState.animateScrollToItem(index)
-                }
-            }
-        }
-    }
-
     if (lazyPagingItems.itemCount == 0) {
         val refreshState = lazyPagingItems.loadState.refresh
         if (refreshState is LoadState.Error) {
@@ -298,6 +292,18 @@ fun TransactionList(
         val scrollToCurrentDateResultIndex = remember {
             mutableIntStateOf(0)
         }
+        val scrollToHighlightStartIndex = remember(highlightedTransactionId) {
+            mutableStateOf(
+                if (highlightedTransactionId != null) {
+                    ScrollCalculationResult.INITIAL
+                } else {
+                    null
+                }
+            )
+        }
+        val scrollToHighlightResultIndex = remember {
+            mutableIntStateOf(-1)
+        }
 
         if (collapsedIds != null && headerData is HeaderData) {
             LaunchedEffect(scrollToCurrentDateStartIndex.value, lazyPagingItems.loadState.append) {
@@ -318,6 +324,63 @@ fun TransactionList(
                         }
                 }
             }
+
+            if (highlightedTransactionId != null) {
+                LaunchedEffect(
+                    highlightedTransactionId,
+                    scrollToHighlightStartIndex.value,
+                    lazyPagingItems.loadState.refresh,
+                    lazyPagingItems.loadState.prepend,
+                    lazyPagingItems.loadState.append
+                ) {
+                    Timber.d(
+                        "Highlight archive %d (refresh=%s, prepend=%s, append=%s)",
+                        highlightedTransactionId,
+                        lazyPagingItems.loadState.refresh,
+                        lazyPagingItems.loadState.prepend,
+                        lazyPagingItems.loadState.append
+                    )
+                    if (lazyPagingItems.loadState.refresh is LoadState.Loading) {
+                        scrollToHighlightStartIndex.value = ScrollCalculationResult.INITIAL
+                        return@LaunchedEffect
+                    }
+                    if (lazyPagingItems.loadState.prepend is LoadState.Loading ||
+                        lazyPagingItems.loadState.append is LoadState.Loading
+                    ) {
+                        return@LaunchedEffect
+                    }
+
+                    val start = scrollToHighlightStartIndex.value ?: return@LaunchedEffect
+                    val snapshot = lazyPagingItems.itemSnapshotList
+                    val loadedIndex = snapshot.indexOfFirst { it?.id == highlightedTransactionId }
+                    if (loadedIndex >= 0) {
+                        val groupId = snapshot[loadedIndex]?.headerId?.toString()
+                        if (groupId != null && groupId in collapsedIds) {
+                            expansionHandler?.toggle(groupId)
+                            return@LaunchedEffect
+                        }
+                    }
+
+                    val result = lazyPagingItems.getPositionForTransaction(
+                        start = start,
+                        headerData = headerData,
+                        transactionId = highlightedTransactionId
+                    )
+                    if (result.found) {
+                        scrollToHighlightResultIndex.intValue = result.visibleIndex
+                        scrollToHighlightStartIndex.value = null
+                    } else if (result.index >= lazyPagingItems.itemCount ||
+                        (
+                            lazyPagingItems.loadState.prepend.endOfPaginationReached &&
+                                lazyPagingItems.loadState.append.endOfPaginationReached
+                            )
+                    ) {
+                        scrollToHighlightStartIndex.value = null
+                    } else {
+                        scrollToHighlightStartIndex.value = result
+                    }
+                }
+            }
         }
         val headerCorrection = remember { mutableStateOf<Int?>(null) }
         if (scrollToCurrentDateStartIndex.value == null) {
@@ -332,6 +395,26 @@ fun TransactionList(
                         headerCorrection.value ?: 0
                     )
                     scrollToCurrentDate.value = false
+                }
+            }
+            if (scrollToHighlightStartIndex.value == null &&
+                scrollToHighlightResultIndex.intValue >= 0
+            ) {
+                LaunchedEffect(scrollToHighlightResultIndex.intValue) {
+                    val viewportHeight = listState.layoutInfo.viewportSize.height
+                    val averageItemSize = listState.layoutInfo.visibleItemsInfo
+                        .map { it.size }
+                        .average()
+                        .toInt()
+                        .takeIf { it > 0 } ?: 150
+                    val centerOffset =
+                        -((viewportHeight - averageItemSize) / 2).coerceAtLeast(0)
+
+                    listState.animateScrollToItem(
+                        index = scrollToHighlightResultIndex.intValue,
+                        scrollOffset = centerOffset
+                    )
+                    scrollToHighlightResultIndex.intValue = -1
                 }
             }
             val headersWithSumDetails =
