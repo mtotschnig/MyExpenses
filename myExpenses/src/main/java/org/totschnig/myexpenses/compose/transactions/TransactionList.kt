@@ -331,7 +331,8 @@ fun TransactionList(
                     scrollToHighlightStartIndex.value,
                     lazyPagingItems.loadState.refresh,
                     lazyPagingItems.loadState.prepend,
-                    lazyPagingItems.loadState.append
+                    lazyPagingItems.loadState.append,
+                    collapsedIds
                 ) {
                     Timber.d(
                         "Highlight archive %d (refresh=%s, prepend=%s, append=%s)",
