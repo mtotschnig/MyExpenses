@@ -14,7 +14,7 @@
     <ID>ComplexCondition:SyncDelegate.kt:SyncDelegate$(label != null || categoryInfo != null) &amp;&amp; (merged.label != null || merged.categoryInfo != null) &amp;&amp; (merged.label != label || merged.categoryInfo != categoryInfo)</ID>
     <ID>ComplexCondition:SyncDelegate.kt:SyncDelegate$(pictureUri != null || attachments != null) &amp;&amp; (merged.pictureUri != null || merged.attachments != null) &amp;&amp; (merged.pictureUri != pictureUri || merged.attachments != attachments)</ID>
     <ID>ComplexCondition:SyncDelegate.kt:SyncDelegate$(tags != null || tagsV2 != null) &amp;&amp; (merged.tags != null || merged.tagsV2 != null) &amp;&amp; (merged.tags != tags || merged.tagsV2 != tagsV2)</ID>
-    <ID>ComplexCondition:TransactionList.kt:((sortDirection == SortDirection.ASC) &amp;&amp; (comparisonResult &gt; 0)) || ((sortDirection == SortDirection.DESC) &amp;&amp; (comparisonResult &lt; 0))</ID>
+    <ID>ComplexCondition:TransactionList.kt:(sortDirection == SortDirection.ASC &amp;&amp; comparisonResult &gt; 0) || (sortDirection == SortDirection.DESC &amp;&amp; comparisonResult &lt; 0)</ID>
     <ID>ConstructorParameterNaming:CoinApi.kt:CoinApi.ExchangeRateResult$val asset_id_quote: String</ID>
     <ID>ConstructorParameterNaming:CoinApi.kt:CoinApi.HistoryResult$val rate_close: Double</ID>
     <ID>ConstructorParameterNaming:CoinApi.kt:CoinApi.HistoryResult$val time_period_start: ZonedDateTime</ID>
