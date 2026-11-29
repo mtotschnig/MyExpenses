@@ -158,8 +158,8 @@ private fun LazyPagingItems<Transaction2>.getCurrentPosition(
         val transaction2 = get(index) ?: break
         log("Comparing: %d", index)
         val comparisonResult = transaction2._date.compareTo(limit)
-        if (((sortDirection == SortDirection.ASC) && (comparisonResult > 0)) ||
-            ((sortDirection == SortDirection.DESC) && (comparisonResult < 0))
+        if ((sortDirection == SortDirection.ASC && comparisonResult > 0) ||
+            (sortDirection == SortDirection.DESC && comparisonResult < 0)
         ) {
             found = true
             break
