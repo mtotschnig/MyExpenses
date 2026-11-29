@@ -2,13 +2,13 @@ package org.totschnig.myexpenses.compose.transactions
 
 import android.content.Context
 import androidx.activity.compose.LocalActivity
-import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
@@ -63,6 +63,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.paging.LoadState
 import androidx.paging.compose.LazyPagingItems
+import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.ZoneId
+import java.time.ZonedDateTime
+import java.time.temporal.ChronoUnit
+import java.util.Collections
+import kotlin.math.absoluteValue
 import kotlinx.coroutines.launch
 import myiconpack.IcActionTemplateAdd
 import org.totschnig.myexpenses.R
@@ -110,13 +117,6 @@ import org.totschnig.myexpenses.viewmodel.data.HeaderRow
 import org.totschnig.myexpenses.viewmodel.data.PageAccount
 import org.totschnig.myexpenses.viewmodel.data.Transaction2
 import timber.log.Timber
-import java.time.LocalDate
-import java.time.LocalDateTime
-import java.time.ZoneId
-import java.time.ZonedDateTime
-import java.time.temporal.ChronoUnit
-import java.util.Collections
-import kotlin.math.absoluteValue
 
 const val TL_TAG = "TransactionList"
 
@@ -128,7 +128,7 @@ data class ScrollCalculationResult(
     val index: Int,
     val visibleIndex: Int,
     val lastHeaderId: Int?,
-    val found: Boolean,
+    val found: Boolean
 ) {
     companion object {
         val INITIAL = ScrollCalculationResult(0, 0, null, false)
@@ -137,18 +137,20 @@ data class ScrollCalculationResult(
 
 private fun LazyPagingItems<Transaction2>.getCurrentPosition(
     start: ScrollCalculationResult,
-    headerData: HeaderData,
+    headerData: HeaderData
 ): ScrollCalculationResult {
     var (index, visibleIndex, lastHeader) = start
     val sortDirection = headerData.account.sortDirection
     val limit = when (sortDirection) {
         SortDirection.ASC -> LocalDateTime.now()
             .truncatedTo(ChronoUnit.DAYS)
-            .toEpoch() //startOfToday
+            .toEpoch()
+
+        // startOfToday
         SortDirection.DESC -> LocalDateTime.now()
             .truncatedTo(ChronoUnit.DAYS)
             .plusDays(1)
-            .toEpoch() //endOfToday
+            .toEpoch() // endOfToday
     }
     log("limit: %d", limit)
     var found = false
@@ -156,7 +158,9 @@ private fun LazyPagingItems<Transaction2>.getCurrentPosition(
         val transaction2 = get(index) ?: break
         log("Comparing: %d", index)
         val comparisonResult = transaction2._date.compareTo(limit)
-        if ((sortDirection == SortDirection.ASC && comparisonResult > 0) || sortDirection == SortDirection.DESC && comparisonResult < 0) {
+        if (((sortDirection == SortDirection.ASC) && (comparisonResult > 0)) ||
+            ((sortDirection == SortDirection.DESC) && (comparisonResult < 0))
+        ) {
             found = true
             break
         }
@@ -176,7 +180,8 @@ private fun LazyPagingItems<Transaction2>.getCurrentPosition(
 const val COMMENT_SEPARATOR = " / "
 
 enum class FutureCriterion {
-    EndOfDay, Current
+    EndOfDay,
+    Current
 }
 
 enum class TransactionEvent {
@@ -204,15 +209,14 @@ interface TransactionEventHandler {
 }
 
 enum class HeaderEvent {
-    Distribution,
-    //Print
+    Distribution
+    // Print
 }
 
 interface HeaderEventHandler {
     operator fun invoke(event: HeaderEvent, row: HeaderRow)
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun TransactionList(
     modifier: Modifier = Modifier,
@@ -233,17 +237,34 @@ fun TransactionList(
     windowInsets: WindowInsets = WindowInsets(),
     splitInfoResolver: suspend (Transaction2) -> ResolvedExtraInfo? = { null },
     accountCount: Int,
+    highlightedTransactionId: Long? = null,
+    onClearHighlight: (() -> Unit)? = null
 ) {
-
     val listState = rememberLazyListState()
-    val collapsedIds = if (expansionHandler != null)
+    val collapsedIds = if (expansionHandler != null) {
         expansionHandler.state.collectAsState(initial = null).value
-    else emptySet()
+    } else {
+        emptySet()
+    }
 
     val splitInfoCache = remember(lazyPagingItems.loadState.refresh) {
         Collections.synchronizedMap(mutableMapOf<Long, ResolvedExtraInfo?>())
     }
     val scope = rememberCoroutineScope()
+
+    if (highlightedTransactionId != null) {
+        LaunchedEffect(
+            highlightedTransactionId,
+            lazyPagingItems.itemCount,
+            lazyPagingItems.loadState
+        ) {
+            val snapshot = lazyPagingItems.itemSnapshotList
+            val index = snapshot.indexOfFirst { it?.id == highlightedTransactionId }
+            if (index >= 0) {
+                listState.animateScrollToItem(index)
+            }
+        }
+    }
 
     if (lazyPagingItems.itemCount == 0) {
         val refreshState = lazyPagingItems.loadState.refresh
@@ -273,18 +294,21 @@ fun TransactionList(
 
         if (collapsedIds != null && headerData is HeaderData) {
             LaunchedEffect(scrollToCurrentDateStartIndex.value, lazyPagingItems.loadState.append) {
-
                 scrollToCurrentDateStartIndex.value?.let {
                     val scrollCalculationResult = lazyPagingItems.getCurrentPosition(
                         start = it,
                         headerData = headerData
                     )
                     scrollToCurrentDateStartIndex.value =
-                        if (scrollCalculationResult.found || lazyPagingItems.loadState.append.endOfPaginationReached) {
+                        if (scrollCalculationResult.found ||
+                            lazyPagingItems.loadState.append.endOfPaginationReached
+                        ) {
                             scrollToCurrentDateResultIndex.intValue =
                                 scrollCalculationResult.visibleIndex
                             null
-                        } else scrollCalculationResult
+                        } else {
+                            scrollCalculationResult
+                        }
                 }
             }
         }
@@ -318,12 +342,13 @@ fun TransactionList(
                 state = listState,
                 fastScroll = true,
                 contentPadding = windowInsets
-                    .add(WindowInsets(bottom = dimensionResource(R.dimen.fab_related_bottom_padding)))
+                    .add(
+                        WindowInsets(bottom = dimensionResource(R.dimen.fab_related_bottom_padding))
+                    )
                     .asPaddingValues(),
                 itemsAvailable = lazyPagingItems.itemCount,
                 groupCount = (headerData as? HeaderData)?.groups?.size ?: 0
             ) {
-
                 val snapshot = lazyPagingItems.itemSnapshotList
                 val firstLoadedIndex = snapshot.indexOfFirst { it != null }.coerceAtLeast(0)
                 val lastLoadedIndex = snapshot.indexOfLast { it != null }
@@ -344,16 +369,18 @@ fun TransactionList(
                 var lastHeader: Int? = null
 
                 for (index in firstLoadedIndex..lastLoadedIndex) {
-
                     val item = snapshot[index] ?: continue
 
                     val headerId = item.headerId
-                    //paging library requires a stable number of items in order to keep up with refreshes in the middle of the list
-                    //so we add here placeholders for all headers that fall in the unloaded prepend region
+                    // paging library requires a stable number of items in order to keep up with refreshes in the middle of the list
+                    // so we add here placeholders for all headers that fall in the unloaded prepend region
                     if (lastHeader == null) {
                         (headerData as? HeaderData)?.groups?.count {
-                            if (headerData.account.sortDirection == SortDirection.DESC)
-                                it.key > headerId else it.key < headerId
+                            if (headerData.account.sortDirection == SortDirection.DESC) {
+                                it.key > headerId
+                            } else {
+                                it.key < headerId
+                            }
                         }?.let { placeholderCount ->
                             repeat(placeholderCount) {
                                 stickyHeader(key = "placeholder_header_$it") {}
@@ -369,17 +396,23 @@ fun TransactionList(
                             key = "header_$headerId",
                             contentType = STICKY_HEADER_CONTENT_TYPE
                         ) {
-
                             when (headerData) {
                                 is HeaderData -> {
                                     val headerRow = headerData.groups[headerId]
                                     if (headerRow != null) {
                                         val budget = budgetData.value?.let { data ->
                                             val amount =
-                                                (data.data.find { it.headerId == headerId && it.amount != null }
-                                                    ?: data.data.lastOrNull {
-                                                        !it.oneTime && it.headerId < headerId && it.amount != null
-                                                    })?.amount ?: 0L
+                                                (
+                                                    data.data.find {
+                                                        it.headerId == headerId &&
+                                                            it.amount != null
+                                                    }
+                                                        ?: data.data.lastOrNull {
+                                                            !it.oneTime &&
+                                                                it.headerId < headerId &&
+                                                                it.amount != null
+                                                        }
+                                                    )?.amount ?: 0L
                                             val rollOverPrevious =
                                                 data.data.find { it.headerId == headerId }
                                                     ?.rollOverPrevious
@@ -401,12 +434,16 @@ fun TransactionList(
                                             showSumDetails = headersWithSumDetails.getValue(
                                                 headerId
                                             ),
-                                            showOnlyDelta = !headerData.account.isSingCurrency || headerData.isFiltered,
+                                            showOnlyDelta =
+                                                !headerData.account.isSingCurrency ||
+                                                    headerData.isFiltered,
                                             onHeaderSize = if (headerCorrection.value == null) {
                                                 {
                                                     headerCorrection.value = -it
                                                 }
-                                            } else null,
+                                            } else {
+                                                null
+                                            },
                                             onHeaderEvent = onHeaderEvent
                                         ) {
                                             headersWithSumDetails[headerId] = it
@@ -435,13 +472,17 @@ fun TransactionList(
 
                     val futureCriterionDate = when (futureCriterion) {
                         FutureCriterion.Current -> ZonedDateTime.now(ZoneId.systemDefault())
+
                         FutureCriterion.EndOfDay -> LocalDate.now().plusDays(1).atStartOfDay()
                             .atZone(ZoneId.systemDefault())
                     }
 
                     item(key = "trans_${item.id}") {
-                        val nextItem = if (index + 1 < lazyPagingItems.itemCount)
-                            lazyPagingItems.peek(index + 1) else null
+                        val nextItem = if (index + 1 < lazyPagingItems.itemCount) {
+                            lazyPagingItems.peek(index + 1)
+                        } else {
+                            null
+                        }
                         val isLastInGroup =
                             nextItem == null || nextItem.headerId != headerId
                         if (isExpanded) {
@@ -450,7 +491,9 @@ fun TransactionList(
                                     mutableStateOf(splitInfoCache[transaction.id])
                                 }
 
-                                if (transaction.isSplit && !splitInfoCache.containsKey(transaction.id)) {
+                                if (transaction.isSplit &&
+                                    !splitInfoCache.containsKey(transaction.id)
+                                ) {
                                     LaunchedEffect(Unit) {
                                         scope.launch {
                                             resolvedExtraInfoState.value =
@@ -460,11 +503,45 @@ fun TransactionList(
                                         }
                                     }
                                 }
+
+                                val isHighlighted = transaction.id == highlightedTransactionId
+                                val highlightAlpha =
+                                    remember(highlightedTransactionId) { Animatable(0f) }
+
+                                if (isHighlighted) {
+                                    LaunchedEffect(highlightedTransactionId) {
+                                        // Pulse 1: rise to 0.85, dip to 0.25
+                                        highlightAlpha.animateTo(0.85f, animationSpec = tween(300))
+                                        highlightAlpha.animateTo(0.25f, animationSpec = tween(300))
+                                        // Pulse 2: rise to 0.85
+                                        highlightAlpha.animateTo(0.85f, animationSpec = tween(300))
+                                        // Fade out to 0
+                                        highlightAlpha.animateTo(0f, animationSpec = tween(500))
+                                        onClearHighlight?.invoke()
+                                    }
+                                }
+
+                                val highlightColor = if (highlightAlpha.value > 0f) {
+                                    MaterialTheme.colorScheme.primaryContainer.copy(
+                                        alpha = highlightAlpha.value
+                                    )
+                                } else {
+                                    Color.Transparent
+                                }
+
                                 renderer.Render(
                                     transaction = transaction,
                                     modifier = Modifier
+                                        .animateItem(
+                                            fadeInSpec = tween(durationMillis = 500),
+                                            fadeOutSpec = tween(durationMillis = 500),
+                                            placementSpec = null
+                                        )
                                         .conditional(transaction.date >= futureCriterionDate) {
                                             background(futureBackgroundColor)
+                                        }
+                                        .conditional(highlightColor != Color.Transparent) {
+                                            background(highlightColor)
                                         }
                                         .semantics {
                                             collectionItemInfo = CollectionItemInfo(
@@ -498,7 +575,7 @@ fun TransactionList(
                                 }
                             }
                         } else if (isFirstInGroup || isLastInGroup) {
-                            //touch the first and last item in group to trigger next page load
+                            // touch the first and last item in group to trigger next page load
                             log("item: $index (first:$isFirstInGroup/last:$isLastInGroup in group)")
                             lazyPagingItems[index]
                         }
@@ -523,14 +600,14 @@ fun TransactionList(
                         stringResource(id = R.string.pref_scroll_to_current_date_title),
                         stringResource(id = R.string.loading),
                         "(${scrollToCurrentDateStartIndex.value?.index})"
-                    ).joinToString("\n"), textAlign = TextAlign.Center
+                    ).joinToString("\n"),
+                    textAlign = TextAlign.Center
                 )
             }
         }
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun HeaderData(
     displayTitle: String,
@@ -538,7 +615,7 @@ fun HeaderData(
     showSumDetails: Boolean,
     showOnlyDelta: Boolean,
     updateShowSumDetails: (Boolean) -> Unit,
-    alignStart: Boolean = false,
+    alignStart: Boolean = false
 ) {
     val amountFormatter = LocalCurrencyFormatter.current
 
@@ -548,15 +625,16 @@ fun HeaderData(
     ) {
         Text(
             text = displayTitle,
-            style = MaterialTheme.typography.titleMedium,
+            style = MaterialTheme.typography.titleMedium
         )
         val delta = " " +
-                (if (headerRow.delta.amountMinor >= 0) "+" else "\u2212") + " " + amountFormatter.formatMoney(
-            Money(
-                headerRow.delta.currencyUnit,
-                headerRow.delta.amountMinor.absoluteValue
+            (if (headerRow.delta.amountMinor >= 0) "+" else "\u2212") + " " +
+            amountFormatter.formatMoney(
+                Money(
+                    headerRow.delta.currencyUnit,
+                    headerRow.delta.amountMinor.absoluteValue
+                )
             )
-        )
         FlowRow(
             modifier = Modifier
                 .testTag(TEST_TAG_GROUP_SUMMARY)
@@ -599,7 +677,6 @@ fun HeaderData(
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun HeaderRenderer(
     account: PageAccount,
@@ -614,9 +691,8 @@ fun HeaderRenderer(
     showOnlyDelta: Boolean,
     onHeaderSize: ((Int) -> Unit)? = null,
     onHeaderEvent: HeaderEventHandler? = null,
-    updateShowSumDetails: (Boolean) -> Unit = {},
+    updateShowSumDetails: (Boolean) -> Unit = {}
 ) {
-
     val showMenu = remember { mutableStateOf(false) }
 
     Surface(
@@ -707,9 +783,11 @@ fun HeaderRenderer(
             }
             HorizontalDivider(
                 thickness = if (isExpanded) 1.dp else 2.dp,
-                color = if (isExpanded)
+                color = if (isExpanded) {
                     MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)
-                else MaterialTheme.colorScheme.primary
+                } else {
+                    MaterialTheme.colorScheme.primary
+                }
             )
         }
     }
@@ -736,7 +814,7 @@ private fun transactionMenu(
     context: Context,
     currencyFormatter: ICurrencyFormatter,
     transaction: Transaction2,
-    onEvent: TransactionEventHandler,
+    onEvent: TransactionEventHandler
 ) = buildList {
     add(
         MenuEntry(
@@ -745,7 +823,8 @@ private fun transactionMenu(
             icon = Icons.Filled.Loupe
         ) {
             onEvent(TransactionEvent.ShowDetails, transaction)
-        })
+        }
+    )
     if (modificationAllowed) {
         if (transaction.isArchive) {
             add(
@@ -755,10 +834,13 @@ private fun transactionMenu(
                     icon = Icons.Filled.Unarchive
                 ) {
                     onEvent(TransactionEvent.UnArchive, transaction)
-                })
-            add(delete("DELETE_ARCHIVE") {
-                onEvent(TransactionEvent.Delete, transaction)
-            })
+                }
+            )
+            add(
+                delete("DELETE_ARCHIVE") {
+                    onEvent(TransactionEvent.Delete, transaction)
+                }
+            )
         } else {
             if (!transaction.isTrade) {
                 add(
@@ -786,18 +868,25 @@ private fun transactionMenu(
                         icon = Icons.Filled.RestoreFromTrash
                     ) {
                         onEvent(TransactionEvent.UnDelete, transaction)
-                    })
+                    }
+                )
             } else {
-                add(edit("EDIT_TRANSACTION") {
-                    onEvent(TransactionEvent.Edit, transaction)
-                })
+                add(
+                    edit("EDIT_TRANSACTION") {
+                        onEvent(TransactionEvent.Edit, transaction)
+                    }
+                )
             }
-            add(delete("DELETE_TRANSACTION") {
-                onEvent(TransactionEvent.Delete, transaction)
-            })
-            add(select("SELECT_TRANSACTION") {
-                onEvent(TransactionEvent.Select, transaction)
-            })
+            add(
+                delete("DELETE_TRANSACTION") {
+                    onEvent(TransactionEvent.Delete, transaction)
+                }
+            )
+            add(
+                select("SELECT_TRANSACTION") {
+                    onEvent(TransactionEvent.Select, transaction)
+                }
+            )
             when {
                 transaction.isSplit && !transaction.isPortfolio -> {
                     add(
@@ -807,7 +896,8 @@ private fun transactionMenu(
                             icon = Icons.AutoMirrored.Filled.CallSplit
                         ) {
                             onEvent(TransactionEvent.Ungroup, transaction)
-                        })
+                        }
+                    )
                 }
 
                 transaction.isTransfer -> {
@@ -818,7 +908,8 @@ private fun transactionMenu(
                             icon = Icons.Filled.LinkOff
                         ) {
                             onEvent(TransactionEvent.Unlink, transaction)
-                        })
+                        }
+                    )
                 }
 
                 else -> {
@@ -830,7 +921,8 @@ private fun transactionMenu(
                                 icon = Icons.Filled.Link
                             ) {
                                 onEvent(TransactionEvent.TransformToTransfer, transaction)
-                            })
+                            }
+                        )
                     }
                 }
             }
@@ -851,10 +943,13 @@ private fun transactionMenu(
                                     command = "FILTER_FOR_CATEGORY"
                                 ) {
                                     onEvent(TransactionEvent.AddFilterCategory, transaction)
-                                })
+                                }
+                            )
                         } else {
                             report(
-                                IllegalStateException("Category path is null for ${transaction.id} / ${transaction.catId}")
+                                IllegalStateException(
+                                    "Category path is null for ${transaction.id} / ${transaction.catId}"
+                                )
                             )
                         }
                     }
@@ -929,7 +1024,6 @@ private fun transactionMenu(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Preview(locale = "ar")
 @Composable
 private fun RowRTL() {
@@ -959,7 +1053,7 @@ private fun Header() {
             id = 1,
             currencyUnit = CurrencyUnit.DebugInstance,
             openingBalance = 1234,
-            label = "ar",
+            label = "ar"
         ),
         headerId = 2022001,
         headerRow = headerRow,

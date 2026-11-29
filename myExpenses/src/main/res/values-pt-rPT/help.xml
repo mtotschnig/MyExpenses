@@ -207,7 +207,7 @@
     <string name="menu_type_filter_help_text">Quando esta opção está ativada, pode optar por mostrar apenas categorias de despesas, receitas ou transferências.</string>
     <string name="menu_aggregate_neutral_categories_help_text">As transações associadas a categorias de receita são sempre contabilizadas como receita, e as de despesa como despesa. Esta opção permite configurar como são contabilizadas as transações de categorias neutras: por predefinição, se forem positivas representam uma receita, se forem negativas uma despesa. Mas se esta opção estiver ativada, serão sempre incluídas nos somatórios de receitas e despesas.</string>
     <string name="cab_MyExpenses_filter_help_text">Procurar transações com as mesmas propriedades.</string>
-    <string name="menu_archive_help_text">Após selecionar um intervalo de datas, todas as transações deste período serão resumidas numa transação de arquivo. Isto limpará a lista de transações, mas as transações no arquivo ainda podem ser inspecionadas e, se necessário, descompactadas novamente.</string>
+    <string name="menu_archive_help_text">Após selecionar um intervalo de datas, todas as transações deste período serão agrupadas num único item de arquivo de resumo na sua lista de transações. Toque no item de arquivo para inspecionar as transações contidas, ou use o seu menu para o descompactar ou eliminar.</string>
     <string name="fab_create_portfolio_help_text">Criar um portfólio para acompanhar investimentos, ações ou outros ativos não monetários. A versão gratuita está limitada a um portfólio.</string>
     <string name="fab_expense_help_text">Criar uma nova transação de despesa.</string>
     <string name="fab_income_help_text">Criar uma nova transação de receita.</string>

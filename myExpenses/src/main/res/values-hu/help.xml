@@ -207,7 +207,7 @@
     <string name="menu_type_filter_help_text">Ha ez az opció aktiválva van, kiválaszthatja, hogy csak kiadási, bevételezési vagy átutalási kategóriák jelenjenek meg.</string>
     <string name="menu_aggregate_neutral_categories_help_text">A bevételi kategóriákhoz rendelt tranzakciók mindig bevételként, a kiadási kategóriákhoz rendeltek mindig kiadásként számítanak. Ez az opció lehetővé teszi a semleges kategóriákhoz rendelt tranzakciók beszámításának beállítását.</string>
     <string name="cab_MyExpenses_filter_help_text">Azonos tulajdonságokkal rendelkező tranzakciók keresése.</string>
-    <string name="menu_archive_help_text">A dátumtartomány kiválasztása után az adott időszak összes tranzakciója egyetlen archiválási tranzakcióba kerül összefoglalásra. Ez kitisztítja a tranzakciólistát, de az archívumban lévő tranzakciók továbbra is megtekinthetők.</string>
+    <string name="menu_archive_help_text">A dátumtartomány kiválasztása után az adott időszak összes tranzakciója egyetlen összegző archív tétellé vonódik össze a tranzakciólistában. Koppintson az archív tételre a benne lévő tranzakciók megtekintéséhez, vagy használja a menüjét a kibontáshoz vagy törléshez.</string>
     <string name="fab_create_portfolio_help_text">Hozzon létre egy portfóliót a befektetések, részvények vagy más nem készpénzes eszközök nyomon követéséhez. Az ingyenes verzió egy portfólióra van korlátozva.</string>
     <string name="fab_expense_help_text">Hozzon létre egy új kiadási tranzakciót.</string>
     <string name="fab_income_help_text">Hozzon létre egy új bevételezési tranzakciót.</string>

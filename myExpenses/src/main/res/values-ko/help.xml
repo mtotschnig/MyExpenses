@@ -207,7 +207,7 @@
     <string name="menu_type_filter_help_text">이 옵션이 활성화되면 지출, 수입 또는 이체 카테고리만 표시하도록 선택할 수 있습니다.</string>
     <string name="menu_aggregate_neutral_categories_help_text">수입 카테고리에 매핑된 거래는 항상 수입으로 계산되고 지출 카테고리에 매핑된 거래는 항상 지출로 계산됩니다. 이 옵션을 사용하면 중립 카테고리에 매핑된 거래가 계산되는 방식을 구성할 수 있습니다. 기본적으로 양수이면 수입을 나타내고 음수이면 지출을 나타냅니다. 그러나 이 옵션이 활성화되면 수입과 지출 합계에 모두 포함됩니다.</string>
     <string name="cab_MyExpenses_filter_help_text">동일한 속성을 가진 거래를 검색합니다.</string>
-    <string name="menu_archive_help_text">날짜 범위를 선택하면 이 기간 동안의 모든 거래가 요약 보관 거래로 합쳐집니다. 이렇게 하면 거래 목록이 정리되지만 보관함의 거래는 여전히 확인하고 필요한 경우 다시 풀 수 있습니다.</string>
+    <string name="menu_archive_help_text">날짜 범위를 선택하면 이 기간 동안의 모든 거래가 거래 목록의 단일 요약 보관 항목으로 합쳐집니다. 보관 항목을 탭하여 포함된 거래를 확인하거나 메뉴를 사용하여 압축을 풀거나 삭제하세요.</string>
     <string name="fab_create_portfolio_help_text">투자, 주식 또는 기타 비현금 자산을 추적하기 위해 포트폴리오를 생성합니다. 무료 버전은 포트폴리오 1개로 제한됩니다.</string>
     <string name="fab_expense_help_text">새 지출 거래를 생성합니다.</string>
     <string name="fab_income_help_text">새 수입 거래를 생성합니다.</string>

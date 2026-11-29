@@ -202,7 +202,7 @@
     <string name="help_WebUI_info_4">Når transaktioner for den valgte konto vises, bruger webbrugergrænsefladen de samme filtre, som du har indstillet med appen på Android-enheden.</string>
     <string name="debt_help_overflow">For hver gæld kan du bruge menuen i øverste højre hjørne til at redigere, lukke, slette eller dele den. Udenlandske valutagæld kan eventuelt vises med tilsvarende beløb i hjemmevalutaen.</string>
     <string name="cab_MyExpenses_filter_help_text">Søg efter transaktioner med samme egenskaber.</string>
-    <string name="menu_archive_help_text">Når du har valgt et datointerval, samles alle transaktioner for denne periode i en overordnet arkivtransaktion. Dette rydder op i transaktionslisten, men transaktionerne i arkivet kan stadig inspiceres og om nødvendigt pakkes ud igen.</string>
+    <string name="menu_archive_help_text">Når du har valgt et datointerval, samles alle transaktioner for denne periode i ét enkelt arkivelement i din transaktionsliste. Tryk på arkivelementet for at se de indeholdte transaktioner, eller brug dets menu til at pakke ud eller slette det.</string>
     <string name="menu_ManageBudgets_grouping_help_text">Budgetlisten kan grupperes enten efter konto eller budgettype.</string>
     <string name="cab_PriceHistory_add_help_text">Indtast manuelt kursen for den givne dato. Brugerangivne kurser har prioritet over hentede kurser.</string>
     <string name="dynamic_exchange_rate_help_text_1">Hvis en udenlandsk valuta-konto bruger dynamiske valutakurser, kan du angive et specifikt modværdibeløb for hver transaktion.</string>

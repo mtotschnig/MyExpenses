@@ -940,13 +940,13 @@ open class MyExpensesV2ViewModel(
                         repository,
                         account,
                         filterPersistence.getValue(account.id).whereFilter,
-                        pageSize,
+                        PAGE_SIZE,
                         viewModelScope
                     )
                 }
             val flow = Pager(
                 config = PagingConfig(
-                    pageSize = pageSize,
+                    pageSize = PAGE_SIZE,
                     enablePlaceholders = true
                 ),
                 pagingSourceFactory = factory

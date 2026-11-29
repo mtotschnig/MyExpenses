@@ -202,7 +202,7 @@
     <string name="help_ManageTags_context_menu_info">Tippen Sie auf das Symbol &lt;img src=more&gt;, um ein Schlagwort zu bearbeiten, ihm eine Farbe zuzuweisen oder es zu löschen.</string>
     <string name="cab_ManageCategories_merge_help_text">Kategorien des gleichen Typs können zusammengeführt werden.</string>
     <string name="cab_MyExpenses_filter_help_text">Suche nach Transaktionen mit gleichen Eigenschaften.</string>
-    <string name="menu_archive_help_text">Nach Auswahl eines Datumsbereichs werden alle Buchungen für diesen Zeitraum in einer Archiv-Buchung zusammengefasst. Dadurch wird die Buchungsliste übersichtlicher, die Buchungen im Archiv können aber weiterhin eingesehen und bei Bedarf wieder entpackt werden.</string>
+    <string name="menu_archive_help_text">Nach Auswahl eines Datumsbereichs werden alle Buchungen für diesen Zeitraum in einem einzigen Archiv-Eintrag in Ihrer Buchungsliste zusammengefasst. Tippen Sie auf den Archiv-Eintrag, um die enthaltenen Buchungen einzusehen, oder nutzen Sie dessen Menü, um ihn zu entpacken oder zu löschen.</string>
     <string name="menu_ManageBudgets_grouping_help_text">Die Liste der Budgets kann entweder nach Konto oder nach Art des Budgets gruppiert werden.</string>
     <string name="cab_PriceHistory_add_help_text">Geben Sie den Preis für das angegebene Datum manuell ein. Der vom Benutzer angegebene Preis hat Vorrang vor heruntergeladenen Preisen.</string>
     <string name="dynamic_exchange_rate_help_text_2">Der aktuelle Wert eines Fremdwährungskontos mit dynamischen Wechselkursen wird auf Basis des aktuellsten Umrechnungskurses berechnet.</string>
