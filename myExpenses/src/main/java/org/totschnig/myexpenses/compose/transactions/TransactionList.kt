@@ -256,12 +256,19 @@ fun TransactionList(
         LaunchedEffect(
             highlightedTransactionId,
             lazyPagingItems.itemCount,
-            lazyPagingItems.loadState
+            lazyPagingItems.loadState,
+            collapsedIds
         ) {
+            val collapsedGroups = collapsedIds ?: return@LaunchedEffect
             val snapshot = lazyPagingItems.itemSnapshotList
             val index = snapshot.indexOfFirst { it?.id == highlightedTransactionId }
             if (index >= 0) {
-                listState.animateScrollToItem(index)
+                val groupId = snapshot[index]?.headerId?.toString()
+                if (groupId != null && groupId in collapsedGroups) {
+                    expansionHandler?.toggle(groupId)
+                } else {
+                    listState.animateScrollToItem(index)
+                }
             }
         }
     }
