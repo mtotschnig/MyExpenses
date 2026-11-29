@@ -60,6 +60,28 @@ class LicenceHandlerTest {
         assertThat(licenceHandler.isUpgradeable).isEqualTo(expected)
     }
 
+    @Test
+    @Parameters(
+        "de, true",
+        "ch, true",
+        "gb, true",
+        "GB, true",
+        "us, false"
+    )
+    fun getPaymentOptionsForCountry(country: String, includesInvoice: Boolean) {
+        val options = licenceHandler.getPaymentOptions(Package.Contrib, country)
+        if (includesInvoice) {
+            assertThat(options).containsExactly(
+                org.totschnig.myexpenses.R.string.donate_button_paypal,
+                org.totschnig.myexpenses.R.string.donate_button_invoice
+            ).inOrder()
+        } else {
+            assertThat(options).containsExactly(
+                org.totschnig.myexpenses.R.string.donate_button_paypal
+            )
+        }
+    }
+
     private fun parse(licenceStatus: String?) = licenceStatus
         .takeIf { it != "null" }
         ?.let { LicenceStatus.valueOf(it) }

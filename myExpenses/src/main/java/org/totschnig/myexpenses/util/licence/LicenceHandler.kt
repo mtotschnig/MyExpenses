@@ -43,8 +43,8 @@ import org.totschnig.myexpenses.model.CurrencyUnit
 import org.totschnig.myexpenses.preference.PrefHandler
 import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.sync.GenericAccountService
-import org.totschnig.myexpenses.util.EU_COUNTRIES
 import org.totschnig.myexpenses.util.ICurrencyFormatter
+import org.totschnig.myexpenses.util.SEPA_COUNTRIES
 import org.totschnig.myexpenses.util.ShortcutHelper
 import org.totschnig.myexpenses.util.Utils
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
@@ -326,7 +326,9 @@ open class LicenceHandler(
 
     fun getPaymentOptions(aPackage: Package, userCountry: String) = listOfNotNull(
         R.string.donate_button_paypal,
-        if (aPackage.defaultPrice >= 500 && EU_COUNTRIES.contains(userCountry)) {
+        if (aPackage.defaultPrice >= 500 &&
+            SEPA_COUNTRIES.contains(userCountry.lowercase(Locale.ROOT))
+        ) {
             R.string.donate_button_invoice
         } else {
             null
