@@ -315,6 +315,16 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> :
                 putAll(bundle)
             }
         }
+
+        supportFragmentManager.setFragmentResultListener(
+            ArchiveDialogFragment.ARCHIVE_REQUEST,
+            this
+        ) { _, bundle ->
+            val archiveId = bundle.getLong(KEY_ROWID)
+            if (archiveId > 0) {
+                viewModel.setHighlightedTransaction(archiveId)
+            }
+        }
     }
 
     fun startExport(args: Bundle) {
@@ -1235,34 +1245,38 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> :
 
         R.id.DISTRIBUTION_COMMAND -> sumInfo.value.mappedCategories
 
-        else -> if ((this as? FullAccount)?.isPortfolio == true) {
-            when (itemId) {
-                R.id.IMPORT_TRADES_COMMAND, R.id.TUNE_COMMAND -> true
-                else -> false
-            }
-        } else {
-            val isReal = this is FullAccount && !isAggregate
-            when (itemId) {
-                R.id.SYNC_COMMAND -> (this as? FullAccount)?.syncAccountName != null
+        else -> {
+            val fullAccount = this as? FullAccount
+            if (fullAccount?.isPortfolio == true) {
+                when (itemId) {
+                    R.id.IMPORT_TRADES_COMMAND, R.id.TUNE_COMMAND -> true
+                    else -> false
+                }
+            } else {
+                val isReal = this is FullAccount && !isAggregate
+                when (itemId) {
+                    R.id.SYNC_COMMAND -> fullAccount?.syncAccountName != null
 
-                R.id.HISTORY_COMMAND, R.id.RESET_COMMAND, R.id.PRINT_COMMAND -> hasItems
+                    R.id.HISTORY_COMMAND, R.id.RESET_COMMAND, R.id.PRINT_COMMAND -> hasItems
 
-                R.id.DISTRIBUTION_COMMAND -> sumInfo.value.mappedCategories
+                    R.id.DISTRIBUTION_COMMAND -> sumInfo.value.mappedCategories
 
-                R.id.BALANCE_COMMAND -> isReal && type.supportsReconciliation && !sealed
+                    R.id.BALANCE_COMMAND -> isReal && type.supportsReconciliation && !sealed
 
-                R.id.FINTS_SYNC_COMMAND -> (this as? FullAccount)?.bankId != null
+                    R.id.FINTS_SYNC_COMMAND -> fullAccount?.bankId != null
 
-                R.id.ARCHIVE_COMMAND -> isReal && !sealed && hasItems
+                    R.id.ARCHIVE_COMMAND -> isReal && !sealed && hasItems
 
-                R.id.SEARCH_COMMAND -> hasItems
+                    R.id.SEARCH_COMMAND -> hasItems
 
-                R.id.SHOW_STATUS_HANDLE_COMMAND -> (this as? FullAccount)?.reconciliationAvailable ==
-                    true
+                    R.id.SHOW_STATUS_HANDLE_COMMAND ->
+                        fullAccount?.reconciliationAvailable ==
+                            true
 
-                R.id.IMPORT_TRADES_COMMAND -> false
+                    R.id.IMPORT_TRADES_COMMAND -> false
 
-                else -> true
+                    else -> true
+                }
             }
         }
     }
@@ -1802,7 +1816,10 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> :
                         },
                         windowInsets = transactionListWindowInsets,
                         modificationsAllowed = modificationAllowed,
-                        accountCount = accountCount
+                        accountCount = accountCount,
+                        highlightedTransactionId = viewModel.highlightedTransactionId
+                            .collectAsState().value.takeIf { isCurrentPage },
+                        onClearHighlight = { viewModel.clearHighlightedTransaction() }
                     )
                 }
         }
@@ -1837,8 +1854,8 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> :
 
     fun Throwable.processDataLoadingFailure() = when (this) {
         is SQLiteDowngradeFailedException ->
-            "Database cannot be downgraded from a newer version. Please either uninstall MyExpenses, before reinstalling, or upgrade to a new version." to
-                true
+            "Database cannot be downgraded from a newer version. Please either uninstall " +
+                "MyExpenses, before reinstalling, or upgrade to a new version." to true
 
         is SQLiteUpgradeFailedException ->
             "Database upgrade failed. Please contact ${

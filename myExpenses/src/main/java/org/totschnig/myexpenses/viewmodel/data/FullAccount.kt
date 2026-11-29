@@ -7,6 +7,9 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
 import androidx.core.content.res.ResourcesCompat
 import arrow.core.Tuple4
+import java.time.LocalDate
+import kotlin.math.roundToLong
+import kotlin.math.sign
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.compose.accounts.SIGMA
 import org.totschnig.myexpenses.model.AccountFlag
@@ -78,9 +81,6 @@ import org.totschnig.myexpenses.provider.getLongIfExists
 import org.totschnig.myexpenses.provider.getLongOrNull
 import org.totschnig.myexpenses.provider.getString
 import org.totschnig.myexpenses.provider.getStringOrNull
-import java.time.LocalDate
-import kotlin.math.roundToLong
-import kotlin.math.sign
 
 sealed class BaseAccount : DataBaseAccount() {
     abstract val currencyUnit: CurrencyUnit
@@ -130,7 +130,7 @@ data class AggregateAccount(
     val parentId: Long? = null,
     val isPortfolio: Boolean = false,
     override val accountGrouping: AccountGrouping<*>,
-    override val balanceType: BalanceType = BalanceType.CURRENT,
+    override val balanceType: BalanceType = BalanceType.CURRENT
 ) : BaseAccount() {
     override val id: Long = 0
     override val currency: String = currencyUnit.code
@@ -170,13 +170,13 @@ data class BalanceData(
     val assets: List<BalanceSection>,
     val totalAssets: Long,
     val liabilities: List<BalanceSection>,
-    val totalLiabilities: Long,
+    val totalLiabilities: Long
 )
 
 data class BalanceSection(
     val type: AccountType,
     val total: Long,
-    val accounts: List<FullAccount>,
+    val accounts: List<FullAccount>
 )
 
 @Stable
@@ -223,7 +223,7 @@ data class FullAccount(
     val children: List<FullAccount> = emptyList(),
     override val isSingleCurrency: Boolean = true,
     val childrenValuation: Long = 0,
-    val equivalentChildrenValuation: Long = childrenValuation,
+    val equivalentChildrenValuation: Long = childrenValuation
 ) : BaseAccount(), AccountWithGroupingKey {
 
     override val accountGrouping: AccountGrouping<*>? = null
@@ -274,9 +274,11 @@ data class FullAccount(
     val progress: Pair<Int, Float>?
         get() = criterion?.let {
             it.sign to
-                    if (it > 0 == currentBalance > 0) {
-                        (currentBalance * 100F / it)
-                    } else 0f
+                if (it > 0 == currentBalance > 0) {
+                    (currentBalance * 100F / it)
+                } else {
+                    0f
+                }
         }
 
     val visible: Boolean
@@ -289,7 +291,7 @@ data class FullAccount(
     companion object {
 
         fun Cursor.fromCursor(
-            currencyContext: CurrencyContext,
+            currencyContext: CurrencyContext
         ): FullAccount {
             val sortBy = getString(KEY_SORT_BY)
                 .takeIf { it == KEY_DATE || it == KEY_AMOUNT }
@@ -310,10 +312,14 @@ data class FullAccount(
                 sumIncome = getLong(KEY_SUM_INCOME),
                 sumExpense = getLong(KEY_SUM_EXPENSES),
                 sumTransfer = getLong(KEY_SUM_TRANSFERS),
-                grouping = if (sortBy == KEY_DATE) getEnum(
-                    KEY_GROUPING,
+                grouping = if (sortBy == KEY_DATE) {
+                    getEnum(
+                        KEY_GROUPING,
+                        Grouping.NONE
+                    )
+                } else {
                     Grouping.NONE
-                ) else Grouping.NONE,
+                },
                 sortBy = sortBy,
                 sortDirection = getEnum(KEY_SORT_DIRECTION, SortDirection.DESC),
                 syncAccountName = getStringOrNull(KEY_SYNC_ACCOUNT_NAME),
@@ -326,7 +332,9 @@ data class FullAccount(
                 excludeFromTotals = getBoolean(KEY_EXCLUDE_FROM_TOTALS),
                 lastUsed = getLong(KEY_LAST_USED),
                 bankId = getLongOrNull(KEY_BANK_ID),
-                equivalentCurrentBalance = getDoubleIfExists(KEY_EQUIVALENT_CURRENT_BALANCE)?.roundToLong() ?: 0L, //v1
+                equivalentCurrentBalance =
+                    getDoubleIfExists(KEY_EQUIVALENT_CURRENT_BALANCE)?.roundToLong()
+                        ?: 0L, // v1
                 equivalentOpeningBalance = getDouble(KEY_EQUIVALENT_OPENING_BALANCE).roundToLong(),
                 equivalentSumIncome = getLong(KEY_EQUIVALENT_INCOME),
                 equivalentSumExpense = getLong(KEY_EQUIVALENT_EXPENSES),
@@ -336,7 +344,16 @@ data class FullAccount(
                     getLocalDate(KEY_LATEST_EXCHANGE_RATE_DATE) to it
                 },
                 dynamic = getBoolean(KEY_DYNAMIC),
-                balanceType = if (portfolioRole == PORTFOLIO_CONTAINER) BalanceType.VALUATION else getEnumIfExists(KEY_BALANCE_TYPE, BalanceType.CURRENT),
+                balanceType = if (portfolioRole ==
+                    PORTFOLIO_CONTAINER
+                ) {
+                    BalanceType.VALUATION
+                } else {
+                    getEnumIfExists(
+                        KEY_BALANCE_TYPE,
+                        BalanceType.CURRENT
+                    )
+                },
                 parentId = getLongIfExists(KEY_PARENTID),
                 isVisible = getBooleanIfExists(KEY_VISIBLE) ?: true,
                 portfolioRole = portfolioRole,
@@ -362,7 +379,6 @@ data class FullAccount(
                 )
             }
 
-
         fun List<FullAccount>.nest(): List<FullAccount> {
             val accountMap = associateBy { it.id }
             val roots = mutableListOf<FullAccount>()
@@ -381,29 +397,34 @@ data class FullAccount(
                 root.copy(children = childrenMap[root.id] ?: emptyList())
             }
         }
-
     }
 
     fun enrich(
-        priceMap: Map<Pair<String, String>, Pair<LocalDate, Double>>,
-        homeCurrency: CurrencyUnit,
+        priceMap: Map<CurrencyPair, DatedPrice>,
+        homeCurrency: CurrencyUnit
     ): FullAccount {
         val enrichedChildren = children.map { it.enrich(priceMap, currencyUnit) }
 
         val latestExchangeRate = when {
             currencyUnit == homeCurrency -> LocalDate.now() to 1.0
 
-            dynamic -> priceMap[currencyUnit.code to homeCurrency.code]
+            dynamic -> priceMap[CurrencyPair(currencyUnit.code, homeCurrency.code)]?.let {
+                it.date to it.value
+            }
+
             else -> null
         } ?: (LocalDate.now() to (initialExchangeRate ?: 1.0))
 
         val childrenValuation = if (isPortfolio) {
             enrichedChildren.sumOf { child ->
-               child.equivalentCurrentBalance
+                child.equivalentCurrentBalance
             }
-        } else 0L
+        } else {
+            0L
+        }
 
-        val equivalentChildrenValuation = (childrenValuation * latestExchangeRate.second).roundToLong()
+        val equivalentChildrenValuation =
+            (childrenValuation * latestExchangeRate.second).roundToLong()
 
         // 4. Update the account instance with calculated valuations and equivalents
         return this.copy(
@@ -431,10 +452,10 @@ data class PageAccount(
     val label: String,
     val parentId: Long? = null,
     val isPortfolio: Boolean = false,
-    //not null for aggregate accounts
+    // not null for aggregate accounts
     override val accountGrouping: AccountGrouping<*>? = null,
     val color: Int = -1,
-    val isSingCurrency: Boolean = true,
+    val isSingCurrency: Boolean = true
 ) : DataBaseAccount(), AccountWithGroupingKey {
     override val currency: String = currencyUnit.code
 
@@ -442,8 +463,11 @@ data class PageAccount(
     override val typeId = type.id
 
     val stableId: Any
-        get() = if (id != 0L) id
-        else accountGrouping to accountGrouping?.getGroupKey(this)
+        get() = if (id != 0L) {
+            id
+        } else {
+            accountGrouping to accountGrouping?.getGroupKey(this)
+        }
 
     val queryKey: Any
         get() = Tuple4(stableId, sortBy, sortDirection, grouping)

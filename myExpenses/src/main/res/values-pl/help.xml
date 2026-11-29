@@ -207,7 +207,7 @@
     <string name="menu_type_filter_help_text">Gdy ta opcja jest aktywna, można wybrać wyświetlanie tylko kategorii wydatków, przychodów lub przelewów.</string>
     <string name="menu_aggregate_neutral_categories_help_text">Transakcje zmapowane do kategorii przychodów są zawsze liczone jako przychody, a transakcje zmapowane do kategorii wydatków są zawsze liczone jako wydatki. Ta opcja pozwala skonfigurować sposób liczenia transakcji zmapowanych do kategorii neutralnych: Domyślnie, jeśli są dodatnie, stanowią przychód, jeśli są ujemne - wydatek. Ale jeśli ta opcja jest aktywna, są one zawsze uwzględniane zarówno w sumach przychodów, jak i wydatków.</string>
     <string name="cab_MyExpenses_filter_help_text">Wyszukaj transakcje o tych samych właściwościach.</string>
-    <string name="menu_archive_help_text">Po wybraniu zakresu dat wszystkie transakcje z tego okresu zostaną zarchiwizowane w jednej transakcji podsumowującej. Oczyszcza to listę transakcji, ale transakcje w archiwum można nadal przeglądać i w razie potrzeby rozpakować.</string>
+    <string name="menu_archive_help_text">Po wybraniu zakresu dat wszystkie transakcje z tego okresu zostaną zgrupowane w jeden podsumowujący wpis archiwum na liście transakcji. Stuknij wpis archiwum, aby przejrzeć zawarte w nim transakcje, lub użyj jego menu, aby go rozpakować lub usunąć.</string>
     <string name="fab_create_portfolio_help_text">Utwórz portfel do śledzenia inwestycji, akcji lub innych aktywów niegotówkowych. Bezpłatna wersja jest ograniczona do jednego portfela.</string>
     <string name="fab_expense_help_text">Utwórz nową transakcję wydatku.</string>
     <string name="fab_income_help_text">Utwórz nową transakcję przychodu.</string>

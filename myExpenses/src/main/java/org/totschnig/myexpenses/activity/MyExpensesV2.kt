@@ -35,6 +35,9 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.paging.compose.collectAsLazyPagingItems
+import java.math.RoundingMode
+import java.util.Optional
+import javax.inject.Inject
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.totschnig.myexpenses.R
@@ -75,14 +78,13 @@ import org.totschnig.myexpenses.viewmodel.data.BaseAccount
 import org.totschnig.myexpenses.viewmodel.data.FullAccount
 import org.totschnig.myexpenses.viewmodel.data.PageAccount
 import timber.log.Timber
-import java.math.RoundingMode
-import java.util.Optional
-import javax.inject.Inject
 
 enum class StartScreen {
-    LastVisited, Accounts, Transactions, BalanceSheet
+    LastVisited,
+    Accounts,
+    Transactions,
+    BalanceSheet
 }
-
 
 const val HELP_VARIANT_ACCOUNTS = "accounts"
 const val HELP_VARIANT_TRANSACTIONS = "transactions"
@@ -92,7 +94,8 @@ const val HELP_VARIANT_BALANCE_SHEET = "balanceSheet"
 /**
  * Help,
  */
-class MyExpensesV2 : BaseMyExpenses<MyExpensesV2ViewModel>(),
+class MyExpensesV2 :
+    BaseMyExpenses<MyExpensesV2ViewModel>(),
     SortUtilityDialogFragment.OnConfirmListener {
 
     @Inject
@@ -135,7 +138,6 @@ class MyExpensesV2 : BaseMyExpenses<MyExpensesV2ViewModel>(),
     }
 
     override fun onEditTransactionResult(isOk: Boolean) {
-
         if (isOk) {
             val adHandled = shouldShowAds && adHandler.onEditTransactionResult(this)
 
@@ -208,7 +210,6 @@ class MyExpensesV2 : BaseMyExpenses<MyExpensesV2ViewModel>(),
                                 Text(stringResource(R.string.button_label_close))
                             }
                         }
-
                     }
 
                     result == null || availableFilters == null -> {
@@ -226,7 +227,8 @@ class MyExpensesV2 : BaseMyExpenses<MyExpensesV2ViewModel>(),
                         LaunchedEffect(
                             viewModel.accountList.collectAsState().value.isNotEmpty(),
                             selectedAccountIdFromState,
-                            viewModel.activeFilter.collectAsState().value //reloading when filter changes, because aggregate accounts have same id (0)
+                            // reloading when filter changes, because aggregate accounts have same id (0)
+                            viewModel.activeFilter.collectAsState().value
                         ) {
                             with(currentAccount) {
                                 if (this != null) {
@@ -245,7 +247,9 @@ class MyExpensesV2 : BaseMyExpenses<MyExpensesV2ViewModel>(),
                         val portfolioToEdit =
                             portfolioToEditId?.let { id -> accounts.find { it.id == id } }
 
-                        val currencies by currencyViewModel.currencyUnits.collectAsState(emptyList())
+                        val currencies by currencyViewModel.currencyUnits.collectAsState(
+                            emptyList()
+                        )
                         val accountTypes by viewModel.accountTypes.collectAsState(emptyList())
                         val tradeToEdit by viewModel.tradeToEdit.collectAsStateWithLifecycle()
 
@@ -257,7 +261,9 @@ class MyExpensesV2 : BaseMyExpenses<MyExpensesV2ViewModel>(),
                                         viewModel.saveTrade(fullAccount, intent)
                                         if (stayOpen) {
                                             report(
-                                                IllegalStateException("did not expect stayOpen to be true when editing trade")
+                                                IllegalStateException(
+                                                    "did not expect stayOpen to be true when editing trade"
+                                                )
                                             )
                                         }
                                     },
@@ -275,8 +281,9 @@ class MyExpensesV2 : BaseMyExpenses<MyExpensesV2ViewModel>(),
                                     fundingAccounts = accounts
                                         .filter {
                                             !it.isPortfolio &&
-                                                    !it.sealed &&
-                                                    it.currencyUnit.code == fullAccount.currencyUnit.code
+                                                !it.sealed &&
+                                                it.currencyUnit.code ==
+                                                fullAccount.currencyUnit.code
                                         }
                                         .map {
                                             it.id to it.labelV2(this@MyExpensesV2)
@@ -286,8 +293,15 @@ class MyExpensesV2 : BaseMyExpenses<MyExpensesV2ViewModel>(),
                                         .map { it.id to it.labelV2(this@MyExpensesV2) },
                                     initialTrade = trade,
                                     canAddMultipleCostLegs = viewModel.canAddMultipleCostLegs,
-                                    onShowUpgrade = { contribFeatureRequested(ContribFeature.PORTFOLIO) },
-                                    onLookupMatchingTransactions = { accountId, total, date, isBuy ->
+                                    onShowUpgrade = {
+                                        contribFeatureRequested(ContribFeature.PORTFOLIO)
+                                    },
+                                    onLookupMatchingTransactions = {
+                                            accountId,
+                                            total,
+                                            date,
+                                            isBuy
+                                        ->
                                         viewModel.findMatchingTransactions(
                                             accountId,
                                             total,
@@ -307,7 +321,14 @@ class MyExpensesV2 : BaseMyExpenses<MyExpensesV2ViewModel>(),
                                     portfolioToEditId = null
                                 },
                                 onDeleteAsset = { confirmAccountDelete(it) },
-                                onConfirm = { label, currency, color, exchangeRate, dynamicExchangeRates, type ->
+                                onConfirm = {
+                                        label,
+                                        currency,
+                                        color,
+                                        exchangeRate,
+                                        dynamicExchangeRates,
+                                        type
+                                    ->
                                     if (portfolioToEditId != null) {
                                         viewModel.updatePortfolio(
                                             portfolioToEditId!!,
@@ -331,7 +352,10 @@ class MyExpensesV2 : BaseMyExpenses<MyExpensesV2ViewModel>(),
                                     showPortfolioSetup = false
                                     portfolioToEditId = null
                                 },
-                                availableCurrencies = currencies.filter { it.commodityType == CommodityType.FIAT },
+                                availableCurrencies = currencies.filter {
+                                    it.commodityType ==
+                                        CommodityType.FIAT
+                                },
                                 availableAccountTypes = accountTypes,
                                 homeCurrency = currencyContext.homeCurrencyUnit,
                                 initialPortfolio = portfolioToEdit
@@ -357,9 +381,10 @@ class MyExpensesV2 : BaseMyExpenses<MyExpensesV2ViewModel>(),
                             onAppEvent = object : AppEventHandler {
                                 override fun invoke(event: AppEvent) {
                                     when (event) {
-
                                         AppEvent.CreateAccount -> createAccount()
+
                                         AppEvent.CreatePortfolio -> showPortfolioSetup = true
+
                                         is AppEvent.CreateTransaction ->
                                             if (preCreateRowCheckForSealed()) {
                                                 when (event.action) {
@@ -370,7 +395,8 @@ class MyExpensesV2 : BaseMyExpenses<MyExpensesV2ViewModel>(),
                                                     else -> createRow(
                                                         event.action.type,
                                                         event.transferEnabled,
-                                                        event.action == Action.Income || event.action == Action.Deposit
+                                                        event.action == Action.Income ||
+                                                            event.action == Action.Deposit
                                                     )
                                                 }
                                             }
@@ -379,15 +405,15 @@ class MyExpensesV2 : BaseMyExpenses<MyExpensesV2ViewModel>(),
                                             event.newGrouping
                                         )
 
-                                        is AppEvent.SetTransactionGrouping -> viewModel.persistGroupingV2(
-                                            event.grouping
-                                        )
+                                        is AppEvent.SetTransactionGrouping ->
+                                            viewModel.persistGroupingV2(event.grouping)
 
                                         is AppEvent.SetTransactionSort -> viewModel.persistSortV2(
                                             event.transactionSort
                                         )
 
                                         AppEvent.PrintBalanceSheet -> printBalanceSheet()
+
                                         is AppEvent.ContextMenuItemClicked -> onContextItemClicked(
                                             event.itemId
                                         )
@@ -400,8 +426,10 @@ class MyExpensesV2 : BaseMyExpenses<MyExpensesV2ViewModel>(),
                                         AppEvent.Sort -> showSortDialog.value = true
 
                                         is AppEvent.CopyToClipBoard -> copyToClipboard(event.text)
-                                        AppEvent.ToggleNavigation -> isNavigationVisible =
-                                            !isNavigationVisible
+
+                                        AppEvent.ToggleNavigation ->
+                                            isNavigationVisible =
+                                                !isNavigationVisible
 
                                         is AppEvent.SaveTrade -> {
                                             (currentAccount as? FullAccount)?.let {
@@ -418,11 +446,13 @@ class MyExpensesV2 : BaseMyExpenses<MyExpensesV2ViewModel>(),
                             onAccountEvent = object : AccountEventHandler {
                                 override fun invoke(
                                     event: AccountEvent,
-                                    account: FullAccount,
+                                    account: FullAccount
                                 ) {
                                     when (event) {
                                         is AccountEvent.Delete -> confirmAccountDelete(account)
+
                                         is AccountEvent.Edit -> editAccount(account)
+
                                         is AccountEvent.SetFlag -> viewModel.setFlag(
                                             account.id,
                                             event.flagId
@@ -431,11 +461,11 @@ class MyExpensesV2 : BaseMyExpenses<MyExpensesV2ViewModel>(),
                                         is AccountEvent.ToggleDynamicExchangeRate ->
                                             toggleDynamicExchangeRate(account)
 
-                                        is AccountEvent.ToggleExcludeFromTotals -> toggleExcludeFromTotals(
-                                            account
-                                        )
+                                        is AccountEvent.ToggleExcludeFromTotals ->
+                                            toggleExcludeFromTotals(account)
 
                                         is AccountEvent.ToggleSealed -> toggleAccountSealed(account)
+
                                         is AccountEvent.ViewPriceHistory -> {
                                             val intent = Intent(
                                                 this@MyExpensesV2,
@@ -448,10 +478,11 @@ class MyExpensesV2 : BaseMyExpenses<MyExpensesV2ViewModel>(),
                                         }
                                     }
                                 }
-
                             },
                             onPrepareContextMenuItem = ::isContextMenuItemVisible,
-                            onPrepareMenuItem = { itemId -> currentAccount.isMenuItemVisible(itemId) },
+                            onPrepareMenuItem = { itemId ->
+                                currentAccount.isMenuItemVisible(itemId)
+                            },
                             flags = viewModel.accountFlags.collectAsState(emptyList()).value,
                             adView = { isLoadedState ->
                                 adHandler.Banner(isLoadedState)
@@ -497,8 +528,9 @@ class MyExpensesV2 : BaseMyExpenses<MyExpensesV2ViewModel>(),
                                     fundingAccounts = accounts
                                         .filter {
                                             !it.isPortfolio &&
-                                                    it.currencyUnit.code == fullAccount.currencyUnit.code &&
-                                                    it.id != fullAccount.id
+                                                it.currencyUnit.code ==
+                                                fullAccount.currencyUnit.code &&
+                                                it.id != fullAccount.id
                                         }
                                         .map {
                                             it.id to it.labelV2(this@MyExpensesV2)
@@ -544,7 +576,8 @@ class MyExpensesV2 : BaseMyExpenses<MyExpensesV2ViewModel>(),
                                                             withPortfolios = true
                                                         ).first()
                                                             .map { SortableItem(it.id, it.label) }
-                                                    ))
+                                                    )
+                                                )
                                                     .show(supportFragmentManager, "SORT_ACCOUNTS")
                                             }
                                         }
@@ -561,6 +594,7 @@ class MyExpensesV2 : BaseMyExpenses<MyExpensesV2ViewModel>(),
     override suspend fun accountForNewTransaction() = Optional.ofNullable(
         when (currentAccount) {
             is FullAccount -> currentAccount as? FullAccount
+
             is AggregateAccount -> viewModel.accountDataV2.value?.getOrNull()
                 ?.filter { it.currency == currentAccount?.currency }
                 ?.maxByOrNull { it.lastUsed }
@@ -577,7 +611,7 @@ class MyExpensesV2 : BaseMyExpenses<MyExpensesV2ViewModel>(),
         viewModel.sortAccounts(sortedIds)
     }
 
-    //Short circuit calls we receive from BaseMyExpenses, can be removed, once V1 is abandoned
+    // Short circuit calls we receive from BaseMyExpenses, can be removed, once V1 is abandoned
     override fun invalidateOptionsMenu() {}
 
     override fun handleIntent(intent: Intent) {
@@ -587,7 +621,6 @@ class MyExpensesV2 : BaseMyExpenses<MyExpensesV2ViewModel>(),
 
     @Composable
     fun PortfolioPage(account: PageAccount, isCurrentPage: Boolean) {
-
         val coroutineScope = rememberCoroutineScope()
         val preferredSearchType =
             viewModel.preferredSearchType.flow.collectAsState(TYPE_COMPLEX).value
@@ -596,14 +629,15 @@ class MyExpensesV2 : BaseMyExpenses<MyExpensesV2ViewModel>(),
             FilterDialog(
                 account = account,
                 sumInfo = sumInfo.value,
-                //we are only interested in the current value, since as soon as we persist new value,
-                //the dialog is dismissed
+                // we are only interested in the current value, since as soon as we persist new value,
+                // the dialog is dismissed
                 //noinspection StateFlowValueCalledInComposition
                 criterion = currentFilter.whereFilter.value,
                 initialPreferredSearchType = preferredSearchType,
                 onDismissRequest = {
                     showFilterDialog = false
-                }, onConfirmRequest = { preferredSearchType, criterion ->
+                },
+                onConfirmRequest = { preferredSearchType, criterion ->
                     coroutineScope.launch {
                         viewModel.preferredSearchType.set(preferredSearchType)
                         currentFilter.persist(criterion)
@@ -655,8 +689,9 @@ class MyExpensesV2 : BaseMyExpenses<MyExpensesV2ViewModel>(),
                 trades = lazyPagingItems,
                 modifier = Modifier.weight(1f),
                 renderType = renderType,
-                onEvent = if (account.sealed) null else {
-
+                onEvent = if (account.sealed) {
+                    null
+                } else {
                     { event, trade ->
                         when (event) {
                             TradeEvent.Edit -> {

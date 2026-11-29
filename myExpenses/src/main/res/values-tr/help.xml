@@ -203,7 +203,7 @@
     <string name="cab_ManageCategories_merge_help_text">Aynı türdeki kategoriler birleştirilebilir.</string>
     <string name="menu_chart_help_text">Grafiğin görünürlüğünü değiştirin.</string>
     <string name="cab_MyExpenses_filter_help_text">Aynı özelliklere sahip muameleleri arayın.</string>
-    <string name="menu_archive_help_text">Bir tarih aralığı seçtikten sonra, bu döneme ait tüm muameleler bir özet arşiv muamelesi içinde toplanacaktır. Bu, muamele listesini temizleyecektir, ancak arşivdeki muameleler hala incelenebilir ve gerekirse tekrar arşivden çıkarılabilir.</string>
+    <string name="menu_archive_help_text">Bir tarih aralığı seçtikten sonra, bu döneme ait tüm işlemler işlem listenizde tek bir özet arşiv öğesi olarak birleştirilir. İçerdiği işlemleri incelemek için arşiv öğesine dokunun veya açmak ya da silmek için menüsünü kullanın.</string>
     <string name="menu_ManageBudgets_grouping_help_text">Bütçe listesi, hesap veya bütçe türüne göre gruplandırılabilir.</string>
     <string name="help_PriceHistory_info">Döviz hesapları değişken döviz kurlarını kullanacak şekilde yapılandırılabilir. Her gün için kendi para biriminize göre belirli bir kur indirebilir veya girebilirsiniz. Bu ekranda, en eski işlem tarihine kadar her gün için belirli bir para birimine ait kaydedilmiş kurlar listelenir. Kurun kaynağı şu şekilde belirtilir:</string>
     <string name="cab_PriceHistory_download_help_text">Yapılandırılan sağlayıcıdan belirli bir tarih için fiyatı indirin. Bazı sağlayıcılar, hafta sonları veya resmi tatiller gibi her tarih için fiyat sağlamaz ve bunun yerine daha önceki bir fiyatı verir.</string>

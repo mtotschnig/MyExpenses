@@ -200,7 +200,7 @@
     <string name="help_ManageParties_mergeMode_info_1">Selecteer de dubbele partijen die je wilt samenvoegen.</string>
     <string name="help_ManageTags_context_menu_info">Tik op het pictogram &lt;img src=more&gt; om een tag te bewerken, er een kleur aan toe te wijzen of deze te verwijderen.</string>
     <string name="cab_MyExpenses_filter_help_text">Zoek naar transacties met dezelfde eigenschappen.</string>
-    <string name="menu_archive_help_text">Nadat je een datumbereik hebt geselecteerd, worden alle transacties voor deze periode samengevoegd in een samenvattende archieftransactie. Dit zal de transactielijst opschonen, maar de transacties in het archief kunnen nog steeds worden geïnspecteerd en, indien nodig, opnieuw worden uitgepakt.</string>
+    <string name="menu_archive_help_text">Nadat je een datumbereik hebt geselecteerd, worden alle transacties voor deze periode samengevoegd tot één archiefitem in je transactielijst. Tik op het archiefitem om de daarin opgenomen transacties te bekijken, of gebruik het menu om het uit te pakken of te verwijderen.</string>
     <string name="cab_ManageCategories_merge_help_text">Categorieën van hetzelfde type kunnen worden samengevoegd.</string>
     <string name="menu_chart_help_text">Schakel de zichtbaarheid van het diagram in of uit.</string>
     <string name="menu_ManageBudgets_grouping_help_text">De budgetlijst kan worden gegroepeerd op rekening of op budgettype.</string>

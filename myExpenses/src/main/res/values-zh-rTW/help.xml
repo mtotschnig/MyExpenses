@@ -144,7 +144,7 @@
     <string name="menu_show_all_help_text">已結清或償還的債務（餘額為 0）只有在勾選此選項時才會顯示。</string>
     <string name="menu_type_filter_help_text">啟用此選項後，您可以選擇僅顯示支出、收入或轉帳類別。</string>
     <string name="form_BudgetEdit_amount_help_text">在此預算範圍內有多少可用資金。</string>
-    <string name="menu_archive_help_text">選取日期範圍後，此期間的所有交易將會彙總成摘要封存交易。這將會清除交易列表，但仍可以檢查封存中的交易，如果需要，還可以再次解除封存。</string>
+    <string name="menu_archive_help_text">選取日期範圍後，此期間的所有交易將會彙總成交易列表中的單一摘要封存項目。點選該封存項目即可檢視其包含的交易，或使用其選單進行解封存或刪除。</string>
     <string name="help_ManageTemplates_plans_info_applied">該實例已套用。</string>
     <string name="cab_ManageTemplates_delete_help_text">刪除所選範本和任何關聯的計畫。</string>
     <string name="cab_ManageTemplates_edit_help_text">編輯所選範本並建立或編輯關聯的計畫。</string>
