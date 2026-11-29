@@ -1818,7 +1818,7 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> :
                         modificationsAllowed = modificationAllowed,
                         accountCount = accountCount,
                         highlightedTransactionId = viewModel.highlightedTransactionId
-                            .collectAsState().value,
+                            .collectAsState().value.takeIf { isCurrentPage },
                         onClearHighlight = { viewModel.clearHighlightedTransaction() }
                     )
                 }
