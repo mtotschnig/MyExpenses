@@ -122,7 +122,6 @@ import org.totschnig.myexpenses.model.ContribPayload
 import org.totschnig.myexpenses.model.CurrencyContext
 import org.totschnig.myexpenses.preference.PrefHandler
 import org.totschnig.myexpenses.preference.PrefKey
-import org.totschnig.myexpenses.provider.DatabaseConstants
 import org.totschnig.myexpenses.provider.KEY_AMOUNT
 import org.totschnig.myexpenses.provider.KEY_COLOR
 import org.totschnig.myexpenses.provider.KEY_DATE
@@ -147,7 +146,6 @@ import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler.Companion.report
 import org.totschnig.myexpenses.util.distrib.DistributionHelper.getVersionInfo
 import org.totschnig.myexpenses.util.distrib.DistributionHelper.marketSelfUri
-import org.totschnig.myexpenses.util.getLocale
 import org.totschnig.myexpenses.util.licence.LicenceHandler
 import org.totschnig.myexpenses.util.safeMessage
 import org.totschnig.myexpenses.util.tracking.Tracker
@@ -1175,11 +1173,6 @@ abstract class BaseActivity :
                 AppCompatDelegate.getApplicationLocales()[0]
             )
         }
-        DatabaseConstants.buildLocalized(
-            getLocale(),
-            this,
-            prefHandler
-        )
     }
 
     fun deleteFailureMessage(message: String?) =
@@ -1721,9 +1714,12 @@ abstract class BaseActivity :
             builder.setInsets(
                 WindowInsetsCompat.Type.displayCutout(),
                 Insets.of(
-                    if (scrollsHorizontally) displayCutoutInsets.left else 0, // Left consumed by 'v'
-                    if (drawToTopEdge) displayCutoutInsets.top else 0, // Top consumed by 'v'),
-                    if (scrollsHorizontally) displayCutoutInsets.right else 0, // Right consumed by 'v'
+                    // Left consumed by 'v'
+                    if (scrollsHorizontally) displayCutoutInsets.left else 0,
+                    // Top consumed by 'v'
+                    if (drawToTopEdge) displayCutoutInsets.top else 0,
+                    // Right consumed by 'v'
+                    if (scrollsHorizontally) displayCutoutInsets.right else 0,
                     0
                 )
             )
@@ -1733,7 +1729,8 @@ abstract class BaseActivity :
             builder.setInsets(
                 WindowInsetsCompat.Type.ime(),
                 Insets.of(
-                    imeInsets.left, // IME usually doesn't have horizontal insets, but preserve if they exist
+                    // IME usually doesn't have horizontal insets, but preserve if they exist
+                    imeInsets.left,
                     imeInsets.top,
                     imeInsets.right,
                     0 // Bottom IME inset consumed by 'v'
