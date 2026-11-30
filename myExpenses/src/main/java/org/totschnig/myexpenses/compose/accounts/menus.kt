@@ -18,14 +18,12 @@ import org.totschnig.myexpenses.compose.main.AppEvent
 import org.totschnig.myexpenses.compose.main.AppEventHandler
 import org.totschnig.myexpenses.model.AccountGrouping
 
-
 @Composable
 fun ViewOptionsMenu(
     activeGrouping: AccountGrouping<*>,
     onGroupingChange: (AccountGrouping<*>) -> Unit,
     onSort: () -> Unit
 ) {
-
     val groupingOptions = remember { AccountGrouping.ALL_VALUES }
 
     TooltipIconMenu(
@@ -55,7 +53,11 @@ fun ViewOptionsMenu(
 }
 
 @Composable
-fun ManageEntitiesMenu(onEvent: AppEventHandler) {
+fun ManageEntitiesMenu(
+    onEvent: AppEventHandler,
+    showInactiveTooltip: Boolean = false,
+    onDismissInactiveTooltip: () -> Unit = {}
+) {
     TooltipIconMenu(
         tooltip = stringResource(R.string.data),
         imageVector = Icons.Default.DataObject,
@@ -69,6 +71,13 @@ fun ManageEntitiesMenu(onEvent: AppEventHandler) {
             MenuEntry(label = UiText.StringResource(R.string.asset_type_fiat_plural)) {
                 onEvent(AppEvent.MenuItemClicked(R.id.CURRENCIES_COMMAND))
             }
-            )
+        ),
+        showRichTooltip = showInactiveTooltip,
+        richTooltipText = stringResource(R.string.inactive_accounts_tooltip_text),
+        richTooltipActionText = stringResource(R.string.menu_account_flags),
+        onActionRichTooltip = {
+            onEvent(AppEvent.MenuItemClicked(R.id.ACCOUNT_FLAGS_COMMAND))
+        },
+        onDismissRichTooltip = onDismissInactiveTooltip
     )
 }

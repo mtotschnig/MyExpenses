@@ -1221,4 +1221,5 @@
     <string name="important_upgrade_information_heading">Important information</string>
     <string name="single_pane_view">Single pane</string>
     <string name="split_pane_view">Split view</string>
+    <string name="inactive_accounts_tooltip_text">Accounts flagged as inactive are hidden from the account list. You can manage or unhide them under Data > Flags.</string>
 </resources>
