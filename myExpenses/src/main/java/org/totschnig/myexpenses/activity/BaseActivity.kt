@@ -122,6 +122,7 @@ import org.totschnig.myexpenses.model.ContribPayload
 import org.totschnig.myexpenses.model.CurrencyContext
 import org.totschnig.myexpenses.preference.PrefHandler
 import org.totschnig.myexpenses.preference.PrefKey
+import org.totschnig.myexpenses.provider.DatabaseConstants
 import org.totschnig.myexpenses.provider.KEY_AMOUNT
 import org.totschnig.myexpenses.provider.KEY_COLOR
 import org.totschnig.myexpenses.provider.KEY_DATE
@@ -146,6 +147,7 @@ import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler.Companion.report
 import org.totschnig.myexpenses.util.distrib.DistributionHelper.getVersionInfo
 import org.totschnig.myexpenses.util.distrib.DistributionHelper.marketSelfUri
+import org.totschnig.myexpenses.util.getLocale
 import org.totschnig.myexpenses.util.licence.LicenceHandler
 import org.totschnig.myexpenses.util.safeMessage
 import org.totschnig.myexpenses.util.tracking.Tracker
@@ -1171,6 +1173,11 @@ abstract class BaseActivity :
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
             requireApplication().setUserPreferredLocale(
                 AppCompatDelegate.getApplicationLocales()[0]
+            )
+            DatabaseConstants.buildLocalized(
+                getLocale(),
+                this,
+                prefHandler
             )
         }
     }

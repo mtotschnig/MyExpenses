@@ -150,10 +150,12 @@ open class MyApplication :
     val wrappedContext: Context
         get() = wrapContext(this)
 
-    fun wrapContext(context: Context) = _userPreferredLocale
-        ?.takeIf { Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU }
-        ?.let { ContextHelper.wrap(context, it) }
-        ?: context
+    fun wrapContext(context: Context): Context =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            context
+        } else {
+            _userPreferredLocale?.let { ContextHelper.wrap(context, it) } ?: context
+        }
 
     var initialLaunchWasForSystemPreferences: Boolean = false
         private set
@@ -290,7 +292,7 @@ open class MyApplication :
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
         onConfigurationChanged(this)
-        buildLocalized(userPreferredLocale, this, prefHandler)
+        buildLocalized(userPreferredLocale, wrappedContext, prefHandler)
         currencyFormatter.invalidate(contentResolver)
     }
 
@@ -416,7 +418,7 @@ open class MyApplication :
     }
 
     private fun onGroupingStartChanged(grouping: Grouping) {
-        buildLocalized(userPreferredLocale, this)
+        buildLocalized(userPreferredLocale, wrappedContext, prefHandler)
         BudgetWidgetUpdateWorker.enqueueSelf(this, grouping, true)
     }
 

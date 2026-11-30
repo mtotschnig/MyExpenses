@@ -1266,7 +1266,7 @@
         <error line="711" column="1" source="standard:no-consecutive-blank-lines" />
     </file>
     <file name="src/main/java/org/totschnig/myexpenses/activity/BaseActivity.kt">
-        <error line="174" column="17" source="standard:backing-property-naming" />
+        <error line="176" column="17" source="standard:backing-property-naming" />
     </file>
     <file name="src/main/java/org/totschnig/myexpenses/activity/BaseWidgetConfigure.kt">
         <error line="15" column="27" source="standard:wrapping" />
