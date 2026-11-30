@@ -1267,9 +1267,6 @@
     </file>
     <file name="src/main/java/org/totschnig/myexpenses/activity/BaseActivity.kt">
         <error line="176" column="17" source="standard:backing-property-naming" />
-        <error line="1724" column="101" source="standard:max-line-length" />
-        <error line="1726" column="101" source="standard:max-line-length" />
-        <error line="1736" column="101" source="standard:max-line-length" />
     </file>
     <file name="src/main/java/org/totschnig/myexpenses/activity/BaseWidgetConfigure.kt">
         <error line="15" column="27" source="standard:wrapping" />
@@ -7976,9 +7973,6 @@
         <error line="134" column="1" source="standard:indent" />
         <error line="136" column="1" source="standard:no-consecutive-blank-lines" />
         <error line="138" column="61" source="standard:final-newline" />
-    </file>
-    <file name="src/main/java/org/totschnig/myexpenses/util/EUCountries.kt">
-        <error line="32" column="1" source="standard:final-newline" />
     </file>
     <file name="src/main/java/org/totschnig/myexpenses/util/Enum.kt">
         <error line="13" column="5" source="standard:final-newline" />

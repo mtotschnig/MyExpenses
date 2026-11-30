@@ -65,6 +65,7 @@ import org.totschnig.myexpenses.preference.isWebUiActive
 import org.totschnig.myexpenses.preference.setWebUiActive
 import org.totschnig.myexpenses.provider.BaseTransactionProvider
 import org.totschnig.myexpenses.provider.DataBaseAccount
+import org.totschnig.myexpenses.provider.DatabaseConstants.buildLocalized
 import org.totschnig.myexpenses.provider.INVALID_CALENDAR_ID
 import org.totschnig.myexpenses.provider.PlannerUtils
 import org.totschnig.myexpenses.provider.TransactionProvider
@@ -149,10 +150,12 @@ open class MyApplication :
     val wrappedContext: Context
         get() = wrapContext(this)
 
-    fun wrapContext(context: Context) = _userPreferredLocale
-        ?.takeIf { Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU }
-        ?.let { ContextHelper.wrap(context, it) }
-        ?: context
+    fun wrapContext(context: Context): Context =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            context
+        } else {
+            _userPreferredLocale?.let { ContextHelper.wrap(context, it) } ?: context
+        }
 
     var initialLaunchWasForSystemPreferences: Boolean = false
         private set
@@ -289,6 +292,7 @@ open class MyApplication :
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
         onConfigurationChanged(this)
+        buildLocalized(userPreferredLocale, wrappedContext, prefHandler)
         currencyFormatter.invalidate(contentResolver)
     }
 
@@ -414,6 +418,7 @@ open class MyApplication :
     }
 
     private fun onGroupingStartChanged(grouping: Grouping) {
+        buildLocalized(userPreferredLocale, wrappedContext, prefHandler)
         BudgetWidgetUpdateWorker.enqueueSelf(this, grouping, true)
     }
 

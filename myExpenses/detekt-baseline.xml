@@ -14,7 +14,6 @@
     <ID>ComplexCondition:SyncDelegate.kt:SyncDelegate$(label != null || categoryInfo != null) &amp;&amp; (merged.label != null || merged.categoryInfo != null) &amp;&amp; (merged.label != label || merged.categoryInfo != categoryInfo)</ID>
     <ID>ComplexCondition:SyncDelegate.kt:SyncDelegate$(pictureUri != null || attachments != null) &amp;&amp; (merged.pictureUri != null || merged.attachments != null) &amp;&amp; (merged.pictureUri != pictureUri || merged.attachments != attachments)</ID>
     <ID>ComplexCondition:SyncDelegate.kt:SyncDelegate$(tags != null || tagsV2 != null) &amp;&amp; (merged.tags != null || merged.tagsV2 != null) &amp;&amp; (merged.tags != tags || merged.tagsV2 != tagsV2)</ID>
-    <ID>ComplexCondition:TransactionList.kt:(sortDirection == SortDirection.ASC &amp;&amp; comparisonResult &gt; 0) || (sortDirection == SortDirection.DESC &amp;&amp; comparisonResult &lt; 0)</ID>
     <ID>ConstructorParameterNaming:CoinApi.kt:CoinApi.ExchangeRateResult$val asset_id_quote: String</ID>
     <ID>ConstructorParameterNaming:CoinApi.kt:CoinApi.HistoryResult$val rate_close: Double</ID>
     <ID>ConstructorParameterNaming:CoinApi.kt:CoinApi.HistoryResult$val time_period_start: ZonedDateTime</ID>
@@ -78,7 +77,7 @@
     <ID>CyclomaticComplexMethod:ManageBudgets.kt:ManageBudgets$@OptIn(ExperimentalMaterial3Api::class) public override fun onCreate</ID>
     <ID>CyclomaticComplexMethod:ManageCategories.kt:ManageCategories$override fun onCreate</ID>
     <ID>CyclomaticComplexMethod:MoreDbUtils.kt:fun parseCategoriesFromXml: List&lt;CategoryTreeItem&gt;</ID>
-    <ID>CyclomaticComplexMethod:MyExpensesV2.kt:MyExpensesV2$@OptIn(ExperimentalMaterial3Api::class) override fun onCreate</ID>
+    <ID>CyclomaticComplexMethod:MyExpensesV2.kt:MyExpensesV2$override fun onCreate</ID>
     <ID>CyclomaticComplexMethod:MyExpensesV2ViewModel.kt:MyExpensesV2ViewModel$private fun saveAssetTransfer</ID>
     <ID>CyclomaticComplexMethod:MyExpensesV2ViewModel.kt:MyExpensesV2ViewModel$private fun saveTradeInternal</ID>
     <ID>CyclomaticComplexMethod:PartiesList.kt:PartiesList.PayeeAdapter$override fun onItemClick</ID>
@@ -328,7 +327,7 @@
     <ID>LongMethod:MoreDbUtils.kt:fun parseCategoriesFromXml: List&lt;CategoryTreeItem&gt;</ID>
     <ID>LongMethod:MoreDbUtils.kt:private fun setupCategoriesInternal: Pair&lt;Int, Int&gt;</ID>
     <ID>LongMethod:MyExpensesV2.kt:MyExpensesV2$@Composable fun PortfolioPage</ID>
-    <ID>LongMethod:MyExpensesV2.kt:MyExpensesV2$@OptIn(ExperimentalMaterial3Api::class) override fun onCreate</ID>
+    <ID>LongMethod:MyExpensesV2.kt:MyExpensesV2$override fun onCreate</ID>
     <ID>LongMethod:MyExpensesV2ViewModel.kt:MyExpensesV2ViewModel$private fun saveAssetTransfer</ID>
     <ID>LongMethod:MyExpensesV2ViewModel.kt:MyExpensesV2ViewModel$private fun saveTradeInternal</ID>
     <ID>LongMethod:NewProgressDialogFragment.kt:NewProgressDialogFragment$@Composable override fun ColumnScope.MainContent</ID>
@@ -1243,7 +1242,6 @@
     <ID>NewLineAtEndOfFile:DocumentFileExtension.kt:org.totschnig.myexpenses.util.io.DocumentFileExtension.kt</ID>
     <ID>NewLineAtEndOfFile:DonateDialogFragment.kt:org.totschnig.myexpenses.dialog.DonateDialogFragment.kt</ID>
     <ID>NewLineAtEndOfFile:DynamicCurrenciesTest.kt:org.totschnig.myexpenses.provider.DynamicCurrenciesTest.kt</ID>
-    <ID>NewLineAtEndOfFile:EUCountries.kt:org.totschnig.myexpenses.util.EUCountries.kt</ID>
     <ID>NewLineAtEndOfFile:EditActivity.kt:org.totschnig.myexpenses.activity.EditActivity.kt</ID>
     <ID>NewLineAtEndOfFile:EditNumberPreference.kt:org.totschnig.myexpenses.preference.EditNumberPreference.kt</ID>
     <ID>NewLineAtEndOfFile:EditSplitPartContract.kt:org.totschnig.myexpenses.activity.EditSplitPartContract.kt</ID>
