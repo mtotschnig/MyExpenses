@@ -81,6 +81,9 @@ fun AccountsScreen(
 
     val canCreatePortfolio by viewModel.canCreatePortfolio.collectAsState()
     val premiumNudgeDismissed by viewModel.premiumNudgeDismissed.asState()
+    val inactiveTooltipDismissed by viewModel.inactiveAccountTooltipDismissed.asState()
+    val hasInactiveAccounts by viewModel.hasInactiveAccounts.collectAsState()
+    val showInactiveTooltip = hasInactiveAccounts && !inactiveTooltipDismissed
     val dynamicExchangeRatesPerAccount by
         viewModel.dynamicExchangeRatesPerAccount.collectAsState(true)
 
@@ -125,7 +128,13 @@ fun AccountsScreen(
                                 onSort = { onEvent(AppEvent.Sort) }
                             )
 
-                            ManageEntitiesMenu(onEvent)
+                            ManageEntitiesMenu(
+                                onEvent = onEvent,
+                                showInactiveTooltip = showInactiveTooltip,
+                                onDismissInactiveTooltip = {
+                                    viewModel.dismissInactiveAccountTooltip()
+                                }
+                            )
                         }
 
                         AccountsScreenTab.BALANCE_SHEET -> {
