@@ -18,6 +18,7 @@ import kotlinx.coroutines.launch
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.activity.BaseActivity.Companion.PROGRESS_TAG
 import org.totschnig.myexpenses.db2.findAccountType
+import org.totschnig.myexpenses.db2.loadAccount
 import org.totschnig.myexpenses.dialog.ProgressDialogFragment
 import org.totschnig.myexpenses.dialog.RemapDialogFragment
 import org.totschnig.myexpenses.dialog.select.SelectSingleAccountDialogFragment
@@ -163,15 +164,24 @@ class RemapHandler(val activity: BaseMyExpenses<*>) : FragmentResultListener {
     }
 
     private fun hasNonCashAccountInSelection(): Boolean {
-        val cashTypeId =
-            activity.viewModel.repository.findAccountType(PREDEFINED_NAME_CASH)?.id ?: return true
+        val repository = activity.viewModel.repository
+        val cashTypeId = repository.findAccountType(PREDEFINED_NAME_CASH)?.id ?: return true
         val account = activity.currentAccount
-        val accountTypes = if (account == null || account.isAggregate) {
+        val primaryAccountTypes = if (account == null || account.isAggregate) {
             activity.selectionState.mapNotNull { it.accountType }.distinct()
         } else {
             listOf((account as FullAccount).type.id)
         }
-        return accountTypes.any { it != cashTypeId }
+        if (primaryAccountTypes.any { it != cashTypeId }) {
+            return true
+        }
+        val transferAccountIds = activity.selectionState
+            .mapNotNull { it.transferAccount }
+            .distinct()
+        val transferAccountTypes = transferAccountIds.mapNotNull {
+            repository.loadAccount(it)?.type?.id
+        }
+        return transferAccountTypes.any { it != cashTypeId }
     }
 
     fun remap(extras: Bundle, shouldClone: Boolean) {

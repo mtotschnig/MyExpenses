@@ -91,6 +91,41 @@ class RemapTest : BaseMyExpensesTest() {
         assertThat(epoch2LocalDate(restored.data.valueDate)).isEqualTo(remapDate)
     }
 
+    @Test
+    fun remapDateCashToBankTransfer() {
+        prefHandler.putBoolean(
+            org.totschnig.myexpenses.preference.PrefKey.TRANSACTION_WITH_VALUE_DATE,
+            true
+        )
+        val cashAccount =
+            buildAccount("CashAcc", type = org.totschnig.myexpenses.model.AccountType.CASH)
+        val bankAccount =
+            buildAccount("BankAcc", type = org.totschnig.myexpenses.model.AccountType.BANK)
+        val today = LocalDate.now()
+        val remapDate = if (today.dayOfMonth > 15) today.minusDays(10) else today.plusDays(10)
+        val transfer = repository.insertTransfer(
+            accountId = cashAccount.id,
+            transferAccountId = bankAccount.id,
+            amount = amount,
+            date = today.atTime(12, 0)
+        )
+        launch(cashAccount.id)
+        openCab(R.id.REMAP_PARENT)
+        clickMenuItemCompose(R.id.REMAP_DATE_COMMAND)
+        setDate(remapDate)
+
+        confirmRemap(doClone = false, updateValueDate = false)
+
+        val cashSide = repository.loadTransaction(transfer.data.id)
+        val bankSide = repository.loadTransaction(transfer.transferPeer!!.id)
+
+        assertThat(epoch2LocalDate(cashSide.data.date)).isEqualTo(remapDate)
+        assertThat(epoch2LocalDate(cashSide.data.valueDate)).isEqualTo(remapDate)
+
+        assertThat(epoch2LocalDate(bankSide.data.date)).isEqualTo(remapDate)
+        assertThat(epoch2LocalDate(bankSide.data.valueDate)).isEqualTo(today)
+    }
+
     private fun doRemapDate(clone: Boolean, updateValueDate: Boolean = false) {
         prefHandler.putBoolean(
             org.totschnig.myexpenses.preference.PrefKey.TRANSACTION_WITH_VALUE_DATE,
