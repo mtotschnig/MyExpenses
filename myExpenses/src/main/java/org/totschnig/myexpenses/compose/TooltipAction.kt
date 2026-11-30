@@ -111,7 +111,7 @@ fun TooltipIconMenu(
 ) {
     Box(modifier) {
         val showMenu = remember { mutableStateOf(false) }
-        val tooltipState = rememberTooltipState(isPersistent = true)
+        val tooltipState = rememberTooltipState(isPersistent = showRichTooltip)
 
         LaunchedEffect(showRichTooltip) {
             if (showRichTooltip) {
