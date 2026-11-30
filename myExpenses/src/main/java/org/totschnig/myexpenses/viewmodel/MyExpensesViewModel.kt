@@ -62,6 +62,7 @@ import org.totschnig.myexpenses.db2.checkSealedStatus
 import org.totschnig.myexpenses.db2.checkTransferAccountOfSplitParts
 import org.totschnig.myexpenses.db2.createTransaction
 import org.totschnig.myexpenses.db2.entities.Transaction
+import org.totschnig.myexpenses.db2.findAccountType
 import org.totschnig.myexpenses.db2.groupToSplitTransaction
 import org.totschnig.myexpenses.db2.loadAccount
 import org.totschnig.myexpenses.db2.loadAttachments
@@ -83,6 +84,7 @@ import org.totschnig.myexpenses.model.ContribFeature
 import org.totschnig.myexpenses.model.CrStatus
 import org.totschnig.myexpenses.model.Grouping
 import org.totschnig.myexpenses.model.Money
+import org.totschnig.myexpenses.model.PREDEFINED_NAME_CASH
 import org.totschnig.myexpenses.model.generateUuid
 import org.totschnig.myexpenses.model.sort.Sort
 import org.totschnig.myexpenses.model.sort.TransactionSort
@@ -118,10 +120,12 @@ import org.totschnig.myexpenses.provider.KEY_SECOND_GROUP
 import org.totschnig.myexpenses.provider.KEY_TAGLIST
 import org.totschnig.myexpenses.provider.KEY_TRANSACTIONID
 import org.totschnig.myexpenses.provider.KEY_TRANSFER_PEER
+import org.totschnig.myexpenses.provider.KEY_TYPE
 import org.totschnig.myexpenses.provider.KEY_UUID
 import org.totschnig.myexpenses.provider.KEY_VALUE
 import org.totschnig.myexpenses.provider.KEY_VALUE_DATE
 import org.totschnig.myexpenses.provider.KEY_YEAR
+import org.totschnig.myexpenses.provider.TABLE_ACCOUNTS
 import org.totschnig.myexpenses.provider.TransactionProvider.DUAL_URI
 import org.totschnig.myexpenses.provider.TransactionProvider.KEY_REPLACE
 import org.totschnig.myexpenses.provider.TransactionProvider.LATEST_PRICES_URI
@@ -838,17 +842,46 @@ open class MyExpensesViewModel(
         if (column == KEY_CATID || column == KEY_DATE) {
             selection += " OR $KEY_TRANSFER_PEER IN ($list)"
         }
-        return contentResolver.update(
-            TRANSACTIONS_URI,
-            ContentValues().apply {
-                put(column, value.takeIf { it != NULL_ITEM_ID })
-                if (column == KEY_DATE && updateValueDate) {
-                    put(KEY_VALUE_DATE, value.takeIf { it != NULL_ITEM_ID })
-                }
-            },
-            selection,
-            null
-        )
+        return if (column == KEY_DATE && !updateValueDate) {
+            val cashAccountType = repository.findAccountType(PREDEFINED_NAME_CASH)
+            val cashTypeId = cashAccountType?.id ?: -1L
+            val dateValue = value.takeIf { it != NULL_ITEM_ID }
+
+            val cashSelection =
+                """($selection) AND $KEY_ACCOUNTID IN (SELECT $KEY_ROWID FROM $TABLE_ACCOUNTS WHERE $KEY_TYPE = $cashTypeId)"""
+            val cashUpdate = contentResolver.update(
+                TRANSACTIONS_URI,
+                ContentValues().apply {
+                    put(KEY_DATE, dateValue)
+                    put(KEY_VALUE_DATE, dateValue)
+                },
+                cashSelection,
+                null
+            )
+            val nonCashSelection =
+                """($selection) AND $KEY_ACCOUNTID NOT IN (SELECT $KEY_ROWID FROM $TABLE_ACCOUNTS WHERE $KEY_TYPE = $cashTypeId)"""
+            val nonCashUpdate = contentResolver.update(
+                TRANSACTIONS_URI,
+                ContentValues().apply {
+                    put(KEY_DATE, dateValue)
+                },
+                nonCashSelection,
+                null
+            )
+            cashUpdate + nonCashUpdate
+        } else {
+            contentResolver.update(
+                TRANSACTIONS_URI,
+                ContentValues().apply {
+                    put(column, value.takeIf { it != NULL_ITEM_ID })
+                    if (column == KEY_DATE) {
+                        put(KEY_VALUE_DATE, value.takeIf { it != NULL_ITEM_ID })
+                    }
+                },
+                selection,
+                null
+            )
+        }
     }
 
     fun tag(transactionIds: List<Long>, tagList: ArrayList<Tag>, replace: Boolean) {

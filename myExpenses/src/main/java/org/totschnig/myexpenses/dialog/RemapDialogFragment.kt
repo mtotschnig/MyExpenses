@@ -39,6 +39,7 @@ class RemapDialogFragment : ComposeBaseDialogFragment3() {
     override fun ColumnScope.MainContent() {
         val column = requireArguments().getString(KEY_COLUMN) ?: ""
         val message = requireArguments().getString(KEY_MESSAGE) ?: ""
+        val showValueDateOption = requireArguments().getBoolean(KEY_SHOW_VALUE_DATE_OPTION, true)
         var shouldClone by rememberSaveable { mutableStateOf(value = false) }
         var shouldUpdateValueDate by rememberSaveable { mutableStateOf(value = false) }
 
@@ -46,7 +47,7 @@ class RemapDialogFragment : ComposeBaseDialogFragment3() {
             if (message.isNotEmpty()) {
                 Text(
                     text = message,
-                    modifier = Modifier.padding(bottom = 16.dp),
+                    modifier = Modifier.padding(bottom = 16.dp)
                 )
             }
 
@@ -56,40 +57,40 @@ class RemapDialogFragment : ComposeBaseDialogFragment3() {
                     .toggleable(
                         value = shouldClone,
                         onValueChange = { shouldClone = it },
-                        role = Role.Checkbox,
+                        role = Role.Checkbox
                     )
                     .padding(vertical = 8.dp),
-                verticalAlignment = Alignment.CenterVertically,
+                verticalAlignment = Alignment.CenterVertically
             ) {
                 Checkbox(
                     checked = shouldClone,
-                    onCheckedChange = null,
+                    onCheckedChange = null
                 )
                 Text(
                     text = stringResource(id = R.string.menu_clone_transaction),
-                    modifier = Modifier.padding(start = 12.dp),
+                    modifier = Modifier.padding(start = 12.dp)
                 )
             }
 
-            if (column == KEY_DATE) {
+            if (column == KEY_DATE && showValueDateOption) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
                         .toggleable(
                             value = shouldUpdateValueDate,
                             onValueChange = { shouldUpdateValueDate = it },
-                            role = Role.Checkbox,
+                            role = Role.Checkbox
                         )
                         .padding(vertical = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
                     Checkbox(
                         checked = shouldUpdateValueDate,
-                        onCheckedChange = null,
+                        onCheckedChange = null
                     )
                     Text(
                         text = stringResource(id = R.string.remap_update_value_date),
-                        modifier = Modifier.padding(start = 12.dp),
+                        modifier = Modifier.padding(start = 12.dp)
                     )
                 }
             }
@@ -101,7 +102,7 @@ class RemapDialogFragment : ComposeBaseDialogFragment3() {
                     onClick = {
                         (activity as? ConfirmationDialogListener)?.onDismissOrCancel()
                         dismiss()
-                    },
+                    }
                 ) {
                     Text(stringResource(id = android.R.string.cancel))
                 }
@@ -109,18 +110,24 @@ class RemapDialogFragment : ComposeBaseDialogFragment3() {
                     onClick = {
                         val args = Bundle(requireArguments()).apply {
                             if (column == KEY_DATE) {
-                                putBoolean(KEY_UPDATE_VALUE_DATE, shouldUpdateValueDate)
+                                putBoolean(
+                                    KEY_UPDATE_VALUE_DATE,
+                                    !showValueDateOption || shouldUpdateValueDate
+                                )
                             }
                         }
                         (activity as? ConfirmationDialogListener)?.onPositive(args, shouldClone)
                         dismiss()
-                    },
+                    }
                 ) {
                     Text(
                         stringResource(
-                            id = if (shouldClone) R.string.button_label_clone_and_remap
-                            else R.string.menu_remap,
-                        ),
+                            id = if (shouldClone) {
+                                R.string.button_label_clone_and_remap
+                            } else {
+                                R.string.menu_remap
+                            }
+                        )
                     )
                 }
             }
@@ -130,21 +137,22 @@ class RemapDialogFragment : ComposeBaseDialogFragment3() {
     companion object {
         const val KEY_TITLE_STRING = "titleString"
         const val KEY_MESSAGE = "message"
+        const val KEY_SHOW_VALUE_DATE_OPTION = "showValueDateOption"
 
         fun newInstance(
             titleString: String,
             message: String,
             column: String,
             value: Long,
-        ): RemapDialogFragment {
-            return RemapDialogFragment().apply {
-                arguments = Bundle().apply {
-                    putString(KEY_TITLE_STRING, titleString)
-                    putString(KEY_MESSAGE, message)
-                    putString(KEY_COLUMN, column)
-                    putLong(column, value)
-                    putInt(KEY_COMMAND_POSITIVE, R.id.REMAP_COMMAND)
-                }
+            showValueDateOption: Boolean = true
+        ): RemapDialogFragment = RemapDialogFragment().apply {
+            arguments = Bundle().apply {
+                putString(KEY_TITLE_STRING, titleString)
+                putString(KEY_MESSAGE, message)
+                putString(KEY_COLUMN, column)
+                putLong(column, value)
+                putBoolean(KEY_SHOW_VALUE_DATE_OPTION, showValueDateOption)
+                putInt(KEY_COMMAND_POSITIVE, R.id.REMAP_COMMAND)
             }
         }
     }
