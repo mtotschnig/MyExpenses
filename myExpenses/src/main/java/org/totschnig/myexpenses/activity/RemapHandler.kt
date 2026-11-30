@@ -172,16 +172,17 @@ class RemapHandler(val activity: BaseMyExpenses<*>) : FragmentResultListener {
         } else {
             listOf((account as FullAccount).type.id)
         }
-        if (primaryAccountTypes.any { it != cashTypeId }) {
-            return true
+        return if (primaryAccountTypes.any { it != cashTypeId }) {
+            true
+        } else {
+            val transferAccountIds = activity.selectionState
+                .mapNotNull { it.transferAccount }
+                .distinct()
+            val transferAccountTypes = transferAccountIds.mapNotNull {
+                repository.loadAccount(it)?.type?.id
+            }
+            transferAccountTypes.any { it != cashTypeId }
         }
-        val transferAccountIds = activity.selectionState
-            .mapNotNull { it.transferAccount }
-            .distinct()
-        val transferAccountTypes = transferAccountIds.mapNotNull {
-            repository.loadAccount(it)?.type?.id
-        }
-        return transferAccountTypes.any { it != cashTypeId }
     }
 
     fun remap(extras: Bundle, shouldClone: Boolean) {
