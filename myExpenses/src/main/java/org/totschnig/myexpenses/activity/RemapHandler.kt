@@ -11,13 +11,19 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentResultListener
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.datepicker.MaterialDatePicker
+import java.time.LocalTime
+import java.time.ZoneId
+import java.time.ZonedDateTime
 import kotlinx.coroutines.launch
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.activity.BaseActivity.Companion.PROGRESS_TAG
+import org.totschnig.myexpenses.db2.findAccountType
 import org.totschnig.myexpenses.dialog.ProgressDialogFragment
 import org.totschnig.myexpenses.dialog.RemapDialogFragment
 import org.totschnig.myexpenses.dialog.select.SelectSingleAccountDialogFragment
 import org.totschnig.myexpenses.dialog.select.SelectSingleMethodDialogFragment
+import org.totschnig.myexpenses.model.PREDEFINED_NAME_CASH
+import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.provider.KEY_ACCOUNTID
 import org.totschnig.myexpenses.provider.KEY_CATID
 import org.totschnig.myexpenses.provider.KEY_DATE
@@ -31,9 +37,6 @@ import org.totschnig.myexpenses.util.getDateTimeFormatter
 import org.totschnig.myexpenses.util.safeMessage
 import org.totschnig.myexpenses.util.ui.preferredDatePickerBuilder
 import org.totschnig.myexpenses.viewmodel.data.FullAccount
-import java.time.LocalTime
-import java.time.ZoneId
-import java.time.ZonedDateTime
 
 class RemapHandler(val activity: BaseMyExpenses<*>) : FragmentResultListener {
 
@@ -59,11 +62,18 @@ class RemapHandler(val activity: BaseMyExpenses<*>) : FragmentResultListener {
                     LocalTime.NOON,
                     ZoneId.systemDefault()
                 ).toEpochSecond()
+                val showValueDateOption =
+                    this@RemapHandler.activity.prefHandler.getBoolean(
+                        PrefKey.TRANSACTION_WITH_VALUE_DATE,
+                        false
+                    ) &&
+                        hasNonCashAccountInSelection()
                 showRemapConfirmationDialog(
-                    getString(R.string.remap_date, dateFormatted),
-                    KEY_DATE,
-                    R.string.date,
-                    persistedValue
+                    message = getString(R.string.remap_date, dateFormatted),
+                    column = KEY_DATE,
+                    columnStringResId = R.string.date,
+                    value = persistedValue,
+                    showValueDateOption = showValueDateOption
                 )
             }
         }
@@ -118,10 +128,14 @@ class RemapHandler(val activity: BaseMyExpenses<*>) : FragmentResultListener {
             else -> throw IllegalStateException("Unexpected value: $requestKey")
         }
         showRemapConfirmationDialog(
-            message = if (rowId == NULL_ITEM_ID) getString(confirmationStringResId) else getString(
-                confirmationStringResId,
-                label
-            ),
+            message = if (rowId == NULL_ITEM_ID) {
+                getString(confirmationStringResId)
+            } else {
+                getString(
+                    confirmationStringResId,
+                    label
+                )
+            },
             column = column,
             columnStringResId = columnStringResId,
             value = rowId
@@ -133,11 +147,31 @@ class RemapHandler(val activity: BaseMyExpenses<*>) : FragmentResultListener {
         column: String,
         columnStringResId: Int,
         value: Long,
+        showValueDateOption: Boolean = true
     ) {
         val fullMessage = message + " " + getString(R.string.continue_confirmation)
-        val titleString = getString(R.string.dialog_title_confirm_remap, getString(columnStringResId))
-        val dialog = RemapDialogFragment.newInstance(titleString, fullMessage, column, value)
+        val titleString =
+            getString(R.string.dialog_title_confirm_remap, getString(columnStringResId))
+        val dialog = RemapDialogFragment.newInstance(
+            titleString = titleString,
+            message = fullMessage,
+            column = column,
+            value = value,
+            showValueDateOption = showValueDateOption
+        )
         dialog.show(activity.supportFragmentManager, "dialogRemap")
+    }
+
+    private fun hasNonCashAccountInSelection(): Boolean {
+        val cashTypeId =
+            activity.viewModel.repository.findAccountType(PREDEFINED_NAME_CASH)?.id ?: return true
+        val account = activity.currentAccount
+        val accountTypes = if (account == null || account.isAggregate) {
+            activity.selectionState.mapNotNull { it.accountType }.distinct()
+        } else {
+            listOf((account as FullAccount).type.id)
+        }
+        return accountTypes.any { it != cashTypeId }
     }
 
     fun remap(extras: Bundle, shouldClone: Boolean) {
@@ -148,7 +182,10 @@ class RemapHandler(val activity: BaseMyExpenses<*>) : FragmentResultListener {
             val shouldUpdateValueDate = extras.getBoolean(KEY_UPDATE_VALUE_DATE, false)
             if (shouldClone) {
                 val progressDialog = ProgressDialogFragment.newInstance(
-                    getString(R.string.saving), null, ProgressDialog.STYLE_HORIZONTAL, false
+                    getString(R.string.saving),
+                    null,
+                    ProgressDialog.STYLE_HORIZONTAL,
+                    false
                 )
                 progressDialog.max = checkedItemIds.size
                 supportFragmentManager
@@ -165,7 +202,13 @@ class RemapHandler(val activity: BaseMyExpenses<*>) : FragmentResultListener {
                 viewModel.remap(checkedItemIds, column, value, shouldUpdateValueDate)
                     .observe(this) { result: Int ->
                         val message =
-                            if (result > 0) getString(R.string.remapping_result) else "No transactions were mapped"
+                            if (result >
+                                0
+                            ) {
+                                getString(R.string.remapping_result)
+                            } else {
+                                "No transactions were mapped"
+                            }
                         showSnackBar(message)
                     }
             }
@@ -176,7 +219,8 @@ class RemapHandler(val activity: BaseMyExpenses<*>) : FragmentResultListener {
         ActivityResultContract<Unit, Unit>() {
         override fun createIntent(context: Context, input: Unit) =
             Intent(
-                context, when (requestKey) {
+                context,
+                when (requestKey) {
                     MAP_CATEGORY_REQUEST -> ManageCategories::class.java
                     MAP_PAYEE_REQUEST -> ManageParties::class.java
                     else -> throw java.lang.IllegalArgumentException()
@@ -208,7 +252,8 @@ class RemapHandler(val activity: BaseMyExpenses<*>) : FragmentResultListener {
                     val splitIds = selectionState.filter { it.isSplit }.map { it.id }
                     val excludedFromSplit =
                         viewModel.checkTransferAccountOfSplitParts(splitIds).getOrElse {
-                            showSnackBar(it.safeMessage); return@launch
+                            showSnackBar(it.safeMessage)
+                            return@launch
                         }
                     val transferAccountIds = selectionState.mapNotNull { it.transferAccount }
                     val currentId = currentAccount?.id ?: 0L
@@ -233,9 +278,11 @@ class RemapHandler(val activity: BaseMyExpenses<*>) : FragmentResultListener {
                     val hasExpense = selectionState.any { it.amount.amountMinor < 0 }
                     val hasIncome = selectionState.any { it.amount.amountMinor > 0 }
                     currentAccount?.let { account ->
-                        val accountTypes = if (account.isAggregate)
+                        val accountTypes = if (account.isAggregate) {
                             selectionState.mapNotNull { it.accountType }.distinct().toLongArray()
-                        else longArrayOf((account as FullAccount).type.id)
+                        } else {
+                            longArrayOf((account as FullAccount).type.id)
+                        }
                         val type = when {
                             hasExpense && !hasIncome -> -1
                             hasIncome && !hasExpense -> 1

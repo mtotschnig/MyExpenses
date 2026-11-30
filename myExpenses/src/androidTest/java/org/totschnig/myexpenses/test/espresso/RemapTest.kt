@@ -13,6 +13,8 @@ import androidx.test.espresso.matcher.RootMatchers.isDialog
 import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.espresso.matcher.ViewMatchers.withText
 import com.google.common.truth.Truth.assertThat
+import java.time.LocalDate
+import java.time.LocalDateTime
 import kotlinx.coroutines.runBlocking
 import org.hamcrest.CoreMatchers.allOf
 import org.junit.Test
@@ -37,9 +39,6 @@ import org.totschnig.myexpenses.testutils.BaseMyExpensesTest
 import org.totschnig.myexpenses.testutils.TestShard4
 import org.totschnig.myexpenses.testutils.cleanup
 import org.totschnig.myexpenses.util.epoch2LocalDate
-import java.time.LocalDate
-import java.time.LocalDateTime
-
 
 @TestShard4
 class RemapTest : BaseMyExpensesTest() {
@@ -66,13 +65,44 @@ class RemapTest : BaseMyExpensesTest() {
         doRemapDate(clone = true, updateValueDate = true)
     }
 
-    private fun doRemapDate(clone: Boolean, updateValueDate: Boolean = false) {
-        val account1 = buildAccount("K1")
+    @Test
+    fun remapDateCashAccount() {
+        prefHandler.putBoolean(
+            org.totschnig.myexpenses.preference.PrefKey.TRANSACTION_WITH_VALUE_DATE,
+            true
+        )
+        val account1 = buildAccount("K1", type = org.totschnig.myexpenses.model.AccountType.CASH)
         val today = LocalDate.now()
-        val remapDate = if (today.dayOfMonth > 15)
+        val remapDate = if (today.dayOfMonth > 15) today.minusDays(10) else today.plusDays(10)
+        val transaction = repository.insertTransaction(
+            accountId = account1.id,
+            amount = amount,
+            date = today.atTime(12, 0)
+        )
+        launch(account1.id)
+        openCab(R.id.REMAP_PARENT)
+        clickMenuItemCompose(R.id.REMAP_DATE_COMMAND)
+        setDate(remapDate)
+
+        confirmRemap(doClone = false, updateValueDate = false)
+
+        val restored = repository.loadTransaction(transaction.id)
+        assertThat(epoch2LocalDate(restored.data.date)).isEqualTo(remapDate)
+        assertThat(epoch2LocalDate(restored.data.valueDate)).isEqualTo(remapDate)
+    }
+
+    private fun doRemapDate(clone: Boolean, updateValueDate: Boolean = false) {
+        prefHandler.putBoolean(
+            org.totschnig.myexpenses.preference.PrefKey.TRANSACTION_WITH_VALUE_DATE,
+            true
+        )
+        val account1 = buildAccount("K1", type = org.totschnig.myexpenses.model.AccountType.BANK)
+        val today = LocalDate.now()
+        val remapDate = if (today.dayOfMonth > 15) {
             today.minusDays(10)
-        else
+        } else {
             today.plusDays(10)
+        }
         val transaction = repository.insertTransaction(
             accountId = account1.id,
             amount = amount,
@@ -111,7 +141,6 @@ class RemapTest : BaseMyExpensesTest() {
             }
         }
     }
-
 
     @Test
     fun remapAccountShouldUpdateTransferPeer() {
@@ -152,7 +181,8 @@ class RemapTest : BaseMyExpensesTest() {
                 "(SELECT $KEY_ACCOUNTID FROM $TABLE_TRANSACTIONS parent WHERE $KEY_ROWID = $VIEW_EXTENDED.$KEY_PARENTID)"
             ),
             "$KEY_PARENTID IS NOT NULL",
-            null, null
+            null,
+            null
         )!!.use { cursor ->
             cursor.asSequence.forEach {
                 assertThat(it.getLong(1)).isEqualTo(it.getLong(0))
@@ -161,7 +191,6 @@ class RemapTest : BaseMyExpensesTest() {
         cleanup {
             repository.deleteAccount(account1.id)
             repository.deleteAccount(account2.id)
-
         }
     }
 
@@ -181,7 +210,7 @@ class RemapTest : BaseMyExpensesTest() {
         repository.insertTransfer(
             account1.id,
             account2.id,
-            amount,
+            amount
         )
         val catLabel = "Food"
         val catId = writeCategory(catLabel)
@@ -205,14 +234,15 @@ class RemapTest : BaseMyExpensesTest() {
                 KEY_CATID,
                 "(SELECT $KEY_CATID FROM $TABLE_TRANSACTIONS peer WHERE $KEY_ROWID = $VIEW_EXTENDED.$KEY_TRANSFER_PEER)"
             ),
-            null, null, null
+            null,
+            null,
+            null
         )!!.use { cursor ->
             cursor.asSequence.forEach {
                 assertThat(it.getLong(1)).isEqualTo(it.getLong(0))
             }
         }
     }
-
 
     private fun doRemapAccount(accountId: Long, target: String, doClone: Boolean = false) {
         launch(accountId)
@@ -221,7 +251,7 @@ class RemapTest : BaseMyExpensesTest() {
         composeTestRule.onAllNodesWithText(target)
             .filterToOne(hasAnyAncestor(hasTestTag(TEST_TAG_SELECT_DIALOG)))
             .performClick()
-        //Espresso recorder
+        // Espresso recorder
 
         onView(
             allOf(
@@ -252,12 +282,11 @@ class RemapTest : BaseMyExpensesTest() {
             onView(
                 allOf(
                     withId(android.R.id.button1),
-                    withText(targetText),
+                    withText(targetText)
                 )
             ).inRoot(isDialog()).perform(ViewActions.scrollTo(), click())
         } catch (_: Throwable) {
             composeTestRule.onNodeWithText(targetText).performClick()
         }
     }
-
 }
