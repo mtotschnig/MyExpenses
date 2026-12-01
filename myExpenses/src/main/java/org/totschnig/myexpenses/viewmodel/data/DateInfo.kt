@@ -25,7 +25,6 @@ import org.totschnig.myexpenses.provider.TransactionProvider
 import org.totschnig.myexpenses.provider.getIntIfExistsOr0
 import org.totschnig.myexpenses.provider.getLocalDateIfExists
 import org.totschnig.myexpenses.util.GroupingInfo
-import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 
 @Immutable
 data class DateInfo(
@@ -55,13 +54,8 @@ data class DateInfo(
                 uri = TransactionProvider.DUAL_URI,
                 projection = projection()
             ).map { query ->
-                try {
-                    query.run()?.use { cursor ->
-                        if (cursor.moveToFirst()) fromCursor(cursor) else null
-                    }
-                } catch (e: Exception) {
-                    CrashHandler.report(e)
-                    null
+                query.run()?.use { cursor ->
+                    if (cursor.moveToFirst()) fromCursor(cursor) else null
                 } ?: EMPTY
             }
 

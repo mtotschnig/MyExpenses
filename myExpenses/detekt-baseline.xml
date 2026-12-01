@@ -324,6 +324,7 @@
     <ID>LongMethod:PartyListViewModel.kt:PartyListViewModel$fun mergeParties</ID>
     <ID>LongMethod:PdfPrinter.kt:PdfPrinter$@Throws(DocumentException::class, IOException::class) private fun addTransactionList</ID>
     <ID>LongMethod:PdfPrinter.kt:PdfPrinter$@Throws(IOException::class, DocumentException::class) fun print: Pair&lt;Uri, String&gt;</ID>
+    <ID>LongMethod:PdfPrinter.kt:PdfPrinter$fun Transaction2.print: List&lt;String&gt;</ID>
     <ID>LongMethod:PlanExecutor.kt:PlanExecutor$@RequiresPermission(allOf = [Manifest.permission.READ_CALENDAR, Manifest.permission.WRITE_CALENDAR]) @SuppressLint("InlinedApi") override suspend fun doWork: Result</ID>
     <ID>LongMethod:PlanMonthFragment.kt:PlanMonthFragment.CaldroidCustomAdapter$override fun getView: View</ID>
     <ID>LongMethod:PlanNotificationClickHandler.kt:PlanNotificationClickHandler$@Deprecated("Deprecated in Java") override fun onHandleIntent</ID>
@@ -766,7 +767,6 @@
     <ID>MaxLineLength:BudgetActivity.kt:BudgetActivity$if (category.level == 1) R.string.budget_exceeded_error_2 else R.string.sub_budget_exceeded_error_2</ID>
     <ID>MaxLineLength:BudgetLegacy.kt:context.getString(if (level &gt; 1) R.string.sub_budget_exceeded_error_2 else R.string.budget_exceeded_error_2)</ID>
     <ID>MaxLineLength:BudgetViewModel2.kt:BudgetViewModel2$keepCriterion = if (allocatedOnly) { { !(it.budget == BudgetAllocation.EMPTY &amp;&amp; it.sum == 0L) } } else null</ID>
-    <ID>MaxLineLength:BudgetWidget.kt:BudgetWidget$if (daysRemain &amp;&amp; withinBudget) amountFormatted(budgetInfo.remainingBudget / budgetInfo.remainingDays) else "-"</ID>
     <ID>MaxLineLength:ButtonWithDialog.kt:ButtonWithDialog$context: Context</ID>
     <ID>MaxLineLength:CalculatorInputTest.kt:CalculatorInputTest$testHelper("10", R.id.b1, R.id.b0, R.id.b0, R.id.bMultiply, R.id.b1, R.id.b0, R.id.bPercent)</ID>
     <ID>MaxLineLength:CalculatorInputTest.kt:CalculatorInputTest$testHelper("1000", R.id.b1, R.id.b0, R.id.b0, R.id.bDivide, R.id.b1, R.id.b0, R.id.bPercent)</ID>
@@ -910,8 +910,6 @@
     <ID>MaxLineLength:Party.kt:Party$get() = id != NULL_ITEM_ID &amp;&amp; !mappedTransactions &amp;&amp; !mappedTemplates &amp;&amp; !mappedDebts &amp;&amp; duplicates.all { it.isUnused }</ID>
     <ID>MaxLineLength:PartyListViewModel.kt:PartyListViewModel$)</ID>
     <ID>MaxLineLength:PdfHelper.kt:PdfHelper.&lt;no name provided&gt;$if (hasAnyRtl(text) || layoutDirectionFromLocaleIsRTL) PdfWriter.RUN_DIRECTION_RTL else PdfWriter.RUN_DIRECTION_LTR</ID>
-    <ID>MaxLineLength:PdfPrinter.kt:PdfPrinter$horizontalAlignment = if (helper.layoutDirectionFromLocaleIsRTL) Element.ALIGN_LEFT else Element.ALIGN_RIGHT</ID>
-    <ID>MaxLineLength:PdfPrinter.kt:PdfPrinter$horizontalAlignment = if (helper.layoutDirectionFromLocaleIsRTL) Element.ALIGN_RIGHT else Element.ALIGN_LEFT</ID>
     <ID>MaxLineLength:PermissionHelper.kt:PermissionHelper$PERMISSIONS_REQUEST_NOTIFICATIONS_AUTO_BACKUP -&gt; context.getString(R.string.notifications_permission_required_auto_backup)</ID>
     <ID>MaxLineLength:PermissionHelper.kt:PermissionHelper$PERMISSIONS_REQUEST_NOTIFICATIONS_PLANNER -&gt; Utils.getTextWithAppName(context, R.string.notifications_permission_required_planner).toString()</ID>
     <ID>MaxLineLength:PermissionHelper.kt:PermissionHelper$PERMISSIONS_REQUEST_NOTIFICATIONS_WEBUI -&gt; context.getString(R.string.notifications_permission_required_webui)</ID>
@@ -1125,9 +1123,7 @@
     <ID>NewLineAtEndOfFile:BudgetProgress.kt:org.totschnig.myexpenses.viewmodel.data.BudgetProgress.kt</ID>
     <ID>NewLineAtEndOfFile:BudgetSyncHelper.kt:org.totschnig.myexpenses.viewmodel.BudgetSyncHelper.kt</ID>
     <ID>NewLineAtEndOfFile:BudgetViewModel2.kt:org.totschnig.myexpenses.viewmodel.BudgetViewModel2.kt</ID>
-    <ID>NewLineAtEndOfFile:BudgetWidget.kt:org.totschnig.myexpenses.widget.BudgetWidget.kt</ID>
     <ID>NewLineAtEndOfFile:BudgetWidgetConfigure.kt:org.totschnig.myexpenses.activity.BudgetWidgetConfigure.kt</ID>
-    <ID>NewLineAtEndOfFile:BudgetWidgetUpdateWorkerTest.kt:org.totschnig.myexpenses.service.BudgetWidgetUpdateWorkerTest.kt</ID>
     <ID>NewLineAtEndOfFile:ButtonOnShowDisabler.kt:org.totschnig.myexpenses.dialog.ButtonOnShowDisabler.kt</ID>
     <ID>NewLineAtEndOfFile:ButtonWithDialog.kt:org.totschnig.myexpenses.ui.ButtonWithDialog.kt</ID>
     <ID>NewLineAtEndOfFile:CalculatorInput.kt:org.totschnig.myexpenses.activity.CalculatorInput.kt</ID>
