@@ -6,6 +6,9 @@ import android.content.Intent
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.preference.PreferenceFragmentCompat
+import java.time.MonthDay
+import java.util.Calendar
+import java.util.Locale
 import kotlinx.serialization.json.Json
 import org.totschnig.myexpenses.BuildConfig
 import org.totschnig.myexpenses.R
@@ -30,12 +33,9 @@ import org.totschnig.myexpenses.viewmodel.Payee
 import org.totschnig.myexpenses.viewmodel.Position
 import org.totschnig.myexpenses.viewmodel.ReferenceNumber
 import org.totschnig.myexpenses.viewmodel.Tags
-import java.util.Calendar
-import java.util.Locale
 
 interface PrefHandler {
     fun getKey(key: PrefKey): String
-
 
     fun getString(key: String, defValue: String? = null): String?
     fun putString(key: String, value: String?)
@@ -69,7 +69,6 @@ interface PrefHandler {
 
     fun getFloat(key: String, defValue: Float): Float
     fun getFloat(key: PrefKey, defValue: Float): Float = getFloat(getKey(key), defValue)
-
 
     fun getOrderedStringSet(key: String, separator: Char = ':'): Set<String>?
     fun getOrderedStringSet(key: PrefKey, separator: Char = ':') =
@@ -125,6 +124,16 @@ interface PrefHandler {
             null
         } ?: 1
 
+    val yearStart: MonthDay
+        get() = try {
+            getString(PrefKey.GROUP_YEAR_STARTS, "01-01")?.let {
+                val parts = it.split("-")
+                MonthDay.of(parts[0].toInt(), parts[1].toInt())
+            }
+        } catch (_: Exception) {
+            null
+        } ?: MonthDay.of(1, 1)
+
     val weekStart
         get() = try {
             getString(PrefKey.GROUP_WEEK_STARTS)?.toInt()
@@ -145,7 +154,7 @@ interface PrefHandler {
 
     val isProtected
         get() = getBoolean(PrefKey.PROTECTION_LEGACY, false) ||
-                getBoolean(PrefKey.PROTECTION_DEVICE_LOCK_SCREEN, false)
+            getBoolean(PrefKey.PROTECTION_DEVICE_LOCK_SCREEN, false)
 
     val shouldSecureWindow
         get() = isProtected && !getBoolean(PrefKey.PROTECTION_ALLOW_SCREENSHOT, false)
@@ -177,7 +186,7 @@ interface PrefHandler {
     fun createShowDetailsIntent(
         context: Context,
         requestCode: Int,
-        transaction: Transaction,
+        transaction: Transaction
     ): PendingIntent = PendingIntent.getActivity(
         context,
         requestCode,
@@ -248,14 +257,16 @@ var PrefHandler.printLayoutColumnWidths: List<Int>
     }
 
 var PrefHandler.isOnboardingCompleted: Boolean
-    get() =  getBoolean(PrefKey.ONBOARDING_COMPLETED, false) ||
-            getInt(PrefKey.CURRENT_VERSION, -1) != -1
+    get() = getBoolean(PrefKey.ONBOARDING_COMPLETED, false) ||
+        getInt(PrefKey.CURRENT_VERSION, -1) != -1
     set(value) {
         putBoolean(PrefKey.ONBOARDING_COMPLETED, value)
     }
 
 enum class ColorSource {
-    TYPE, SIGN, TYPE_WITH_SIGN;
+    TYPE,
+    SIGN,
+    TYPE_WITH_SIGN;
 
     fun transformType(type: Byte) = type.takeIf { it == FLAG_NEUTRAL } ?: when (this) {
         TYPE -> type
@@ -265,5 +276,6 @@ enum class ColorSource {
 }
 
 enum class TagStyle {
-    OUTLINE, FILLED
+    OUTLINE,
+    FILLED
 }

@@ -414,6 +414,10 @@ open class MyApplication :
             prefHandler.matches(key, PrefKey.GROUP_MONTH_STARTS) -> {
                 onGroupingStartChanged(Grouping.MONTH)
             }
+
+            prefHandler.matches(key, PrefKey.GROUP_YEAR_STARTS) -> {
+                onGroupingStartChanged(Grouping.YEAR)
+            }
         }
     }
 
