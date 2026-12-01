@@ -20,6 +20,11 @@ import androidx.documentfile.provider.DocumentFile
 import androidx.test.core.app.ApplicationProvider
 import com.google.common.truth.Expect
 import com.google.gson.JsonParser
+import java.io.File
+import java.io.FileReader
+import java.io.IOException
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
 import org.apache.commons.text.translate.UnicodeEscaper
 import org.junit.Before
 import org.junit.Rule
@@ -43,34 +48,28 @@ import org.totschnig.myexpenses.export.AbstractExporter.Companion.UTF_8_BOM
 import org.totschnig.myexpenses.model.CrStatus
 import org.totschnig.myexpenses.model.CurrencyUnit
 import org.totschnig.myexpenses.model.ExportFormat
-import org.totschnig.myexpenses.model.generateUuid
 import org.totschnig.myexpenses.model.PREDEFINED_NAME_BANK
 import org.totschnig.myexpenses.model.PREDEFINED_NAME_CASH
 import org.totschnig.myexpenses.model.PreDefinedPaymentMethod
+import org.totschnig.myexpenses.model.generateUuid
 import org.totschnig.myexpenses.model2.Account
 import org.totschnig.myexpenses.provider.SPLIT_CATID
 import org.totschnig.myexpenses.provider.filter.CategoryCriterion
 import org.totschnig.myexpenses.provider.filter.Criterion
 import org.totschnig.myexpenses.util.toEpoch
-import java.io.File
-import java.io.FileReader
-import java.io.IOException
-import java.time.LocalDateTime
-import java.time.format.DateTimeFormatter
-
 
 @RunWith(RobolectricTestRunner::class)
 class ExportTest : BaseTestWithRepository() {
     private val openingBalance = 100L
     private val expense1 = -10L
 
-    //status cleared
+    // status cleared
     private val expense2 = -20L
     private val income1 = 30L
     private val income2 = 40L
     private val transferP = 50L
 
-    //status reconciled
+    // status reconciled
     private val transferN = 60L
     private val expense3 = -100L
     private val income3 = 100L
@@ -173,7 +172,8 @@ class ExportTest : BaseTestWithRepository() {
                 date = splitDate,
                 payeeId = repository.requireParty("N.N."),
                 uuid = generateUuid()
-            ), listOf(
+            ),
+            listOf(
                 Transaction(
                     accountId = account1.id,
                     amount = part1,
@@ -190,7 +190,10 @@ class ExportTest : BaseTestWithRepository() {
                 )
             )
         )
-        repository.saveTagsForTransaction(longArrayOf(tag1Id, tag2Id), split.splitParts!![1].data.id)
+        repository.saveTagsForTransaction(
+            longArrayOf(tag1Id, tag2Id),
+            split.splitParts!![1].data.id
+        )
 
         uuidList.add(split.splitParts[0].data.uuid)
         uuidList.add(split.splitParts[1].data.uuid)
@@ -214,7 +217,7 @@ class ExportTest : BaseTestWithRepository() {
             comment = "Income inserted after first export",
             crStatus = CrStatus.UNRECONCILED,
             date = base.plusSeconds(1),
-            payeeId = repository.requireParty("N.N."),
+            payeeId = repository.requireParty("N.N.")
         )
     }
 
@@ -293,7 +296,6 @@ class ExportTest : BaseTestWithRepository() {
         return account
     }
 
-
     @Test
     fun testExportQIF() {
         val linesQIF = arrayOf(
@@ -352,10 +354,11 @@ class ExportTest : BaseTestWithRepository() {
 
     @Test
     fun testExportCSV() {
+        val cheque = context.getString(R.string.pm_cheque)
         val linesCSV = arrayOf(
             csvHeader(';', false),
-            """"";"$date";"";"0";"0.10";"";"";"${context.getString(R.string.pm_cheque)}";"*";"1";"";"Tag One, 'Tags, Tags, Tags'"""",
-            """"";"$date";"N.N.";"0";"0.20";"Main";"";"${context.getString(R.string.pm_cheque)}";"";"2";"";""""",
+            """"";"$date";"";"0";"0.10";"";"";"$cheque";"*";"1";"";"Tag One, 'Tags, Tags, Tags'"""",
+            """"";"$date";"N.N.";"0";"0.20";"Main";"";"$cheque";"";"2";"";""""",
             """"";"$date";"";"0.30";"0";"Main > Sub";"";"";"";"";"picture.png";""""",
             "\"\";\"$date\";\"\";\"0.40\";\"0\";\"Main > Sub\";\"Note for myself with \"\"quote\"\"\";\"\";\"\";\"\";\"\";\"\"",
             """"";"$date";"";"0.50";"0";"[Account 2]";"";"";"X";"";"";""""",
@@ -427,11 +430,15 @@ class ExportTest : BaseTestWithRepository() {
 
     @Test
     fun testExportCSVCustomFormat() {
-        val date =   base.format(DateTimeFormatter.ofPattern("M/d/yyyy"))
+        val date = base.format(DateTimeFormatter.ofPattern("M/d/yyyy"))
         val linesCSV = arrayOf(
             csvHeader(',', false),
-            """"","$date","","0","0,10","","","${context.getString(R.string.pm_cheque)}","*","1","","Tag One, 'Tags, Tags, Tags'"""",
-            """"","$date","N.N.","0","0,20","Main","","${context.getString(R.string.pm_cheque)}","","2","",""""",
+            """"","$date","","0","0,10","","","${context.getString(
+                R.string.pm_cheque
+            )}","*","1","","Tag One, 'Tags, Tags, Tags'"""",
+            """"","$date","N.N.","0","0,20","Main","","${context.getString(
+                R.string.pm_cheque
+            )}","","2","",""""",
             """"","$date","","0,30","0","Main > Sub","","","","","picture.png",""""",
             "\"\",\"$date\",\"\",\"0,40\",\"0\",\"Main > Sub\",\"Note for myself with \"\"quote\"\"\",\"\",\"\",\"\",\"\",\"\"",
             """"","$date","","0,50","0","[Account 2]","","","X","","",""""",
@@ -557,11 +564,11 @@ class ExportTest : BaseTestWithRepository() {
 
     @Test
     fun testExportNotYetExported() {
+        val cheque = context.getString(R.string.pm_cheque)
         val linesCSV = arrayOf(
             csvHeader(';', false),
-            "\"\";\"" + date + "\";\"\";\"0\";\"1.00\";\"\";\"Expense inserted after first export\";\""
-                    + context.getString(R.string.pm_cheque) + "\";\"\";\"3\";\"\";\"\"",
-            "\"\";\"$date\";\"N.N.\";\"1.00\";\"0\";\"\";\"Income inserted after first export\";\"\";\"\";\"\";\"\";\"\""
+            """"";"$date";"";"0";"1.00";"";"Expense inserted after first export";"$cheque";"";"3";"";""""",
+            """"";"$date";"N.N.";"1.00";"0";"";"Income inserted after first export";"";"";"";"";"""""
         )
         val account = insertData1()
         expect.that(
@@ -664,8 +671,18 @@ class ExportTest : BaseTestWithRepository() {
         writeCategory("Sub", cat1Id)
         val result = CategoryExporter.export(context, "UTF-8", lazyFile)
         result.onSuccess {
-            //includes default transfer category, that is automatically set up
-            compare(arrayOf("!Type:Cat", "N${context.getString(R.string.transfer)}", "^", "NMain", "^", "NMain:Sub", "^"))
+            // includes default transfer category, that is automatically set up
+            compare(
+                arrayOf(
+                    "!Type:Cat",
+                    "N${context.getString(R.string.transfer)}",
+                    "^",
+                    "NMain",
+                    "^",
+                    "NMain:Sub",
+                    "^"
+                )
+            )
         }.onFailure {
             expect.fail()
         }
@@ -675,11 +692,11 @@ class ExportTest : BaseTestWithRepository() {
     fun testSplitCategoryLevels() {
         val linesCSV = arrayOf(
             csvHeader(';', false, 3, splitAmount = false, splitDateTime = true),
-            "\"\";\"$date\";\"$time\";\"\";\"0.30\";\"A\";\"\";\"\";\"\";\"\";\"\";\"\";\"\";\"\"",
-            "\"\";\"$date\";\"$time\";\"\";\"0.30\";\"A\";\"B\";\"\";\"\";\"\";\"\";\"\";\"\";\"\"",
-            "\"\";\"$date\";\"$time\";\"\";\"0.30\";\"A\";\"B\";\"C\";\"\";\"\";\"\";\"\";\"\";\"\"",
-            "\"\";\"$date\";\"$time\";\"\";\"-0.10\";\"\";\"\";\"\";\"\";\"\";\"\";\"\";\"\";\"\"",
-            "\"\";\"$date\";\"$time\";\"\";\"0.50\";\"[Account 2]\";\"\";\"\";\"\";\"\";\"\";\"\";\"\";\"\""
+            """"";"$date";"$time";"";"0.30";"A";"";"";"";"";"";"";"";""""",
+            """"";"$date";"$time";"";"0.30";"A";"B";"";"";"";"";"";"";""""",
+            """"";"$date";"$time";"";"0.30";"A";"B";"C";"";"";"";"";"";""""",
+            """"";"$date";"$time";"";"-0.10";"";"";"";"";"";"";"";"";""""",
+            """"";"$date";"$time";"";"0.50";"[Account 2]";"";"";"";"";"";"";"";"""""
         )
         expect.that(
             CsvExporter(
@@ -710,9 +727,11 @@ class ExportTest : BaseTestWithRepository() {
         outFile.bufferedReader().use { reader ->
             var count = 0
             while (reader.readLine()?.also { line ->
-                    //println("[$count]: $line")
-                    expect.withMessage("Line $count does not match").that(line).isEqualTo(lines[count])
-                } != null) {
+                    // println("[$count]: $line")
+                    expect.withMessage("Line $count does not match").that(line)
+                        .isEqualTo(lines[count])
+                } != null
+            ) {
                 count++
             }
             expect.that(count).isEqualTo(lines.size)
@@ -730,8 +749,9 @@ class ExportTest : BaseTestWithRepository() {
         val columns = buildList {
             add(context.getString(R.string.split_transaction))
             add(context.getString(R.string.date))
-            if (splitDateTime)
+            if (splitDateTime) {
                 add(context.getString(R.string.time))
+            }
             add(context.getString(R.string.payer_or_payee))
             if (splitAmount) {
                 add(context.getString(R.string.income))

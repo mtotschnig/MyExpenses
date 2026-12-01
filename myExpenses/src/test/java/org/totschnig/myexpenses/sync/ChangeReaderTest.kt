@@ -5,9 +5,7 @@ import org.junit.Test
 import org.totschnig.myexpenses.sync.json.TransactionChange
 import org.totschnig.myexpenses.sync.json.Utils
 
-
 class ChangeReaderTest {
-
 
     @Test
     fun shouldParseIntoListOfChanges() {
@@ -27,8 +25,12 @@ class ChangeReaderTest {
 
         val json = String.format(
             java.util.Locale.US,
-            "[{\"type\":\"created\",\"uuid\":\"%s\",\"timeStamp\":%d,\"date\":%d,\"amount\":%d,\"crStatus\":\"%s\"}]",
-            uuid, timestamp, date, amount, crStatus
+            """[{"type":"created","uuid":"%s","timeStamp":%d,"date":%d,"amount":%d,"crStatus":"%s"}]""",
+            uuid,
+            timestamp,
+            date,
+            amount,
+            crStatus
         )
         val result = Utils.getChanges(json)
         assertThat(result).hasSize(1)

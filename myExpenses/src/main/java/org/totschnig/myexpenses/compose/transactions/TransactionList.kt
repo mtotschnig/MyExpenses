@@ -623,11 +623,6 @@ fun TransactionList(
                                 renderer.Render(
                                     transaction = transaction,
                                     modifier = Modifier
-                                        .animateItem(
-                                            fadeInSpec = tween(durationMillis = 500),
-                                            fadeOutSpec = tween(durationMillis = 500),
-                                            placementSpec = null
-                                        )
                                         .conditional(transaction.date >= futureCriterionDate) {
                                             background(futureBackgroundColor)
                                         }

@@ -7,15 +7,15 @@ import com.google.gson.GsonBuilder
 import com.google.gson.JsonPrimitive
 import com.google.gson.JsonSerializationContext
 import com.google.gson.JsonSerializer
+import java.lang.reflect.Type
+import java.math.BigDecimal
+import java.time.ZonedDateTime
 import org.totschnig.myexpenses.model.CrStatus
 import org.totschnig.myexpenses.model.CurrencyContext
 import org.totschnig.myexpenses.model.ExportFormat
 import org.totschnig.myexpenses.model.TransactionDTO
 import org.totschnig.myexpenses.model2.Account
 import org.totschnig.myexpenses.provider.filter.Criterion
-import java.lang.reflect.Type
-import java.math.BigDecimal
-import java.time.ZonedDateTime
 
 /**
  * @param account          Account to print
@@ -37,26 +37,39 @@ class JSONExporter(
     private val appendix: String = ""
 ) :
     AbstractExporter(
-        account, currencyContext, filter, notYetExportedP, dateFormat,
-        decimalSeparator, encoding
+        account,
+        currencyContext,
+        filter,
+        notYetExportedP,
+        dateFormat,
+        decimalSeparator,
+        encoding
     ) {
 
-    val gson: Gson =  GsonBuilder()
-        .registerTypeAdapter(ZonedDateTime::class.java, object: JsonSerializer<ZonedDateTime> {
-            override fun serialize(
-                zonedDateTime: ZonedDateTime,
-                typeOfSrc: Type,
-                context: JsonSerializationContext
-            ) = JsonPrimitive(dateFormatter.format(zonedDateTime))
-        })
+    val gson: Gson = GsonBuilder()
+        .registerTypeAdapter(
+            ZonedDateTime::class.java,
+            object : JsonSerializer<ZonedDateTime> {
+                override fun serialize(
+                    zonedDateTime: ZonedDateTime,
+                    typeOfSrc: Type,
+                    context: JsonSerializationContext
+                ) = JsonPrimitive(dateFormatter.format(zonedDateTime))
+            }
+        )
         .create()
 
     override val format = ExportFormat.JSON
 
     override val useCategoryOfFirstPartForParent = false
 
-    override fun header(context: Context) =
-        "$preamble{\"uuid\":${gson.toJson(account.uuid)},\"label\":${gson.toJson(account.label)},\"currency\":${gson.toJson(account.currency)},\"openingBalance\":${gson.toJson(openingBalance)},\"transactions\": ["
+    override fun header(context: Context): String {
+        val uuid = gson.toJson(account.uuid)
+        val label = gson.toJson(account.label)
+        val currency = gson.toJson(account.currency)
+        val openingBalance = gson.toJson(openingBalance)
+        return """$preamble{"uuid":$uuid,"label":$label,"currency":$currency,"openingBalance":$openingBalance,"transactions": ["""
+    }
 
     override fun TransactionDTO.marshall(categoryPaths: Map<Long, List<String>>): String =
         gson.toJson(convert(this))
@@ -65,7 +78,7 @@ class JSONExporter(
 
     override fun footer(): String = "]}$appendix"
 
-    private fun convert(dto: TransactionDTO) : Transaction = with(dto) {
+    private fun convert(dto: TransactionDTO): Transaction = with(dto) {
         Transaction(
             uuid = uuid,
             date = date,
