@@ -24,7 +24,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -38,6 +37,7 @@ import org.totschnig.myexpenses.provider.DatabaseConstants.month
 import org.totschnig.myexpenses.provider.DatabaseConstants.week
 import org.totschnig.myexpenses.provider.DatabaseConstants.yearOfMonthStart
 import org.totschnig.myexpenses.provider.DatabaseConstants.yearOfWeekStart
+import org.totschnig.myexpenses.provider.DatabaseConstants.yearOfYearStart
 import org.totschnig.myexpenses.provider.KEY_BUDGET
 import org.totschnig.myexpenses.provider.KEY_BUDGETID
 import org.totschnig.myexpenses.provider.KEY_BUDGET_ROLLOVER_NEXT
@@ -93,13 +93,11 @@ abstract class DistributionViewModelBase<T : DistributionAccountInfo>(
     val grouping: Grouping
         get() = groupingInfo?.grouping ?: Grouping.NONE
 
-
     var groupingInfo: GroupingInfo?
         get() = savedStateHandle.get<GroupingInfo>(KEY_GROUPING_INFO)
         set(value) {
             savedStateHandle[KEY_GROUPING_INFO] = value
         }
-
 
     suspend fun nextGrouping() = groupingInfo?.let {
         GroupingNavigator.next(
@@ -133,6 +131,7 @@ abstract class DistributionViewModelBase<T : DistributionAccountInfo>(
                 }
 
                 Grouping.MONTH -> DateInfoExtra(11, null)
+
                 else -> DateInfoExtra(0, null)
             }
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribedWithTimeout, null)
@@ -144,7 +143,9 @@ abstract class DistributionViewModelBase<T : DistributionAccountInfo>(
     ) { groupingInfo, dateInfo, dateInfoExtra ->
         if (groupingInfo.grouping == Grouping.NONE) {
             defaultDisplayTitle
-        } else if (dateInfoExtra != null && (groupingInfo.grouping != Grouping.WEEK || dateInfoExtra.weekStart != null)) {
+        } else if (dateInfoExtra != null &&
+            (groupingInfo.grouping != Grouping.WEEK || dateInfoExtra.weekStart != null)
+        ) {
             groupingInfo.grouping.getDisplayTitle(
                 localizedContext,
                 groupingInfo.year,
@@ -152,7 +153,9 @@ abstract class DistributionViewModelBase<T : DistributionAccountInfo>(
                 dateInfo,
                 dateInfoExtra.weekStart
             )
-        } else null
+        } else {
+            null
+        }
     }.filterNotNull()
 
     open val defaultDisplayTitle: String?
@@ -202,7 +205,7 @@ abstract class DistributionViewModelBase<T : DistributionAccountInfo>(
             },
             keepCriterion = keepCriterion,
             idMapper = idMapper
-        ).mapNotNull {
+        ).map {
             when (it) {
                 is LoadingState.Empty -> Category.EMPTY
                 is LoadingState.Data -> it.data
@@ -215,17 +218,15 @@ abstract class DistributionViewModelBase<T : DistributionAccountInfo>(
     private fun buildFilterClause(
         groupingInfo: GroupingInfo,
         whereFilter: Criterion?
-    ): String {
-        return listOfNotNull(
-            dateFilterClause(groupingInfo),
-            whereFilter?.getSelectionForParts()
-        ).joinToString(" AND ")
-    }
+    ): String = listOfNotNull(
+        dateFilterClause(groupingInfo),
+        whereFilter?.getSelectionForParts()
+    ).joinToString(" AND ")
 
     open fun dateFilterClause(groupingInfo: GroupingInfo) = with(groupingInfo) {
         val yearExpression = "$YEAR = $year"
         when (grouping) {
-            Grouping.YEAR -> yearExpression
+            Grouping.YEAR -> "$yearOfYearStart = $year"
             Grouping.DAY -> "$yearExpression AND $DAY = $second"
             Grouping.WEEK -> "$yearOfWeekStart = $year AND $week = $second"
             Grouping.MONTH -> "$yearOfMonthStart = $year AND $month = $second"
@@ -248,16 +249,19 @@ abstract class DistributionViewModelBase<T : DistributionAccountInfo>(
     open val withIncomeSum = true
 
     private val sumProjection by lazy {
-        if (withIncomeSum) arrayOf(KEY_SUM_EXPENSES, KEY_SUM_INCOME) else
+        if (withIncomeSum) {
+            arrayOf(KEY_SUM_EXPENSES, KEY_SUM_INCOME)
+        } else {
             arrayOf(KEY_SUM_EXPENSES)
+        }
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)
     val sums: Flow<Pair<Long, Long>> by lazy {
         combine(
             _accountInfo.filterNotNull(),
-            //if we ask for both expense and income, aggregateNeutral does not make sense, since
-            //then transactions from neutral categories would appear on both sides, giving meaningless results
+            // if we ask for both expense and income, aggregateNeutral does not make sense, since
+            // then transactions from neutral categories would appear on both sides, giving meaningless results
             if (withIncomeSum) flowOf(false) else aggregateNeutral,
             groupingInfoFlow,
             _whereFilter
@@ -282,13 +286,14 @@ abstract class DistributionViewModelBase<T : DistributionAccountInfo>(
                     aggregateNeutral.toString()
                 )
 
-                //if we have no income or expense, there is no row in the cursor
+                // if we have no income or expense, there is no row in the cursor
                 contentResolver.observeQuery(
                     builder.build(),
                     sumProjection,
                     buildFilterClause(grouping, whereFilter),
                     whereFilter?.getSelectionArgs(true),
-                    null, true
+                    null,
+                    true
                 ).mapToOne {
                     Pair(
                         it.getLongIfExistsOr0(KEY_SUM_INCOME),

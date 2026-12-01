@@ -5,6 +5,8 @@ import android.content.ContentUris
 import android.content.ContentValues
 import android.net.Uri
 import androidx.annotation.VisibleForTesting
+import java.time.LocalDate
+import java.time.temporal.ChronoUnit
 import kotlinx.coroutines.flow.first
 import org.totschnig.myexpenses.model.CrStatus
 import org.totschnig.myexpenses.model.Grouping
@@ -16,6 +18,14 @@ import org.totschnig.myexpenses.provider.BaseTransactionProvider.Companion.budge
 import org.totschnig.myexpenses.provider.DatabaseConstants.DAY
 import org.totschnig.myexpenses.provider.DatabaseConstants.THIS_YEAR
 import org.totschnig.myexpenses.provider.DatabaseConstants.YEAR
+import org.totschnig.myexpenses.provider.DatabaseConstants.month
+import org.totschnig.myexpenses.provider.DatabaseConstants.thisYearOfMonthStart
+import org.totschnig.myexpenses.provider.DatabaseConstants.thisYearOfWeekStart
+import org.totschnig.myexpenses.provider.DatabaseConstants.thisYearOfYearStart
+import org.totschnig.myexpenses.provider.DatabaseConstants.week
+import org.totschnig.myexpenses.provider.DatabaseConstants.yearOfMonthStart
+import org.totschnig.myexpenses.provider.DatabaseConstants.yearOfWeekStart
+import org.totschnig.myexpenses.provider.DatabaseConstants.yearOfYearStart
 import org.totschnig.myexpenses.provider.KEY_BUDGET
 import org.totschnig.myexpenses.provider.KEY_BUDGETID
 import org.totschnig.myexpenses.provider.KEY_BUDGET_ROLLOVER_NEXT
@@ -28,12 +38,6 @@ import org.totschnig.myexpenses.provider.KEY_SECOND_GROUP
 import org.totschnig.myexpenses.provider.KEY_SUM_EXPENSES
 import org.totschnig.myexpenses.provider.KEY_UUID
 import org.totschnig.myexpenses.provider.KEY_YEAR
-import org.totschnig.myexpenses.provider.DatabaseConstants.month
-import org.totschnig.myexpenses.provider.DatabaseConstants.thisYearOfMonthStart
-import org.totschnig.myexpenses.provider.DatabaseConstants.thisYearOfWeekStart
-import org.totschnig.myexpenses.provider.DatabaseConstants.week
-import org.totschnig.myexpenses.provider.DatabaseConstants.yearOfMonthStart
-import org.totschnig.myexpenses.provider.DatabaseConstants.yearOfWeekStart
 import org.totschnig.myexpenses.provider.TransactionProvider
 import org.totschnig.myexpenses.provider.TransactionProvider.BUDGETS_URI
 import org.totschnig.myexpenses.provider.TransactionProvider.BUDGET_ALLOCATIONS_URI
@@ -54,21 +58,18 @@ import org.totschnig.myexpenses.viewmodel.data.Budget
 import org.totschnig.myexpenses.viewmodel.data.BudgetProgress
 import org.totschnig.myexpenses.viewmodel.data.DateInfo
 import org.totschnig.myexpenses.viewmodel.data.DateInfoExtra
-import java.time.LocalDate
-import java.time.temporal.ChronoUnit
-
 
 data class BudgetDuration(val start: LocalDate, val end: LocalDate)
 data class BudgetPeriod(
     val year: Int?,
     val second: Int?,
     val duration: BudgetDuration,
-    val description: String,
+    val description: String
 )
 
 fun budgetAllocationQueryUri(
     budgetId: Long,
-    groupingInfo: GroupingInfo,
+    groupingInfo: GroupingInfo
 ): Uri = budgetAllocationQueryUri(
     budgetId,
     if (groupingInfo.grouping == Grouping.NONE) null else groupingInfo.year.toString(),
@@ -78,13 +79,13 @@ fun budgetAllocationQueryUri(
 fun budgetAllocationQueryUri(
     budgetId: Long,
     year: String?,
-    second: String?,
+    second: String?
 ): Uri = BaseTransactionProvider.budgetAllocationQueryUri(budgetId, year, second)
 
 suspend fun Repository.sumLoaderForBudget(
     budget: Budget,
     aggregateNeutral: Boolean,
-    period: Pair<Int, Int>?,
+    period: Pair<Int, Int>?
 ): Triple<Uri, String, Array<String>?> {
     val sumBuilder = TransactionProvider.TRANSACTIONS_SUM_URI.buildUpon()
     budget.queryParameter?.let {
@@ -96,8 +97,11 @@ suspend fun Repository.sumLoaderForBudget(
     )
     val filterPersistence =
         FilterPersistence(dataStore, prefNameForCriteria(budget.id))
-    var filterClause = if (period == null) buildDateFilterClauseCurrentPeriod(budget) else
+    var filterClause = if (period == null) {
+        buildDateFilterClauseCurrentPeriod(budget)
+    } else {
         dateFilterClause(budget.grouping, period.first, period.second)
+    }
     val selectionArgs: Array<String>? = filterPersistence.getValue()?.let {
         filterClause += " AND " + it.getSelectionForParts()
         it.getSelectionArgs(true)
@@ -107,11 +111,12 @@ suspend fun Repository.sumLoaderForBudget(
 
 private fun buildDateFilterClauseCurrentPeriod(budget: Budget): String {
     val year = "$YEAR = $THIS_YEAR"
+    val second = budget.grouping.queryArgumentForThisSecond
     return when (budget.grouping) {
-        Grouping.YEAR -> year
-        Grouping.DAY -> "$year AND $DAY = ${budget.grouping.queryArgumentForThisSecond}"
-        Grouping.WEEK -> "$yearOfWeekStart = $thisYearOfWeekStart AND $week = ${budget.grouping.queryArgumentForThisSecond}"
-        Grouping.MONTH -> "$yearOfMonthStart = $thisYearOfMonthStart AND $month = ${budget.grouping.queryArgumentForThisSecond}"
+        Grouping.YEAR -> "$yearOfYearStart = $thisYearOfYearStart"
+        Grouping.DAY -> "$year AND $DAY = $second"
+        Grouping.WEEK -> "$yearOfWeekStart = $thisYearOfWeekStart AND $week = $second"
+        Grouping.MONTH -> "$yearOfMonthStart = $thisYearOfMonthStart AND $month = $second"
         Grouping.NONE -> budget.durationAsSqlFilter()
     }
 }
@@ -119,7 +124,7 @@ private fun buildDateFilterClauseCurrentPeriod(budget: Budget): String {
 fun dateFilterClause(grouping: Grouping, year: Int, second: Int): String {
     val yearExpression = "$YEAR = $year"
     return when (grouping) {
-        Grouping.YEAR -> yearExpression
+        Grouping.YEAR -> "$yearOfYearStart = $year"
         Grouping.DAY -> "$yearExpression AND $DAY = $second"
         Grouping.WEEK -> "$yearOfWeekStart = $year AND $week = $second"
         Grouping.MONTH -> "$yearOfMonthStart = $year AND $month = $second"
@@ -129,14 +134,20 @@ fun dateFilterClause(grouping: Grouping, year: Int, second: Int): String {
 
 fun Repository.getGrouping(budgetId: Long): Grouping? = contentResolver.query(
     budgetUri(budgetId),
-    null, null, null, null
+    null,
+    null,
+    null,
+    null
 )?.use {
     if (it.moveToFirst()) it.getEnum(KEY_GROUPING, Grouping.NONE) else null
 }
 
 fun Repository.loadBudget(budgetId: Long): Budget? = contentResolver.query(
     budgetUri(budgetId),
-    null, null, null, null
+    null,
+    null,
+    null,
+    null
 )?.use { cursor ->
     if (cursor.moveToFirst()) budgetCreatorFunction(cursor) else null
 }
@@ -144,15 +155,17 @@ fun Repository.loadBudget(budgetId: Long): Budget? = contentResolver.query(
 suspend fun Repository.loadBudgetProgress(budgetId: Long, period: Pair<Int, Int>?) =
     loadBudget(budgetId)?.let { budget ->
         val grouping = budget.grouping
-        val groupingInfo = if (grouping == Grouping.NONE) BudgetPeriod(
-            year = null,
-            second = null,
-            duration = BudgetDuration(
-                start = budget.start!!,
-                end = budget.end!!
-            ),
-            description = budget.durationPrettyPrint()
-        ) else {
+        val groupingInfo = if (grouping == Grouping.NONE) {
+            BudgetPeriod(
+                year = null,
+                second = null,
+                duration = BudgetDuration(
+                    start = budget.start!!,
+                    end = budget.end!!
+                ),
+                description = budget.durationPrettyPrint()
+            )
+        } else {
             val dateInfo = DateInfo.load(contentResolver)
             val info = period?.let { GroupingInfo(grouping, it.first, it.second) }
                 ?: GroupingNavigator.current(grouping, dateInfo)
@@ -186,12 +199,14 @@ suspend fun Repository.loadBudgetProgress(budgetId: Long, period: Pair<Int, Int>
                         BudgetDuration(this.first, this.second)
                     }
 
-                    Grouping.YEAR -> BudgetDuration(
-                        LocalDate.ofYearDay(info.year, 1),
-                        LocalDate.of(info.year, 12, 31)
-                    )
-
-                    else -> throw IllegalStateException()
+                    Grouping.YEAR -> with(
+                        Grouping.getYearRange(
+                            info.year,
+                            prefHandler.yearStart
+                        )
+                    ) {
+                        BudgetDuration(this.first, this.second)
+                    }
                 },
                 description = grouping.getDisplayTitle(
                     context,
@@ -241,11 +256,17 @@ suspend fun Repository.loadBudgetProgress(budgetId: Long, period: Pair<Int, Int>
 fun Repository.budgetAllocation(
     budgetId: Long,
     year: Int?,
-    second: Int?,
+    second: Int?
 ) = contentResolver.query(
     budgetAllocationQueryUri(
-        budgetId, year?.toString(), second?.toString()
-    ), arrayOf(KEY_BUDGET), null, null, null
+        budgetId,
+        year?.toString(),
+        second?.toString()
+    ),
+    arrayOf(KEY_BUDGET),
+    null,
+    null,
+    null
 )?.use {
     if (it.moveToFirst()) it.getLong(0) else null
 }
@@ -261,8 +282,14 @@ fun Repository.budgetAllocation(
 ) = contentResolver.query(
     BUDGET_ALLOCATIONS_URI,
     arrayOf(KEY_BUDGET),
-    "$KEY_BUDGETID = ? AND $KEY_CATID = ?" + if (period == null) "" else  "AND $KEY_YEAR = ? AND $KEY_SECOND_GROUP = ?",
-    listOfNotNull(budgetId.toString(), categoryId.toString(), period?.first?.toString(), period?.second?.toString()).toTypedArray(),
+    "$KEY_BUDGETID = ? AND $KEY_CATID = ?" +
+        if (period == null) "" else "AND $KEY_YEAR = ? AND $KEY_SECOND_GROUP = ?",
+    listOfNotNull(
+        budgetId.toString(),
+        categoryId.toString(),
+        period?.first?.toString(),
+        period?.second?.toString()
+    ).toTypedArray(),
     null
 )?.use {
     if (it.moveToFirst()) it.getLong(0) else null
@@ -284,7 +311,9 @@ fun Repository.saveBudget(budget: Budget, initialAmount: Long?, uuid: String? = 
     } else {
         contentResolver.update(
             budgetUri(budget.id),
-            contentValues, null, null
+            contentValues,
+            null,
+            null
         ).let {
             if (it == 1) budget.id else -1
         }
@@ -294,7 +323,7 @@ fun Repository.saveBudget(budget: Budget, initialAmount: Long?, uuid: String? = 
 fun saveBudgetOp(
     budget: Budget,
     initialAmount: Long?,
-    uuid: String? = null,
+    uuid: String? = null
 ): ContentProviderOperation {
     val contentValues = budget.toContentValues(initialAmount)
     return if (budget.id == 0L) {
@@ -313,7 +342,7 @@ suspend fun Repository.importBudget(
     budgetExport: BudgetExport,
     budgetId: Long,
     accountId: Long,
-    uuid: String?,
+    uuid: String?
 ): Long {
     val ops = ArrayList<ContentProviderOperation>()
     if (budgetId != 0L) {
@@ -339,29 +368,34 @@ suspend fun Repository.importBudget(
                     "",
                     isDefault,
                     null
-                ), null, uuid
+                ),
+                null,
+                uuid
             )
         )
         allocations.forEach {
             ops.add(
                 ContentProviderOperation.newInsert(BUDGET_ALLOCATIONS_URI)
-                    .withValues(ContentValues().apply {
-                        put(KEY_CATID, it.category?.let { ensureCategoryPath(it) } ?: 0L)
-                        if (budgetId != 0L) {
-                            put(KEY_BUDGETID, budgetId)
+                    .withValues(
+                        ContentValues().apply {
+                            put(KEY_CATID, it.category?.let { ensureCategoryPath(it) } ?: 0L)
+                            if (budgetId != 0L) {
+                                put(KEY_BUDGETID, budgetId)
+                            }
+                            put(KEY_YEAR, it.year)
+                            put(KEY_SECOND_GROUP, it.second)
+                            put(KEY_BUDGET, it.budget)
+                            put(KEY_BUDGET_ROLLOVER_PREVIOUS, it.rolloverPrevious)
+                            put(KEY_BUDGET_ROLLOVER_NEXT, it.rolloverNext)
+                            put(KEY_ONE_TIME, it.oneTime)
                         }
-                        put(KEY_YEAR, it.year)
-                        put(KEY_SECOND_GROUP, it.second)
-                        put(KEY_BUDGET, it.budget)
-                        put(KEY_BUDGET_ROLLOVER_PREVIOUS, it.rolloverPrevious)
-                        put(KEY_BUDGET_ROLLOVER_NEXT, it.rolloverNext)
-                        put(KEY_ONE_TIME, it.oneTime)
-                    }).apply {
+                    ).apply {
                         if (budgetId == 0L) {
                             withValueBackReference(KEY_BUDGETID, 0)
                         }
                     }
-                    .build())
+                    .build()
+            )
         }
         val result = contentResolver.applyBatch(TransactionProvider.AUTHORITY, ops)
         val budgetId = if (budgetId != 0L) budgetId else ContentUris.parseId(result[0].uri!!)
@@ -374,7 +408,7 @@ suspend fun Repository.importBudget(
                 val ids = it.map { it.second }.toLongArray()
                 add(CategoryCriterion(label, *ids))
             }
-            partyFilter?.mapNotNull { party ->  requireParty(party)?.let { party to it } }?.let {
+            partyFilter?.mapNotNull { party -> requireParty(party)?.let { party to it } }?.let {
                 val label = it.joinToString { it.first }
                 val ids = it.map { it.second }.toLongArray()
                 add(PayeeCriterion(label, *ids))

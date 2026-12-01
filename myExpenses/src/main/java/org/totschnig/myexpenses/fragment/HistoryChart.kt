@@ -275,7 +275,7 @@ class HistoryChart : Fragment(), LoaderManager.LoaderCallbacks<Cursor> {
         Grouping.DAY -> DatabaseConstants.DAY_START_JULIAN + " = " + x
         Grouping.WEEK -> DatabaseConstants.weekStartJulian + " = " + julianDayFromWeekNumber(x.toFloat())
         Grouping.MONTH -> DatabaseConstants.yearOfMonthStart + " = " + x / MONTH_GROUPING_YEAR_X + " AND " + DatabaseConstants.month + " = " + x % MONTH_GROUPING_YEAR_X
-        Grouping.YEAR -> DatabaseConstants.YEAR + " = " + x
+        Grouping.YEAR -> DatabaseConstants.yearOfYearStart + " = " + x
         else -> null
     }
 

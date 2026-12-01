@@ -64,7 +64,6 @@
     <ID>CyclomaticComplexMethod:ExportDialogFragment.kt:ExportDialogFragment$override fun onCreateDialog: Dialog</ID>
     <ID>CyclomaticComplexMethod:ExportViewModel.kt:ExportViewModel$fun startExport</ID>
     <ID>CyclomaticComplexMethod:FilterDialog.kt:@OptIn(ExperimentalMaterial3Api::class) @Suppress( "MaxLineLength", "ktlint:standard:max-line-length", "ktlint:standard:argument-list-wrapping" ) @Composable fun FilterDialog</ID>
-    <ID>CyclomaticComplexMethod:Grouping.kt:Grouping$fun getDisplayTitle: String</ID>
     <ID>CyclomaticComplexMethod:HelpDialogHelper.kt:HelpDialogHelper$@Throws(Resources.NotFoundException::class) fun getStringOrThrowIf0: CharSequence</ID>
     <ID>CyclomaticComplexMethod:HelpDialogHelper.kt:HelpDialogHelper$fun resolveStringOrArray</ID>
     <ID>CyclomaticComplexMethod:HistoryChart.kt:HistoryChart$override fun onLoadFinished</ID>
@@ -289,7 +288,6 @@
     <ID>LongMethod:FilterHandler.kt:@Composable fun FilterHandler</ID>
     <ID>LongMethod:FloatingActionButtonMenu.kt:@Composable fun &lt;T : FabMenuAction&gt; FloatingActionButtonMenu</ID>
     <ID>LongMethod:FullAccount.kt:FullAccount.Companion$fun Cursor.fromCursor: FullAccount</ID>
-    <ID>LongMethod:Grouping.kt:Grouping$fun getDisplayTitle: String</ID>
     <ID>LongMethod:HelpDialogHelper.kt:HelpDialogHelper$fun resolveStringOrArray</ID>
     <ID>LongMethod:HelpDialogHelperTest.kt:HelpDialogHelperTest$@Test fun testHelpStringResExists</ID>
     <ID>LongMethod:HistoryChart.kt:HistoryChart$override fun onCreateView: View</ID>
@@ -779,7 +777,6 @@
     <ID>MaxLineLength:CategoryTree.kt:HorizontalDivider(thickness = if (index2 == category1.children.lastIndex &amp;&amp; index1 != filteredChildren.lastIndex) 2.dp else 1.dp)</ID>
     <ID>MaxLineLength:ChangeLogTriggers.kt:*</ID>
     <ID>MaxLineLength:ClearingLastPagingSourceFactory.kt:ClearingPagingSource$abstract</ID>
-    <ID>MaxLineLength:ContentResolvingAndroidViewModel.kt:ContentResolvingAndroidViewModel$listOfNotNull(query, "$KEY_PARENTID IS NULL", if (withPortfolios) null else "$KEY_IS_PORTFOLIO = $PORTFOLIO_NONE").joinToString(" AND ")</ID>
     <ID>MaxLineLength:ContextualActionBarFragment.kt:ContextualActionBarFragment.&lt;no name provided&gt;$expandableListSelectionType = if (lv is ExpandableListView) PACKED_POSITION_TYPE_GROUP else PACKED_POSITION_TYPE_NULL</ID>
     <ID>MaxLineLength:ContextualActionBarFragment.kt:ContextualActionBarFragment.&lt;no name provided&gt;$lv</ID>
     <ID>MaxLineLength:CriterionReachedDialogFragment.kt:CriterionInfo$* returns true if we are above the criterion, but if [onlyWhenChanged] is true only if startBalance was still below criterion</ID>
@@ -807,7 +804,6 @@
     <ID>MaxLineLength:DistributionBaseActivity.kt:DistributionBaseActivity$accountId = if (accountInfo.accountId == 0L &amp;&amp; accountInfo.accountGrouping == AccountGrouping.NONE) HOME_AGGREGATE_ID else accountInfo.accountId</ID>
     <ID>MaxLineLength:DistributionTest.kt:DistributionTest$@Ignore("For unknown reason, testing for expense works, while testing for income fails. We run this test connected for the moment.")</ID>
     <ID>MaxLineLength:DistributionTest.kt:DistributionTest$assertThat(it.supportFragmentManager.findFragmentByTag(ProtectedFragmentActivity.EDIT_COLOR_DIALOG)).isNotNull()</ID>
-    <ID>MaxLineLength:DistributionViewModelBase.kt:DistributionViewModelBase$}</ID>
     <ID>MaxLineLength:DualSplitTransactionTest.kt:DualSplitTransactionTest$TransactionData(accountId = accountA, amount = 100L, transferAccount = accountB, transferPeer = peers1.second)</ID>
     <ID>MaxLineLength:DualSplitTransactionTest.kt:DualSplitTransactionTest$TransactionData(accountId = accountA, amount = 200L, transferAccount = accountB, transferPeer = peers2.second)</ID>
     <ID>MaxLineLength:DualSplitTransactionTest.kt:DualSplitTransactionTest$TransactionData(accountId = accountB, amount = -100L, transferAccount = accountA, transferPeer = peers1.first)</ID>
@@ -954,9 +950,6 @@
     <ID>MaxLineLength:RemindRateDialogFragment.kt:RemindRateDialogFragment.Companion$val nextReminder = prefHandler.getLong(PrefKey.NEXT_REMINDER_RATE, Utils.getInstallTime(activity) + DateUtils.DAY_IN_MILLIS * 30)</ID>
     <ID>MaxLineLength:RepositoryAccount.kt:AccountOpeningInfo</ID>
     <ID>MaxLineLength:RepositoryAttributes.kt:private</ID>
-    <ID>MaxLineLength:RepositoryBudget.kt:Grouping.MONTH -&gt; "$yearOfMonthStart = $thisYearOfMonthStart AND $month = ${budget.grouping.queryArgumentForThisSecond}"</ID>
-    <ID>MaxLineLength:RepositoryBudget.kt:Grouping.WEEK -&gt; "$yearOfWeekStart = $thisYearOfWeekStart AND $week = ${budget.grouping.queryArgumentForThisSecond}"</ID>
-    <ID>MaxLineLength:RepositoryBudget.kt:listOfNotNull(budgetId.toString(), categoryId.toString(), period?.first?.toString(), period?.second?.toString()).toTypedArray()</ID>
     <ID>MaxLineLength:RepositoryPaymentMethod.kt:"(select count(*) from $TABLE_TRANSACTIONS WHERE $KEY_METHODID=$TABLE_METHODS.$KEY_ROWID) AS $KEY_MAPPED_TRANSACTIONS"</ID>
     <ID>MaxLineLength:RepositoryTransaction.kt:*</ID>
     <ID>MaxLineLength:RestoreActivity.kt:RestoreActivity$message = "The module required for database encryption has not yet been downloaded from Play Store. Please try again!"</ID>
@@ -1138,7 +1131,6 @@
     <ID>NewLineAtEndOfFile:BudgetViewModel2.kt:org.totschnig.myexpenses.viewmodel.BudgetViewModel2.kt</ID>
     <ID>NewLineAtEndOfFile:BudgetWidget.kt:org.totschnig.myexpenses.widget.BudgetWidget.kt</ID>
     <ID>NewLineAtEndOfFile:BudgetWidgetConfigure.kt:org.totschnig.myexpenses.activity.BudgetWidgetConfigure.kt</ID>
-    <ID>NewLineAtEndOfFile:BudgetWidgetUpdateWorker.kt:org.totschnig.myexpenses.service.BudgetWidgetUpdateWorker.kt</ID>
     <ID>NewLineAtEndOfFile:BudgetWidgetUpdateWorkerTest.kt:org.totschnig.myexpenses.service.BudgetWidgetUpdateWorkerTest.kt</ID>
     <ID>NewLineAtEndOfFile:ButtonOnShowDisabler.kt:org.totschnig.myexpenses.dialog.ButtonOnShowDisabler.kt</ID>
     <ID>NewLineAtEndOfFile:ButtonWithDialog.kt:org.totschnig.myexpenses.ui.ButtonWithDialog.kt</ID>
@@ -1177,7 +1169,6 @@
     <ID>NewLineAtEndOfFile:Configurator.kt:org.totschnig.myexpenses.util.config.Configurator.kt</ID>
     <ID>NewLineAtEndOfFile:ConfirmTagDialogFragment.kt:org.totschnig.myexpenses.fragment.ConfirmTagDialogFragment.kt</ID>
     <ID>NewLineAtEndOfFile:ContentResolverExt.kt:org.totschnig.myexpenses.provider.ContentResolverExt.kt</ID>
-    <ID>NewLineAtEndOfFile:ContentResolvingAndroidViewModel.kt:org.totschnig.myexpenses.viewmodel.ContentResolvingAndroidViewModel.kt</ID>
     <ID>NewLineAtEndOfFile:ContextHelper.kt:org.totschnig.myexpenses.ui.ContextHelper.kt</ID>
     <ID>NewLineAtEndOfFile:ContextualActionBarFragment.kt:org.totschnig.myexpenses.fragment.ContextualActionBarFragment.kt</ID>
     <ID>NewLineAtEndOfFile:ContribInfoDialogActivity.kt:org.totschnig.myexpenses.activity.ContribInfoDialogActivity.kt</ID>
@@ -1225,7 +1216,6 @@
     <ID>NewLineAtEndOfFile:DistributionHelper.kt:org.totschnig.myexpenses.util.distrib.DistributionHelper.kt</ID>
     <ID>NewLineAtEndOfFile:DistributionHelperTest.kt:org.totschnig.myexpenses.util.DistributionHelperTest.kt</ID>
     <ID>NewLineAtEndOfFile:DistributionTest.kt:org.totschnig.myexpenses.activity.DistributionTest.kt</ID>
-    <ID>NewLineAtEndOfFile:DistributionViewModelBase.kt:org.totschnig.myexpenses.viewmodel.DistributionViewModelBase.kt</ID>
     <ID>NewLineAtEndOfFile:DocumentFileExtension.kt:org.totschnig.myexpenses.util.io.DocumentFileExtension.kt</ID>
     <ID>NewLineAtEndOfFile:DonateDialogFragment.kt:org.totschnig.myexpenses.dialog.DonateDialogFragment.kt</ID>
     <ID>NewLineAtEndOfFile:DynamicCurrenciesTest.kt:org.totschnig.myexpenses.provider.DynamicCurrenciesTest.kt</ID>
@@ -1265,7 +1255,6 @@
     <ID>NewLineAtEndOfFile:GrisbiSourcesDialogFragment.kt:org.totschnig.myexpenses.dialog.GrisbiSourcesDialogFragment.kt</ID>
     <ID>NewLineAtEndOfFile:GroupQueryTest.kt:org.totschnig.myexpenses.repository.GroupQueryTest.kt</ID>
     <ID>NewLineAtEndOfFile:GroupedSpinnerAdapter.kt:org.totschnig.myexpenses.adapter.GroupedSpinnerAdapter.kt</ID>
-    <ID>NewLineAtEndOfFile:Grouping.kt:org.totschnig.myexpenses.model.Grouping.kt</ID>
     <ID>NewLineAtEndOfFile:HeaderPreference.kt:org.totschnig.myexpenses.preference.HeaderPreference.kt</ID>
     <ID>NewLineAtEndOfFile:HelpDialogHelperTest.kt:org.totschnig.myexpenses.util.HelpDialogHelperTest.kt</ID>
     <ID>NewLineAtEndOfFile:HistoryAccountInfo.kt:org.totschnig.myexpenses.viewmodel.data.HistoryAccountInfo.kt</ID>
@@ -1563,7 +1552,7 @@
     <ID>ReturnCount:DistributionActivity.kt:DistributionActivity.&lt;no name provided&gt;$override fun onFling: Boolean</ID>
     <ID>ReturnCount:DistributionBaseActivity.kt:DistributionBaseActivity$override fun dispatchCommand: Boolean</ID>
     <ID>ReturnCount:ExpenseEdit.kt:ExpenseEdit$override fun dispatchCommand: Boolean</ID>
-    <ID>ReturnCount:Grouping.kt:Grouping$fun getDisplayTitle: String</ID>
+    <ID>ReturnCount:Grouping.kt:Grouping.Companion$fun getDisplayTitleForWeek: String</ID>
     <ID>ReturnCount:HelpDialogFragment.kt:HelpDialogFragment$override fun onCreateDialog: Dialog</ID>
     <ID>ReturnCount:HistoryChart.kt:HistoryChart$@Deprecated("Deprecated in Java") override fun onOptionsItemSelected: Boolean</ID>
     <ID>ReturnCount:ImportTradesDialog.kt:private fun CSVRecord.getSafe: String?</ID>
@@ -1624,7 +1613,6 @@
     <ID>ThrowingExceptionsWithoutMessageOrCause:PreferencesBackupRestoreFragment.kt:PreferencesBackupRestoreFragment$IllegalStateException()</ID>
     <ID>ThrowingExceptionsWithoutMessageOrCause:RemapHandler.kt:RemapHandler.PickObjectContract$IllegalArgumentException()</ID>
     <ID>ThrowingExceptionsWithoutMessageOrCause:RepositoryBudget.kt:IllegalArgumentException()</ID>
-    <ID>ThrowingExceptionsWithoutMessageOrCause:RepositoryBudget.kt:IllegalStateException()</ID>
     <ID>ThrowingExceptionsWithoutMessageOrCause:TemplatesList.kt:TemplatesList$IllegalArgumentException()</ID>
     <ID>ThrowingExceptionsWithoutMessageOrCause:TransactionMapper.kt:TransactionMapper$NullPointerException()</ID>
     <ID>ThrowsCount:AbstractSyncBackendProvider.kt:AbstractSyncBackendProvider$@Throws(Exception::class) override suspend fun setUp</ID>

@@ -14,12 +14,13 @@ import androidx.lifecycle.liveData
 import androidx.lifecycle.viewModelScope
 import app.cash.copper.flow.mapToList
 import app.cash.copper.flow.observeQuery
+import java.time.LocalDate
+import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -62,6 +63,7 @@ import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.preference.TagStyle
 import org.totschnig.myexpenses.preference.dynamicExchangeRatesPerAccount
 import org.totschnig.myexpenses.provider.BaseTransactionProvider.Companion.ACCOUNTS_MINIMAL_URI_WITH_AGGREGATES
+import org.totschnig.myexpenses.provider.CHECK_FOR_SEALED_DEBT
 import org.totschnig.myexpenses.provider.KEY_ACCOUNTID
 import org.totschnig.myexpenses.provider.KEY_AMOUNT
 import org.totschnig.myexpenses.provider.KEY_DATE
@@ -86,7 +88,6 @@ import org.totschnig.myexpenses.provider.TransactionProvider.DUAL_URI
 import org.totschnig.myexpenses.provider.TransactionProvider.METHOD_SORT_ACCOUNTS
 import org.totschnig.myexpenses.provider.TransactionProvider.TRANSACTIONS_URI
 import org.totschnig.myexpenses.provider.buildTransactionRowSelect
-import org.totschnig.myexpenses.provider.CHECK_FOR_SEALED_DEBT
 import org.totschnig.myexpenses.provider.filter.Criterion
 import org.totschnig.myexpenses.sync.GenericAccountService
 import org.totschnig.myexpenses.sync.SyncAdapter
@@ -103,8 +104,6 @@ import org.totschnig.myexpenses.viewmodel.data.AccountMinimal
 import org.totschnig.myexpenses.viewmodel.data.DateInfo
 import org.totschnig.myexpenses.viewmodel.data.DisplayDebt
 import org.totschnig.myexpenses.viewmodel.data.TransactionEditData
-import java.time.LocalDate
-import javax.inject.Inject
 
 const val KEY_ROW_IDS = "rowIds"
 
@@ -145,14 +144,18 @@ open class ContentResolvingAndroidViewModel(application: Application) :
 
     val renderer: Flow<RenderType> by lazy {
         dataStore.data.map {
-            if (it[prefHandler.getBooleanPreferencesKey(PrefKey.UI_ITEM_RENDERER_LEGACY)] == true)
-                RenderType.Legacy else RenderType.New
+            if (it[prefHandler.getBooleanPreferencesKey(PrefKey.UI_ITEM_RENDERER_LEGACY)] == true) {
+                RenderType.Legacy
+            } else {
+                RenderType.New
+            }
         }
     }
 
     val withCategoryIcon: Flow<Boolean> by lazy {
         dataStore.data.map {
-            it[prefHandler.getBooleanPreferencesKey(PrefKey.UI_ITEM_RENDERER_CATEGORY_ICON)] != false
+            it[prefHandler.getBooleanPreferencesKey(PrefKey.UI_ITEM_RENDERER_CATEGORY_ICON)] !=
+                false
         }
     }
 
@@ -178,31 +181,44 @@ open class ContentResolvingAndroidViewModel(application: Application) :
         }
     }
 
-    val dateInfo: Flow<DateInfo> = flow {
-        emit(DateInfo.load(contentResolver))
+    val dateInfo: Flow<DateInfo> = contentResolver.observeQuery(
+        uri = DUAL_URI,
+        projection = DateInfo.projection()
+    ).map { query ->
+        query.run()!!.use { cursor ->
+            cursor.moveToFirst()
+            DateInfo.fromCursor(cursor)
+        }
     }.flowOn(Dispatchers.IO)
-
 
     fun account(extras: Bundle): Flow<Account> = if (extras.containsKey(KEY_ACCOUNTID)) {
         val accountId = extras.getLong(KEY_ACCOUNTID)
-        if (accountId > 0)
+        if (accountId > 0) {
             repository.loadAccountFlow(accountId)
-        else
+        } else {
             repository.loadAggregateAccountFlow(accountId)
-    } else
+        }
+    } else {
         repository.loadAggregateAccountFlowV2(extras)
+    }
 
     fun accountsMinimal(
         query: String? = null,
         queryArgs: Array<String>? = null,
         withAggregates: Boolean = true,
         sortOrder: String? = null,
-        withPortfolios: Boolean = false,
+        withPortfolios: Boolean = false
     ): Flow<List<AccountMinimal>> = contentResolver.observeQuery(
         if (withAggregates) ACCOUNTS_MINIMAL_URI_WITH_AGGREGATES else ACCOUNTS_MINIMAL_URI,
         null,
-        listOfNotNull(query, "$KEY_PARENTID IS NULL", if (withPortfolios) null else "$KEY_IS_PORTFOLIO = $PORTFOLIO_NONE").joinToString(" AND "),
-        queryArgs, sortOrder, false
+        listOfNotNull(
+            query,
+            "$KEY_PARENTID IS NULL",
+            if (withPortfolios) null else "$KEY_IS_PORTFOLIO = $PORTFOLIO_NONE"
+        ).joinToString(" AND "),
+        queryArgs,
+        sortOrder,
+        false
     )
         .mapToList { AccountMinimal.fromCursor(localizedContext, it) }
 
@@ -211,7 +227,11 @@ open class ContentResolvingAndroidViewModel(application: Application) :
     }
 
     val accountTypes by lazy {
-        accountTypesRaw.stateIn(viewModelScope, SharingStarted.WhileSubscribedWithTimeout, emptyList())
+        accountTypesRaw.stateIn(
+            viewModelScope,
+            SharingStarted.WhileSubscribedWithTimeout,
+            emptyList()
+        )
     }
 
     val accountFlagsRaw by lazy {
@@ -219,7 +239,8 @@ open class ContentResolvingAndroidViewModel(application: Application) :
     }
 
     val accountFlags by lazy {
-        repository.getAccountFlags().stateIn(viewModelScope, SharingStarted.WhileSubscribedWithTimeout, emptyList())
+        repository.getAccountFlags()
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribedWithTimeout, emptyList())
     }
 
     sealed class DeleteState {
@@ -244,7 +265,6 @@ open class ContentResolvingAndroidViewModel(application: Application) :
             emit(DeleteState.DeleteComplete(success, failure))
         }
 
-
     open fun deleteTransactions(ids: LongArray, markAsVoid: Boolean = false) {
         viewModelScope.launch(context = coroutineContext()) {
             val allIds = ids.toMutableSet()
@@ -256,8 +276,11 @@ open class ContentResolvingAndroidViewModel(application: Application) :
             val idsToDelete = allIds.toList()
             idsToDelete.forEach {
                 try {
-                    if (repository.deleteTransaction(it, markAsVoid, true))
-                        success++ else failure++
+                    if (repository.deleteTransaction(it, markAsVoid, true)) {
+                        success++
+                    } else {
+                        failure++
+                    }
                 } catch (e: SQLiteConstraintException) {
                     CrashHandler.reportWithDbSchema(contentResolver, e)
                     failure++
@@ -297,11 +320,13 @@ open class ContentResolvingAndroidViewModel(application: Application) :
                         val syncAccount = GenericAccountService.getAccount(it)
                         accountManager.setUserData(
                             syncAccount,
-                            SyncAdapter.KEY_LAST_SYNCED_LOCAL(accountId), null
+                            SyncAdapter.KEY_LAST_SYNCED_LOCAL(accountId),
+                            null
                         )
                         accountManager.setUserData(
                             syncAccount,
-                            SyncAdapter.KEY_LAST_SYNCED_REMOTE(accountId), null
+                            SyncAdapter.KEY_LAST_SYNCED_REMOTE(accountId),
+                            null
                         )
                     }
                 } catch (e: Exception) {
@@ -311,10 +336,11 @@ open class ContentResolvingAndroidViewModel(application: Application) :
             }
             licenceHandler.updateNewAccountEnabled()
             updateTransferShortcut()
-            if (failures.isEmpty())
+            if (failures.isEmpty()) {
                 ResultUnit
-            else
+            } else {
                 Result.failure(Exception("${failures.size} exceptions occurred. "))
+            }
         }
 
     open fun updateTransferShortcut() {
@@ -336,7 +362,7 @@ open class ContentResolvingAndroidViewModel(application: Application) :
         date: LocalDate? = null,
         showSealed: Boolean = false,
         showZero: Boolean = true,
-        sortOrder: String? = null,
+        sortOrder: String? = null
     ) =
         contentResolver.observeQuery(
             uri = with(DEBTS_URI.buildUpon()) {
@@ -370,7 +396,7 @@ open class ContentResolvingAndroidViewModel(application: Application) :
         account: Account,
         filter: Criterion?,
         handleDelete: Int,
-        helperComment: String?,
+        helperComment: String?
     ) {
         val ops = ArrayList<ContentProviderOperation>()
         var handleDeleteOperation: ContentProviderOperation? = null
@@ -390,9 +416,11 @@ open class ContentResolvingAndroidViewModel(application: Application) :
                 uuid = generateUuid()
             )
             handleDeleteOperation = ContentProviderOperation.newInsert(TRANSACTIONS_URI)
-                .withValues(helper.asContentValues().apply {
-                    put(KEY_STATUS, STATUS_HELPER)
-                }).build()
+                .withValues(
+                    helper.asContentValues().apply {
+                        put(KEY_STATUS, STATUS_HELPER)
+                    }
+                ).build()
         }
         val rowSelect = buildTransactionRowSelect(filter)
         var selectionArgs: Array<String>? = arrayOf(account.id.toString())
@@ -414,27 +442,31 @@ open class ContentResolvingAndroidViewModel(application: Application) :
                 )
                 .build()
         )
-        //needs to be last, otherwise helper transaction would be deleted
+        // needs to be last, otherwise helper transaction would be deleted
         if (handleDeleteOperation != null) ops.add(handleDeleteOperation)
         contentResolver.applyBatch(AUTHORITY, ops)
     }
 
     fun childCount(transactionId: Long) = repository.count(
         TRANSACTIONS_URI,
-        "$KEY_PARENTID = ?", arrayOf(transactionId.toString())
+        "$KEY_PARENTID = ?",
+        arrayOf(transactionId.toString())
     )
 
     fun joinQueryAndAccountFilter(
         filter: Pair<String?, String>?,
         savedStateHandle: SavedStateHandle,
         linkColumn: String,
-        tableName: String,
+        tableName: String
     ): Pair<String?, Array<String>?> {
         val (filterText, filterColumn) = filter ?: (null to null)
         val filterSelection =
             if (filterText.isNullOrEmpty()) null else "$filterColumn LIKE ?"
-        val filterSelectionArgs: Array<String>? = if (filterText.isNullOrEmpty()) null else
+        val filterSelectionArgs: Array<String>? = if (filterText.isNullOrEmpty()) {
+            null
+        } else {
             arrayOf("%${Utils.escapeSqlLikeExpression(Utils.normalize(filterText))}%")
+        }
         val accountId: Long? = savedStateHandle[KEY_ACCOUNTID]
         val isV2 = savedStateHandle.contains(KEY_ACCOUNT_GROUPING)
         val (accountSelection, accountSelectionArgs) = if (accountId == null) {
@@ -443,15 +475,21 @@ open class ContentResolvingAndroidViewModel(application: Application) :
                     AccountGrouping.valueOf(savedStateHandle[KEY_ACCOUNT_GROUPING]!!)
                 val group = savedStateHandle.get<String>(KEY_ACCOUNT_GROUPING_GROUP)!!
                 accountSelectionV2(accountGrouping) to
-                        accountSelectionArgsV2(accountGrouping, group)
-            } else null to null
-        } else accountSelection(accountId) to accountSelectionArgs(accountId)
+                    accountSelectionArgsV2(accountGrouping, group)
+            } else {
+                null to null
+            }
+        } else {
+            accountSelection(accountId) to accountSelectionArgs(accountId)
+        }
 
         return buildString {
             filterSelection?.let { this.append(it) }
             accountSelection?.let {
                 if (isNotEmpty()) this.append(" AND ")
-                this.append("exists (SELECT 1 from $TABLE_TRANSACTIONS WHERE $linkColumn = $tableName.$KEY_ROWID")
+                this.append(
+                    "exists (SELECT 1 from $TABLE_TRANSACTIONS WHERE $linkColumn = $tableName.$KEY_ROWID"
+                )
                 if (it.isNotEmpty()) {
                     this.append(" AND ")
                     this.append(it)
@@ -469,13 +507,16 @@ open class ContentResolvingAndroidViewModel(application: Application) :
                 shortName = shortName
             )
             emit(
-                if (party == null) false else
+                if (party == null) {
+                    false
+                } else {
                     try {
                         if (id == 0L) repository.createParty(party) else repository.saveParty(party)
                         true
                     } catch (_: SQLiteConstraintException) {
                         false
                     }
+                }
             )
         }
 
@@ -492,17 +533,17 @@ open class ContentResolvingAndroidViewModel(application: Application) :
         }
     }
 
-    fun TransactionEditData.applyDefaultTransferCategory(): TransactionEditData {
-        return if (isTransfer) {
-            prefHandler.defaultTransferCategory?.let { id ->
-                repository.getCategoryPath(id)?.let { path ->
-                    copy(
-                        categoryId = id,
-                        categoryPath = path
-                    )
-                }
-            } ?: this
-        } else this
+    fun TransactionEditData.applyDefaultTransferCategory(): TransactionEditData = if (isTransfer) {
+        prefHandler.defaultTransferCategory?.let { id ->
+            repository.getCategoryPath(id)?.let { path ->
+                copy(
+                    categoryId = id,
+                    categoryPath = path
+                )
+            }
+        } ?: this
+    } else {
+        this
     }
 
     /*    fun loadDebugDebts(count: Int = 10) {

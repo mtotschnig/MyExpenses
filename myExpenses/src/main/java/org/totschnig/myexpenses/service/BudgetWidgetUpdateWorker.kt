@@ -11,6 +11,15 @@ import androidx.work.ExistingWorkPolicy
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
+import java.time.Clock
+import java.time.Duration
+import java.time.Instant
+import java.time.LocalDate
+import java.time.LocalTime
+import java.time.ZoneId
+import java.time.ZonedDateTime
+import java.time.temporal.TemporalAdjusters.next
+import java.util.concurrent.TimeUnit
 import org.totschnig.myexpenses.activity.BudgetWidgetConfigure
 import org.totschnig.myexpenses.injector
 import org.totschnig.myexpenses.model.Grouping
@@ -24,15 +33,6 @@ import org.totschnig.myexpenses.provider.KEY_GROUPING
 import org.totschnig.myexpenses.widget.BudgetWidget
 import org.totschnig.myexpenses.widget.updateWidgets
 import timber.log.Timber
-import java.time.Clock
-import java.time.Duration
-import java.time.Instant
-import java.time.LocalDate
-import java.time.LocalTime
-import java.time.ZoneId
-import java.time.ZonedDateTime
-import java.time.temporal.TemporalAdjusters.next
-import java.util.concurrent.TimeUnit
 
 class BudgetWidgetUpdateWorker(context: Context, workerParameters: WorkerParameters) :
     CoroutineWorker(context, workerParameters) {
@@ -77,7 +77,7 @@ class BudgetWidgetUpdateWorker(context: Context, workerParameters: WorkerParamet
                 manager.cancelUniqueWork(workName)
             } else {
                 val nextScheduledTime = getNextScheduledTime(grouping, prefHandler, clock)
-                //extend delay for 5 seconds into next day to prevent it from running too early
+                // extend delay for 5 seconds into next day to prevent it from running too early
                 val delay = Duration.between(clock.instant(), nextScheduledTime).toMillis() + 5000
                 manager.enqueueUniqueWork(
                     workName,
@@ -105,40 +105,60 @@ class BudgetWidgetUpdateWorker(context: Context, workerParameters: WorkerParamet
             clock: Clock = Clock.systemDefaultZone()
         ): Instant {
             val now = LocalDate.now(clock)
-            return (if (DEBUG) ZonedDateTime.of(
-                now,
-                LocalTime.now().plusMinutes(1),
-                ZoneId.systemDefault()
-            )
-            else when (grouping) {
-                NONE -> throw IllegalArgumentException()
-                DAY -> ZonedDateTime.of(
-                    now.plusDays(1),
-                    LocalTime.MIDNIGHT,
-                    ZoneId.systemDefault()
-                )
-
-                WEEK -> ZonedDateTime.of(
-                    now.with(next(prefHandler.weekStartAsDayOfWeek)),
-                    LocalTime.MIDNIGHT,
-                    ZoneId.systemDefault()
-                )
-
-                MONTH -> {
-                    val monthStart = prefHandler.monthStart
+            return (
+                if (DEBUG) {
                     ZonedDateTime.of(
-                        now.plusMonths(if (now.dayOfMonth < monthStart) 0 else 1).withDayOfMonth(monthStart),
-                        LocalTime.MIDNIGHT,
+                        now,
+                        LocalTime.now().plusMinutes(1),
                         ZoneId.systemDefault()
                     )
-                }
+                } else {
+                    when (grouping) {
+                        NONE -> throw IllegalArgumentException()
 
-                YEAR -> ZonedDateTime.of(
-                    now.plusYears(1).withMonth(1).withDayOfMonth(1),
-                    LocalTime.MIDNIGHT,
-                    ZoneId.systemDefault()
-                )
-            }).toInstant()
+                        DAY -> ZonedDateTime.of(
+                            now.plusDays(1),
+                            LocalTime.MIDNIGHT,
+                            ZoneId.systemDefault()
+                        )
+
+                        WEEK -> ZonedDateTime.of(
+                            now.with(next(prefHandler.weekStartAsDayOfWeek)),
+                            LocalTime.MIDNIGHT,
+                            ZoneId.systemDefault()
+                        )
+
+                        MONTH -> {
+                            val monthStart = prefHandler.monthStart
+                            ZonedDateTime.of(
+                                now.plusMonths(if (now.dayOfMonth < monthStart) 0 else 1)
+                                    .withDayOfMonth(monthStart),
+                                LocalTime.MIDNIGHT,
+                                ZoneId.systemDefault()
+                            )
+                        }
+
+                        YEAR -> {
+                            val yearStart = prefHandler.yearStart
+                            val startMonth = yearStart.monthValue
+                            val startDay = yearStart.dayOfMonth
+                            val targetYear =
+                                if (now.monthValue < startMonth ||
+                                    (now.monthValue == startMonth && now.dayOfMonth < startDay)
+                                ) {
+                                    now.year
+                                } else {
+                                    now.year + 1
+                                }
+                            ZonedDateTime.of(
+                                LocalDate.of(targetYear, startMonth, startDay),
+                                LocalTime.MIDNIGHT,
+                                ZoneId.systemDefault()
+                            )
+                        }
+                    }
+                }
+                ).toInstant()
         }
     }
 }

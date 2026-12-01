@@ -4,6 +4,8 @@ import android.content.Context
 import android.database.Cursor
 import android.os.Parcelable
 import androidx.compose.runtime.Immutable
+import java.time.ZonedDateTime
+import kotlin.math.max
 import kotlinx.parcelize.Parcelize
 import org.totschnig.myexpenses.db2.FLAG_EXPENSE
 import org.totschnig.myexpenses.db2.FLAG_INCOME
@@ -18,6 +20,13 @@ import org.totschnig.myexpenses.preference.PrefHandler
 import org.totschnig.myexpenses.provider.DataBaseAccount
 import org.totschnig.myexpenses.provider.DatabaseConstants.DAY
 import org.totschnig.myexpenses.provider.DatabaseConstants.IS_SAME_CURRENCY
+import org.totschnig.myexpenses.provider.DatabaseConstants.YEAR
+import org.totschnig.myexpenses.provider.DatabaseConstants.month
+import org.totschnig.myexpenses.provider.DatabaseConstants.week
+import org.totschnig.myexpenses.provider.DatabaseConstants.yearOfMonthStart
+import org.totschnig.myexpenses.provider.DatabaseConstants.yearOfWeekStart
+import org.totschnig.myexpenses.provider.DatabaseConstants.yearOfYearStart
+import org.totschnig.myexpenses.provider.DbUtils.typeWithFallBack
 import org.totschnig.myexpenses.provider.KEY_ACCOUNTID
 import org.totschnig.myexpenses.provider.KEY_ACCOUNT_LABEL
 import org.totschnig.myexpenses.provider.KEY_ACCOUNT_TYPE
@@ -32,6 +41,7 @@ import org.totschnig.myexpenses.provider.KEY_DATE
 import org.totschnig.myexpenses.provider.KEY_DAY
 import org.totschnig.myexpenses.provider.KEY_DISPLAY_AMOUNT
 import org.totschnig.myexpenses.provider.KEY_ICON
+import org.totschnig.myexpenses.provider.KEY_IS_PORTFOLIO
 import org.totschnig.myexpenses.provider.KEY_IS_SAME_CURRENCY
 import org.totschnig.myexpenses.provider.KEY_METHODID
 import org.totschnig.myexpenses.provider.KEY_METHOD_ICON
@@ -61,13 +71,6 @@ import org.totschnig.myexpenses.provider.KEY_YEAR
 import org.totschnig.myexpenses.provider.SPLIT_CATID
 import org.totschnig.myexpenses.provider.STATUS_ARCHIVE
 import org.totschnig.myexpenses.provider.STATUS_NONE
-import org.totschnig.myexpenses.provider.DatabaseConstants.YEAR
-import org.totschnig.myexpenses.provider.DatabaseConstants.month
-import org.totschnig.myexpenses.provider.DatabaseConstants.week
-import org.totschnig.myexpenses.provider.DatabaseConstants.yearOfMonthStart
-import org.totschnig.myexpenses.provider.DatabaseConstants.yearOfWeekStart
-import org.totschnig.myexpenses.provider.DbUtils.typeWithFallBack
-import org.totschnig.myexpenses.provider.KEY_IS_PORTFOLIO
 import org.totschnig.myexpenses.provider.TRANSFER_ACCOUNT_LABEL
 import org.totschnig.myexpenses.provider.effectiveTypeExpression
 import org.totschnig.myexpenses.provider.getBooleanIfExists
@@ -84,8 +87,6 @@ import org.totschnig.myexpenses.ui.DisplayParty
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import org.totschnig.myexpenses.util.enumValueOrDefault
 import org.totschnig.myexpenses.util.epoch2ZonedDateTime
-import java.time.ZonedDateTime
-import kotlin.math.max
 
 @Parcelize
 @Immutable
@@ -159,14 +160,13 @@ data class Transaction2(
         it.translateIfPredefined(context) to methodIcon
     }
 
-
     companion object {
 
         fun projection(
             isAggregate: Boolean,
             grouping: Grouping,
             prefHandler: PrefHandler,
-            extended: Boolean = true,
+            extended: Boolean = true
         ) = buildList {
             addAll(
                 projection(
@@ -185,7 +185,7 @@ data class Transaction2(
         private fun projection(
             grouping: Grouping,
             extended: Boolean,
-            prefHandler: PrefHandler,
+            prefHandler: PrefHandler
         ): Array<String> =
             listOf(
                 KEY_ROWID,
@@ -215,6 +215,7 @@ data class Transaction2(
                 when (grouping) {
                     Grouping.MONTH -> yearOfMonthStart
                     Grouping.WEEK -> yearOfWeekStart
+                    Grouping.YEAR -> yearOfYearStart
                     else -> YEAR
                 } + " AS $KEY_YEAR",
                 "$month AS $KEY_MONTH",
@@ -223,12 +224,16 @@ data class Transaction2(
                 KEY_ICON,
                 "${effectiveTypeExpression(typeWithFallBack(prefHandler))} AS $KEY_TYPE"
             ).let {
-                if (extended) it + listOf(
-                    KEY_TRANSFER_PEER_PARENT,
-                    KEY_TRANSFER_PEER_IS_ARCHIVED,
-                    KEY_TRANSFER_PEER_IS_PORTFOLIO,
-                    KEY_ATTACHMENT_COUNT
-                ) else it
+                if (extended) {
+                    it + listOf(
+                        KEY_TRANSFER_PEER_PARENT,
+                        KEY_TRANSFER_PEER_IS_ARCHIVED,
+                        KEY_TRANSFER_PEER_IS_PORTFOLIO,
+                        KEY_ATTACHMENT_COUNT
+                    )
+                } else {
+                    it
+                }
             }.toTypedArray()
 
         private val additionalAggregateColumns = listOf(
@@ -245,7 +250,7 @@ data class Transaction2(
             grouping: Grouping,
             tags: Map<String, Pair<String, Int?>>,
             accountLabel: String? = null,
-            accountCurrency: CurrencyUnit? = null,
+            accountCurrency: CurrencyUnit? = null
         ): Transaction2 {
             val currency = cursor.getString(KEY_CURRENCY)
             val amountRaw = cursor.getLong(KEY_DISPLAY_AMOUNT)
@@ -257,12 +262,14 @@ data class Transaction2(
             return Transaction2(
                 id = cursor.getLongOrNull(KEY_ROWID) ?: 0,
                 currency = currency,
-                amount = if (accountCurrency != null && currencyUnit.code != accountCurrency.code)
+                amount = if (accountCurrency != null && currencyUnit.code != accountCurrency.code) {
                     Money(
                         currencyUnit,
                         cursor.getLong(KEY_AMOUNT)
                     )
-                else null,
+                } else {
+                    null
+                },
                 displayAmount = displayAmount,
                 parentId = cursor.getLongOrNull(KEY_PARENTID),
                 _date = cursor.getLong(KEY_DATE),
@@ -303,14 +310,14 @@ data class Transaction2(
                     ?: if (typeRaw) FLAG_INCOME else FLAG_EXPENSE,
                 isSameCurrency = cursor.getBooleanIfExists(KEY_IS_SAME_CURRENCY) != false,
                 originalAmount = cursor.getStringIfExists(KEY_ORIGINAL_CURRENCY)?.let { currency ->
-                    //for historical reasons, original amount is stored unsigned in DB, we convert it
-                    //with the sign stored for amount
+                    // for historical reasons, original amount is stored unsigned in DB, we convert it
+                    // with the sign stored for amount
                     val originalAmountRaw = cursor.getLong(KEY_ORIGINAL_AMOUNT).let {
                         if (typeRaw) it else -it
                     }
                     Money(currencyContext[currency], originalAmountRaw)
                 },
-                isPortfolio = cursor.getBooleanIfExists(KEY_IS_PORTFOLIO) ?: false,
+                isPortfolio = cursor.getBooleanIfExists(KEY_IS_PORTFOLIO) ?: false
             ).let {
                 it.copy(headerId = grouping.calculateGroupId(it))
             }
@@ -320,31 +327,33 @@ data class Transaction2(
 
 fun Iterable<Transaction2>.mergeTransfers(
     account: DataBaseAccount,
-    homeCurrency: String,
+    homeCurrency: String
 ): List<Transaction2> {
     require(account.isAggregate)
     return groupBy { max(it.id, it.transferPeer ?: 0) }
         .map { (_, list) ->
-            if (list.size == 1)
+            if (list.size == 1) {
                 list.first()
-            else list.pickForMerge(account, homeCurrency)
+            } else {
+                list.pickForMerge(account, homeCurrency)
+            }
         }
 }
 
 fun List<Transaction2>.pickForMerge(
     account: DataBaseAccount,
-    homeCurrency: String,
+    homeCurrency: String
 ): Transaction2 {
     require(account.isAggregate)
     return if (size != 2) {
         CrashHandler.report(IllegalArgumentException("expected 2 sides of transfer"))
         first()
     } else {
-        val candidate = if (!account.isHomeAggregate)
+        val candidate = if (!account.isHomeAggregate) {
             first()
-        else
+        } else {
             firstOrNull { it.currency == homeCurrency } ?: first()
+        }
         candidate.copy(type = FLAG_NEUTRAL)
     }
 }
-

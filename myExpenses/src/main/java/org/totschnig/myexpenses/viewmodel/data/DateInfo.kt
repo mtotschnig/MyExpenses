@@ -36,18 +36,20 @@ data class DateInfo(
     companion object {
         val EMPTY = DateInfo(0, 0, 0, 0, 0, 0, 0)
 
+        fun projection() = arrayOf(
+            "${DatabaseConstants.thisYearOfWeekStart} AS $KEY_THIS_YEAR_OF_WEEK_START",
+            "${DatabaseConstants.thisYearOfMonthStart} AS $KEY_THIS_YEAR_OF_MONTH_START",
+            "${DatabaseConstants.thisYearOfYearStart} AS $KEY_THIS_YEAR_OF_YEAR_START",
+            "${DatabaseConstants.THIS_YEAR} AS $KEY_THIS_YEAR",
+            "${DatabaseConstants.thisMonth} AS $KEY_THIS_MONTH",
+            "${DatabaseConstants.thisWeek} AS $KEY_THIS_WEEK",
+            "${DatabaseConstants.THIS_DAY} AS $KEY_THIS_DAY"
+        )
+
         fun load(contentResolver: ContentResolver) =
             contentResolver.query(
                 TransactionProvider.DUAL_URI,
-                arrayOf(
-                    "${DatabaseConstants.thisYearOfWeekStart} AS $KEY_THIS_YEAR_OF_WEEK_START",
-                    "${DatabaseConstants.thisYearOfMonthStart} AS $KEY_THIS_YEAR_OF_MONTH_START",
-                    "${DatabaseConstants.thisYearOfYearStart} AS $KEY_THIS_YEAR_OF_YEAR_START",
-                    "${DatabaseConstants.THIS_YEAR} AS $KEY_THIS_YEAR",
-                    "${DatabaseConstants.thisMonth} AS $KEY_THIS_MONTH",
-                    "${DatabaseConstants.thisWeek} AS $KEY_THIS_WEEK",
-                    "${DatabaseConstants.THIS_DAY} AS $KEY_THIS_DAY"
-                ),
+                projection(),
                 null,
                 null,
                 null,
