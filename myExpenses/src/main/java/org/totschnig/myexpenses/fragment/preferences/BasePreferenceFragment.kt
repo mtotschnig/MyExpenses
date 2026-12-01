@@ -37,6 +37,8 @@ import org.totschnig.myexpenses.preference.PreferenceDataStore
 import org.totschnig.myexpenses.preference.SecurityQuestionDialogFragmentCompat
 import org.totschnig.myexpenses.preference.SimplePasswordDialogFragmentCompat
 import org.totschnig.myexpenses.preference.SimplePasswordPreference
+import org.totschnig.myexpenses.preference.YearStartDialogFragmentCompat
+import org.totschnig.myexpenses.preference.YearStartPreference
 import org.totschnig.myexpenses.util.ICurrencyFormatter
 import org.totschnig.myexpenses.util.PermissionHelper.PermissionGroup
 import org.totschnig.myexpenses.util.ads.AdHandlerFactory
@@ -158,6 +160,8 @@ abstract class BasePreferenceFragment :
             }
         }
         val fragment = when {
+            preference is YearStartPreference -> YearStartDialogFragmentCompat.newInstance(key)
+
             preference is FontSizeDialogPreference -> FontSizeDialogFragmentCompat.newInstance(key)
 
             preference is SimplePasswordPreference ->
