@@ -16,6 +16,7 @@ import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
+import java.time.Month
 import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.time.temporal.TemporalAdjusters.next
@@ -130,9 +131,11 @@ class BudgetWidgetUpdateWorker(context: Context, workerParameters: WorkerParamet
 
                         MONTH -> {
                             val monthStart = prefHandler.monthStart
+                            val monthsToAdd = if (now.dayOfMonth < monthStart) 0L else 1L
+                            val targetDate = now.plusMonths(monthsToAdd)
+                            val day = monthStart.coerceAtMost(targetDate.lengthOfMonth())
                             ZonedDateTime.of(
-                                now.plusMonths(if (now.dayOfMonth < monthStart) 0 else 1)
-                                    .withDayOfMonth(monthStart),
+                                targetDate.withDayOfMonth(day),
                                 LocalTime.MIDNIGHT,
                                 ZoneId.systemDefault()
                             )
@@ -141,7 +144,8 @@ class BudgetWidgetUpdateWorker(context: Context, workerParameters: WorkerParamet
                         YEAR -> {
                             val yearStart = prefHandler.yearStart
                             val startMonth = yearStart.monthValue
-                            val startDay = yearStart.dayOfMonth
+                            val maxDay = Month.of(startMonth).length(false)
+                            val startDay = yearStart.dayOfMonth.coerceAtMost(maxDay)
                             val targetYear =
                                 if (now.monthValue < startMonth ||
                                     (now.monthValue == startMonth && now.dayOfMonth < startDay)

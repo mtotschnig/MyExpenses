@@ -181,15 +181,7 @@ open class ContentResolvingAndroidViewModel(application: Application) :
         }
     }
 
-    val dateInfo: Flow<DateInfo> = contentResolver.observeQuery(
-        uri = DUAL_URI,
-        projection = DateInfo.projection()
-    ).map { query ->
-        query.run()!!.use { cursor ->
-            cursor.moveToFirst()
-            DateInfo.fromCursor(cursor)
-        }
-    }.flowOn(Dispatchers.IO)
+    val dateInfo: Flow<DateInfo> = DateInfo.observe(contentResolver).flowOn(Dispatchers.IO)
 
     fun account(extras: Bundle): Flow<Account> = if (extras.containsKey(KEY_ACCOUNTID)) {
         val accountId = extras.getLong(KEY_ACCOUNTID)

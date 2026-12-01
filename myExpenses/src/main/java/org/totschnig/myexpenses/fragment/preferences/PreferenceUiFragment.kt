@@ -18,7 +18,6 @@ import androidx.preference.ListPreference
 import androidx.preference.Preference
 import androidx.preference.TwoStatePreference
 import java.text.DateFormatSymbols
-import java.time.MonthDay
 import java.time.format.DateTimeFormatter
 import java.util.Calendar
 import java.util.Locale
@@ -224,14 +223,7 @@ class PreferenceUiFragment : BasePreferenceFragment() {
 
     private fun updateYearStartSummary(preference: Preference, newValue: String? = null) {
         val locale = preferenceActivity.getLocale()
-        val yearStart = newValue?.let {
-            try {
-                val parts = it.split("-")
-                MonthDay.of(parts[0].toInt(), parts[1].toInt())
-            } catch (_: Exception) {
-                null
-            }
-        } ?: prefHandler.yearStart
+        val yearStart = newValue?.let { prefHandler.parseYearStart(it) } ?: prefHandler.yearStart
         val pattern = getBestDateTimePattern(locale, "MMMMd")
         val formatter = DateTimeFormatter.ofPattern(pattern).withLocale(locale)
         preference.summary = formatter.format(yearStart)

@@ -11,11 +11,12 @@ import android.util.TypedValue
 import android.view.View
 import android.widget.RemoteViews
 import androidx.annotation.IdRes
-import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.net.toUri
 import androidx.core.widget.RemoteViewsCompat.setProgressBarProgress
 import androidx.core.widget.RemoteViewsCompat.setProgressBarSecondaryProgress
 import androidx.core.widget.RemoteViewsCompat.setViewTranslationXDimen
+import kotlin.math.absoluteValue
+import kotlinx.coroutines.flow.first
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.activity.BudgetActivity
 import org.totschnig.myexpenses.activity.BudgetWidgetConfigure
@@ -38,7 +39,6 @@ import org.totschnig.myexpenses.util.doAsync
 import org.totschnig.myexpenses.viewmodel.data.DateInfo
 import org.totschnig.myexpenses.viewmodel.data.DateInfoExtra
 import timber.log.Timber
-import kotlin.math.absoluteValue
 
 const val CLICK_ACTION_BACK = "back"
 const val CLICK_ACTION_FORWARD = "forward"
@@ -76,7 +76,7 @@ class BudgetWidget : BaseWidget(PrefKey.PROTECTION_ENABLE_BUDGET_WIDGET) {
                     val grouping = loadGrouping(context, appWidgetId)
                     val current = GroupingNavigator.current(
                         grouping,
-                        DateInfo.load(context.contentResolver)
+                        DateInfo.observe(context.contentResolver).first()
                     )
                     val basis = loadPeriod(context, appWidgetId)?.let {
                         GroupingInfo(grouping, it.first, it.second)
@@ -84,12 +84,14 @@ class BudgetWidget : BaseWidget(PrefKey.PROTECTION_ENABLE_BUDGET_WIDGET) {
                     val dateInfoLoader: suspend () -> DateInfoExtra = {
                         DateInfoExtra.load(context.contentResolver, basis)
                     }
-                    val new = if (clickAction == CLICK_ACTION_FORWARD)
-                        GroupingNavigator.next(basis, dateInfoLoader) else
+                    val new = if (clickAction == CLICK_ACTION_FORWARD) {
+                        GroupingNavigator.next(basis, dateInfoLoader)
+                    } else {
                         GroupingNavigator.previous(basis, dateInfoLoader)
+                    }
                     if (new == current) {
-                        //if user navigates back to current period, we clear it from preference
-                        //so that he updates to next period when current ends
+                        // if user navigates back to current period, we clear it from preference
+                        // so that he updates to next period when current ends
                         clearPeriod(context, appWidgetId)
                     } else {
                         savePeriod(context, appWidgetId, new.year, new.second)
@@ -103,7 +105,7 @@ class BudgetWidget : BaseWidget(PrefKey.PROTECTION_ENABLE_BUDGET_WIDGET) {
     override suspend fun updateWidgetDo(
         context: Context,
         appWidgetManager: AppWidgetManager,
-        appWidgetId: Int,
+        appWidgetId: Int
     ) {
         val widget = runCatching {
             val horizontalPadding = 32
@@ -131,7 +133,13 @@ class BudgetWidget : BaseWidget(PrefKey.PROTECTION_ENABLE_BUDGET_WIDGET) {
                 fun setProgressBarVisibility(progressBarViewId: Int) {
                     setViewVisibility(
                         progressBarViewId,
-                        if (progressState.progressBarId == progressBarViewId) View.VISIBLE else View.GONE
+                        if (progressState.progressBarId ==
+                            progressBarViewId
+                        ) {
+                            View.VISIBLE
+                        } else {
+                            View.GONE
+                        }
                     )
                 }
 
@@ -176,9 +184,19 @@ class BudgetWidget : BaseWidget(PrefKey.PROTECTION_ENABLE_BUDGET_WIDGET) {
                 if (showCurrentPosition) {
                     setViewVisibility(R.id.todayMarkerContainer, View.VISIBLE)
                     val layoutDirection =
-                        if (context.resources.configuration.layoutDirection == LayoutDirection.RTL) -1 else 1
-                    val translation = (availableWidth * todayPosition *
-                            (if (progress > 1) (1 / progress) else 1f) - todayMarkerCorrection) * layoutDirection
+                        if (context.resources.configuration.layoutDirection ==
+                            LayoutDirection.RTL
+                        ) {
+                            -1
+                        } else {
+                            1
+                        }
+                    val translation = (
+                        availableWidth * todayPosition *
+                            (if (progress > 1) (1 / progress) else 1f) -
+                            todayMarkerCorrection
+                        ) *
+                        layoutDirection
                     Timber.i("todayPosition: $todayPosition, translation: $translation")
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                         setViewTranslationXDimen(
@@ -201,7 +219,13 @@ class BudgetWidget : BaseWidget(PrefKey.PROTECTION_ENABLE_BUDGET_WIDGET) {
                     currencyFormatter.convAmount(amount, currencyContext[budgetInfo.currency])
                 if (summaryVisibility == View.VISIBLE) {
                     val perDayVisibility =
-                        if (budgetInfo.totalDays > 1 && budgetInfo.currentDay != 0L) View.VISIBLE else View.GONE
+                        if (budgetInfo.totalDays > 1 &&
+                            budgetInfo.currentDay != 0L
+                        ) {
+                            View.VISIBLE
+                        } else {
+                            View.GONE
+                        }
                     setViewVisibility(R.id.headerPerDay, perDayVisibility)
                     setViewVisibility(R.id.allocatedDaily, perDayVisibility)
                     setViewVisibility(R.id.spentDaily, perDayVisibility)
@@ -214,12 +238,15 @@ class BudgetWidget : BaseWidget(PrefKey.PROTECTION_ENABLE_BUDGET_WIDGET) {
                         )
                         setTextViewText(
                             R.id.spentDaily,
-                            if (budgetInfo.currentDay < 0) "-"
-                            else amountFormatted(
-                                budgetInfo.spent / budgetInfo.currentDay.coerceAtMost(
-                                    budgetInfo.totalDays
+                            if (budgetInfo.currentDay < 0) {
+                                "-"
+                            } else {
+                                amountFormatted(
+                                    budgetInfo.spent / budgetInfo.currentDay.coerceAtMost(
+                                        budgetInfo.totalDays
+                                    )
                                 )
-                            )
+                            }
 
                         )
                     }
@@ -231,13 +258,24 @@ class BudgetWidget : BaseWidget(PrefKey.PROTECTION_ENABLE_BUDGET_WIDGET) {
                         amountFormatted(budgetInfo.remainingBudget.absoluteValue)
                     )
                     setTextViewText(
-                        R.id.remainderCaption, context.getString(
-                            if (withinBudget) R.string.available else R.string.budget_table_header_overspent
+                        R.id.remainderCaption,
+                        context.getString(
+                            if (withinBudget) {
+                                R.string.available
+                            } else {
+                                R.string.budget_table_header_overspent
+                            }
                         )
                     )
                     setTextViewText(
                         R.id.remainderDaily,
-                        if (daysRemain && withinBudget) amountFormatted(budgetInfo.remainingBudget / budgetInfo.remainingDays) else "-"
+                        if (daysRemain && withinBudget) {
+                            amountFormatted(
+                                budgetInfo.remainingBudget / budgetInfo.remainingDays
+                            )
+                        } else {
+                            "-"
+                        }
                     )
                 }
 
@@ -259,12 +297,16 @@ class BudgetWidget : BaseWidget(PrefKey.PROTECTION_ENABLE_BUDGET_WIDGET) {
 
                 fun configureNavigationButton(command: Int, action: String) {
                     setOnClickPendingIntent(
-                        command, PendingIntent.getBroadcast(
-                            context, appWidgetId, clickBaseIntent(context).apply {
+                        command,
+                        PendingIntent.getBroadcast(
+                            context,
+                            appWidgetId,
+                            clickBaseIntent(context).apply {
                                 putExtra(KEY_CLICK_ACTION, action)
                                 putExtra(EXTRA_APPWIDGET_ID, appWidgetId)
                                 data = toUri(Intent.URI_INTENT_SCHEME).toUri()
-                            }, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE
+                            },
+                            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE
                         )
                     )
                 }
@@ -277,7 +319,7 @@ class BudgetWidget : BaseWidget(PrefKey.PROTECTION_ENABLE_BUDGET_WIDGET) {
                         16f,
                         context.resources.displayMetrics
                     ).toInt()
-                    //TODO RTL?
+                    // TODO RTL?
                     setViewPadding(R.id.groupInfo, 0, 0, padding, 0)
                 } else {
                     configureNavigationButton(R.id.BACK_COMMAND, CLICK_ACTION_BACK)

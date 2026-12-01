@@ -125,17 +125,19 @@ interface PrefHandler {
             null
         } ?: 1
 
+    fun parseYearStart(value: String?): MonthDay = try {
+        value?.let {
+            val parts = it.split("-")
+            val month = parts[0].toInt().coerceIn(1, 12)
+            val day = parts[1].toInt().coerceIn(1, Month.of(month).length(false))
+            MonthDay.of(month, day)
+        }
+    } catch (_: Exception) {
+        null
+    } ?: MonthDay.of(1, 1)
+
     val yearStart: MonthDay
-        get() = try {
-            getString(PrefKey.GROUP_YEAR_STARTS, "01-01")?.let {
-                val parts = it.split("-")
-                val month = parts[0].toInt().coerceIn(1, 12)
-                val day = parts[1].toInt().coerceIn(1, Month.of(month).length(false))
-                MonthDay.of(month, day)
-            }
-        } catch (_: Exception) {
-            null
-        } ?: MonthDay.of(1, 1)
+        get() = parseYearStart(getString(PrefKey.GROUP_YEAR_STARTS, "01-01"))
 
     val weekStart
         get() = try {

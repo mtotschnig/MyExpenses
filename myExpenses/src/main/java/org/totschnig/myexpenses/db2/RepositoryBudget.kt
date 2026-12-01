@@ -166,7 +166,7 @@ suspend fun Repository.loadBudgetProgress(budgetId: Long, period: Pair<Int, Int>
                 description = budget.durationPrettyPrint()
             )
         } else {
-            val dateInfo = DateInfo.load(contentResolver)
+            val dateInfo = DateInfo.observe(contentResolver).first()
             val info = period?.let { GroupingInfo(grouping, it.first, it.second) }
                 ?: GroupingNavigator.current(grouping, dateInfo)
             var weekStart: LocalDate? = null

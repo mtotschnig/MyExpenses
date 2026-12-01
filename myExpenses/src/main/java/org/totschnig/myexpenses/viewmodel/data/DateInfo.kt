@@ -3,8 +3,11 @@ package org.totschnig.myexpenses.viewmodel.data
 import android.content.ContentResolver
 import android.database.Cursor
 import androidx.compose.runtime.Immutable
+import app.cash.copper.flow.observeQuery
 import java.time.LocalDate
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import org.totschnig.myexpenses.model.Grouping
 import org.totschnig.myexpenses.provider.DatabaseConstants
@@ -22,6 +25,7 @@ import org.totschnig.myexpenses.provider.TransactionProvider
 import org.totschnig.myexpenses.provider.getIntIfExistsOr0
 import org.totschnig.myexpenses.provider.getLocalDateIfExists
 import org.totschnig.myexpenses.util.GroupingInfo
+import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 
 @Immutable
 data class DateInfo(
@@ -46,17 +50,19 @@ data class DateInfo(
             "${DatabaseConstants.THIS_DAY} AS $KEY_THIS_DAY"
         )
 
-        fun load(contentResolver: ContentResolver) =
-            contentResolver.query(
-                TransactionProvider.DUAL_URI,
-                projection(),
-                null,
-                null,
-                null,
-                null
-            )!!.use {
-                it.moveToFirst()
-                fromCursor(it)
+        fun observe(contentResolver: ContentResolver): Flow<DateInfo> =
+            contentResolver.observeQuery(
+                uri = TransactionProvider.DUAL_URI,
+                projection = projection()
+            ).map { query ->
+                try {
+                    query.run()?.use { cursor ->
+                        if (cursor.moveToFirst()) fromCursor(cursor) else null
+                    }
+                } catch (e: Exception) {
+                    CrashHandler.report(e)
+                    null
+                } ?: EMPTY
             }
 
         fun fromCursor(cursor: Cursor) = with(cursor) {
