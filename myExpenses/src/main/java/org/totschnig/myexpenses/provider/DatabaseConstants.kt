@@ -34,13 +34,21 @@ object DatabaseConstants {
     var monthStartsOn: Int = 0
 
     @JvmField
+    var yearStartsOnMonth: Int = 1
+
+    @JvmField
+    var yearStartsOnDay: Int = 1
+
+    @JvmField
     var nextWeekEndSqlite: Int = 0
     lateinit var YEAR_OF_WEEK_START: String
     lateinit var YEAR_OF_MONTH_START: String
+    lateinit var YEAR_OF_YEAR_START: String
     lateinit var WEEK: String
     lateinit var MONTH: String
     lateinit var THIS_YEAR_OF_WEEK_START: String
     lateinit var THIS_YEAR_OF_MONTH_START: String
+    lateinit var THIS_YEAR_OF_YEAR_START: String
     lateinit var THIS_WEEK: String
     lateinit var THIS_MONTH: String
     lateinit var WEEK_START: String
@@ -67,7 +75,16 @@ object DatabaseConstants {
     fun buildLocalized(locale: Locale, context: Context, prefHandler: PrefHandler) {
         weekStartsOn = prefHandler.weekStartWithFallback(locale)
         monthStartsOn = prefHandler.monthStart
+        val yearStart = prefHandler.yearStart
+        yearStartsOnMonth = yearStart.monthValue
+        yearStartsOnDay = yearStart.dayOfMonth
         val monthDelta = monthStartsOn - 1
+        val yearMonthDelta = yearStartsOnMonth - 1
+        val yearDayDelta = yearStartsOnDay - 1
+        val yearModifier = buildString {
+            if (yearMonthDelta > 0) append(", '-$yearMonthDelta month'")
+            if (yearDayDelta > 0) append(", '-$yearDayDelta day'")
+        }
         val minimalDaysInFirstWeek = WeekFields.of(locale).minimalDaysInFirstWeek
         val pivotDay = if (minimalDaysInFirstWeek >= 4) "-01-04" else "-01-01"
         val yearOffset = if (minimalDaysInFirstWeek >= 4) "-3 day" else "0 day"
@@ -85,20 +102,25 @@ object DatabaseConstants {
             "CAST(strftime('%Y',date,'unixepoch','localtime','weekday $nextWeekEndSqlite', '$yearOffset') AS integer)"
         YEAR_OF_MONTH_START =
             "CAST(strftime('%Y',date,'unixepoch','localtime','-$monthDelta day') AS integer)"
+        YEAR_OF_YEAR_START =
+            "CAST(strftime('%Y',date,'unixepoch','localtime'$yearModifier) AS integer)"
         WEEK_START =
             "date(date,'unixepoch','localtime','weekday $nextWeekEndSqlite', '-6 day')"
         THIS_YEAR_OF_WEEK_START =
             "CAST(strftime('%Y','now','localtime','weekday $nextWeekEndSqlite', '$yearOffset') AS integer)"
         WEEK =
             "CAST((julianday(date,'unixepoch','localtime','weekday $nextWeekEndSqlite', '-6 day') - julianday(date($YEAR_OF_WEEK_START || '$pivotDay','weekday $nextWeekEndSqlite', '-6 day'))) / 7 + 1 AS integer)"
+        // convert to 0 based
         MONTH =
-            "CAST(strftime('%m',date,'unixepoch','localtime','-$monthDelta day') AS integer) - 1" // convert to 0 based
+            "CAST(strftime('%m',date,'unixepoch','localtime','-$monthDelta day') AS integer) - 1"
         THIS_WEEK =
             "CAST((julianday('now','localtime','weekday $nextWeekEndSqlite', '-6 day') - julianday(date($THIS_YEAR_OF_WEEK_START || '$pivotDay','weekday $nextWeekEndSqlite', '-6 day'))) / 7 + 1 AS integer)"
         THIS_MONTH =
             "CAST(strftime('%m','now','localtime','-$monthDelta day') AS integer) - 1"
         THIS_YEAR_OF_MONTH_START =
             "CAST(strftime('%Y','now','localtime','-$monthDelta day') AS integer)"
+        THIS_YEAR_OF_YEAR_START =
+            "CAST(strftime('%Y','now','localtime'$yearModifier) AS integer)"
         COUNT_FROM_WEEK_START_ZERO =
             "date('%1\$d$pivotDay','weekday $nextWeekEndSqlite', '-6 day', '+%2\$d day')"
         WEEK_START_JULIAN =
@@ -130,12 +152,14 @@ object DatabaseConstants {
             KEY_REFERENCE_NUMBER,
             "$YEAR_OF_WEEK_START AS $KEY_YEAR_OF_WEEK_START",
             "$YEAR_OF_MONTH_START AS $KEY_YEAR_OF_MONTH_START",
+            "$YEAR_OF_YEAR_START AS $KEY_YEAR_OF_YEAR_START",
             "$YEAR AS $KEY_YEAR",
             "$MONTH AS $KEY_MONTH",
             "$WEEK AS $KEY_WEEK",
             "$DAY AS $KEY_DAY",
             "$THIS_YEAR_OF_WEEK_START AS $KEY_THIS_YEAR_OF_WEEK_START",
             "$THIS_YEAR_OF_MONTH_START AS $KEY_THIS_YEAR_OF_MONTH_START",
+            "$THIS_YEAR_OF_YEAR_START AS $KEY_THIS_YEAR_OF_YEAR_START",
             "$THIS_YEAR AS $KEY_THIS_YEAR",
             "$THIS_WEEK AS $KEY_THIS_WEEK",
             "$THIS_DAY AS $KEY_THIS_DAY",
@@ -191,7 +215,7 @@ object DatabaseConstants {
     const val WHERE_NOT_ARCHIVE: String = "$KEY_STATUS != $STATUS_ARCHIVE"
 
     const val WHERE_DEPENDENT: String =
-        ("$KEY_PARENTID = ? OR $KEY_ROWID IN (SELECT $KEY_TRANSFER_PEER FROM $TABLE_TRANSACTIONS WHERE $KEY_PARENTID= ?)")
+        """$KEY_PARENTID = ? OR $KEY_ROWID IN (SELECT $KEY_TRANSFER_PEER FROM $TABLE_TRANSACTIONS WHERE $KEY_PARENTID= ?)"""
 
     const val WHERE_SELF_OR_PEER: String = "$KEY_TRANSFER_PEER = ? OR $KEY_ROWID = ?"
 
@@ -211,6 +235,12 @@ object DatabaseConstants {
         get() {
             ensureLocalized()
             return YEAR_OF_MONTH_START
+        }
+
+    val yearOfYearStart: String
+        get() {
+            ensureLocalized()
+            return YEAR_OF_YEAR_START
         }
 
     @JvmStatic
@@ -238,6 +268,12 @@ object DatabaseConstants {
             return THIS_YEAR_OF_MONTH_START
         }
 
+    val thisYearOfYearStart: String
+        get() {
+            ensureLocalized()
+            return THIS_YEAR_OF_YEAR_START
+        }
+
     val weekStartJulian: String
         get() {
             ensureLocalized()
@@ -263,13 +299,13 @@ object DatabaseConstants {
             return WEEK_START
         }
 
+    /**
+     * we want to find out the week range when we are given a week number
+     * we find out the first day in the year, that is the firstdayofweek of the locale and is
+     * one week behind the first day with week number 1
+     * add (weekNumber)*7 days to get at the beginning of the week
+     */
     val countFromWeekStartZero: String
-        /**
-         * we want to find out the week range when we are given a week number
-         * we find out the first day in the year, that is the firstdayofweek of the locale and is
-         * one week behind the first day with week number 1
-         * add (weekNumber)*7 days to get at the beginning of the week
-         */
         get() {
             ensureLocalized()
             return COUNT_FROM_WEEK_START_ZERO

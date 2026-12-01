@@ -86,7 +86,7 @@ import org.totschnig.myexpenses.provider.TransactionProvider.DUAL_URI
 import org.totschnig.myexpenses.provider.TransactionProvider.METHOD_SORT_ACCOUNTS
 import org.totschnig.myexpenses.provider.TransactionProvider.TRANSACTIONS_URI
 import org.totschnig.myexpenses.provider.buildTransactionRowSelect
-import org.totschnig.myexpenses.provider.checkForSealedDebt
+import org.totschnig.myexpenses.provider.CHECK_FOR_SEALED_DEBT
 import org.totschnig.myexpenses.provider.filter.Criterion
 import org.totschnig.myexpenses.sync.GenericAccountService
 import org.totschnig.myexpenses.sync.SyncAdapter
@@ -278,7 +278,7 @@ open class ContentResolvingAndroidViewModel(application: Application) :
     internal fun deleteAccountsInternal(accountIds: LongArray) =
         if (contentResolver.query(
                 TRANSACTIONS_URI,
-                arrayOf("MAX($checkForSealedDebt)"),
+                arrayOf("MAX($CHECK_FOR_SEALED_DEBT)"),
                 "$KEY_ACCOUNTID IN (${accountIds.joinToString()})",
                 null,
                 null

@@ -16,6 +16,7 @@ import org.totschnig.myexpenses.provider.KEY_THIS_WEEK
 import org.totschnig.myexpenses.provider.KEY_THIS_YEAR
 import org.totschnig.myexpenses.provider.KEY_THIS_YEAR_OF_MONTH_START
 import org.totschnig.myexpenses.provider.KEY_THIS_YEAR_OF_WEEK_START
+import org.totschnig.myexpenses.provider.KEY_THIS_YEAR_OF_YEAR_START
 import org.totschnig.myexpenses.provider.KEY_WEEK_START
 import org.totschnig.myexpenses.provider.TransactionProvider
 import org.totschnig.myexpenses.provider.getIntIfExistsOr0
@@ -29,10 +30,11 @@ data class DateInfo(
     val month: Int,
     val year: Int,
     val yearOfWeekStart: Int,
-    val yearOfMonthStart: Int
+    val yearOfMonthStart: Int,
+    val yearOfYearStart: Int = year
 ) {
     companion object {
-        val EMPTY = DateInfo(0, 0, 0, 0, 0, 0)
+        val EMPTY = DateInfo(0, 0, 0, 0, 0, 0, 0)
 
         fun load(contentResolver: ContentResolver) =
             contentResolver.query(
@@ -40,6 +42,7 @@ data class DateInfo(
                 arrayOf(
                     "${DatabaseConstants.thisYearOfWeekStart} AS $KEY_THIS_YEAR_OF_WEEK_START",
                     "${DatabaseConstants.thisYearOfMonthStart} AS $KEY_THIS_YEAR_OF_MONTH_START",
+                    "${DatabaseConstants.thisYearOfYearStart} AS $KEY_THIS_YEAR_OF_YEAR_START",
                     "${DatabaseConstants.THIS_YEAR} AS $KEY_THIS_YEAR",
                     "${DatabaseConstants.thisMonth} AS $KEY_THIS_MONTH",
                     "${DatabaseConstants.thisWeek} AS $KEY_THIS_WEEK",
@@ -61,7 +64,8 @@ data class DateInfo(
                 getIntIfExistsOr0(KEY_THIS_MONTH),
                 getIntIfExistsOr0(KEY_THIS_YEAR),
                 getIntIfExistsOr0(KEY_THIS_YEAR_OF_WEEK_START),
-                getIntIfExistsOr0(KEY_THIS_YEAR_OF_MONTH_START)
+                getIntIfExistsOr0(KEY_THIS_YEAR_OF_MONTH_START),
+                getIntIfExistsOr0(KEY_THIS_YEAR_OF_YEAR_START)
             )
         }
     }

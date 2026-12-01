@@ -234,7 +234,7 @@ class PreferenceUiFragment : BasePreferenceFragment() {
         } ?: prefHandler.yearStart
         val pattern = getBestDateTimePattern(locale, "MMMMd")
         val formatter = DateTimeFormatter.ofPattern(pattern).withLocale(locale)
-        preference.summary = yearStart.atYear(2024).format(formatter)
+        preference.summary = formatter.format(yearStart)
     }
 
     override fun onPreferenceTreeClick(preference: Preference) = when {

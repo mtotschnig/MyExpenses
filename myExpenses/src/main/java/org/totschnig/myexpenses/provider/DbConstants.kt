@@ -21,9 +21,14 @@ import org.totschnig.myexpenses.provider.DatabaseConstants.WHERE_NOT_SPLIT
 import org.totschnig.myexpenses.provider.DatabaseConstants.WHERE_NOT_VOID
 import org.totschnig.myexpenses.provider.DatabaseConstants.YEAR
 import org.totschnig.myexpenses.provider.DatabaseConstants.month
+import org.totschnig.myexpenses.provider.DatabaseConstants.monthStartsOn
+import org.totschnig.myexpenses.provider.DatabaseConstants.nextWeekEndSqlite
 import org.totschnig.myexpenses.provider.DatabaseConstants.week
 import org.totschnig.myexpenses.provider.DatabaseConstants.yearOfMonthStart
 import org.totschnig.myexpenses.provider.DatabaseConstants.yearOfWeekStart
+import org.totschnig.myexpenses.provider.DatabaseConstants.yearOfYearStart
+import org.totschnig.myexpenses.provider.DatabaseConstants.yearStartsOnDay
+import org.totschnig.myexpenses.provider.DatabaseConstants.yearStartsOnMonth
 import org.totschnig.myexpenses.provider.TransactionProvider.QUERY_PARAMETER_AGGREGATE_NEUTRAL
 import org.totschnig.myexpenses.provider.TransactionProvider.QUERY_PARAMETER_INCLUDE_ALL
 import org.totschnig.myexpenses.provider.filter.Criterion
@@ -70,8 +75,8 @@ val Uri.accountSelector: String
             "$KEY_ACCOUNTID = $it"
         }
             ?: (
-                "$KEY_ACCOUNTID IN (SELECT $KEY_ROWID FROM $TABLE_ACCOUNTS WHERE $KEY_EXCLUDE_FROM_TOTALS=0 " +
-                    "AND $KEY_PARENTID IS NULL " +
+                "$KEY_ACCOUNTID IN (SELECT $KEY_ROWID FROM $TABLE_ACCOUNTS WHERE " +
+                    "$KEY_EXCLUDE_FROM_TOTALS=0 AND $KEY_PARENTID IS NULL " +
                     (
                         getQueryParameter(KEY_CURRENCY)?.let {
                             "AND $KEY_CURRENCY = '$it'"
@@ -110,7 +115,7 @@ fun checkForSealedAccount(baseTable: String, innerTable: String, withTransfer: B
  * we check if the object is linked to a sealed debt.
  * This can be used for queries that also include parts, where we do not need to include the parts here
  */
-const val checkForSealedDebt =
+const val CHECK_FOR_SEALED_DEBT =
     "coalesce((SELECT $KEY_SEALED FROM $TABLE_DEBTS WHERE $KEY_ROWID = $KEY_DEBT_ID), 0)"
 
 /**
@@ -135,7 +140,7 @@ fun categoryTreeSelect(
     type = typeParameter?.toByte()
 ) + "SELECT ${projection?.joinToString() ?: "*"} FROM Tree ${selection?.let { "WHERE $it" } ?: ""}"
 
-const val categoryTreeSelectForTrigger = """
+const val CATEGORY_TREE_SELECT_FOR_TRIGGER = """
 WITH Tree AS (
 SELECT
     $KEY_ROWID,
@@ -165,12 +170,17 @@ fun budgetColumn(year: String?, second: String?, withAlias: Boolean = true): Str
         if (year == null) {
             mainSelect
         } else {
-            "coalesce($mainSelect," +
-                "(SELECT $KEY_BUDGET from Allocations WHERE $KEY_ONE_TIME = 0 AND (coalesce($KEY_YEAR,0) < $year ${
-                    second?.let {
-                        " OR (coalesce($KEY_YEAR,0) = $year AND coalesce($KEY_SECOND_GROUP,0) < $it)"
-                    } ?: ""
-                }) ORDER BY $KEY_YEAR DESC ${if (second == null) "" else ", $KEY_SECOND_GROUP DESC"} LIMIT 1))"
+            val secondExpr = second?.let {
+                " OR (coalesce($KEY_YEAR,0) = $year AND coalesce($KEY_SECOND_GROUP,0) < $it)"
+            } ?: ""
+            val secondSort = if (second == null) "" else ", $KEY_SECOND_GROUP DESC"
+            """coalesce(
+                |$mainSelect,
+                |(SELECT $KEY_BUDGET from Allocations WHERE $KEY_ONE_TIME = 0 AND 
+                |(coalesce($KEY_YEAR,0) < $year $secondExpr) 
+                |ORDER BY $KEY_YEAR DESC $secondSort 
+                |LIMIT 1))"""
+                .trimMargin()
         }
         ) +
         if (withAlias) " AS $KEY_BUDGET" else ""
@@ -990,6 +1000,7 @@ fun buildTransactionGroupCte(
             Grouping.NONE -> "1"
             Grouping.WEEK -> yearOfWeekStart
             Grouping.MONTH -> yearOfMonthStart
+            Grouping.YEAR -> yearOfYearStart
             else -> YEAR
         }
 
@@ -1198,10 +1209,25 @@ fun periodEndExpression(group: Grouping): String {
     val dateCol = "MAX(date)"
     return when (group) {
         Grouping.NONE -> "date('now', 'localtime')"
+
         Grouping.DAY -> "date($dateCol, 'unixepoch', 'localtime')"
-        Grouping.WEEK -> "date($dateCol, 'unixepoch', 'localtime', 'weekday ${DatabaseConstants.nextWeekEndSqlite}')"
-        Grouping.MONTH -> "date($dateCol, 'unixepoch', 'localtime', '-${DatabaseConstants.monthStartsOn - 1} day', 'start of month', '+1 month', '-1 day', '+${DatabaseConstants.monthStartsOn - 1} day')"
-        Grouping.YEAR -> "date($dateCol, 'unixepoch', 'localtime', 'start of year', '+1 year', '-1 day')"
+
+        Grouping.WEEK -> "date($dateCol, 'unixepoch', 'localtime', 'weekday $nextWeekEndSqlite')"
+
+        Grouping.MONTH -> {
+            val monthCorrection = monthStartsOn - 1
+            "date($dateCol, 'unixepoch', 'localtime', '-$monthCorrection day', 'start of month', '+1 month', '-1 day', '+$monthCorrection day')"
+        }
+
+        Grouping.YEAR -> {
+            val monthDelta = yearStartsOnMonth - 1
+            val dayDelta = yearStartsOnDay - 1
+            if (monthDelta == 0 && dayDelta == 0) {
+                "date($dateCol, 'unixepoch', 'localtime', 'start of year', '+1 year', '-1 day')"
+            } else {
+                "date($dateCol, 'unixepoch', 'localtime', '-$monthDelta month', '-$dayDelta day', 'start of year', '+1 year', '-1 day', '+$monthDelta month', '+$dayDelta day')"
+            }
+        }
     }
 }
 

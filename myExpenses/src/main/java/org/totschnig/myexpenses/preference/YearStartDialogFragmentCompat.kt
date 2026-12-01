@@ -172,7 +172,7 @@ private fun YearStartPickerContent(
                 expanded = dayExpanded,
                 onDismissRequest = { dayExpanded = false }
             ) {
-                (1..maxDays).forEach { dayNum ->
+                for (dayNum in 1..maxDays) {
                     DropdownMenuItem(
                         text = {
                             Text(
