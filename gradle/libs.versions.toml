@@ -103,6 +103,8 @@ mlkitTextRecognitionBundledCommon = "17.0.0"
 timberVersion = "5.0.1"
 truthVersion = "1.4.5"
 viewpager2 = "1.1.0"
+navigationEvent = "1.2.0"
+
 workManager = "2.12.0"
 xercesimpl = "2.12.2"
 reorderable = "3.1.0"
@@ -166,6 +168,7 @@ androidx-security-crypto = { module = "androidx.security:security-crypto", versi
 androidx-sqlite-ktx = { module = "androidx.sqlite:sqlite-ktx", version.ref = "androidxSqlite" }
 androidx-sqlite-framework = { module = "androidx.sqlite:sqlite-framework", version.ref = "androidxSqlite" }
 androidx-viewpager2 = { module = "androidx.viewpager2:viewpager2", version.ref = "viewpager2" }
+androidx-navigationevent = { group = "androidx.navigationevent", name = "navigationevent", version.ref="navigationEvent" }
 compose-animation-graphics = { module = "androidx.compose.animation:animation-graphics" }
 compose-ui = { module = "androidx.compose.ui:ui" }
 compose-ui-test-junit4 = { module = "androidx.compose.ui:ui-test-junit4" }
