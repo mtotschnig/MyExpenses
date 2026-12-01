@@ -33,6 +33,7 @@ import org.totschnig.myexpenses.dialog.MenuItem
 import org.totschnig.myexpenses.model.ContribFeature
 import org.totschnig.myexpenses.preference.ColorSource
 import org.totschnig.myexpenses.preference.PopupMenuPreference
+import org.totschnig.myexpenses.preference.PrefHandler
 import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.provider.TransactionProvider.ACCOUNTS_URI
 import org.totschnig.myexpenses.util.ShortcutHelper.ID_SPLIT
@@ -223,7 +224,7 @@ class PreferenceUiFragment : BasePreferenceFragment() {
 
     private fun updateYearStartSummary(preference: Preference, newValue: String? = null) {
         val locale = preferenceActivity.getLocale()
-        val yearStart = newValue?.let { prefHandler.parseYearStart(it) } ?: prefHandler.yearStart
+        val yearStart = newValue?.let { PrefHandler.parseYearStart(it) } ?: prefHandler.yearStart
         val pattern = getBestDateTimePattern(locale, "MMMMd")
         val formatter = DateTimeFormatter.ofPattern(pattern).withLocale(locale)
         preference.summary = formatter.format(yearStart)

@@ -125,17 +125,6 @@ interface PrefHandler {
             null
         } ?: 1
 
-    fun parseYearStart(value: String?): MonthDay = try {
-        value?.let {
-            val parts = it.split("-")
-            val month = parts[0].toInt().coerceIn(1, 12)
-            val day = parts[1].toInt().coerceIn(1, Month.of(month).length(false))
-            MonthDay.of(month, day)
-        }
-    } catch (_: Exception) {
-        null
-    } ?: MonthDay.of(1, 1)
-
     val yearStart: MonthDay
         get() = parseYearStart(getString(PrefKey.GROUP_YEAR_STARTS, "01-01"))
 
@@ -206,6 +195,18 @@ interface PrefHandler {
         const val AUTOMATIC_EXCHANGE_RATE_DOWNLOAD_PREF_KEY_PREFIX =
             "automatic_exchange_rate_download_"
         const val SERVICE_DEACTIVATED = "no"
+
+        @JvmStatic
+        fun parseYearStart(value: String?): MonthDay = try {
+            value?.let {
+                val parts = it.split("-")
+                val month = parts[0].toInt().coerceIn(1, 12)
+                val day = parts[1].toInt().coerceIn(1, Month.of(month).length(false))
+                MonthDay.of(month, day)
+            }
+        } catch (_: Exception) {
+            null
+        } ?: MonthDay.of(1, 1)
     }
 }
 
