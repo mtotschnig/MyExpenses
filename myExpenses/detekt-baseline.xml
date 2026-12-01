@@ -134,17 +134,6 @@
     <ID>CyclomaticComplexMethod:TransferDelegate.kt:TransferDelegate$override fun buildTransaction: TransactionEditData?</ID>
     <ID>CyclomaticComplexMethod:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$fun upgrade</ID>
     <ID>CyclomaticComplexMethod:VersionInfo.kt:VersionInfo$fun getChanges: Array&lt;String&gt;?</ID>
-    <ID>DestructuringDeclarationWithTooManyEntries:BalanceSheet.kt:val (assets, totalAssets, liabilities, totalLiabilities) = accounts.partitionByAccountType()</ID>
-    <ID>DestructuringDeclarationWithTooManyEntries:BalanceSheetPdfGenerator.kt:BalanceSheetPdfGenerator$val (assets, totalAssets, liabilities, totalLiabilities) = data</ID>
-    <ID>DestructuringDeclarationWithTooManyEntries:BudgetViewModel2.kt:BudgetViewModel2$val (accountInfo, aggregateNeutral, allocatedOnly, grouping, whereFilter) = tuple</ID>
-    <ID>DestructuringDeclarationWithTooManyEntries:CategoryTreeTest.kt:CategoryTreeTest$(_, label, _, _, subcategories)</ID>
-    <ID>DestructuringDeclarationWithTooManyEntries:DistributionViewModel.kt:DistributionViewModel$(accountInfo, aggregateNeutral, grouping, whereFilter)</ID>
-    <ID>DestructuringDeclarationWithTooManyEntries:DistributionViewModelBase.kt:DistributionViewModelBase$(accountInfo, aggregateNeutral, grouping, whereFilter)</ID>
-    <ID>DestructuringDeclarationWithTooManyEntries:ImportDataViewModel.kt:ImportDataViewModel$(_, memo, _, _, transactions)</ID>
-    <ID>DestructuringDeclarationWithTooManyEntries:ManageCategories.kt:ManageCategories$(label, icon, typeFlags, parentId)</ID>
-    <ID>DestructuringDeclarationWithTooManyEntries:MoreDbUtils.kt:(_, mainLabel, mainUuid, _, subcategories)</ID>
-    <ID>DestructuringDeclarationWithTooManyEntries:MoreDbUtils.kt:(mainType, mainLabel, mainUuid, mainIcon, subcategories)</ID>
-    <ID>DestructuringDeclarationWithTooManyEntries:MyExpensesV2ViewModel.kt:MyExpensesV2ViewModel$(accounts, activeFilter, grouping, aggregateAccountBalanceType)</ID>
     <ID>EmptyDefaultConstructor:CriterionReachedDialogFragment.kt:CriterionReachedDialogFragment</ID>
     <ID>EmptyDefaultConstructor:GroupedSpinnerAdapter.kt:SpinnerItem</ID>
     <ID>EmptyFunctionBlock:AbstractRemoteViewsFactory.kt:AbstractRemoteViewsFactory${}</ID>
@@ -353,6 +342,7 @@
     <ID>LongMethod:PriceHistoryViewModel.kt:PriceHistoryViewModel$fun importPricesFromUri</ID>
     <ID>LongMethod:PrintLayoutConfiguration.kt:PrintLayoutConfiguration$@Composable fun DraggableTableRow</ID>
     <ID>LongMethod:QifParserTest.kt:QifParserTest$@Test fun should_parse_transfer_splits</ID>
+    <ID>LongMethod:QifUtils.kt:QifUtils$private fun reduceTransfers: List&lt;ImportTransaction&gt;</ID>
     <ID>LongMethod:RemapDialogFragment.kt:RemapDialogFragment$@Composable override fun ColumnScope.MainContent</ID>
     <ID>LongMethod:RepositoryBudget.kt:suspend fun Repository.importBudget: Long</ID>
     <ID>LongMethod:RepositoryBudget.kt:suspend fun Repository.loadBudgetProgress</ID>
@@ -834,12 +824,8 @@
     <ID>MaxLineLength:ExchangeRateServiceTest.kt:ExchangeRateServiceTest$val rates = service.getLatest(ExchangeRateApi.OpenExchangeRates, BuildConfig.OPEN_EXCHANGE_RATES_API_KEY, "EUR", listOf("AUD", "GBP", "CHF"))</ID>
     <ID>MaxLineLength:ExpenseEdit.kt:ExpenseEdit$// if we are editing the transaction the difference between the new and the old value define the delta, as long as user did not select a different account</ID>
     <ID>MaxLineLength:ExportDialogFragment.kt:ExportDialogFragment$getString(R.string.help_ExportDialog_date_format, "https://developer.android.com/reference/java/time/format/DateTimeFormatter")</ID>
-    <ID>MaxLineLength:ExportTest.kt:ExportTest$""""","$date","","0","0,10","","","${context.getString(R.string.pm_cheque)}","*","1","","Tag One, 'Tags, Tags, Tags'""""</ID>
-    <ID>MaxLineLength:ExportTest.kt:ExportTest$""""";"$date";"";"0";"0.10";"";"";"${context.getString(R.string.pm_cheque)}";"*";"1";"";"Tag One, 'Tags, Tags, Tags'""""</ID>
     <ID>MaxLineLength:ExportTest.kt:ExportTest$"\"\",\"$date\",\"\",\"0,40\",\"0\",\"Main &gt; Sub\",\"Note for myself with \"\"quote\"\"\",\"\",\"\",\"\",\"\",\"\""</ID>
-    <ID>MaxLineLength:ExportTest.kt:ExportTest$"\"\";\"$date\";\"N.N.\";\"1.00\";\"0\";\"\";\"Income inserted after first export\";\"\";\"\";\"\";\"\";\"\""</ID>
     <ID>MaxLineLength:ExportTest.kt:ExportTest$"\"\";\"$date\";\"\";\"0.40\";\"0\";\"Main &gt; Sub\";\"Note for myself with \"\"quote\"\"\";\"\";\"\";\"\";\"\";\"\""</ID>
-    <ID>MaxLineLength:ExportTest.kt:ExportTest$compare(arrayOf("!Type:Cat", "N${context.getString(R.string.transfer)}", "^", "NMain", "^", "NMain:Sub", "^"))</ID>
     <ID>MaxLineLength:ExportViewModel.kt:ExportViewModel$val withEquivalentAmount = withOriginalAmountAndEquivalentAmount &amp;&amp; account.currency != homeCurrencyString</ID>
     <ID>MaxLineLength:ExportViewModel.kt:ExportViewModel$||</ID>
     <ID>MaxLineLength:ExtendProLicenceDialogFragment.kt:ExtendProLicenceDialogFragment$binding.actSelectLicence.onItemClickListener = AdapterView.OnItemClickListener { _, _, position, _ -&gt; selectedIndex = position }</ID>
@@ -890,6 +876,7 @@
     <ID>MaxLineLength:ImportTradesDialog.kt:finalPrincipal = Money.buildWithMajor(portfolio.currencyUnit, total, roundingMode).getOrThrow()</ID>
     <ID>MaxLineLength:ImportTradesDialog.kt:finalQuantity = Money.buildWithMajor(asset, total.divide(price, 10, roundingMode), roundingMode).getOrThrow()</ID>
     <ID>MaxLineLength:ImportTradesDialog.kt:parseResult?.takeIf { it.intents.isEmpty() &amp;&amp; it.parseFailures == 0 &amp;&amp; it.missingAssets.isEmpty() &amp;&amp; it.fatalError == null }</ID>
+    <ID>MaxLineLength:JSONExporter.kt:JSONExporter$return """$preamble{"uuid":$uuid,"label":$label,"currency":$currency,"openingBalance":$openingBalance,"transactions": ["""</ID>
     <ID>MaxLineLength:LazyFontSelector.kt:LazyFontSelector$//Log.d("MyExpenses","Character " + c + " was found in font " + currentFont.getBaseFont().getPostscriptFontName());</ID>
     <ID>MaxLineLength:ManageAccountFlags.kt:bottom = paddingValues.calculateBottomPadding() + dimensionResource(R.dimen.fab_related_bottom_padding)</ID>
     <ID>MaxLineLength:ManageAccountFlags.kt:contentDescription = stringResource(id = androidx.appcompat.R.string.abc_action_bar_up_description)</ID>
@@ -917,7 +904,6 @@
     <ID>MaxLineLength:MyExpensesViewModel.kt:MyExpensesViewModel$*</ID>
     <ID>MaxLineLength:NetworkModule.kt:NetworkModule.Companion$fun</ID>
     <ID>MaxLineLength:NewDialogUtils.kt:headerToString = { context.getString(if(it) R.string.balance_sheet_section_assets else R.string.balance_sheet_section_liabilities) }</ID>
-    <ID>MaxLineLength:NumberFormatPreference.kt:NumberFormatPreference$override fun getDefaultValue: String?</ID>
     <ID>MaxLineLength:OnBoardingPrivacyFragment.kt:OnBoardingPrivacyFragment$hostActivity.requestNotificationPermission(PermissionHelper.PERMISSIONS_REQUEST_NOTIFICATIONS_AUTO_BACKUP)</ID>
     <ID>MaxLineLength:OnboardingDataFragment.kt:OnboardingDataFragment$if</ID>
     <ID>MaxLineLength:OnboardingUiFragment.kt:OnboardingUiFragment$(Utils.ensureDateFormatWithShortYear(context) as SimpleDateFormat).asDateTimeFormatter</ID>
@@ -955,8 +941,6 @@
     <ID>MaxLineLength:PriceHistoryViewModel.kt:PriceHistoryViewModel$appendLine(context.resources.getQuantityString(R.plurals.import_prices_success_message, importedCount, importedCount))</ID>
     <ID>MaxLineLength:QifParser.kt:QifParser$private</ID>
     <ID>MaxLineLength:QifUtils.kt:QifUtils$*</ID>
-    <ID>MaxLineLength:QifUtils.kt:QifUtils$pickBestTransferPeer(fromAccount, fromTransaction, toAccount, toAccount.transactions) ?.let { it to false }</ID>
-    <ID>MaxLineLength:QifUtils.kt:QifUtils$val transferPeer = pickBestTransferPeer(fromAccount, split, toAccount, toAccount.transactions)</ID>
     <ID>MaxLineLength:RecurrenceAdapter.kt:RecurrenceAdapter$arrayOf(Recurrence.NONE, Recurrence.ONETIME, Recurrence.DAILY, Recurrence.WEEKLY, Recurrence.MONTHLY, Recurrence.YEARLY, Recurrence.CUSTOM)</ID>
     <ID>MaxLineLength:RemindRateDialogFragment.kt:RemindRateDialogFragment$binding.ratingHowMany.text = Utils.getTextWithAppName(requireContext(), R.string.dialog_remind_rate_how_many_stars)</ID>
     <ID>MaxLineLength:RemindRateDialogFragment.kt:RemindRateDialogFragment$class</ID>
@@ -1257,7 +1241,6 @@
     <ID>NewLineAtEndOfFile:ExportDialogFragment.kt:org.totschnig.myexpenses.dialog.ExportDialogFragment.kt</ID>
     <ID>NewLineAtEndOfFile:ExportFormat.kt:org.totschnig.myexpenses.model.ExportFormat.kt</ID>
     <ID>NewLineAtEndOfFile:ExportHelper.kt:org.totschnig.myexpenses.export.ExportHelper.kt</ID>
-    <ID>NewLineAtEndOfFile:ExportTest.kt:org.totschnig.myexpenses.export.ExportTest.kt</ID>
     <ID>NewLineAtEndOfFile:ExportViewModel.kt:org.totschnig.myexpenses.viewmodel.ExportViewModel.kt</ID>
     <ID>NewLineAtEndOfFile:ExtendProLicenceDialogFragment.kt:org.totschnig.myexpenses.dialog.ExtendProLicenceDialogFragment.kt</ID>
     <ID>NewLineAtEndOfFile:ExtraIcons.kt:org.totschnig.myexpenses.viewmodel.data.ExtraIcons.kt</ID>
@@ -1297,7 +1280,6 @@
     <ID>NewLineAtEndOfFile:ImportConfigurationViewModel.kt:org.totschnig.myexpenses.viewmodel.ImportConfigurationViewModel.kt</ID>
     <ID>NewLineAtEndOfFile:ImportSourceDialogFragment.kt:org.totschnig.myexpenses.dialog.ImportSourceDialogFragment.kt</ID>
     <ID>NewLineAtEndOfFile:ImportsourceViewModel.kt:org.totschnig.myexpenses.viewmodel.ImportsourceViewModel.kt</ID>
-    <ID>NewLineAtEndOfFile:JSONExporter.kt:org.totschnig.myexpenses.export.JSONExporter.kt</ID>
     <ID>NewLineAtEndOfFile:KotlinResult.kt:org.totschnig.myexpenses.util.KotlinResult.kt</ID>
     <ID>NewLineAtEndOfFile:LaunchActivity.kt:org.totschnig.myexpenses.activity.LaunchActivity.kt</ID>
     <ID>NewLineAtEndOfFile:LicenceKeyDialogFragment.kt:org.totschnig.myexpenses.dialog.LicenceKeyDialogFragment.kt</ID>
@@ -1335,7 +1317,6 @@
     <ID>NewLineAtEndOfFile:NewProgressDialogFragment.kt:org.totschnig.myexpenses.dialog.progress.NewProgressDialogFragment.kt</ID>
     <ID>NewLineAtEndOfFile:NonScrollListView.kt:org.totschnig.myexpenses.ui.NonScrollListView.kt</ID>
     <ID>NewLineAtEndOfFile:NotifyingBaseWorker.kt:org.totschnig.myexpenses.service.NotifyingBaseWorker.kt</ID>
-    <ID>NewLineAtEndOfFile:NumberFormatPreference.kt:org.totschnig.myexpenses.preference.NumberFormatPreference.kt</ID>
     <ID>NewLineAtEndOfFile:OnBoardingDataViewModel.kt:org.totschnig.myexpenses.viewmodel.OnBoardingDataViewModel.kt</ID>
     <ID>NewLineAtEndOfFile:OnBoardingPrivacyFragment.kt:org.totschnig.myexpenses.fragment.OnBoardingPrivacyFragment.kt</ID>
     <ID>NewLineAtEndOfFile:OnBoardingUiViewModel.kt:org.totschnig.myexpenses.viewmodel.OnBoardingUiViewModel.kt</ID>
@@ -1404,7 +1385,6 @@
     <ID>NewLineAtEndOfFile:QifParserTest.kt:org.totschnig.myexpenses.util.QifParserTest.kt</ID>
     <ID>NewLineAtEndOfFile:QifReduceTransfersTest.kt:org.totschnig.myexpenses.export.qif.QifReduceTransfersTest.kt</ID>
     <ID>NewLineAtEndOfFile:QifUtilTwoSidesOfTheSameTransferTest.kt:org.totschnig.myexpenses.export.qif.QifUtilTwoSidesOfTheSameTransferTest.kt</ID>
-    <ID>NewLineAtEndOfFile:QifUtils.kt:org.totschnig.myexpenses.export.qif.QifUtils.kt</ID>
     <ID>NewLineAtEndOfFile:RecurrenceAdapter.kt:org.totschnig.myexpenses.adapter.RecurrenceAdapter.kt</ID>
     <ID>NewLineAtEndOfFile:RemindRateDialogFragment.kt:org.totschnig.myexpenses.dialog.RemindRateDialogFragment.kt</ID>
     <ID>NewLineAtEndOfFile:Repository.kt:org.totschnig.myexpenses.db2.Repository.kt</ID>
@@ -1610,6 +1590,8 @@
     <ID>SerialVersionUIDInSerializableClass:Currency.kt:Currency : ParcelableSerializable</ID>
     <ID>SerialVersionUIDInSerializableClass:ExportDialogFragment.kt:ExportDialogFragment$AccountInfo : Serializable</ID>
     <ID>SerialVersionUIDInSerializableClass:GroupingNavigator.kt:GroupingInfo : ParcelableSerializable</ID>
+    <ID>StringShouldBeRawString:ExportTest.kt:ExportTest$"\"\",\"$date\",\"\",\"0,40\",\"0\",\"Main &gt; Sub\",\"Note for myself with \"\"quote\"\"\",\"\",\"\",\"\",\"\",\"\""</ID>
+    <ID>StringShouldBeRawString:ExportTest.kt:ExportTest$"\"\";\"$date\";\"\";\"0.40\";\"0\";\"Main &gt; Sub\";\"Note for myself with \"\"quote\"\"\";\"\";\"\";\"\";\"\";\"\""</ID>
     <ID>SwallowedException:AbstractSyncBackendProvider.kt:AbstractSyncBackendProvider$e: FileNotFoundException</ID>
     <ID>SwallowedException:AppNameLocalizationTest.kt:AppNameLocalizationTest$e: Exception</ID>
     <ID>SwallowedException:CalendarListPreferenceDialogFragmentCompat.kt:CalendarListPreferenceDialogFragmentCompat$e: SecurityException</ID>
@@ -1815,9 +1797,6 @@
     <ID>TopLevelPropertyNaming:DbConstants.kt:const val categoryTreeSelectForTrigger = """ WITH Tree AS ( SELECT $KEY_ROWID, $KEY_PARENTID, 1 AS $KEY_LEVEL FROM $TABLE_CATEGORIES main WHERE $KEY_ROWID= new.$KEY_ROWID UNION ALL SELECT subtree.$KEY_ROWID, subtree.$KEY_PARENTID, level + 1 FROM $TABLE_CATEGORIES subtree JOIN Tree ON Tree.$KEY_ROWID = subtree.$KEY_PARENTID ORDER BY $KEY_LEVEL DESC ) SELECT $KEY_ROWID From Tree """</ID>
     <ID>TopLevelPropertyNaming:QifReduceTransfersTest.kt:const val account1 = "Konto 1"</ID>
     <ID>TopLevelPropertyNaming:QifReduceTransfersTest.kt:const val account2 = "Konto 2"</ID>
-    <ID>UnusedParameter:Licence.kt:Licence$context: Context</ID>
-    <ID>UnusedParameter:MoreDbUtils.kt:baseAmount: Money</ID>
-    <ID>UnusedParameter:TradeList.kt:trade: Trade</ID>
     <ID>VariableNaming:BaseViewModel.kt:BaseViewModel$val SharingStarted.Companion.WhileSubscribedWithTimeout: SharingStarted get() = WhileSubscribed(stopTimeoutMillis = 5000)</ID>
     <ID>VariableNaming:BudgetEditViewModel.kt:BudgetEditViewModel$val _criteria : MutableStateFlow&lt;Set&lt;SimpleCriterion&lt;*&gt;&gt;&gt; = MutableStateFlow(emptySet())</ID>
     <ID>VariableNaming:CategoryViewModel.kt:CategoryViewModel$protected val _syncResult: MutableStateFlow&lt;String?&gt; = MutableStateFlow(null)</ID>

@@ -5,29 +5,29 @@
  * which accompanies this distribution, and is available at
  * http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
  */
-//adapted to My Expenses by Michael Totschnig
+// adapted to My Expenses by Michael Totschnig
 package org.totschnig.myexpenses.export.qif
 
-import org.totschnig.myexpenses.io.ImportAccount
-import org.totschnig.myexpenses.io.ImportTransaction
-import org.totschnig.myexpenses.model.CurrencyUnit
-import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import java.math.BigDecimal
 import java.text.NumberFormat
 import java.text.ParseException
 import java.util.*
 import java.util.regex.Pattern
+import org.totschnig.myexpenses.io.ImportAccount
+import org.totschnig.myexpenses.io.ImportTransaction
+import org.totschnig.myexpenses.model.CurrencyUnit
+import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 
 object QifUtils {
-    private val DATE_DELIMITER_PATTERN = Pattern.compile("[/'.\\-]|(?<=\\d)(?=[a-zA-Z])|(?<=[a-zA-Z])(?=\\d)")
-    private val WHITESPACE_PATTERN = Pattern.compile("(\\s|,)+")
+    private val DATE_DELIMITER_PATTERN =
+        Pattern.compile("""[/'.\-]|(?<=\d)(?=[a-zA-Z])|(?<=[a-zA-Z])(?=\d)""")
+    private val WHITESPACE_PATTERN = Pattern.compile("([\\s,])+")
     private val HOUR_DELIMITER_PATTERN = Pattern.compile(":")
     private val MONEY_PREFIX_PATTERN = Pattern.compile("\\D")
     private val ISO_T_PATTERN = Regex("(\\d)T(\\d)")
+
     @JvmStatic
-    fun trimFirstChar(s: String): String {
-        return if (s.length > 1) s.substring(1) else ""
-    }
+    fun trimFirstChar(s: String): String = if (s.length > 1) s.substring(1) else ""
 
     @JvmStatic
     fun parseDate(sDateTime: String, format: QifDateFormat): Date {
@@ -36,7 +36,7 @@ object QifUtils {
             parseDateInternal(s, format).time
         } catch (_: IllegalArgumentException) {
             val dateTimeChunks = WHITESPACE_PATTERN.split(s).let {
-                if(isWeekday(it[0])) it.drop(1).toTypedArray() else it
+                if (isWeekday(it[0])) it.drop(1).toTypedArray() else it
             }
             // If we have at least 3 chunks, they might be the D, M, and Y parts
             if (dateTimeChunks.size >= 3) {
@@ -52,7 +52,8 @@ object QifUtils {
                         cal[Calendar.SECOND] = parseInt(timeChunks, 2)
                     }
                     return cal.time
-                } catch (_: IllegalArgumentException) {}
+                } catch (_: IllegalArgumentException) {
+                }
             }
             // Fallback for "DATE TIME" where DATE has no internal spaces
             if (dateTimeChunks.size > 1) {
@@ -63,14 +64,14 @@ object QifUtils {
                     cal[Calendar.MINUTE] = parseIntSafe(timeChunks, 1)
                     cal[Calendar.SECOND] = parseIntSafe(timeChunks, 2)
                     return cal.time
-                } catch (_: IllegalArgumentException) {}
+                } catch (_: IllegalArgumentException) {
+                }
             }
             Date()
         }
     }
 
     fun parseDateInternal(sDateTime: String, format: QifDateFormat): Calendar {
-
         val s = sDateTime.trim().trim('"') // Also trim quotes for CSV
 
         // 2. Handle pure numeric YYYYMMDD
@@ -95,11 +96,13 @@ object QifUtils {
                 day = parseInt(dateChunks, 1)
                 year = parseInt(dateChunks, 2)
             }
+
             QifDateFormat.EU -> {
                 day = parseInt(dateChunks, 0)
                 month = parseMonth(dateChunks, 1)
                 year = parseInt(dateChunks, 2)
             }
+
             QifDateFormat.YMD -> {
                 year = parseInt(dateChunks, 0)
                 month = parseMonth(dateChunks, 1)
@@ -120,7 +123,8 @@ object QifUtils {
 
     private fun isWeekday(name: String): Boolean {
         for (locale in listOf(Locale.getDefault(), Locale.US)) {
-            val names = Calendar.getInstance(locale).getDisplayNames(Calendar.DAY_OF_WEEK, Calendar.ALL_STYLES, locale)
+            val names = Calendar.getInstance(locale)
+                .getDisplayNames(Calendar.DAY_OF_WEEK, Calendar.ALL_STYLES, locale)
             if (names?.keys?.any { it.equals(name, ignoreCase = true) } == true) return true
         }
         return false
@@ -137,7 +141,8 @@ object QifUtils {
     private fun findMonthByName(name: String): Int? {
         // Check current locale and English (US) as fallback
         for (locale in listOf(Locale.getDefault(), Locale.US)) {
-            val names = Calendar.getInstance(locale).getDisplayNames(Calendar.MONTH, Calendar.ALL_STYLES, locale)
+            val names = Calendar.getInstance(locale)
+                .getDisplayNames(Calendar.MONTH, Calendar.ALL_STYLES, locale)
             names?.entries?.find { it.key.equals(name, ignoreCase = true) }?.value?.let {
                 return it + 1
             }
@@ -165,9 +170,10 @@ object QifUtils {
      * so that the number representing the amount in the database does not exceed approximately 1/10th of [Long.MAX_VALUE]
      */
     @JvmStatic
-    fun parseMoney(money: String, currency: CurrencyUnit): BigDecimal {
-        return parseMoney(money, 18 - currency.fractionDigits)
-    }
+    fun parseMoney(
+        money: String,
+        currency: CurrencyUnit
+    ): BigDecimal = parseMoney(money, 18 - currency.fractionDigits)
 
     /**
      * Adopted from http://jgnash.svn.sourceforge.net/viewvc/jgnash/jgnash2/trunk/src/jgnash/imports/qif/QifUtils.java
@@ -216,14 +222,16 @@ object QifUtils {
                 result = BigDecimal(0)
             }
         }
-        require(result.precision() - result.scale() <= maxSize) { "$result exceeds maximum size of $maxSize" }
+        require(result.precision() - result.scale() <= maxSize) {
+            "$result exceeds maximum size of $maxSize"
+        }
         return result
     }
 
     @JvmStatic
-    fun isTransferCategory(category: String): Boolean {
-        return category.isNotEmpty() && category.startsWith("[") && category.endsWith("]")
-    }
+    fun isTransferCategory(
+        category: String
+    ): Boolean = category.isNotEmpty() && category.startsWith("[") && category.endsWith("]")
 
     @JvmStatic
     fun twoSidesOfTheSameTransfer(
@@ -232,9 +240,9 @@ object QifUtils {
         toAccount: ImportAccount,
         toTransaction: ImportTransaction
     ) = toTransaction.isTransfer &&
-            toTransaction.toAccount == fromAccount.memo &&
-            fromTransaction.toAccount == toAccount.memo &&
-            fromTransaction.date == toTransaction.date
+        toTransaction.toAccount == fromAccount.memo &&
+        fromTransaction.toAccount == toAccount.memo &&
+        fromTransaction.date == toTransaction.date
 
     /**
      * first we transform all transfers without counterpart into normal transactions
@@ -254,7 +262,8 @@ object QifUtils {
     ): ImportTransaction? = toTransactions?.filter { toTransaction ->
         twoSidesOfTheSameTransfer(fromAccount, fromTransaction, toAccount, toTransaction)
     }?.let { candidates ->
-        candidates.firstOrNull { it.amount.compareTo(fromTransaction.amount.negate()) == 0 } ?: candidates.firstOrNull()
+        candidates.firstOrNull { it.amount.compareTo(fromTransaction.amount.negate()) == 0 }
+            ?: candidates.firstOrNull()
     }
 
     /**
@@ -264,37 +273,73 @@ object QifUtils {
     private fun reduceTransfers(
         fromAccount: ImportAccount,
         allAccounts: List<ImportAccount>
-    ): List<ImportTransaction> {
-        return fromAccount.transactions.mapNotNull { fromTransaction ->
-            if (fromTransaction.isTransfer) {
-                if (fromTransaction.toAccount != fromAccount.memo) {
-                    allAccounts.find { it.memo == fromTransaction.toAccount }?.let { toAccount ->
-                        //pair of transaction, and if it is a split part
-                        val transferPeer: Pair<ImportTransaction, Boolean>? =
-                           pickBestTransferPeer(fromAccount, fromTransaction, toAccount, toAccount.transactions) ?.let { it to false } ?:
-                        (toAccount.transactions.firstNotNullOfOrNull { toTransaction ->
-                            pickBestTransferPeer(fromAccount, fromTransaction, toAccount, toTransaction.splits)
-                        })?.let { it to true }
-                        if (transferPeer == null) fromTransaction
-                        else if (fromTransaction.amount.signum() == 1 && !transferPeer.second) fromTransaction.copy(
+    ): List<ImportTransaction> = fromAccount.transactions.mapNotNull { fromTransaction ->
+        if (fromTransaction.isTransfer) {
+            if (fromTransaction.toAccount != fromAccount.memo) {
+                allAccounts.find { it.memo == fromTransaction.toAccount }?.let { toAccount ->
+                    // pair of transaction, and if it is a split part
+                    val transferPeer: Pair<ImportTransaction, Boolean>? =
+                        pickBestTransferPeer(
+                            fromAccount,
+                            fromTransaction,
+                            toAccount,
+                            toAccount.transactions
+                        )?.let { it to false }
+                            ?: (
+                                toAccount.transactions.firstNotNullOfOrNull { toTransaction ->
+                                    pickBestTransferPeer(
+                                        fromAccount,
+                                        fromTransaction,
+                                        toAccount,
+                                        toTransaction.splits
+                                    )
+                                }
+                                )?.let { it to true }
+                    if (transferPeer == null) {
+                        fromTransaction
+                    } else if (fromTransaction.amount.signum() == 1 &&
+                        !transferPeer.second
+                    ) {
+                        fromTransaction.copy(
                             toAmount = transferPeer.first.amount
-                        ) else null
+                        )
+                    } else {
+                        null
                     }
-                } else fromTransaction
+                }
+            } else {
+                fromTransaction
             }
-            else if (fromTransaction.isSplit) {
-                fromTransaction.copy(splits = fromTransaction.splits?.mapNotNull { split ->
+        } else if (fromTransaction.isSplit) {
+            fromTransaction.copy(
+                splits = fromTransaction.splits?.mapNotNull { split ->
                     if (split.isTransfer) {
                         if (split.toAccount != fromAccount.memo) {
                             allAccounts.find { it.memo == split.toAccount }?.let { toAccount ->
-                                val transferPeer = pickBestTransferPeer(fromAccount, split, toAccount, toAccount.transactions)
-                                if (transferPeer == null) split else split.copy(toAmount = transferPeer.amount)
+                                val transferPeer = pickBestTransferPeer(
+                                    fromAccount,
+                                    split,
+                                    toAccount,
+                                    toAccount.transactions
+                                )
+                                if (transferPeer ==
+                                    null
+                                ) {
+                                    split
+                                } else {
+                                    split.copy(toAmount = transferPeer.amount)
+                                }
                             }
-                        } else split
-                    } else split
-                })
-            }
-            else fromTransaction
+                        } else {
+                            split
+                        }
+                    } else {
+                        split
+                    }
+                }
+            )
+        } else {
+            fromTransaction
         }
     }
 
@@ -303,36 +348,58 @@ object QifUtils {
         transactions: List<ImportTransaction>,
         allAccounts: List<ImportAccount>
     ): List<ImportTransaction> = transactions.map { fromTransaction ->
-        (if (fromTransaction.isTransfer) {
-            var shouldTransform = true
-            if (fromTransaction.toAccount != fromAccount.memo) {
-                allAccounts.find { it.memo == fromTransaction.toAccount }?.let { toAccount ->
-                    val hasCounterPart = toAccount.transactions.any { toTransaction ->
-                        twoSidesOfTheSameTransfer(fromAccount, fromTransaction, toAccount, toTransaction) ||
-                                toTransaction.splits?.any { split ->
-                                    twoSidesOfTheSameTransfer(fromAccount, fromTransaction, toAccount, split)
-                                } == true
-                    }
-                    shouldTransform = !hasCounterPart
+        (
+            if (fromTransaction.isTransfer) {
+                var shouldTransform = true
+                if (fromTransaction.toAccount != fromAccount.memo) {
+                    allAccounts.find { it.memo == fromTransaction.toAccount }
+                        ?.let { toAccount ->
+                            val hasCounterPart = toAccount.transactions.any { toTransaction ->
+                                twoSidesOfTheSameTransfer(
+                                    fromAccount,
+                                    fromTransaction,
+                                    toAccount,
+                                    toTransaction
+                                ) ||
+                                    toTransaction.splits?.any { split ->
+                                        twoSidesOfTheSameTransfer(
+                                            fromAccount,
+                                            fromTransaction,
+                                            toAccount,
+                                            split
+                                        )
+                                    } == true
+                            }
+                            shouldTransform = !hasCounterPart
+                        }
                 }
+                if (shouldTransform) {
+                    convertIntoRegularTransaction(
+                        fromTransaction
+                    )
+                } else {
+                    fromTransaction
+                }
+            } else {
+                fromTransaction
             }
-            if (shouldTransform) convertIntoRegularTransaction(fromTransaction) else fromTransaction
-        } else fromTransaction).copy(splits = fromTransaction.splits?.let {
-            transformUnknownTransfers(fromAccount, it, allAccounts)
-        })
+            ).copy(
+            splits = fromTransaction.splits?.let {
+                transformUnknownTransfers(fromAccount, it, allAccounts)
+            }
+        )
     }
 
-    private fun convertIntoRegularTransaction(fromTransaction: ImportTransaction) = fromTransaction.copy(
+    private fun convertIntoRegularTransaction(fromTransaction: ImportTransaction) =
+        fromTransaction.copy(
             memo = prependMemo("Transfer: " + fromTransaction.toAccount, fromTransaction),
             toAccount = null
         )
 
-    private fun prependMemo(prefix: String, fromTransaction: ImportTransaction): String {
-        return if (fromTransaction.memo.isNullOrEmpty()) {
+    private fun prependMemo(prefix: String, fromTransaction: ImportTransaction): String =
+        if (fromTransaction.memo.isNullOrEmpty()) {
             prefix + " | " + fromTransaction.memo
         } else {
             prefix
         }
-    }
-
 }

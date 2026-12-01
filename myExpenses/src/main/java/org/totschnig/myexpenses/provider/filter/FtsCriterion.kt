@@ -55,8 +55,7 @@ data class FtsCriterion(val searchString: String?) : SimpleCriterion<String>() {
         val trimmed = searchString?.trim().orEmpty()
         if (trimmed.isEmpty()) return "" to emptyList()
 
-        val regex = "-?(?:[A-Za-z_]+:)?\"[^\"]*\"|\\S+".toRegex()
-        val matches = regex.findAll(trimmed).map { it.value }.toList()
+        val matches = TOKEN_REGEX.findAll(trimmed).map { it.value }.toList()
 
         val positiveTokens = mutableListOf<String>()
         val negativeTokens = mutableListOf<String>()
@@ -150,6 +149,7 @@ data class FtsCriterion(val searchString: String?) : SimpleCriterion<String>() {
         get() = getSelectionArgs(false).toList()
 
     companion object : DisplayInfo {
+        private val TOKEN_REGEX = """-?(?:[A-Za-z_]+:)?"[^"]*"|\S+""".toRegex()
 
         fun sanitizeFtsQuery(query: String): String {
             var trimmed = query.trim()
@@ -173,8 +173,7 @@ data class FtsCriterion(val searchString: String?) : SimpleCriterion<String>() {
 
         fun isMalformedFtsQuery(query: String): Boolean {
             val trimmed = query.trim()
-            val tokens = "-?(?:[A-Za-z_]+:)?\"[^\"]*\"|\\S+".toRegex()
-                .findAll(trimmed).map { it.value }.toList()
+            val tokens = TOKEN_REGEX.findAll(trimmed).map { it.value }.toList()
 
             return when {
                 trimmed.isEmpty() || tokens.isEmpty() -> false
