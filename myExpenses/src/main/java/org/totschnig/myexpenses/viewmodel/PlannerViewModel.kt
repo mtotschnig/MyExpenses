@@ -16,6 +16,11 @@ import androidx.lifecycle.viewModelScope
 import app.cash.copper.flow.mapToList
 import app.cash.copper.flow.mapToOne
 import app.cash.copper.flow.observeQuery
+import java.time.LocalDate
+import java.time.LocalTime
+import java.time.ZonedDateTime
+import java.time.format.DateTimeFormatter
+import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
@@ -35,11 +40,6 @@ import org.totschnig.myexpenses.viewmodel.data.Event
 import org.totschnig.myexpenses.viewmodel.data.PlanInstance
 import org.totschnig.myexpenses.viewmodel.data.PlanInstanceState
 import org.totschnig.myexpenses.viewmodel.data.PlanInstanceUpdate
-import java.time.LocalDate
-import java.time.LocalTime
-import java.time.ZonedDateTime
-import java.time.format.DateTimeFormatter
-import javax.inject.Inject
 
 class PlannerViewModel(application: Application) : ContentResolvingAndroidViewModel(application) {
 
@@ -59,7 +59,9 @@ class PlannerViewModel(application: Application) : ContentResolvingAndroidViewMo
             val nextYear = if (nextMonth > 12) {
                 nextMonth = 1
                 year + 1
-            } else year
+            } else {
+                year
+            }
             return Month(nextYear, nextMonth, startDay)
         }
 
@@ -68,7 +70,9 @@ class PlannerViewModel(application: Application) : ContentResolvingAndroidViewMo
             val prevYear = if (prevMonth < 1) {
                 prevMonth = 12
                 year - 1
-            } else year
+            } else {
+                year
+            }
             return Month(prevYear, prevMonth, startDay)
         }
 
@@ -77,7 +81,7 @@ class PlannerViewModel(application: Application) : ContentResolvingAndroidViewMo
         fun endMillis() = endDate.atTime(LocalTime.MAX).toEpochMillis()
 
         private val range: Pair<LocalDate, LocalDate> =
-            Grouping.getMonthRange(year, month-1, startDay)
+            Grouping.getMonthRange(year, month - 1, startDay)
 
         val endDate = range.second
 
@@ -112,7 +116,7 @@ class PlannerViewModel(application: Application) : ContentResolvingAndroidViewMo
         val startMonth: Month
         val endMonth: Month
         if (later == null) {
-            //first call
+            // first call
             startMonth = first
             endMonth = last
         } else {
@@ -131,9 +135,14 @@ class PlannerViewModel(application: Application) : ContentResolvingAndroidViewMo
         ContentUris.appendId(builder, endMonth.endMillis())
         viewModelScope.launch {
             val plannerCalendarId = withContext(Dispatchers.Default) { plannerUtils.checkPlanner() }
-            contentResolver.observeQuery( builder.build(), null,
+            contentResolver.observeQuery(
+                builder.build(),
+                null,
                 CalendarContract.Events.CALENDAR_ID + " = " + plannerCalendarId,
-                null, CalendarContract.Instances.BEGIN + " ASC", false)
+                null,
+                CalendarContract.Instances.BEGIN + " ASC",
+                false
+            )
                 .mapToList { PlanInstance.fromEventCursor(it, repository) }
                 .collect {
                     val start = SpannableString(first.startDate.format(formatter))
@@ -169,7 +178,13 @@ class PlannerViewModel(application: Application) : ContentResolvingAndroidViewMo
             val mapper = { cursor: Cursor ->
                 val transactionId = cursor.getLongOrNull(KEY_TRANSACTIONID)
                 val newState =
-                    if (transactionId == null) PlanInstanceState.CANCELLED else PlanInstanceState.APPLIED
+                    if (transactionId ==
+                        null
+                    ) {
+                        PlanInstanceState.CANCELLED
+                    } else {
+                        PlanInstanceState.APPLIED
+                    }
                 val amount = cursor.getLongOrNull(KEY_AMOUNT)
                 PlanInstanceUpdate(templateId, instanceId, newState, transactionId, amount)
             }

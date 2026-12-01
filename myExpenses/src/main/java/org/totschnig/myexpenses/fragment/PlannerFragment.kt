@@ -16,7 +16,8 @@ import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.RecyclerView
 import com.evernote.android.state.State
 import com.evernote.android.state.StateSaver
-import org.totschnig.myexpenses.MyApplication
+import java.time.format.DateTimeFormatter
+import javax.inject.Inject
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.activity.HELP_VARIANT_PLANNER
 import org.totschnig.myexpenses.activity.ProtectedFragmentActivity
@@ -37,22 +38,20 @@ import org.totschnig.myexpenses.viewmodel.data.PlanInstanceSet
 import org.totschnig.myexpenses.viewmodel.data.PlanInstanceState
 import org.totschnig.myexpenses.viewmodel.data.PlanInstanceUpdate
 import timber.log.Timber
-import java.time.format.DateTimeFormatter
-import javax.inject.Inject
 
 fun configureMenuInternalPlanInstances(menu: Menu, state: PlanInstanceState) {
-    //state open
+    // state open
     menu.findItem(R.id.CREATE_PLAN_INSTANCE_SAVE_COMMAND).isVisible =
         state == PlanInstanceState.OPEN
     menu.findItem(R.id.CREATE_PLAN_INSTANCE_EDIT_COMMAND).isVisible =
         state == PlanInstanceState.OPEN
-    //state open or applied
+    // state open or applied
     menu.findItem(R.id.CANCEL_PLAN_INSTANCE_COMMAND).isVisible =
         state == PlanInstanceState.OPEN || state == PlanInstanceState.APPLIED
-    //state cancelled or applied
+    // state cancelled or applied
     menu.findItem(R.id.RESET_PLAN_INSTANCE_COMMAND).isVisible =
         state == PlanInstanceState.APPLIED || state == PlanInstanceState.CANCELLED
-    //state applied
+    // state applied
     menu.findItem(R.id.EDIT_PLAN_INSTANCE_COMMAND).isVisible = state == PlanInstanceState.APPLIED
 }
 
@@ -76,7 +75,8 @@ class PlannerFragment : DialogViewBinding<PlannerFragmentBinding>() {
         stateObserver = StateObserver()
         requireContext().contentResolver.registerContentObserver(
             TransactionProvider.PLAN_INSTANCE_STATUS_URI,
-            true, stateObserver
+            true,
+            stateObserver
         )
         backgroundColor = ColorStateList(
             arrayOf(
@@ -99,7 +99,7 @@ class PlannerFragment : DialogViewBinding<PlannerFragmentBinding>() {
         super.onDestroy()
         try {
             context?.contentResolver?.unregisterContentObserver(stateObserver)
-        } catch (ise: IllegalStateException) {
+        } catch (_: IllegalStateException) {
             // Do Nothing.  Observer has already been unregistered.
         }
     }
@@ -114,31 +114,39 @@ class PlannerFragment : DialogViewBinding<PlannerFragmentBinding>() {
         val plannerAdapter = PlannerAdapter()
         binding.recyclerView.adapter = plannerAdapter
         binding.Title.movementMethod = LinkMovementMethod.getInstance()
-        viewModel.getInstances().observe(this, EventObserver { list ->
-            val previousCount = plannerAdapter.itemCount
-            plannerAdapter.addData(list)
-            val itemCount = plannerAdapter.itemCount
-            if (previousCount > 0 && itemCount > 0) {
-                binding.recyclerView.layoutManager?.scrollToPosition(if (list.first) itemCount - 1 else 0)
+        viewModel.getInstances().observe(
+            this,
+            EventObserver { list ->
+                val previousCount = plannerAdapter.itemCount
+                plannerAdapter.addData(list)
+                val itemCount = plannerAdapter.itemCount
+                if (previousCount > 0 && itemCount > 0) {
+                    binding.recyclerView.layoutManager?.scrollToPosition(
+                        if (list.first) itemCount - 1 else 0
+                    )
+                }
             }
-        })
+        )
         viewModel.getTitle().observe(this) { title ->
             binding.Title.text = title
         }
         viewModel.getUpdates().observe(this) { update ->
-            //Timber.d("Update posted")
+            // Timber.d("Update posted")
             plannerAdapter.postUpdate(update)
         }
-        viewModel.getBulkCompleted().observe(this, EventObserver { list ->
-            list.forEach { planInstance ->
-                viewModel.getUpdateFor(
-                    TransactionProvider.PLAN_INSTANCE_SINGLE_URI(
-                        planInstance.templateId,
-                        planInstance.instanceId
+        viewModel.getBulkCompleted().observe(
+            this,
+            EventObserver { list ->
+                list.forEach { planInstance ->
+                    viewModel.getUpdateFor(
+                        TransactionProvider.PLAN_INSTANCE_SINGLE_URI(
+                            planInstance.templateId,
+                            planInstance.instanceId
+                        )
                     )
-                )
+                }
             }
-        })
+        )
         viewModel.loadInstances()
         val alertDialog = builder
             .setPositiveButton(android.R.string.ok, null)
@@ -147,7 +155,6 @@ class PlannerFragment : DialogViewBinding<PlannerFragmentBinding>() {
         alertDialog.setOnShowListener {
             alertDialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener { onBulkApply() }
             configureBulkApplyButton()
-
         }
         binding.HELPCOMMAND.setOnClickListener { view ->
             (activity as? ProtectedFragmentActivity)?.dispatchCommand(
@@ -186,9 +193,7 @@ class PlannerFragment : DialogViewBinding<PlannerFragmentBinding>() {
             return PlanInstanceViewHolder(itemBinding)
         }
 
-        override fun getItemCount(): Int {
-            return data.size
-        }
+        override fun getItemCount(): Int = data.size
 
         fun addData(pair: Pair<Boolean, List<PlanInstance>>) {
             val (later, data) = pair
@@ -198,11 +203,14 @@ class PlannerFragment : DialogViewBinding<PlannerFragmentBinding>() {
         }
 
         override fun onBindViewHolder(holder: PlanInstanceViewHolder, position: Int) {
-            holder.bind(data[position], position)
+            holder.bind(data[position])
         }
 
         fun postUpdate(update: PlanInstanceUpdate) {
-            data.indexOfFirst { planInstance -> planInstance.templateId == update.templateId && planInstance.instanceId == update.instanceId }
+            data.indexOfFirst { planInstance ->
+                planInstance.templateId == update.templateId &&
+                    planInstance.instanceId == update.instanceId
+            }
                 .takeIf { it != -1 }?.let { index ->
                     val oldInstance = data[index]
                     val amount = update.amount?.let { Money(oldInstance.amount.currencyUnit, it) }
@@ -232,7 +240,7 @@ class PlannerFragment : DialogViewBinding<PlannerFragmentBinding>() {
             itemBinding.root.context.injector.inject(this)
         }
 
-        fun bind(planInstance: PlanInstance, position: Int) {
+        fun bind(planInstance: PlanInstance) {
             with(itemBinding) {
                 root.isSelected = selectedInstances.contains(planInstance)
                 date.text = planInstance.localDate.format(formatter)
@@ -249,7 +257,13 @@ class PlannerFragment : DialogViewBinding<PlannerFragmentBinding>() {
                 amount.setTextColor(
                     ResourcesCompat.getColor(
                         resources,
-                        if (planInstance.amount.amountMinor < 0) R.color.colorExpenseOnCard else R.color.colorIncomeOnCard,
+                        if (planInstance.amount.amountMinor <
+                            0
+                        ) {
+                            R.color.colorExpenseOnCard
+                        } else {
+                            R.color.colorIncomeOnCard
+                        },
                         null
                     )
                 )
@@ -258,9 +272,12 @@ class PlannerFragment : DialogViewBinding<PlannerFragmentBinding>() {
                     if (planInstance.sealed) {
                         warnSealed(templatesList)
                         true
-                    } else onSelection(planInstance, bindingAdapterPosition)
+                    } else {
+                        onSelection(planInstance, bindingAdapterPosition)
+                    }
                 }
-                templatesList.configureOnClickPopup(root,
+                templatesList.configureOnClickPopup(
+                    root,
                     planInstance.let {
                         PlanInstanceInfo(
                             it.templateId,
@@ -275,8 +292,9 @@ class PlannerFragment : DialogViewBinding<PlannerFragmentBinding>() {
                             warnSealed(templatesList)
                             return@configureOnClickPopup true
                         } else if (selectedInstances.size > 0) {
-                            if (onSelection(planInstance, bindingAdapterPosition))
+                            if (onSelection(planInstance, bindingAdapterPosition)) {
                                 return@configureOnClickPopup true
+                            }
                         }
                         false
                     },
@@ -327,8 +345,13 @@ class PlannerFragment : DialogViewBinding<PlannerFragmentBinding>() {
             val enabled = selectedInstances.size > 0
             it.isEnabled = enabled
             it.text =
-                if (enabled) "${getString(R.string.menu_create_instance_save)} (${selectedInstances.size})" else ""
+                if (enabled) {
+                    "${getString(
+                        R.string.menu_create_instance_save
+                    )} (${selectedInstances.size})"
+                } else {
+                    ""
+                }
         }
     }
-
 }

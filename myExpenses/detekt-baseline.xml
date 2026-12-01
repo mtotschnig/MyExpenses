@@ -940,8 +940,6 @@
     <ID>MaxLineLength:PlanInstance.kt:PlanInstance$constructor</ID>
     <ID>MaxLineLength:PlanInstance.kt:PlanInstanceUpdate</ID>
     <ID>MaxLineLength:PlanMonthFragment.kt:PlanMonthFragment.CaldroidCustomAdapter$if (brightColor) com.caldroid.R.color.cell_text_color else com.caldroid.R.color.cell_text_color_dark</ID>
-    <ID>MaxLineLength:PlannerFragment.kt:PlannerFragment.PlanInstanceViewHolder$if (planInstance.amount.amountMinor &lt; 0) R.color.colorExpenseOnCard else R.color.colorIncomeOnCard</ID>
-    <ID>MaxLineLength:PlannerFragment.kt:PlannerFragment.PlannerAdapter$data.indexOfFirst { planInstance -&gt; planInstance.templateId == update.templateId &amp;&amp; planInstance.instanceId == update.instanceId }</ID>
     <ID>MaxLineLength:PreferenceActivity.kt:PreferenceActivity$getString(R.string.pref_home_currency_title) + ": " + currencyContext[currencyCode].description</ID>
     <ID>MaxLineLength:PreferenceDataFragment.kt:PreferenceDataFragment$getString(R.string.pref_home_currency_title) + ": " + viewModel.currencyContext[newHomeCurrency].description</ID>
     <ID>MaxLineLength:PreferenceDataFragment.kt:PreferenceDataFragment$preferenceActivity.showSnackBar(getString(R.string.exchange_rate_not_supported, currency, homeCurrency))</ID>
@@ -1368,7 +1366,6 @@
     <ID>NewLineAtEndOfFile:PlanExecutor.kt:org.totschnig.myexpenses.service.PlanExecutor.kt</ID>
     <ID>NewLineAtEndOfFile:PlanInfoCursorWrapperTest.kt:org.totschnig.myexpenses.provider.PlanInfoCursorWrapperTest.kt</ID>
     <ID>NewLineAtEndOfFile:PlanMonthFragment.kt:org.totschnig.myexpenses.fragment.PlanMonthFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:PlannerFragment.kt:org.totschnig.myexpenses.fragment.PlannerFragment.kt</ID>
     <ID>NewLineAtEndOfFile:PlannerUtils.kt:org.totschnig.myexpenses.provider.PlannerUtils.kt</ID>
     <ID>NewLineAtEndOfFile:PopupMenuPreference.kt:org.totschnig.myexpenses.preference.PopupMenuPreference.kt</ID>
     <ID>NewLineAtEndOfFile:PreDefinedPaymentMethod.kt:org.totschnig.myexpenses.model.PreDefinedPaymentMethod.kt</ID>
@@ -1617,7 +1614,6 @@
     <ID>SwallowedException:AppNameLocalizationTest.kt:AppNameLocalizationTest$e: Exception</ID>
     <ID>SwallowedException:CalendarListPreferenceDialogFragmentCompat.kt:CalendarListPreferenceDialogFragmentCompat$e: SecurityException</ID>
     <ID>SwallowedException:ConfigurationModule.kt:ConfigurationModule$e: Exception</ID>
-    <ID>SwallowedException:PlannerFragment.kt:PlannerFragment$ise: IllegalStateException</ID>
     <ID>ThrowingExceptionsWithoutMessageOrCause:AmountCriterion.kt:AmountCriterion$IllegalArgumentException()</ID>
     <ID>ThrowingExceptionsWithoutMessageOrCause:ArchiveDialogFragment.kt:ArchiveDialogFragment$IllegalStateException()</ID>
     <ID>ThrowingExceptionsWithoutMessageOrCause:BackupViewModel.kt:BackupViewModel$IllegalStateException()</ID>
@@ -1821,7 +1817,6 @@
     <ID>TopLevelPropertyNaming:QifReduceTransfersTest.kt:const val account2 = "Konto 2"</ID>
     <ID>UnusedParameter:Licence.kt:Licence$context: Context</ID>
     <ID>UnusedParameter:MoreDbUtils.kt:baseAmount: Money</ID>
-    <ID>UnusedParameter:PlannerFragment.kt:PlannerFragment.PlanInstanceViewHolder$position: Int</ID>
     <ID>UnusedParameter:TradeList.kt:trade: Trade</ID>
     <ID>VariableNaming:BaseViewModel.kt:BaseViewModel$val SharingStarted.Companion.WhileSubscribedWithTimeout: SharingStarted get() = WhileSubscribed(stopTimeoutMillis = 5000)</ID>
     <ID>VariableNaming:BudgetEditViewModel.kt:BudgetEditViewModel$val _criteria : MutableStateFlow&lt;Set&lt;SimpleCriterion&lt;*&gt;&gt;&gt; = MutableStateFlow(emptySet())</ID>
