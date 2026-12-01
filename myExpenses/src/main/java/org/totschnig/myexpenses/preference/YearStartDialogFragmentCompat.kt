@@ -27,7 +27,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.preference.PreferenceDialogFragmentCompat
 import java.text.DateFormatSymbols
-import java.time.YearMonth
+import java.time.Month
 import java.util.Locale
 import org.totschnig.myexpenses.activity.BaseActivity
 import org.totschnig.myexpenses.compose.AppTheme
@@ -98,7 +98,7 @@ private fun YearStartPickerContent(
     val context = LocalContext.current
     val locale = remember(context) { context.getLocale() }
     val months = remember(locale) { DateFormatSymbols.getInstance(locale).months.take(12) }
-    val maxDays = remember(month) { YearMonth.of(2024, month).lengthOfMonth() }
+    val maxDays = remember(month) { Month.of(month).length(false) }
 
     if (day > maxDays) {
         day = maxDays

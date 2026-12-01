@@ -5,6 +5,7 @@ import android.text.format.DateFormat.getBestDateTimePattern
 import androidx.annotation.StringRes
 import java.text.SimpleDateFormat
 import java.time.LocalDate
+import java.time.Month
 import java.time.MonthDay
 import java.time.YearMonth
 import java.time.format.DateTimeFormatter
@@ -213,7 +214,9 @@ enum class Grouping(@param:StringRes val label: Int) {
         ): Pair<LocalDate, LocalDate> = if (yearStart == MonthDay.of(1, 1)) {
             LocalDate.of(groupYear, 1, 1) to LocalDate.of(groupYear, 12, 31)
         } else {
-            val start = LocalDate.of(groupYear, yearStart.monthValue, yearStart.dayOfMonth)
+            val maxDay = Month.of(yearStart.monthValue).length(false)
+            val day = yearStart.dayOfMonth.coerceAtMost(maxDay)
+            val start = LocalDate.of(groupYear, yearStart.monthValue, day)
             val end = start.plusYears(1).minusDays(1)
             start to end
         }

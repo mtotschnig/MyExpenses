@@ -6,6 +6,7 @@ import android.content.Intent
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.preference.PreferenceFragmentCompat
+import java.time.Month
 import java.time.MonthDay
 import java.util.Calendar
 import java.util.Locale
@@ -128,7 +129,9 @@ interface PrefHandler {
         get() = try {
             getString(PrefKey.GROUP_YEAR_STARTS, "01-01")?.let {
                 val parts = it.split("-")
-                MonthDay.of(parts[0].toInt(), parts[1].toInt())
+                val month = parts[0].toInt().coerceIn(1, 12)
+                val day = parts[1].toInt().coerceIn(1, Month.of(month).length(false))
+                MonthDay.of(month, day)
             }
         } catch (_: Exception) {
             null
