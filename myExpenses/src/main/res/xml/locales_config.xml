@@ -23,6 +23,7 @@
     <locale android:name="km" />
     <locale android:name="kn" />
     <locale android:name="ko" />
+    <locale android:name="mk" />
     <locale android:name="ms" />
     <locale android:name="nl" />
     <locale android:name="pl" />

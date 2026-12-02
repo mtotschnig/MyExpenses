@@ -11,7 +11,7 @@ authors:
 - name: Michael Totschnig
   url: https://github.com/mtotschnig
 license: GPL-3.0-or-later
-languages: [en, ar, be, bg, bn, br, ca, cs, da, de, el, en-GB, es, eu, fa, fr, gl, hi, hr, hu, id, it, he, ja, km, kn, ko, lt, ms, nb-NO, nl, pl, pt-BR, pt-PT, ro, ru, si, sk, sl, sr, sv, ta, te, th, tk, tr, uk, ur, vi, zh-CN, zh-HK, zh-TW]
+languages: [en, ar, be, bg, bn, br, ca, cs, da, de, el, en-GB, es, eu, fa, fr, gl, hi, hr, hu, id, it, he, ja, km, kn, ko, lt, mk, ms, nb-NO, nl, pl, pt-BR, pt-PT, ro, ru, si, sk, sl, sr, sv, ta, te, th, tk, tr, uk, ur, vi, zh-CN, zh-HK, zh-TW]
 limitations:
 - Data is kept on the device; there is no sign-in, and sharing between devices goes through storage the person chooses, such as WebDAV, Google Drive, Dropbox or OneDrive.
 - 'Plans are events in an Android calendar: without access to the calendar, plan occurrences are neither shown nor executed.'

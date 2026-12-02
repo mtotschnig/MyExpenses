@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?><!-- Copyright (C) 2006 The Android Open Source Project
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="does_not_repeat">"Еднократен настан"</string>
+    <string name="endByDate">"; до <xliff:g id="DATE">%s</xliff:g>"</string>
+    <plurals name="endByCount">
+        <item quantity="one">"; 1 пат"</item>
+        <item quantity="other">"; <xliff:g id="NUMBER">%d</xliff:g> пати"</item>
+    </plurals>
+    <plurals name="daily">
+        <item quantity="one">"Дневно"</item>
+        <item quantity="other">"На секои <xliff:g id="NUMBER">%d</xliff:g> дена"</item>
+    </plurals>
+    <string name="every_weekday">"Секој работен ден (пон–пет)"</string>
+    <plurals name="weekly">
+        <item quantity="one">"Неделно во <xliff:g id="DAYS_OF_WEEK">%2$s</xliff:g>"</item>
+        <item quantity="other">"На секои <xliff:g id="NUMBER">%1$d</xliff:g> недели во <xliff:g id="DAYS_OF_WEEK">%2$s</xliff:g>"</item>
+    </plurals>
+    <plurals name="monthly">
+        <item quantity="one">Месечно</item>
+        <item quantity="other">На секои <xliff:g id="COUNT">%d</xliff:g> месеци</item>
+    </plurals>
+    <plurals name="yearly">
+        <item quantity="one">Годишно</item>
+        <item quantity="other">На секои <xliff:g id="COUNT">%d</xliff:g> години</item>
+    </plurals>
+
+    <string name="monthly_on_day">" (на ден <xliff:g id="DAY_OF_MONTH">%s</xliff:g>)"</string>
+    <string name="yearly_on_day">" (на <xliff:g id="DATES">%s</xliff:g>)"</string>
+    <string name="yearly_plain">"Годишно"</string>
+    <string name="daily_plain">"Дневно"</string>
+    <string name="weekly_plain">"Неделно"</string>
+    <string name="monthly_plain">"Месечно"</string>
+
+    <string-array name="repeat_by_nth_sun">
+        <item>"на секоја прва недела"</item>
+        <item>"на секоја втора недела"</item>
+        <item>"на секоја трета недела"</item>
+        <item>"на секоја четврта недела"</item>
+        <item>"на секоја последна недела"</item>
+    </string-array>
+    <string-array name="repeat_by_nth_mon">
+        <item>"на секој прв понеделник"</item>
+        <item>"на секој втор понеделник"</item>
+        <item>"на секој трет понеделник"</item>
+        <item>"на секој четврти понеделник"</item>
+        <item>"на секој последен понеделник"</item>
+    </string-array>
+    <string-array name="repeat_by_nth_tues">
+        <item>"на секој прв вторник"</item>
+        <item>"на секој втор вторник"</item>
+        <item>"на секој трет вторник"</item>
+        <item>"на секој четврти вторник"</item>
+        <item>"на секој последен вторник"</item>
+    </string-array>
+    <string-array name="repeat_by_nth_wed">
+        <item>"на секоја прва среда"</item>
+        <item>"на секоја втора среда"</item>
+        <item>"на секоја трета среда"</item>
+        <item>"на секоја четврта среда"</item>
+        <item>"на секоја последна среда"</item>
+    </string-array>
+    <string-array name="repeat_by_nth_thurs">
+        <item>"на секој прв четврток"</item>
+        <item>"на секој втор четврток"</item>
+        <item>"на секој трет четврток"</item>
+        <item>"на секој четврти четврток"</item>
+        <item>"на секој последен четврток"</item>
+    </string-array>
+    <string-array name="repeat_by_nth_fri">
+        <item>"на секој прв петок"</item>
+        <item>"на секој втор петок"</item>
+        <item>"на секој трет петок"</item>
+        <item>"на секој четврти петок"</item>
+        <item>"на секој последен петок"</item>
+    </string-array>
+    <string-array name="repeat_by_nth_sat">
+        <item>"на секоја прва сабота"</item>
+        <item>"на секоја втора сабота"</item>
+        <item>"на секоја трета сабота"</item>
+        <item>"на секоја четврта сабота"</item>
+        <item>"на секоја последна сабота"</item>
+    </string-array>
+</resources>
