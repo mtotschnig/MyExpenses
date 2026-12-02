@@ -19,8 +19,8 @@ ext {
             'nl', 'pl', 'pt-rBR', 'pt-rPT', 'ro', 'ru', 'si', 'sv', 'ta', 'te', 'th', 'tr', 'uk',
             'ur', 'vi', 'zh-rCN', 'zh-rHK', 'zh-rTW'
     ]
-    versionCode = 896
-    versionName = '4.1.5'
+    versionCode = 897
+    versionName = '4.1.6'
     compileSdkVersion = 37
     compileSdkMinorVersion = 2
     minSdkVersion = 26
