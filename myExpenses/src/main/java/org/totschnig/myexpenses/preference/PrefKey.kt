@@ -57,7 +57,6 @@ enum class PrefKey(internal val resId: Int, internal val _key: String?) {
     CATEGORY_CURRENCIES(R.string.pref_category_currencies_key),
     MANAGE_CURRENCIES(R.string.pref_manage_currencies_key),
     CATEGORY_PRICES(R.string.pref_category_prices_key),
-    CATEGORY_ACCOUNT_LIST(R.string.pref_category_account_list_key),
     ACCOUNT_GROUPING(R.string.pref_account_grouping_key),
     PLANNER_CALENDAR_PATH("planner_calendar_path"),
     CURRENT_VERSION("currentversion"),
@@ -224,7 +223,6 @@ enum class PrefKey(internal val resId: Int, internal val _key: String?) {
     UI_HOME_SCREEN_SHORTCUTS_SHOW_NEW_BALANCE(
         R.string.pref_ui_home_screen_shortcuts_show_new_balance_key
     ),
-    ACCOUNT_LIST_DISPLAY_CONFIGURATION(R.string.pref_account_list_display_configuration_key),
     INVISIBLE_ACCOUNTS_ARE_AGGREGATED("invisible_accounts_are_aggregated"),
     SORT_ACCOUNT_LIST_BY_FLAG_FIRST("sort_account_list_by_flag_first"),
     UI_MAIN_SCREEN_VERSION(R.string.pref_ui_main_screen_version_key),
