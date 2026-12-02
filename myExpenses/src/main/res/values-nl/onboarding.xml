@@ -4,9 +4,9 @@
     <string name="testData_account1Description">Dagelijkse uitgaven</string>
     <string name="testData_account2Label">Weekend in Londen</string>
     <string name="testData_account3Label">Bankrekening</string>
-    <string name="testData_account3Description">ING Bank</string>
+    <string name="testData_account3Description">Rabobank</string>
     <string name="testData_transaction2Comment">Fruit &amp; Groenten</string>
-    <string name="testData_transaction4Payee">Pizzeria Antonella</string>
-    <string name="testData_templatePayee">John Doe</string>
+    <string name="testData_transaction4Payee">Pizzeria Italia</string>
+    <string name="testData_templatePayee">Pieter de Vries</string>
     <string name="testData_tag_project">Naamloos project</string>
 </resources>

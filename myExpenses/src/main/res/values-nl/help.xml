@@ -220,4 +220,21 @@
     <string name="form_payer_or_payee_help_text"><![CDATA[Met dit veld kun je een betaler/begunstigde selecteren of aanmaken. Begin met het typen van de naam en er verschijnen suggesties. Als er geen suggestie is geselecteerd, wordt er een nieuwe partij aangemaakt. Als er wel een suggestie is geselecteerd, wordt deze weergegeven als een chip.
 <br><img src="ic_menu_edit"> Wijzig de gegevens van de geselecteerde partij.
 <br><img src="ic_menu_close_clear_cancel"> Verwijder de huidige selectie. Het tekstveld verschijnt dan weer.]]></string>
+    <string name="help_MyExpensesV2_transactions_info">Bekijk en beheer transacties voor de geselecteerde rekening. Gebruik de zwevende actieknop om nieuwe transacties toe te voegen.</string>
+    <string name="help_MyExpensesV2_accounts_info"><![CDATA[Beheer je rekeningen en houd je nettovermogen bij. Schakel tussen de rekeninglijst en de balans via het uitklapmenu in de werkbalk. Gebruik het menu <img src=\"tune\"> <b>%1$s</b> om rekeningen te groeperen en te sorteren, en het menu <img src=\"data\"> <b>%2$s</b> om soorten, vlaggen en valuta’s in te stellen. Tik op een rekening om het overzicht te bekijken, of op het pictogram <img src=\"ic_chevron_end\"> om de transacties te bekijken. Het pictogram <img src=\"more\"> biedt extra acties voor elke rekening.]]></string>
+    <string name="help_MyExpensesV2_portfolio_info">Houd uw beleggingen in deze portefeuille bij. U kunt transacties importeren en de verdeling van uw activa bekijken. Vanuit het rekeningoverzicht kunt u doorklikken naar het koersenscherm, waar u de huidige koers van een activum kunt instellen.</string>
+    <string name="menu_import_trades_help_text">Importeer beleggingstransacties vanuit een CSV-bestand in je portefeuille.</string>
+    <string name="menu_sync_help_text">Activeer onmiddellijke synchronisatie met de clouddienst die voor het huidige account is geconfigureerd.</string>
+    <string name="fab_create_portfolio_help_text">Maak een portefeuille aan om beleggingen, aandelen of andere niet-contante activa bij te houden. De gratis versie is beperkt tot één portefeuille.</string>
+    <string name="fab_expense_help_text">Maak een nieuwe onkostentransactie aan.</string>
+    <string name="fab_income_help_text">Maak een nieuwe inkomstenpost aan.</string>
+    <string name="fab_transfer_help_text">Doe een overschrijving tussen twee rekeningen.</string>
+    <string name="fab_split_help_text">Maak een gesplitste transactie aan om onderdelen van één uitgave of inkomstenpost afzonderlijk te categoriseren.</string>
+    <string name="fab_scan_help_text">Scan een kassabon om gegevens automatisch te extraheren met behulp van OCR.</string>
+    <string name="fab_trade_buy_help_text">Registreer de aankoop van een activum in je portefeuille.</string>
+    <string name="fab_trade_sell_help_text">Registreer de verkoop van een activum in je portefeuille.</string>
+    <string name="fab_trade_deposit_help_text">Voeg contant geld toe aan het saldo van je portefeuille.</string>
+    <string name="fab_trade_withdraw_help_text">Haal contant geld van je portefeuille-saldo af.</string>
+    <string name="fab_trade_transfer_help_text">Vermogen overboeken tussen portefeuilles.</string>
+    <string name="menu_balance_sheet_help_text_date">Klik op de datum om een andere datum te selecteren.</string>
 </resources>

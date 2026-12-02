@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hint_url">URL</string>
+    <string name="description_webdav_url">Внесете URL до посебна папка на Вашиот WebDAV-сервер. {app_name} ќе ги чува своите податоци во таа папка и нема да допира ништо надвор од неа.</string>
+    <string name="description_webdav_trust_certificate">Веб-страницата користи сертификат на кој Android не му верува.</string>
+    <string name="label_trust_certificate">Верувај му на овој сертификат</string>
+    <string name="label_client_certificate">Клиентски сертификат (mTLS)</string>
+    <string name="label_client_certificate_selected">Сертификат: %s</string>
+    <string name="label_client_certificate_not_selected">Не е избран клиентски сертификат</string>
+    <string name="label_select_certificate">Избери сертификат</string>
+    <string name="error_client_cert_missing">Поставениот клиентски сертификат веќе не е достапен на овој уред. Повторно поставете го WebDAV и изберете нов сертификат.</string>
+    <string name="validate_error_webdav_invalid_certificate">На сертификатот не може да му се верува. Се чини дека е неважечки.</string>
+    <string name="validate_error_webdav_not_compliant">URL-то не води до WebDAV-ресурс.</string>
+    <string name="validate_error_webdav_404">URL-то не постои на серверот.</string>
+    <string name="url_not_valid">Неважечко URL</string>
+    <string name="no_client_cert_available">Нема достапен клиентски сертификат. Инсталирајте еден во системските акредитиви.</string>
+</resources>

@@ -124,13 +124,13 @@
     <string name="dialog_remind_rate_1_suggest_improvement">Neem even de tijd om ons je suggesties voor verbeteringen te sturen.</string>
     <string name="grouping_last_week">Vorige week</string>
     <string name="menu_create_method">Nieuwe betalingswijze</string>
-    <string name="menu_create_split_part_category">Nieuw categorie gesplitst onderdeel</string>
+    <string name="menu_create_split_part_category">Nieuw categorie gesplitst</string>
     <string name="menu_create_party">Nieuwe partij</string>
     <string name="menu_create_split">Nieuwe split</string>
     <string name="reference_number">Referentienummer</string>
     <string name="menu_edit">Bewerken</string>
     <string name="menu_create_template_for_transaction">Nieuw transactiesjabloon</string>
-    <string name="menu_edit_split_part_category">Categorie gesplitst deel bewerken</string>
+    <string name="menu_edit_split_part_category">Categorie splitsing bewerken</string>
     <string name="no_app_handling_mime_type_available">Geen app die %s-bestanden verwerkt beschikbaar.</string>
     <string name="image_capture_not_installed">Geen app gevonden voor het maken van foto\'s.</string>
     <string name="no_exportable_expenses">Er zijn geen transacties die nog niet geëxporteerd zijn.</string>
@@ -182,7 +182,7 @@
     <string name="password_lost">Wachtwoord vergeten</string>
     <string name="plan_execution_canceled">Uitvoering van plan geannuleerd</string>
     <string name="pm_deposit">Storting</string>
-    <string name="menu_create_split_part_transfer">Nieuw transfersplitsingsgedeelte</string>
+    <string name="menu_create_split_part_transfer">Nieuwe transfersplitsing</string>
     <string name="menu_create_sub_cat">Nieuwe subcategorie</string>
     <string name="menu_create_template">Nieuw sjabloon</string>
     <string name="menu_create_template_from_transaction">Opslaan als sjabloon</string>
@@ -192,7 +192,7 @@
     <string name="menu_distribution">Verdeling</string>
     <string name="menu_edit_account">Bewerk Rekening</string>
     <string name="menu_edit_cat">Bewerk categorie</string>
-    <string name="menu_edit_split_part_transfer">Bewerk het overdrachtssplitsingsgedeelte</string>
+    <string name="menu_edit_split_part_transfer">Bewerk de overdrachtssplitsing</string>
     <string name="menu_exclude_from_totals">Uitsluiten van totalen</string>
     <string name="menu_forward">Doorsturen</string>
     <string name="menu_share">Vertel het een vriend</string>
@@ -205,7 +205,7 @@
     <string name="no_filemanager_installed">Geen bestandsbeheerder geïnstalleerd</string>
     <string name="no_calendar_app_installed">Geen app gevonden voor het bewerken van agenda-afspraken.</string>
     <string name="no_mapped_transactions">Gedurende deze periode zijn er geen transacties toegewezen aan categorieën.</string>
-    <string name="no_split_parts">Geen gesplitste onderdelen.</string>
+    <string name="no_split_parts">Geen splitsing.</string>
     <string name="no_templates">Geen sjablonen.</string>
     <string name="no_accounts">Geen rekeningen.</string>
     <plurals name="not_deletable_mapped_templates">
@@ -223,14 +223,14 @@
     <string name="pm_type_credit">Krediet</string>
     <string name="pm_type_debit">Debet</string>
     <string name="pref_app_dir_title">Map voor back-ups en exports</string>
-    <string name="pref_auto_fill_summary">Vul de gegevens in van de laatste transactie voor dezelfde begunstigde/betaler</string>
+    <string name="pref_auto_fill_summary">Vul de gegevens in van de laatste transactie voor dezelfde tegenpartij</string>
     <string name="pref_import_summary">Importeer transacties, categorieën en partijen uit %s bestand</string>
     <string name="pref_import_title">%s importeren</string>
     <string name="pref_manage_accounts_title">Rekeningen</string>
     <string name="pref_manage_categories_summary">Categorieën toevoegen, bewerken en verwijderen.</string>
     <string name="pref_manage_methods_summary">Maak en bewerk betalingsmethoden en koppel ze aan rekeningtypes.</string>
     <string name="pref_manage_methods_title">Betaalmethodes</string>
-    <string name="pref_manage_parties_summary" tools:ignore="UnusedResources">Partijen toevoegen, bewerken, verwijderen (betalers en begunstigden).</string>
+    <string name="pref_manage_parties_summary" tools:ignore="UnusedResources">Tegenpartijen toevoegen, bewerken, verwijderen.</string>
     <string name="pref_more_info_dialog_title">Licentie &amp; Tegoeden</string>
     <string name="pref_password_not_equal">Wachtwoorden komen niet overeen</string>
     <string name="pref_planning_calendar_create_local">Maak een nieuwe lokale planningskalender</string>
@@ -251,10 +251,10 @@
     <string name="restore_calendar_success" tools:ignore="PluralsCandidate">%d abonnementen zijn hersteld vanaf een back-up</string>
     <string name="save_transaction_template_deleted">Sjabloon is verwijderd</string>
     <string name="select_category">Selecteer categorie</string>
-    <string name="select_payee">Selecteer betaler/begunstigde</string>
+    <string name="select_payee">Selecteer tegenpartij</string>
     <string name="share_scheme_not_supported">Schema %1$s wordt niet ondersteund</string>
     <string name="share_sending">Verstuur exportbestand</string>
-    <string name="split_parts_heading">Onderdelen splitsen</string>
+    <string name="split_parts_heading">Splitsen</string>
     <string name="status">Status</string>
     <string name="status_reconciled">afgestemd</string>
     <string name="status_unreconciled">niet afgestemd</string>
@@ -351,18 +351,18 @@
     <string name="link_account_failure_3">Het conflict kan handmatig worden opgelost vanuit het contextmenu van het item.</string>
     <string name="feature_deprecated">Verouderd</string>
     <string name="warning_change_fraction_digits_3">Als bedragen worden bijgewerkt, verlies je de informatie over hun fractionele deel.</string>
-    <string name="search_payee">Zoek naar begunstigde/betaler</string>
+    <string name="search_payee">Zoek naar tegenpartij</string>
     <string name="and">en</string>
     <string name="comparison_operator_date_after">na</string>
     <string name="change_fraction_digits_result" tools:ignore="PluralsCandidate">%1$d rekeningen met munteenheid %2$s zijn bijgewerkt.</string>
-    <string name="hint_auto_fill">Moeten de gegevens van de laatste transactie automatisch worden ingevuld voor dezelfde begunstigde/betaler? Je kunt dit gedrag altijd wijzigen via de instellingen.</string>
+    <string name="hint_auto_fill">Moeten de gegevens van de laatste transactie automatisch worden ingevuld voor dezelfde tegenpartij? Je kunt dit gedrag altijd wijzigen via de instellingen.</string>
     <string name="dialog_export_applied_to_filter">Alleen transacties die overeenkomen met het huidige filter worden in aanmerking genomen.</string>
     <string name="pref_manage_stale_images_title">Verouderde afbeeldingen</string>
     <string name="export_handle_deleted_update_balance">Openingssaldo bijwerken</string>
     <string name="io_error_unable_to_create_file">Kan bestand %1$s niet maken in map %2$s</string>
     <string name="pref_custom_decimal_format_summary">Als je niet tevreden bent met het standaardformaat voor je landinstelling, pas dit dan aan je behoeften aan. Laat leeg om het standaardformaat te herstellen.</string>
     <string name="warning_split_transactions">De geselecteerde transacties worden gegroepeerd in één gesplitste transactie. Hun datuminformatie gaat verloren, d.w.z. vervangen door hun gemiddelde.</string>
-    <string name="split_transaction_not_possible">Alleen transacties met dezelfde rekening, begunstigde en status kunnen worden gegroepeerd in één gesplitste transactie.</string>
+    <string name="split_transaction_not_possible">Alleen transacties met dezelfde rekening, tegenpartij en status kunnen worden gegroepeerd in één gesplitste transactie.</string>
     <string name="date_format_hour">Uur</string>
     <string name="dialog_confirm_sync_unlink">Als je deze rekening ontkoppelt van %s, gaat de synchronisatiestatus verloren. Als je ze later opnieuw wilt koppelen, moet een volledige synchronisatie opnieuw worden uitgevoerd.</string>
     <string name="dialog_sync_link">Er bestaat een rekening met uuid %s zowel in de lokale database als op de externe backend. Wanneer je beide koppelt, moet je beslissen of je in eerste instantie lokale gegevens naar de externe backend wilt uploaden of externe gegevens naar de lokale database wilt downloaden.</string>
@@ -643,7 +643,7 @@
     <string name="pref_clone_with_current_date_title">Datum van gekloonde transacties</string>
     <string name="pref_group_header_show_details_summary">Toon detailsommen in groepskoptekst</string>
     <string name="warning_unencrypted_backup">Hoewel je gegevens beschermd zijn tegen ongeoorloofde toegang op dit apparaat, worden er back-ups gemaakt zonder codering, tenzij je %s configureert.</string>
-    <string name="warning_link_transfer">De twee geselecteerde transacties worden als overboeking aan elkaar gekoppeld. Informatie over begunstigde/betaler en categorie wordt verwijderd.</string>
+    <string name="warning_link_transfer">De twee geselecteerde transacties worden als overboeking aan elkaar gekoppeld. Informatie over tegenpartij en categorie wordt verwijderd.</string>
     <string name="pref_acra_user_email_summary">Voer je e-mailadres in als je bereid bent te helpen met het opsporen van fouten en ons de mogelijkheid geeft contact met u op te nemen.</string>
     <string name="debt_managment">Schuldenbeheer</string>
     <string name="title_activity_debt_overview">Schuldenoverzicht</string>
@@ -654,20 +654,20 @@
     <string name="content_description_attachment">Bijlage</string>
     <string name="menu_categories_setup_default">Stel standaard categorieën in</string>
     <plurals name="import_categories_result">
-        <item quantity="one">%1$d categorieën succesvol geïmporteerd.</item>
+        <item quantity="one">%1$d categorie succesvol geïmporteerd.</item>
         <item quantity="other">%1$d categorieën succesvol geïmporteerd.</item>
     </plurals>
     <plurals name="import_parties_result">
-        <item quantity="one">%1$d partijen succesvol geïmporteerd.</item>
+        <item quantity="one">%1$d partij succesvol geïmporteerd.</item>
         <item quantity="other">%1$d partijen succesvol geïmporteerd.</item>
     </plurals>
     <plurals name="import_accounts_result">
-        <item quantity="one">%1$d rekeningen succesvol geïmporteerd.</item>
+        <item quantity="one">%1$d rekening succesvol geïmporteerd.</item>
         <item quantity="other">%1$d rekeningen succesvol geïmporteerd.</item>
     </plurals>
     <plurals name="import_transactions_result">
-        <item quantity="one">%1$d transacties succesvol geïmporteerd in rekening %2$s</item>
-        <item quantity="other">%1$d transacties succesvol geïmporteerd in rekening %2$s</item>
+        <item quantity="one">%1$d transactie succesvol geïmporteerd in rekening %2$s.</item>
+        <item quantity="other">%1$d transacties succesvol geïmporteerd in rekening %2$s.</item>
     </plurals>
     <string name="import_source_select_error">Geef een bestand van het type %1$s op</string>
     <string name="comparison_operator_equal">gelijk aan</string>
@@ -708,7 +708,7 @@
     <string name="pref_plan_executor_time_title">Meldingstijd</string>
     <string name="synchronization_select_folder_dialog_title">Selecteer een bestaande map of maak een nieuwe aan</string>
     <string name="budget_filter_all_accounts">Alle rekeningen</string>
-    <string name="remap_payee">Alle geselecteerde transacties worden toegewezen aan betaler/begunstigde %s.</string>
+    <string name="remap_payee">Alle geselecteerde transacties worden toegewezen aan tegenpartij %s.</string>
     <string name="budget_filter_all_categories">Alle categorieën</string>
     <string name="remap_method">Alle geselecteerde transacties worden toegewezen aan methode %s.</string>
     <string name="remapping_result">De geselecteerde transacties zijn opnieuw toegewezen.</string>
@@ -931,7 +931,7 @@
     <string name="supports_reconciliation">Ondersteunt Verzoening</string>
     <string name="aggregate_invisible">Neem onzichtbare rekeningen op in de totale rekeningen en de balans</string>
     <string name="select_accounts_for_flag">Selecteer accounts voor vlag %s</string>
-    <string name="remap_payee_null">De betaler/ontvanger wordt uit alle geselecteerde transacties verwijderd.</string>
+    <string name="remap_payee_null">De tegenpartij wordt uit alle geselecteerde transacties verwijderd.</string>
     <string name="menu_cleanup">Opruimen</string>
     <plurals name="warning_cleanup_parties">
         <item quantity="one">%d ongebruikte partij wordt verwijderd.</item>
