@@ -24,9 +24,9 @@ import org.totschnig.myexpenses.db2.findAccountByUuid
 import org.totschnig.myexpenses.db2.importBudget
 import org.totschnig.myexpenses.db2.sumLoaderForBudget
 import org.totschnig.myexpenses.model2.BudgetExport
+import org.totschnig.myexpenses.provider.DatabaseConstants.thisYearOfWeekStart
 import org.totschnig.myexpenses.provider.KEY_BUDGET
 import org.totschnig.myexpenses.provider.KEY_SUM_EXPENSES
-import org.totschnig.myexpenses.provider.DatabaseConstants.THIS_YEAR
 import org.totschnig.myexpenses.provider.filter.FilterPersistence
 import org.totschnig.myexpenses.provider.filter.SimpleCriterion
 import org.totschnig.myexpenses.provider.filter.asSimpleList
@@ -43,7 +43,8 @@ class BudgetListViewModel(application: Application) : BudgetViewModel(applicatio
     private val groupingSortKey = stringPreferencesKey("budgetListGrouping")
 
     enum class Grouping(val commandId: Int) {
-        Account(R.id.GROUPING_BUDGETS_ACCOUNT_COMMAND), Grouping(R.id.GROUPING_BUDGETS_GROUPING_COMMAND)
+        Account(R.id.GROUPING_BUDGETS_ACCOUNT_COMMAND),
+        Grouping(R.id.GROUPING_BUDGETS_GROUPING_COMMAND)
     }
 
     sealed interface ImportInfo {
@@ -53,7 +54,7 @@ class BudgetListViewModel(application: Application) : BudgetViewModel(applicatio
     data class Importable(
         override val uuid: String,
         val budget: BudgetExport,
-        val accountId: Long,
+        val accountId: Long
     ) : ImportInfo
 
     data class NotImportable(override val uuid: String, val title: String) : ImportInfo
@@ -77,28 +78,36 @@ class BudgetListViewModel(application: Application) : BudgetViewModel(applicatio
             enumValueOrDefault(preferences[groupingSortKey], Grouping.Account)
         }.flatMapLatest { grouping ->
             data.map {
-                grouping to if (grouping == Grouping.Account)
+                grouping to if (grouping == Grouping.Account) {
                     it.groupBy { it.accountId }
                         .values
                         .sortedWith(
                             compareBy(
-                            { it.first().accountId < 0 },
-                            { it.first().accountName }
-                        ))
+                                { it.first().accountId < 0 },
+                                { it.first().accountName }
+                            )
+                        )
                         .map {
                             it.first().label(localizedContext) to it
                         }
-                else
+                } else {
                     it.groupBy { it.grouping }
                         .toSortedMap()
                         .values
                         .map {
-                            localizedContext.getString(it.first().grouping.getLabelForBudgetType()) to it
+                            localizedContext.getString(
+                                it.first().grouping.getLabelForBudgetType()
+                            ) to
+                                it
                         }
+                }
             }
-        }.stateIn(viewModelScope, SharingStarted.WhileSubscribedWithTimeout, Grouping.Account to emptyList())
+        }.stateIn(
+            viewModelScope,
+            SharingStarted.WhileSubscribedWithTimeout,
+            Grouping.Account to emptyList()
+        )
     }
-
 
     fun budgetCriteria(budget: Budget): Flow<List<SimpleCriterion<*>>> = FilterPersistence(
         dataStore,
@@ -114,19 +123,31 @@ class BudgetListViewModel(application: Application) : BudgetViewModel(applicatio
             }.flatMapLatest { aggregateNeutral ->
                 Timber.d("(Re)Loading, %d", budget.id)
                 val (sumUri, sumSelection, sumSelectionArguments) = repository.sumLoaderForBudget(
-                    budget, aggregateNeutral, null
+                    budget,
+                    aggregateNeutral,
+                    null
                 )
 
                 val allocationUri = budgetAllocationQueryUri(
                     budget.id,
-                    if (budget.grouping == org.totschnig.myexpenses.model.Grouping.NONE) null else THIS_YEAR,
+                    if (budget.grouping ==
+                        org.totschnig.myexpenses.model.Grouping.NONE
+                    ) {
+                        null
+                    } else {
+                        thisYearOfWeekStart
+                    },
                     budget.grouping.queryArgumentForThisSecond
                 )
 
                 combine(
                     contentResolver.observeQuery(
                         sumUri,
-                        arrayOf(KEY_SUM_EXPENSES), sumSelection, sumSelectionArguments, null, true
+                        arrayOf(KEY_SUM_EXPENSES),
+                        sumSelection,
+                        sumSelectionArguments,
+                        null,
+                        true
                     )
                         .mapToOne { it.getLong(KEY_SUM_EXPENSES) },
                     contentResolver.observeQuery(allocationUri, projection = arrayOf(KEY_BUDGET))
@@ -149,15 +170,15 @@ class BudgetListViewModel(application: Application) : BudgetViewModel(applicatio
                     val allBudgets = allBudgets
                     val budgets = backend.budgets
                     accountName to
-                            budgets.filter { remote ->
-                                allBudgets.none { local -> local.uuid == remote.first }
-                            }.map { (uuid, budget) ->
-                                budget.accountUuid?.let {
-                                    repository.findAccountByUuid(it)?.let {
-                                        Importable(uuid, budget, it)
-                                    } ?: NotImportable(uuid, budget.title)
-                                } ?: Importable(uuid, budget, 0L)
-                            }
+                        budgets.filter { remote ->
+                            allBudgets.none { local -> local.uuid == remote.first }
+                        }.map { (uuid, budget) ->
+                            budget.accountUuid?.let {
+                                repository.findAccountByUuid(it)?.let {
+                                    Importable(uuid, budget, it)
+                                } ?: NotImportable(uuid, budget.title)
+                            } ?: Importable(uuid, budget, 0L)
+                        }
                 }.onSuccess { result ->
                     _importInfo.update { result }
                 }.onFailure {

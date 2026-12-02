@@ -164,9 +164,9 @@ class GroupQueryBreakdownTest(private val grouping: Grouping) : BaseTestWithRepo
                         .minusDays(dayDelta.toLong())
                         .with(TemporalAdjusters.firstDayOfYear())
                         .plusYears(1)
-                        .minusDays(1)
                         .plusMonths(monthDelta.toLong())
                         .plusDays(dayDelta.toLong())
+                        .minusDays(1)
                         .toString()
                 }
             }

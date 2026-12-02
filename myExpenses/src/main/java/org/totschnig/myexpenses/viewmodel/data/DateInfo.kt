@@ -49,14 +49,22 @@ data class DateInfo(
             "${DatabaseConstants.THIS_DAY} AS $KEY_THIS_DAY"
         )
 
+        fun load(contentResolver: ContentResolver): DateInfo =
+            contentResolver.query(
+                TransactionProvider.DUAL_URI,
+                projection(),
+                null,
+                null,
+                null
+            )?.use { cursor ->
+                if (cursor.moveToFirst()) fromCursor(cursor) else null
+            } ?: EMPTY
+
         fun observe(contentResolver: ContentResolver): Flow<DateInfo> =
             contentResolver.observeQuery(
-                uri = TransactionProvider.DUAL_URI,
-                projection = projection()
-            ).map { query ->
-                query.run()?.use { cursor ->
-                    if (cursor.moveToFirst()) fromCursor(cursor) else null
-                } ?: EMPTY
+                uri = TransactionProvider.DUAL_URI
+            ).map {
+                load(contentResolver)
             }
 
         fun fromCursor(cursor: Cursor) = with(cursor) {

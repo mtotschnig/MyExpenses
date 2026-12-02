@@ -1225,7 +1225,7 @@ fun periodEndExpression(group: Grouping): String {
             if (monthDelta == 0 && dayDelta == 0) {
                 "date($dateCol, 'unixepoch', 'localtime', 'start of year', '+1 year', '-1 day')"
             } else {
-                "date($dateCol, 'unixepoch', 'localtime', '-$monthDelta month', '-$dayDelta day', 'start of year', '+1 year', '-1 day', '+$monthDelta month', '+$dayDelta day')"
+                "date($dateCol, 'unixepoch', 'localtime', '-$monthDelta month', '-$dayDelta day', 'start of year', '+1 year', '+$monthDelta month', '+$dayDelta day', '-1 day')"
             }
         }
     }
