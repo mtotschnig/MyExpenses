@@ -274,4 +274,21 @@
     <string name="save_transaction_and_new_success">Успешно зачувано</string>
     <string name="select">Избери</string>
     <string name="select_category">Изберете категорија</string>
+    <string name="select_payee">Изберете плаќач/примач</string>
+    <string name="share_scheme_not_supported">Шемата %1$s не е поддржана</string>
+    <string name="share_sending">Испрати датотека со извоз</string>
+    <string name="split_parts_heading">Делови</string>
+    <string name="split_transaction">Поделена трансакција</string>
+    <string name="status">Состојба</string>
+    <string name="status_cleared">потврдена</string>
+    <string name="restore_db_failure">Враќањето на базата на податоци не успеа.</string>
+    <string name="status_void">поништена</string>
+    <string name="subcategory">Поткатегорија</string>
+    <string name="status_reconciled">усогласена</string>
+    <string name="status_unreconciled">неусогласена</string>
+    <string name="sum_income">Приходи</string>
+    <string name="sum_expenses">Расходи</string>
+    <string name="thank_you">Ви благодариме за поддршката!</string>
+    <string name="time">Време</string>
+    <string name="title">Наслов</string>
 </resources>
