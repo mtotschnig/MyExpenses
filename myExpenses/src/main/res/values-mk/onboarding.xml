@@ -1,3 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="testData_account1Label">Мој паричник</string>
+    <string name="testData_account1Description">Дневни трошоци</string>
+    <string name="testData_account2Label">викенд во Солун</string>
+    <string name="testData_account3Label">Банкарска сметка</string>
+    <string name="testData_account3Description">Комерцијална банка</string>
+    <string name="testData_transaction2Comment">Овошје и зеленчук</string>
+    <string name="testData_transaction4Payee">Пицерија Антонела</string>
+    <string name="testData_templatePayee">Марко Марковски</string>
+    <string name="testData_tag_project">Проект без наслов</string>
 </resources>
