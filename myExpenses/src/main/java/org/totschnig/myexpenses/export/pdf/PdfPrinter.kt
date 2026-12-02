@@ -21,6 +21,12 @@ import com.itextpdf.text.pdf.PdfPRow
 import com.itextpdf.text.pdf.PdfPTable
 import com.itextpdf.text.pdf.PdfPTableEvent
 import com.itextpdf.text.pdf.PdfWriter
+import java.io.IOException
+import java.text.DateFormat
+import kotlin.math.abs
+import kotlin.math.sign
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.db2.FLAG_EXPENSE
 import org.totschnig.myexpenses.db2.FLAG_INCOME
@@ -74,24 +80,25 @@ import org.totschnig.myexpenses.viewmodel.data.Transaction2
 import org.totschnig.myexpenses.viewmodel.data.getIndicatorPrefixForLabel
 import org.totschnig.myexpenses.viewmodel.data.mergeTransfers
 import timber.log.Timber
-import java.io.IOException
-import java.text.DateFormat
-import kotlin.math.abs
-import kotlin.math.sign
 
 object PdfPrinter {
     private const val VOID_MARKER = "void"
 
     enum class HorizontalPosition {
-        LEFT, CENTER, RIGHT;
+        LEFT,
+        CENTER,
+        RIGHT
     }
 
     enum class VerticalPosition {
-        TOP, BOTTOM;
+        TOP,
+        BOTTOM
     }
 
     fun defaultPaperSize(context: Context) = when (Utils.getCountryFromTelephonyManager(context)) {
-        "ph", "us", "bz", "ca", "pr", "cl", "co", "cr", "gt", "mx", "ni", "pa", "sv", "ve" -> "LETTER"
+        "ph", "us", "bz", "ca", "pr", "cl", "co", "cr", "gt", "mx", "ni", "pa", "sv", "ve" ->
+            "LETTER"
+
         else -> "A4"
     }
 
@@ -103,19 +110,25 @@ object PdfPrinter {
                     PrefKey.PRINT_PAPER_ORIENTATION,
                     context.getString(R.string.orientation_portrait)
                 ) == context.getString(R.string.orientation_landscape)
-            )
-                it.rotate() else it
+            ) {
+                it.rotate()
+            } else {
+                it
+            }
         }
 
     fun getDocument(context: Context, prefHandler: PrefHandler): Document {
         val paperFormat = getPaperFormat(context, prefHandler)
-        val hasHeader = !(prefHandler.getString(PrefKey.PRINT_HEADER_LEFT).isNullOrEmpty()
-                && prefHandler.getString(PrefKey.PRINT_HEADER_CENTER).isNullOrEmpty()
-                && prefHandler.getString(PrefKey.PRINT_HEADER_RIGHT).isNullOrEmpty())
-        val hasFooter = !(prefHandler.getString(PrefKey.PRINT_FOOTER_LEFT).isNullOrEmpty()
-                && prefHandler.getString(PrefKey.PRINT_FOOTER_CENTER).isNullOrEmpty()
-                && prefHandler.getString(PrefKey.PRINT_FOOTER_RIGHT).isNullOrEmpty()
-                )
+        val hasHeader = !(
+            prefHandler.getString(PrefKey.PRINT_HEADER_LEFT).isNullOrEmpty() &&
+                prefHandler.getString(PrefKey.PRINT_HEADER_CENTER).isNullOrEmpty() &&
+                prefHandler.getString(PrefKey.PRINT_HEADER_RIGHT).isNullOrEmpty()
+            )
+        val hasFooter = !(
+            prefHandler.getString(PrefKey.PRINT_FOOTER_LEFT).isNullOrEmpty() &&
+                prefHandler.getString(PrefKey.PRINT_FOOTER_CENTER).isNullOrEmpty() &&
+                prefHandler.getString(PrefKey.PRINT_FOOTER_RIGHT).isNullOrEmpty()
+            )
         val baseFontSize = prefHandler.getFloat(PrefKey.PRINT_FONT_SIZE, 12f)
         val marginTop = (paperFormat.height * prefHandler.getFloat(PrefKey.PRINT_MARGIN_TOP, 0.04f))
             .coerceAtLeast(if (hasHeader) baseFontSize * 2 else 0f)
@@ -135,7 +148,7 @@ object PdfPrinter {
         account: PageAccount,
         destDir: DocumentFile,
         filter: Criterion?,
-        colorSource: ColorSource,
+        colorSource: ColorSource
     ): Pair<Uri, String> {
         val currencyFormatter = context.injector.currencyFormatter()
         val currencyContext = context.injector.currencyContext()
@@ -158,7 +171,8 @@ object PdfPrinter {
         val outputFile = timeStampedFile(
             destDir,
             fileName,
-            "application/pdf", "pdf"
+            "application/pdf",
+            "pdf"
         ) ?: throw createFileFailure(context, destDir, fileName)
         val document = getDocument(context, prefHandler)
         val sortBy = if (KEY_AMOUNT == account.sortBy) {
@@ -178,7 +192,9 @@ object PdfPrinter {
         context.contentResolver.query(
             uri,
             projection,
-            selection, selectionArgs, sortBy + " " + account.sortDirection
+            selection,
+            selectionArgs,
+            sortBy + " " + account.sortDirection
         )!!.use { cursor ->
             if (cursor.count == 0) {
                 throw Exception("No data")
@@ -235,7 +251,9 @@ object PdfPrinter {
                         }
                     }
                     finalColumns to finalColumnWidths
-                } else columnsPreference to columnWidthsPreference
+                } else {
+                    columnsPreference to columnWidthsPreference
+                }
                 if (columns.count { it.isNotEmpty() } == 0) {
                     throw Exception(context.getString(R.string.print_configuration_empty))
                 }
@@ -281,7 +299,7 @@ object PdfPrinter {
         helper: PdfHelper,
         title: String,
         subTitle: Phrase,
-        subTitle2: String?,
+        subTitle2: String?
     ) {
         val preface = helper.newTable(1)
         preface.addCell(helper.printToCell(title, FontType.TITLE))
@@ -310,11 +328,15 @@ object PdfPrinter {
         columnWidths: IntArray,
         colorSource: ColorSource,
         itemDateFormat: DateFormat?,
-        splitCursor: (Long) -> Cursor,
+        splitCursor: (Long) -> Cursor
     ) {
         val (builder, selection, selectionArgs) = account.groupingQuery(filter)
         val integerHeaderRowMap = context.contentResolver.query(
-            builder.build(), null, selection, selectionArgs, null
+            builder.build(),
+            null,
+            selection,
+            selectionArgs,
+            null
         )!!.use {
             HeaderData.fromSequence(
                 account.openingBalance,
@@ -328,10 +350,14 @@ object PdfPrinter {
         var prevHeaderId = 0
         var currentHeaderId: Int
         val tagMap = context.contentResolver.tagMap
+        val dateInfo = runBlocking { DateInfo.observe(context.contentResolver).first() }
 
         fun columnAlignment(fields: List<Field>) =
-            if (fields.all { it is Amount || it is OriginalAmount })
-                Element.ALIGN_RIGHT else Element.ALIGN_LEFT
+            if (fields.all { it is Amount || it is OriginalAmount }) {
+                Element.ALIGN_RIGHT
+            } else {
+                Element.ALIGN_LEFT
+            }
 
         for (transaction in transactionCursor.asSequence.map {
             Transaction2.fromCursor(
@@ -342,10 +368,14 @@ object PdfPrinter {
                 grouping = account.grouping
             )
         }.asIterable().let {
-            if (account.isAggregate) it.mergeTransfers(
-                account,
-                currencyContext.homeCurrencyString
-            ) else it
+            if (account.isAggregate) {
+                it.mergeTransfers(
+                    account,
+                    currencyContext.homeCurrencyString
+                )
+            } else {
+                it
+            }
         }) {
             currentHeaderId = account.grouping.calculateGroupId(transaction)
             if (currentHeaderId != prevHeaderId) {
@@ -355,13 +385,12 @@ object PdfPrinter {
                 val headerRow = integerHeaderRowMap[currentHeaderId]!!
 
                 if (account.grouping != Grouping.NONE) {
-
                     val groupHeader = helper.print(
                         account.grouping.getDisplayTitle(
                             ctx = context,
                             groupYear = transaction.year,
                             groupSecond = headerRow.second,
-                            dateInfo = DateInfo.load(context.contentResolver),
+                            dateInfo = dateInfo,
                             weekStart = headerRow.weekStart,
                             weekRangeOnly = true,
                             relativeDay = false
@@ -379,7 +408,8 @@ object PdfPrinter {
                 val (_, amountMinor) = headerRow.delta
                 val interimBalance = headerRow.interimBalance
                 val formattedDelta = String.format(
-                    "%s %s", if (amountMinor.sign > -1) "+" else "-",
+                    "%s %s",
+                    if (amountMinor.sign > -1) "+" else "-",
                     currencyFormatter.convAmount(abs(amountMinor), currencyUnit)
                 )
                 if (filter == null) {
@@ -395,12 +425,18 @@ object PdfPrinter {
                                 )
                             }
                         ).apply {
-                            horizontalAlignment = if (helper.layoutDirectionFromLocaleIsRTL) Element.ALIGN_RIGHT else Element.ALIGN_LEFT
+                            horizontalAlignment = if (helper.layoutDirectionFromLocaleIsRTL) {
+                                Element.ALIGN_RIGHT
+                            } else {
+                                Element.ALIGN_LEFT
+                            }
                         }
                     )
-                    groupSummary.addCell(helper.printToCell("Δ: $formattedDelta").apply {
-                        horizontalAlignment = Element.ALIGN_CENTER
-                    })
+                    groupSummary.addCell(
+                        helper.printToCell("Δ: $formattedDelta").apply {
+                            horizontalAlignment = Element.ALIGN_CENTER
+                        }
+                    )
                     groupSummary.addCell(
                         helper.printToCell(
                             buildString {
@@ -413,13 +449,20 @@ object PdfPrinter {
                                 )
                             }
                         ).apply {
-                            horizontalAlignment = if (helper.layoutDirectionFromLocaleIsRTL) Element.ALIGN_LEFT else Element.ALIGN_RIGHT
-                        })
+                            horizontalAlignment = if (helper.layoutDirectionFromLocaleIsRTL) {
+                                Element.ALIGN_LEFT
+                            } else {
+                                Element.ALIGN_RIGHT
+                            }
+                        }
+                    )
                 } else {
-                    groupSummary.addCell(helper.printToCell("Δ: $formattedDelta").apply {
-                        colspan = 3
-                        horizontalAlignment = Element.ALIGN_CENTER
-                    })
+                    groupSummary.addCell(
+                        helper.printToCell("Δ: $formattedDelta").apply {
+                            colspan = 3
+                            horizontalAlignment = Element.ALIGN_CENTER
+                        }
+                    )
                 }
                 groupSummary.addCell(
                     PdfPCell(
@@ -434,7 +477,8 @@ object PdfPrinter {
                                                 sumIncome
                                             )
                                         )
-                                    }, FontType.INCOME
+                                    },
+                                    FontType.INCOME
                                 )
                             )
                             add(" | ")
@@ -448,7 +492,8 @@ object PdfPrinter {
                                                 sumExpense.absolute()
                                             )
                                         )
-                                    }, FontType.EXPENSE
+                                    },
+                                    FontType.EXPENSE
                                 )
                             )
                             add(" | ")
@@ -473,7 +518,8 @@ object PdfPrinter {
                                     FontType.TRANSFER
                                 )
                             )
-                        }).apply {
+                        }
+                    ).apply {
                         if (helper.layoutDirectionFromLocaleIsRTL) {
                             runDirection = PdfWriter.RUN_DIRECTION_RTL
                         }
@@ -491,7 +537,8 @@ object PdfPrinter {
                         FontType.INCOME
                     ).apply {
                         horizontalAlignment = Element.ALIGN_CENTER
-                    })
+                    }
+                )
 
                 header2Table.addCell(
                     helper.printToCell(
@@ -499,14 +546,16 @@ object PdfPrinter {
                         FontType.EXPENSE
                     ).apply {
                         horizontalAlignment = Element.ALIGN_CENTER
-                    })
+                    }
+                )
                 header2Table.addCell(
                     helper.printToCell(
                         "$BI_ARROW ${currencyFormatter.formatMoney(sumTransfer)}",
                         FontType.TRANSFER
                     ).apply {
                         horizontalAlignment = Element.ALIGN_CENTER
-                    })
+                    }
+                )
                 header2Table.spacingAfter = 2f
 
                 val wrapper2 = PdfPTable(1)
@@ -531,10 +580,11 @@ object PdfPrinter {
 
                 table = helper.newTable(columns.size)
 
-
                 columns.forEachIndexed { index, fields ->
-                    val border = if (index == columns.lastIndex) NO_BORDER else {
-                        if (helper.layoutDirectionFromLocaleIsRTL) Rectangle.LEFT else Rectangle.RIGHT
+                    val border = when {
+                        index == columns.lastIndex -> NO_BORDER
+                        helper.layoutDirectionFromLocaleIsRTL -> Rectangle.LEFT
+                        else -> Rectangle.RIGHT
                     }
                     val alignment = columnAlignment(fields)
                     val extra = Bundle(1).apply {
@@ -589,7 +639,7 @@ object PdfPrinter {
                         heights: FloatArray,
                         headerRows: Int,
                         rowStart: Int,
-                        canvases: Array<PdfContentByte>,
+                        canvases: Array<PdfContentByte>
                     ) {
                         for (row in rowStart until widths.size) {
                             if (VOID_MARKER == findFirstChunkGenericTag(table1.getRow(row))) {
@@ -621,75 +671,116 @@ object PdfPrinter {
 
             val isVoid = transaction.crStatus == CrStatus.VOID
 
-            fun Transaction2.print(field: Field): List<String> {
-                return when (field) {
-                    is CombinedField -> listOf(field.fields.flatMap { print(it) }
-                        .joinToString(" / "))
+            fun Transaction2.print(field: Field): List<String> = when (field) {
+                is CombinedField -> listOf(
+                    field.fields.flatMap { print(it) }
+                        .joinToString(" / ")
+                )
 
-                    Amount -> listOf(
-                        if (account.isHomeAggregate)
-                            amount?.let {
-                                currencyFormatter.formatMoney(
-                                    if (transaction.type == FLAG_NEUTRAL) it.absolute() else it
-                                )
-                            } else null,
+                Amount -> listOf(
+                    if (account.isHomeAggregate) {
+                        amount?.let {
+                            currencyFormatter.formatMoney(
+                                if (transaction.type == FLAG_NEUTRAL) it.absolute() else it
+                            )
+                        }
+                    } else {
+                        null
+                    },
+                    currencyFormatter.formatMoney(
+                        if (transaction.type ==
+                            FLAG_NEUTRAL
+                        ) {
+                            displayAmount.absolute()
+                        } else {
+                            displayAmount
+                        }
+                    )
+                )
+
+                OriginalAmount -> listOf(
+                    originalAmount?.let {
                         currencyFormatter.formatMoney(
-                            if (transaction.type == FLAG_NEUTRAL) displayAmount.absolute() else displayAmount
-                        )
-                    )
-
-                    OriginalAmount -> listOf(originalAmount?.let {
-                        currencyFormatter.formatMoney(if (type == FLAG_NEUTRAL) it.absolute() else it)
-                    })
-
-                    Category -> listOf(categoryPath)
-                    Date -> listOf(
-                        if (isSplitPart) null else
-                            itemDateFormat?.let {
-                                Utils.convDateTime(_date, it)
+                            if (type ==
+                                FLAG_NEUTRAL
+                            ) {
+                                it.absolute()
+                            } else {
+                                it
                             }
-                    )
+                        )
+                    }
+                )
 
-                    Notes -> listOf(comment)
-                    Payee -> listOf(party?.displayName)
-                    Tags -> listOf(tagList.joinToString { it.label })
+                Category -> listOf(categoryPath)
 
-                    ReferenceNumber -> listOf(referenceNumber)
-                    Account -> listOf(buildString {
+                Date -> listOf(
+                    if (isSplitPart) {
+                        null
+                    } else {
+                        itemDateFormat?.let {
+                            Utils.convDateTime(_date, it)
+                        }
+                    }
+                )
+
+                Notes -> listOf(comment)
+
+                Payee -> listOf(party?.displayName)
+
+                Tags -> listOf(tagList.joinToString { it.label })
+
+                ReferenceNumber -> listOf(referenceNumber)
+
+                Account -> listOf(
+                    buildString {
                         if (account.id < 0 && !isSplitPart) {
-                            //for aggregate accounts we need to indicate the account name
+                            // for aggregate accounts we need to indicate the account name
                             append(accountLabel)
                         }
                         if (transferPeer != null) {
                             if (isNotEmpty()) {
                                 append(" ")
                             }
-                            append(getIndicatorPrefixForLabel(displayAmount.amountMinor) + transferAccountLabel)
+                            append(
+                                getIndicatorPrefixForLabel(displayAmount.amountMinor) +
+                                    transferAccountLabel
+                            )
                         }
-                    })
-                }
-                    .filterNotNull()
-                    .filter { it.isNotEmpty() }
+                    }
+                )
             }
+                .filterNotNull()
+                .filter { it.isNotEmpty() }
 
-
-            fun Transaction2.print(paddingTop: Float = 5f, paddingBottom: Float = 5f, isSplitPart: Boolean = false) {
+            fun Transaction2.print(
+                paddingTop: Float = 5f,
+                paddingBottom: Float = 5f,
+                isSplitPart: Boolean = false
+            ) {
                 columns.forEachIndexed { index, fields ->
                     val finalFields = if (isSplitPart) fields.filter { it != Payee } else fields
-                    val sideBorder = if (index == columns.lastIndex) 0 else {
-                        if (helper.layoutDirectionFromLocaleIsRTL) Rectangle.LEFT else Rectangle.RIGHT
+                    val sideBorder = when {
+                        index == columns.lastIndex -> 0
+                        helper.layoutDirectionFromLocaleIsRTL -> Rectangle.LEFT
+                        else -> Rectangle.RIGHT
                     }
                     val border = sideBorder + if (isSplitPart) 0 else Rectangle.TOP
                     val rows: List<Pair<FontType, String>> = finalFields.flatMap { field ->
                         val fontType = when (field) {
                             is Amount, OriginalAmount -> {
-                                if (account.id >= 0 || !isSameCurrency)
-                                    (colorSource.transformType(type)
-                                        ?: when (displayAmount.amountMinor.sign) {
-                                            1 -> FLAG_INCOME
-                                            -1 -> FLAG_EXPENSE
-                                            else -> FLAG_NEUTRAL
-                                        }).asFontType(isSplitPart) else FontType.NORMAL
+                                if (account.id >= 0 || !isSameCurrency) {
+                                    (
+                                        colorSource.transformType(type)
+                                            ?: when (displayAmount.amountMinor.sign) {
+                                                1 -> FLAG_INCOME
+                                                -1 -> FLAG_EXPENSE
+                                                else -> FLAG_NEUTRAL
+                                            }
+                                        ).asFontType(isSplitPart)
+                                } else {
+                                    FontType.NORMAL
+                                }
                             }
 
                             else -> if (isSplitPart) FontType.SMALL else FontType.NORMAL
@@ -698,15 +789,17 @@ object PdfPrinter {
                         print(field).map { fontType to it }
                     }
                     val cell =
-                        helper.printToNestedCell(*rows.mapIndexed { index, (fontType, text) ->
-                            helper.printToCell(text, fontType, withPadding = false).also {
-                                it.horizontalAlignment = columnAlignment(finalFields)
-                            }.apply {
-                                if (index != rows.lastIndex) {
-                                    this.paddingBottom = 2f
+                        helper.printToNestedCell(
+                            *rows.mapIndexed { index, (fontType, text) ->
+                                helper.printToCell(text, fontType, withPadding = false).also {
+                                    it.horizontalAlignment = columnAlignment(finalFields)
+                                }.apply {
+                                    if (index != rows.lastIndex) {
+                                        this.paddingBottom = 2f
+                                    }
                                 }
-                            }
-                        }.toTypedArray()).apply {
+                            }.toTypedArray()
+                        ).apply {
                             this.border = border
                             paddingLeft = 5f
                             paddingRight = 5f
@@ -768,7 +861,7 @@ object PdfPrinter {
         text: String,
         alignment: Int = Element.ALIGN_LEFT,
         border: Int = Rectangle.RIGHT,
-        withPadding: Boolean = true,
+        withPadding: Boolean = true
     ) = PdfPCell(helper.print(text, FontType.BOLD)).apply {
         if (helper.layoutDirectionFromLocaleIsRTL || PdfHelper.hasAnyRtl(text)) {
             runDirection = PdfWriter.RUN_DIRECTION_RTL
@@ -783,28 +876,30 @@ object PdfPrinter {
         helper: PdfHelper,
         alignment: Int = Element.ALIGN_LEFT,
         border: Int = Rectangle.RIGHT,
-        vararg texts: String,
-    ) = PdfPCell(PdfPTable(1).apply {
-        if (helper.layoutDirectionFromLocaleIsRTL) {
-            runDirection = PdfWriter.RUN_DIRECTION_RTL
-        }
-        widthPercentage = 100f
-        texts.forEachIndexed { index, text ->
-            addCell(
-                headerCell(
-                    helper,
-                    text,
-                    alignment,
-                    NO_BORDER,
-                    withPadding = false
-                ).apply {
-                    if (index != texts.lastIndex) {
-                        paddingBottom = 2f
+        vararg texts: String
+    ) = PdfPCell(
+        PdfPTable(1).apply {
+            if (helper.layoutDirectionFromLocaleIsRTL) {
+                runDirection = PdfWriter.RUN_DIRECTION_RTL
+            }
+            widthPercentage = 100f
+            texts.forEachIndexed { index, text ->
+                addCell(
+                    headerCell(
+                        helper,
+                        text,
+                        alignment,
+                        NO_BORDER,
+                        withPadding = false
+                    ).apply {
+                        if (index != texts.lastIndex) {
+                            paddingBottom = 2f
+                        }
                     }
-                }
-            )
+                )
+            }
         }
-    }).apply {
+    ).apply {
         if (helper.layoutDirectionFromLocaleIsRTL) {
             runDirection = PdfWriter.RUN_DIRECTION_RTL
         }

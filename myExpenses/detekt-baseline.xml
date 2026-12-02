@@ -64,7 +64,6 @@
     <ID>CyclomaticComplexMethod:ExportDialogFragment.kt:ExportDialogFragment$override fun onCreateDialog: Dialog</ID>
     <ID>CyclomaticComplexMethod:ExportViewModel.kt:ExportViewModel$fun startExport</ID>
     <ID>CyclomaticComplexMethod:FilterDialog.kt:@OptIn(ExperimentalMaterial3Api::class) @Suppress( "MaxLineLength", "ktlint:standard:max-line-length", "ktlint:standard:argument-list-wrapping" ) @Composable fun FilterDialog</ID>
-    <ID>CyclomaticComplexMethod:Grouping.kt:Grouping$fun getDisplayTitle: String</ID>
     <ID>CyclomaticComplexMethod:HelpDialogHelper.kt:HelpDialogHelper$@Throws(Resources.NotFoundException::class) fun getStringOrThrowIf0: CharSequence</ID>
     <ID>CyclomaticComplexMethod:HelpDialogHelper.kt:HelpDialogHelper$fun resolveStringOrArray</ID>
     <ID>CyclomaticComplexMethod:HistoryChart.kt:HistoryChart$override fun onLoadFinished</ID>
@@ -325,6 +324,7 @@
     <ID>LongMethod:PartyListViewModel.kt:PartyListViewModel$fun mergeParties</ID>
     <ID>LongMethod:PdfPrinter.kt:PdfPrinter$@Throws(DocumentException::class, IOException::class) private fun addTransactionList</ID>
     <ID>LongMethod:PdfPrinter.kt:PdfPrinter$@Throws(IOException::class, DocumentException::class) fun print: Pair&lt;Uri, String&gt;</ID>
+    <ID>LongMethod:PdfPrinter.kt:PdfPrinter$fun Transaction2.print: List&lt;String&gt;</ID>
     <ID>LongMethod:PlanExecutor.kt:PlanExecutor$@RequiresPermission(allOf = [Manifest.permission.READ_CALENDAR, Manifest.permission.WRITE_CALENDAR]) @SuppressLint("InlinedApi") override suspend fun doWork: Result</ID>
     <ID>LongMethod:PlanMonthFragment.kt:PlanMonthFragment.CaldroidCustomAdapter$override fun getView: View</ID>
     <ID>LongMethod:PlanNotificationClickHandler.kt:PlanNotificationClickHandler$@Deprecated("Deprecated in Java") override fun onHandleIntent</ID>
@@ -396,6 +396,7 @@
     <ID>LongMethod:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$fun upgrade</ID>
     <ID>LongMethod:VersionDialogFragment.kt:VersionDialogFragment$@Composable override fun BuildContent</ID>
     <ID>LongMethod:VersionInfo.kt:VersionInfo$fun getChanges: Array&lt;String&gt;?</ID>
+    <ID>LongMethod:YearStartDialogFragmentCompat.kt:@Composable private fun YearStartPickerContent</ID>
     <ID>LoopWithTooManyJumpStatements:ImportTradesDialog.kt:while</ID>
     <ID>LoopWithTooManyJumpStatements:LazyFontSelector.kt:LazyFontSelector$for</ID>
     <ID>LoopWithTooManyJumpStatements:QifParser.kt:QifParser$do</ID>
@@ -468,6 +469,8 @@
     <ID>MagicNumber:FloatSeekBarPreference.kt:FloatSeekBarPreference$.1F</ID>
     <ID>MagicNumber:GrisbiImportHelper.kt:GrisbiImportHelper$10</ID>
     <ID>MagicNumber:Grouping.kt:Grouping.Companion$1000</ID>
+    <ID>MagicNumber:Grouping.kt:Grouping.Companion$12</ID>
+    <ID>MagicNumber:Grouping.kt:Grouping.Companion$31</ID>
     <ID>MagicNumber:Grouping.kt:Grouping.Companion$6</ID>
     <ID>MagicNumber:HistoryChart.kt:HistoryChart$10</ID>
     <ID>MagicNumber:HistoryChart.kt:HistoryChart$2.5f</ID>
@@ -764,7 +767,6 @@
     <ID>MaxLineLength:BudgetActivity.kt:BudgetActivity$if (category.level == 1) R.string.budget_exceeded_error_2 else R.string.sub_budget_exceeded_error_2</ID>
     <ID>MaxLineLength:BudgetLegacy.kt:context.getString(if (level &gt; 1) R.string.sub_budget_exceeded_error_2 else R.string.budget_exceeded_error_2)</ID>
     <ID>MaxLineLength:BudgetViewModel2.kt:BudgetViewModel2$keepCriterion = if (allocatedOnly) { { !(it.budget == BudgetAllocation.EMPTY &amp;&amp; it.sum == 0L) } } else null</ID>
-    <ID>MaxLineLength:BudgetWidget.kt:BudgetWidget$if (daysRemain &amp;&amp; withinBudget) amountFormatted(budgetInfo.remainingBudget / budgetInfo.remainingDays) else "-"</ID>
     <ID>MaxLineLength:ButtonWithDialog.kt:ButtonWithDialog$context: Context</ID>
     <ID>MaxLineLength:CalculatorInputTest.kt:CalculatorInputTest$testHelper("10", R.id.b1, R.id.b0, R.id.b0, R.id.bMultiply, R.id.b1, R.id.b0, R.id.bPercent)</ID>
     <ID>MaxLineLength:CalculatorInputTest.kt:CalculatorInputTest$testHelper("1000", R.id.b1, R.id.b0, R.id.b0, R.id.bDivide, R.id.b1, R.id.b0, R.id.bPercent)</ID>
@@ -776,7 +778,6 @@
     <ID>MaxLineLength:CategoryTree.kt:HorizontalDivider(thickness = if (index2 == category1.children.lastIndex &amp;&amp; index1 != filteredChildren.lastIndex) 2.dp else 1.dp)</ID>
     <ID>MaxLineLength:ChangeLogTriggers.kt:*</ID>
     <ID>MaxLineLength:ClearingLastPagingSourceFactory.kt:ClearingPagingSource$abstract</ID>
-    <ID>MaxLineLength:ContentResolvingAndroidViewModel.kt:ContentResolvingAndroidViewModel$listOfNotNull(query, "$KEY_PARENTID IS NULL", if (withPortfolios) null else "$KEY_IS_PORTFOLIO = $PORTFOLIO_NONE").joinToString(" AND ")</ID>
     <ID>MaxLineLength:ContextualActionBarFragment.kt:ContextualActionBarFragment.&lt;no name provided&gt;$expandableListSelectionType = if (lv is ExpandableListView) PACKED_POSITION_TYPE_GROUP else PACKED_POSITION_TYPE_NULL</ID>
     <ID>MaxLineLength:ContextualActionBarFragment.kt:ContextualActionBarFragment.&lt;no name provided&gt;$lv</ID>
     <ID>MaxLineLength:CriterionReachedDialogFragment.kt:CriterionInfo$* returns true if we are above the criterion, but if [onlyWhenChanged] is true only if startBalance was still below criterion</ID>
@@ -786,7 +787,6 @@
     <ID>MaxLineLength:CustomizeMenuDialogFragment.kt:CustomizeMenuDialogFragment$(if (isTablet) MenuItem.NavigationMode.forTablet else MenuItem.NavigationMode.forPhone)</ID>
     <ID>MaxLineLength:DailyExchangeRateDownloadService.kt:DailyExchangeRateDownloadService$"${datastore.dynamicExchangeRates.first()} AND $KEY_CURRENCY != ? AND NOT EXISTS(SELECT 1 from $TABLE_PRICES where $KEY_COMMODITY = $TABLE_ACCOUNTS.$KEY_CURRENCY and $KEY_DATE = date('now'))"</ID>
     <ID>MaxLineLength:DataModule.kt:DataModule$"Updating from database schema version 132 or 133 is no longer supported. Please contact support@myexpenses.mobi for assistance."</ID>
-    <ID>MaxLineLength:DatabaseConstants.kt:DatabaseConstants$("$KEY_PARENTID = ? OR $KEY_ROWID IN (SELECT $KEY_TRANSFER_PEER FROM $TABLE_TRANSACTIONS WHERE $KEY_PARENTID= ?)")</ID>
     <ID>MaxLineLength:DatabaseConstants.kt:DatabaseConstants$// in sqlite julian days are calculated from noon, in order to make sure that the returned julian day matches the day we need, we set the time to noon.</ID>
     <ID>MaxLineLength:DateCriterion.kt:LocalDateSerializer$// Serial names of descriptors should be unique, so choose app-specific name in case some library also would declare a serializer for Date.</ID>
     <ID>MaxLineLength:DateCriterion.kt:LocalDateSerializer$override</ID>
@@ -799,14 +799,12 @@
     <ID>MaxLineLength:DbConstants.kt:"($KEY_OPENING_BALANCE + coalesce($KEY_TOTAL,0)) * CASE WHEN $KEY_CURRENCY = '$homeCurrency' THEN 1 WHEN $dynamicExpression THEN coalesce($CTE_LATEST_RATES.$KEY_VALUE,$KEY_EXCHANGE_RATE) ELSE $KEY_EXCHANGE_RATE END AS $KEY_EQUIVALENT_TOTAL"</ID>
     <ID>MaxLineLength:DbConstants.kt:",count(CASE WHEN $KEY_CATID &gt; 0 AND $WHERE_NOT_VOID AND effective_type != $FLAG_TRANSFER THEN 1 ELSE null END) as $KEY_MAPPED_CATEGORIES"</ID>
     <ID>MaxLineLength:DbConstants.kt:"CASE WHEN $KEY_CURRENCY = '$homeCurrency' THEN $KEY_OPENING_BALANCE ELSE $KEY_OPENING_BALANCE * $KEY_EXCHANGE_RATE END AS $KEY_EQUIVALENT_OPENING_BALANCE"</ID>
-    <ID>MaxLineLength:DbConstants.kt:Grouping.MONTH -&gt; "date($dateCol, 'unixepoch', 'localtime', '-${DatabaseConstants.monthStartsOn - 1} day', 'start of month', '+1 month', '-1 day', '+${DatabaseConstants.monthStartsOn - 1} day')"</ID>
     <ID>MaxLineLength:Debt.kt:amount = if (showEquivalentAmount.value) transaction.equivalentAmount else transaction.amount</ID>
     <ID>MaxLineLength:DebtActivity.kt:DebtActivity$(supportFragmentManager.findFragmentByTag(PartiesList.DIALOG_DEBT_DETAILS) as? DebtDetailsDialogFragment)?.dismiss()</ID>
     <ID>MaxLineLength:DeepLinkActivity.kt:DeepLinkActivity$if</ID>
     <ID>MaxLineLength:DistributionBaseActivity.kt:DistributionBaseActivity$accountId = if (accountInfo.accountId == 0L &amp;&amp; accountInfo.accountGrouping == AccountGrouping.NONE) HOME_AGGREGATE_ID else accountInfo.accountId</ID>
     <ID>MaxLineLength:DistributionTest.kt:DistributionTest$@Ignore("For unknown reason, testing for expense works, while testing for income fails. We run this test connected for the moment.")</ID>
     <ID>MaxLineLength:DistributionTest.kt:DistributionTest$assertThat(it.supportFragmentManager.findFragmentByTag(ProtectedFragmentActivity.EDIT_COLOR_DIALOG)).isNotNull()</ID>
-    <ID>MaxLineLength:DistributionViewModelBase.kt:DistributionViewModelBase$}</ID>
     <ID>MaxLineLength:DualSplitTransactionTest.kt:DualSplitTransactionTest$TransactionData(accountId = accountA, amount = 100L, transferAccount = accountB, transferPeer = peers1.second)</ID>
     <ID>MaxLineLength:DualSplitTransactionTest.kt:DualSplitTransactionTest$TransactionData(accountId = accountA, amount = 200L, transferAccount = accountB, transferPeer = peers2.second)</ID>
     <ID>MaxLineLength:DualSplitTransactionTest.kt:DualSplitTransactionTest$TransactionData(accountId = accountB, amount = -100L, transferAccount = accountA, transferPeer = peers1.first)</ID>
@@ -912,8 +910,6 @@
     <ID>MaxLineLength:Party.kt:Party$get() = id != NULL_ITEM_ID &amp;&amp; !mappedTransactions &amp;&amp; !mappedTemplates &amp;&amp; !mappedDebts &amp;&amp; duplicates.all { it.isUnused }</ID>
     <ID>MaxLineLength:PartyListViewModel.kt:PartyListViewModel$)</ID>
     <ID>MaxLineLength:PdfHelper.kt:PdfHelper.&lt;no name provided&gt;$if (hasAnyRtl(text) || layoutDirectionFromLocaleIsRTL) PdfWriter.RUN_DIRECTION_RTL else PdfWriter.RUN_DIRECTION_LTR</ID>
-    <ID>MaxLineLength:PdfPrinter.kt:PdfPrinter$horizontalAlignment = if (helper.layoutDirectionFromLocaleIsRTL) Element.ALIGN_LEFT else Element.ALIGN_RIGHT</ID>
-    <ID>MaxLineLength:PdfPrinter.kt:PdfPrinter$horizontalAlignment = if (helper.layoutDirectionFromLocaleIsRTL) Element.ALIGN_RIGHT else Element.ALIGN_LEFT</ID>
     <ID>MaxLineLength:PermissionHelper.kt:PermissionHelper$PERMISSIONS_REQUEST_NOTIFICATIONS_AUTO_BACKUP -&gt; context.getString(R.string.notifications_permission_required_auto_backup)</ID>
     <ID>MaxLineLength:PermissionHelper.kt:PermissionHelper$PERMISSIONS_REQUEST_NOTIFICATIONS_PLANNER -&gt; Utils.getTextWithAppName(context, R.string.notifications_permission_required_planner).toString()</ID>
     <ID>MaxLineLength:PermissionHelper.kt:PermissionHelper$PERMISSIONS_REQUEST_NOTIFICATIONS_WEBUI -&gt; context.getString(R.string.notifications_permission_required_webui)</ID>
@@ -930,7 +926,6 @@
     <ID>MaxLineLength:PreferenceDataFragment.kt:PreferenceDataFragment$getString(R.string.pref_home_currency_title) + ": " + viewModel.currencyContext[newHomeCurrency].description</ID>
     <ID>MaxLineLength:PreferenceDataFragment.kt:PreferenceDataFragment$preferenceActivity.showSnackBar(getString(R.string.exchange_rate_not_supported, currency, homeCurrency))</ID>
     <ID>MaxLineLength:PreferenceDataFragment.kt:PreferenceDataFragment$title = if (base.code == homeCurrency) commodity.description else "${commodity.description} (${base.code})"</ID>
-    <ID>MaxLineLength:PreferenceUiFragment.kt:PreferenceUiFragment$if</ID>
     <ID>MaxLineLength:PreferencesProtectionFragment.kt:PreferencesProtectionFragment$if</ID>
     <ID>MaxLineLength:PreferencesWebUiFragment.kt:PreferencesWebUiFragment$TextUtils.concatResStrings(requireContext(), R.string.wifi_not_connected, R.string.continue_confirmation)</ID>
     <ID>MaxLineLength:PriceCalculationViewModelTest.kt:PriceCalculationViewModelTest$private suspend</ID>
@@ -949,9 +944,6 @@
     <ID>MaxLineLength:RemindRateDialogFragment.kt:RemindRateDialogFragment.Companion$val nextReminder = prefHandler.getLong(PrefKey.NEXT_REMINDER_RATE, Utils.getInstallTime(activity) + DateUtils.DAY_IN_MILLIS * 30)</ID>
     <ID>MaxLineLength:RepositoryAccount.kt:AccountOpeningInfo</ID>
     <ID>MaxLineLength:RepositoryAttributes.kt:private</ID>
-    <ID>MaxLineLength:RepositoryBudget.kt:Grouping.MONTH -&gt; "$yearOfMonthStart = $thisYearOfMonthStart AND $month = ${budget.grouping.queryArgumentForThisSecond}"</ID>
-    <ID>MaxLineLength:RepositoryBudget.kt:Grouping.WEEK -&gt; "$yearOfWeekStart = $thisYearOfWeekStart AND $week = ${budget.grouping.queryArgumentForThisSecond}"</ID>
-    <ID>MaxLineLength:RepositoryBudget.kt:listOfNotNull(budgetId.toString(), categoryId.toString(), period?.first?.toString(), period?.second?.toString()).toTypedArray()</ID>
     <ID>MaxLineLength:RepositoryPaymentMethod.kt:"(select count(*) from $TABLE_TRANSACTIONS WHERE $KEY_METHODID=$TABLE_METHODS.$KEY_ROWID) AS $KEY_MAPPED_TRANSACTIONS"</ID>
     <ID>MaxLineLength:RepositoryTransaction.kt:*</ID>
     <ID>MaxLineLength:RestoreActivity.kt:RestoreActivity$message = "The module required for database encryption has not yet been downloaded from Play Store. Please try again!"</ID>
@@ -1131,10 +1123,7 @@
     <ID>NewLineAtEndOfFile:BudgetProgress.kt:org.totschnig.myexpenses.viewmodel.data.BudgetProgress.kt</ID>
     <ID>NewLineAtEndOfFile:BudgetSyncHelper.kt:org.totschnig.myexpenses.viewmodel.BudgetSyncHelper.kt</ID>
     <ID>NewLineAtEndOfFile:BudgetViewModel2.kt:org.totschnig.myexpenses.viewmodel.BudgetViewModel2.kt</ID>
-    <ID>NewLineAtEndOfFile:BudgetWidget.kt:org.totschnig.myexpenses.widget.BudgetWidget.kt</ID>
     <ID>NewLineAtEndOfFile:BudgetWidgetConfigure.kt:org.totschnig.myexpenses.activity.BudgetWidgetConfigure.kt</ID>
-    <ID>NewLineAtEndOfFile:BudgetWidgetUpdateWorker.kt:org.totschnig.myexpenses.service.BudgetWidgetUpdateWorker.kt</ID>
-    <ID>NewLineAtEndOfFile:BudgetWidgetUpdateWorkerTest.kt:org.totschnig.myexpenses.service.BudgetWidgetUpdateWorkerTest.kt</ID>
     <ID>NewLineAtEndOfFile:ButtonOnShowDisabler.kt:org.totschnig.myexpenses.dialog.ButtonOnShowDisabler.kt</ID>
     <ID>NewLineAtEndOfFile:ButtonWithDialog.kt:org.totschnig.myexpenses.ui.ButtonWithDialog.kt</ID>
     <ID>NewLineAtEndOfFile:CalculatorInput.kt:org.totschnig.myexpenses.activity.CalculatorInput.kt</ID>
@@ -1172,7 +1161,6 @@
     <ID>NewLineAtEndOfFile:Configurator.kt:org.totschnig.myexpenses.util.config.Configurator.kt</ID>
     <ID>NewLineAtEndOfFile:ConfirmTagDialogFragment.kt:org.totschnig.myexpenses.fragment.ConfirmTagDialogFragment.kt</ID>
     <ID>NewLineAtEndOfFile:ContentResolverExt.kt:org.totschnig.myexpenses.provider.ContentResolverExt.kt</ID>
-    <ID>NewLineAtEndOfFile:ContentResolvingAndroidViewModel.kt:org.totschnig.myexpenses.viewmodel.ContentResolvingAndroidViewModel.kt</ID>
     <ID>NewLineAtEndOfFile:ContextHelper.kt:org.totschnig.myexpenses.ui.ContextHelper.kt</ID>
     <ID>NewLineAtEndOfFile:ContextualActionBarFragment.kt:org.totschnig.myexpenses.fragment.ContextualActionBarFragment.kt</ID>
     <ID>NewLineAtEndOfFile:ContribInfoDialogActivity.kt:org.totschnig.myexpenses.activity.ContribInfoDialogActivity.kt</ID>
@@ -1220,7 +1208,6 @@
     <ID>NewLineAtEndOfFile:DistributionHelper.kt:org.totschnig.myexpenses.util.distrib.DistributionHelper.kt</ID>
     <ID>NewLineAtEndOfFile:DistributionHelperTest.kt:org.totschnig.myexpenses.util.DistributionHelperTest.kt</ID>
     <ID>NewLineAtEndOfFile:DistributionTest.kt:org.totschnig.myexpenses.activity.DistributionTest.kt</ID>
-    <ID>NewLineAtEndOfFile:DistributionViewModelBase.kt:org.totschnig.myexpenses.viewmodel.DistributionViewModelBase.kt</ID>
     <ID>NewLineAtEndOfFile:DocumentFileExtension.kt:org.totschnig.myexpenses.util.io.DocumentFileExtension.kt</ID>
     <ID>NewLineAtEndOfFile:DonateDialogFragment.kt:org.totschnig.myexpenses.dialog.DonateDialogFragment.kt</ID>
     <ID>NewLineAtEndOfFile:DynamicCurrenciesTest.kt:org.totschnig.myexpenses.provider.DynamicCurrenciesTest.kt</ID>
@@ -1259,7 +1246,6 @@
     <ID>NewLineAtEndOfFile:GrisbiSourcesDialogFragment.kt:org.totschnig.myexpenses.dialog.GrisbiSourcesDialogFragment.kt</ID>
     <ID>NewLineAtEndOfFile:GroupQueryTest.kt:org.totschnig.myexpenses.repository.GroupQueryTest.kt</ID>
     <ID>NewLineAtEndOfFile:GroupedSpinnerAdapter.kt:org.totschnig.myexpenses.adapter.GroupedSpinnerAdapter.kt</ID>
-    <ID>NewLineAtEndOfFile:Grouping.kt:org.totschnig.myexpenses.model.Grouping.kt</ID>
     <ID>NewLineAtEndOfFile:HeaderPreference.kt:org.totschnig.myexpenses.preference.HeaderPreference.kt</ID>
     <ID>NewLineAtEndOfFile:HelpDialogHelperTest.kt:org.totschnig.myexpenses.util.HelpDialogHelperTest.kt</ID>
     <ID>NewLineAtEndOfFile:HistoryAccountInfo.kt:org.totschnig.myexpenses.viewmodel.data.HistoryAccountInfo.kt</ID>
@@ -1350,12 +1336,10 @@
     <ID>NewLineAtEndOfFile:PlannerUtils.kt:org.totschnig.myexpenses.provider.PlannerUtils.kt</ID>
     <ID>NewLineAtEndOfFile:PopupMenuPreference.kt:org.totschnig.myexpenses.preference.PopupMenuPreference.kt</ID>
     <ID>NewLineAtEndOfFile:PreDefinedPaymentMethod.kt:org.totschnig.myexpenses.model.PreDefinedPaymentMethod.kt</ID>
-    <ID>NewLineAtEndOfFile:PrefHandler.kt:org.totschnig.myexpenses.preference.PrefHandler.kt</ID>
     <ID>NewLineAtEndOfFile:PrefHandlerImpl.kt:org.totschnig.myexpenses.preference.PrefHandlerImpl.kt</ID>
     <ID>NewLineAtEndOfFile:PreferenceActivity.kt:org.totschnig.myexpenses.activity.PreferenceActivity.kt</ID>
     <ID>NewLineAtEndOfFile:PreferenceDataFragment.kt:org.totschnig.myexpenses.fragment.preferences.PreferenceDataFragment.kt</ID>
     <ID>NewLineAtEndOfFile:PreferenceDataStore.kt:org.totschnig.myexpenses.preference.PreferenceDataStore.kt</ID>
-    <ID>NewLineAtEndOfFile:PreferenceUiFragment.kt:org.totschnig.myexpenses.fragment.preferences.PreferenceUiFragment.kt</ID>
     <ID>NewLineAtEndOfFile:PreferencesAdvancedFragment.kt:org.totschnig.myexpenses.fragment.preferences.PreferencesAdvancedFragment.kt</ID>
     <ID>NewLineAtEndOfFile:PreferencesAttachPictureFragment.kt:org.totschnig.myexpenses.fragment.preferences.PreferencesAttachPictureFragment.kt</ID>
     <ID>NewLineAtEndOfFile:PreferencesContribFragment.kt:org.totschnig.myexpenses.fragment.preferences.PreferencesContribFragment.kt</ID>
@@ -1527,7 +1511,6 @@
     <ID>NewLineAtEndOfFile:WebUiViewModel.kt:org.totschnig.myexpenses.viewmodel.WebUiViewModel.kt</ID>
     <ID>NewLineAtEndOfFile:WhereFilter.kt:org.totschnig.myexpenses.provider.filter.WhereFilter.kt</ID>
     <ID>NewLineAtEndOfFile:ZipUtils.kt:org.totschnig.myexpenses.util.ZipUtils.kt</ID>
-    <ID>NewLineAtEndOfFile:constants.kt:org.totschnig.myexpenses.provider.constants.kt</ID>
     <ID>NewLineAtEndOfFile:dateRangePicker.kt:org.totschnig.myexpenses.compose.dateRangePicker.kt</ID>
     <ID>NewLineAtEndOfFile:dateTimeAdapters.kt:org.totschnig.myexpenses.di.dateTimeAdapters.kt</ID>
     <ID>NewLineAtEndOfFile:listState.kt:org.totschnig.myexpenses.compose.listState.kt</ID>
@@ -1558,7 +1541,7 @@
     <ID>ReturnCount:DistributionActivity.kt:DistributionActivity.&lt;no name provided&gt;$override fun onFling: Boolean</ID>
     <ID>ReturnCount:DistributionBaseActivity.kt:DistributionBaseActivity$override fun dispatchCommand: Boolean</ID>
     <ID>ReturnCount:ExpenseEdit.kt:ExpenseEdit$override fun dispatchCommand: Boolean</ID>
-    <ID>ReturnCount:Grouping.kt:Grouping$fun getDisplayTitle: String</ID>
+    <ID>ReturnCount:Grouping.kt:Grouping.Companion$fun getDisplayTitleForWeek: String</ID>
     <ID>ReturnCount:HelpDialogFragment.kt:HelpDialogFragment$override fun onCreateDialog: Dialog</ID>
     <ID>ReturnCount:HistoryChart.kt:HistoryChart$@Deprecated("Deprecated in Java") override fun onOptionsItemSelected: Boolean</ID>
     <ID>ReturnCount:ImportTradesDialog.kt:private fun CSVRecord.getSafe: String?</ID>
@@ -1621,7 +1604,6 @@
     <ID>ThrowingExceptionsWithoutMessageOrCause:PreferencesBackupRestoreFragment.kt:PreferencesBackupRestoreFragment$IllegalStateException()</ID>
     <ID>ThrowingExceptionsWithoutMessageOrCause:RemapHandler.kt:RemapHandler.PickObjectContract$IllegalArgumentException()</ID>
     <ID>ThrowingExceptionsWithoutMessageOrCause:RepositoryBudget.kt:IllegalArgumentException()</ID>
-    <ID>ThrowingExceptionsWithoutMessageOrCause:RepositoryBudget.kt:IllegalStateException()</ID>
     <ID>ThrowingExceptionsWithoutMessageOrCause:TemplatesList.kt:TemplatesList$IllegalArgumentException()</ID>
     <ID>ThrowingExceptionsWithoutMessageOrCause:TransactionMapper.kt:TransactionMapper$NullPointerException()</ID>
     <ID>ThrowsCount:AbstractSyncBackendProvider.kt:AbstractSyncBackendProvider$@Throws(Exception::class) override suspend fun setUp</ID>
@@ -1793,8 +1775,6 @@
     <ID>TooManyFunctions:TransferDelegate.kt:TransferDelegate : TransactionDelegate</ID>
     <ID>TopLevelPropertyNaming:Budget.kt:const val labelFraction = 0.35f</ID>
     <ID>TopLevelPropertyNaming:Budget.kt:const val numberFraction = 0.2f</ID>
-    <ID>TopLevelPropertyNaming:DbConstants.kt:/** * we check if the object is linked to a sealed debt. * This can be used for queries that also include parts, where we do not need to include the parts here */ const val checkForSealedDebt = "coalesce((SELECT $KEY_SEALED FROM $TABLE_DEBTS WHERE $KEY_ROWID = $KEY_DEBT_ID), 0)"</ID>
-    <ID>TopLevelPropertyNaming:DbConstants.kt:const val categoryTreeSelectForTrigger = """ WITH Tree AS ( SELECT $KEY_ROWID, $KEY_PARENTID, 1 AS $KEY_LEVEL FROM $TABLE_CATEGORIES main WHERE $KEY_ROWID= new.$KEY_ROWID UNION ALL SELECT subtree.$KEY_ROWID, subtree.$KEY_PARENTID, level + 1 FROM $TABLE_CATEGORIES subtree JOIN Tree ON Tree.$KEY_ROWID = subtree.$KEY_PARENTID ORDER BY $KEY_LEVEL DESC ) SELECT $KEY_ROWID From Tree """</ID>
     <ID>TopLevelPropertyNaming:QifReduceTransfersTest.kt:const val account1 = "Konto 1"</ID>
     <ID>TopLevelPropertyNaming:QifReduceTransfersTest.kt:const val account2 = "Konto 2"</ID>
     <ID>VariableNaming:BaseViewModel.kt:BaseViewModel$val SharingStarted.Companion.WhileSubscribedWithTimeout: SharingStarted get() = WhileSubscribed(stopTimeoutMillis = 5000)</ID>

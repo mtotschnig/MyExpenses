@@ -3,6 +3,16 @@ package org.totschnig.myexpenses.model
 import android.content.Context
 import android.text.format.DateFormat.getBestDateTimePattern
 import androidx.annotation.StringRes
+import java.text.SimpleDateFormat
+import java.time.LocalDate
+import java.time.Month
+import java.time.MonthDay
+import java.time.YearMonth
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
+import java.time.temporal.ChronoUnit
+import java.util.Locale
+import kotlin.math.min
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.injector
 import org.totschnig.myexpenses.provider.DatabaseConstants
@@ -13,14 +23,6 @@ import org.totschnig.myexpenses.util.safeMessage
 import org.totschnig.myexpenses.util.ui.asDateTimeFormatter
 import org.totschnig.myexpenses.viewmodel.data.DateInfo
 import org.totschnig.myexpenses.viewmodel.data.Transaction2
-import java.text.SimpleDateFormat
-import java.time.LocalDate
-import java.time.YearMonth
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
-import java.time.temporal.ChronoUnit
-import java.util.Locale
-import kotlin.math.min
 
 /**
  * grouping of transactions
@@ -67,48 +69,24 @@ enum class Grouping(@param:StringRes val label: Int) {
         return try {
             when (this) {
                 NONE -> ctx.getString(R.string.menu_aggregates)
-                DAY -> {
-                    val today = LocalDate.ofYearDay(dateInfo.year, dateInfo.day)
-                    val day = LocalDate.ofYearDay(groupYear, groupSecond)
-                    val closeReference = if (relativeDay) when (ChronoUnit.DAYS.between(day, today)) {
-                        1L -> R.string.yesterday
-                        0L -> R.string.today
-                        -1L -> R.string.tomorrow
-                        else -> null
-                    }?.let { ctx.getString(it) } else null
-                    val formatStyle =
-                        if (closeReference == null) FormatStyle.FULL else FormatStyle.LONG
-                    val dateFormatted = DateTimeFormatter.ofLocalizedDate(formatStyle)
-                        .withLocale(locale)
-                        .format(day)
-                    if (closeReference == null) dateFormatted else "$closeReference ($dateFormatted)"
-                }
 
-                WEEK -> {
-                    val formatter =
-                        (Utils.localizedYearLessDateFormat(ctx) as? SimpleDateFormat)?.asDateTimeFormatter
-                    val weekEnd = getWeekEndFromStart(weekStart!!)
-                    fun format(localDate: LocalDate) =
-                        formatter?.format(localDate) ?: localDate.toString()
+                DAY -> getDisplayTitleForDay(
+                    ctx,
+                    groupYear,
+                    groupSecond,
+                    dateInfo,
+                    locale,
+                    relativeDay
+                )
 
-                    val weekRange = "${format(weekStart)} - ${format(weekEnd)}"
-
-                    if (weekRangeOnly) return weekRange
-
-                    val thisWeek = dateInfo.week
-                    val thisYearOfWeekStart = dateInfo.yearOfWeekStart
-
-                    if (groupYear == thisYearOfWeekStart) {
-                        if (groupSecond == thisWeek) {
-                            return "${ctx.getString(R.string.grouping_this_week)} ($weekRange)"
-                        } else if (groupSecond == thisWeek - 1) {
-                            return "${ctx.getString(R.string.grouping_last_week)} ($weekRange)"
-                        }
-                    }
-
-                    val yearPrefix = if (groupYear == thisYearOfWeekStart) "" else "$groupYear, "
-                    "$yearPrefix${ctx.getString(R.string.grouping_week)} $groupSecond ($weekRange)"
-                }
+                WEEK -> getDisplayTitleForWeek(
+                    ctx,
+                    groupYear,
+                    groupSecond,
+                    dateInfo,
+                    weekStart,
+                    weekRangeOnly
+                )
 
                 MONTH -> {
                     getDisplayTitleForMonth(
@@ -120,7 +98,14 @@ enum class Grouping(@param:StringRes val label: Int) {
                     )
                 }
 
-                YEAR -> groupYear.toString()
+                YEAR -> {
+                    getDisplayTitleForYear(
+                        groupYear,
+                        FormatStyle.LONG,
+                        locale,
+                        ctx.injector.prefHandler().yearStart
+                    )
+                }
             }
         } catch (e: Exception) {
             CrashHandler.report(e)
@@ -142,6 +127,65 @@ enum class Grouping(@param:StringRes val label: Int) {
 
         fun getWeekEndFromStart(weekStart: LocalDate) = weekStart.plusDays(6)
 
+        fun getDisplayTitleForDay(
+            ctx: Context,
+            groupYear: Int,
+            groupSecond: Int,
+            dateInfo: DateInfo,
+            locale: Locale,
+            relativeDay: Boolean
+        ): String {
+            val today = LocalDate.ofYearDay(dateInfo.year, dateInfo.day)
+            val day = LocalDate.ofYearDay(groupYear, groupSecond)
+            val closeReference = if (relativeDay) {
+                when (ChronoUnit.DAYS.between(day, today)) {
+                    1L -> R.string.yesterday
+                    0L -> R.string.today
+                    -1L -> R.string.tomorrow
+                    else -> null
+                }?.let { ctx.getString(it) }
+            } else {
+                null
+            }
+            val formatStyle = if (closeReference == null) FormatStyle.FULL else FormatStyle.LONG
+            val dateFormatted = DateTimeFormatter.ofLocalizedDate(formatStyle)
+                .withLocale(locale)
+                .format(day)
+            return if (closeReference == null) dateFormatted else "$closeReference ($dateFormatted)"
+        }
+
+        fun getDisplayTitleForWeek(
+            ctx: Context,
+            groupYear: Int,
+            groupSecond: Int,
+            dateInfo: DateInfo,
+            weekStart: LocalDate?,
+            weekRangeOnly: Boolean
+        ): String {
+            val formatter =
+                (Utils.localizedYearLessDateFormat(ctx) as? SimpleDateFormat)?.asDateTimeFormatter
+            val weekEnd = getWeekEndFromStart(weekStart!!)
+            fun format(localDate: LocalDate) = formatter?.format(localDate) ?: localDate.toString()
+
+            val weekRange = "${format(weekStart)} - ${format(weekEnd)}"
+
+            if (weekRangeOnly) return weekRange
+
+            val thisWeek = dateInfo.week
+            val thisYearOfWeekStart = dateInfo.yearOfWeekStart
+
+            if (groupYear == thisYearOfWeekStart) {
+                if (groupSecond == thisWeek) {
+                    return "${ctx.getString(R.string.grouping_this_week)} ($weekRange)"
+                } else if (groupSecond == thisWeek - 1) {
+                    return "${ctx.getString(R.string.grouping_last_week)} ($weekRange)"
+                }
+            }
+
+            val yearPrefix = if (groupYear == thisYearOfWeekStart) "" else "$groupYear, "
+            return "$yearPrefix${ctx.getString(R.string.grouping_week)} $groupSecond ($weekRange)"
+        }
+
         fun getMonthRange(
             groupYear: Int,
             groupSecond: Int,
@@ -153,10 +197,28 @@ enum class Grouping(@param:StringRes val label: Int) {
                 yearMonth.atDay(1) to yearMonth.atEndOfMonth()
             } else {
                 val nextMonth = yearMonth.plusMonths(1)
-                (if (monthStarts > yearMonth.lengthOfMonth())
-                    nextMonth.atDay(1) else yearMonth.atDay(monthStarts)) to
-                        nextMonth.atDay(min(monthStarts - 1, nextMonth.lengthOfMonth()))
+                (
+                    if (monthStarts > yearMonth.lengthOfMonth()) {
+                        nextMonth.atDay(1)
+                    } else {
+                        yearMonth.atDay(monthStarts)
+                    }
+                    ) to
+                    nextMonth.atDay(min(monthStarts - 1, nextMonth.lengthOfMonth()))
             }
+        }
+
+        fun getYearRange(
+            groupYear: Int,
+            yearStart: MonthDay
+        ): Pair<LocalDate, LocalDate> = if (yearStart == MonthDay.of(1, 1)) {
+            LocalDate.of(groupYear, 1, 1) to LocalDate.of(groupYear, 12, 31)
+        } else {
+            val maxDay = Month.of(yearStart.monthValue).length(false)
+            val day = yearStart.dayOfMonth.coerceAtMost(maxDay)
+            val start = LocalDate.of(groupYear, yearStart.monthValue, day)
+            val end = start.plusYears(1).minusDays(1)
+            start to end
         }
 
         fun getDisplayTitleForMonth(
@@ -165,18 +227,30 @@ enum class Grouping(@param:StringRes val label: Int) {
             style: FormatStyle,
             userPreferredLocale: Locale,
             monthStarts: Int
-        ): String {
-            return if (monthStarts == 1) {
-                val pattern = getBestDateTimePattern(userPreferredLocale, "yMMMM")
-                DateTimeFormatter.ofPattern(pattern)
-                    .withLocale(userPreferredLocale)
-                    .format(YearMonth.of(groupYear, groupSecond + 1))
-            } else {
-                val dateFormat =
-                    DateTimeFormatter.ofLocalizedDate(style).withLocale(userPreferredLocale)
-                val range = getMonthRange(groupYear, groupSecond, monthStarts)
-                "(${dateFormat.format(range.first)} - ${dateFormat.format(range.second)})"
-            }
+        ): String = if (monthStarts == 1) {
+            val pattern = getBestDateTimePattern(userPreferredLocale, "yMMMM")
+            DateTimeFormatter.ofPattern(pattern)
+                .withLocale(userPreferredLocale)
+                .format(YearMonth.of(groupYear, groupSecond + 1))
+        } else {
+            val dateFormat =
+                DateTimeFormatter.ofLocalizedDate(style).withLocale(userPreferredLocale)
+            val range = getMonthRange(groupYear, groupSecond, monthStarts)
+            "(${dateFormat.format(range.first)} - ${dateFormat.format(range.second)})"
+        }
+
+        fun getDisplayTitleForYear(
+            groupYear: Int,
+            style: FormatStyle,
+            userPreferredLocale: Locale,
+            yearStart: MonthDay
+        ): String = if (yearStart == MonthDay.of(1, 1)) {
+            groupYear.toString()
+        } else {
+            val dateFormat =
+                DateTimeFormatter.ofLocalizedDate(style).withLocale(userPreferredLocale)
+            val range = getYearRange(groupYear, yearStart)
+            "(${dateFormat.format(range.first)} - ${dateFormat.format(range.second)})"
         }
 
         @JvmField

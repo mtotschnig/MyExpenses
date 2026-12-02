@@ -414,12 +414,19 @@ open class MyApplication :
             prefHandler.matches(key, PrefKey.GROUP_MONTH_STARTS) -> {
                 onGroupingStartChanged(Grouping.MONTH)
             }
+
+            prefHandler.matches(key, PrefKey.GROUP_YEAR_STARTS) -> {
+                onGroupingStartChanged(Grouping.YEAR)
+            }
         }
     }
 
     private fun onGroupingStartChanged(grouping: Grouping) {
         buildLocalized(userPreferredLocale, wrappedContext, prefHandler)
         BudgetWidgetUpdateWorker.enqueueSelf(this, grouping, true)
+        contentResolver.notifyChange(TransactionProvider.TRANSACTIONS_URI, null, false)
+        contentResolver.notifyChange(TransactionProvider.ACCOUNTS_URI, null, false)
+        contentResolver.notifyChange(TransactionProvider.DUAL_URI, null, false)
     }
 
     val memoryClass: Int

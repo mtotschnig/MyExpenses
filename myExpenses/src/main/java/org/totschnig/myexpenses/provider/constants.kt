@@ -117,12 +117,14 @@ const val KEY_MONTH: String = "month"
 const val KEY_YEAR: String = "year"
 const val KEY_YEAR_OF_WEEK_START: String = "year_of_week_start"
 const val KEY_YEAR_OF_MONTH_START: String = "year_of_month_start"
+const val KEY_YEAR_OF_YEAR_START: String = "year_of_year_start"
 const val KEY_THIS_DAY: String = "this_day"
 const val KEY_THIS_WEEK: String = "this_week"
 const val KEY_THIS_MONTH: String = "this_month"
 const val KEY_THIS_YEAR: String = "this_year"
 const val KEY_THIS_YEAR_OF_WEEK_START: String = "this_year_of_week_start"
 const val KEY_THIS_YEAR_OF_MONTH_START: String = "this_year_of_month_start"
+const val KEY_THIS_YEAR_OF_YEAR_START: String = "this_year_of_year_start"
 const val KEY_MAX_VALUE: String = "max_value"
 const val KEY_CURRENT_BALANCE: String = "current_balance"
 const val KEY_EQUIVALENT_CURRENT_BALANCE: String = "equivalent_current_balance"
@@ -145,8 +147,11 @@ const val KEY_MAPPED_TRANSACTIONS: String = "mapped_transactions"
 const val KEY_MAPPED_BUDGETS: String = "mapped_budgets"
 const val KEY_HAS_CLEARED: String = "has_cleared"
 const val KEY_IS_AGGREGATE: String = "is_aggregate"
-const val KEY_HAS_FUTURE: String =
-    "has_future" //has the accounts transactions stored for future dates
+
+/**
+ *  has the accounts transactions stored for future dates
+ */
+const val KEY_HAS_FUTURE: String = "has_future"
 const val KEY_SUM: String = "sum"
 const val KEY_SORT_KEY: String = "sort_key"
 const val KEY_EXCLUDE_FROM_TOTALS: String = "exclude_from_totals"
@@ -300,10 +305,11 @@ const val KEY_IS_PORTFOLIO: String = "is_portfolio"
 
 const val KEY_VALUES: String = "values"
 
-//used in group query for validating period End calculation
+// used in group query for validating period End calculation
 const val KEY_PERIOD_END: String = "periodEnd"
 
-//Status constants
+// Status constants
+
 /**
  * No special status
  */
@@ -335,12 +341,12 @@ const val STATUS_ARCHIVE: Int = 4
  */
 const val STATUS_ARCHIVED: Int = 5
 
-//Magic numbers
+// Magic numbers
 const val SPLIT_CATID: Long = 0L
 const val NULL_ROW_ID: Long = 0L
 const val NULL_CHANGE_INDICATOR: String = "__NULL__"
 
-//METHOD names
+// METHOD names
 const val METHOD_TYPE_SORT: String = "typeSort"
 
 // currency/commodity table

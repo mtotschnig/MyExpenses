@@ -745,6 +745,7 @@ abstract class BaseActivity :
                 PrefKey.DB_SAFE_MODE,
                 PrefKey.GROUP_MONTH_STARTS,
                 PrefKey.GROUP_WEEK_STARTS,
+                PrefKey.GROUP_YEAR_STARTS,
                 PrefKey.HOME_CURRENCY,
                 PrefKey.PROTECTION_ALLOW_SCREENSHOT,
                 PrefKey.PROTECTION_DEVICE_LOCK_SCREEN,

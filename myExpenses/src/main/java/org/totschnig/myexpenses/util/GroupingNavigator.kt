@@ -26,6 +26,7 @@ object GroupingNavigator {
             year = when (grouping) {
                 WEEK -> yearOfWeekStart
                 MONTH -> yearOfMonthStart
+                YEAR -> yearOfYearStart
                 else -> year
             },
             second = when (grouping) {

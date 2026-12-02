@@ -3,8 +3,11 @@ package org.totschnig.myexpenses.viewmodel.data
 import android.content.ContentResolver
 import android.database.Cursor
 import androidx.compose.runtime.Immutable
+import app.cash.copper.flow.observeQuery
 import java.time.LocalDate
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import org.totschnig.myexpenses.model.Grouping
 import org.totschnig.myexpenses.provider.DatabaseConstants
@@ -16,6 +19,7 @@ import org.totschnig.myexpenses.provider.KEY_THIS_WEEK
 import org.totschnig.myexpenses.provider.KEY_THIS_YEAR
 import org.totschnig.myexpenses.provider.KEY_THIS_YEAR_OF_MONTH_START
 import org.totschnig.myexpenses.provider.KEY_THIS_YEAR_OF_WEEK_START
+import org.totschnig.myexpenses.provider.KEY_THIS_YEAR_OF_YEAR_START
 import org.totschnig.myexpenses.provider.KEY_WEEK_START
 import org.totschnig.myexpenses.provider.TransactionProvider
 import org.totschnig.myexpenses.provider.getIntIfExistsOr0
@@ -29,29 +33,38 @@ data class DateInfo(
     val month: Int,
     val year: Int,
     val yearOfWeekStart: Int,
-    val yearOfMonthStart: Int
+    val yearOfMonthStart: Int,
+    val yearOfYearStart: Int = year
 ) {
     companion object {
-        val EMPTY = DateInfo(0, 0, 0, 0, 0, 0)
+        val EMPTY = DateInfo(0, 0, 0, 0, 0, 0, 0)
 
-        fun load(contentResolver: ContentResolver) =
+        fun projection() = arrayOf(
+            "${DatabaseConstants.thisYearOfWeekStart} AS $KEY_THIS_YEAR_OF_WEEK_START",
+            "${DatabaseConstants.thisYearOfMonthStart} AS $KEY_THIS_YEAR_OF_MONTH_START",
+            "${DatabaseConstants.thisYearOfYearStart} AS $KEY_THIS_YEAR_OF_YEAR_START",
+            "${DatabaseConstants.THIS_YEAR} AS $KEY_THIS_YEAR",
+            "${DatabaseConstants.thisMonth} AS $KEY_THIS_MONTH",
+            "${DatabaseConstants.thisWeek} AS $KEY_THIS_WEEK",
+            "${DatabaseConstants.THIS_DAY} AS $KEY_THIS_DAY"
+        )
+
+        fun load(contentResolver: ContentResolver): DateInfo =
             contentResolver.query(
                 TransactionProvider.DUAL_URI,
-                arrayOf(
-                    "${DatabaseConstants.thisYearOfWeekStart} AS $KEY_THIS_YEAR_OF_WEEK_START",
-                    "${DatabaseConstants.thisYearOfMonthStart} AS $KEY_THIS_YEAR_OF_MONTH_START",
-                    "${DatabaseConstants.THIS_YEAR} AS $KEY_THIS_YEAR",
-                    "${DatabaseConstants.thisMonth} AS $KEY_THIS_MONTH",
-                    "${DatabaseConstants.thisWeek} AS $KEY_THIS_WEEK",
-                    "${DatabaseConstants.THIS_DAY} AS $KEY_THIS_DAY"
-                ),
-                null,
+                projection(),
                 null,
                 null,
                 null
-            )!!.use {
-                it.moveToFirst()
-                fromCursor(it)
+            )?.use { cursor ->
+                if (cursor.moveToFirst()) fromCursor(cursor) else null
+            } ?: EMPTY
+
+        fun observe(contentResolver: ContentResolver): Flow<DateInfo> =
+            contentResolver.observeQuery(
+                uri = TransactionProvider.DUAL_URI
+            ).map {
+                load(contentResolver)
             }
 
         fun fromCursor(cursor: Cursor) = with(cursor) {
@@ -61,7 +74,8 @@ data class DateInfo(
                 getIntIfExistsOr0(KEY_THIS_MONTH),
                 getIntIfExistsOr0(KEY_THIS_YEAR),
                 getIntIfExistsOr0(KEY_THIS_YEAR_OF_WEEK_START),
-                getIntIfExistsOr0(KEY_THIS_YEAR_OF_MONTH_START)
+                getIntIfExistsOr0(KEY_THIS_YEAR_OF_MONTH_START),
+                getIntIfExistsOr0(KEY_THIS_YEAR_OF_YEAR_START)
             )
         }
     }
