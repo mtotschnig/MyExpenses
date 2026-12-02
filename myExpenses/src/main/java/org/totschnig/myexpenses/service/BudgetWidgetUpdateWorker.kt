@@ -133,9 +133,13 @@ class BudgetWidgetUpdateWorker(context: Context, workerParameters: WorkerParamet
                             val monthStart = prefHandler.monthStart
                             val monthsToAdd = if (now.dayOfMonth < monthStart) 0L else 1L
                             val targetDate = now.plusMonths(monthsToAdd)
-                            val day = monthStart.coerceAtMost(targetDate.lengthOfMonth())
+                            val periodStart = if (monthStart > targetDate.lengthOfMonth()) {
+                                targetDate.withDayOfMonth(1).plusMonths(1)
+                            } else {
+                                targetDate.withDayOfMonth(monthStart)
+                            }
                             ZonedDateTime.of(
-                                targetDate.withDayOfMonth(day),
+                                periodStart,
                                 LocalTime.MIDNIGHT,
                                 ZoneId.systemDefault()
                             )
