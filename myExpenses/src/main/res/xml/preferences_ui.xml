@@ -69,17 +69,6 @@
         android:title="@string/default_action"
         my:useSimpleSummaryProvider="true" />
 
-
-    <PreferenceCategory
-        android:key="category_account_list"
-        android:title="@string/pref_account_list_display_configuration_title">
-
-        <Preference
-            android:key="@string/pref_account_list_display_configuration_key"
-            android:title="@string/pref_account_list_display_configuration_title" />
-
-    </PreferenceCategory>
-
     <PreferenceCategory
         android:key="category_auto_fill"
         android:title="@string/autofill"

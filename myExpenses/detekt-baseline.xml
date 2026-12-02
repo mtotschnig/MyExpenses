@@ -213,7 +213,6 @@
     <ID>LongMethod:AccountList.kt:@Composable fun AccountListV2</ID>
     <ID>LongMethod:AccountList.kt:@Composable fun AccountSummaryV2</ID>
     <ID>LongMethod:AccountList.kt:@Composable fun PortfolioInventory</ID>
-    <ID>LongMethod:AccountListDisplayConfigurationDialogFragment.kt:AccountListDisplayConfigurationDialogFragment$@Composable override fun ColumnScope.MainContent</ID>
     <ID>LongMethod:AccountsScreen.kt:@Composable fun AccountsScreen</ID>
     <ID>LongMethod:Archive.kt:fun SupportSQLiteDatabase.archive: Long</ID>
     <ID>LongMethod:AutoBackupWorker.kt:AutoBackupWorker$override suspend fun doWork: Result</ID>
