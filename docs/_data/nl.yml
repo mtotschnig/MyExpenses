@@ -60,9 +60,9 @@ nl:
     split: Splits transactie in meerdere categorien
   contrib:
     feature:
-      distribution: '<b> Cirkeldiagram</b>: Visualiseer de statistische verdeling
-        van transacties per categorie over verschillende perioden (jaren, maanden,
-        weken, dagen)'
+      distribution: '<b>Cirkeldiagram</b>: Visualiseer de statistische verdeling van
+        transacties per categorie over verschillende perioden (jaren, maanden, weken,
+        dagen)'
       accounts_unlimited: Ontgrendel de mogelijkheid om meer dan vijf rekeningen
         aan te maken
       split_transaction: '<b>Gesplitste transactie</b>: Een enkele transactie kan
@@ -80,10 +80,9 @@ nl:
       email_support: <b>Ondersteuning via e-mail</b> met gegarandeerde reactie 
         binnen 2 werkdagen
       roadmap_voting: Stemrecht op <b>ontwikkelingsroutekaart</b>
-      history_chart: <b> Historie grafiek</b> (Cashflow)
-      budgeting: '<b> Budgettering</b>: Vergelijk je uitgaven met limieten die je
-        per categorie instelt op dagelijkse, wekelijkse, maandelijkse of jaarlijkse
-        basis.'
+      history_chart: <b>Historie grafiek</b> (Cashflow)
+      budgeting: '<b>Budgettering</b>: Vergelijk je uitgaven met limieten die je per
+        categorie instelt op dagelijkse, wekelijkse, maandelijkse of jaarlijkse basis.'
       scan_receipt: '<b>Bonnen scannen</b>: Haal automatisch bedrag, datum en begunstigde
         op'
       webui: <b>Webgebruikersinterface</b>
@@ -105,9 +104,9 @@ nl:
       <b>vergrendelscherm</b>
     plans: Onbeperkt aantal <b>sjablonen</b> en maximaal drie abonnementen voor 
       <b>terugkerende</b> transacties
-    light_theme: <b> Thema </b> (donker en licht) en <b> lettergrootte </b> 
-      kunnen worden aangepast
-    reconciliation: '<b> Reconciliatie</b>: vergelijk eenvoudig de transactiestatus
+    light_theme: <b>Thema</b> (donker en licht) en <b>lettergrootte</b> kunnen 
+      worden aangepast
+    reconciliation: '<b>Reconciliatie</b>: Vergelijk eenvoudig de transactiestatus
       met je bankafschriften'
     homescreen: Startscherm <b>widget</b> en <b>snelkoppelingen</b> voor snelle 
       gegevensinvoer
