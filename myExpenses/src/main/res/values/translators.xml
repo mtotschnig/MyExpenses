@@ -155,6 +155,10 @@
         <item>이정희</item>
     </string-array>
 
+    <string-array name="translators_mk">
+        <item>stojkovskistefan</item>
+    </string-array>
+
     <string-array name="translators_ms">
         <item>Abuyop</item>
         <item>Azizah</item>
