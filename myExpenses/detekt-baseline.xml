@@ -835,12 +835,7 @@
     <ID>MaxLineLength:FullAccount.kt:FullAccount.Companion$// in V2 this is only called for real accounts, in V1 we need to set isSingleCurrency to false for home aggregate</ID>
     <ID>MaxLineLength:GroupQueryBreakdownTest.kt:GroupQueryBreakdownTest$// date(date, 'unixepoch', 'localtime', '-${monthDelta} day', 'start of month', '+1 month', '-1 day', '+${monthDelta} day')</ID>
     <ID>MaxLineLength:GroupedSpinnerAdapter.kt:GroupedSpinnerAdapter$fun getFirstSelectable: IndexedValue&lt;SpinnerItem&gt;?</ID>
-    <ID>MaxLineLength:HistoryChart.kt:HistoryChart$Grouping.MONTH -&gt; DatabaseConstants.yearOfMonthStart + " = " + x / MONTH_GROUPING_YEAR_X + " AND " + DatabaseConstants.month + " = " + x % MONTH_GROUPING_YEAR_X</ID>
-    <ID>MaxLineLength:HistoryChart.kt:HistoryChart$val accountId = if (columnIndexAccountId &gt; -1) cursor.getLong(columnIndexAccountId) else accountInfo.accountId</ID>
-    <ID>MaxLineLength:HistoryChart.kt:HistoryChart$viewModel.accountInfo(requireActivity().intent.extras!!)</ID>
-    <ID>MaxLineLength:HistoryChart.kt:HistoryChart.&lt;no name provided&gt;$accountId = if (accountInfo.accountId == 0L &amp;&amp; accountInfo.accountGrouping == AccountGrouping.NONE) HOME_AGGREGATE_ID else accountInfo.accountId</ID>
-    <ID>MaxLineLength:HistoryChart.kt:HistoryChart.Companion$//for the x axis we need an Integer for proper rendering, for printing the week range, we add the offset from monday</ID>
-    <ID>MaxLineLength:HistoryChart.kt:HistoryChart.Companion$if (DatabaseConstants.weekStartsOn == Calendar.SUNDAY) 6 else DatabaseConstants.weekStartsOn - Calendar.MONDAY</ID>
+    <ID>MaxLineLength:HistoryChart.kt:HistoryChart.Companion$// for the x axis we need an Integer for proper rendering, for printing the week range, we add the offset from monday</ID>
     <ID>MaxLineLength:HistoryViewModel.kt:HistoryViewModel$accountId == 0L &amp;&amp; extras.containsKey(KEY_ACCOUNT_GROUPING) &amp;&amp; extras.getString(KEY_ACCOUNT_GROUPING) != AccountGrouping.CURRENCY.name</ID>
     <ID>MaxLineLength:IDiscoveryHelper.kt:IDiscoveryHelper.NO_OP$override fun discover</ID>
     <ID>MaxLineLength:IconCategory.kt:IconCategory$Buildings : IconCategory</ID>
@@ -1249,7 +1244,6 @@
     <ID>NewLineAtEndOfFile:HelpDialogHelperTest.kt:org.totschnig.myexpenses.util.HelpDialogHelperTest.kt</ID>
     <ID>NewLineAtEndOfFile:HistoryAccountInfo.kt:org.totschnig.myexpenses.viewmodel.data.HistoryAccountInfo.kt</ID>
     <ID>NewLineAtEndOfFile:HistoryActivity.kt:org.totschnig.myexpenses.activity.HistoryActivity.kt</ID>
-    <ID>NewLineAtEndOfFile:HistoryChart.kt:org.totschnig.myexpenses.fragment.HistoryChart.kt</ID>
     <ID>NewLineAtEndOfFile:HistoryViewModel.kt:org.totschnig.myexpenses.viewmodel.HistoryViewModel.kt</ID>
     <ID>NewLineAtEndOfFile:IAccount.kt:org.totschnig.myexpenses.model2.IAccount.kt</ID>
     <ID>NewLineAtEndOfFile:IDiscoveryHelper.kt:org.totschnig.myexpenses.ui.IDiscoveryHelper.kt</ID>
