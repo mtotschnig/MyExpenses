@@ -6,8 +6,11 @@ import java.time.MonthDay
 import java.time.format.FormatStyle
 import java.util.Locale
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
 import org.totschnig.myexpenses.preference.PrefHandler
 
+@RunWith(RobolectricTestRunner::class)
 class GroupingTest {
 
     @Test
@@ -43,15 +46,37 @@ class GroupingTest {
     }
 
     @Test
-    fun getDisplayTitleForYearCustom() {
+    fun getDisplayTitleForYearFirstOfMonthShort() {
         val title = Grouping.getDisplayTitleForYear(
             2024,
             FormatStyle.SHORT,
             Locale.US,
             MonthDay.of(4, 1)
         )
-        assertThat(title).contains("4/1/24")
-        assertThat(title).contains("3/31/25")
+        assertThat(title).isEqualTo("(Apr 2024 - Mar 2025)")
+    }
+
+    @Test
+    fun getDisplayTitleForYearFirstOfMonthLong() {
+        val title = Grouping.getDisplayTitleForYear(
+            2024,
+            FormatStyle.LONG,
+            Locale.US,
+            MonthDay.of(4, 1)
+        )
+        assertThat(title).isEqualTo("(April 2024 - March 2025)")
+    }
+
+    @Test
+    fun getDisplayTitleForYearMidMonth() {
+        val title = Grouping.getDisplayTitleForYear(
+            2024,
+            FormatStyle.SHORT,
+            Locale.US,
+            MonthDay.of(3, 15)
+        )
+        assertThat(title).contains("3/15/24")
+        assertThat(title).contains("3/14/25")
     }
 
     @Test

@@ -37,6 +37,12 @@ import com.github.mikephil.charting.formatter.IValueFormatter
 import com.github.mikephil.charting.highlight.Highlight
 import com.github.mikephil.charting.listener.OnChartValueSelectedListener
 import com.github.mikephil.charting.utils.ViewPortHandler
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
+import java.time.temporal.JulianFields
+import java.util.Calendar
+import javax.inject.Inject
 import kotlinx.coroutines.launch
 import org.totschnig.myexpenses.MyApplication
 import org.totschnig.myexpenses.R
@@ -76,13 +82,6 @@ import org.totschnig.myexpenses.viewmodel.HistoryViewModel
 import org.totschnig.myexpenses.viewmodel.TransactionListViewModel
 import org.totschnig.myexpenses.viewmodel.data.HistoryAccountInfo
 import timber.log.Timber
-import java.time.LocalDateTime
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
-import java.time.temporal.JulianFields
-import java.util.Calendar
-import java.util.Locale
-import javax.inject.Inject
 
 class HistoryChart : Fragment(), LoaderManager.LoaderCallbacks<Cursor> {
     private var _binding: HistoryChartBinding? = null
@@ -158,34 +157,35 @@ class HistoryChart : Fragment(), LoaderManager.LoaderCallbacks<Cursor> {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?,
+        savedInstanceState: Bundle?
     ): View {
         lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.accountInfo(requireActivity().intent.extras!!).collect { (account, grouping, openingBalances) ->
-                    Timber.d("openingBalances: $openingBalances")
-                    val currency = currencyContext[account.currency]
-                    accountInfo = HistoryAccountInfo(
-                        accountId = account.id,
-                        label = account.label(requireActivity(), currencyContext),
-                        currencyUnit = currency,
-                        color = account.color,
-                        openingBalance = Money(currency, account.openingBalance),
-                        grouping = grouping,
-                        typeId = account.typeId,
-                        flagId = account.flagId,
-                        accountGrouping = account.accountGrouping
-                    )
-                    this@HistoryChart.openingBalances = openingBalances
-                    (requireActivity() as ProtectedFragmentActivity).supportActionBar?.title =
-                        accountInfo.label
-                    showBalance = prefHandler.getBoolean(
-                        PrefKey.HISTORY_SHOW_BALANCE,
-                        showBalance
-                    )
-                    requireActivity().invalidateOptionsMenu()
-                    reset()
-                }
+                viewModel.accountInfo(requireActivity().intent.extras!!)
+                    .collect { (account, grouping, openingBalances) ->
+                        Timber.d("openingBalances: $openingBalances")
+                        val currency = currencyContext[account.currency]
+                        accountInfo = HistoryAccountInfo(
+                            accountId = account.id,
+                            label = account.label(requireActivity(), currencyContext),
+                            currencyUnit = currency,
+                            color = account.color,
+                            openingBalance = Money(currency, account.openingBalance),
+                            grouping = grouping,
+                            typeId = account.typeId,
+                            flagId = account.flagId,
+                            accountGrouping = account.accountGrouping
+                        )
+                        this@HistoryChart.openingBalances = openingBalances
+                        (requireActivity() as ProtectedFragmentActivity).supportActionBar?.title =
+                            accountInfo.label
+                        showBalance = prefHandler.getBoolean(
+                            PrefKey.HISTORY_SHOW_BALANCE,
+                            showBalance
+                        )
+                        requireActivity().invalidateOptionsMenu()
+                        reset()
+                    }
             }
         }
         IntentCompat.getParcelableExtra(requireActivity().intent, KEY_FILTER, Criterion::class.java)
@@ -216,7 +216,13 @@ class HistoryChart : Fragment(), LoaderManager.LoaderCallbacks<Cursor> {
                     if (h.stackIndex > -1) {
                         TransactionListComposeDialogFragment.newInstance(
                             TransactionListViewModel.LoadingInfo(
-                                accountId = if (accountInfo.accountId == 0L && accountInfo.accountGrouping == AccountGrouping.NONE) HOME_AGGREGATE_ID else accountInfo.accountId,
+                                accountId = if (accountInfo.accountId == 0L &&
+                                    accountInfo.accountGrouping == AccountGrouping.NONE
+                                ) {
+                                    HOME_AGGREGATE_ID
+                                } else {
+                                    accountInfo.accountId
+                                },
                                 currency = accountInfo.currencyUnit,
                                 accountType = accountInfo.typeId,
                                 accountFlag = accountInfo.flagId,
@@ -225,9 +231,10 @@ class HistoryChart : Fragment(), LoaderManager.LoaderCallbacks<Cursor> {
                                     buildGroupingClause(e.x.toInt()),
                                     filter?.getSelectionForParts()
                                 ).joinToString(" AND "),
-                                groupingArgs = filter?.getSelectionArgs(true)?.toList() ?: emptyList(),
+                                groupingArgs = filter?.getSelectionArgs(true)?.toList()
+                                    ?: emptyList(),
                                 label = formatXValue(e.x),
-                                type = h.stackIndex == 1,//expense is first entry, income second
+                                type = h.stackIndex == 1, // expense is first entry, income second
                                 withTransfers = includeTransfers
                             )
                         ).show(parentFragmentManager, "List")
@@ -263,19 +270,35 @@ class HistoryChart : Fragment(), LoaderManager.LoaderCallbacks<Cursor> {
             prefHandler.monthStart
         )
 
-        Grouping.YEAR -> String.format(Locale.ROOT, "%d", value.toInt())
+        Grouping.YEAR -> Grouping.getDisplayTitleForYear(
+            value.toInt(),
+            FormatStyle.SHORT,
+            requireActivity().getLocale(),
+            prefHandler.yearStart
+        )
+
         else -> ""
     }
 
-    private fun julianDayFromWeekNumber(value: Float): Long {
-        return (value * 7).toLong() + JULIAN_DAY_WEEK_OFFSET
-    }
+    private fun julianDayFromWeekNumber(value: Float): Long =
+        (value * 7).toLong() + JULIAN_DAY_WEEK_OFFSET
 
     private fun buildGroupingClause(x: Int): String? = when (grouping) {
         Grouping.DAY -> DatabaseConstants.DAY_START_JULIAN + " = " + x
-        Grouping.WEEK -> DatabaseConstants.weekStartJulian + " = " + julianDayFromWeekNumber(x.toFloat())
-        Grouping.MONTH -> DatabaseConstants.yearOfMonthStart + " = " + x / MONTH_GROUPING_YEAR_X + " AND " + DatabaseConstants.month + " = " + x % MONTH_GROUPING_YEAR_X
+
+        Grouping.WEEK ->
+            DatabaseConstants.weekStartJulian + " = " +
+                julianDayFromWeekNumber(x.toFloat())
+
+        Grouping.MONTH ->
+            DatabaseConstants.yearOfMonthStart + " = " + x / MONTH_GROUPING_YEAR_X +
+                " AND " +
+                DatabaseConstants.month +
+                " = " +
+                x % MONTH_GROUPING_YEAR_X
+
         Grouping.YEAR -> DatabaseConstants.yearOfYearStart + " = " + x
+
         else -> null
     }
 
@@ -347,29 +370,41 @@ class HistoryChart : Fragment(), LoaderManager.LoaderCallbacks<Cursor> {
         if (id == GROUPING_CURSOR) {
             val (builder, selection, selectionArgs) = accountInfo.groupingQuery(filter)
             if (shouldUseGroupStart()) {
-                builder.appendBooleanQueryParameter(TransactionProvider.QUERY_PARAMETER_WITH_JULIAN_START)
+                builder.appendBooleanQueryParameter(
+                    TransactionProvider.QUERY_PARAMETER_WITH_JULIAN_START
+                )
             }
             if (includeTransfers) {
-                builder.appendBooleanQueryParameter(TransactionProvider.QUERY_PARAMETER_INCLUDE_TRANSFERS)
+                builder.appendBooleanQueryParameter(
+                    TransactionProvider.QUERY_PARAMETER_INCLUDE_TRANSFERS
+                )
             }
             if (
-                accountInfo.isHomeAggregate || //v1
-                accountInfo.accountId == 0L && accountInfo.accountGrouping != AccountGrouping.CURRENCY //v2
-                ) {
-                builder.appendBooleanQueryParameter(TransactionProvider.QUERY_PARAMETER_BREAKDOWN_BY_ACCOUNT)
+                accountInfo.isHomeAggregate ||
+                // v1
+                (
+                    (accountInfo.accountId == 0L) &&
+                        (accountInfo.accountGrouping != AccountGrouping.CURRENCY)
+                    ) // v2
+            ) {
+                builder.appendBooleanQueryParameter(
+                    TransactionProvider.QUERY_PARAMETER_BREAKDOWN_BY_ACCOUNT
+                )
             }
             return CursorLoader(
                 requireActivity(),
                 builder.build(),
-                null, selection, selectionArgs, null
+                null,
+                selection,
+                selectionArgs,
+                null
             )
         }
         throw IllegalArgumentException()
     }
 
-    private fun shouldUseGroupStart(): Boolean {
-        return grouping == Grouping.WEEK || grouping == Grouping.DAY
-    }
+    private fun shouldUseGroupStart(): Boolean =
+        grouping == Grouping.WEEK || grouping == Grouping.DAY
 
     private fun calculateX(year: Int, second: Int, groupStart: Int): Int = when (grouping) {
         Grouping.DAY -> groupStart
@@ -397,7 +432,8 @@ class HistoryChart : Fragment(), LoaderManager.LoaderCallbacks<Cursor> {
             val lineEntries = ArrayList<Entry>()
             val xAxis = binding.historyChart.xAxis
 
-            val accountBalances = openingBalances.mapValues { it.value.openingBalance }.toMutableMap()
+            val accountBalances =
+                openingBalances.mapValues { it.value.openingBalance }.toMutableMap()
             val latestCurrencyMarketRates = mutableMapOf<String, Double>()
 
             var currentX = -1f
@@ -409,10 +445,11 @@ class HistoryChart : Fragment(), LoaderManager.LoaderCallbacks<Cursor> {
                 var totalEquivalent = 0.0
                 openingBalances.forEach { (id, info) ->
                     val balance = accountBalances[id] ?: 0L
-                    val rate = if (info.dynamic)
+                    val rate = if (info.dynamic) {
                         latestCurrencyMarketRates[info.currency] ?: info.openingRate
-                    else
+                    } else {
                         info.openingRate
+                    }
                     Timber.d("Adding to totalEquivalent, $id, $balance ($rate)")
                     totalEquivalent += balance * rate
                 }
@@ -422,7 +459,12 @@ class HistoryChart : Fragment(), LoaderManager.LoaderCallbacks<Cursor> {
             fun addEntries(x: Float) {
                 if (x == -1f) return
 
-                barEntries.add(BarEntry(x, floatArrayOf(currentSumExpense.toFloat(), currentSumIncome.toFloat())))
+                barEntries.add(
+                    BarEntry(
+                        x,
+                        floatArrayOf(currentSumExpense.toFloat(), currentSumIncome.toFloat())
+                    )
+                )
 
                 if (showBalance) {
                     plotBalance(x)
@@ -454,14 +496,28 @@ class HistoryChart : Fragment(), LoaderManager.LoaderCallbacks<Cursor> {
                 val sumIncome = cursor.getLong(columnIndexGroupSumIncome)
                 val sumExpense = cursor.getLong(columnIndexGroupSumExpense)
                 val sumTransfer =
-                    if (columnIndexGroupSumTransfer > -1) cursor.getLong(columnIndexGroupSumTransfer) else 0
+                    if (columnIndexGroupSumTransfer >
+                        -1
+                    ) {
+                        cursor.getLong(columnIndexGroupSumTransfer)
+                    } else {
+                        0
+                    }
 
                 currentSumIncome += sumIncome
                 currentSumExpense += sumExpense
 
-                val accountId = if (columnIndexAccountId > -1) cursor.getLong(columnIndexAccountId) else accountInfo.accountId
+                val accountId =
+                    if (columnIndexAccountId >
+                        -1
+                    ) {
+                        cursor.getLong(columnIndexAccountId)
+                    } else {
+                        accountInfo.accountId
+                    }
                 val deltaEquivalent = sumIncome + sumExpense + sumTransfer
-                val deltaOriginal = if (columnIndexSum > -1) cursor.getLong(columnIndexSum) else deltaEquivalent
+                val deltaOriginal =
+                    if (columnIndexSum > -1) cursor.getLong(columnIndexSum) else deltaEquivalent
 
                 accountBalances[accountId] = (accountBalances[accountId] ?: 0L) + deltaOriginal
 
@@ -545,9 +601,15 @@ class HistoryChart : Fragment(), LoaderManager.LoaderCallbacks<Cursor> {
         private const val GROUPING_CURSOR = 1
         private const val MONTH_GROUPING_YEAR_X = 12
 
-        //julian day 0 is monday -> Only if week starts with monday it divides without remainder by 7
-        //for the x axis we need an Integer for proper rendering, for printing the week range, we add the offset from monday
+        // julian day 0 is monday -> Only if week starts with monday it divides without remainder by 7
+        // for the x axis we need an Integer for proper rendering, for printing the week range, we add the offset from monday
         private val JULIAN_DAY_WEEK_OFFSET =
-            if (DatabaseConstants.weekStartsOn == Calendar.SUNDAY) 6 else DatabaseConstants.weekStartsOn - Calendar.MONDAY
+            if (DatabaseConstants.weekStartsOn ==
+                Calendar.SUNDAY
+            ) {
+                6
+            } else {
+                DatabaseConstants.weekStartsOn - Calendar.MONDAY
+            }
     }
 }

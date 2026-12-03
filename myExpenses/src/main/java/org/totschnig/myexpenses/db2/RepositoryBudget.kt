@@ -6,6 +6,7 @@ import android.content.ContentValues
 import android.net.Uri
 import androidx.annotation.VisibleForTesting
 import java.time.LocalDate
+import java.time.format.FormatStyle
 import java.time.temporal.ChronoUnit
 import kotlinx.coroutines.flow.first
 import org.totschnig.myexpenses.model.CrStatus
@@ -209,12 +210,13 @@ suspend fun Repository.loadBudgetProgress(budgetId: Long, period: Pair<Int, Int>
                     }
                 },
                 description = grouping.getDisplayTitle(
-                    context,
-                    info.year,
-                    info.second,
-                    dateInfo,
-                    weekStart,
-                    true
+                    ctx = context,
+                    groupYear = info.year,
+                    groupSecond = info.second,
+                    dateInfo = dateInfo,
+                    weekStart = weekStart,
+                    weekRangeOnly = true,
+                    style = FormatStyle.SHORT
                 )
             )
         }

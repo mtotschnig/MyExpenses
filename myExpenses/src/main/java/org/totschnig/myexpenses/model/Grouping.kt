@@ -63,7 +63,8 @@ enum class Grouping(@param:StringRes val label: Int) {
         dateInfo: DateInfo,
         weekStart: LocalDate?,
         weekRangeOnly: Boolean = false,
-        relativeDay: Boolean = true
+        relativeDay: Boolean = true,
+        style: FormatStyle = FormatStyle.LONG
     ): String {
         val locale = ctx.resources.configuration.locale
         return try {
@@ -92,7 +93,7 @@ enum class Grouping(@param:StringRes val label: Int) {
                     getDisplayTitleForMonth(
                         groupYear,
                         groupSecond,
-                        FormatStyle.LONG,
+                        style,
                         locale,
                         ctx.injector.prefHandler().monthStart
                     )
@@ -101,7 +102,7 @@ enum class Grouping(@param:StringRes val label: Int) {
                 YEAR -> {
                     getDisplayTitleForYear(
                         groupYear,
-                        FormatStyle.LONG,
+                        style,
                         locale,
                         ctx.injector.prefHandler().yearStart
                     )
@@ -228,7 +229,8 @@ enum class Grouping(@param:StringRes val label: Int) {
             userPreferredLocale: Locale,
             monthStarts: Int
         ): String = if (monthStarts == 1) {
-            val pattern = getBestDateTimePattern(userPreferredLocale, "yMMMM")
+            val skeleton = if (style == FormatStyle.SHORT) "yMMM" else "yMMMM"
+            val pattern = getBestDateTimePattern(userPreferredLocale, skeleton)
             DateTimeFormatter.ofPattern(pattern)
                 .withLocale(userPreferredLocale)
                 .format(YearMonth.of(groupYear, groupSecond + 1))
@@ -244,13 +246,26 @@ enum class Grouping(@param:StringRes val label: Int) {
             style: FormatStyle,
             userPreferredLocale: Locale,
             yearStart: MonthDay
-        ): String = if (yearStart == MonthDay.of(1, 1)) {
-            groupYear.toString()
-        } else {
-            val dateFormat =
-                DateTimeFormatter.ofLocalizedDate(style).withLocale(userPreferredLocale)
-            val range = getYearRange(groupYear, yearStart)
-            "(${dateFormat.format(range.first)} - ${dateFormat.format(range.second)})"
+        ): String = when {
+            yearStart == MonthDay.of(1, 1) -> groupYear.toString()
+
+            yearStart.dayOfMonth == 1 -> {
+                val range = getYearRange(groupYear, yearStart)
+                val skeleton = if (style == FormatStyle.SHORT) "yMMM" else "yMMMM"
+                val pattern = getBestDateTimePattern(userPreferredLocale, skeleton)
+                val monthYearFormatter =
+                    DateTimeFormatter.ofPattern(pattern).withLocale(userPreferredLocale)
+                val startFormatted = monthYearFormatter.format(YearMonth.from(range.first))
+                val endFormatted = monthYearFormatter.format(YearMonth.from(range.second))
+                "($startFormatted - $endFormatted)"
+            }
+
+            else -> {
+                val dateFormat =
+                    DateTimeFormatter.ofLocalizedDate(style).withLocale(userPreferredLocale)
+                val range = getYearRange(groupYear, yearStart)
+                "(${dateFormat.format(range.first)} - ${dateFormat.format(range.second)})"
+            }
         }
 
         @JvmField
