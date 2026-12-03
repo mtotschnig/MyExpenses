@@ -70,3 +70,18 @@
 -dontwarn jdk.jfr.Name
 -dontwarn javax.naming.ldap.LdapName
 -dontwarn javax.naming.ldap.Rdn
+
+-dontwarn java.lang.Module
+-dontwarn java.lang.ProcessHandle
+-dontwarn java.lang.foreign.AddressLayout
+-dontwarn java.lang.foreign.Arena
+-dontwarn java.lang.foreign.FunctionDescriptor
+-dontwarn java.lang.foreign.Linker$Option
+-dontwarn java.lang.foreign.Linker
+-dontwarn java.lang.foreign.MemoryLayout
+-dontwarn java.lang.foreign.MemorySegment
+-dontwarn java.lang.foreign.SymbolLookup
+-dontwarn java.lang.foreign.ValueLayout$OfLong
+-dontwarn java.lang.foreign.ValueLayout
+-dontwarn jdk.jfr.FlightRecorderListener
+-dontwarn jdk.jfr.Registered
