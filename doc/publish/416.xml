@@ -1,0 +1,452 @@
+<root>
+    <en-US>
+        New: Custom Start of Year
+
+        Your financial year doesn't have to start on January 1. Choose any start date in Settings (User interface -> Grouping periods) to match your tax, fiscal, or personal calendar.
+
+        Your custom start date automatically applies to:
+        • Yearly grouping of transactions
+        • Yearly budgets
+    </en-US>
+    <ar>
+        جديد: بداية مخصصة للسنة
+
+        لا يجب أن تبدأ سنتك المالية في 1 يناير. اختر أي تاريخ بدء في الإعدادات (واجهة المستخدم -> فترات التجميع) ليتناسب مع التقويم الضريبي أو المالي أو الشخصي.
+
+        ينطبق تاريخ البدء المخصص تلقائيًا على:
+        • التجميع السنوي للمعاملات
+        • الميزانيات السنوية
+    </ar>
+    <be>
+        Новае: Налада пачатку года
+
+        Ваш фінансавы год неабавязкова павінен пачынацца 1 студзеня. Выберыце любую дату пачатку ў Наладах (Інтэрфейс -> Групоўка перыядаў) у адпаведнасці з вашым падатковым, фінансавым або асабістым календаром.
+
+        Ваша дата пачатку аўтаматычна ўжываецца да:
+        • Штогадовай групоўкі транзакцый
+        • Штогадовых бюджэтаў
+    </be>
+    <bg>
+        Ново: Персонализирано начало на годината
+
+        Финансовата ви година не е задължително да започва на 1 януари. Изберете начална дата в Настройки (Потребителски интерфейс -> Периоди за групиране), за да съответства на вашия данъчен, финансов или личен календар.
+
+        Вашата начална дата се прилага автоматично за:
+        • Годишно групиране на трансакции
+        • Годишни бюджети
+    </bg>
+    <bn-BD>
+        নতুন: বছরের কাস্টম শুরু
+
+        আপনার অর্থবছর ১ জানুয়ারি শুরু হওয়ার প্রয়োজন নেই। আপনার কর, অর্থ বা ব্যক্তিগত ক্যালেন্ডারের সাথে মেলাতে সেটআপে (ইউজার ইন্টারফেস -> গ্রুপর্ড সময়কাল) যেকোনো শুরুর তারিখ বেছে নিন।
+
+        আপনার কাস্টম শুরুর তারিখ স্বয়ংক্রিয়ভাবে প্রযোজ্য:
+        • লেনদেনের বার্ষিক গ্রুপিং
+        • বার্ষিক বাজেট
+    </bn-BD>
+    <ca>
+        Nou: Inici d'any personalitzat
+
+        El vostre any financer no ha de començar necessàriament el 1 de gener. Trieu qualsevol data d'inici a Paràmetres (Interfície d'usuari -> Períodes d'agrupació) per adaptar-vos al vostre calendari fiscal o personal.
+
+        La data d'inici personalitzada s'aplica automàticament a:
+        • Agrupació anual de transaccions
+        • Pressupostos anuals
+    </ca>
+    <cs-CZ>
+        Novinka: Vlastní začátek roku
+
+        Váš finanční rok nemusí začínat 1. ledna. Vyberte si libovolné datum začátku v Nastavení (Uživatelské rozhraní -> Období pro seskupování) podle vašeho daňového, fiskálního nebo osobního kalendáře.
+
+        Vaše vlastní datum začátku se automaticky použije pro:
+        • Roční seskupování transakcí
+        • Roční rozpočty
+    </cs-CZ>
+    <da-DK>
+        Nyhed: Tilpasset start på året
+
+        Dit regnskabsår behøver ikke at starte den 1. januar. Vælg en vilkårlig startdato i Indstillinger (Brugergrænseflade -> Grupperingsperioder), så det passer til din skatte- eller personlige kalender.
+
+        Din tilpassede startdato anvendes automatisk på:
+        • Årlig gruppering af transaktioner
+        • Årlige budgetter
+    </da-DK>
+    <de-DE>
+        Neu: Benutzerdefinierter Jahresbeginn
+
+        Ihr Geschäftsjahr muss nicht am 1. Januar beginnen. Wählen Sie ein beliebiges Startdatum in den Einstellungen (Benutzeroberfläche -> Zeiträume für Gruppierungen), um es an Ihren Steuer-, Finanz- oder persönlichen Kalender anzupassen.
+
+        Ihr benutzerdefiniertes Startdatum gilt automatisch für:
+        • Jährliche Gruppierung von Buchungen
+        • Jährliche Budgets
+    </de-DE>
+    <el-GR>
+        Νέο: Προσαρμοσμένη έναρξη έτους
+
+        Το οικονομικό σας έτος δεν χρειάζεται να ξεκινά την 1η Ιανουαρίου. Επιλέξτε οποιαδήποτε ημερομηνία έναρξης στις Ρυθμίσεις (Διεπαφή χρήστη -> Περίοδοι ομαδοποίησης) σύμφωνα με το φορολογικό ή προσωπικό σας ημερολόγιο.
+
+        Η προσαρμοσμένη ημερομηνία έναρξης εφαρμόζεται αυτόματα σε:
+        • Ετήσια ομαδοποίηση συναλλαγών
+        • Ετήσιους προϋπολογισμούς
+    </el-GR>
+    <en-AU>
+        New: Custom Start of Year
+
+        Your financial year doesn't have to start on January 1. Choose any start date in Settings (User interface -> Grouping periods) to match your tax, fiscal, or personal calendar.
+
+        Your custom start date automatically applies to:
+        • Yearly grouping of transactions
+        • Yearly budgets
+    </en-AU>
+    <en-CA>
+        New: Custom Start of Year
+
+        Your financial year doesn't have to start on January 1. Choose any start date in Settings (User interface -> Grouping periods) to match your tax, fiscal, or personal calendar.
+
+        Your custom start date automatically applies to:
+        • Yearly grouping of transactions
+        • Yearly budgets
+    </en-CA>
+    <en-GB>
+        New: Custom Start of Year
+
+        Your financial year doesn't have to start on January 1. Choose any start date in Settings (User interface -> Grouping periods) to match your tax, fiscal, or personal calendar.
+
+        Your custom start date automatically applies to:
+        • Yearly grouping of transactions
+        • Yearly budgets
+    </en-GB>
+    <en-IN>
+        New: Custom Start of Year
+
+        Your financial year doesn't have to start on January 1. Choose any start date in Settings (User interface -> Grouping periods) to match your tax, fiscal, or personal calendar.
+
+        Your custom start date automatically applies to:
+        • Yearly grouping of transactions
+        • Yearly budgets
+    </en-IN>
+    <en-SG>
+        New: Custom Start of Year
+
+        Your financial year doesn't have to start on January 1. Choose any start date in Settings (User interface -> Grouping periods) to match your tax, fiscal, or personal calendar.
+
+        Your custom start date automatically applies to:
+        • Yearly grouping of transactions
+        • Yearly budgets
+    </en-SG>
+    <en-ZA>
+        New: Custom Start of Year
+
+        Your financial year doesn't have to start on January 1. Choose any start date in Settings (User interface -> Grouping periods) to match your tax, fiscal, or personal calendar.
+
+        Your custom start date automatically applies to:
+        • Yearly grouping of transactions
+        • Yearly budgets
+    </en-ZA>
+    <es-419>
+        Nuevo: Inicio de año personalizado
+
+        Tu año financiero no tiene por qué empezar el 1 de enero. Elige cualquier fecha de inicio en Ajustes (Interfaz de usuario -> Períodos de agrupación) para adaptarlo a tu calendario fiscal o personal.
+
+        Tu fecha de inicio personalizada se aplica automáticamente a:
+        • Agrupación anual de transacciones
+        • Presupuestos anuales
+    </es-419>
+    <es-ES>
+        Nuevo: Inicio de año personalizado
+
+        Tu año financiero no tiene por qué empezar el 1 de enero. Elige cualquier fecha de inicio en Ajustes (Interfaz de usuario -> Períodos de agrupación) para adaptarlo a tu calendario fiscal o personal.
+
+        Tu fecha de inicio personalizada se aplica automáticamente a:
+        • Agrupación anual de transacciones
+        • Presupuestos anuales
+    </es-ES>
+    <es-US>
+        Nuevo: Inicio de año personalizado
+
+        Tu año financiero no tiene por qué empezar el 1 de enero. Elige cualquier fecha de inicio en Ajustes (Interfaz de usuario -> Períodos de agrupación) para adaptarlo a tu calendario fiscal o personal.
+
+        Tu fecha de inicio personalizada se aplica automáticamente a:
+        • Agrupación anual de transacciones
+        • Presupuestos anuales
+    </es-US>
+    <eu-ES>
+        Berria: Urtearen hasiera pertsonalizatua
+
+        Zure urte finantzarioak ez du zertan urtarrilaren 1ean hasi behar. Hautatu edozein hasiera-data Ezarpenetan (Erabiltzaile interfazea -> Taldekatze tarteak) zure zerga- edo pertsonal-egutegira egokitzeko.
+
+        Zure hasiera-data pertsonalizatua automatikoki aplikatzen zaie:
+        • Transakzioen urteko taldekatzeari
+        • Urteko aurrekontuei
+    </eu-ES>
+    <fr-CA>
+        Nouveau : Début d'année personnalisé
+
+        Votre année financière n'a pas besoin de commencer le 1er janvier. Choisissez n'importe quelle date de début dans les Paramètres (Interface utilisateur -> Périodes de regroupement) pour correspondre à votre calendrier fiscal ou personnel.
+
+        Votre date de début personnalisée s'applique automatiquement à :
+        • Le regroupement annuel des transactions
+        • Les budgets annuels
+    </fr-CA>
+    <fr-FR>
+        Nouveau : Début d'année personnalisé
+
+        Votre année financière n'a pas besoin de commencer le 1er janvier. Choisissez n'importe quelle date de début dans les Paramètres (Interface utilisateur -> Périodes de regroupement) pour correspondre à votre calendrier fiscal ou personnel.
+
+        Votre date de début personnalisée s'applique automatiquement à :
+        • Le regroupement annuel des transactions
+        • Les budgets annuels
+    </fr-FR>
+    <hr>
+        Novo: Prilagođeni početak godine
+
+        Vaša financijska godina ne mora započeti 1. siječnja. Odaberite bilo koji datum početka u Postavkama (Korisničko sučelje -> Razdoblja grupiranja) kako bi odgovarao vašem poreznom ili osobnom kalendaru.
+
+        Vaš prilagođeni datum početka automatski se primjenjuje na:
+        • Godišnje grupiranje transakcija
+        • Godišnje proračune
+    </hr>
+    <hu-HU>
+        Újdonság: Egyéni évkezdés
+
+        A pénzügyi évnek nem kell január 1-jén kezdődnie. Válasszon tetszőleges kezdődátumot a Beállításokban (Felhasználói felület -> Időszakok csoportosítása) az adó- vagy személyes naptárához igazodva.
+
+        Az egyéni kezdődátum automatikusan érvényesül:
+        • A tranzakciók éves csoportosítására
+        • Az éves költségvetésekre
+    </hu-HU>
+    <id>
+        Baru: Awal tahun kustom
+
+        Tahun keuangan Anda tidak harus dimulai pada 1 Januari. Pilih tanggal mulai apa saja di Pengaturan (Antarmuka pengguna -> Periode pengelompokan) agar sesuai dengan kalender pajak atau pribadi Anda.
+
+        Tanggal mulai kustom Anda secara otomatis berlaku untuk:
+        • Pengelompokan transaksi tahunan
+        • Anggaran tahunan
+    </id>
+    <it-IT>
+        Novità: Inizio anno personalizzato
+
+        Il tuo anno finanziario non deve per forza iniziare il 1° gennaio. Scegli qualsiasi data di inizio in Impostazioni (Interfaccia utente -> Periodi di raggruppamento) per adattarlo al tuo calendario fiscale o personale.
+
+        La tua data di inizio personalizzata si applica automaticamente a:
+        • Raggruppamento annuale delle transazioni
+        • Budget annuali
+    </it-IT>
+    <iw-IL>
+        חדש: תאריך תחילת שנה מותאם אישית
+
+        השנה הכספית שלך לא חייבת להתחיל ב-1 בינואר. בחר תאריך התחלה בהגדרות (ממשק משתמש -> תקופות הקבצה) כדי להתאים ללוח השנה הפיננסי או האישי שלך.
+
+        תאריך ההתחלה המותאם אישית חל באופן אוטומטי על:
+        • הקבצה שנתית של עסקאות
+        • תקציבים שנתיים
+    </iw-IL>
+    <ja-JP>
+        新機能: 年の開始日のカスタマイズ
+
+        会計年度を1月1日に開始する必要はありません。設定 (ユーザーインターフェイス -> 期間のグループ化) で任意の開始日を選択し、年度や個人カレンダーに合わせることができます。
+
+        カスタム開始日は以下に自動適用されます:
+        • 取引の年別グループ化
+        • 年間予算
+    </ja-JP>
+    <km-KH>
+        ថ្មី: ការចាប់ផ្តើមឆ្នាំតាមតម្រូវការ
+
+        ឆ្នាំហិរញ្ញវត្ថុរបស់អ្នកមិនចាំបាច់ចាប់ផ្តើមនៅថ្ងៃទី 1 ខែមករានោះទេ។ ជ្រើសរើសថ្ងៃចាប់ផ្តើមនៅក្នុងការកំណត់ (ចំណុចប្រទាក់អ្នកប្រើប្រាស់ -> រយៈពេលដាក់ជាក្រុម) ដើម្បីតម្រឹមតាមប្រតិទិនពន្ធ ឬផ្ទាល់ខ្លួនរបស់អ្នក។
+
+        ថ្ងៃចាប់ផ្តើមតាមតម្រូវការត្រូវបានអនុវត្តដោយស្វ័យប្រវត្តិលើ:
+        • ការគ្រុបប្រតិបត្តិការប្រចាំឆ្នាំ
+        • ថវិកាប្រចាំឆ្នាំ
+    </km-KH>
+    <kn-IN>
+        ಹೊಸದು: ವರ್ಷದ ಕಸ್ಟಮ್ ಪ್ರಾರಂಭ
+
+        ನಿಮ್ಮ ಹಣಕಾಸು ವರ್ಷವು ಜನವರಿ 1 ರಂದು ಪ್ರಾರಂಭವಾಗಬೇಕಾಗಿಲ್ಲ. ನಿಮ್ಮ ತೆರಿಗೆ ಅಥವಾ ವೈಯಕ್ತಿಕ ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಹೊಂದಿಸಲು ಸಂಯೋಜನೆಗಳಲ್ಲಿ (ಬಳಕೆದಾರ ಇಂಟರ್ಫೇಸ್ -> ಗುಂಪು ಅವಧಿಗಳು) ಯಾವುದೇ ಪ್ರಾರಂಭ ದಿನಾಂកವನ್ನು ಆಯ್ಕೆಮಾಡಿ.
+
+        ನಿಮ್ಮ ಕಸ್ಟಮ್ ಪ್ರಾರಂಭ ದಿನಾಂಕವು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಅನ್ವಯಿಸುತ್ತದೆ:
+        • ವಹಿವಾಟುಗಳ ವಾರ್ಷಿಕ ಗುಂಪು ಮಾಡುವಿಕೆ
+        • ವಾರ್ಷಿಕ ಬಜೆಟ್‌ಗಳು
+    </kn-IN>
+    <ko-KR>
+        신기능: 연도 시작일 맞춤 설정
+
+        회계 연도가 1월 1일에 시작할 필요는 없습니다. 설정 (사용자 인터페이스 -> 그룹화 기간)에서 원하는 시작일을 선택하여 과세 연도나 개인 일정에 맞출 수 있습니다.
+
+        맞춤 시작일은 다음에 자동으로 적용됩니다:
+        • 거래의 연도별 그룹화
+        • 연간 예산
+    </ko-KR>
+    <ms>
+        Baharu: Permulaan Tahun Tersuai
+
+        Tahun kewangan anda tidak semestinya bermula pada 1 Januari. Pilih mana-mana tarikh mula dalam Tetapan (Antaramuka pengguna -> Tempoh pengumpulan) mengikut kalendar cukai atau peribadi anda.
+
+        Tarikh mula tersuai anda digunakan secara automatik untuk:
+        • Pengumpulan transaksi tahunan
+        • Belanjawan tahunan
+    </ms>
+    <nl-NL>
+        Nieuw: Aangepaste start van het jaar
+
+        Uw boekjaar hoeft niet op 1 januari te beginnen. Kies een willekeurige startdatum in Instellingen (Gebruikersinterface -> Groepering van perioden) om aan te sluiten bij uw fiscale of persoonlijke kalender.
+
+        Uw aangepaste startdatum is automatisch van toepassing op:
+        • Jaarlijkse groepering van transacties
+        • Jaarlijkse budgetten
+    </nl-NL>
+    <pl-PL>
+        Nowość: Niestandardowy początek roku
+
+        Twój rok finansowy nie musi rozpoczynać się 1 stycznia. Wybierz dowolną datę początkową w Ustawieniach (Interfejs użytkownika -> Okresy grupowania), aby dopasować ją do swojego kalendarza podatkowego lub osobistego.
+
+        Niestandardowa data początkowa jest automatycznie stosowana do:
+        • Corocznego grupowania transakcji
+        • Budżetów rocznych
+    </pl-PL>
+    <pt-BR>
+        Novo: Início de ano personalizado
+
+        O seu ano financeiro não precisa de começar a 1 de janeiro. Escolha qualquer data de início nas Definições (Interface do usuário -> Períodos de agrupamento) para corresponder ao seu calendário fiscal ou pessoal.
+
+        A sua data de início personalizada aplica-se automaticamente a:
+        • Agrupamento anual de transações
+        • Orçamentos anuais
+    </pt-BR>
+    <pt-PT>
+        Novo: Início de ano personalizado
+
+        O seu ano financeiro não precisa de começar a 1 de janeiro. Escolha qualquer data de início nas Definições (Interface do utilizador -> Períodos de agrupamento) para corresponder ao seu calendário fiscal ou pessoal.
+
+        A sua data de início personalizada aplica-se automaticamente a:
+        • Agrupamento anual de transações
+        • Orçamentos anuais
+    </pt-PT>
+    <ro>
+        Nou: Început de an personalizat
+
+        Anul dvs. financiar nu trebuie să înceapă la 1 ianuarie. Alegeți orice dată de început în Setări (Interfaţa utilizator -> Perioadele de grupare) pentru a se potrivi calendarului dvs. fiscal sau personal.
+
+        Data de început personalizată se aplică automat pentru:
+        • Gruparea anuală a tranzacțiilor
+        • Bugetele anuale
+    </ro>
+    <ru-RU>
+        Новое: Настраиваемое начало года
+
+        Ваш финансовый год не обязательно должен начинаться 1 января. Выберите любую дату начала в Настройках (Пользовательский интерфейс -> Периоды группировки) в соответствии с вашим налоговым или личным календарем.
+
+        Ваша дата начала автоматически применяется к:
+        • Ежегодной группировке транзакций
+        • Годовым бюджетам
+    </ru-RU>
+    <si-LK>
+        නව: අභිරුචි වසර ආරම්භය
+
+        ඔබගේ මුල්‍ය වර්ෂය ජනවාරි 1 වනදා ආරම්භ විය යුතු නැත. ඔබගේ බදු හෝ පෞද්ගලික දිනදර්ශනයට ගැලපෙන පරිදි සැකසීම් (පාවිච්චි කරන්නාගේ අතුරු මුහුණත -> කණ්ඩායම් කාලයන්) හි ඕනෑම ආරම්භක දිනයක් තෝරන්න.
+
+        ඔබගේ අභිරුචි ආරම්භක දිනය ස්වයංක්‍රීයව අදාළ වේ:
+        • ගනුදෙනු වල වාර්ෂික කාණ්ඩගත කිරීම
+        • වාර්ෂික අයවැය
+    </si-LK>
+    <sv-SE>
+        Nytt: Anpassad start på året
+
+        Ditt räkenskapsår behöver inte börja den 1 januari. Välj ett valfritt startdatum i Inställningar (Användargränssnitt -> Grupperingsperioder) för att passa din skatte- eller personliga kalender.
+
+        Ditt anpassade startdatum tillämpas automatiskt på:
+        • Årlig gruppering av transaktioner
+        • Årliga budgetar
+    </sv-SE>
+    <ta-IN>
+        புதியது: வருடத்தின் தனிப்பயன் தொடக்கம்
+
+        உங்கள் நிதியாண்டு ஜனவரி 1 அன்று தொடங்க வேண்டிய அவசியமில்லை. அமைப்புகளில் (பயனர் இடைமுகம் -> குழுவமைப்பு காலங்கள்) எந்த தொடக்க தேதியையும் தேர்ந்தெடுக்கவும்.
+
+        உங்கள் தனிப்பயன் தொடக்க தேதி தானாகவே பொருந்தும்:
+        • பரிவர்த்தனைகளின் வருடாந்திர குழுவாக்கம்
+        • வருடாந்திர வரவுசெலவுத் திட்டங்கள்
+    </ta-IN>
+    <te-IN>
+        కొత్తది: సంవత్సరం అనుకూల ప్రారంభం
+
+        మీ ఆర్థిక సంవత్సరం జనవరి 1న ప్రారంభం కావాల్సిన అవసరం లేదు. సెట్టింగ్‌లలో (వినియోగ మార్గము -> సమూహ కాలాలు) ఏదైనా ప్రారంభ తేదీని ఎంచుకోండి.
+
+        మీ అనుకూల ప్రారంభ తేదీ స్వయంచాలకంగా వర్తిస్తుంది:
+        • లావాదేవీల వార్షిక సమూహం
+        • వార్షిక బడ్జెట్‌లు
+    </te-IN>
+    <th>
+        ใหม่: กำหนดจุดเริ่มต้นปีตามต้องการ
+
+        ปีการเงินของคุณไม่จำเป็นต้องเริ่มต้นในวันที่ 1 มกราคม เลือกวันที่เริ่มต้นได้ใน การตั้งค่า (ส่วนติดต่อผู้ใช้ -> ช่วงเวลาการจัดกลุ่ม)
+
+        วันที่เริ่มต้นที่คุณกำหนดจะนำไปใช้โดยอัตโนมัติกับ:
+        • การจัดกลุ่มรายการประจำปี
+        • งบประมาณรายปี
+    </th>
+    <tr-TR>
+        Yeni: Özel Yıl Başlangıcı
+
+        Mali yılınızın 1 Ocak'ta başlaması gerekmez. Ayarlar (Kullanıcı arayüzü -> Gruplandırma periyotları) menüsünden vergi veya kişisel takviminize uygun herhangi bir başlangıç tarihi seçin.
+
+        Özel başlangıç tarihiniz otomatik olarak aşağıdakilere uygulanır:
+        • İşlemlerin yıllık gruplandırılması
+        • Yıllık bütçeler
+    </tr-TR>
+    <uk>
+        Нове: Налаштування початку року
+
+        Ваш фінансовий рік не обов'язково повинен починатися 1 січня. Виберіть будь-яку дату початку в Налаштуваннях (Користувацький інтерфейс -> Періоди групування) відповідно до вашого податкового або особистого календаря.
+
+        Ваша дата початку автоматично застосовується до:
+        • Щорічного групування транзакцій
+        • Річних бюджетів
+    </uk>
+    <ur>
+        نیا: سال کا حسب ضرورت آغاز
+
+        آپ کا مالیاتی سال 1 جنوری سے شروع ہونا ضروری نہیں ہے۔ اپنے ٹیکس یا ذاتی کیلنڈر سے ملانے کے لیے سیٹنگز (یوزر انٹرفیس -> ‬گروپ بندی کے ادوار) میں تاریخ کا انتخاب کریں۔
+
+        آپ کی منتخب کردہ تاریخ خود بخود لاگو ہوتی ہے:
+        • لین دین کی سالانہ گروپ بندی
+        • سالانہ بجٹ
+    </ur>
+    <vi>
+        Mới: Tùy chỉnh ngày bắt đầu năm
+
+        Năm tài chính của bạn không nhất thiết phải bắt đầu vào ngày 1 tháng 1. Chọn bất kỳ ngày bắt đầu nào trong Cài đặt (Giao diện người dùng -> Chu kỳ gộp nhóm) để phù hợp với lịch thuế hoặc cá nhân của bạn.
+
+        Ngày bắt đầu tùy chỉnh tự động áp dụng cho:
+        • Nhóm giao dịch theo năm
+        • Ngân sách hàng năm
+    </vi>
+    <zh-CN>
+        新增：自定义年度起始日期
+
+        您的财务年度不一定非要从1月1日开始。在“设置”（用户界面 -> 分组周期）中选择任意起始日期，即可匹配您的税务、财政或个人日历。
+
+        自定义起始日期将自动应用于：
+        • 交易的年度分组
+        • 年度预算
+    </zh-CN>
+    <zh-HK>
+        新增：自訂年度起始日期
+
+        您的財務年度不一定非要從1月1日開始。在「設定」（用戶界面 -> 分組週期）中選擇任意起始日期，即可匹配您的稅務、財政或個人日曆。
+
+        自訂起始日期將自動套用至：
+        • 交易的年度分組
+        • 年度預算
+    </zh-HK>
+    <zh-TW>
+        新增：自訂年度起始日期
+
+        您的財務年度不一定非要從1月1日開始。在「設定」（使用者介面 -> 分組週期）中選擇任意起始日期，即可匹配您的稅務、財政或個人日曆。
+
+        自訂起始日期將自動套用至：
+        • 交易的年度分組
+        • 年度預算
+    </zh-TW>
+</root>

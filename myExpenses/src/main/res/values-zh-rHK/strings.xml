@@ -407,7 +407,7 @@
     <string name="transform_subcategory_to_main">转换为主类别</string>
     <string name="preferences_week_start_day_title">一週起始日</string>
     <string name="preferences_month_start_date_title">月起始日</string>
-    <string name="pref_grouping_periods">分组起始日期</string>
+    <string name="pref_grouping_periods">分組週期</string>
     <string name="exchange_rate">汇率</string>
     <string name="date_format_hour">小时</string>
     <string name="date_format_minute">分钟</string>

@@ -994,5 +994,5 @@
     <string name="rounding">Заокружување</string>
     <string name="single_pane_view">Еден панел</string>
     <string name="split_pane_view">Поделен приказ</string>
-    <string name="inactive_accounts_tooltip_text">Сметките означени како неактивни се скриени од листата на сметки. Можете да управувате со нив или повторно да ги прикажете во Податоци &gt; Знаменца.</string>
+    <string name="inactive_accounts_tooltip_text">Сметките означени како неактивни се скриени од листата на сметки. Можете да управувате со нив или повторно да ги прикажете во %1$s &gt; %2$s.</string>
 </resources>

@@ -14,4 +14,5 @@
     <string name="whats_new_402">帳戶類型可自訂</string>
     <string name="whats_new_403">帳戶標誌擴展了帳戶可見性和優先級的自定義。</string>
     <string name="whats_new_415">週交易分組的週編號現在遵循區域標準（例如 ISO 8601）。</string>
+    <string name="whats_new_416">年度分組的自訂起始日期（例如針對財年）。</string>
 </resources>

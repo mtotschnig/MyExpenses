@@ -9,4 +9,5 @@
     <string name="whats_new_403">Els indicadors de compte amplien la personalització de la visibilitat i la prioritat del compte.</string>
     <string name="whats_new_407">Ordenació natural per a etiquetes, categories, comptes i tercers.</string>
     <string name="whats_new_415">La numeració de setmanes per a l\'agrupament setmanal de transaccions ara segueix els estàndards regionals (p. ex., ISO 8601).</string>
+    <string name="whats_new_416">Data d\'inici personalitzada per a l\'agrupació anual (p. ex., per a anys fiscals).</string>
 </resources>

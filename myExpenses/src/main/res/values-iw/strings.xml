@@ -455,7 +455,7 @@
     <string name="preferences_week_start_day_title">שבוע מתחיל ב-</string>
     <string name="preferences_month_start_date_title">חודש מתחיל ב-</string>
     <!-- this is the title of the section in the preferences, where user can set start day for weekly and monthly groups -->
-    <string name="pref_grouping_periods">קבץ תקופות לקבוצות</string>
+    <string name="pref_grouping_periods">תקופות הקבצה</string>
     <string name="exchange_rate">שער חליפין</string>
     <string name="date_format_hour">שעה</string>
     <string name="date_format_minute">דקה</string>

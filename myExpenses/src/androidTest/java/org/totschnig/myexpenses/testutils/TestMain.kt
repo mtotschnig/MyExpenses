@@ -194,6 +194,11 @@ abstract class TestMain(locale: String?) : BaseMyExpensesTest() {
                 takeScreenshot("week_numbers")
             }
 
+            "4" -> {
+                navigateToTransactions()
+                takeScreenshot("custom_year_start")
+            }
+
             else -> {
                 throw IllegalArgumentException("Unknown scenario" + BuildConfig.TEST_SCENARIO)
             }
@@ -205,6 +210,10 @@ abstract class TestMain(locale: String?) : BaseMyExpensesTest() {
         when (scenario) {
             "3" -> {
                 app.fixture.setupWeekNumberingYearTurnFixture(repository, homeCurrency)
+            }
+
+            "4" -> {
+                app.fixture.setupYearStartFixture(repository, homeCurrency, prefHandler)
             }
 
             else -> {

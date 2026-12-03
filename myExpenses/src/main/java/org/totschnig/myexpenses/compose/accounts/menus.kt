@@ -73,7 +73,11 @@ fun ManageEntitiesMenu(
             }
         ),
         showRichTooltip = showInactiveTooltip,
-        richTooltipText = stringResource(R.string.inactive_accounts_tooltip_text),
+        richTooltipText = stringResource(
+            R.string.inactive_accounts_tooltip_text,
+            stringResource(R.string.data),
+            stringResource(R.string.menu_account_flags)
+        ),
         richTooltipActionText = stringResource(R.string.menu_account_flags),
         onActionRichTooltip = {
             onEvent(AppEvent.MenuItemClicked(R.id.ACCOUNT_FLAGS_COMMAND))

@@ -11,4 +11,5 @@
     <string name="whats_new_401">Senarai transaksi kini menunjukkan butiran lanjut untuk transaksi berpecah.</string>
     <string name="whats_new_402">Jenis akaun boleh disesuaikan</string>
     <string name="whats_new_415">Pennomboran minggu untuk pengelompokan transaksi mingguan kini mengikut piawaian wilayah (cth., ISO 8601).</string>
+    <string name="whats_new_416">Tarikh mula tersuai untuk pengumpulan tahunan (cth., untuk tahun kewangan).</string>
 </resources>

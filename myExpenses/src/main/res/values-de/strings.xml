@@ -230,7 +230,7 @@
     <string name="pref_category_title_import">Import</string>
     <string name="pref_category_title_manage">Verwalten</string>
     <string name="pref_category_title_more_information">Mehr Information</string>
-    <string name="pref_category_title_ui">Benutzerschnittstelle</string>
+    <string name="pref_category_title_ui">Benutzeroberfläche</string>
     <string name="pref_contrib_purchase_title_upgrade">Schlüssel erweitern</string>
     <string name="pref_enter_licence_title">Schlüssel eingeben</string>
     <string name="pref_export_format_title">Datenformat</string>
@@ -1098,5 +1098,5 @@
     <string name="pick_image_intent_chooser_title">Immer App-Auswahl anbieten</string>
     <string name="pref_title_gms_document_scanner">Dokumentenscanner verwenden</string>
     <string name="preferences_year_start_date_title">Jahr beginnt am</string>
-    <string name="inactive_accounts_tooltip_text">Als inaktiv gekennzeichnete Konten werden in der Kontoliste ausgeblendet. Sie können diese unter Daten &gt; Markierungen verwalten oder wieder einblenden.</string>
+    <string name="inactive_accounts_tooltip_text">Als inaktiv gekennzeichnete Konten werden in der Kontoliste ausgeblendet. Sie können diese unter %1$s &gt; %2$s verwalten oder wieder einblenden.</string>
 </resources>

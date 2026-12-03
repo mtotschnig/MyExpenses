@@ -14,6 +14,7 @@ import java.math.RoundingMode
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
+import java.util.Locale
 import java.util.concurrent.ThreadLocalRandom
 import kotlinx.coroutines.runBlocking
 import org.totschnig.myexpenses.MyApplication
@@ -48,7 +49,10 @@ import org.totschnig.myexpenses.model.PREDEFINED_NAME_INVESTMENT
 import org.totschnig.myexpenses.model.generateUuid
 import org.totschnig.myexpenses.model2.Account
 import org.totschnig.myexpenses.myApplication
+import org.totschnig.myexpenses.preference.PrefHandler
+import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.provider.BaseTransactionProvider
+import org.totschnig.myexpenses.provider.DatabaseConstants
 import org.totschnig.myexpenses.provider.INVALID_CALENDAR_ID
 import org.totschnig.myexpenses.provider.KEY_BUDGET
 import org.totschnig.myexpenses.provider.KEY_LABEL
@@ -682,6 +686,95 @@ class Fixture(inst: Instrumentation) {
                 .amount(-4100L)
                 .catId(findCat(RT.string.testData_transaction4SubCat, mainCat2))
                 .date(dateW2_2)
+        ).forEach { it.persist() }
+    }
+
+    @Suppress("ktlint:standard:property-naming")
+    fun setupYearStartFixture(
+        repository: Repository,
+        defaultCurrency: CurrencyUnit,
+        prefHandler: PrefHandler
+    ) {
+        this.repository = repository
+        prefHandler.putString(PrefKey.GROUP_YEAR_STARTS, "04-01")
+        DatabaseConstants.buildLocalized(Locale.getDefault(), appContext, prefHandler)
+
+        if (!::account1.isInitialized) {
+            val accountTypeCash = repository.findAccountType(PREDEFINED_NAME_CASH)!!
+            account1 = Account(
+                label = appContext.getString(R.string.testData_account1Label),
+                currency = defaultCurrency.code,
+                openingBalance = 90000,
+                description = appContext.getString(R.string.testData_account1Description),
+                type = accountTypeCash,
+                syncAccountName = syncAccount1
+            ).createIn(repository)
+            setUpCategories(appContext.contentResolver)
+        }
+        repository.setGrouping(account1.id, Grouping.YEAR)
+
+        val currentYear = LocalDate.now().year
+        val lastYear = currentYear - 1
+
+        val mainCat1 = findCat(testContext.getString(RT.string.testData_transaction1MainCat), null)
+        val mainCat2 = findCat(testContext.getString(RT.string.testData_transaction2MainCat), null)
+        val mainCat3 = findCat(testContext.getString(RT.string.testData_transaction3MainCat), null)
+
+        // Fiscal Year 1: April 1 (lastYear - 1) to March 31 (lastYear)
+        val dateFY1_1 = LocalDateTime.of(lastYear - 1, 4, 15, 10, 15)
+        val dateFY1_2 = LocalDateTime.of(lastYear - 1, 8, 20, 14, 30)
+        val dateFY1_3 = LocalDateTime.of(lastYear, 3, 15, 11, 0)
+
+        // Fiscal Year 2: April 1 (lastYear) to March 31 (currentYear)
+        val dateFY2_1 = LocalDateTime.of(lastYear, 4, 2, 12, 0)
+        val dateFY2_2 = LocalDateTime.of(lastYear, 7, 15, 15, 20)
+        val dateFY2_3 = LocalDateTime.of(lastYear, 10, 10, 9, 45)
+        val dateFY2_4 = LocalDateTime.of(currentYear, 3, 1, 13, 10)
+
+        listOf(
+            // Fiscal Year 1
+            TransactionBuilder()
+                .accountId(account1.id)
+                .amount(150000L)
+                .catId(mainCat1)
+                .date(dateFY1_1)
+                .comment("Fiscal Year Refund"),
+            TransactionBuilder()
+                .accountId(account1.id)
+                .amount(-3500L)
+                .catId(findCat(RT.string.testData_transaction2SubCat, mainCat2))
+                .date(dateFY1_2),
+            TransactionBuilder()
+                .accountId(account1.id)
+                .amount(-2000L)
+                .catId(findCat(RT.string.testData_transaction3SubCat, mainCat3))
+                .date(dateFY1_3),
+
+            // Fiscal Year 2
+            TransactionBuilder()
+                .accountId(account1.id)
+                .amount(-1200L)
+                .catId(findCat(RT.string.testData_transaction1SubCat, mainCat1))
+                .date(dateFY2_1)
+                .comment("Annual Subscription"),
+            TransactionBuilder()
+                .accountId(account1.id)
+                .amount(250000L)
+                .catId(mainCat1)
+                .date(dateFY2_2)
+                .payee("Consulting Client")
+                .comment("Consulting Fee"),
+            TransactionBuilder()
+                .accountId(account1.id)
+                .amount(-2500L)
+                .catId(findCat(RT.string.testData_transaction2SubCat, mainCat2))
+                .date(dateFY2_3),
+            TransactionBuilder()
+                .accountId(account1.id)
+                .amount(-9500L)
+                .catId(findCat(RT.string.testData_transaction3SubCat, mainCat3))
+                .date(dateFY2_4)
+                .comment("Year-end Expense")
         ).forEach { it.persist() }
     }
 

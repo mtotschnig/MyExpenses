@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="whats_new_415">按週進行交易分組的週編號現在遵循區域標準（例如 ISO 8601）。</string>
+    <string name="whats_new_416">年度分組的自訂起始日期（例如針對財年）。</string>
 </resources>

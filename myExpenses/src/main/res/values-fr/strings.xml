@@ -1119,5 +1119,5 @@
     <string name="pref_title_gms_document_scanner">Utiliser le scanner de documents</string>
     <string name="pref_summary_gms_document_scanner">Utilise le scanner de documents avec recadrage automatique et amélioration de texte des Google Play Services</string>
     <string name="preferences_year_start_date_title">L\'année commence le</string>
-    <string name="inactive_accounts_tooltip_text">Les comptes marqués comme inactifs sont masqués dans la liste des comptes. Vous pouvez les gérer ou les afficher à nouveau sous Données &gt; Drapeaux.</string>
+    <string name="inactive_accounts_tooltip_text">Les comptes marqués comme inactifs sont masqués dans la liste des comptes. Vous pouvez les gérer ou les afficher sous %1$s &gt; %2$s.</string>
 </resources>

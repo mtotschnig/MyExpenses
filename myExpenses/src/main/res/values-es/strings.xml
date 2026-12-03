@@ -1113,4 +1113,5 @@
     <string name="pref_summary_gms_document_scanner">Usar el escáner de documentos de Google Play Services con recorte automático y mejora de texto</string>
     <string name="pick_image_intent_chooser_title">Ofrecer siempre el selector de aplicaciones</string>
     <string name="pref_title_gms_document_scanner">Usar escáner de documentos</string>
+    <string name="inactive_accounts_tooltip_text">Las cuentas marcadas como inactivas están ocultas en la lista de cuentas. Puede gestionarlas o mostrarlas de nuevo en %1$s &gt; %2$s.</string>
 </resources>
