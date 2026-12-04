@@ -13,20 +13,13 @@ import org.totschnig.myexpenses.db2.asCategoryType
 import org.totschnig.myexpenses.model.CrStatus
 import org.totschnig.myexpenses.model.Grouping
 import org.totschnig.myexpenses.provider.BaseTransactionProvider.Companion.CTE_TABLE_NAME_FULL_ACCOUNTS
-import org.totschnig.myexpenses.provider.DatabaseConstants.DAY
 import org.totschnig.myexpenses.provider.DatabaseConstants.TREE_CATEGORIES
 import org.totschnig.myexpenses.provider.DatabaseConstants.WHERE_NOT_ARCHIVE
 import org.totschnig.myexpenses.provider.DatabaseConstants.WHERE_NOT_ARCHIVED
 import org.totschnig.myexpenses.provider.DatabaseConstants.WHERE_NOT_SPLIT
 import org.totschnig.myexpenses.provider.DatabaseConstants.WHERE_NOT_VOID
-import org.totschnig.myexpenses.provider.DatabaseConstants.YEAR
-import org.totschnig.myexpenses.provider.DatabaseConstants.month
 import org.totschnig.myexpenses.provider.DatabaseConstants.monthStartsOn
 import org.totschnig.myexpenses.provider.DatabaseConstants.nextWeekEndSqlite
-import org.totschnig.myexpenses.provider.DatabaseConstants.week
-import org.totschnig.myexpenses.provider.DatabaseConstants.yearOfMonthStart
-import org.totschnig.myexpenses.provider.DatabaseConstants.yearOfWeekStart
-import org.totschnig.myexpenses.provider.DatabaseConstants.yearOfYearStart
 import org.totschnig.myexpenses.provider.DatabaseConstants.yearStartsOnDay
 import org.totschnig.myexpenses.provider.DatabaseConstants.yearStartsOnMonth
 import org.totschnig.myexpenses.provider.TransactionProvider.QUERY_PARAMETER_AGGREGATE_NEUTRAL
@@ -1004,21 +997,22 @@ fun buildTransactionGroupCte(
         }
         // Aggregate transactions into groups (Period + Account)
         append(", $CTE_TRANSACTION_GROUPS AS (SELECT ")
+        val dateColumn = "effective_date"
         val yearExpression = when (group) {
             Grouping.NONE -> "1"
-            Grouping.WEEK -> yearOfWeekStart
-            Grouping.MONTH -> yearOfMonthStart
-            Grouping.YEAR -> yearOfYearStart
-            else -> YEAR
-        }.replace("date", "effective_date")
+            Grouping.WEEK -> DatabaseConstants.yearOfWeekStartForColumn(dateColumn)
+            Grouping.MONTH -> DatabaseConstants.yearOfMonthStartForColumn(dateColumn)
+            Grouping.YEAR -> DatabaseConstants.yearOfYearStartForColumn(dateColumn)
+            else -> DatabaseConstants.yearForColumn(dateColumn)
+        }
 
         val secondDef = when (group) {
             Grouping.NONE -> "1"
-            Grouping.DAY -> DAY
-            Grouping.WEEK -> week
-            Grouping.MONTH -> month
+            Grouping.DAY -> DatabaseConstants.dayForColumn(dateColumn)
+            Grouping.WEEK -> DatabaseConstants.weekForColumn(dateColumn)
+            Grouping.MONTH -> DatabaseConstants.monthForColumn(dateColumn)
             Grouping.YEAR -> "0"
-        }.replace("date", "effective_date")
+        }
         append("$yearExpression AS $KEY_YEAR,")
         append("$secondDef AS $KEY_SECOND_GROUP,")
 
@@ -1215,7 +1209,7 @@ fun getAmountCalculation(
     }
 
 fun periodEndExpression(group: Grouping): String {
-    val dateCol = "MAX(date)"
+    val dateCol = "MAX(effective_date)"
     return when (group) {
         Grouping.NONE -> "date('now', 'localtime')"
 

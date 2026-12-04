@@ -21,6 +21,7 @@ import org.totschnig.myexpenses.provider.KEY_SECOND_GROUP
 import org.totschnig.myexpenses.provider.KEY_SUM_EXPENSES
 import org.totschnig.myexpenses.provider.KEY_SUM_INCOME
 import org.totschnig.myexpenses.provider.KEY_SUM_TRANSFERS
+import org.totschnig.myexpenses.provider.KEY_WEEK_START
 import org.totschnig.myexpenses.provider.KEY_YEAR
 import org.totschnig.myexpenses.provider.TransactionInfo
 import org.totschnig.myexpenses.provider.TransactionProvider
@@ -193,23 +194,17 @@ class GroupQueryTest : BaseTestWithRepository() {
 
     @Test
     fun groupQueryWithArchivedTransactionAndFilter() {
-        contentResolver.insert(
-            TransactionProvider.TRANSACTIONS_URI,
-            TransactionInfo(
-                accountId = testAccountId,
-                amount = -200,
-                date = LocalDateTime.of(2020, 3, 15, 12, 0),
-                catId = expenseCategoryId
-            ).contentValues
+        repository.insertTransaction(
+            testAccountId,
+            -200,
+            categoryId = expenseCategoryId,
+            date = LocalDateTime.of(2020, 3, 15, 12, 0)
         )
-        contentResolver.insert(
-            TransactionProvider.TRANSACTIONS_URI,
-            TransactionInfo(
-                accountId = testAccountId,
-                amount = 400,
-                date = LocalDateTime.of(2020, 12, 31, 12, 0),
-                catId = incomeCategoryId
-            ).contentValues
+        repository.insertTransaction(
+            testAccountId,
+            400,
+            categoryId = incomeCategoryId,
+            date = LocalDateTime.of(2020, 12, 31, 12, 0)
         )
         repository.archive(
             testAccountId,
@@ -240,6 +235,32 @@ class GroupQueryTest : BaseTestWithRepository() {
             hasLong(2, -200)
             hasLong(3, 0)
             hasLong(4, 0)
+        }
+    }
+
+    @Test
+    fun groupQueryWeekWithFilter() {
+        insertTransactions()
+        val filter = CategoryCriterion("Expense", expenseCategoryId)
+        contentResolver.query(
+            BaseTransactionProvider.groupingUriBuilder(Grouping.WEEK).build(),
+            null,
+            filter.getSelectionForParts(),
+            filter.getSelectionArgs(true),
+            null
+        ).useAndAssert {
+            hasCount(1)
+            hasColumns(
+                KEY_YEAR,
+                KEY_SECOND_GROUP,
+                KEY_SUM_EXPENSES,
+                KEY_SUM_INCOME,
+                KEY_SUM_TRANSFERS,
+                KEY_MAPPED_CATEGORIES,
+                KEY_WEEK_START
+            )
+            movesToFirst()
+            hasLong(2, -200)
         }
     }
 }
