@@ -446,6 +446,7 @@
     <ID>MagicNumber:DataModule.kt:DataModule$132</ID>
     <ID>MagicNumber:DataModule.kt:DataModule$133</ID>
     <ID>MagicNumber:DataModule.kt:DataModule$30</ID>
+    <ID>MagicNumber:DatabaseConstants.kt:DatabaseConstants$4</ID>
     <ID>MagicNumber:DatabaseConstants.kt:DatabaseConstants$6</ID>
     <ID>MagicNumber:DateButton.kt:DateButton$1000</ID>
     <ID>MagicNumber:DateInfo.kt:DateInfoExtra.Companion$11</ID>
@@ -1704,6 +1705,7 @@
     <ID>TooManyFunctions:CsvImportActivity.kt:CsvImportActivity : TabbedActivityConfirmationDialogListener</ID>
     <ID>TooManyFunctions:CsvImportParseFragment.kt:CsvImportParseFragment : FragmentOnClickListenerOnItemSelectedListenerFileNameHostFragment</ID>
     <ID>TooManyFunctions:CursorExt.kt:org.totschnig.myexpenses.provider.CursorExt.kt</ID>
+    <ID>TooManyFunctions:DatabaseConstants.kt:DatabaseConstants</ID>
     <ID>TooManyFunctions:DateUtils.kt:org.totschnig.myexpenses.util.DateUtils.kt</ID>
     <ID>TooManyFunctions:DbConstants.kt:org.totschnig.myexpenses.provider.DbConstants.kt</ID>
     <ID>TooManyFunctions:DebtViewModel.kt:DebtViewModel : PrintViewModel</ID>
