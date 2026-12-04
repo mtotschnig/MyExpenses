@@ -1,5 +1,6 @@
 package org.totschnig.myexpenses.repository
 
+import java.time.LocalDateTime
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -8,6 +9,7 @@ import org.totschnig.myexpenses.BaseTestWithRepository
 import org.totschnig.myexpenses.db2.FLAG_EXPENSE
 import org.totschnig.myexpenses.db2.FLAG_INCOME
 import org.totschnig.myexpenses.db2.FLAG_NEUTRAL
+import org.totschnig.myexpenses.db2.archive
 import org.totschnig.myexpenses.db2.insertTransaction
 import org.totschnig.myexpenses.db2.saveCategory
 import org.totschnig.myexpenses.model.CrStatus
@@ -26,7 +28,6 @@ import org.totschnig.myexpenses.provider.filter.AmountCriterion
 import org.totschnig.myexpenses.provider.filter.CategoryCriterion
 import org.totschnig.myexpenses.provider.filter.Operation
 import org.totschnig.shared_test.CursorSubject.Companion.useAndAssert
-import java.time.LocalDateTime
 
 @RunWith(RobolectricTestRunner::class)
 class GroupQueryTest : BaseTestWithRepository() {
@@ -52,9 +53,9 @@ class GroupQueryTest : BaseTestWithRepository() {
 
     private fun insertTransactions() {
         repository.insertTransaction(testAccountId, 100, categoryId = neutralCategoryId)
-        repository.insertTransaction(testAccountId,-200, categoryId = expenseCategoryId)
-        repository.insertTransaction(testAccountId,400, categoryId = incomeCategoryId)
-        repository.insertTransaction(testAccountId,800, categoryId = transferCategoryId)
+        repository.insertTransaction(testAccountId, -200, categoryId = expenseCategoryId)
+        repository.insertTransaction(testAccountId, 400, categoryId = incomeCategoryId)
+        repository.insertTransaction(testAccountId, 800, categoryId = transferCategoryId)
     }
 
     @Test
@@ -91,7 +92,11 @@ class GroupQueryTest : BaseTestWithRepository() {
     fun groupQueryFilterWithAmountFilter() {
         insertTransactions()
         val filter = AmountCriterion.create(
-            Operation.EQ, "EUR", true, 400L, null
+            Operation.EQ,
+            "EUR",
+            true,
+            400L,
+            null
         )
         contentResolver.query(
             BaseTransactionProvider.groupingUriBuilder(Grouping.NONE).build(),
@@ -151,7 +156,8 @@ class GroupQueryTest : BaseTestWithRepository() {
     @Test
     fun groupQueryWithVoid() {
         contentResolver.insert(
-            TransactionProvider.TRANSACTIONS_URI, TransactionInfo(
+            TransactionProvider.TRANSACTIONS_URI,
+            TransactionInfo(
                 accountId = testAccountId,
                 amount = 12345,
                 date = LocalDateTime.of(2024, 1, 1, 12, 0),
@@ -182,6 +188,58 @@ class GroupQueryTest : BaseTestWithRepository() {
             hasLong(3, 0)
             hasLong(4, 0)
             hasInt(5, 0)
+        }
+    }
+
+    @Test
+    fun groupQueryWithArchivedTransactionAndFilter() {
+        contentResolver.insert(
+            TransactionProvider.TRANSACTIONS_URI,
+            TransactionInfo(
+                accountId = testAccountId,
+                amount = -200,
+                date = LocalDateTime.of(2020, 3, 15, 12, 0),
+                catId = expenseCategoryId
+            ).contentValues
+        )
+        contentResolver.insert(
+            TransactionProvider.TRANSACTIONS_URI,
+            TransactionInfo(
+                accountId = testAccountId,
+                amount = 400,
+                date = LocalDateTime.of(2020, 12, 31, 12, 0),
+                catId = incomeCategoryId
+            ).contentValues
+        )
+        repository.archive(
+            testAccountId,
+            java.time.LocalDate.of(2020, 1, 1) to java.time.LocalDate.of(2020, 12, 31)
+        )
+
+        val filter = CategoryCriterion("Expense", expenseCategoryId)
+        contentResolver.query(
+            BaseTransactionProvider.groupingUriBuilder(Grouping.MONTH).build(),
+            null,
+            filter.getSelectionForParts(),
+            filter.getSelectionArgs(true),
+            null
+        ).useAndAssert {
+            hasCount(1)
+            hasColumns(
+                KEY_YEAR,
+                KEY_SECOND_GROUP,
+                KEY_SUM_EXPENSES,
+                KEY_SUM_INCOME,
+                KEY_SUM_TRANSFERS,
+                KEY_MAPPED_CATEGORIES
+            )
+            movesToFirst()
+            // Should be grouped under the Archive Container's date (December 2020 = Month 11 in 0-based month)
+            hasInt(0, 2020)
+            hasInt(1, 11)
+            hasLong(2, -200)
+            hasLong(3, 0)
+            hasLong(4, 0)
         }
     }
 }

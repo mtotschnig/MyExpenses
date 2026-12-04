@@ -12107,19 +12107,6 @@
         <error line="286" column="103" source="standard:argument-list-wrapping" />
         <error line="286" column="130" source="standard:argument-list-wrapping" />
     </file>
-    <file name="src/test/java/org/totschnig/myexpenses/repository/GroupQueryTest.kt">
-        <error line="3" column="1" source="standard:import-ordering" />
-        <error line="55" column="52" source="standard:comma-spacing" />
-        <error line="56" column="52" source="standard:comma-spacing" />
-        <error line="57" column="52" source="standard:comma-spacing" />
-        <error line="94" column="27" source="standard:argument-list-wrapping" />
-        <error line="94" column="34" source="standard:argument-list-wrapping" />
-        <error line="94" column="40" source="standard:argument-list-wrapping" />
-        <error line="94" column="46" source="standard:argument-list-wrapping" />
-        <error line="154" column="50" source="standard:wrapping" />
-        <error line="154" column="51" source="standard:argument-list-wrapping" />
-        <error line="187" column="1" source="standard:final-newline" />
-    </file>
     <file name="src/test/java/org/totschnig/myexpenses/repository/PartyTest.kt">
         <error line="13" column="1" source="standard:no-consecutive-blank-lines" />
         <error line="50" column="1" source="standard:final-newline" />

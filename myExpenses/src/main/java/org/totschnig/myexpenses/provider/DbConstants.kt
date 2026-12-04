@@ -976,6 +976,12 @@ fun buildTransactionGroupCte(
     val selection = listOfNotNull(accountQuery, selection?.takeIf { it.isNotEmpty() })
         .joinToString(" AND ")
     return buildString {
+        val effectiveDateForHome =
+            """coalesce((SELECT parent.$KEY_DATE FROM $TABLE_TRANSACTIONS child JOIN $TABLE_TRANSACTIONS parent ON parent.$KEY_ROWID = child.$KEY_PARENTID WHERE child.$KEY_ROWID = base.$KEY_PARENTID AND parent.$KEY_STATUS = $STATUS_ARCHIVE), (SELECT $KEY_DATE FROM $TABLE_TRANSACTIONS parent WHERE parent.$KEY_ROWID = base.$KEY_PARENTID AND parent.$KEY_STATUS = $STATUS_ARCHIVE), base.$KEY_DATE) AS effective_date"""
+
+        val effectiveDateDefault =
+            """coalesce((SELECT parent.$KEY_DATE FROM $TABLE_TRANSACTIONS child JOIN $TABLE_TRANSACTIONS parent ON parent.$KEY_ROWID = child.$KEY_PARENTID WHERE child.$KEY_ROWID = $VIEW_WITH_ACCOUNT.$KEY_PARENTID AND parent.$KEY_STATUS = $STATUS_ARCHIVE), (SELECT $KEY_DATE FROM $TABLE_TRANSACTIONS parent WHERE parent.$KEY_ROWID = $VIEW_WITH_ACCOUNT.$KEY_PARENTID AND parent.$KEY_STATUS = $STATUS_ARCHIVE), $VIEW_WITH_ACCOUNT.$KEY_DATE) AS effective_date"""
+
         // Base view of transactions with their historical equivalent amounts
         if (forHome != null) {
             append(
@@ -983,12 +989,14 @@ fun buildTransactionGroupCte(
             )
             append(exchangeRateJoin(VIEW_WITH_ACCOUNT, KEY_ACCOUNTID, forHome))
             append(equivalentAmountJoin(forHome))
-            append("), $CTE_SEARCH AS (SELECT base.*, $typeWithFallBack AS effective_type, ")
+            append(
+                "), $CTE_SEARCH AS (SELECT base.*, $effectiveDateForHome, $typeWithFallBack AS effective_type, "
+            )
             append("cast(CASE WHEN $KEY_CR_STATUS = '${CrStatus.VOID.name}' THEN 0 ELSE ")
             append(getAmountCalculation(forHome, "base", dynamicExpression))
             append(" END AS integer) AS $KEY_DISPLAY_AMOUNT FROM base)")
         } else {
-            append("WITH $CTE_SEARCH AS (SELECT $VIEW_WITH_ACCOUNT.*, ")
+            append("WITH $CTE_SEARCH AS (SELECT $VIEW_WITH_ACCOUNT.*, $effectiveDateDefault, ")
             append("$typeWithFallBack AS effective_type, ")
             append("cast(CASE WHEN $KEY_CR_STATUS = '${CrStatus.VOID.name}' THEN 0 ELSE ")
             append(KEY_AMOUNT)
@@ -1002,7 +1010,7 @@ fun buildTransactionGroupCte(
             Grouping.MONTH -> yearOfMonthStart
             Grouping.YEAR -> yearOfYearStart
             else -> YEAR
-        }
+        }.replace("date", "effective_date")
 
         val secondDef = when (group) {
             Grouping.NONE -> "1"
@@ -1010,7 +1018,7 @@ fun buildTransactionGroupCte(
             Grouping.WEEK -> week
             Grouping.MONTH -> month
             Grouping.YEAR -> "0"
-        }
+        }.replace("date", "effective_date")
         append("$yearExpression AS $KEY_YEAR,")
         append("$secondDef AS $KEY_SECOND_GROUP,")
 
@@ -1042,7 +1050,8 @@ fun buildTransactionGroupCte(
             )
         }
 
-        append("MAX($KEY_DATE) AS $KEY_DATE") // needed for julian day and week start calculation
+        // needed for julian day and week start calculation
+        append("MAX(effective_date) AS $KEY_DATE")
 
         if (breakdownByAccount) {
             append(",$KEY_CURRENCY")

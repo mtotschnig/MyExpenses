@@ -539,6 +539,11 @@ fun TransactionList(
                                         ) {
                                             headersWithSumDetails[headerId] = it
                                         }
+                                    } else {
+                                        Text(
+                                            "Error loading group header data for ${item.date.toLocalDate()}",
+                                            color = MaterialTheme.colorScheme.error
+                                        )
                                     }
                                 }
 
