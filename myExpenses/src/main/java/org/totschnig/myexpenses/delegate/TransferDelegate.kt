@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import android.widget.AdapterView
 import androidx.core.view.isVisible
 import com.evernote.android.state.State
+import java.math.BigDecimal
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.activity.HELP_VARIANT_SPLIT_PART_TRANSFER
 import org.totschnig.myexpenses.activity.HELP_VARIANT_TEMPLATE_TRANSFER
@@ -29,13 +30,12 @@ import org.totschnig.myexpenses.ui.SpinnerHelper
 import org.totschnig.myexpenses.viewmodel.data.Account
 import org.totschnig.myexpenses.viewmodel.data.TransactionEditData
 import org.totschnig.myexpenses.viewmodel.data.TransferEditData
-import java.math.BigDecimal
 
 class TransferDelegate(
     viewBinding: OneExpenseBinding,
     dateEditBinding: DateEditBinding,
     methodRowBinding: MethodRowBinding,
-    isTemplate: Boolean,
+    isTemplate: Boolean
 ) :
     TransactionDelegate(
         viewBinding,
@@ -86,7 +86,7 @@ class TransferDelegate(
         withTypeSpinner: Boolean,
         savedInstanceState: Bundle?,
         recurrence: Recurrence?,
-        withAutoFill: Boolean,
+        withAutoFill: Boolean
     ) {
         transaction?.transferEditData?.let { data ->
             transferAccountId = data.transferAccountId.takeIf { it != 0L }
@@ -126,7 +126,6 @@ class TransferDelegate(
                 isProcessingLinkedAmountInputs = false
             }
         }
-
     }
 
     override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long) {
@@ -187,7 +186,9 @@ class TransferDelegate(
             removeView(viewBinding.AmountRow)
             removeView(viewBinding.TransferAmountRow)
             if (isIncome) {
-                if (accountSpinner.parent === viewBinding.AccountRow && transferAccountSpinner.parent === viewBinding.TransferAccountRow) {
+                if (accountSpinner.parent === viewBinding.AccountRow &&
+                    transferAccountSpinner.parent === viewBinding.TransferAccountRow
+                ) {
                     viewBinding.AccountRow.removeView(accountSpinner)
                     viewBinding.TransferAccountRow.removeView(transferAccountSpinner)
                     viewBinding.AccountRow.addView(transferAccountSpinner)
@@ -196,7 +197,9 @@ class TransferDelegate(
                 addView(viewBinding.TransferAmountRow, 2)
                 addView(viewBinding.AmountRow, 4)
             } else {
-                if (accountSpinner.parent === viewBinding.TransferAccountRow && transferAccountSpinner.parent === viewBinding.AccountRow) {
+                if (accountSpinner.parent === viewBinding.TransferAccountRow &&
+                    transferAccountSpinner.parent === viewBinding.AccountRow
+                ) {
                     viewBinding.AccountRow.removeView(transferAccountSpinner)
                     viewBinding.TransferAccountRow.removeView(accountSpinner)
                     viewBinding.AccountRow.addView(accountSpinner)
@@ -212,7 +215,7 @@ class TransferDelegate(
         /**
          * true if we are linked to from amount
          */
-        var isMain: Boolean,
+        var isMain: Boolean
     ) : MyTextWatcher() {
 
         override fun afterTextChanged(s: Editable) {
@@ -257,9 +260,9 @@ class TransferDelegate(
 
     override fun buildTransaction(
         forSave: Boolean,
-        account: Account,
+        account: Account
     ): TransactionEditData? {
-        val transferAccount = transferAccount()!!
+        val transferAccount = transferAccount() ?: return null
         val amount = validateAmountInput(forSave, account.currency).getOrNull()
         val isSame = account.currency == transferAccount.currency
         val transferAmount = if (isSame && amount != null) {
@@ -278,30 +281,34 @@ class TransferDelegate(
             } else {
                 if (!amount.isNullOr0() || transferAmount.isNullOr0()) {
                     buildTemplate(account, transferAccount).copy(
-                        amount = amount ?: Money(account.currency, 0),
+                        amount = amount ?: Money(account.currency, 0)
                     )
                 } else if (!isSame && transferAmount != null) {
                     buildTemplate(transferAccount, account).copy(
                         amount = transferAmount
                     )
-                    //viewBinding.Amount.setError(null)
-                } else buildTemplate(account, transferAccount)
+                    // viewBinding.Amount.setError(null)
+                } else {
+                    buildTemplate(account, transferAccount)
+                }
             }
         } else {
             if (amount == null || transferAmount == null) {
                 null
-            } else TransactionEditData(
-                accountId = account.id,
-                amount = amount,
-                categoryId = catId,
-                categoryPath = label,
-                uuid = uuid,
-                transferEditData = TransferEditData(
-                    transferPeer = transferPeer,
-                    transferAccountId = transferAccount.id,
-                    transferAmount = transferAmount
+            } else {
+                TransactionEditData(
+                    accountId = account.id,
+                    amount = amount,
+                    categoryId = catId,
+                    categoryPath = label,
+                    uuid = uuid,
+                    transferEditData = TransferEditData(
+                        transferPeer = transferPeer,
+                        transferAccountId = transferAccount.id,
+                        transferAmount = transferAmount
+                    )
                 )
-            )
+            }
         }
     }
 
@@ -375,5 +382,4 @@ class TransferDelegate(
         private const val INPUT_AMOUNT = 2
         private const val INPUT_TRANSFER_AMOUNT = 3
     }
-
 }
