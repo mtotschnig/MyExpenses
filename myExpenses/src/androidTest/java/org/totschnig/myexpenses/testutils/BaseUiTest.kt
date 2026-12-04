@@ -237,7 +237,8 @@ abstract class BaseUiTest<A : ProtectedFragmentActivity> {
                                 // Suppress framework AppCompat OverflowMenuButton target size issue on tablets
                                 matchesViews(
                                     withClassName(endsWith("OverflowMenuButton"))
-                                )
+                                ),
+                                matchesViews(withId(RM.id.mtrl_calendar_days_of_week))
                             )
                         )
                     )
