@@ -193,7 +193,7 @@
         </activity>
         <activity
             android:name=".activity.DistributionActivity"
-            android:exported="true" />
+            android:exported="false" />
         <activity
             android:name=".activity.BackupRestoreActivity"
             android:exported="true"

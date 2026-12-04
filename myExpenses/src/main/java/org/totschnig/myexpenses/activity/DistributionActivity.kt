@@ -179,7 +179,7 @@ class DistributionActivity :
         val whereFilter = IntentCompat.getParcelableExtra(intent, KEY_FILTER, Criterion::class.java)
         if (savedInstanceState == null) {
             viewModel.initWithAccount(
-                intent.extras!!,
+                intent.extras ?: Bundle.EMPTY,
                 intent.getSerializableExtra(KEY_GROUPING) as? Grouping ?: Grouping.NONE,
                 whereFilter
             )
