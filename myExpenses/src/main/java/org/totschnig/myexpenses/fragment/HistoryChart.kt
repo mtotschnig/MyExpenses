@@ -57,17 +57,26 @@ import org.totschnig.myexpenses.model.Grouping
 import org.totschnig.myexpenses.model.Money
 import org.totschnig.myexpenses.preference.PrefHandler
 import org.totschnig.myexpenses.preference.PrefKey
+import org.totschnig.myexpenses.provider.CTE_SEARCH
 import org.totschnig.myexpenses.provider.DataBaseAccount.Companion.HOME_AGGREGATE_ID
 import org.totschnig.myexpenses.provider.DatabaseConstants
+import org.totschnig.myexpenses.provider.DatabaseConstants.WHERE_NOT_ARCHIVE
+import org.totschnig.myexpenses.provider.DatabaseConstants.WHERE_NOT_ARCHIVED
 import org.totschnig.myexpenses.provider.KEY_ACCOUNTID
+import org.totschnig.myexpenses.provider.KEY_DATE
 import org.totschnig.myexpenses.provider.KEY_EXCHANGE_RATE
 import org.totschnig.myexpenses.provider.KEY_GROUP_START
+import org.totschnig.myexpenses.provider.KEY_PARENTID
+import org.totschnig.myexpenses.provider.KEY_ROWID
 import org.totschnig.myexpenses.provider.KEY_SECOND_GROUP
+import org.totschnig.myexpenses.provider.KEY_STATUS
 import org.totschnig.myexpenses.provider.KEY_SUM
 import org.totschnig.myexpenses.provider.KEY_SUM_EXPENSES
 import org.totschnig.myexpenses.provider.KEY_SUM_INCOME
 import org.totschnig.myexpenses.provider.KEY_SUM_TRANSFERS
 import org.totschnig.myexpenses.provider.KEY_YEAR
+import org.totschnig.myexpenses.provider.STATUS_ARCHIVE
+import org.totschnig.myexpenses.provider.TABLE_TRANSACTIONS
 import org.totschnig.myexpenses.provider.TransactionProvider
 import org.totschnig.myexpenses.provider.appendBooleanQueryParameter
 import org.totschnig.myexpenses.provider.filter.Criterion
@@ -283,23 +292,32 @@ class HistoryChart : Fragment(), LoaderManager.LoaderCallbacks<Cursor> {
     private fun julianDayFromWeekNumber(value: Float): Long =
         (value * 7).toLong() + JULIAN_DAY_WEEK_OFFSET
 
-    private fun buildGroupingClause(x: Int): String? = when (grouping) {
-        Grouping.DAY -> DatabaseConstants.DAY_START_JULIAN + " = " + x
+    private val effectiveDateCol =
+        "coalesce((SELECT parent.$KEY_DATE FROM $TABLE_TRANSACTIONS child JOIN $TABLE_TRANSACTIONS parent ON parent.$KEY_ROWID = child.$KEY_PARENTID WHERE child.$KEY_ROWID = $CTE_SEARCH.$KEY_PARENTID AND parent.$KEY_STATUS = $STATUS_ARCHIVE), (SELECT $KEY_DATE FROM $TABLE_TRANSACTIONS parent WHERE parent.$KEY_ROWID = $CTE_SEARCH.$KEY_PARENTID AND parent.$KEY_STATUS = $STATUS_ARCHIVE), $CTE_SEARCH.$KEY_DATE)"
 
-        Grouping.WEEK ->
-            DatabaseConstants.weekStartJulian + " = " +
-                julianDayFromWeekNumber(x.toFloat())
+    private fun buildGroupingClause(x: Int): String? {
+        val periodClause = when (grouping) {
+            Grouping.DAY -> DatabaseConstants.dayStartJulianForColumn(effectiveDateCol) + " = " + x
 
-        Grouping.MONTH ->
-            DatabaseConstants.yearOfMonthStart + " = " + x / MONTH_GROUPING_YEAR_X +
-                " AND " +
-                DatabaseConstants.month +
-                " = " +
-                x % MONTH_GROUPING_YEAR_X
+            Grouping.WEEK ->
+                DatabaseConstants.weekStartJulianForColumn(effectiveDateCol) + " = " +
+                    julianDayFromWeekNumber(x.toFloat())
 
-        Grouping.YEAR -> DatabaseConstants.yearOfYearStart + " = " + x
+            Grouping.MONTH ->
+                DatabaseConstants.yearOfMonthStartForColumn(effectiveDateCol) +
+                    " = " + (x / MONTH_GROUPING_YEAR_X) +
+                    " AND " +
+                    DatabaseConstants.monthForColumn(effectiveDateCol) +
+                    " = " + (x % MONTH_GROUPING_YEAR_X)
 
-        else -> null
+            Grouping.YEAR ->
+                DatabaseConstants.yearOfYearStartForColumn(effectiveDateCol) + " = " + x
+
+            else -> null
+        } ?: return null
+
+        val archiveFilter = if (filter != null) WHERE_NOT_ARCHIVE else WHERE_NOT_ARCHIVED
+        return "$periodClause AND $archiveFilter"
     }
 
     @Deprecated("Deprecated in Java")

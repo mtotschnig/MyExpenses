@@ -13,20 +13,13 @@ import org.totschnig.myexpenses.db2.asCategoryType
 import org.totschnig.myexpenses.model.CrStatus
 import org.totschnig.myexpenses.model.Grouping
 import org.totschnig.myexpenses.provider.BaseTransactionProvider.Companion.CTE_TABLE_NAME_FULL_ACCOUNTS
-import org.totschnig.myexpenses.provider.DatabaseConstants.DAY
 import org.totschnig.myexpenses.provider.DatabaseConstants.TREE_CATEGORIES
 import org.totschnig.myexpenses.provider.DatabaseConstants.WHERE_NOT_ARCHIVE
 import org.totschnig.myexpenses.provider.DatabaseConstants.WHERE_NOT_ARCHIVED
 import org.totschnig.myexpenses.provider.DatabaseConstants.WHERE_NOT_SPLIT
 import org.totschnig.myexpenses.provider.DatabaseConstants.WHERE_NOT_VOID
-import org.totschnig.myexpenses.provider.DatabaseConstants.YEAR
-import org.totschnig.myexpenses.provider.DatabaseConstants.month
 import org.totschnig.myexpenses.provider.DatabaseConstants.monthStartsOn
 import org.totschnig.myexpenses.provider.DatabaseConstants.nextWeekEndSqlite
-import org.totschnig.myexpenses.provider.DatabaseConstants.week
-import org.totschnig.myexpenses.provider.DatabaseConstants.yearOfMonthStart
-import org.totschnig.myexpenses.provider.DatabaseConstants.yearOfWeekStart
-import org.totschnig.myexpenses.provider.DatabaseConstants.yearOfYearStart
 import org.totschnig.myexpenses.provider.DatabaseConstants.yearStartsOnDay
 import org.totschnig.myexpenses.provider.DatabaseConstants.yearStartsOnMonth
 import org.totschnig.myexpenses.provider.TransactionProvider.QUERY_PARAMETER_AGGREGATE_NEUTRAL
@@ -976,6 +969,12 @@ fun buildTransactionGroupCte(
     val selection = listOfNotNull(accountQuery, selection?.takeIf { it.isNotEmpty() })
         .joinToString(" AND ")
     return buildString {
+        val effectiveDateForHome =
+            """coalesce((SELECT parent.$KEY_DATE FROM $TABLE_TRANSACTIONS child JOIN $TABLE_TRANSACTIONS parent ON parent.$KEY_ROWID = child.$KEY_PARENTID WHERE child.$KEY_ROWID = base.$KEY_PARENTID AND parent.$KEY_STATUS = $STATUS_ARCHIVE), (SELECT $KEY_DATE FROM $TABLE_TRANSACTIONS parent WHERE parent.$KEY_ROWID = base.$KEY_PARENTID AND parent.$KEY_STATUS = $STATUS_ARCHIVE), base.$KEY_DATE) AS effective_date"""
+
+        val effectiveDateDefault =
+            """coalesce((SELECT parent.$KEY_DATE FROM $TABLE_TRANSACTIONS child JOIN $TABLE_TRANSACTIONS parent ON parent.$KEY_ROWID = child.$KEY_PARENTID WHERE child.$KEY_ROWID = $VIEW_WITH_ACCOUNT.$KEY_PARENTID AND parent.$KEY_STATUS = $STATUS_ARCHIVE), (SELECT $KEY_DATE FROM $TABLE_TRANSACTIONS parent WHERE parent.$KEY_ROWID = $VIEW_WITH_ACCOUNT.$KEY_PARENTID AND parent.$KEY_STATUS = $STATUS_ARCHIVE), $VIEW_WITH_ACCOUNT.$KEY_DATE) AS effective_date"""
+
         // Base view of transactions with their historical equivalent amounts
         if (forHome != null) {
             append(
@@ -983,12 +982,14 @@ fun buildTransactionGroupCte(
             )
             append(exchangeRateJoin(VIEW_WITH_ACCOUNT, KEY_ACCOUNTID, forHome))
             append(equivalentAmountJoin(forHome))
-            append("), $CTE_SEARCH AS (SELECT base.*, $typeWithFallBack AS effective_type, ")
+            append(
+                "), $CTE_SEARCH AS (SELECT base.*, $effectiveDateForHome, $typeWithFallBack AS effective_type, "
+            )
             append("cast(CASE WHEN $KEY_CR_STATUS = '${CrStatus.VOID.name}' THEN 0 ELSE ")
             append(getAmountCalculation(forHome, "base", dynamicExpression))
             append(" END AS integer) AS $KEY_DISPLAY_AMOUNT FROM base)")
         } else {
-            append("WITH $CTE_SEARCH AS (SELECT $VIEW_WITH_ACCOUNT.*, ")
+            append("WITH $CTE_SEARCH AS (SELECT $VIEW_WITH_ACCOUNT.*, $effectiveDateDefault, ")
             append("$typeWithFallBack AS effective_type, ")
             append("cast(CASE WHEN $KEY_CR_STATUS = '${CrStatus.VOID.name}' THEN 0 ELSE ")
             append(KEY_AMOUNT)
@@ -996,19 +997,20 @@ fun buildTransactionGroupCte(
         }
         // Aggregate transactions into groups (Period + Account)
         append(", $CTE_TRANSACTION_GROUPS AS (SELECT ")
+        val dateColumn = "effective_date"
         val yearExpression = when (group) {
             Grouping.NONE -> "1"
-            Grouping.WEEK -> yearOfWeekStart
-            Grouping.MONTH -> yearOfMonthStart
-            Grouping.YEAR -> yearOfYearStart
-            else -> YEAR
+            Grouping.WEEK -> DatabaseConstants.yearOfWeekStartForColumn(dateColumn)
+            Grouping.MONTH -> DatabaseConstants.yearOfMonthStartForColumn(dateColumn)
+            Grouping.YEAR -> DatabaseConstants.yearOfYearStartForColumn(dateColumn)
+            else -> DatabaseConstants.yearForColumn(dateColumn)
         }
 
         val secondDef = when (group) {
             Grouping.NONE -> "1"
-            Grouping.DAY -> DAY
-            Grouping.WEEK -> week
-            Grouping.MONTH -> month
+            Grouping.DAY -> DatabaseConstants.dayForColumn(dateColumn)
+            Grouping.WEEK -> DatabaseConstants.weekForColumn(dateColumn)
+            Grouping.MONTH -> DatabaseConstants.monthForColumn(dateColumn)
             Grouping.YEAR -> "0"
         }
         append("$yearExpression AS $KEY_YEAR,")
@@ -1042,7 +1044,8 @@ fun buildTransactionGroupCte(
             )
         }
 
-        append("MAX($KEY_DATE) AS $KEY_DATE") // needed for julian day and week start calculation
+        // needed for julian day and week start calculation
+        append("MAX(effective_date) AS $KEY_DATE")
 
         if (breakdownByAccount) {
             append(",$KEY_CURRENCY")
@@ -1206,7 +1209,7 @@ fun getAmountCalculation(
     }
 
 fun periodEndExpression(group: Grouping): String {
-    val dateCol = "MAX(date)"
+    val dateCol = "MAX(effective_date)"
     return when (group) {
         Grouping.NONE -> "date('now', 'localtime')"
 
