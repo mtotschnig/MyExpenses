@@ -60,6 +60,8 @@ import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.provider.CTE_SEARCH
 import org.totschnig.myexpenses.provider.DataBaseAccount.Companion.HOME_AGGREGATE_ID
 import org.totschnig.myexpenses.provider.DatabaseConstants
+import org.totschnig.myexpenses.provider.DatabaseConstants.WHERE_NOT_ARCHIVE
+import org.totschnig.myexpenses.provider.DatabaseConstants.WHERE_NOT_ARCHIVED
 import org.totschnig.myexpenses.provider.KEY_ACCOUNTID
 import org.totschnig.myexpenses.provider.KEY_DATE
 import org.totschnig.myexpenses.provider.KEY_EXCHANGE_RATE
@@ -293,23 +295,29 @@ class HistoryChart : Fragment(), LoaderManager.LoaderCallbacks<Cursor> {
     private val effectiveDateCol =
         "coalesce((SELECT parent.$KEY_DATE FROM $TABLE_TRANSACTIONS child JOIN $TABLE_TRANSACTIONS parent ON parent.$KEY_ROWID = child.$KEY_PARENTID WHERE child.$KEY_ROWID = $CTE_SEARCH.$KEY_PARENTID AND parent.$KEY_STATUS = $STATUS_ARCHIVE), (SELECT $KEY_DATE FROM $TABLE_TRANSACTIONS parent WHERE parent.$KEY_ROWID = $CTE_SEARCH.$KEY_PARENTID AND parent.$KEY_STATUS = $STATUS_ARCHIVE), $CTE_SEARCH.$KEY_DATE)"
 
-    private fun buildGroupingClause(x: Int): String? = when (grouping) {
-        Grouping.DAY -> DatabaseConstants.dayStartJulianForColumn(effectiveDateCol) + " = " + x
+    private fun buildGroupingClause(x: Int): String? {
+        val periodClause = when (grouping) {
+            Grouping.DAY -> DatabaseConstants.dayStartJulianForColumn(effectiveDateCol) + " = " + x
 
-        Grouping.WEEK ->
-            DatabaseConstants.weekStartJulianForColumn(effectiveDateCol) + " = " +
-                julianDayFromWeekNumber(x.toFloat())
+            Grouping.WEEK ->
+                DatabaseConstants.weekStartJulianForColumn(effectiveDateCol) + " = " +
+                    julianDayFromWeekNumber(x.toFloat())
 
-        Grouping.MONTH ->
-            DatabaseConstants.yearOfMonthStartForColumn(effectiveDateCol) +
-                " = " + (x / MONTH_GROUPING_YEAR_X) +
-                " AND " +
-                DatabaseConstants.monthForColumn(effectiveDateCol) +
-                " = " + (x % MONTH_GROUPING_YEAR_X)
+            Grouping.MONTH ->
+                DatabaseConstants.yearOfMonthStartForColumn(effectiveDateCol) +
+                    " = " + (x / MONTH_GROUPING_YEAR_X) +
+                    " AND " +
+                    DatabaseConstants.monthForColumn(effectiveDateCol) +
+                    " = " + (x % MONTH_GROUPING_YEAR_X)
 
-        Grouping.YEAR -> DatabaseConstants.yearOfYearStartForColumn(effectiveDateCol) + " = " + x
+            Grouping.YEAR ->
+                DatabaseConstants.yearOfYearStartForColumn(effectiveDateCol) + " = " + x
 
-        else -> null
+            else -> null
+        } ?: return null
+
+        val archiveFilter = if (filter != null) WHERE_NOT_ARCHIVE else WHERE_NOT_ARCHIVED
+        return "$periodClause AND $archiveFilter"
     }
 
     @Deprecated("Deprecated in Java")
