@@ -10,7 +10,7 @@
     <string name="account_type_investment">Инвестиции</string>
     <string name="amount">Износ</string>
     <string name="already_defined">%1$s е веќе дефинирано</string>
-    <string name="app_name">My Expenses</string>
+    <string name="app_name">Мои трошоци</string>
     <string name="category">Категорија</string>
     <string name="backup_success">Базата на податоци и поставките се успешно зачувани во \"%1$s\".</string>
     <string name="contrib_feature_ad_free_label">Без реклами</string>
