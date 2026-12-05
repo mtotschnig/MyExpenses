@@ -732,7 +732,6 @@
     <ID>MaxLineLength:BaseTransactionProvider.kt:BaseTransactionProvider$"(select $KEY_BUDGET_ROLLOVER_PREVIOUS from $TABLE_BUDGET_ALLOCATIONS where $KEY_BUDGETID = ? AND $KEY_CATID = ? AND $KEY_YEAR = ? AND $KEY_SECOND_GROUP = ?),"</ID>
     <ID>MaxLineLength:BaseTransactionProvider.kt:BaseTransactionProvider$"(select $KEY_ONE_TIME from $TABLE_BUDGET_ALLOCATIONS where $KEY_BUDGETID = ? AND $KEY_CATID = ? AND $KEY_YEAR = ? AND $KEY_SECOND_GROUP = ?))"</ID>
     <ID>MaxLineLength:BaseTransactionProvider.kt:BaseTransactionProvider$"(select count(distinct $KEY_CURRENCY) from $TABLE_ACCOUNTS WHERE $KEY_EXCLUDE_FROM_TOTALS = 0 AND $KEY_CURRENCY != '$homeCurrency') &gt; 0"</ID>
-    <ID>MaxLineLength:BaseTransactionProvider.kt:BaseTransactionProvider$"CASE WHEN $KEY_DYNAMIC THEN coalesce(market_rate, $KEY_EXCHANGE_RATE) ELSE $KEY_EXCHANGE_RATE END AS $KEY_EXCHANGE_RATE"</ID>
     <ID>MaxLineLength:BaseTransactionProvider.kt:BaseTransactionProvider$"INSERT INTO $TABLE_ATTRIBUTES ($KEY_ATTRIBUTE_NAME, $KEY_CONTEXT) SELECT ?,? WHERE NOT EXISTS (SELECT 1 FROM $TABLE_ATTRIBUTES WHERE $KEY_ATTRIBUTE_NAME=? AND $KEY_CONTEXT = ? )"</ID>
     <ID>MaxLineLength:BaseTransactionProvider.kt:BaseTransactionProvider$"INSERT OR REPLACE INTO $TABLE_BUDGET_ALLOCATIONS ($KEY_BUDGETID, $KEY_CATID, $KEY_YEAR, $KEY_SECOND_GROUP, $KEY_BUDGET_ROLLOVER_PREVIOUS, $KEY_BUDGET_ROLLOVER_NEXT, $KEY_BUDGET, $KEY_ONE_TIME) "</ID>
     <ID>MaxLineLength:BaseTransactionProvider.kt:BaseTransactionProvider$"INSERT or REPLACE INTO $table SELECT DISTINCT ?, _id, ? FROM $TABLE_ATTRIBUTES WHERE $KEY_ATTRIBUTE_NAME = ? AND $KEY_CONTEXT = ?;"</ID>
@@ -837,7 +836,6 @@
     <ID>MaxLineLength:GroupQueryBreakdownTest.kt:GroupQueryBreakdownTest$// date(date, 'unixepoch', 'localtime', '-${monthDelta} day', 'start of month', '+1 month', '-1 day', '+${monthDelta} day')</ID>
     <ID>MaxLineLength:GroupedSpinnerAdapter.kt:GroupedSpinnerAdapter$fun getFirstSelectable: IndexedValue&lt;SpinnerItem&gt;?</ID>
     <ID>MaxLineLength:HistoryChart.kt:HistoryChart.Companion$// for the x axis we need an Integer for proper rendering, for printing the week range, we add the offset from monday</ID>
-    <ID>MaxLineLength:HistoryViewModel.kt:HistoryViewModel$accountId == 0L &amp;&amp; extras.containsKey(KEY_ACCOUNT_GROUPING) &amp;&amp; extras.getString(KEY_ACCOUNT_GROUPING) != AccountGrouping.CURRENCY.name</ID>
     <ID>MaxLineLength:IDiscoveryHelper.kt:IDiscoveryHelper.NO_OP$override fun discover</ID>
     <ID>MaxLineLength:IconCategory.kt:IconCategory$Buildings : IconCategory</ID>
     <ID>MaxLineLength:IconCategory.kt:IconCategory$Business : IconCategory</ID>
@@ -937,7 +935,6 @@
     <ID>MaxLineLength:RemindRateDialogFragment.kt:RemindRateDialogFragment$if (binding.rating.rating &gt;= POSITIVE_RATING) R.id.RATE_COMMAND else R.id.FEEDBACK_COMMAND</ID>
     <ID>MaxLineLength:RemindRateDialogFragment.kt:RemindRateDialogFragment$setText(if (rating &gt;= POSITIVE_RATING) R.string.dialog_remind_rate_yes else R.string.pref_send_feedback_title)</ID>
     <ID>MaxLineLength:RemindRateDialogFragment.kt:RemindRateDialogFragment.Companion$val nextReminder = prefHandler.getLong(PrefKey.NEXT_REMINDER_RATE, Utils.getInstallTime(activity) + DateUtils.DAY_IN_MILLIS * 30)</ID>
-    <ID>MaxLineLength:RepositoryAccount.kt:AccountOpeningInfo</ID>
     <ID>MaxLineLength:RepositoryAttributes.kt:private</ID>
     <ID>MaxLineLength:RepositoryPaymentMethod.kt:"(select count(*) from $TABLE_TRANSACTIONS WHERE $KEY_METHODID=$TABLE_METHODS.$KEY_ROWID) AS $KEY_MAPPED_TRANSACTIONS"</ID>
     <ID>MaxLineLength:RepositoryTransaction.kt:*</ID>
@@ -945,7 +942,6 @@
     <ID>MaxLineLength:RestoreFromCloudDialogFragment.kt:RestoreFromCloudDialogFragment$if (binding.passwordLayout.passwordLayout.visibility == View.VISIBLE) binding.passwordLayout.passwordEdit.text.toString() else null</ID>
     <ID>MaxLineLength:RestoreViewModel.kt:RestoreViewModel$CalendarContract.Events.CALENDAR_ID + " = ? AND " + CalendarContract.Events.DESCRIPTION</ID>
     <ID>MaxLineLength:RoadmapViewModel.kt:RoadmapViewModel$it?.compareTo(VOTE_REMINDER_DAYS) == 1 &amp;&amp; TimeUnit.MILLISECONDS.toDays(System.currentTimeMillis() - prefHandler.getLong(PrefKey.VOTE_REMINDER_LAST_CHECK, 0)) &gt; VOTE_REMINDER_DAYS</ID>
-    <ID>MaxLineLength:SealedAccountMarkExportedTest.kt:SealedAccountMarkExportedTest$val cursor = resolver.query(TransactionProvider.TRANSACTIONS_URI, arrayOf("count(*)"), "$KEY_STATUS = $STATUS_EXPORTED", null, null)!!</ID>
     <ID>MaxLineLength:SelectSingleMethodDialogFragment.kt:SelectSingleMethodDialogFragment.Companion$fun</ID>
     <ID>MaxLineLength:SetupSyncDialogFragment.kt:SetupSyncDialogFragment$if (!it) CrashHandler.report(IllegalStateException("setupSynchronization returned false "))</ID>
     <ID>MaxLineLength:SetupSyncDialogFragment.kt:painter = painterResource(id = if (linkState == SyncSource.LOCAL) R.drawable.ic_menu_delete else R.drawable.ic_menu_done)</ID>
@@ -1002,7 +998,6 @@
     <ID>MaxLineLength:TransactionListViewModel.kt:TransactionListViewModel$withTransfers -&gt; effectiveTypeExpressionIncludeTransfers(typeWithFallback) + " = " + type.asCategoryType</ID>
     <ID>MaxLineLength:TransactionPagingSource.kt:TransactionPagingSource$if</ID>
     <ID>MaxLineLength:TransactionRenderer.kt:ItemRenderer$is ResolvedExtraInfo.Trade -&gt; context.getString(resolvedExtraInfo.trade.type.label) + " " + resolvedExtraInfo.trade.assetSymbol</ID>
-    <ID>MaxLineLength:TransferDelegate.kt:TransferDelegate$if</ID>
     <ID>MaxLineLength:TransferTest.kt:TransferTest$TransactionProvider.TRANSACTIONS_URI.buildUpon().appendPath(TransactionProvider.URI_SEGMENT_UNLINK_TRANSFER)</ID>
     <ID>MaxLineLength:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$"$KEY_CURRENCY = (SELECT $KEY_CODE FROM $TABLE_CURRENCIES WHERE -$KEY_ROWID = ?) AND $KEY_GROUPING = ?"</ID>
     <ID>MaxLineLength:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$/* upgradeInfoList.add( getString( R.string.upgrade_info_557, getString(R.string.pref_category_title_ui), "${getString(R.string.help_MyExpenses_title)} -&gt; ${localizedContext.compactItemRendererTitle()}" ) )*/</ID>
@@ -1244,7 +1239,6 @@
     <ID>NewLineAtEndOfFile:HelpDialogHelperTest.kt:org.totschnig.myexpenses.util.HelpDialogHelperTest.kt</ID>
     <ID>NewLineAtEndOfFile:HistoryAccountInfo.kt:org.totschnig.myexpenses.viewmodel.data.HistoryAccountInfo.kt</ID>
     <ID>NewLineAtEndOfFile:HistoryActivity.kt:org.totschnig.myexpenses.activity.HistoryActivity.kt</ID>
-    <ID>NewLineAtEndOfFile:HistoryViewModel.kt:org.totschnig.myexpenses.viewmodel.HistoryViewModel.kt</ID>
     <ID>NewLineAtEndOfFile:IAccount.kt:org.totschnig.myexpenses.model2.IAccount.kt</ID>
     <ID>NewLineAtEndOfFile:IDiscoveryHelper.kt:org.totschnig.myexpenses.ui.IDiscoveryHelper.kt</ID>
     <ID>NewLineAtEndOfFile:IapActivity.kt:org.totschnig.myexpenses.activity.IapActivity.kt</ID>
@@ -1365,7 +1359,6 @@
     <ID>NewLineAtEndOfFile:RecurrenceAdapter.kt:org.totschnig.myexpenses.adapter.RecurrenceAdapter.kt</ID>
     <ID>NewLineAtEndOfFile:RemindRateDialogFragment.kt:org.totschnig.myexpenses.dialog.RemindRateDialogFragment.kt</ID>
     <ID>NewLineAtEndOfFile:Repository.kt:org.totschnig.myexpenses.db2.Repository.kt</ID>
-    <ID>NewLineAtEndOfFile:RepositoryAccount.kt:org.totschnig.myexpenses.db2.RepositoryAccount.kt</ID>
     <ID>NewLineAtEndOfFile:RepositoryAccountFlags.kt:org.totschnig.myexpenses.db2.RepositoryAccountFlags.kt</ID>
     <ID>NewLineAtEndOfFile:RepositoryAccountTypes.kt:org.totschnig.myexpenses.db2.RepositoryAccountTypes.kt</ID>
     <ID>NewLineAtEndOfFile:RepositoryAttachments.kt:org.totschnig.myexpenses.db2.RepositoryAttachments.kt</ID>
@@ -1391,7 +1384,6 @@
     <ID>NewLineAtEndOfFile:RoadmapVoteActivity.kt:org.totschnig.myexpenses.activity.RoadmapVoteActivity.kt</ID>
     <ID>NewLineAtEndOfFile:SafSetup.kt:org.totschnig.myexpenses.activity.SafSetup.kt</ID>
     <ID>NewLineAtEndOfFile:SafePreference.kt:org.totschnig.myexpenses.preference.SafePreference.kt</ID>
-    <ID>NewLineAtEndOfFile:SealedAccountMarkExportedTest.kt:org.totschnig.myexpenses.repository.SealedAccountMarkExportedTest.kt</ID>
     <ID>NewLineAtEndOfFile:SecurePreferenceDataStore.kt:org.totschnig.myexpenses.preference.SecurePreferenceDataStore.kt</ID>
     <ID>NewLineAtEndOfFile:SelectCategoryBaseDialogFragment.kt:org.totschnig.myexpenses.dialog.SelectCategoryBaseDialogFragment.kt</ID>
     <ID>NewLineAtEndOfFile:SelectCategoryMoveTargetDialogFragment.kt:org.totschnig.myexpenses.dialog.SelectCategoryMoveTargetDialogFragment.kt</ID>
@@ -1485,7 +1477,6 @@
     <ID>NewLineAtEndOfFile:TransactionSort.kt:org.totschnig.myexpenses.model.sort.TransactionSort.kt</ID>
     <ID>NewLineAtEndOfFile:TransactionTest.kt:org.totschnig.myexpenses.repository.TransactionTest.kt</ID>
     <ID>NewLineAtEndOfFile:TransferCriterion.kt:org.totschnig.myexpenses.provider.filter.TransferCriterion.kt</ID>
-    <ID>NewLineAtEndOfFile:TransferDelegate.kt:org.totschnig.myexpenses.delegate.TransferDelegate.kt</ID>
     <ID>NewLineAtEndOfFile:TransferTest.kt:org.totschnig.myexpenses.repository.TransferTest.kt</ID>
     <ID>NewLineAtEndOfFile:TwoPanePreference.kt:org.totschnig.myexpenses.fragment.TwoPanePreference.kt</ID>
     <ID>NewLineAtEndOfFile:UiModule.kt:org.totschnig.myexpenses.di.UiModule.kt</ID>
