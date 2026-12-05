@@ -197,6 +197,8 @@ class Fixture(inst: Instrumentation) {
 
             "IRR" -> 2521924.84
 
+            "MKD" -> 73.74
+
             else -> throw IllegalArgumentException(
                 "Exchange rate missing for: ${defaultCurrency.code}"
             )
