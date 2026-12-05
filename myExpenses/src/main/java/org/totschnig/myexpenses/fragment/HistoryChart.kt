@@ -356,10 +356,14 @@ class HistoryChart : Fragment(), LoaderManager.LoaderCallbacks<Cursor> {
         Grouping.MONTH -> {
             val year = (x / MONTH_GROUPING_YEAR_X).toInt()
             val month = (x % MONTH_GROUPING_YEAR_X).toInt() + 1
-            YearMonth.of(year, month).atEndOfMonth().toString()
+            YearMonth.of(year, month).atEndOfMonth()
+                .plusDays((prefHandler.monthStart - 1).toLong()).toString()
         }
 
-        Grouping.YEAR -> LocalDate.of(x.toInt(), LAST_MONTH_OF_YEAR, LAST_DAY_OF_YEAR).toString()
+        Grouping.YEAR -> LocalDate.of(x.toInt() + 1, 1, 1)
+            .plusMonths((prefHandler.yearStart.monthValue - 1).toLong())
+            .plusDays((prefHandler.yearStart.dayOfMonth - 1).toLong())
+            .minusDays(1).toString()
 
         else -> ""
     }
