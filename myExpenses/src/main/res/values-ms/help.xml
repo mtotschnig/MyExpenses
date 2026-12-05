@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="help_menu_commands">Perintah menu</string>
     <string name="help_contextual_actions">Tindakan konteksual</string>
     <string name="help_contextual_actions_help">Menu untuk tindakan konteksual dipaparkan dengan mengetik lama pada masukan senarai.</string>
@@ -129,4 +129,118 @@
     <string name="cab_show_transactions_help_text">Buka satu dialog yang menyenaraikan semua transaksi terpeta ke kategori terpilih dalam akaun semasa.</string>
     <string name="menu_BudgetActivity_back_forward_help_text">Bandingkan bajet dengan perbelanjaan bagi tempoh masa lepas dan akan datang.</string>
     <string name="cab_ManageCategories_select_help_text">Petakan kategori terpilih ke transaksi dan kembali ke borang transaksi.</string>
+    <string name="help_MyExpensesV2_accounts_info">Urus akaun anda dan jejaki nilai bersih anda. Tukar antara senarai akaun dan penyata imbangan menggunakan menu junjung alat. Gunakan menu &lt;img src="tune"&gt; &lt;b&gt;%1$s&lt;/b&gt; untuk mengumpul dan mengisih akaun, serta menu &lt;img src="data"&gt; &lt;b&gt;%2$s&lt;/b&gt; untuk mengkonfigurasi jenis, bendera dan mata wang. Ketik akaun untuk melihat ringkasannya, atau ikon &lt;img src="ic_chevron_end"&gt; untuk melihat transaksinya. Ikon &lt;img src="more"&gt; menyediakan tindakan tambahan bagi setiap akaun.</string>
+    <string name="help_MyExpensesV2_transactions_info">Lihat dan urus transaksi untuk akaun yang dipilih. Gunakan butang tindakan terapung untuk menambah transaksi baharu.</string>
+    <string name="help_MyExpensesV2_portfolio_info">Jejaki pelaburan anda dalam portfolio ini. Anda boleh mengimport dagangan dan melihat taburan aset anda. Ringkasan akaun dipautkan ke skrin harga, di mana harga semasa aset boleh ditetapkan.</string>
+    <string name="menu_import_trades_help_text">Import dagangan pelaburan daripada fail CSV ke dalam portfolio anda.</string>
+    <string name="menu_sync_help_text">Cetuskan penyegerakan serta-merta dengan perkhidmatan awan yang dikonfigurasikan untuk akaun semasa.</string>
+    <string name="popup_MyExpenses_toolbar_intro">Mengetik pada bar alatan (label akaun atau baki semasa) akan memaparkan ringkasan akaun terperinci dan menu dengan entri berikut:</string>
+    <string name="popup_MyExpenses_toolbar_copy_text">Salin baki semasa ke papan keratan.</string>
+    <string name="popup_MyExpenses_toolbar_new_balance">Kira perbezaan antara baki semasa dan nilai baharu.</string>
+    <string name="menu_scan_mode_help_text">Aktifkan mod imbasan untuk mengimbas resit dengan cepat.</string>
+    <string name="cab_link_help_text">Perbelanjaan dalam satu akaun boleh dipautkan dengan pendapatan dalam akaun lain. Jika akaun mempunyai mata wang yang sama, kedua-dua transaksi mesti mempunyai amaun yang sama.</string>
+    <string name="help_ManageParties_select_mapping_info">Pilih pihak dengan mengetik padanya.</string>
+    <string name="help_ManageParties_select_filter_info">Pilih semua pihak yang anda ingin gunakan untuk menapis senarai transaksi.</string>
+    <string name="help_fab_confirm_selection">Gunakan butang tindakan terapung untuk mengesahkan pilihan.</string>
+    <string name="help_ManageParties_mergeMode_info_1">Pilih pihak pendua yang anda ingin gabungkan.</string>
+    <string name="help_ManageParties_mergeMode_info_2">Anda akan diminta untuk memilih varian yang ingin dikekalkan.</string>
+    <string name="menu_merge_help_text">Jika pihak yang sama muncul beberapa kali dalam senarai dengan variasi ejaan yang berbeza, anda boleh menggabungkannya.</string>
+    <string name="help_ManageTemplates_planner_title">Pengulangan akan datang</string>
+    <string name="help_ManageTemplates_planner_intro">Ketik dan tahan pada contoh terbuka untuk memulakan pemilihan berbilang. Mengetik pada permulaan atau penghujung julat tarikh membolehkan anda meluaskan julat ke masa lalu atau masa depan.</string>
+    <string name="help_ManageCategories_select_filter_info">Klik pada entri untuk memulakan pemilihan berbilang.</string>
+    <string name="help_ManageCategories_expand_collapse">Klik pada ikon &lt;img src="ic_expand_more"&gt;/&lt;img src="ic_expand_less"&gt; untuk mengembangkan atau meruntuhkan kategori.</string>
+    <string name="help_ManageCategories_manage_context">Klik pada entri untuk memaparkan menu konteksnya. Ketik dan tahan untuk memulakan pemilihan berbilang.</string>
+    <string name="cab_ManageCategories_create_sub_cat_help_text">Membuka dialog untuk mencipta subkategori baharu di bawah kategori yang dipilih. Subkategori boleh disusun secara bersarang tanpa had kedalaman.</string>
+    <string name="cab_ManageCategories_move_help_text">Sebarang kategori (bersama subkategorinya) boleh dialihkan ke kategori induk baharu. Subkategori boleh diubah menjadi kategori utama.</string>
+    <string name="cab_ManageCategories_merge_help_text">Kategori daripada jenis yang sama boleh digabungkan.</string>
+    <string name="menu_chart_help_text">Togol keterlihatan carta.</string>
+    <string name="form_default_action_help_text">Bagi setiap templat, anda boleh mengkonfigurasi sama ada ketikan pendek padanya dalam senarai templat akan menyimpan contoh serta-merta atau membuka borang penyuntingan untuk diubah suai sebelum disimpan. Anda sentiasa boleh mengakses kedua-dua tindakan melalui ketikan lama.</string>
+    <string name="form_split_parts_heading_help_text_1">Gunakan ikon + untuk memasukkan seberapa banyak bahagian agihan yang diperlukan.</string>
+    <string name="form_split_parts_heading_help_text_2">Medan amaun akan dikemas kini secara automatik dengan jumlah bahagian, melainkan anda memasukkan amaun secara manual, dalam kes ini perbezaan antara jumlah bahagian dan amaun (amaun belum diagihkan) akan dipaparkan.</string>
+    <string name="menu_save_and_new_help_text">Jika ini ditanda, selepas anda menyimpan data, borang dibiarkan terbuka untuk mencipta transaksi baharu dengan data yang sama.</string>
+    <string name="menu_templates_help_text">Buka menu yang menyenaraikan semua templat untuk memuatkannya dengan cepat ke dalam borang.</string>
+    <string name="menu_create_template_from_transaction_help_text">Jika ini ditanda, transaksi juga akan disimpan sebagai templat. Anda boleh menentukan tajuknya dan menetapkan pelan untuk pengulangan automatik secara pilihan.</string>
+    <string name="form_AccountEdit_active_tags_help_text">Anda boleh mengaitkan satu atau lebih tanda nama aktif dengan setiap akaun. Apabila anda mencipta transaksi baharu, ia akan ditag secara automatik dengan tanda nama tersebut berdasarkan akaun yang dipilih.</string>
+    <string name="help_ManageSyncBackends_encryption">Bagi setiap bahagian belakang, anda boleh menetapkan kata laluan berbeza untuk menyulitkan data penyegerakan. Anda tidak boleh menukar bahagian belakang sedia ada daripada tidak disulitkan kepada disulitkan. Anda perlu mencipta semula bahagian belakang baharu dalam kes tersebut. Jika anda menggunakan ciri menyimpan sandaran automatik pada bahagian belakang penyegerakan, fail ini tidak disulitkan dengan kata laluan khusus bahagian belakang. Sebaliknya anda boleh menetapkan kata laluan yang digunakan untuk semua fail sandaran dalam bahagian Keselamatan pada Skrin Tetapan.</string>
+    <string name="help_ManageSyncBackends_saf">Pilihan ini membolehkan anda memilih folder melalui Dialog Pemilih Fail Android. Ia berguna terutamanya jika anda telah memasang apl storan awan yang menyokong pemilihan folder untuk menyimpan kandungan, seperti NextCloud.</string>
+    <string name="help_BudgetActivity_info" tools:ignore="UnusedResources">Dengan menentukan belanjawan, anda menentukan jumlah keseluruhan yang ingin dibelanjakan dalam tempoh tertentu. Anda juga boleh memperuntukkan amaun untuk kategori dan subkategori. Anda kemudiannya memantau jumlah yang telah dibelanjakan dan baki yang tinggal untuk dibelanjakan.</string>
+    <string name="help_Budget_amount_click">Mengetik pada amaun dibelanjawankan membolehkan anda mengubahnya.</string>
+    <string name="help_Budget_amount_click_1">Mengubah amaun tidak akan menjejaskan tempoh lalu. Melainkan anda memutuskan untuk menetapkannya untuk tempoh semasa sahaja, ia akan menjejaskan tempoh masa depan.</string>
+    <string name="help_Budget_spent_click">Mengetik pada amaun dibelanjakan akan menyenaraikan semua transaksi yang berkaitan dengan belanjawan semasa dan kategori yang sepadan.</string>
+    <string name="menu_BudgetActivity_edit_help_text">Ubah definisi belanjawan.</string>
+    <string name="menu_budget_allocated_only_help_text">Dengan mengaktifkan pilihan ini, hanya kategori yang diperuntukkan amaun sahaja yang akan dipaparkan.</string>
+    <string name="menu_BudgetActivity_delete_help_text">Belanjawan yang dipaparkan semasa akan dipadamkan.</string>
+    <string name="menu_BudgetActivity_rollover_help_text">Jika perbelanjaan anda kurang atau melebihi belanjawan, anda boleh membawa baki perbezaan ke tempoh seterusnya, supaya amaun yang boleh diperuntukkan di sana bertambah atau berkurang. Terdapat tiga pilihan:</string>
+    <string name="menu_BudgetActivity_rollover_total">Hanya baki untuk jumlah keseluruhan belanjawan yang dibawa ke hadapan, supaya hanya jumlah belanjawan tempoh seterusnya bertambah atau berkurang.</string>
+    <string name="menu_BudgetActivity_rollover_categories">Baki untuk setiap kategori dibawa ke hadapan, dan peruntukan yang sepadan dalam tempoh seterusnya akan terjejas.</string>
+    <string name="menu_BudgetActivity_rollover_edit">Pilihan ini membolehkan anda mengkonfigurasi perataan baki dengan tepat. Sebagai contoh, anda boleh menetapkan perataan separa hanya untuk sebahagian kategori atau subkategori, dan membawa baki bahagian selebihnya pada jumlah belanjawan.</string>
+    <string name="help_ManageBudgets_title">Senarai semua belanjawan</string>
+    <string name="help_ManageBudgets_info">Skrin ini menunjukkan ringkasan semua belanjawan yang telah anda cipta. Gunakan butang tindakan terapung untuk mencipta belanjawan baharu. Mengetik pada entri senarai memaparkan satu belanjawan.</string>
+    <string name="help_BudgetEdit_title">Borang belanjawan</string>
+    <string name="help_BudgetEdit_info">Gunakan borang ini untuk mencipta belanjawan baharu atau menyunting belanjawan sedia ada.</string>
+    <string name="form_BudgetEdit_title_help_text">Tajuk belanjawan membantu mengenalpasti belanjawan dalam senarai belanjawan.</string>
+    <string name="form_BudgetEdit_amount_help_text">Berapa banyak wang yang tersedia dalam konteks belanjawan ini.</string>
+    <string name="form_BudgetEdit_accounts_help_text">Belanjawan sama ada terhad kepada satu akaun; merangkumi semua akaun dengan mata wang yang sama; atau merujuk kepada jumlah agregat merentasi semua mata wang.</string>
+    <string name="form_BudgetEdit_filter_help_text">Belanjawan boleh ditapis mengikut kategori, pihak, kaedah atau keadaan. Hanya transaksi yang sepadan dengan penapis ini diambil kira.</string>
+    <string name="form_BudgetEdit_type_help_text">Belanjawan ditakrifkan sama ada biasa (harian, bulanan, mingguan, tahunan) atau sekali sahaja. Bagi belanjawan sekali sahaja, anda menentukan permulaan dan penghujung tempohnya. Belanjawan biasa (yang tidak ditapis) boleh ditetapkan sebagai lalai: Ini bermakna senarai transaksi (jika dikonfigurasikan untuk mengelompokkan data mengikut hari, minggu, bulan atau tahun) akan menunjukkan kemajuan bagi belanjawan ini untuk setiap tempoh.</string>
+    <string name="cab_remap_help_text">Gunakan arahan dalam sub-menu ini jika anda ingin mengubah sifat yang diberikan (akaun, kategori, pembayar/penerima atau kaedah pembayaran) untuk semua transaksi yang dipilih.</string>
+    <string name="form_tags_help_text">Ikon + membolehkan memilih tanda nama sedia ada dan mencipta tanda nama baharu. Ikon x pada setiap tanda nama membolehkan memadamkan pemetaan antara transaksi dan tanda nama.</string>
+    <string name="help_ManageTags_select_filter_info">Pilih atau nyahpilih tanda nama untuk menapis senarai transaksi dengan mengetik padanya.</string>
+    <string name="help_ManageTags_manage_info">Cipta tanda nama baharu dengan memasukkannya ke dalam medan teks.</string>
+    <string name="help_ManageTags_select_mapping_info">Petakan atau nyahpetak tanda nama dengan mengetik padanya. Gunakan butang tindakan terapung untuk mengesahkan pemetaan.</string>
+    <string name="help_ManageTags_context_menu_info">Ketik pada ikon &lt;img src=more&gt; untuk menyunting, menetapkan warna, atau memadamkan tanda nama.</string>
+    <string name="help_debt_managment">Kaitkan hutang dengan pihak, periksa senarai transaksi dan kira baki yang tinggal.</string>
+    <string name="cab_debts_help_text">Submenu ini membolehkan mendefinisikan hutang baharu yang dikaitkan dengan pihak yang dipilih, dan mengurus hutang sedia ada: memeriksa sejarah transaksi dan baki yang tinggal serta menyunting, menutup atau memadamkannya.</string>
+    <string name="form_DebtEdit_label_help_text">Label membolehkan memilih hutang pada borang transaksi untuk menandakan transaksi sebagai bayaran pendahuluan.</string>
+    <string name="form_DebtEdit_amount_help_text">Masukkan amaun asal hutang. Transaksi yang dipautkan kepada hutang akan mengurangkan atau menambah baki. Gunakan suis untuk membezakan antara hutang yang anda hutang dan hutang yang dihutangkan kepada anda. Jika anda memilih mata wang selain mata wang tempatan anda, hutang hanya akan kelihatan dalam akaun dengan mata wang yang sama.</string>
+    <string name="form_DebtEdit_date_help_text">Masukkan tarikh hutang diwujudkan.</string>
+    <string name="help_SetupSync_info">Skrin ini membolehkan anda memilih data yang ingin disegerakkan antara peranti dan bahagian belakang. Ia menyenaraikan semua akaun pada peranti anda yang belum disegerakkan ke bahagian belakang lain, dan semua akaun yang disimpan pada bahagian belakang. Mengetik pada &lt;img src=ic_hchain_broken&gt; / &lt;img src=ic_hchain&gt; akan memilih atau nyahpilih akaun untuk penyegerakan. Jika anda memilih akaun yang sudah wujud secara tempatan dan luaran, anda perlu memutuskan sama ada data pada peranti anda patut mengatasi data sedia ada pada bahagian belakang pada awalnya, atau sebaliknya.</string>
+    <string name="menu_parent_category_selection_help_text">Dengan pilihan ini anda menyesuaikan ketikan pada kategori yang mempunyai subkategori: Jika ditanda, ketikan pendek akan memilih kategori; jika tidak ditanda, ketikan pendek akan mengembangkan / meruntuhkan kategori. Dalam kes terakhir, pilihan tersedia daripada menu konteks.</string>
+    <string name="help_WebUI_info_1">Buka URL yang dipaparkan pada sari kata daripada pelayar web pada komputer anda.</string>
+    <string name="help_WebUI_info_2">Pada masa ini antaramuka pengguna web tidak menyokong pemindahan atau transaksi agihan.</string>
+    <string name="help_WebUI_info_3">Anda boleh menetapkan kata laluan untuk melindungi akses. Dalam dialog yang dipaparkan oleh pelayar web, hanya kata laluan yang diambil kira, nama pengguna diabaikan.</string>
+    <string name="help_WebUI_info_4">Apabila memaparkan transaksi untuk akaun yang dipilih, antaramuka pengguna web akan menggunakan penapis sama yang anda tetapkan dengan apl pada peranti Android.</string>
+    <string name="cab_MyExpenses_select_help_text">Pemilihan berbilang boleh dimulakan dengan memilih arahan ini, atau dengan ketik dan tahan pada entri senarai.</string>
+    <string name="help_DebtOverview_info">Klik pada entri untuk mengembangkan / meruntuhkan.</string>
+    <string name="debt_help_overflow">Bagi setiap hutang, gunakan menu di sudut atas sebelah kanan untuk menyunting, menutup, memadam atau berkongsi. Hutang mata wang asing secara pilihan boleh disenaraikan dengan amaun setara dalam mata wang tempatan.</string>
+    <string name="menu_show_all_help_text">Hutang yang telah ditutup atau dilaskan (baki adalah 0) hanya akan ditunjukkan jika pilihan ini ditanda.</string>
+    <string name="menu_type_filter_help_text">Apabila pilihan ini diaktifkan, anda boleh memilih untuk hanya memaparkan kategori perbelanjaan, pendapatan atau pemindahan.</string>
+    <string name="menu_aggregate_neutral_categories_help_text">Transaksi yang dipetakan kepada kategori pendapatan sentiasa dikira sebagai pendapatan, transaksi yang dipetakan kepada kategori perbelanjaan sentiasa dikira sebagai perbelanjaan. Pilihan ini membolehkan anda mengkonfigurasi bagaimana transaksi yang dipetakan kepada kategori berkecuali dikira: Secara lalai jika ia positif ia mewakili pendapatan, jika negatif perbelanjaan. Tetapi jika pilihan ini diaktifkan, ia sentiasa dimasukkan ke dalam kedua-dua jumlah pendapatan dan perbelanjaan anda.</string>
+    <string name="cab_MyExpenses_filter_help_text">Cari transaksi dengan sifat yang sama.</string>
+    <string name="menu_archive_help_text">Selepas memilih julat tarikh, semua transaksi untuk tempoh ini akan dikumpulkan menjadi satu item Ringkasan Arkib dalam senarai transaksi anda. Ketik item Arkib untuk memeriksa transaksi di dalamnya, atau gunakan menunya untuk menyahbungkus atau memadamkannya.</string>
+    <string name="fab_create_portfolio_help_text">Cipta portfolio untuk menjejaki pelaburan, saham atau aset bukan tunai yang lain. Versi percuma terhad kepada satu portfolio.</string>
+    <string name="fab_expense_help_text">Cipta transaksi perbelanjaan baharu.</string>
+    <string name="fab_income_help_text">Cipta transaksi pendapatan baharu.</string>
+    <string name="fab_transfer_help_text">Cipta pemindahan antara dua akaun.</string>
+    <string name="fab_split_help_text">Cipta transaksi agihan untuk mengkategorikan bahagian perbelanjaan atau pendapatan secara berasingan.</string>
+    <string name="fab_scan_help_text">Imbas resit untuk mengekstrak data secara automatik menggunakan OCR.</string>
+    <string name="fab_trade_buy_help_text">Rekod pembelian aset dalam portfolio anda.</string>
+    <string name="fab_trade_sell_help_text">Rekod jualan aset dalam portfolio anda.</string>
+    <string name="fab_trade_deposit_help_text">Tambah tunai ke dalam baki portfolio anda.</string>
+    <string name="fab_trade_withdraw_help_text">Keluarkan tunai daripada baki portfolio anda.</string>
+    <string name="fab_trade_transfer_help_text">Pindahkan aset antara portfolio.</string>
+    <string name="menu_ManageBudgets_grouping_help_text">Senarai belanjawan boleh dikumpulkan sama ada mengikut akaun atau mengikut jenis belanjawan.</string>
+    <string name="help_PriceHistory_info">Akaun mata wang asing boleh dikonfigurasikan untuk menggunakan kadar pertukaran dinamik. Setiap hari anda boleh memuat turun atau memasukkan kadar khusus relatif kepada mata wang tempatan anda. Skrin ini menyenaraikan kadar tersimpan untuk mata wang yang diberikan bagi setiap hari hingga tarikh transaksi tertua. Sumber kadar ditunjukkan seperti berikut:</string>
+    <string name="cab_PriceHistory_download_help_text">Muat turun kadar untuk tarikh yang diberikan daripada penyedia yang dikonfigurasikan. Sesetengah penyedia tidak menyediakan kadar bagi setiap tarikh, contohnya pada hujung minggu atau cuti umum, dan sebaliknya mengembalikan kadar terdahulu.</string>
+    <string name="cab_PriceHistory_add_help_text">Masukkan kadar secara manual untuk tarikh yang diberikan. Kadar yang disediakan oleh pengguna mempunyai keutamaan mengatasi kadar yang dimuat turun.</string>
+    <string name="dynamic_exchange_rate_help_text_1">Jika akaun mata wang asing dikonfigurasikan untuk menggunakan kadar pertukaran dinamik, anda boleh menetapkan amaun setara khusus untuk setiap transaksi.</string>
+    <string name="dynamic_exchange_rate_help_text_2">Nilai semasa akaun mata wang asing dengan kadar pertukaran dinamik dikira berdasarkan kadar pertukaran terkini.</string>
+    <string name="dynamic_exchange_rate_help_text_3">Pilihan %s membolehkan anda menjejaki nilai bersih terkini untuk semua akaun anda.</string>
+    <string name="help_user_exchange_rate">Kadar ini telah disediakan oleh pengguna semasa menyunting amaun setara bagi sesuatu transaksi.</string>
+    <string name="help_calculated_exchange_rate">Kadar ini telah dikira secara automatik daripada kadar sedia ada, apabila mata wang tempatan dikonfigurasi semula.</string>
+    <string name="help_PrintLayoutConfiguration_info">Lajur boleh diubah saiz dengan menyeret segi empat tepat hitam di antara lajur. Ikon &lt;img src=add_column_start&gt; dan &lt;img src=add_column_end&gt; membolehkan anda menambah lajur baharu. Medan boleh diseret, dan sama ada dilepaskan ke kedudukan baharu atau ke kawasan kitar semula. Jika anda melepaskan medan ke atas medan lain, anda mencipta medan gabungan, iaitu kedua-dua medan akan dicetak bersama pada satu baris.</string>
+    <string name="account_types_help_v2">Jenis akaun mengklasifikasikan akaun sebagai
+        \n\u2022 <b>Aset</b> (sesuatu yang anda miliki, seperti tunai, akaun bank, atau pelaburan) atau sebagai
+        \n\u2022 <b>Liabiliti</b> (sesuatu yang anda hutang, seperti kad kredit atau pinjaman).
+        \nAnda boleh menambah jenis tersuai dan menetapkan susunannya, yang terutamanya mempengaruhi cara ia muncul dalam penyata imbangan.</string>
+    <string name="account_flags_help_v2">Bendera membolehkan anda mengkonfigurasi keterlihatan dan keutamaan akaun:
+        \n\u2022 Sembunyikan akaun yang jarang digunakan, sambil tetap memilih sama ada akaun tidak kelihatan dimasukkan dalam akaun agregat dan penyata imbangan.
+        \n\u2022 Utamakan akaun kegemaran dalam pemilihan akaun pada borang transaksi.
+        \nAnda juga boleh menggunakan bendera untuk menunjukkan akaun milik tujuan khusus, seperti akaun isi rumah berbanding peribadi, dan kemudian secara alternatif hanya menunjukkan salah satu dengannya.</string>
+    <string name="menu_balance_sheet_help_text">"Penyata imbangan menunjukkan nilai bersih semua akaun anda sebagai perbezaan antara Aset anda (apa yang anda miliki) dan Liabiliti anda (apa yang anda hutang). Ia mencerminkan kedudukan kewangan anda pada saat yang dipilih — sama ada pada masa lalu, masa kini, atau masa depan. Persembahan penyata imbangan juga dipengaruhi oleh bendera (yang boleh mengubah penyertaan akaun dalam jumlah keseluruhan)."</string>
+    <string name="menu_balance_sheet_help_text_date">Klik pada tarikh untuk memilih tarikh berbeza.</string>
+    <string name="cab_flag_help_text">Tetapkan bendera kepada akaun yang dipilih, cth. Kegemaran atau Tidak Aktif.</string>
+    <string name="form_payer_or_payee_help_text">Medan ini membolehkan anda memilih atau mencipta Pembayar/Penerima. Mula menaip nama, dan cadangan akan muncul. Jika tiada cadangan dipilih, pihak baharu dicipta. Jika cadangan dipilih, ia dipaparkan sebagai cip.
+        &lt;br&gt;&lt;img src="ic_menu_edit"&gt; Ubah suai butiran pihak yang dipilih.
+        &lt;br&gt;&lt;img src="ic_menu_close_clear_cancel"&gt; Alih keluar pilihan semasa. Medan teks akan muncul semula.</string>
 </resources>

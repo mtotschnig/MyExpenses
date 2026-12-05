@@ -12,4 +12,11 @@
     <string name="whats_new_402">Jenis akaun boleh disesuaikan</string>
     <string name="whats_new_415">Pennomboran minggu untuk pengelompokan transaksi mingguan kini mengikut piawaian wilayah (cth., ISO 8601).</string>
     <string name="whats_new_416">Tarikh mula tersuai untuk pengumpulan tahunan (cth., untuk tahun kewangan).</string>
+    <string name="whats_new_382">Ciri %1$s boleh dipanggil daripada widget %2$s.</string>
+    <string name="whats_new_386">Agihan mengikut perbelanjaan dan agihan mengikut pendapatan boleh ditunjukkan bersama dalam carta donat dua gelung.</string>
+    <string name="whats_new_403">Bendera akaun meluaskan penyesuaian keterlihatan dan keutamaan akaun.</string>
+    <string name="whats_new_407">Isihan semula jadi untuk tanda nama, kategori, akaun, pihak.</string>
+    <string name="whats_new_411_1">Pemindahan agihan</string>
+    <string name="whats_new_411_2">Pemindahan aset antara portfolio</string>
+    <string name="whats_new_411_3">Skrin Sejarah untuk akaun agregat kini mencerminkan perubahan nilai mata wang asing</string>
 </resources>

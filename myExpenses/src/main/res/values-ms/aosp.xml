@@ -2,7 +2,7 @@
      Copyright (C) 2011 Google Inc.
      Licensed to The Android Open Source Project.
 -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="drawer_open">"Buka laci navigasi"</string>
     <string name="drawer_close">"Tutup laci navigasi"</string>
     <string name="sort_direction_ascending">"Menaik"</string>
@@ -133,4 +133,43 @@
     <string name="flag_inactive">"Tidak aktif"</string>
     <string name="options">"Pilihan"</string>
     <string name="search_clear_desc">"Kosongkan teks carian"</string>
+    <string name="calendar_delete">"Padamkan kalendar"</string>
+    <string name="preferences_calendar_delete_message">"Adakah anda benar-benar ingin memadamkan kalendar ini?"</string>
+    <string name="header_footer">"Pengepala dan Pengaki"</string>
+    <string name="top_left">"Kiri Atas"</string>
+    <string name="top_center">"Tengah Atas"</string>
+    <string name="top_right">"Kanan Atas"</string>
+    <string name="bottom_left">"Kiri Bawah"</string>
+    <string name="bottom_center">"Tengah Bawah"</string>
+    <string name="bottom_right">"Kanan Bawah"</string>
+    <string name="paper_format">"Format kertas"</string>
+    <string name="pixels">"piksel"</string>
+    <string name="required">"Diperlukan"</string>
+    <string name="file_format">"Format Fail"</string>
+    <string name="quality">"Kualiti"</string>
+    <string name="buttons">"Butang"</string>
+    <string name="backups">"Sandaran"</string>
+    <string name="chart">"Carta"</string>
+    <string name="orientation">"Orientasi"</string>
+    <string name="portrait">"Potret"</string>
+    <string name="landscape">"Landskap"</string>
+    <string name="currency_symbol">"Simbol mata wang"</string>
+    <string name="add_filter">"Tambah penapis"</string>
+    <string name="contains">"mengandungi"</string>
+    <string name="does_not_contain">"tidak mengandungi"</string>
+    <string name="delimiter_comma">"koma"</string>
+    <string name="delimiter_semicolon">"koma bertitik"</string>
+    <string name="delimiter_tab">"Tab"</string>
+    <string name="source">"Sumber"</string>
+    <string name="value">"Nilai"</string>
+    <string name="negation">"Penafian"</string>
+    <string name="top">"Atas"</string>
+    <string name="bottom">"Bawah"</string>
+    <string name="left">"Kiri"</string>
+    <string name="right">"Kanan"</string>
+    <string name="margins">"Margin"</string>
+    <string name="already_exists">"Nama sudah wujud"</string>
+    <string name="count">"Bilangan"</string>
+    <string name="empty">"Kosong"</string>
+    <string name="actions">"Tindakan"</string>
 </resources>

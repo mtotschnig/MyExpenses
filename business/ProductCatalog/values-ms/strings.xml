@@ -27,4 +27,17 @@
     <string name="sku_extended_description">Termasuk penyelarasan Cloud, import/eksport CSV, akaun &amp; pelan tanpa had, transaksi berasingan, carta pai, cetakan PDF, pengurusan kategori &amp; tanpa iklan.</string>
     <string name="sku_premium2extended_title">Naik Taraf Kunci Sumbang ke Lanjutan</string>
     <string name="sku_premium2extended_description">Untuk pemilik Kunci Sumbang: naik taraf lesen anda untuk membuka penyelarasan Cloud merentasi peranti dan keupayaan import/eksport CSV.</string>
+    <string name="ocr_description">Mengekstrak amaun, tarikh dan penerima/pembayar secara automatik</string>
+    <string name="webui_title">Antaramuka Pengguna Web</string>
+    <string name="webui_description">Gunakan pelayar komputer anda untuk memasukkan data</string>
+    <string name="categorytree_title">Salasilah Kategori</string>
+    <string name="categorytree_description">Hirarki kategori bertingkat tanpa had</string>
+    <string name="adfree_description">Tiada iklan.</string>
+    <string name="csvimport_description">Import CSV canggih yang boleh disesuaikan (aplikasi lembaran kerja)</string>
+    <string name="distribution_title">Carta pai</string>
+    <string name="distribution_description">Visualisasikan taburan statistik transaksi mengikut kategori bagi tempoh berbeza (tahun, bulan, minggu, hari)</string>
+    <string name="plansunlimited_description">Buka kunci keupayaan untuk mencipta lebih daripada tiga pelan bagi transaksi berulang.</string>
+    <string name="print_description">Cetak senarai transaksi ke fail PDF</string>
+    <string name="splittransaction_description">Satu transaksi boleh dibahagikan kepada beberapa bahagian (kategori dan pemindahan).</string>
+    <string name="synchronization_description">Data boleh disegerakkan antara pelbagai peranti.</string>
 </resources>
