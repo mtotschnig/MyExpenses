@@ -45,7 +45,6 @@ import java.time.format.FormatStyle
 import java.time.temporal.JulianFields
 import java.util.Calendar
 import java.util.NavigableMap
-import java.util.TreeMap
 import javax.inject.Inject
 import kotlinx.coroutines.launch
 import org.totschnig.myexpenses.MyApplication
@@ -67,8 +66,6 @@ import org.totschnig.myexpenses.provider.DatabaseConstants
 import org.totschnig.myexpenses.provider.DatabaseConstants.WHERE_NOT_ARCHIVE
 import org.totschnig.myexpenses.provider.DatabaseConstants.WHERE_NOT_ARCHIVED
 import org.totschnig.myexpenses.provider.KEY_ACCOUNTID
-import org.totschnig.myexpenses.provider.KEY_COMMODITY
-import org.totschnig.myexpenses.provider.KEY_CURRENCY
 import org.totschnig.myexpenses.provider.KEY_DATE
 import org.totschnig.myexpenses.provider.KEY_GROUP_START
 import org.totschnig.myexpenses.provider.KEY_PARENTID
@@ -80,7 +77,6 @@ import org.totschnig.myexpenses.provider.KEY_SUM
 import org.totschnig.myexpenses.provider.KEY_SUM_EXPENSES
 import org.totschnig.myexpenses.provider.KEY_SUM_INCOME
 import org.totschnig.myexpenses.provider.KEY_SUM_TRANSFERS
-import org.totschnig.myexpenses.provider.KEY_VALUE
 import org.totschnig.myexpenses.provider.KEY_YEAR
 import org.totschnig.myexpenses.provider.STATUS_ARCHIVE
 import org.totschnig.myexpenses.provider.TABLE_TRANSACTIONS
@@ -179,7 +175,7 @@ class HistoryChart : Fragment(), LoaderManager.LoaderCallbacks<Cursor> {
         lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.accountInfo(requireActivity().intent.extras!!)
-                    .collect { (account, grouping, openingBalances) ->
+                    .collect { (account, grouping, openingBalances, priceHistories) ->
                         Timber.d("openingBalances: $openingBalances")
                         val currency = currencyContext[account.currency]
                         accountInfo = HistoryAccountInfo(
@@ -194,7 +190,7 @@ class HistoryChart : Fragment(), LoaderManager.LoaderCallbacks<Cursor> {
                             accountGrouping = account.accountGrouping
                         )
                         this@HistoryChart.openingBalances = openingBalances
-                        loadPriceHistories(openingBalances)
+                        this@HistoryChart.priceHistories = priceHistories
                         (requireActivity() as ProtectedFragmentActivity).supportActionBar?.title =
                             accountInfo.label
                         showBalance = prefHandler.getBoolean(
@@ -268,52 +264,6 @@ class HistoryChart : Fragment(), LoaderManager.LoaderCallbacks<Cursor> {
             }
         }
         return binding.root
-    }
-
-    private fun loadPriceHistories(openingBalances: Map<Long, AccountOpeningInfo>) {
-        val dynamicCurrencies = openingBalances.values
-            .filter { it.dynamic }
-            .map { it.currency }
-            .toSet()
-
-        if (dynamicCurrencies.isEmpty()) {
-            priceHistories = emptyMap()
-            return
-        }
-
-        val homeCurrency = currencyContext.homeCurrencyString
-        priceHistories = dynamicCurrencies.associateWith { currency ->
-            loadPriceMapForCurrency(currency, homeCurrency)
-        }
-    }
-
-    private fun loadPriceMapForCurrency(
-        currency: String,
-        homeCurrency: String
-    ): NavigableMap<String, Double> {
-        val treeMap = TreeMap<String, Double>()
-        val uri = TransactionProvider.PRICES_URI.buildUpon()
-            .appendQueryParameter(KEY_COMMODITY, currency)
-            .appendQueryParameter(KEY_CURRENCY, homeCurrency)
-            .build()
-        requireContext().contentResolver.query(
-            uri,
-            arrayOf(KEY_DATE, KEY_VALUE),
-            null,
-            null,
-            "$KEY_DATE ASC"
-        )?.use { cursor ->
-            val dateIdx = cursor.getColumnIndex(KEY_DATE)
-            val valueIdx = cursor.getColumnIndex(KEY_VALUE)
-            if (dateIdx != -1 && valueIdx != -1) {
-                while (cursor.moveToNext()) {
-                    val date = cursor.getString(dateIdx) ?: continue
-                    val value = cursor.getDouble(valueIdx)
-                    treeMap[date] = value
-                }
-            }
-        }
-        return treeMap
     }
 
     private fun formatXValue(value: Float): String = when (grouping) {
