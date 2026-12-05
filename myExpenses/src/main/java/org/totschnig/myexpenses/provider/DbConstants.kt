@@ -841,7 +841,7 @@ fun tagGroupBy(tableName: String): String =
 fun buildTransactionRowSelect(filter: Criterion?) =
     "SELECT $KEY_ROWID from $TABLE_TRANSACTIONS WHERE $KEY_ACCOUNTID = ?" +
         if (filter != null) {
-            " AND ${filter.getSelectionForParents(TABLE_TRANSACTIONS)}"
+            " AND ${filter.getSelectionForParents(TABLE_TRANSACTIONS, forExport = true)}"
         } else {
             ""
         }

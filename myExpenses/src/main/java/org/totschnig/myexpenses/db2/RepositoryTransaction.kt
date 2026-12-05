@@ -980,7 +980,7 @@ fun Repository.getTransactionSum(
         "$KEY_ACCOUNTID = ? AND $WHERE_NOT_SPLIT_PART AND $WHERE_NOT_VOID"
     var selectionArgs: Array<String>? = arrayOf(id.toString())
     if (filter != null) {
-        selection += " AND " + filter.getSelectionForParents()
+        selection += " AND " + filter.getSelectionForParents(forExport = true)
         selectionArgs = joinArrays(selectionArgs, filter.getSelectionArgs(false))
     }
     return contentResolver.query(

@@ -16,10 +16,11 @@ import org.totschnig.myexpenses.provider.KEY_SEALED
 import org.totschnig.myexpenses.provider.KEY_STATUS
 import org.totschnig.myexpenses.provider.STATUS_EXPORTED
 import org.totschnig.myexpenses.provider.TransactionProvider
-
+import org.totschnig.myexpenses.provider.filter.AmountCriterion
+import org.totschnig.myexpenses.provider.filter.Operation
 
 @RunWith(RobolectricTestRunner::class)
-class SealedAccountMarkExportedTest: BaseTestWithRepository() {
+class MarkExportedTest : BaseTestWithRepository() {
 
     @Test
     fun allowExportOnSealedAccount() {
@@ -39,9 +40,49 @@ class SealedAccountMarkExportedTest: BaseTestWithRepository() {
 
         val values = ContentValues(1)
         values.put(KEY_SEALED, true)
-        resolver.update(ContentUris.withAppendedId(TransactionProvider.ACCOUNTS_URI, sealedAccount), values, null, null)
+        resolver.update(
+            ContentUris.withAppendedId(TransactionProvider.ACCOUNTS_URI, sealedAccount),
+            values,
+            null,
+            null
+        )
         repository.markAsExported(sealedAccount, null)
-        val cursor = resolver.query(TransactionProvider.TRANSACTIONS_URI, arrayOf("count(*)"), "$KEY_STATUS = $STATUS_EXPORTED", null, null)!!
+        val cursor = resolver.query(
+            TransactionProvider.TRANSACTIONS_URI,
+            arrayOf("count(*)"),
+            "$KEY_STATUS = $STATUS_EXPORTED",
+            null,
+            null
+        )!!
+        cursor.moveToFirst()
+        assertThat(cursor.getInt(0)).isEqualTo(1)
+        cursor.close()
+    }
+
+    @Test
+    fun markAsExportedWithAmountCriterionFilter() {
+        val currency = CurrencyUnit.DebugInstance
+        val resolver = ApplicationProvider.getApplicationContext<MyApplication>().contentResolver
+        val account = insertAccount(label = "EUR-Account", currency = currency.code)
+        repository.insertTransaction(
+            accountId = account,
+            amount = -500L
+        )
+        repository.insertTransaction(
+            accountId = account,
+            amount = -1000L
+        )
+
+        val filter = AmountCriterion(Operation.EQ, listOf(-500L), currency.code, false)
+        repository.markAsExported(account, filter)
+
+        val cursor = resolver.query(
+            TransactionProvider.TRANSACTIONS_URI,
+            arrayOf("count(*)"),
+            "$KEY_STATUS = $STATUS_EXPORTED",
+            null,
+            null
+        )!!
         cursor.moveToFirst()
         assertThat(cursor.getInt(0)).isEqualTo(1)
         cursor.close()

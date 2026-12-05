@@ -55,7 +55,6 @@ import org.totschnig.myexpenses.provider.TransactionProvider.SORT_URI
 import org.totschnig.myexpenses.provider.TransactionProvider.TRANSACTIONS_URI
 import org.totschnig.myexpenses.provider.filter.Criterion
 import org.totschnig.myexpenses.provider.getBoolean
-import org.totschnig.myexpenses.provider.getDouble
 import org.totschnig.myexpenses.provider.getDoubleOrNull
 import org.totschnig.myexpenses.provider.getLong
 import org.totschnig.myexpenses.provider.getString
@@ -74,7 +73,10 @@ private fun Repository.getStringValue(accountId: Long, column: String): String? 
     require(accountId > 0L)
     return contentResolver.query(
         ContentUris.withAppendedId(ACCOUNTS_URI, accountId),
-        arrayOf(column), null, null, null
+        arrayOf(column),
+        null,
+        null,
+        null
     )!!.use {
         if (it.moveToFirst()) it.getStringOrNull(0) else null
     }
@@ -90,7 +92,6 @@ fun Repository.getLastUsedOpenAccount() =
     )?.use {
         if (it.moveToFirst()) it.getLong(0) to currencyContext[it.getString(1)] else null
     }
-
 
 fun Repository.findAccountByUuid(uuid: String) = contentResolver.query(
     ACCOUNTS_URI,
@@ -118,11 +119,15 @@ fun Repository.loadAccount(accountId: Long): Account? {
     return contentResolver.query(
         ContentUris.withAppendedId(ACCOUNTS_URI, accountId),
         Account.PROJECTION,
-        null, null, null
+        null,
+        null,
+        null
     )?.use {
         if (it.moveToFirst()) {
             Account.fromCursor(it)
-        } else null
+        } else {
+            null
+        }
     }
 }
 
@@ -145,7 +150,9 @@ fun Repository.loadAccountFlow(accountId: Long): Flow<Account> {
     return contentResolver.observeQuery(
         ContentUris.withAppendedId(ACCOUNTS_URI, accountId),
         Account.PROJECTION,
-        null, null, null
+        null,
+        null,
+        null
     ).mapToOne {
         Account.fromCursor(it)
     }
@@ -155,20 +162,29 @@ fun Repository.loadAggregateAccountFlow(accountId: Long): Flow<Account> {
     require(accountId < 0L)
     return contentResolver.observeQuery(
         ContentUris.withAppendedId(ACCOUNTS_AGGREGATE_URI, accountId),
-        null, null, null, null
+        null,
+        null,
+        null,
+        null
     ).mapToOne {
         Account(
             id = accountId,
             label = it.getString(KEY_LABEL),
             currency = it.getString(KEY_CURRENCY),
-            openingBalance = it.getLong(KEY_OPENING_BALANCE),
+            openingBalance = it.getLong(KEY_OPENING_BALANCE)
         )
     }
 }
 
-data class AccountOpeningInfo(val currency: String, val openingBalance: Long, val dynamic: Boolean, val openingRate: Double)
+data class AccountOpeningInfo(
+    val currency: String,
+    val openingBalance: Long,
+    val dynamic: Boolean,
+    val openingRate: Double
+)
 
-fun Repository.loadOpeningBalancesPerAccountV1(accountId: Long): Flow<Map<Long, AccountOpeningInfo>> {
+fun Repository.loadOpeningBalancesPerAccountV1(accountId: Long):
+    Flow<Map<Long, AccountOpeningInfo>> {
     require(accountId < 0L)
     val uri = ContentUris.withAppendedId(ACCOUNTS_AGGREGATE_URI, accountId).buildUpon()
         .appendQueryParameter(QUERY_PARAMETER_BREAKDOWN_BY_ACCOUNT, "true")
@@ -184,7 +200,8 @@ fun Repository.loadOpeningBalancesPerAccountV1(accountId: Long): Flow<Map<Long, 
         }
 }
 
-fun Repository.loadOpeningBalancesPerAccountV2(extras: Bundle): Flow<Map<Long, AccountOpeningInfo>> {
+fun Repository.loadOpeningBalancesPerAccountV2(extras: Bundle):
+    Flow<Map<Long, AccountOpeningInfo>> {
     val accountGrouping = AccountGrouping.valueOf(extras.getString(KEY_ACCOUNT_GROUPING)!!)
     val group = extras.getString(KEY_ACCOUNT_GROUPING_GROUP)!!
     val uri = AGGREGATE_V2_URI
@@ -213,25 +230,40 @@ fun Repository.loadAggregateAccountFlowV2(extras: Bundle): Flow<Account> {
             .appendPath(accountGrouping.name)
             .appendPath(group)
             .build(),
-        null, null, null, null
+        null,
+        null,
+        null,
+        null
     ).mapToOne {
         val label = it.getString(KEY_LABEL)
         Account(
             id = 0,
             label = label,
-            currency = if (accountGrouping == AccountGrouping.CURRENCY) group else it.getString(
-                KEY_CURRENCY
-            ),
+            currency = if (accountGrouping == AccountGrouping.CURRENCY) {
+                group
+            } else {
+                it.getString(
+                    KEY_CURRENCY
+                )
+            },
             openingBalance = it.getLong(KEY_OPENING_BALANCE),
-            type = if (accountGrouping == AccountGrouping.TYPE) AccountType(
-                id = group.toLong(),
-                name = label
-            ) else null,
+            type = if (accountGrouping == AccountGrouping.TYPE) {
+                AccountType(
+                    id = group.toLong(),
+                    name = label
+                )
+            } else {
+                null
+            },
             accountGrouping = accountGrouping,
-            flag = if (accountGrouping == AccountGrouping.FLAG) AccountFlag(
-                id = group.toLong(),
-                label = label
-            ) else null,
+            flag = if (accountGrouping == AccountGrouping.FLAG) {
+                AccountFlag(
+                    id = group.toLong(),
+                    label = label
+                )
+            } else {
+                null
+            }
         )
     }
 }
@@ -258,7 +290,8 @@ fun Account.toContentValues() = ContentValues().apply {
     put(KEY_DYNAMIC, dynamicExchangeRates)
     put(KEY_PARENTID, parentId)
     put(
-        KEY_IS_PORTFOLIO, portfolioRole
+        KEY_IS_PORTFOLIO,
+        portfolioRole
     )
 }
 
@@ -280,7 +313,9 @@ fun Repository.createAccount(account: Account): Account {
 fun Repository.updateAccount(accountId: Long, data: ContentValues) {
     contentResolver.update(
         ContentUris.withAppendedId(ACCOUNTS_URI, accountId),
-        data, null, null
+        data,
+        null,
+        null
     )
     if (data.containsKey(KEY_CURRENCY)) {
         data.getAsString(KEY_CURRENCY)?.let { currency ->
@@ -298,7 +333,9 @@ fun Repository.setGrouping(accountId: Long, grouping: Grouping) {
         ContentUris.withAppendedId(TransactionProvider.ACCOUNT_GROUPINGS_URI, accountId)
             .buildUpon()
             .appendPath(grouping.name).build(),
-        null, null, null
+        null,
+        null,
+        null
     )
 }
 
@@ -309,7 +346,9 @@ fun Repository.setSort(accountId: Long, transactionSort: TransactionSort) {
             .appendPath(transactionSort.column)
             .appendPath(transactionSort.sortDirection.name)
             .build(),
-        null, null, null
+        null,
+        null,
+        null
     )
 }
 
@@ -323,13 +362,14 @@ fun Repository.storeExchangeRate(
     accountId: Long,
     exchangeRate: Double,
     currency: String,
-    homeCurrency: String,
+    homeCurrency: String
 ) {
     contentResolver.insert(
         buildExchangeRateUri(accountId, currency, homeCurrency),
         ContentValues().apply {
             put(KEY_EXCHANGE_RATE, exchangeRate)
-        })
+        }
+    )
 }
 
 private fun buildExchangeRateUri(accountId: Long, currency: String, homeCurrency: String) =
@@ -371,7 +411,10 @@ fun Repository.markAsExported(accountId: Long, filter: Criterion?) {
         var selectionArgs: Array<String>? =
             arrayOf(accountId.toString(), STATUS_NONE.toString())
         if (filter != null) {
-            selection += " AND " + filter.getSelectionForParents(TABLE_TRANSACTIONS)
+            selection += " AND " + filter.getSelectionForParents(
+                TABLE_TRANSACTIONS,
+                forExport = true
+            )
             selectionArgs = joinArrays(selectionArgs, filter.getSelectionArgs(false))
         }
         add(
@@ -384,8 +427,6 @@ fun Repository.markAsExported(accountId: Long, filter: Criterion?) {
             ContentProviderOperation.newUpdate(debtUri).withValue(KEY_SEALED, 1)
                 .withSelection("$KEY_SEALED = -1", null).build()
         )
-
-
     }
     contentResolver.applyBatch(TransactionProvider.AUTHORITY, ArrayList(ops))
 }
@@ -419,7 +460,7 @@ fun Repository.findAnyOpen(column: String? = null, search: String? = null) = con
 fun updateTransferPeersForTransactionDelete(
     ops: java.util.ArrayList<ContentProviderOperation>,
     rowSelect: String,
-    selectionArgs: Array<String>?,
+    selectionArgs: Array<String>?
 ) {
     ops.add(
         ContentProviderOperation.newUpdate(ACCOUNTS_URI)
@@ -448,8 +489,11 @@ fun updateTransferPeersForTransactionDelete(
 
 fun Repository.countAccounts(selection: String? = null, selectionArgs: Array<String>? = null) =
     contentResolver.query(
-        ACCOUNTS_URI, arrayOf("count(*)"),
-        selection, selectionArgs, null
+        ACCOUNTS_URI,
+        arrayOf("count(*)"),
+        selection,
+        selectionArgs,
+        null
     )!!.use {
         it.moveToFirst()
         it.getInt(0)
