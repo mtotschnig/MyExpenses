@@ -1479,7 +1479,6 @@
     <ID>NewLineAtEndOfFile:TransferCriterion.kt:org.totschnig.myexpenses.provider.filter.TransferCriterion.kt</ID>
     <ID>NewLineAtEndOfFile:TransferTest.kt:org.totschnig.myexpenses.repository.TransferTest.kt</ID>
     <ID>NewLineAtEndOfFile:TwoPanePreference.kt:org.totschnig.myexpenses.fragment.TwoPanePreference.kt</ID>
-    <ID>NewLineAtEndOfFile:UiModule.kt:org.totschnig.myexpenses.di.UiModule.kt</ID>
     <ID>NewLineAtEndOfFile:UiText.kt:org.totschnig.myexpenses.compose.UiText.kt</ID>
     <ID>NewLineAtEndOfFile:UiUtilsDateModeTest.kt:org.totschnig.myexpenses.util.UiUtilsDateModeTest.kt</ID>
     <ID>NewLineAtEndOfFile:UnsplitTest.kt:org.totschnig.myexpenses.provider.UnsplitTest.kt</ID>
