@@ -37,11 +37,14 @@ import com.github.mikephil.charting.formatter.IValueFormatter
 import com.github.mikephil.charting.highlight.Highlight
 import com.github.mikephil.charting.listener.OnChartValueSelectedListener
 import com.github.mikephil.charting.utils.ViewPortHandler
+import java.time.LocalDate
 import java.time.LocalDateTime
+import java.time.YearMonth
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.time.temporal.JulianFields
 import java.util.Calendar
+import java.util.NavigableMap
 import javax.inject.Inject
 import kotlinx.coroutines.launch
 import org.totschnig.myexpenses.MyApplication
@@ -64,9 +67,9 @@ import org.totschnig.myexpenses.provider.DatabaseConstants.WHERE_NOT_ARCHIVE
 import org.totschnig.myexpenses.provider.DatabaseConstants.WHERE_NOT_ARCHIVED
 import org.totschnig.myexpenses.provider.KEY_ACCOUNTID
 import org.totschnig.myexpenses.provider.KEY_DATE
-import org.totschnig.myexpenses.provider.KEY_EXCHANGE_RATE
 import org.totschnig.myexpenses.provider.KEY_GROUP_START
 import org.totschnig.myexpenses.provider.KEY_PARENTID
+import org.totschnig.myexpenses.provider.KEY_PERIOD_END
 import org.totschnig.myexpenses.provider.KEY_ROWID
 import org.totschnig.myexpenses.provider.KEY_SECOND_GROUP
 import org.totschnig.myexpenses.provider.KEY_STATUS
@@ -98,6 +101,7 @@ class HistoryChart : Fragment(), LoaderManager.LoaderCallbacks<Cursor> {
         get() = _binding!!
     private lateinit var accountInfo: HistoryAccountInfo
     private var openingBalances: Map<Long, AccountOpeningInfo> = emptyMap()
+    private var priceHistories: Map<String, NavigableMap<String, Double>> = emptyMap()
 
     val grouping: Grouping
         get() = viewModel.grouping.value
@@ -171,7 +175,7 @@ class HistoryChart : Fragment(), LoaderManager.LoaderCallbacks<Cursor> {
         lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.accountInfo(requireActivity().intent.extras!!)
-                    .collect { (account, grouping, openingBalances) ->
+                    .collect { (account, grouping, openingBalances, priceHistories) ->
                         Timber.d("openingBalances: $openingBalances")
                         val currency = currencyContext[account.currency]
                         accountInfo = HistoryAccountInfo(
@@ -186,6 +190,7 @@ class HistoryChart : Fragment(), LoaderManager.LoaderCallbacks<Cursor> {
                             accountGrouping = account.accountGrouping
                         )
                         this@HistoryChart.openingBalances = openingBalances
+                        this@HistoryChart.priceHistories = priceHistories
                         (requireActivity() as ProtectedFragmentActivity).supportActionBar?.title =
                             accountInfo.label
                         showBalance = prefHandler.getBoolean(
@@ -285,6 +290,30 @@ class HistoryChart : Fragment(), LoaderManager.LoaderCallbacks<Cursor> {
             requireActivity().getLocale(),
             prefHandler.yearStart
         )
+
+        else -> ""
+    }
+
+    private fun calculatePeriodEndForX(x: Float): String = when (grouping) {
+        Grouping.DAY -> LocalDateTime.MIN.with(JulianFields.JULIAN_DAY, x.toLong())
+            .toLocalDate().toString()
+
+        Grouping.WEEK -> LocalDateTime.MIN.with(
+            JulianFields.JULIAN_DAY,
+            julianDayFromWeekNumber(x) + DAYS_TO_END_OF_WEEK
+        ).toLocalDate().toString()
+
+        Grouping.MONTH -> {
+            val year = (x / MONTH_GROUPING_YEAR_X).toInt()
+            val month = (x % MONTH_GROUPING_YEAR_X).toInt() + 1
+            YearMonth.of(year, month).atEndOfMonth()
+                .plusDays((prefHandler.monthStart - 1).toLong()).toString()
+        }
+
+        Grouping.YEAR -> LocalDate.of(x.toInt() + 1, 1, 1)
+            .plusMonths((prefHandler.yearStart.monthValue - 1).toLong())
+            .plusDays((prefHandler.yearStart.dayOfMonth - 1).toLong())
+            .minusDays(1).toString()
 
         else -> ""
     }
@@ -445,30 +474,39 @@ class HistoryChart : Fragment(), LoaderManager.LoaderCallbacks<Cursor> {
             val columnIndexGroupStart = cursor.getColumnIndex(KEY_GROUP_START)
             val columnIndexAccountId = cursor.getColumnIndex(KEY_ACCOUNTID)
             val columnIndexSum = cursor.getColumnIndex(KEY_SUM)
-            val columnIndexExchangeRate = cursor.getColumnIndex(KEY_EXCHANGE_RATE)
+            val columnIndexPeriodEnd = cursor.getColumnIndex(KEY_PERIOD_END)
             val barEntries = ArrayList<BarEntry>()
             val lineEntries = ArrayList<Entry>()
             val xAxis = binding.historyChart.xAxis
 
             val accountBalances =
                 openingBalances.mapValues { it.value.openingBalance }.toMutableMap()
-            val latestCurrencyMarketRates = mutableMapOf<String, Double>()
 
             var currentX = -1f
             var currentSumIncome = 0L
             var currentSumExpense = 0L
+            var currentPeriodEnd: String? = null
 
             fun plotBalance(x: Float) {
-                Timber.d("Plotting balance at $x")
+                // Timber.d("Plotting balance at $x")
                 var totalEquivalent = 0.0
                 openingBalances.forEach { (id, info) ->
                     val balance = accountBalances[id] ?: 0L
                     val rate = if (info.dynamic) {
-                        latestCurrencyMarketRates[info.currency] ?: info.openingRate
+                        (
+                            if (currentPeriodEnd != null) {
+                                priceHistories[info.currency]?.floorEntry(
+                                    currentPeriodEnd
+                                )?.value
+                            } else {
+                                null
+                            }
+                            )
+                            ?: info.openingRate
                     } else {
                         info.openingRate
                     }
-                    Timber.d("Adding to totalEquivalent, $id, $balance ($rate)")
+                    // Timber.d("Adding to totalEquivalent, $id, $balance ($rate)")
                     totalEquivalent += balance * rate
                 }
                 lineEntries.add(Entry(x, totalEquivalent.toFloat()))
@@ -495,6 +533,8 @@ class HistoryChart : Fragment(), LoaderManager.LoaderCallbacks<Cursor> {
                 val groupStart =
                     if (columnIndexGroupStart > -1) cursor.getInt(columnIndexGroupStart) else 0
                 val x = calculateX(year, second, groupStart).toFloat()
+                val periodEnd =
+                    if (columnIndexPeriodEnd > -1) cursor.getString(columnIndexPeriodEnd) else null
 
                 if (x != currentX) {
                     addEntries(currentX)
@@ -505,10 +545,22 @@ class HistoryChart : Fragment(), LoaderManager.LoaderCallbacks<Cursor> {
                             // Initial balance using fixed rates (as fallback for market rates)
                             plotBalance(start)
                         }
+                    } else if (x > currentX + 1f) {
+                        var gapX = currentX + 1f
+                        while (gapX < x) {
+                            currentPeriodEnd = calculatePeriodEndForX(gapX)
+                            currentSumIncome = 0
+                            currentSumExpense = 0
+                            addEntries(gapX)
+                            gapX += 1f
+                        }
                     }
                     currentX = x
                     currentSumIncome = 0
                     currentSumExpense = 0
+                }
+                if (periodEnd != null) {
+                    currentPeriodEnd = periodEnd
                 }
 
                 val sumIncome = cursor.getLong(columnIndexGroupSumIncome)
@@ -538,14 +590,6 @@ class HistoryChart : Fragment(), LoaderManager.LoaderCallbacks<Cursor> {
                     if (columnIndexSum > -1) cursor.getLong(columnIndexSum) else deltaEquivalent
 
                 accountBalances[accountId] = (accountBalances[accountId] ?: 0L) + deltaOriginal
-
-                if (columnIndexExchangeRate > -1) {
-                    val rate = cursor.getDouble(columnIndexExchangeRate)
-                    val info = openingBalances[accountId]
-                    if (info?.dynamic == true) {
-                        latestCurrencyMarketRates[info.currency] = rate
-                    }
-                }
 
                 if (cursor.isLast) {
                     addEntries(x)
@@ -618,6 +662,7 @@ class HistoryChart : Fragment(), LoaderManager.LoaderCallbacks<Cursor> {
     companion object {
         private const val GROUPING_CURSOR = 1
         private const val MONTH_GROUPING_YEAR_X = 12
+        private const val DAYS_TO_END_OF_WEEK = 6L
 
         // julian day 0 is monday -> Only if week starts with monday it divides without remainder by 7
         // for the x axis we need an Integer for proper rendering, for printing the week range, we add the offset from monday

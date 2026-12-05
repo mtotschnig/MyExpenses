@@ -1728,9 +1728,7 @@ abstract class BaseTransactionProvider : ContentProvider() {
                 add(KEY_DYNAMIC)
                 add(KEY_SUM)
                 add(KEY_PERIOD_END)
-                add(
-                    "CASE WHEN $KEY_DYNAMIC THEN coalesce(market_rate, $KEY_EXCHANGE_RATE) ELSE $KEY_EXCHANGE_RATE END AS $KEY_EXCHANGE_RATE"
-                )
+                add(KEY_EXCHANGE_RATE)
             }
         }.toTypedArray()
 
@@ -1745,9 +1743,7 @@ abstract class BaseTransactionProvider : ContentProvider() {
             includeTransfers = includeTransfers,
             aggregateFunction = aggregateFunction
         ) + " " +
-            SupportSQLiteQueryBuilder.builder(
-                if (breakdownByAccount) "with_market_rate" else CTE_TRANSACTION_GROUPS
-            )
+            SupportSQLiteQueryBuilder.builder(CTE_TRANSACTION_GROUPS)
                 .columns(projection)
                 .selection(null, selectionArgs)
                 .create()

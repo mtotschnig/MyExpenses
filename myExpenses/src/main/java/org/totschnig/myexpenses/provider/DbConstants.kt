@@ -1078,17 +1078,6 @@ fun buildTransactionGroupCte(
         }
         groupBy?.let { append(" GROUP by $it") }
         append(")")
-        if (breakdownByAccount) {
-            // Lookup market rates only once per (Period + Currency)
-            append(
-                """, with_market_rate AS (
-    SELECT *,
-   (SELECT $KEY_VALUE from $VIEW_PRIORITIZED_PRICES WHERE 
-   $KEY_DATE = (SELECT MAX($KEY_DATE) FROM $TABLE_PRICES WHERE $KEY_COMMODITY = $CTE_TRANSACTION_GROUPS.$KEY_CURRENCY AND $KEY_CURRENCY = '$forHome' AND $KEY_DATE <= $KEY_PERIOD_END)) AS market_rate
-   FROM $CTE_TRANSACTION_GROUPS)
-        """
-            )
-        }
     }
 }
 
