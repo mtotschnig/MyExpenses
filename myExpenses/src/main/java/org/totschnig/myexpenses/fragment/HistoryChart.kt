@@ -663,8 +663,6 @@ class HistoryChart : Fragment(), LoaderManager.LoaderCallbacks<Cursor> {
         private const val GROUPING_CURSOR = 1
         private const val MONTH_GROUPING_YEAR_X = 12
         private const val DAYS_TO_END_OF_WEEK = 6L
-        private const val LAST_MONTH_OF_YEAR = 12
-        private const val LAST_DAY_OF_YEAR = 31
 
         // julian day 0 is monday -> Only if week starts with monday it divides without remainder by 7
         // for the x axis we need an Integer for proper rendering, for printing the week range, we add the offset from monday
