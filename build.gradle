@@ -19,7 +19,7 @@ ext {
             'nl', 'pl', 'pt-rBR', 'pt-rPT', 'ro', 'ru', 'si', 'sv', 'ta', 'te', 'th', 'tr', 'uk',
             'ur', 'vi', 'zh-rCN', 'zh-rHK', 'zh-rTW'
     ]
-    versionCode = 898
+    versionCode = 899
     versionName = '4.1.6'
     compileSdkVersion = 37
     compileSdkMinorVersion = 2
