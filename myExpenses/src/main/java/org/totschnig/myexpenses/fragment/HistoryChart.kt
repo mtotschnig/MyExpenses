@@ -281,41 +281,39 @@ class HistoryChart : Fragment(), LoaderManager.LoaderCallbacks<Cursor> {
             return
         }
 
-        val histories = mutableMapOf<String, NavigableMap<String, Double>>()
         val homeCurrency = currencyContext.homeCurrencyString
-
-        for (currency in dynamicCurrencies) {
-            val uri = TransactionProvider.PRICES_URI.buildUpon()
-                .appendQueryParameter(KEY_COMMODITY, currency)
-                .appendQueryParameter(KEY_CURRENCY, homeCurrency)
-                .build()
-            val treeMap = TreeMap<String, Double>()
-            try {
-                requireContext().contentResolver.query(
-                    uri,
-                    arrayOf(KEY_DATE, KEY_VALUE),
-                    null,
-                    null,
-                    "$KEY_DATE ASC"
-                )?.use { cursor ->
-                    val dateIdx = cursor.getColumnIndex(KEY_DATE)
-                    val valueIdx = cursor.getColumnIndex(KEY_VALUE)
-                    if (dateIdx > -1 && valueIdx > -1) {
-                        while (cursor.moveToNext()) {
-                            val date = cursor.getString(dateIdx)
-                            val value = cursor.getDouble(valueIdx)
-                            if (date != null) {
-                                treeMap[date] = value
-                            }
-                        }
-                    }
-                }
-            } catch (e: Exception) {
-                Timber.e(e, "Error loading price history for $currency")
-            }
-            histories[currency] = treeMap
+        priceHistories = dynamicCurrencies.associateWith { currency ->
+            loadPriceMapForCurrency(currency, homeCurrency)
         }
-        priceHistories = histories
+    }
+
+    private fun loadPriceMapForCurrency(
+        currency: String,
+        homeCurrency: String
+    ): NavigableMap<String, Double> {
+        val treeMap = TreeMap<String, Double>()
+        val uri = TransactionProvider.PRICES_URI.buildUpon()
+            .appendQueryParameter(KEY_COMMODITY, currency)
+            .appendQueryParameter(KEY_CURRENCY, homeCurrency)
+            .build()
+        requireContext().contentResolver.query(
+            uri,
+            arrayOf(KEY_DATE, KEY_VALUE),
+            null,
+            null,
+            "$KEY_DATE ASC"
+        )?.use { cursor ->
+            val dateIdx = cursor.getColumnIndex(KEY_DATE)
+            val valueIdx = cursor.getColumnIndex(KEY_VALUE)
+            if (dateIdx != -1 && valueIdx != -1) {
+                while (cursor.moveToNext()) {
+                    val date = cursor.getString(dateIdx) ?: continue
+                    val value = cursor.getDouble(valueIdx)
+                    treeMap[date] = value
+                }
+            }
+        }
+        return treeMap
     }
 
     private fun formatXValue(value: Float): String = when (grouping) {
@@ -352,7 +350,7 @@ class HistoryChart : Fragment(), LoaderManager.LoaderCallbacks<Cursor> {
 
         Grouping.WEEK -> LocalDateTime.MIN.with(
             JulianFields.JULIAN_DAY,
-            julianDayFromWeekNumber(x) + 6
+            julianDayFromWeekNumber(x) + DAYS_TO_END_OF_WEEK
         ).toLocalDate().toString()
 
         Grouping.MONTH -> {
@@ -361,7 +359,7 @@ class HistoryChart : Fragment(), LoaderManager.LoaderCallbacks<Cursor> {
             YearMonth.of(year, month).atEndOfMonth().toString()
         }
 
-        Grouping.YEAR -> LocalDate.of(x.toInt(), 12, 31).toString()
+        Grouping.YEAR -> LocalDate.of(x.toInt(), LAST_MONTH_OF_YEAR, LAST_DAY_OF_YEAR).toString()
 
         else -> ""
     }
@@ -710,6 +708,9 @@ class HistoryChart : Fragment(), LoaderManager.LoaderCallbacks<Cursor> {
     companion object {
         private const val GROUPING_CURSOR = 1
         private const val MONTH_GROUPING_YEAR_X = 12
+        private const val DAYS_TO_END_OF_WEEK = 6L
+        private const val LAST_MONTH_OF_YEAR = 12
+        private const val LAST_DAY_OF_YEAR = 31
 
         // julian day 0 is monday -> Only if week starts with monday it divides without remainder by 7
         // for the x axis we need an Integer for proper rendering, for printing the week range, we add the offset from monday
