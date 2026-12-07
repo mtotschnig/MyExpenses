@@ -136,6 +136,72 @@ amazon:
   en: "www.amazon.com"
   pt: "www.amazon.com.br"
 versions:
+  -   - 4.1.6
+      - '2026-12-06'
+      - ar: 'تاريخ بدء مخصص للتجميع السنوي (مثل السنوات المالية). الترجمة : المقدونية
+          (تمت المساهمة بواسطة stojkovskistefan)'
+        bg: 'Персонализирана начална дата за годишно групиране (напр. за финансови
+          години). Превод : македонски (Принос чрез stojkovskistefan)'
+        ca: 'Data d''inici personalitzada per a l''agrupació anual (p. ex., per a
+          anys fiscals). Traducció : macedoni (Contribució de stojkovskistefan)'
+        cs: 'Vlastní datum začátku pro roční seskupování (např. pro fiskální roky).
+          Překlad : makedonština (Přispěno stojkovskistefan)'
+        da: 'Tilpasset startdato for årlig gruppering (f.eks. for regnskabsår). Oversættelse
+          : makedonsk (Bidraget af stojkovskistefan)'
+        de: 'Benutzerdefiniertes Startdatum für die jährliche Gruppierung (z. B. für
+          Geschäftsjahre). Übersetzung : Mazedonisch (Beigetragen von stojkovskistefan)'
+        el: 'Προσαρμοσμένη ημερομηνία έναρξης για ετήσια ομαδοποίηση (π.χ. για οικονομικά
+          έτη). Μετάφραση : Σλαβομακεδονικά (Συνεισφορά από stojkovskistefan)'
+        es: 'Fecha de inicio personalizada para la agrupación anual (p. ej., para
+          años fiscales). Traducción : macedonio (Contribución de stojkovskistefan)'
+        eu: 'Urteko taldekatzerako hasiera-data pertsonalizatua (adib., ekitaldi fiskaletarako).
+          Itzulpena : mazedoniera (stojkovskistefan-(r)en laguntzaz)'
+        fr: 'Date de début personnalisée pour le regroupement annuel (par exemple,
+          pour les années fiscales). Traduction : macédonien (Contribution de stojkovskistefan)'
+        hr: 'Prilagođeni datum početka za godišnje grupiranje (npr. za fiskalne godine).
+          Prijevod : makedonski (Doprinositelj: stojkovskistefan)'
+        hu: 'Egyéni kezdődátum az éves csoportosításhoz (pl. pénzügyi évekhez). Fordítás
+          : macedón (stojkovskistefan közreműködésével)'
+        it: 'Data di inizio personalizzata per il raggruppamento annuale (ad es. per
+          gli esercizi fiscali). Traduzione : macedone (Contribuito da stojkovskistefan)'
+        iw: 'תאריך התחלה מותאם אישית להקבצה שנתית (למשל, עבור שנות כספים). תרגום :
+          מקדונית (נתרם על ידי stojkovskistefan)'
+        ja: '年別グループ化の開始日をカスタマイズ（会計年度などに対応）。 翻訳 : マケドニア語 (貢献者 stojkovskistefan)'
+        km: 'ថ្ងៃចាប់ផ្តើមតាមតម្រូវការសម្រាប់ការគ្រុបប្រចាំឆ្នាំ (ឧ. សម្រាប់ឆ្នាំហិរញ្ញវត្ថុ)។
+          ការបកប្រែ : ម៉ាសេដូនី (រួមចំណែកដោយ stojkovskistefan)'
+        kn: 'ವಾರ್ಷಿಕ ಗುಂಪುಗಾರಿಕೆಗಾಗಿ ಕಸ್ಟಮ್ ಪ್ರಾರಂಭ ದಿನಾಂಕ (ಉದಾಹರಣೆಗೆ, ಹಣಕಾಸು ವರ್ಷಗಳಿಗೆ).
+          ಅನುವಾದ : ಮೆಸಿಡೋನಿಯನ್ (stojkovskistefan ಕೊಡುಗೆ ನೀಡಿದೆ)'
+        ko: '연도별 그룹화를 위한 맞춤 시작일 설정(예: 회계 연도用). 번역 : 마케도니아어 (기여자: stojkovskistefan)'
+        ms: 'Tarikh mula tersuai untuk pengumpulan tahunan (cth., untuk tahun kewangan).
+          Terjemahan : Macedonia (stojkovskistefanDisumbang oleh)'
+        nl: 'Custom start date for yearly grouping (e.g., for fiscal years). Vertaling
+          : Macedonisch (Bijgedragen door stojkovskistefan)'
+        pl: 'Niestandardowa data rozpoczęcia grupowania rocznego (np. dla lat obrachunkowych).
+          Tłumaczenie : macedoński (Wniesione przez stojkovskistefan)'
+        pt: 'Data de início personalizada para o agrupamento anual (por ex., para
+          anos fiscais). Tradução : macedônio (Contribuído por stojkovskistefan)'
+        ro: 'Dată de început personalizată pentru gruparea anuală (de ex. pentru anii
+          fiscali). Traducere : macedoneană (A contribuit stojkovskistefan)'
+        ru: 'Настраиваемая дата начала для ежегодной группировки (например, для финансовых
+          лет). Перевод : македонский (Вклад внесен stojkovskistefan)'
+        si: 'වාර්ෂික කාණ්ඩගත කිරීම සඳහා අභිරුචි ආරම්භක දිනය (උදා. මුල්‍ය වර්ෂ සඳහා).
+          පරිවර්තනය : මැසිඩෝනියානු (Contributed by stojkovskistefan)'
+        ta: 'வருடாந்திர குழுவாக்கத்திற்கான தனிப்பயன் தொடக்க தேதி (எ.கா., நிதியாண்டுகளுக்கு).
+          மொழிபெயர்ப்பு : மாஸிடோனியன் (stojkovskistefan-ஆல் பங்களிக்கப்பட்டது)'
+        te: 'వార్షిక సమూహీకరణ కోసం అనుకూల ప్రారంభ తేదీ (ఉదా. ఆర్థిక సంవత్సరాలకు).
+          అనువాదం : మాసిడోనియన్ (stojkovskistefan తోడ్పడింది)'
+        tr: 'Yıllık gruplandırma için özel başlangıç tarihi (örn. mali yıllar için).
+          Çeviri : Makedonca (Katkıda bulunan: stojkovskistefan)'
+        uk: 'Налаштовувана дата початку для щорічного групування (наприклад, для фінансових
+          років). Переклад : македонська (Внесок зроблено stojkovskistefan)'
+        vi: 'Ngày bắt đầu tùy chỉnh cho nhóm theo năm (ví dụ: cho năm tài chính).
+          Dịch thuật : Tiếng Macedonia (Đóng góp bởi stojkovskistefan)'
+        zh-CN: '年度分组的自定义起始日期（例如针对财年）。 翻译 : 马其顿语 (由stojkovskistefan贡献)'
+        zh-TW: '年度分組的自訂起始日期（例如針對財年）。 翻譯 : 馬其頓文 (由stojkovskistefan貢獻)'
+        en: 'Custom start date for yearly grouping (e.g., for fiscal years). Translation
+          : Macedonian (Contributed by stojkovskistefan)'
+      - github2: '202'
+        mastodon: '117722845588489467'
   -   - 4.1.5
       - '2026-11-24'
       - ar: 'ترقيم الأسابيع لتجميع المعاملات الأسبوعية يتبع الآن المعايير الإقليمية
