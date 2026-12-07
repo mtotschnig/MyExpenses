@@ -5,6 +5,7 @@ import java.time.LocalDate
 import javax.net.SocketFactory
 import kotlinx.coroutines.runBlocking
 import org.junit.Assume
+import org.junit.Ignore
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mockito.mock
@@ -49,6 +50,7 @@ class ExchangeRateServiceTest {
     }
 
     @Test
+    @Ignore("CoinApi does not provide free credits for testing")
     fun coinApiIsAlive() {
         Assume.assumeFalse(BuildConfig.COIN_API_API_KEY.isEmpty())
         runBlocking {
@@ -94,6 +96,7 @@ class ExchangeRateServiceTest {
     }
 
     @Test
+    @Ignore("CoinApi does not provide free credits for testing")
     fun coinApiRateLatest() {
         Assume.assumeFalse(BuildConfig.COIN_API_API_KEY.isEmpty())
         runBlocking {
@@ -143,6 +146,7 @@ class ExchangeRateServiceTest {
     }
 
     @Test
+    @Ignore("CoinApi does not provide free credits for testing")
     fun coinApiTimeSeries() {
         Assume.assumeFalse(BuildConfig.COIN_API_API_KEY.isEmpty())
         runBlocking {
