@@ -1,20 +1,20 @@
 package org.totschnig.myexpenses.retrofit
 
-import okhttp3.ResponseBody
-import org.totschnig.myexpenses.R
-import org.totschnig.myexpenses.preference.PrefHandler
-import org.totschnig.myexpenses.preference.PrefKey
-import retrofit2.HttpException
 import java.io.IOException
 import java.time.LocalDate
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import okhttp3.ResponseBody
+import org.totschnig.myexpenses.R
+import org.totschnig.myexpenses.preference.PrefHandler
+import org.totschnig.myexpenses.preference.PrefKey
+import retrofit2.HttpException
 
 sealed class ExchangeRateSource(val name: String) {
     object User : ExchangeRateSource("user")
     object Calculation : ExchangeRateSource("calculation")
-    object Import: ExchangeRateSource("import")
+    object Import : ExchangeRateSource("import")
 
     companion object {
         val values
@@ -69,13 +69,16 @@ sealed class ExchangeRateApi(val id: Int, name: String, val host: String) :
             configuredSources(prefHandler.getStringSet(PrefKey.EXCHANGE_RATE_PROVIDER))
 
         fun configuredSources(preferenceValue: Set<String>?): Set<ExchangeRateApi> =
-            if (preferenceValue?.isEmpty() == true) emptySet() else
+            if (preferenceValue?.isEmpty() == true) {
+                emptySet()
+            } else {
                 preferenceValue?.let { configured ->
                     values.filter { configured.contains(it.name) }
                 }
                     ?.takeIf { it.isNotEmpty() }
                     ?.toSet()
                     ?: setOf(Frankfurter)
+            }
     }
 
     data object Frankfurter :
@@ -83,9 +86,8 @@ sealed class ExchangeRateApi(val id: Int, name: String, val host: String) :
 
         override val limitToOneRequestPerDay = true
 
-        override fun isSupported(vararg currency: String): Boolean {
-            return SUPPORTED_CURRENCIES.containsAll(currency.toList())
-        }
+        override fun isSupported(vararg currency: String): Boolean =
+            SUPPORTED_CURRENCIES.containsAll(currency.toList())
 
         val SUPPORTED_CURRENCIES = listOf(
             "AUD",
@@ -122,17 +124,17 @@ sealed class ExchangeRateApi(val id: Int, name: String, val host: String) :
         )
 
         override fun extractError(body: ResponseBody): String? = extractJsonError(body, "message")
-
     }
 
     sealed class SourceWithApiKey(
         id: Int,
         name: String,
         host: String,
-        val prefKey: PrefKey,
+        val prefKey: PrefKey
     ) : ExchangeRateApi(id, name, host) {
         fun getApiKey(prefHandler: PrefHandler) = prefHandler.getString(prefKey)
             ?.takeIf { it.isNotEmpty() }
+
         fun requireApiKey(prefHandler: PrefHandler): String =
             getApiKey(prefHandler) ?: throw MissingApiKeyException(this)
     }
@@ -144,7 +146,8 @@ sealed class ExchangeRateApi(val id: Int, name: String, val host: String) :
         name = "OPENEXCHANGERATES"
     ) {
         override val hasTimeSeriesRequest = false
-        override fun extractError(body: ResponseBody): String? = extractJsonError(body, "description")
+        override fun extractError(body: ResponseBody): String? =
+            extractJsonError(body, "description")
     }
 
     data object CoinApi : SourceWithApiKey(
@@ -163,7 +166,7 @@ class MissingApiKeyException(val source: ExchangeRateApi.SourceWithApiKey) :
 class ExchangeRateService(
     private val frankfurter: Frankfurter,
     private val openExchangeRates: OpenExchangeRates,
-    private val coinApi: CoinApi,
+    private val coinApi: CoinApi
 ) {
 
     /**
@@ -173,7 +176,7 @@ class ExchangeRateService(
         source: ExchangeRateApi,
         apiKey: String?,
         base: String,
-        symbols: List<String>,
+        symbols: List<String>
     ): Pair<LocalDate, List<Double>> = try {
         if (!source.isSupported(base, *symbols.toTypedArray())) {
             throw UnsupportedOperationException()
@@ -183,8 +186,10 @@ class ExchangeRateService(
             ExchangeRateApi.Frankfurter -> {
                 val result = frankfurter.getLatest(symbolsArg, base)
                 result.date to symbols.map { symbol ->
-                    1.0 / (result.rates[symbol]
-                        ?: throw IOException("Unable to retrieve data for $symbol"))
+                    1.0 / (
+                        result.rates[symbol]
+                            ?: throw IOException("Unable to retrieve data for $symbol")
+                        )
                 }
             }
 
@@ -194,8 +199,8 @@ class ExchangeRateService(
                 LocalDate.now() to symbols.map { symbol ->
                     val result = resultList.find { it.asset_id_quote == symbol }
                         ?: throw IOException("Unable to retrieve data for $symbol")
-                    //We ignore the time returned as part of the response, since it might relate to a different
-                    //day then the requested one (due to time zone difference)
+                    // We ignore the time returned as part of the response, since it might relate to a different
+                    // day then the requested one (due to time zone difference)
                     result.rate
                 }
             }
@@ -207,10 +212,12 @@ class ExchangeRateService(
                 val baseRate =
                     result.rates[base] ?: throw IOException("Unable to retrieve data")
                 LocalDate.now() to symbols.map { symbol ->
-                    //We ignore the time returned as part of the response, since it might relate to a different
-                    //day then the requested one (due to time zone difference)
-                    baseRate / (result.rates[symbol]
-                        ?: throw IOException("Unable to retrieve data $symbol"))
+                    // We ignore the time returned as part of the response, since it might relate to a different
+                    // day then the requested one (due to time zone difference)
+                    baseRate / (
+                        result.rates[symbol]
+                            ?: throw IOException("Unable to retrieve data $symbol")
+                        )
                 }
             }
         }
@@ -226,7 +233,7 @@ class ExchangeRateService(
         apiKey: String?,
         date: LocalDate,
         base: String,
-        symbol: String,
+        symbol: String
     ): Pair<LocalDate, Double> = try {
         if (!source.isSupported(symbol, base)) {
             throw UnsupportedOperationException()
@@ -234,40 +241,48 @@ class ExchangeRateService(
         val today = LocalDate.now()
         when (source) {
             ExchangeRateApi.Frankfurter -> {
-                val result = (if (date < today) {
-                    frankfurter.getHistorical(date, symbol, base)
-                } else {
-                    frankfurter.getLatest(symbol, base)
-                })
-                //Frankfurter only returns values for business days, e.g. when we request a rate for
-                //Saturday or Sunday, it will return the previous Friday, we want to store the result
-                //for this actual date, so that user is aware of the nature of the result
-                result.date to (result.rates[symbol]
-                    ?: throw IOException("Unable to retrieve data for $symbol"))
+                val result = (
+                    if (date < today) {
+                        frankfurter.getHistorical(date, symbol, base)
+                    } else {
+                        frankfurter.getLatest(symbol, base)
+                    }
+                    )
+                // Frankfurter only returns values for business days, e.g. when we request a rate for
+                // Saturday or Sunday, it will return the previous Friday, we want to store the result
+                // for this actual date, so that user is aware of the nature of the result
+                result.date to (
+                    result.rates[symbol]
+                        ?: throw IOException("Unable to retrieve data for $symbol")
+                    )
             }
 
             ExchangeRateApi.OpenExchangeRates -> {
                 requireNotNull(apiKey)
-                val result = (if (date < today) {
-                    openExchangeRates.getHistorical(date, "$symbol,$base", apiKey)
-                } else {
-                    openExchangeRates.getLatest("$symbol,$base", apiKey)
-                })
+                val result = (
+                    if (date < today) {
+                        openExchangeRates.getHistorical(date, "$symbol,$base", apiKey)
+                    } else {
+                        openExchangeRates.getLatest("$symbol,$base", apiKey)
+                    }
+                    )
                 val otherRate = result.rates[symbol]
                 val baseRate = result.rates[base]
                 if (otherRate != null && baseRate != null) {
-                    //We ignore the time returned as part of the response, since it might relate to a different
-                    //day then the requested one (due to time zone difference)
+                    // We ignore the time returned as part of the response, since it might relate to a different
+                    // day then the requested one (due to time zone difference)
                     date to otherRate / baseRate
-                } else throw IOException("Unable to retrieve data for $symbol")
+                } else {
+                    throw IOException("Unable to retrieve data for $symbol")
+                }
             }
 
             ExchangeRateApi.CoinApi -> {
                 requireNotNull(apiKey)
                 val call = coinApi.getExchangeRate(base, symbol, date.takeIf { it < today }, apiKey)
                 val result = call
-                //We ignore the time returned as part of the response, since it might relate to a different
-                //day then the requested one
+                // We ignore the time returned as part of the response, since it might relate to a different
+                // day then the requested one
                 date to result.rate
             }
         }
@@ -285,7 +300,7 @@ class ExchangeRateService(
         end: LocalDate,
         base: String,
         symbol: String,
-        except: Collection<LocalDate> = emptySet(),
+        except: Collection<LocalDate> = emptySet()
     ): Pair<List<Pair<LocalDate, Double>>, Exception?> = try {
         require(start <= end)
         if (!source.isSupported(symbol, base)) {
@@ -293,11 +308,13 @@ class ExchangeRateService(
         }
         when (source) {
             ExchangeRateApi.Frankfurter -> {
-                val result: Frankfurter.TimeSeriesResult = frankfurter.getTimeSeries(start, end, symbol, base)
+                val result: Frankfurter.TimeSeriesResult =
+                    frankfurter.getTimeSeries(start, end, symbol, base)
                 result.rates.map { (date, rates) ->
-                    date to (rates[symbol]
-                        ?: throw IOException("Unable to retrieve data for $symbol")
-                    )
+                    date to (
+                        rates[symbol]
+                            ?: throw IOException("Unable to retrieve data for $symbol")
+                        )
                 } to null
             }
 
@@ -332,7 +349,11 @@ class ExchangeRateService(
 }
 
 // Helper function to get all dates in a range (inclusive)
-fun getDatesBetween(startDate: LocalDate, endDate: LocalDate, except: Collection<LocalDate>): List<LocalDate> {
+fun getDatesBetween(
+    startDate: LocalDate,
+    endDate: LocalDate,
+    except: Collection<LocalDate>
+): List<LocalDate> {
     val dates = mutableListOf<LocalDate>()
     var currentDate = startDate
     while (!currentDate.isAfter(endDate)) {

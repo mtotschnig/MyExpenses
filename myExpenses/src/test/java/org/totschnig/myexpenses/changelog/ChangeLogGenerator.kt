@@ -53,22 +53,16 @@ class ChangeLogGenerator {
     }
 
     private fun getChangelogForLanguage(map: Map<String, String>, language: String): String? {
-        map[language]?.let { return it }
-
+        val primaryLang = language.substringBefore('-').substringBefore('_')
         val aliases = when (language) {
             "he" -> listOf("iw-IL", "iw", "he-IL")
             "zh-Hans" -> listOf("zh-CN", "zh-SG")
             "zh-Hant" -> listOf("zh-TW", "zh-HK")
             else -> emptyList()
         }
-        for (alias in aliases) {
-            map[alias]?.let { return it }
-        }
-
-        val primaryLang = language.split("-", "_")[0]
-        map[primaryLang]?.let { return it }
-
-        return map.entries.firstOrNull { it.key.startsWith("$primaryLang-") }?.value
+        val candidates = sequenceOf(language) + aliases + primaryLang
+        return candidates.firstNotNullOfOrNull { map[it] }
+            ?: map.entries.firstOrNull { it.key.startsWith("$primaryLang-") }?.value
     }
 
     @Test
@@ -130,7 +124,6 @@ class ChangeLogGenerator {
 
     @Test
     fun generateChangeLogFdroid() {
-        val context = ApplicationProvider.getApplicationContext<Application>()
         val publishXmlPath = rootDir.resolve(
             Path.of("doc", "publish", "${versionInfo.nameCondensed}.xml")
         )
@@ -139,59 +132,41 @@ class ChangeLogGenerator {
 
         val publishMap = parsePublishXml(publishXmlPath)
 
-        val allLanguages = arrayOf(
-            "ar",
-            "bg-BG",
-            "ca",
-            "cs-CZ",
-            "de-DE",
-            "es-ES",
-            "eu-ES",
-            "fr-FR",
-            "he",
-            "hr",
-            "hu",
-            "id-ID",
-            "it-IT",
-            "ja-JP",
-            "ko",
-            "ms",
-            "pl-PL",
-            "pt-BR",
-            "pt-PT",
-            "ro",
-            "ru-RU",
-            "tr-TR",
-            "uk-UA",
-            "zh-Hans",
-            "zh-Hant",
-            "en-US"
+        val fdroidLanguages = arrayOf(
+            "ar", "bg-BG", "ca", "cs-CZ", "de-DE", "es-ES", "eu-ES", "fr-FR",
+            "he", "hr", "hu", "id-ID", "it-IT", "ja-JP", "ko", "ms",
+            "pl-PL", "pt-BR", "pt-PT", "ro", "ru-RU", "tr-TR", "uk-UA",
+            "zh-Hans", "zh-Hant", "en-US"
         )
-        allLanguages.forEach { language ->
-            val changelogText = getChangelogForLanguage(publishMap, language)
-                ?: throw IllegalStateException(
-                    "No changelog entry found in $publishXmlPath for language $language"
-                )
+        fdroidLanguages.forEach { language ->
+            writeChangelogForLanguage(language, publishMap, publishXmlPath)
+        }
+    }
 
-            val path = rootDir.resolve(
-                Path.of("metadata", language, "changelogs", "${versionInfo.code}.txt")
+    private fun writeChangelogForLanguage(
+        language: String,
+        publishMap: Map<String, String>,
+        publishXmlPath: Path
+    ) {
+        val changelogText = getChangelogForLanguage(publishMap, language)
+            ?: throw IllegalStateException(
+                "No changelog entry found in $publishXmlPath for language $language"
             )
-            assertWithMessage("Changelog language $language, version ${versionInfo.code} exists")
-                .that(path.exists()).isFalse()
-            Files.newOutputStream(path).bufferedWriter().use { writer ->
-                writer.write(
-                    buildString {
-                        appendLine(changelogText)
-                        appendLine()
-                        versionInfo.githubUrl(context)?.let {
-                            appendLine(it)
-                        }
-                        versionInfo.mastodonUrl(context)?.let {
-                            appendLine(it)
-                        }
-                    }
-                )
-            }
+
+        val path = rootDir.resolve(
+            Path.of("metadata", language, "changelogs", "${versionInfo.code}.txt")
+        )
+        assertWithMessage("Changelog language $language, version ${versionInfo.code} exists")
+            .that(path.exists()).isFalse()
+        Files.newOutputStream(path).bufferedWriter().use { writer ->
+            writer.write(
+                buildString {
+                    appendLine(changelogText)
+                    appendLine()
+                    versionInfo.githubUrl(context)?.let { appendLine(it) }
+                    versionInfo.mastodonUrl(context)?.let { appendLine(it) }
+                }
+            )
         }
     }
 
@@ -199,40 +174,11 @@ class ChangeLogGenerator {
     fun generateChangeLogYaml() {
         val versionDate = LocalDate.now().toString()
         val context = ApplicationProvider.getApplicationContext<Application>()
-        val allLanguages = arrayOf(
-            "ar",
-            "bg",
-            "ca",
-            "cs",
-            "da",
-            "de",
-            "el",
-            "es",
-            "eu",
-            "fr",
-            "hr",
-            "hu",
-            "it",
-            "iw",
-            "ja",
-            "km",
-            "kn",
-            "ko",
-            "ms",
-            "nl",
-            "pl",
-            "pt",
-            "ro",
-            "ru",
-            "si",
-            "ta",
-            "te",
-            "tr",
-            "uk",
-            "vi",
-            "zh-CN",
-            "zh-TW",
-            "en"
+        val yamlLanguages = arrayOf(
+            "ar", "bg", "ca", "cs", "da", "de", "el", "es", "eu", "fr",
+            "hr", "hu", "it", "iw", "ja", "km", "kn", "ko", "ms", "nl",
+            "pl", "pt", "ro", "ru", "si", "ta", "te", "tr", "uk", "vi",
+            "zh-CN", "zh-TW", "en"
         )
         val yaml = Yaml(
             DumperOptions().apply {
@@ -243,23 +189,19 @@ class ChangeLogGenerator {
             }
         )
 
+        val changesMap = yamlLanguages.associateWith { language ->
+            val locale = Locale.forLanguageTag(language)
+            versionInfo.getChanges(wrap(context, locale))!!.joinToString(" ")
+        }
         val data = listOf(
             listOf(
                 versionInfo.name,
                 versionDate,
-                buildMap {
-                    allLanguages.forEach { language ->
-                        put(
-                            language,
-                            versionInfo.getChanges(wrap(context, Locale.forLanguageTag(language)))!!
-                                .joinToString(" ")
-                        )
-                    }
-                },
-                buildMap {
-                    put("github2", versionInfo.githubLink(context)!!)
-                    put("mastodon", versionInfo.mastodonLink(context)!!)
-                }
+                changesMap,
+                mapOf(
+                    "github2" to versionInfo.githubLink(context)!!,
+                    "mastodon" to versionInfo.mastodonLink(context)!!
+                )
             )
         )
         print(yaml.dump(data))

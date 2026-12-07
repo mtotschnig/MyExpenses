@@ -254,7 +254,6 @@
     <ID>LongMethod:CategoryTree.kt:@Composable fun Category</ID>
     <ID>LongMethod:CategoryTree.kt:@OptIn(ExperimentalFoundationApi::class) @Composable fun CategoryRenderer</ID>
     <ID>LongMethod:CategoryViewModelTest.kt:CategoryViewModelTest$@Test fun buildCatTree</ID>
-    <ID>LongMethod:ChangeLogGenerator.kt:ChangeLogGenerator$@Test fun generateChangeLogYaml</ID>
     <ID>LongMethod:ConfirmationDialogFragment.kt:ConfirmationDialogFragment$override fun onCreateDialog: Dialog</ID>
     <ID>LongMethod:ContextualActionBarFragment.kt:ContextualActionBarFragment.&lt;no name provided&gt;$override fun onActionItemClicked: Boolean</ID>
     <ID>LongMethod:ContribDialogFragment.kt:ContribDialogFragment$override fun onCreateDialog: Dialog</ID>
@@ -814,11 +813,6 @@
     <ID>MaxLineLength:EditCurrencyDialog.kt:if (delta &gt; 0) R.string.warning_change_fraction_digits_2_multiplied else R.string.warning_change_fraction_digits_2_divided</ID>
     <ID>MaxLineLength:Event.kt://https://medium.com/androiddevelopers/livedata-with-snackbar-navigation-and-other-events-the-singleliveevent-case-ac2622673150</ID>
     <ID>MaxLineLength:Exceptions.kt:UnknownPictureSaveException : IllegalStateException</ID>
-    <ID>MaxLineLength:ExchangeRateServiceTest.kt:ExchangeRateServiceTest$val (rates, _) = service.getTimeSeries(ExchangeRateApi.CoinApi, BuildConfig.COIN_API_API_KEY, LocalDate.now().minusDays(10), LocalDate.now(), "EUR","AUD")</ID>
-    <ID>MaxLineLength:ExchangeRateServiceTest.kt:ExchangeRateServiceTest$val (rates, _) = service.getTimeSeries(ExchangeRateApi.Frankfurter, null, LocalDate.now().minusDays(10), LocalDate.now(), "EUR","AUD")</ID>
-    <ID>MaxLineLength:ExchangeRateServiceTest.kt:ExchangeRateServiceTest$val (rates, exception) = service.getTimeSeries(ExchangeRateApi.OpenExchangeRates, BuildConfig.OPEN_EXCHANGE_RATES_API_KEY, LocalDate.now().minusDays(10), LocalDate.now(), "EUR","AUD")</ID>
-    <ID>MaxLineLength:ExchangeRateServiceTest.kt:ExchangeRateServiceTest$val rates = service.getLatest(ExchangeRateApi.CoinApi, BuildConfig.COIN_API_API_KEY, "EUR", listOf("AUD", "GBP", "CHF"))</ID>
-    <ID>MaxLineLength:ExchangeRateServiceTest.kt:ExchangeRateServiceTest$val rates = service.getLatest(ExchangeRateApi.OpenExchangeRates, BuildConfig.OPEN_EXCHANGE_RATES_API_KEY, "EUR", listOf("AUD", "GBP", "CHF"))</ID>
     <ID>MaxLineLength:ExpenseEdit.kt:ExpenseEdit$// if we are editing the transaction the difference between the new and the old value define the delta, as long as user did not select a different account</ID>
     <ID>MaxLineLength:ExportDialogFragment.kt:ExportDialogFragment$getString(R.string.help_ExportDialog_date_format, "https://developer.android.com/reference/java/time/format/DateTimeFormatter")</ID>
     <ID>MaxLineLength:ExportTest.kt:ExportTest$"\"\",\"$date\",\"\",\"0,40\",\"0\",\"Main &gt; Sub\",\"Note for myself with \"\"quote\"\"\",\"\",\"\",\"\",\"\",\"\""</ID>
@@ -1212,8 +1206,6 @@
     <ID>NewLineAtEndOfFile:Exceptions.kt:org.totschnig.myexpenses.exception.Exceptions.kt</ID>
     <ID>NewLineAtEndOfFile:ExchangeRate.kt:org.totschnig.myexpenses.util.ExchangeRate.kt</ID>
     <ID>NewLineAtEndOfFile:ExchangeRateHandler.kt:org.totschnig.myexpenses.util.ExchangeRateHandler.kt</ID>
-    <ID>NewLineAtEndOfFile:ExchangeRateService.kt:org.totschnig.myexpenses.retrofit.ExchangeRateService.kt</ID>
-    <ID>NewLineAtEndOfFile:ExchangeRateServiceTest.kt:org.totschnig.myexpenses.retrofit.ExchangeRateServiceTest.kt</ID>
     <ID>NewLineAtEndOfFile:ExchangeRateTest.kt:org.totschnig.myexpenses.util.ExchangeRateTest.kt</ID>
     <ID>NewLineAtEndOfFile:ExportDialogFragment.kt:org.totschnig.myexpenses.dialog.ExportDialogFragment.kt</ID>
     <ID>NewLineAtEndOfFile:ExportFormat.kt:org.totschnig.myexpenses.model.ExportFormat.kt</ID>
