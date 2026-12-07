@@ -15,7 +15,7 @@ private const val PACKAGE_NAME = "org.totschnig.myexpenses"
 // Configured list of target languages (populated from resConfig in root build.gradle)
 val TARGET_LANGUAGES = listOf(
     "en", "ar", "bg", "bn", "ca", "cs", "da", "de", "el", "es",
-    "eu", "fr", "hr", "hu", "in", "it", "iw", "ja", "km", "kn", "ko", "mk", "ms",
+    "eu", "fa", "fr", "hr", "hu", "in", "it", "iw", "ja", "km", "kn", "ko", "mk", "ms",
     "nl", "pl", "pt-rBR", "pt-rPT", "ro", "ru", "si", "sv", "ta", "te", "th", "tr", "uk",
     "ur", "vi", "zh-rCN", "zh-rHK", "zh-rTW"
 )
@@ -42,7 +42,10 @@ val ALL_IN_APP_SKUS = listOf(
     "plansunlimited",
     "print",
     "splittransaction",
-    "synchronization"
+    "synchronization",
+    "automaticfxdownload",
+    "portfolio",
+    "banking"
 )
 
 private val RES_CONFIG_TO_PLAY_LOCALE_MAP = mapOf(
@@ -67,6 +70,7 @@ private val RES_CONFIG_TO_PLAY_LOCALE_MAP = mapOf(
     "kn" to "kn-IN",
     "ko" to "ko-KR",
     "nl" to "nl-NL",
+    "mk" to "mk-MK",
     "pl" to "pl-PL",
     "pt-rBR" to "pt-BR",
     "pt-rPT" to "pt-PT",

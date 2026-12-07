@@ -1,17 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="splittemplate_title">Bản mẫu chia tách</string>
-    <string name="history_title">Biểu đồ thời gian</string>
-    <string name="budget_title">Ngân quỹ</string>
-    <string name="accountsunlimited_title">Số lượng không giới hạn các tài khoản</string>
-    <string name="accountsunlimited_description">Mở khóa khả năng tạo nhiều hơn năm tài khoản.</string>
-    <string name="adfree_title">Không quảng cáo</string>
-    <string name="csvimport_title">Nhập CSV</string>
-    <string name="plansunlimited_title">Tạo các kế hoạch với số lượng không giới hạn</string>
-    <string name="print_title">In</string>
-    <string name="splittransaction_title">GD phân tách</string>
-    <string name="synchronization_title">Đồng bộ hoá đám mây</string>
-    <string name="ocr_title">Quét biên lai</string>
     <string name="professional_benefit_1">Giao diện Web, Quét hóa đơn OCR &amp; Cây</string>
     <string name="professional_benefit_2">Biểu đồ lịch sử, Ngân sách &amp; Danh mục</string>
     <string name="professional_benefit_3">Đồng bộ đám mây, CSV &amp; tất cả tính năng</string>
@@ -24,4 +12,38 @@
     <string name="sku_extended_description">Bao gồm đồng bộ đám mây, nhập/xuất CSV, tài khoản &amp; kế hoạch không giới hạn, giao dịch chia tách, biểu đồ quạt, in PDF và xóa quảng cáo.</string>
     <string name="sku_premium2extended_title">Nâng cấp từ Contrib lên Extended</string>
     <string name="sku_premium2extended_description">Dành cho chủ sở hữu Chìa khóa Contrib: nâng cấp giấy phép để mở khóa đồng bộ đám mây đa thiết bị và nhập/xuất CSV.</string>
+    <string name="automaticfxdownload_title">Tỷ giá hối đoái tự động</string>
+    <string name="automaticfxdownload_description">Tự động tải tỷ giá hối đoái hàng ngày để giữ cho tài khoản ngoại tệ luôn chính xác.</string>
+    <string name="portfolio_title">Theo dõi danh mục đầu tư</string>
+    <string name="portfolio_description">Theo dõi đầu tư cổ phiếu, ETF và tiền điện tử mượt mà cùng với chi tiêu hàng ngày.</string>
+    <string name="banking_title">Ngân hàng trực tuyến (Đức)</string>
+    <string name="banking_description">Tích hợp ngân hàng an toàn qua FinTS cho các ngân hàng Đức: tự động đồng bộ giao dịch và số dư tài khoản.</string>
+    <string name="categorytree_title">Cây danh mục nhiều cấp</string>
+    <string name="categorytree_description">Tổ chức chi tiêu của bạn với danh mục nhiều cấp và danh mục con không giới hạn.</string>
+    <string name="ocr_title">Quét hóa đơn (OCR)</string>
+    <string name="ocr_description">Quét ảnh hóa đơn để tự động trích xuất ngày, số tiền và người nhận.</string>
+    <string name="webui_title">Giao diện Web máy tính</string>
+    <string name="webui_description">Truy cập dữ liệu tài chính và nhập giao dịch dễ dàng từ trình duyệt máy tính.</string>
+    <string name="history_title">Lịch sử tài chính &amp; Xu hướng</string>
+    <string name="history_description">Theo dõi diễn biến tài chính và xu hướng chi tiêu dài hạn qua biểu đồ trực quan.</string>
+    <string name="budget_title">Ngân sách &amp; Hạn mức chi tiêu</string>
+    <string name="budget_description">Thiết lập hạn mức chi tiêu linh hoạt và theo dõi tiến độ theo tuần, tháng, năm.</string>
+    <string name="accountsunlimited_title">Tài khoản không giới hạn</string>
+    <string name="accountsunlimited_description">Quản lý vô số tài khoản ngân hàng, tiền mặt mà không bị giới hạn 5 tài khoản.</string>
+    <string name="plansunlimited_title">Kế hoạch định kỳ không giới hạn</string>
+    <string name="plansunlimited_description">Tạo không giới hạn các giao dịch tự động định kỳ mà không bị giới hạn 3 kế hoạch.</string>
+    <string name="distribution_title">Biểu đồ quạt theo danh mục</string>
+    <string name="distribution_description">Trực quan hóa phân bổ chi tiêu theo danh mục qua các khoảng thời gian tùy chỉnh.</string>
+    <string name="splittransaction_title">Giao dịch chia tách</string>
+    <string name="splittransaction_description">Chia một khoản mua sắm thành nhiều danh mục hoặc chuyển khoản trong một giao dịch.</string>
+    <string name="splittemplate_title">Bản mẫu chia tách</string>
+    <string name="splittemplate_description">Tạo bản mẫu tái sử dụng cho các giao dịch chia tách phức tạp để nhập nhanh hơn.</string>
+    <string name="csvimport_title">Nhập CSV</string>
+    <string name="csvimport_description">Nhập giao dịch từ sao kê ngân hàng và bảng tính với ánh xạ trường tùy chỉnh.</string>
+    <string name="print_title">In &amp; Xuất file PDF</string>
+    <string name="print_description">Xuất và in danh sách giao dịch, sao kê tài khoản ra file PDF gọn gàng.</string>
+    <string name="synchronization_title">Đồng bộ đám mây</string>
+    <string name="synchronization_description">Đồng bộ dữ liệu tài chính mượt mà giữa nhiều thiết bị qua lưu trữ đám mây.</string>
+    <string name="adfree_title">Trải nghiệm không quảng cáo</string>
+    <string name="adfree_description">Xóa vĩnh viễn tất cả quảng cáo để quản lý chi tiêu tập trung và không bị xao nhãng.</string>
 </resources>

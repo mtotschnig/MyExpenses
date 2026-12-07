@@ -1,17 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="history_title">Graf historie</string>
-    <string name="accountsunlimited_title">Neomezený počet účtů</string>
-    <string name="accountsunlimited_description">Odemknutí možnosti vytvořit více než pět účtů.</string>
-    <string name="adfree_title">Bez reklam</string>
-    <string name="csvimport_title">Import CSV souboru</string>
-    <string name="plansunlimited_title">Neomezený počet plánů</string>
-    <string name="print_title">Tisk</string>
-    <string name="splittransaction_title">Rozdělení transakce</string>
-    <string name="synchronization_title">Cloudová synchronizace</string>
-    <string name="budget_title">Rozpočty</string>
-    <string name="ocr_title">Skenovat fakturu</string>
-    <string name="webui_title">Webové uživatelské rozhraní</string>
     <string name="professional_benefit_1">Webové rozhraní, OCR sken a Strom kat.</string>
     <string name="professional_benefit_2">Grafy historie, Rozpočet a Portfolio</string>
     <string name="professional_benefit_3">Včetně Cloud synchro, CSV a doplňků</string>
@@ -24,4 +12,38 @@
     <string name="sku_extended_description">Zahrnuje cloudovou synchronizaci, CSV import/export, neomezené účty a plány, rozdělené transakce, koláčové grafy, PDF tisk, správu kategorií a odstranění reklam.</string>
     <string name="sku_premium2extended_title">Upgrade z Contrib na Extended</string>
     <string name="sku_premium2extended_description">Pro vlastníky Klíče Contrib: vylepšete svou licenci pro odemknutí cloudové synchronizace a CSV importu/exportu.</string>
+    <string name="automaticfxdownload_title">Automatické měnové kurzy</string>
+    <string name="automaticfxdownload_description">Automaticky stahujte denní kurzy měn pro přesné vedení cizoměnových účtů.</string>
+    <string name="portfolio_title">Sledování investičního portfolia</string>
+    <string name="portfolio_description">Sledujte investice do akcií, ETF a kryptoměn společně s denními výdaji.</string>
+    <string name="banking_title">Online bankovnictví (Německo)</string>
+    <string name="banking_description">Bezpečné propojení s německými bankami přes FinTS: automatická synchronizace transakcí a zůstatků.</string>
+    <string name="categorytree_title">Strom kategorií</string>
+    <string name="categorytree_description">Organizujte výdaje pomocí víceúrovňových kategorií a podkategorií.</string>
+    <string name="ocr_title">Skenování účtenek (OCR)</string>
+    <string name="ocr_description">Skenujte účtenky pro automatické načtení data, částky a příjemce.</string>
+    <string name="webui_title">Webové rozhraní pro PC</string>
+    <string name="webui_description">Pohodlný přístup k financím a zadávání transakcí z prohlížeče na PC.</string>
+    <string name="history_title">Finanční historie a trendy</string>
+    <string name="history_description">Sledujte finanční vývoj a dlouhodobé trendy výdajů na přehledných grafech.</string>
+    <string name="budget_title">Rozpočty a limity výdajů</string>
+    <string name="budget_description">Nastavte flexibilní limity a sledujte rozpočty týdně, měsíčně či ročně.</string>
+    <string name="accountsunlimited_title">Neomezené účty</string>
+    <string name="accountsunlimited_description">Spravujte libovolný počet bankovních a hotovostních účtů bez limitu 5 účtů.</string>
+    <string name="plansunlimited_title">Neomezené opakované plány</string>
+    <string name="plansunlimited_description">Vytvářejte opakované platby a plánované transakce bez limitu 3 plánů.</string>
+    <string name="distribution_title">Koláčové grafy kategorií</string>
+    <string name="distribution_description">Vizualizujte rozdělení výdajů podle kategorií v navolených obdobích.</string>
+    <string name="splittransaction_title">Rozdělené transakce</string>
+    <string name="splittransaction_description">Rozdělte nákup mezi více kategorií nebo převodů v jediné transakci.</string>
+    <string name="splittemplate_title">Šablony rozdělení</string>
+    <string name="splittemplate_description">Vytvářejte šablony pro složitější rozdělené transakce pro zrychlení zápisu.</string>
+    <string name="csvimport_title">Import CSV</string>
+    <string name="csvimport_description">Importujte transakce z bankovních výpisů a tabulkových procesorů.</string>
+    <string name="print_title">Export do PDF a tisk</string>
+    <string name="print_description">Exportujte a tiskněte přehledné seznamy transakcí a výpisy do PDF.</string>
+    <string name="synchronization_title">Cloudová synchronizace</string>
+    <string name="synchronization_description">Plynule synchronizujte finanční data mezi zařízeními přes cloud.</string>
+    <string name="adfree_title">Bez reklam</string>
+    <string name="adfree_description">Trvale odstraňte všechny reklamy pro pohodlné sledování financí.</string>
 </resources>
