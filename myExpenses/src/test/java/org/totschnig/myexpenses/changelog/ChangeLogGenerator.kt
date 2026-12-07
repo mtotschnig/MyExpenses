@@ -8,6 +8,7 @@ import java.nio.file.Path
 import java.nio.file.Paths
 import java.time.LocalDate
 import java.util.Locale
+import javax.xml.parsers.DocumentBuilderFactory
 import kotlin.io.path.exists
 import org.junit.Ignore
 import org.junit.Test
@@ -16,6 +17,7 @@ import org.robolectric.RobolectricTestRunner
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.ui.ContextHelper.wrap
 import org.totschnig.myexpenses.viewmodel.data.VersionInfo
+import org.w3c.dom.Node
 import org.yaml.snakeyaml.DumperOptions
 import org.yaml.snakeyaml.Yaml
 
@@ -28,6 +30,46 @@ class ChangeLogGenerator {
 
     private val versionInfo: VersionInfo
         get() = VersionInfo(context.resources.getStringArray(R.array.versions).first())
+
+    private val rootDir: Path
+        get() = Paths.get(System.getProperty("user.dir")).let {
+            if (it.endsWith("myExpenses")) it.parent else it
+        }
+
+    private fun parsePublishXml(publishXmlPath: Path): Map<String, String> {
+        val factory = DocumentBuilderFactory.newInstance()
+        val builder = factory.newDocumentBuilder()
+        val doc = builder.parse(publishXmlPath.toFile())
+        doc.documentElement.normalize()
+        val publishMap = mutableMapOf<String, String>()
+        val nodeList = doc.documentElement.childNodes
+        for (i in 0 until nodeList.length) {
+            val node = nodeList.item(i)
+            if (node.nodeType == Node.ELEMENT_NODE) {
+                publishMap[node.nodeName] = node.textContent.trim()
+            }
+        }
+        return publishMap
+    }
+
+    private fun getChangelogForLanguage(map: Map<String, String>, language: String): String? {
+        map[language]?.let { return it }
+
+        val aliases = when (language) {
+            "he" -> listOf("iw-IL", "iw", "he-IL")
+            "zh-Hans" -> listOf("zh-CN", "zh-SG")
+            "zh-Hant" -> listOf("zh-TW", "zh-HK")
+            else -> emptyList()
+        }
+        for (alias in aliases) {
+            map[alias]?.let { return it }
+        }
+
+        val primaryLang = language.split("-", "_")[0]
+        map[primaryLang]?.let { return it }
+
+        return map.entries.firstOrNull { it.key.startsWith("$primaryLang-") }?.value
+    }
 
     @Test
     fun generateChangeLogPlay() {
@@ -89,6 +131,14 @@ class ChangeLogGenerator {
     @Test
     fun generateChangeLogFdroid() {
         val context = ApplicationProvider.getApplicationContext<Application>()
+        val publishXmlPath = rootDir.resolve(
+            Path.of("doc", "publish", "${versionInfo.nameCondensed}.xml")
+        )
+        assertWithMessage("Publish XML file $publishXmlPath exists")
+            .that(publishXmlPath.exists()).isTrue()
+
+        val publishMap = parsePublishXml(publishXmlPath)
+
         val allLanguages = arrayOf(
             "ar",
             "bg-BG",
@@ -118,7 +168,12 @@ class ChangeLogGenerator {
             "en-US"
         )
         allLanguages.forEach { language ->
-            val path = Paths.get(System.getProperty("user.dir")).parent.resolve(
+            val changelogText = getChangelogForLanguage(publishMap, language)
+                ?: throw IllegalStateException(
+                    "No changelog entry found in $publishXmlPath for language $language"
+                )
+
+            val path = rootDir.resolve(
                 Path.of("metadata", language, "changelogs", "${versionInfo.code}.txt")
             )
             assertWithMessage("Changelog language $language, version ${versionInfo.code} exists")
@@ -126,8 +181,7 @@ class ChangeLogGenerator {
             Files.newOutputStream(path).bufferedWriter().use { writer ->
                 writer.write(
                     buildString {
-                        versionInfo.getChanges(wrap(context, Locale.forLanguageTag(language)))!!
-                            .forEach { appendLine("• $it") }
+                        appendLine(changelogText)
                         appendLine()
                         versionInfo.githubUrl(context)?.let {
                             appendLine(it)
