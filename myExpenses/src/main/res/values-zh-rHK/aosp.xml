@@ -145,7 +145,7 @@
     <string name="chart">"圖表"</string>
     <string name="orientation">"方向"</string>
     <string name="portrait">"縱向"</string>
-    <string name="landscape">"縱向"</string>
+    <string name="landscape">"橫向"</string>
     <string name="currency_symbol">"貨幣符號"</string>
     <string name="matchAll">符合下列所有條件</string>
     <string name="matchAny">"符合下列任一條件"</string>

@@ -171,7 +171,7 @@
     <string name="contains">கொண்டுள்ளது</string>
     <string name="does_not_contain">கொண்டிருக்கவில்லை</string>
     <string name="no_matches_found">பொருத்தங்கள் எதுவும் காணப்படவில்லை</string>
-    <string name="delimiter_tab">"பட்டியலிடுவோன்"</string>
+    <string name="delimiter_tab">"தாவல்"</string>
     <string name="negation">"எதிர்மறை"</string>
     <string name="at_start">தொடக்கம்</string>
     <string name="at_end">முடிவு</string>

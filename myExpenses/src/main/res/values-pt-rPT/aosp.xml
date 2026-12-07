@@ -160,7 +160,7 @@
     <string name="response_no">Não</string>
     <string name="show_all">"Imagens e vídeos"</string>
     <string name="add_widget">"Adicionar widget."</string>
-    <string name="compact">"</string>
+    <string name="compact">"Compacto"</string>
     <string name="write_fail_reason_cannot_write">"Erro ao escrever conteúdo"</string>
     <string name="today">"Hoje"</string>
     <string name="tomorrow">"Amanhã"</string>

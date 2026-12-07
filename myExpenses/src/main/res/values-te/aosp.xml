@@ -166,7 +166,7 @@
     <string name="no_matches_found">ఏవీ పోలలేదు</string>
     <string name="delimiter_comma">"కామా(_C)"</string>
     <string name="delimiter_semicolon">"సెమికోలన్(_e)"</string>
-    <string name="delimiter_tab">"సమాచారాన్ని అంకెలలో,అంశములలో కూర్చునది"</string>
+    <string name="delimiter_tab">"ట్యాబ్"</string>
     <string name="negation">"నిషేధం"</string>
     <string name="at_start">ప్రారంభం</string>
     <string name="at_end">ముగింపు</string>

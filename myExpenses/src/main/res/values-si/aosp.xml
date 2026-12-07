@@ -165,7 +165,7 @@
     <string name="no_matches_found">ගැලපීම් හමු නොවීය</string>
     <string name="delimiter_comma">"කොමාව (_C)"</string>
     <string name="delimiter_semicolon">"තිත් කොමාව (_e)"</string>
-    <string name="delimiter_tab">"අලෝකන"</string>
+    <string name="delimiter_tab">"ටැබ්"</string>
     <string name="negation">"නැත"</string>
     <string name="at_start">ආරම්භය</string>
     <string name="at_end">අවසානය</string>

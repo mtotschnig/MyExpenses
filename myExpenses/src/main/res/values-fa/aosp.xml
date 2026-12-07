@@ -134,7 +134,7 @@
     <string name="add_widget">افزودن ابزارک</string>
     <string name="calendar">"تقویم"</string>
     <string name="setup">"راه‌اندازی"</string>
-    <string name="compact">"</string>
+    <string name="compact">"فشرده"</string>
     <string name="write_fail_reason_cannot_write">خطا در نوشتن محتوا</string>
     <string name="not_exist_file_desc">"فایل موجود نیست. \n"</string>
     <string name="today">"امروز"</string>

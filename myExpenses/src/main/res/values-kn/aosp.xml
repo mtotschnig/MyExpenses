@@ -169,9 +169,9 @@
     <string name="contains">ಇದನ್ನು ಹೊಂದಿದೆ</string>
     <string name="does_not_contain">ಒಳಗೊಂಡಿಲ್ಲ</string>
     <string name="no_matches_found">ಯಾವುದೇ ಪಂದ್ಯಗಳು ಕಂಡುಬಂದಿಲ್ಲ</string>
-    <string name="delimiter_comma">"ವಿರಾಮಚಿಹ್ನೆ"</string>
+    <string name="delimiter_comma">"ಅಲ್ಪವಿರಾಮ"</string>
     <string name="delimiter_semicolon">"ಅರ್ಧವಿರಾಮ ಚಿಹ್ನೆ"</string>
-    <string name="delimiter_tab">"ಕೋಷ್ಟಕಾಂಗ"</string>
+    <string name="delimiter_tab">"ಟ್ಯಾಬ್"</string>
     <string name="negation">"ನಕಾರ"</string>
     <string name="at_start">ಪ್ರಾರಂಭ</string>
     <string name="at_end">ಕೊನೆ</string>
