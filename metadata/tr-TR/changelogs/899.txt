@@ -1,0 +1,10 @@
+Yeni: Özel Yıl Başlangıcı
+
+        Mali yılınızın 1 Ocak'ta başlaması gerekmez. Ayarlar (Kullanıcı arayüzü -> Gruplandırma periyotları) menüsünden vergi veya kişisel takviminize uygun herhangi bir başlangıç tarihi seçin.
+
+        Özel başlangıç tarihiniz otomatik olarak aşağıdakilere uygulanır:
+        • İşlemlerin yıllık gruplandırılması
+        • Yıllık bütçeler
+
+https://github.com/users/mtotschnig/projects/202
+https://mastodon.social/@myexpenses/117722845588489467

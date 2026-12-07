@@ -1,0 +1,10 @@
+Baharu: Permulaan Tahun Tersuai
+
+        Tahun kewangan anda tidak semestinya bermula pada 1 Januari. Pilih mana-mana tarikh mula dalam Tetapan (Antaramuka pengguna -> Tempoh pengumpulan) mengikut kalendar cukai atau peribadi anda.
+
+        Tarikh mula tersuai anda digunakan secara automatik untuk:
+        • Pengumpulan transaksi tahunan
+        • Belanjawan tahunan
+
+https://github.com/users/mtotschnig/projects/202
+https://mastodon.social/@myexpenses/117722845588489467

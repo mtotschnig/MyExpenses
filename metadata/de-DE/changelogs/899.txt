@@ -1,0 +1,10 @@
+Neu: Benutzerdefinierter Jahresbeginn
+
+        Ihr Geschäftsjahr muss nicht am 1. Januar beginnen. Wählen Sie ein beliebiges Startdatum in den Einstellungen (Benutzeroberfläche -> Zeiträume für Gruppierungen), um es an Ihren Steuer-, Finanz- oder persönlichen Kalender anzupassen.
+
+        Ihr benutzerdefiniertes Startdatum gilt automatisch für:
+        • Jährliche Gruppierung von Buchungen
+        • Jährliche Budgets
+
+https://github.com/users/mtotschnig/projects/202
+https://mastodon.social/@myexpenses/117722845588489467

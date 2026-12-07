@@ -1,0 +1,10 @@
+Novo: Início de ano personalizado
+
+        O seu ano financeiro não precisa de começar a 1 de janeiro. Escolha qualquer data de início nas Definições (Interface do usuário -> Períodos de agrupamento) para corresponder ao seu calendário fiscal ou pessoal.
+
+        A sua data de início personalizada aplica-se automaticamente a:
+        • Agrupamento anual de transações
+        • Orçamentos anuais
+
+https://github.com/users/mtotschnig/projects/202
+https://mastodon.social/@myexpenses/117722845588489467

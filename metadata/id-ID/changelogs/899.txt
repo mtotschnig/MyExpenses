@@ -1,0 +1,10 @@
+Baru: Awal tahun kustom
+
+        Tahun keuangan Anda tidak harus dimulai pada 1 Januari. Pilih tanggal mulai apa saja di Pengaturan (Antarmuka pengguna -> Periode pengelompokan) agar sesuai dengan kalender pajak atau pribadi Anda.
+
+        Tanggal mulai kustom Anda secara otomatis berlaku untuk:
+        • Pengelompokan transaksi tahunan
+        • Anggaran tahunan
+
+https://github.com/users/mtotschnig/projects/202
+https://mastodon.social/@myexpenses/117722845588489467

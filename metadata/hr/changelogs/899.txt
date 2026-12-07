@@ -1,0 +1,10 @@
+Novo: Prilagođeni početak godine
+
+        Vaša financijska godina ne mora započeti 1. siječnja. Odaberite bilo koji datum početka u Postavkama (Korisničko sučelje -> Razdoblja grupiranja) kako bi odgovarao vašem poreznom ili osobnom kalendaru.
+
+        Vaš prilagođeni datum početka automatski se primjenjuje na:
+        • Godišnje grupiranje transakcija
+        • Godišnje proračune
+
+https://github.com/users/mtotschnig/projects/202
+https://mastodon.social/@myexpenses/117722845588489467

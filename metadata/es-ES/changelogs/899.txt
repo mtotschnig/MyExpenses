@@ -1,0 +1,10 @@
+Nuevo: Inicio de año personalizado
+
+        Tu año financiero no tiene por qué empezar el 1 de enero. Elige cualquier fecha de inicio en Ajustes (Interfaz de usuario -> Períodos de agrupación) para adaptarlo a tu calendario fiscal o personal.
+
+        Tu fecha de inicio personalizada se aplica automáticamente a:
+        • Agrupación anual de transacciones
+        • Presupuestos anuales
+
+https://github.com/users/mtotschnig/projects/202
+https://mastodon.social/@myexpenses/117722845588489467

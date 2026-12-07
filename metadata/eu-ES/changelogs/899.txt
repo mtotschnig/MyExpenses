@@ -1,0 +1,10 @@
+Berria: Urtearen hasiera pertsonalizatua
+
+        Zure urte finantzarioak ez du zertan urtarrilaren 1ean hasi behar. Hautatu edozein hasiera-data Ezarpenetan (Erabiltzaile interfazea -> Taldekatze tarteak) zure zerga- edo pertsonal-egutegira egokitzeko.
+
+        Zure hasiera-data pertsonalizatua automatikoki aplikatzen zaie:
+        • Transakzioen urteko taldekatzeari
+        • Urteko aurrekontuei
+
+https://github.com/users/mtotschnig/projects/202
+https://mastodon.social/@myexpenses/117722845588489467

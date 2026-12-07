@@ -1,0 +1,10 @@
+Nou: Început de an personalizat
+
+        Anul dvs. financiar nu trebuie să înceapă la 1 ianuarie. Alegeți orice dată de început în Setări (Interfaţa utilizator -> Perioadele de grupare) pentru a se potrivi calendarului dvs. fiscal sau personal.
+
+        Data de început personalizată se aplică automat pentru:
+        • Gruparea anuală a tranzacțiilor
+        • Bugetele anuale
+
+https://github.com/users/mtotschnig/projects/202
+https://mastodon.social/@myexpenses/117722845588489467

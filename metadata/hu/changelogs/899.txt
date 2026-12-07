@@ -1,0 +1,10 @@
+Újdonság: Egyéni évkezdés
+
+        A pénzügyi évnek nem kell január 1-jén kezdődnie. Válasszon tetszőleges kezdődátumot a Beállításokban (Felhasználói felület -> Időszakok csoportosítása) az adó- vagy személyes naptárához igazodva.
+
+        Az egyéni kezdődátum automatikusan érvényesül:
+        • A tranzakciók éves csoportosítására
+        • Az éves költségvetésekre
+
+https://github.com/users/mtotschnig/projects/202
+https://mastodon.social/@myexpenses/117722845588489467

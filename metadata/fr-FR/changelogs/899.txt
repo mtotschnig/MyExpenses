@@ -1,0 +1,10 @@
+Nouveau : Début d'année personnalisé
+
+        Votre année financière n'a pas besoin de commencer le 1er janvier. Choisissez n'importe quelle date de début dans les Paramètres (Interface utilisateur -> Périodes de regroupement) pour correspondre à votre calendrier fiscal ou personnel.
+
+        Votre date de début personnalisée s'applique automatiquement à :
+        • Le regroupement annuel des transactions
+        • Les budgets annuels
+
+https://github.com/users/mtotschnig/projects/202
+https://mastodon.social/@myexpenses/117722845588489467

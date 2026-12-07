@@ -1,0 +1,10 @@
+Nowość: Niestandardowy początek roku
+
+        Twój rok finansowy nie musi rozpoczynać się 1 stycznia. Wybierz dowolną datę początkową w Ustawieniach (Interfejs użytkownika -> Okresy grupowania), aby dopasować ją do swojego kalendarza podatkowego lub osobistego.
+
+        Niestandardowa data początkowa jest automatycznie stosowana do:
+        • Corocznego grupowania transakcji
+        • Budżetów rocznych
+
+https://github.com/users/mtotschnig/projects/202
+https://mastodon.social/@myexpenses/117722845588489467

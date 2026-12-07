@@ -1,0 +1,10 @@
+Nou: Inici d'any personalitzat
+
+        El vostre any financer no ha de començar necessàriament el 1 de gener. Trieu qualsevol data d'inici a Paràmetres (Interfície d'usuari -> Períodes d'agrupació) per adaptar-vos al vostre calendari fiscal o personal.
+
+        La data d'inici personalitzada s'aplica automàticament a:
+        • Agrupació anual de transaccions
+        • Pressupostos anuals
+
+https://github.com/users/mtotschnig/projects/202
+https://mastodon.social/@myexpenses/117722845588489467

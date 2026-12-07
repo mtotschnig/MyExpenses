@@ -1,0 +1,10 @@
+Novinka: Vlastní začátek roku
+
+        Váš finanční rok nemusí začínat 1. ledna. Vyberte si libovolné datum začátku v Nastavení (Uživatelské rozhraní -> Období pro seskupování) podle vašeho daňového, fiskálního nebo osobního kalendáře.
+
+        Vaše vlastní datum začátku se automaticky použije pro:
+        • Roční seskupování transakcí
+        • Roční rozpočty
+
+https://github.com/users/mtotschnig/projects/202
+https://mastodon.social/@myexpenses/117722845588489467

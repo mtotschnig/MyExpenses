@@ -1,0 +1,10 @@
+New: Custom Start of Year
+
+        Your financial year doesn't have to start on January 1. Choose any start date in Settings (User interface -> Grouping periods) to match your tax, fiscal, or personal calendar.
+
+        Your custom start date automatically applies to:
+        • Yearly grouping of transactions
+        • Yearly budgets
+
+https://github.com/users/mtotschnig/projects/202
+https://mastodon.social/@myexpenses/117722845588489467

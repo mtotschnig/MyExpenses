@@ -1,0 +1,10 @@
+Novità: Inizio anno personalizzato
+
+        Il tuo anno finanziario non deve per forza iniziare il 1° gennaio. Scegli qualsiasi data di inizio in Impostazioni (Interfaccia utente -> Periodi di raggruppamento) per adattarlo al tuo calendario fiscale o personale.
+
+        La tua data di inizio personalizzata si applica automaticamente a:
+        • Raggruppamento annuale delle transazioni
+        • Budget annuali
+
+https://github.com/users/mtotschnig/projects/202
+https://mastodon.social/@myexpenses/117722845588489467
