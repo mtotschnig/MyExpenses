@@ -163,4 +163,10 @@
     <string name="options">"ตัวเลือก"</string>
     <string name="actions">"การกระทำ"</string>
     <string name="search_clear_desc">"ล้างข้อความค้นหา"</string>
+    <string name="file_format">รูปแบบไฟล์</string>
+    <string name="buttons">"ปุ่ม"</string>
+    <string name="delimiter_comma">"จุลภาค"</string>
+    <string name="delimiter_semicolon">"อัฒภาค"</string>
+    <string name="delimiter_tab">"แท็บ"</string>
+    <string name="negation">"นิเสธ"</string>
 </resources>

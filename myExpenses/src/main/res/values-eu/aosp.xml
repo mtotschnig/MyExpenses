@@ -171,4 +171,8 @@
     <string name="options">"Aukerak"</string>
     <string name="actions">"Ekintzak"</string>
     <string name="search_clear_desc">"Garbitu bilaketa-eremua"</string>
+    <string name="screenshot">Pantailako argazkia</string>
+    <string name="calendar_delete">Ezabatu egutegia</string>
+    <string name="preferences_calendar_delete_message">Seguru zaude egutegi hau ezabatu nahi duzula?</string>
+    <string name="tags">"Etiketak"</string>
 </resources>

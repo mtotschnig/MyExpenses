@@ -153,4 +153,26 @@
     <string name="options">"விருப்பங்கள்"</string>
     <string name="actions">"செயல்கள்"</string>
     <string name="search_clear_desc">"தேடல் உரையை அழி"</string>
+    <string name="screenshot">ஸ்கிரீன்ஷாட்</string>
+    <string name="calendar_delete">நாட்காட்டியை நீக்கு</string>
+    <string name="preferences_calendar_delete_message">நிச்சயமாக இந்த நாட்காட்டியை நீக்க வேண்டுமா?</string>
+    <string name="header_footer">"தலைப்பகுதியும் அடிப்பகுதியும்"</string>
+    <string name="top_left">"மேல் இடது"</string>
+    <string name="top_center">"மேல் மையம்"</string>
+    <string name="top_right">"மேல் வலது"</string>
+    <string name="bottom_left">"கீழ் இடது"</string>
+    <string name="bottom_center">"கீழ் மையம்"</string>
+    <string name="bottom_right">"கீழ் வலது"</string>
+    <string name="buttons">"பொத்தான்கள்"</string>
+    <string name="matchAll">பின்வருவன அனைத்தையும் பொருத்து</string>
+    <string name="matchAny">"பின்வருவனவற்றில் ஏதேனும் ஒன்றை பொருத்து"</string>
+    <string name="filter_is">ஆகும்</string>
+    <string name="filter_is_not">அல்ல</string>
+    <string name="contains">கொண்டுள்ளது</string>
+    <string name="does_not_contain">கொண்டிருக்கவில்லை</string>
+    <string name="no_matches_found">பொருத்தங்கள் எதுவும் காணப்படவில்லை</string>
+    <string name="delimiter_tab">"தாவல்"</string>
+    <string name="negation">"எதிர்மறை"</string>
+    <string name="at_start">தொடக்கம்</string>
+    <string name="at_end">முடிவு</string>
 </resources>

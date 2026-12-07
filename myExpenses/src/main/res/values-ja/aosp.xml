@@ -171,4 +171,6 @@
     <string name="options">"オプション"</string>
     <string name="actions">"アクション"</string>
     <string name="search_clear_desc">"検索テキストを消去"</string>
+    <string name="file_format">ファイル形式</string>
+    <string name="buttons">"ボタン"</string>
 </resources>
