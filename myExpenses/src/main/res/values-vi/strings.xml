@@ -426,6 +426,7 @@
     <string name="transform_subcategory_to_main">Chuyển đổi thành danh mục chính</string>
     <string name="preferences_week_start_day_title">Tuần bắt đầu vào</string>
     <string name="preferences_month_start_date_title">Tháng bắt đầu vào</string>
+    <string name="preferences_year_start_date_title">Năm bắt đầu vào</string>
     <!-- this is the title of the section in the preferences, where user can set start day for weekly and monthly groups -->
     <string name="pref_grouping_periods">Chu kỳ gộp nhóm</string>
     <string name="exchange_rate">Tỷ giá</string>
@@ -1034,4 +1035,5 @@
     <string name="pref_summary_gms_document_scanner">Sử dụng trình quét tài liệu Dịch vụ Google Play với tính năng tự động cắt và cải thiện văn bản</string>
     <string name="pick_image_intent_chooser_title">Luôn đề xuất bộ chọn ứng dụng</string>
     <string name="pref_title_gms_document_scanner">Sử dụng Trình quét tài liệu</string>
+    <string name="inactive_accounts_tooltip_text">Các tài khoản được đánh dấu là không hoạt động sẽ bị ẩn khỏi danh sách tài khoản. Bạn có thể quản lý hoặc hiển thị lại chúng trong %1$s &gt; %2$s.</string>
 </resources>

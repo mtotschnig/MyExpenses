@@ -454,6 +454,7 @@
     <string name="transform_subcategory_to_main">הפוך לקטגוריה הראשית</string>
     <string name="preferences_week_start_day_title">שבוע מתחיל ב-</string>
     <string name="preferences_month_start_date_title">חודש מתחיל ב-</string>
+    <string name="preferences_year_start_date_title">שנה מתחילה ב-</string>
     <!-- this is the title of the section in the preferences, where user can set start day for weekly and monthly groups -->
     <string name="pref_grouping_periods">תקופות הקבצה</string>
     <string name="exchange_rate">שער חליפין</string>
@@ -1115,4 +1116,5 @@
     <string name="pref_summary_gms_document_scanner">שימוש בסורק המסמכים של שירותי Google Play עם חיתוך אוטומטי ושיפור טקסט</string>
     <string name="pick_image_intent_chooser_title">הצע תמיד בחירת אפליקציה</string>
     <string name="pref_title_gms_document_scanner">שימוש בסורק מסמכים</string>
+    <string name="inactive_accounts_tooltip_text">חשבונות שסומנו כבלתי פעילים מוסתרים מרשימת החשבונות. ניתן לנהל או להציג אותם מחדש תחת %1$s &gt; %2$s.</string>
 </resources>

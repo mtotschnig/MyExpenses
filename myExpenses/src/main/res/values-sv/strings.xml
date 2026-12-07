@@ -398,6 +398,7 @@
     <string name="export_handle_deleted_create_helper">Skapa hjälptransaktion</string>
     <string name="preferences_week_start_day_title">Veckan startar på</string>
     <string name="preferences_month_start_date_title">Månaden startar på</string>
+    <string name="preferences_year_start_date_title">Året startar på</string>
     <string name="button_activate_again">Aktivera igen</string>
     <string name="menu_sync_download">Ladda ned och synkronisera</string>
     <string name="dialog_command_sync_link_local">Ladda upp från lokal</string>
@@ -994,4 +995,5 @@
     <string name="trade_target_asset">Tillgång</string>
     <string name="trade_transfer">Överföring</string>
     <string name="trade_withdraw">Uttag</string>
+    <string name="inactive_accounts_tooltip_text">Konton som markerats som inaktiva är dolda från kontolistan. Du kan hantera eller visa dem igen under %1$s &gt; %2$s.</string>
 </resources>

@@ -418,6 +418,7 @@
     <string name="transform_subcategory_to_main">បំប្លែងទៅជាចំណាត់ថ្នាក់ចម្បង</string>
     <string name="preferences_week_start_day_title">សប្ដាហ៍​ចាប់ផ្ដើម​នៅ</string>
     <string name="preferences_month_start_date_title">ខែចាប់ផ្តើមនៅថ្ងៃទី</string>
+    <string name="preferences_year_start_date_title">ឆ្នាំចាប់ផ្តើមនៅថ្ងៃទី</string>
     <string name="pref_grouping_periods">រយៈពេលដាក់ជាក្រុម</string>
     <string name="exchange_rate">អត្រាប្តូរប្រាក់</string>
     <string name="date_format_hour">ម៉ោង</string>
@@ -986,4 +987,5 @@
     <string name="search_fts_help_prefix">កាហ្វេ* : ស្វែងរកពាក្យដែលចាប់ផ្តើមដោយ កាហ្វេ (ឧ. កាហ្វេ, ហាងកាហ្វេ)</string>
     <string name="search_fts_help_column">បន្ថែមបុព្វបទដើម្បីកម្រិតការស្វែងរកទៅកាន់ជួរឈរជាក់លាក់ (ឧ. payee:ឡាក់គី, category:អាហារ, tag:ការងារ)។ អាចប្រើបាន៖ \'comment\' (កំណត់ហេតុ), \'payee\' (ភាគីផ្ទុយ), \'category\' (ចំណាត់ថ្នាក់), \'tag\' (ស្លាក), \'ref\' (លេខ​យោង)</string>
     <string name="search_fts_error_malformed">ប្រតិបត្តិករស្វែងរកមិនពេញលេញ ឬសញ្ញាសម្រង់មិនស៊ីគ្នា</string>
+    <string name="inactive_accounts_tooltip_text">គណនីដែលបានសម្គាល់ថាអសកម្មត្រូវបានលាក់ពីបញ្ជីគណនី។ អ្នកអាចគ្រប់គ្រង ឬបង្ហាញពួកវាឡើងវិញនៅក្រោម %1$s &gt; %2$s។</string>
 </resources>

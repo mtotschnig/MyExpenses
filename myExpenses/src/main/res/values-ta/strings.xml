@@ -444,6 +444,7 @@
     <string name="transform_subcategory_to_main">முக்கிய வகையாக மாற்றவும்</string>
     <string name="preferences_week_start_day_title">வாரம் தொடங்கும் நாள்</string>
     <string name="preferences_month_start_date_title">மாதம் தொடங்கும் தேதி</string>
+    <string name="preferences_year_start_date_title">ஆண்டு தொடங்கும் தேதி</string>
     <!-- this is the title of the section in the preferences, where user can set start day for weekly and monthly groups -->
     <string name="pref_grouping_periods">குழுவமைப்பு காலங்கள்</string>
     <string name="exchange_rate">மாற்று விகிதம்</string>
@@ -1049,4 +1050,5 @@
     <string name="search_fts_help_prefix">காபி* : காபி எனத் தொடங்கும் சொற்களைக் கண்டறியும் (எ.கா. காபி, காபிஷாப்)</string>
     <string name="search_fts_help_column">குறிப்பிட்ட நெடுவரிசைக்கு தேடலைக் கட்டுப்படுத்த முன்னொட்டைச் சேர்க்கவும் (எ.கா. payee:சரவணா, category:உணவு, tag:வேலை). கிடைக்கக்கூடியவை: \'comment\' (குறிப்புகள்), \'payee\' (எதிர்தரப்பினர்), \'category\' (வகை), \'tag\' (குறிச்சொற்கள்), \'ref\' (குறிப்பு எண்)</string>
     <string name="search_fts_error_malformed">முழுமையற்ற தேடல் இயக்கி அல்லது பொருந்தாத மேற்கோள் குறிகள்</string>
+    <string name="inactive_accounts_tooltip_text">செயலற்றவை எனக் குறிக்கப்பட்ட கணக்குகள் கணக்குப் பட்டியலிலிருந்து மறைக்கப்படும். %1$s &gt; %2$s இன் கீழ் அவற்றை நிர்வகிக்கலாம் அல்லது மீண்டும் காட்டலாம்.</string>
 </resources>

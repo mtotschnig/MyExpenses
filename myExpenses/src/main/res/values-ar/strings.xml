@@ -483,6 +483,7 @@
     <string name="transform_subcategory_to_main">التحول إلى الفئة الرئيسية</string>
     <string name="preferences_week_start_day_title">يبدأ الأسبوع يوم</string>
     <string name="preferences_month_start_date_title">الشهر يبدأ من</string>
+    <string name="preferences_year_start_date_title">السنة تبدأ من</string>
     <!-- this is the title of the section in the preferences, where user can set start day for weekly and monthly groups -->
     <string name="pref_grouping_periods">فترات التجميع</string>
     <string name="exchange_rate">معدل الصرف</string>
@@ -1172,4 +1173,5 @@
     <string name="pref_summary_gms_document_scanner">استخدام ماسح المستندات المدمج في خدمات Google Play مع قص تلقائي وتحسين النص</string>
     <string name="pick_image_intent_chooser_title">عرض أداة اختيار التطبيقات دائمًا</string>
     <string name="pref_title_gms_document_scanner">استخدام ماسح المستندات</string>
+    <string name="inactive_accounts_tooltip_text">الحسابات المحددة كغير نشطة تكون مخفية من قائمة الحسابات. يمكنك إدارتها أو إظهارها ضمن %1$s &gt; %2$s.</string>
 </resources>

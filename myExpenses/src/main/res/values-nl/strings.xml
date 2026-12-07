@@ -384,6 +384,7 @@
     <string name="button_request_calendar_access" tools:ignore="UnusedResources">Verleen toegang</string>
     <string name="preferences_week_start_day_title">Week begint op</string>
     <string name="preferences_month_start_date_title">Maand begint op</string>
+    <string name="preferences_year_start_date_title">Jaar begint op</string>
     <string name="pref_grouping_periods">Groepering van perioden</string>
     <string name="exchange_rate">Wisselkoers</string>
     <string name="date_format_minute">Minuut</string>
@@ -1009,4 +1010,5 @@
     <string name="pref_summary_gms_document_scanner">Gebruik de documentenscanner van Google Play-services met automatisch bijsnijden en tekstverbetering</string>
     <string name="pick_image_intent_chooser_title">Altijd app-kiezer aanbieden</string>
     <string name="pref_title_gms_document_scanner">Gebruik documentenscanner</string>
+    <string name="inactive_accounts_tooltip_text">Accounts die als inactief zijn gemarkeerd, zijn verborgen in de accountlijst. U kunt ze beheren of weer zichtbaar maken onder %1$s &gt; %2$s.</string>
 </resources>

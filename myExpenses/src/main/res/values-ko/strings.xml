@@ -404,6 +404,7 @@
     <string name="transform_subcategory_to_main">기본 범주로 변환하기</string>
     <string name="preferences_week_start_day_title">주 시작일</string>
     <string name="preferences_month_start_date_title">월 시작일</string>
+    <string name="preferences_year_start_date_title">연 시작일</string>
     <string name="pref_grouping_periods">그룹화 기간</string>
     <string name="exchange_rate">환율</string>
     <string name="date_format_hour">시간</string>
@@ -953,4 +954,5 @@
     <string name="pref_summary_gms_document_scanner">자동 자르기 및 텍스트 향상 기능이 있는 Google Play 서비스 문서 스캐너 사용</string>
     <string name="pick_image_intent_chooser_title">항상 앱 선택기 제공</string>
     <string name="pref_title_gms_document_scanner">문서 스캐너 사용</string>
+    <string name="inactive_accounts_tooltip_text">비활성으로 표시된 계정은 계정 목록에서 숨겨집니다. %1$s &gt; %2$s에서 관리하거나 다시 표시할 수 있습니다.</string>
 </resources>

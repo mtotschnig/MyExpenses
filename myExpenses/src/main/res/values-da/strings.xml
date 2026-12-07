@@ -417,6 +417,7 @@
     <string name="transform_subcategory_to_main">Omdan til hovedkategori</string>
     <string name="preferences_week_start_day_title">Ugen starter på</string>
     <string name="preferences_month_start_date_title">Måneden starter på</string>
+    <string name="preferences_year_start_date_title">Året starter på</string>
     <string name="pref_grouping_periods">Grupperingsperioder</string>
     <string name="exchange_rate">Valutakurs</string>
     <string name="date_format_hour">Time</string>
@@ -1008,4 +1009,5 @@
     <string name="pref_summary_gms_document_scanner">Brug Google Play Services dokumentscanner med automatisk beskæring og tekstforbedring</string>
     <string name="pick_image_intent_chooser_title">Tilbyd altid app-vælger</string>
     <string name="pref_title_gms_document_scanner">Brug dokumentscanner</string>
+    <string name="inactive_accounts_tooltip_text">Konti markeret som inaktive er skjult fra kontolisten. Du kan administrere eller vise dem igen under %1$s &gt; %2$s.</string>
 </resources>

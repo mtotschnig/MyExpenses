@@ -431,6 +431,7 @@
     <string name="transform_subcategory_to_main">主分類に変換</string>
     <string name="preferences_week_start_day_title">週の開始日</string>
     <string name="preferences_month_start_date_title">月の開始日</string>
+    <string name="preferences_year_start_date_title">年の開始日</string>
     <!-- this is the title of the section in the preferences, where user can set start day for weekly and monthly groups -->
     <string name="pref_grouping_periods">期間のグループ化</string>
     <string name="exchange_rate">為替レート</string>
@@ -1049,4 +1050,5 @@
     <string name="pref_summary_gms_document_scanner">自動トリミングとテキスト補正機能を備えたGoogle Play開発者サービスのドキュメントスキャナーを使用する</string>
     <string name="pick_image_intent_chooser_title">常にアプリ選択を表示</string>
     <string name="pref_title_gms_document_scanner">ドキュメントスキャナーを使用</string>
+    <string name="inactive_accounts_tooltip_text">非アクティブとしてフラグが立てられた口座は口座リストから非表示になります。%1$s &gt; %2$s で管理または再表示できます。</string>
 </resources>

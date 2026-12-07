@@ -440,6 +440,7 @@
     <string name="transform_subcategory_to_main">Μεταμόρφωση στην κύρια κατηγορία</string>
     <string name="preferences_week_start_day_title">Έναρξη εβδομάδας</string>
     <string name="preferences_month_start_date_title">Έναρξη μήνα</string>
+    <string name="preferences_year_start_date_title">Έναρξη έτους</string>
     <!-- this is the title of the section in the preferences, where user can set start day for weekly and monthly groups -->
     <string name="pref_grouping_periods">Περίοδοι ομαδοποίησης</string>
     <string name="exchange_rate">Ισοτιμία</string>
@@ -1065,4 +1066,5 @@
     <string name="pref_summary_gms_document_scanner">Χρήση του σαρωτή εγγράφων των Υπηρεσιών Google Play με αυτόματη περικοπή και βελτίωση κειμένου</string>
     <string name="pick_image_intent_chooser_title">Να προτείνεται πάντα ο επιλογέας εφαρμογής</string>
     <string name="pref_title_gms_document_scanner">Χρήση σαρωτή εγγράφων</string>
+    <string name="inactive_accounts_tooltip_text">Οι λογαριασμοί που έχουν επισημανθεί ως ανενεργοί είναι κρυμμένοι από τη λίστα λογαριασμών. Μπορείτε να τους διαχειριστείτε ή να τους εμφανίσετε ξανά στο %1$s &gt; %2$s.</string>
 </resources>

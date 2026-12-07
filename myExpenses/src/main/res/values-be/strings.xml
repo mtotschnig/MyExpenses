@@ -291,6 +291,7 @@
     <string name="csv_import_records_discarded" tools:ignore="PluralsCandidate">%d запісы былі адкінуты.</string>
     <string name="csv_import_subcategory_requires_category">Калі вы адлюструеце падкатэгорыю, вы таксама павінны адлюстраваць катэгорыю.</string>
     <string name="preferences_month_start_date_title">Месяц пачынаецца з</string>
+    <string name="preferences_year_start_date_title">Год пачынаецца з</string>
     <string name="content_description_calculator_delete_button">Выдаліць апошнюю лічбу</string>
     <string name="search_account">Пошук ўліковага запісу</string>
     <string name="menu_share">Рассказаць сябрам</string>
@@ -1005,4 +1006,5 @@
     <string name="pref_title_gms_document_scanner">Выкарыстоўваць сканер дакументаў</string>
     <string name="search_fts_help_column">Дадайце прэфікс, каб абмежаваць пошук пэўным слупком (напрыклад payee:еўраопт, category:ежа, tag:праца). Даступныя: \'comment\' (нататкі), \'payee\' (кантрагент), \'category\' (катэгорыя), \'tag\' (тэгі), \'ref\' (нумар спасылкі)</string>
     <string name="search_fts_error_malformed">Няпоўны оператар пошуку або незакрытыя кавычкі</string>
+    <string name="inactive_accounts_tooltip_text">Уліковыя запісы, пазначаныя як неактыўныя, схаваны са спісу ўліковых запісаў. Вы можаце кіраваць імі або зноў адлюстраваць іх у %1$s &gt; %2$s.</string>
 </resources>

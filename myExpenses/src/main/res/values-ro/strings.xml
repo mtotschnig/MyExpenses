@@ -408,6 +408,7 @@
     <string name="transform_subcategory_to_main">Transformă in categorie principala</string>
     <string name="preferences_week_start_day_title">Săptămâna începe</string>
     <string name="preferences_month_start_date_title">Luna începe pe</string>
+    <string name="preferences_year_start_date_title">Anul începe pe</string>
     <!-- this is the title of the section in the preferences, where user can set start day for weekly and monthly groups -->
     <string name="pref_grouping_periods">Perioadele de grupare</string>
     <string name="exchange_rate">Rata de schimb</string>
@@ -1061,4 +1062,5 @@
     <string name="pref_summary_gms_document_scanner">Utilizați scanerul de documente Google Play Services cu decupare automată și îmbunătățire a textului</string>
     <string name="pick_image_intent_chooser_title">Oferă întotdeauna selectorul de aplicații</string>
     <string name="pref_title_gms_document_scanner">Utilizați scanerul de documente</string>
+    <string name="inactive_accounts_tooltip_text">Conturile marcate ca inactive sunt ascunse din lista de conturi. Le puteți gestiona sau afișa din nou în %1$s &gt; %2$s.</string>
 </resources>
