@@ -1060,7 +1060,7 @@
     <string name="pref_content_based_colors_summary">தற்போதைய கணக்கின் வண்ணத்திலிருந்து தீம் வண்ணங்களைப் பெறவும். உரையைப் படிப்பது கடினமாக இருந்தால் முடக்கவும்.</string>
     <string name="service_starting">தொடங்குகிறது…</string>
     <string name="trade_buy">வாங்கு</string>
-    <string name="trade_sell">விற்பனை</string>
+    <string name="trade_sell">விற்க</string>
     <string name="trade_transfer">பரிமாற்றம்</string>
     <string name="trade_quantity">அளவு</string>
     <string name="trade_price">விலை</string>
