@@ -165,4 +165,14 @@
     <string name="options">"אפשרויות"</string>
     <string name="actions">"פעולות"</string>
     <string name="search_clear_desc">"נקה את טקסט החיפוש"</string>
+    <string name="calendar_delete">מחק יומן</string>
+    <string name="preferences_calendar_delete_message">האם אתה בטוח שברצונך למחוק יומן זה?</string>
+    <string name="top_left">"שמאל עליון"</string>
+    <string name="top_center">"מרכז למעלה"</string>
+    <string name="top_right">"ימין עליון"</string>
+    <string name="bottom_left">"שמאל תחתון?"</string>
+    <string name="bottom_center">"מרכז למטה"</string>
+    <string name="bottom_right">"ימין תחתון"</string>
+    <string name="file_format">פורמט קובץ</string>
+    <string name="buttons">"לחצנים"</string>
 </resources>

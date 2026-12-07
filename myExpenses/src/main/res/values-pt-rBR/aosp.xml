@@ -161,4 +161,17 @@
     <string name="empty">"Vazio"</string>
     <string name="options">"Opções"</string>
     <string name="actions">"Ações"</string>
+    <string name="screenshot">"Capturas de tela"</string>
+    <string name="action_download">Fazer download</string>
+    <string name="help_and_feedback">"Ajuda e feedback"</string>
+    <string name="cannot_be_undone">"Esta ação não pode ser desfeita."</string>
+    <string name="filter">"Filtro"</string>
+    <string name="start_date">"Data de início"</string>
+    <string name="end_date">"Data de término"</string>
+    <string name="icon">"Ícone"</string>
+    <string name="onboarding_get_started">"Começar"</string>
+    <string name="debug">"Depuração"</string>
+    <string name="preview">"Visualizar"</string>
+    <string name="widgets">"Widgets"</string>
+    <string name="search_clear_desc">"Limpar texto da pesquisa"</string>
 </resources>
