@@ -347,7 +347,9 @@ def getDate() {
 
 tasks.register('echoPublishTag') {
     doLast {
-        def currentBranch = 'git branch --show-current'.execute().text.trim()
+        def currentBranch = providers.exec {
+            commandLine 'git', 'branch', '--show-current'
+        }.standardOutput.asText.map { it.trim() }.get()
 
         if (currentBranch == 'master') {
             println "git add metadata/*/changelogs/${versionCode}.txt"
