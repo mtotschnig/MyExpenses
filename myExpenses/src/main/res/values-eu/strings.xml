@@ -439,6 +439,7 @@
     <string name="transform_subcategory_to_main">Bihurtu kategoria nagusi</string>
     <string name="preferences_week_start_day_title">Astearen hasiera:</string>
     <string name="preferences_month_start_date_title">Hilabetearen hasiera: </string>
+    <string name="preferences_year_start_date_title">Urtearen hasiera: </string>
     <!-- this is the title of the section in the preferences, where user can set start day for weekly and monthly groups -->
     <string name="pref_grouping_periods">Taldekatze tarteak</string>
     <string name="exchange_rate">Kanbio-tasa</string>
@@ -600,4 +601,5 @@
     <string name="pref_title_gms_document_scanner">Erabili dokumentu-eskanerra</string>
     <string name="search_fts_help_column">Gehitu aurrizkia bilaketa zutabe jakin batera mugatzeko (adib. payee:eroski, category:janaria, tag:lana). Erabilgarri: \'comment\' (oharrak), \'payee\' (kontrapartidea), \'category\' (kategoria), \'tag\' (etiketak), \'ref\' (erreferentzia zenbakia)</string>
     <string name="search_fts_error_malformed">Bilaketa-operadore osatugabea edo parekatu gabeko komatxoak</string>
+    <string name="inactive_accounts_tooltip_text">Inaktibo gisa markatutako kontuak kontuen zerrendatik ezkutatuta daude. %1$s &gt; %2$s atalean kudeatu edo berriro bistaratu ditzakezu.</string>
 </resources>

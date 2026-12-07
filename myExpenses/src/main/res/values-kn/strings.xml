@@ -442,6 +442,7 @@
     <string name="transform_subcategory_to_main">ಮುಖ್ಯ ವರ್ಗಕ್ಕೆ ಪರಿವರ್ತನೆ</string>
     <string name="preferences_week_start_day_title">ವಾರ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ</string>
     <string name="preferences_month_start_date_title">ತಿಂಗಳು ಪ್ರಾರಂಭವಾಗುತ್ತದೆ</string>
+    <string name="preferences_year_start_date_title">ವರ್ಷ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ</string>
     <!-- this is the title of the section in the preferences, where user can set start day for weekly and monthly groups -->
     <string name="pref_grouping_periods">ಗುಂಪು ಅವಧಿಗಳು</string>
     <string name="exchange_rate">ವಿನಿಮಯ ದರ</string>
@@ -846,4 +847,5 @@
     <string name="pref_title_gms_document_scanner">ದಾಖಲೆ ಸ್ಕ್ಯಾನರ್ ಬಳಸಿ</string>
     <string name="search_fts_help_column">ನಿರ್ದಿಷ್ಟ ಕಾಲಮ್‌ಗೆ ಹುಡುಕಾಟವನ್ನು ನಿರ್ಬಂಧಿಸಲು ಪೂರ್ವಪ್ರತ್ಯಯವನ್ನು ಸೇರಿಸಿ (ಉದಾ. payee:dmart, category:ಆಹಾರ, tag:ಕೆಲಸ). ಲಭ್ಯವಿದೆ: \'comment\' (ಟಿಪ್ಪಣಿಗಳು), \'payee\' (ಪ್ರತಿಪಕ್ಷ), \'category\' (ವರ್ಗ), \'tag\' (ಟ್ಯಾಗ್‌ಗಳು), \'ref\' (ರೆಫ಼ರೆನ್ಸ್ ಸಂಖ್ಯೆ)</string>
     <string name="search_fts_error_malformed">ಅಪೂರ್ಣ ಹುಡುಕಾಟ ಆಪರೇಟರ್ ಅಥವಾ ಹೊಂದಿಕೆಯಾಗದ ಉಲ್ಲೇಖಗಳು</string>
+    <string name="inactive_accounts_tooltip_text">ನಿಷ್ಕ್ರಿಯವೆಂದು ಗುರುತಿಸಲಾದ ಖಾತೆಗಳನ್ನು ಖಾತೆ ಪಟ್ಟಿಯಿಂದ ಮರೆಮಾಡಲಾಗಿದೆ. ನೀವು %1$s &gt; %2$s ಅಡಿಯಲ್ಲಿ ಅವುಗಳನ್ನು ನಿರ್ವಹಿಸಬಹುದು ಅಥವಾ ಮರೆಮಾಡಿರುವುದನ್ನು ರದ್ದುಗೊಳಿಸಬಹುದು.</string>
 </resources>

@@ -490,6 +490,7 @@
     <string name="transform_subcategory_to_main">Ubah menjadi kategori utama</string>
     <string name="preferences_week_start_day_title">Minggu dimulai pada</string>
     <string name="preferences_month_start_date_title">Bulan dimulai pada</string>
+    <string name="preferences_year_start_date_title">Tahun dimulai pada</string>
     <string name="pref_grouping_periods">Periode pengelompokan</string>
     <string name="exchange_rate">Nilai tukar</string>
     <string name="warning_cannot_move_split_transaction">Transaksi pembagian ini tidak dapat dipindahkan ke akun %1$s karena ada bagian transfer yang merujuk ke akun ini.</string>
@@ -973,4 +974,5 @@
     <string name="single_pane_view">Panel tunggal</string>
     <string name="split_pane_view">Tampilan terpisah</string>
     <string name="trade_add_cost">Tambah biaya</string>
+    <string name="inactive_accounts_tooltip_text">Akun yang ditandai sebagai tidak aktif disembunyikan dari daftar akun. Anda dapat mengelola atau menampilkan kembali akun tersebut di %1$s &gt; %2$s.</string>
 </resources>

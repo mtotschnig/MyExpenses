@@ -567,6 +567,7 @@
     <string name="transform_subcategory_to_main">طریقہ منتخب کرنا</string>
     <string name="preferences_week_start_day_title">ہفتہ شروع ہو رہا ہے</string>
     <string name="preferences_month_start_date_title">مہینہ شروع ہوتا ہے</string>
+    <string name="preferences_year_start_date_title">سال شروع ہوتا ہے</string>
     <string name="pref_grouping_periods">‬گروپ بندی کے ادوار</string>
     <string name="exchange_rate">زر مبادلہ کی شرح</string>
     <string name="date_format_hour">گھنٹہ</string>
@@ -779,4 +780,5 @@
     <string name="search_fts_help_prefix">کاف* : ان الفاظ کو تلاش کرتا ہے جو کاف سے شروع ہوتے ہیں (مثلاً کافی, کافی شاپ)</string>
     <string name="search_fts_help_column">تلاش کو کسی مخصوص کالم تک محدود کرنے کے لیے سابقہ شامل کریں (مثلاً payee:امتیاز, category:کھانا, tag:کام)۔ دستیاب: \'comment\' (نوٹس), \'payee\' (دوسرا فریق), \'category\' (زمرہ), \'tag\' (ٹیگز), \'ref\' (حوالہ نمبر)</string>
     <string name="search_fts_error_malformed">نامکمل تلاش کا آپریٹر یا غیر مطابق اقتباسات</string>
+    <string name="inactive_accounts_tooltip_text">غیر فعال کے طور پر نشان زد اکاؤنٹس اکاؤنٹ کی فہرست سے چھپے ہوئے ہیں۔ آپ %1$s &gt; %2$s کے تحت ان کا انتظام کر سکتے ہیں یا انہیں دوبارہ ظاہر کر سکتے ہیں۔</string>
 </resources>

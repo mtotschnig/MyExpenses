@@ -407,6 +407,7 @@
     <string name="transform_subcategory_to_main">转换为主类别</string>
     <string name="preferences_week_start_day_title">一週起始日</string>
     <string name="preferences_month_start_date_title">月起始日</string>
+    <string name="preferences_year_start_date_title">年起始日</string>
     <string name="pref_grouping_periods">分組週期</string>
     <string name="exchange_rate">汇率</string>
     <string name="date_format_hour">小时</string>
@@ -976,4 +977,5 @@
     <string name="search_fts_help_prefix">咖啡* : 尋找以咖啡開頭的詞彙（例如 咖啡、咖啡館）</string>
     <string name="search_fts_help_column">在搜尋詞前加上前綴以限定搜尋特定欄位（例如 payee:百佳, category:餐飲, tag:工作）。可用欄位：\'comment\'（備註）、\'payee\'（交易對象）、\'category\'（類別）、\'tag\'（標籤）、\'ref\'（參考編號）</string>
     <string name="search_fts_error_malformed">搜尋運算子不完整或未配對的引號</string>
+    <string name="inactive_accounts_tooltip_text">標記為未啟用的帳戶會在帳戶清單中隱藏。您可以在 %1$s &gt; %2$s 中管理或重新顯示它們。</string>
 </resources>

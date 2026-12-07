@@ -362,4 +362,6 @@
     <string name="pref_title_gms_document_scanner">ලේඛන ස්කෑනරය භාවිතා කරන්න</string>
     <string name="search_fts_help_column">විශේෂිත තීරුවකට සෙවීම සීමා කිරීමට පූර්වපදයක් එක් කරන්න (උදා. payee:cargills, category:කෑම, tag:වැඩ). තිබෙන ඒවා: \'comment\' (සටහන්), \'payee\' (අනෙක් පාර්ශවය), \'category\' (ප්‍රවර්ගය), \'tag\' (ටැග්), \'ref\' (යොමු අංකය)</string>
     <string name="search_fts_error_malformed">අසම්පූර්ණ සෙවුම් මෙහෙයුම්කරු හෝ නොගැලපෙන උද්ධෘත ලකුණු</string>
+    <string name="preferences_year_start_date_title">වසර ආරම්භ වන්නේ</string>
+    <string name="inactive_accounts_tooltip_text">අක්‍රිය ලෙස ලකුණු කළ ගිණුම් ගිණුම් ලැයිස්තුවෙන් සැඟවී ඇත. ඔබට %1$s &gt; %2$s යටතේ ඒවා කළමනාකරණය කිරීමට හෝ නැවත දර්ශනය කිරීමට හැක.</string>
 </resources>

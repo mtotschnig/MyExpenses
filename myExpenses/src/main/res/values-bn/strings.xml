@@ -458,6 +458,7 @@
     <string name="transform_subcategory_to_main">মূল ক্যাটাগরি রূপান্তর করুন</string>
     <string name="preferences_week_start_day_title">সপ্তাহ শুরু হয়</string>
     <string name="preferences_month_start_date_title">মাস শুরু হয়</string>
+    <string name="preferences_year_start_date_title">বছর শুরু হয়</string>
     <!-- this is the title of the section in the preferences, where user can set start day for weekly and monthly groups -->
     <string name="pref_grouping_periods">গ্রুপর্ড সময়কাল</string>
     <string name="exchange_rate">এক্সচেঞ্জ রেট</string>
@@ -1154,4 +1155,5 @@
     <string name="pref_summary_gms_document_scanner">স্বয়ংক্রিয় ক্রপিং এবং টেক্সট এনহান্সমেন্ট সহ Google Play Services ডকুমেন্ট স্ক্যানার ব্যবহার করুন</string>
     <string name="pick_image_intent_chooser_title">সর্বদা অ্যাপ চয়নকারী প্রদান করুন</string>
     <string name="pref_title_gms_document_scanner">ডকুমেন্ট স্ক্যানার ব্যবহার করুন</string>
+    <string name="inactive_accounts_tooltip_text">নিষ্ক্রিয় হিসাবে চিহ্নিত অ্যাকাউন্টগুলি অ্যাকাউন্ট তালিকা থেকে লুকানো থাকে। আপনি %1$s &gt; %2$s এর অধীনে সেগুলি পরিচালনা করতে বা পুনরায় দৃশ্যমান করতে পারেন।</string>
 </resources>

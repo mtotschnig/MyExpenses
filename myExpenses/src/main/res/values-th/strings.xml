@@ -397,6 +397,7 @@
     <string name="menu_move">ย้าย位置</string>
     <string name="dialog_title_select_target">เลือกเป้าหมาย</string>
     <string name="preferences_month_start_date_title">เดือนเริ่มต้นในวัน</string>
+    <string name="preferences_year_start_date_title">ปีเริ่มต้นในวัน</string>
     <string name="pref_grouping_periods">ช่วงเวลาการจัดกลุ่ม</string>
     <string name="exchange_rate">อัตราแลกเปลี่ยน</string>
     <string name="date_format_hour">ชั่วโมง</string>
@@ -973,4 +974,5 @@
     </plurals>
     <string name="warning_expense_category_credit">คุณกำลังกำหนดหมวดหมู่รายจ่ายให้กับรายการรายรับ ส่งผลให้รายการนี้จะลดผลรวมของรายจ่ายของคุณ และจะแสดงเป็นสีแดงตามค่าเริ่มต้น</string>
     <string name="warning_income_category_debit">คุณกำลังกำหนดหมวดหมู่รายรับให้กับรายการรายจ่าย ส่งผลให้รายการนี้จะลดผลรวมของรายรับของคุณ และจะแสดงเป็นสีเขียวตามค่าเริ่มต้น</string>
+    <string name="inactive_accounts_tooltip_text">บัญชีที่ทำเครื่องหมายว่าไม่ใช้งานจะถูกซ่อนจากรายการบัญชี คุณสามารถจัดการหรือยกเลิกการซ่อนได้ที่ %1$s &gt; %2$s</string>
 </resources>

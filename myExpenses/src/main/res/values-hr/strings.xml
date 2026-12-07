@@ -512,6 +512,7 @@
     <string name="exchange_rate">Tečaj</string>
     <string name="pref_grouping_periods">Razdoblja grupiranja</string>
     <string name="preferences_month_start_date_title">Mjesec počinje</string>
+    <string name="preferences_year_start_date_title">Godina počinje</string>
     <string name="transform_subcategory_to_main">Pretvori u glavnu kategoriju</string>
     <string name="dialog_title_select_target">Odaberi cilj</string>
     <string name="menu_move">Premjesti</string>
@@ -1052,4 +1053,5 @@
     <string name="pref_summary_gms_document_scanner">Upotrijebite skener dokumenata Google Play usluga s automatskim obrezivanjem i poboljšanjem teksta</string>
     <string name="pick_image_intent_chooser_title">Uvijek ponudi odabir aplikacije</string>
     <string name="pref_title_gms_document_scanner">Upotrijebite skener dokumenata</string>
+    <string name="inactive_accounts_tooltip_text">Računi označeni kao neaktivni skriveni su s popisa računa. Možete upravljati njima ili ih ponovno prikazati u %1$s &gt; %2$s.</string>
 </resources>

@@ -344,6 +344,7 @@
     <string name="dialog_title_select_target">انتخاب هدف</string>
     <string name="preferences_week_start_day_title">روز شروع هفته</string>
     <string name="preferences_month_start_date_title">روز شروع ماه</string>
+    <string name="preferences_year_start_date_title">روز شروع سال</string>
     <string name="exchange_rate">نرخ تبدیل</string>
     <string name="date_format_hour">ساعت</string>
     <string name="date_format_minute">دقیقه</string>
@@ -1045,4 +1046,5 @@
     <string name="title_scan_receipt_feature">اسکن رسید</string>
     <string name="feature_download_requested">قابلیت %s از پلی استور درخواست شده است.</string>
     <string name="feature_downloaded">قابلیت %s نصب شده است.</string>
+    <string name="inactive_accounts_tooltip_text">حساب‌های علامت‌گذاری‌شده به عنوان غیرفعال از فهرست حساب‌ها پنهان هستند. می‌توانید آن‌ها را در %1$s &gt; %2$s مدیریت یا دوباره آشکار کنید.</string>
 </resources>

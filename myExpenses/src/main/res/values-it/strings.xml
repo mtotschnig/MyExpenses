@@ -448,6 +448,7 @@
     <string name="transform_subcategory_to_main">Trasformare alla categoria principale</string>
     <string name="preferences_week_start_day_title">La settimana inizia da</string>
     <string name="preferences_month_start_date_title">Il mese inizia il</string>
+    <string name="preferences_year_start_date_title">L\'anno inizia il</string>
     <!-- this is the title of the section in the preferences, where user can set start day for weekly and monthly groups -->
     <string name="pref_grouping_periods">Periodi di raggruppamento</string>
     <string name="exchange_rate">Tasso di cambio</string>

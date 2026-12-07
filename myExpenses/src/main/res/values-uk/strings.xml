@@ -456,6 +456,7 @@
     <string name="transform_subcategory_to_main">Перетворити в основну категорію</string>
     <string name="preferences_week_start_day_title">Тиждень починається в</string>
     <string name="preferences_month_start_date_title">Місяць починається з</string>
+    <string name="preferences_year_start_date_title">Рік починається з</string>
     <!-- this is the title of the section in the preferences, where user can set start day for weekly and monthly groups -->
     <string name="pref_grouping_periods">Періоди групування</string>
     <string name="exchange_rate">Курс обміну валюти</string>
@@ -1098,4 +1099,5 @@
     <string name="search_fts_help_column">Використовуйте префікс, щоб обмежити пошук конкретним стовпцем (наприклад payee:сільпо, category:їжа, tag:робота). Доступні: \'comment\' (нотатки), \'payee\' (контрагент), \'category\' (категорія), \'tag\' (мітки), \'ref\' (номер посилання)</string>
     <string name="search_fts_error_malformed">Неповний оператор пошуку або незакриті лапки</string>
     <string name="parent_category">Батьківська категорія</string>
+    <string name="inactive_accounts_tooltip_text">Облікові записи, позначені як неактивні, приховані зі списку облікових записів. Ви можете керувати ними або знову відобразити їх у %1$s &gt; %2$s.</string>
 </resources>
