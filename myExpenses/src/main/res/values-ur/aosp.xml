@@ -157,7 +157,7 @@
     <string name="does_not_contain">مشتمل نہیں ہے</string>
     <string name="no_matches_found">کوئی نتائج نہیں ملے</string>
     <string name="delimiter_comma">"سکتہ"</string>
-    <string name="delimiter_semicolon">"وقفہ"</string>
+    <string name="delimiter_semicolon">"نقطہ سکتہ"</string>
     <string name="delimiter_tab">"ٹیب"</string>
     <string name="source">ماخذ</string>
     <string name="negation">"نفی"</string>

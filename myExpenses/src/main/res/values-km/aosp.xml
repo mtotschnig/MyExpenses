@@ -158,12 +158,12 @@
     <string name="calendar_delete">លុបប្រតិទិន</string>
     <string name="preferences_calendar_delete_message">តើអ្នកពិតជាចង់លុបប្រតិទិននេះមែនទេ?</string>
     <string name="header_footer">"បឋមកថា និង​បាតកថា"</string>
-    <string name="top_left">"កំពូល ​ឆ្វេង ?"</string>
+    <string name="top_left">"កំពូល ​ឆ្វេង"</string>
     <string name="top_center">"កណ្តាលលើ"</string>
-    <string name="top_right">"កំពូល ​ស្តាំ ?"</string>
-    <string name="bottom_left">"បាត ​ឆ្វេង ?"</string>
+    <string name="top_right">"កំពូល ​ស្តាំ"</string>
+    <string name="bottom_left">"បាត ​ឆ្វេង"</string>
     <string name="bottom_center">"កណ្តាលក្រោម"</string>
-    <string name="bottom_right">"បាត ​ស្តាំ ?"</string>
+    <string name="bottom_right">"បាត ​ស្តាំ"</string>
     <string name="file_format">ទម្រង់​ឯកសារ</string>
     <string name="buttons">"ប៊ូតុង"</string>
     <string name="filter_is">គឺ</string>

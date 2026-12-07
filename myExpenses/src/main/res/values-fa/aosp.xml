@@ -148,12 +148,12 @@
     <string name="menu_merge">ادغام</string>
     <string name="calendar_delete">حذف تقویم</string>
     <string name="preferences_calendar_delete_message">آیا مطمئن هستید که می‌خواهید این تقویم را حذف کنید؟</string>
-    <string name="top_left">"بالا چپ؟"</string>
+    <string name="top_left">"بالا چپ"</string>
     <string name="top_center">"بالا وسط"</string>
-    <string name="top_right">"بالا راست؟"</string>
-    <string name="bottom_left">"پایین چپ؟"</string>
+    <string name="top_right">"بالا راست"</string>
+    <string name="bottom_left">"پایین چپ"</string>
     <string name="bottom_center">"پایین وسط"</string>
-    <string name="bottom_right">"پایین راست؟"</string>
+    <string name="bottom_right">"پایین راست"</string>
     <string name="required">"الزامی"</string>
     <string name="file_format">فرمت فایل</string>
     <string name="buttons">"دکمه‌ها"</string>
