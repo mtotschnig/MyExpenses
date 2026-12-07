@@ -963,7 +963,7 @@
     <plurals name="import_trades_missing_assets_message">
         <item quantity="other">%1$d baris merujuk kepada aset tidak diketahui: %2$s.</item>
     </plurals>
-    <string name="confirm_process_file_message">Adakah anda pasti ingin mengimport harga untuk '%1$s' daripada '%2$s'? Harga baharu mungkin menjejaskan amaun setara sedia ada.</string>
+    <string name="confirm_process_file_message">Adakah anda pasti ingin mengimport harga untuk \'%1$s\' daripada \'%2$s\'? Harga baharu mungkin menjejaskan amaun setara sedia ada.</string>
     <string name="warning_expense_category_credit">Anda menetapkan kategori perbelanjaan kepada transaksi pendapatan. Akibatnya, transaksi akan mengurangkan jumlah perbelanjaan anda, dan secara lalai akan ditunjukkan dalam warna merah.</string>
     <string name="warning_income_category_debit">Anda menetapkan kategori pendapatan kepada transaksi perbelanjaan. Akibatnya, transaksi akan mengurangkan jumlah pendapatan anda, dan secara lalai akan ditunjukkan dalam warna hijau.</string>
     <string name="pref_dynamic_exchange_rates_dynamic">Kadar dinamik untuk semua akaun</string>
