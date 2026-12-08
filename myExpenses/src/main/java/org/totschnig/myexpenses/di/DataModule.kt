@@ -91,6 +91,8 @@ open class DataModule {
         context: Context
     ): SecurePreferenceDataStore = SecurePreferenceDataStore(context)
 
+    // deliberately not a singleton, because a new instance should be provided after a restore:
+    // https://github.com/mtotschnig/MyExpenses/pull/2147#discussion_r4843179771
     @Provides
     open fun provideSQLiteOpenHelper(
         appContext: MyApplication,
