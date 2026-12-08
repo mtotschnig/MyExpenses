@@ -1047,9 +1047,13 @@ abstract class BaseTransactionProvider : ContentProvider() {
         val currentDb = context.getDatabasePath(helper.databaseName)
         return (
             if (prefHandler.encryptDatabase) {
-                _helper?.close()
-                _helper = null
-                decrypt(currentDb, backupDir)
+                runCatching {
+                    DataModule.cryptProvider.decrypt(
+                        this.context!!,
+                        _helper!!.writableDatabase,
+                        getBackupDbFile(backupDir)
+                    )
+                }
             } else {
                 if (lenientMode) {
                     backupDb(currentDb, backupDir)
@@ -1229,7 +1233,8 @@ abstract class BaseTransactionProvider : ContentProvider() {
             accountId == HOME_AGGREGATE_ID -> "$KEY_CURRENCY = ?" to AGGREGATE_HOME_CURRENCY_CODE
 
             else -> {
-                "$KEY_CURRENCY = (select $KEY_CURRENCY from $TABLE_CURRENCIES where $KEY_ROWID = ?)" to -accountId
+                "$KEY_CURRENCY = (select $KEY_CURRENCY from $TABLE_CURRENCIES where $KEY_ROWID = ?)" to
+                    -accountId
             }
         }
         val group = uri.pathSegments[3]
@@ -1306,12 +1311,6 @@ abstract class BaseTransactionProvider : ContentProvider() {
             putString(TransactionProvider.KEY_SQLITE_VERSION, sqliteVersion)
             putString(TransactionProvider.KEY_CIPHER_VERSION, cipherVersion)
         }
-    }
-
-    private fun decrypt(currentDb: File, backupDir: File): Result<Unit> {
-        val backupDb = getBackupDbFile(backupDir)
-        DataModule.cryptProvider.decrypt(context!!, currentDb, backupDb)
-        return ResultUnit
     }
 
     private fun backupDb(currentDb: File, backupDir: File): Result<Unit> {

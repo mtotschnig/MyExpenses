@@ -2,13 +2,14 @@ package org.totschnig.sqlcrypt
 
 import android.content.Context
 import androidx.annotation.Keep
+import androidx.sqlite.db.SupportSQLiteDatabase
+import java.io.File
+import java.io.IOException
+import java.security.SecureRandom
 import net.zetetic.database.sqlcipher.SQLiteDatabase
 import net.zetetic.database.sqlcipher.SupportOpenHelperFactory
 import org.totschnig.myexpenses.di.SqlCryptProvider
 import org.totschnig.myexpenses.util.crypt.PassphraseRepository
-import java.io.File
-import java.io.IOException
-import java.security.SecureRandom
 
 private const val PASSPHRASE_LENGTH = 32
 
@@ -38,37 +39,26 @@ class SQLiteOpenHelperFactory : SqlCryptProvider {
     /**
      * https://commonsware.com/Room/pages/chap-sqlciphermgmt-001.html
      */
-    override fun decrypt(context: Context, encrypted: File, backupDb: File) {
+    override fun decrypt(context: Context, encrypted: SupportSQLiteDatabase, backupDb: File) {
+        require(encrypted is SQLiteDatabase)
         System.loadLibrary("sqlcipher")
-        val originalDb = SQLiteDatabase.openDatabase(
-            encrypted.absolutePath,
-            passPhrase(context),
-            null,
-            SQLiteDatabase.OPEN_READWRITE,
-            null,
-            null
-        )
 
-        SQLiteDatabase.openOrCreateDatabase(
-            backupDb.absolutePath,
-            null
-        ).close() // create an empty database
-
-        //language=text
-        val version = originalDb.compileStatement("ATTACH DATABASE ? AS plaintext KEY ''").use {
-            it.bindString(1, backupDb.absolutePath)
-            it.execute()
-            originalDb.rawExecSQL("SELECT sqlcipher_export('plaintext')")
-            originalDb.rawExecSQL("DETACH DATABASE plaintext")
-
-            originalDb.version
+        if (backupDb.exists()) {
+            backupDb.delete()
         }
 
-        SQLiteDatabase.openOrCreateDatabase(
-            backupDb.absolutePath,
-            null
-        ).use {
-            it.version = version
+        //language=text
+        encrypted.compileStatement("ATTACH DATABASE ? AS plaintext KEY ''").use { stmt ->
+            stmt.bindString(1, backupDb.absolutePath)
+            stmt.execute()
+        }
+
+        try {
+            encrypted.rawExecSQL("SELECT sqlcipher_export('plaintext')")
+            // Set user_version directly on the attached DB before detaching
+            encrypted.rawExecSQL("PRAGMA plaintext.user_version = ${encrypted.version}")
+        } finally {
+            encrypted.rawExecSQL("DETACH DATABASE plaintext")
         }
     }
 
@@ -78,8 +68,9 @@ class SQLiteOpenHelperFactory : SqlCryptProvider {
     override fun encrypt(context: Context, backupFile: File, currentDb: File) {
         System.loadLibrary("sqlcipher")
         if (currentDb.exists()) {
-            if (!currentDb.delete())
+            if (!currentDb.delete()) {
                 throw IOException("File $currentDb exists and cannot be deleted.")
+            }
         }
         val version = SQLiteDatabase.openDatabase(
             backupFile.absolutePath,

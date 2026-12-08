@@ -1,7 +1,5 @@
 <?xml version="1.0" ?>
 <SmellBaseline>
   <ManuallySuppressedIssues/>
-  <CurrentIssues>
-    <ID>NewLineAtEndOfFile:SQLiteOpenHelperFactory.kt:org.totschnig.sqlcrypt.SQLiteOpenHelperFactory.kt</ID>
-  </CurrentIssues>
+  <CurrentIssues/>
 </SmellBaseline>
