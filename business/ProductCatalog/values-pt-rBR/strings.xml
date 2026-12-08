@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="professional_benefit_1">Interface Web, OCR recibos e Categorias</string>
-    <string name="professional_benefit_2">Gráficos históricos, Orçamentos e Portf.</string>
+    <string name="professional_benefit_2">Gráficos históricos, orçamentos e portifólios</string>
     <string name="professional_benefit_3">Sincronização Cloud, CSV e adicionais</string>
     <string name="professional_benefit_4">Sem anúncios + Suporte prioritário</string>
     <string name="professional_description">Acesso completo: contas e planos ilimitados, sincronização cloud, OCR recibos, interface Web, orçamentos, gráficos, exportação PDF, árvore de categorias, sem anúncios e suporte prioritário.</string>
@@ -15,7 +15,7 @@
     <string name="categorytree_title">Árvore de categorias aninhadas</string>
     <string name="categorytree_description">Organize suas despesas com categorias multinível e subcategorias ilimitadas.</string>
     <string name="ocr_title">Scanner de recibos (OCR)</string>
-    <string name="ocr_description">Escaneie recibos para extrair automaticamente data, valor e favorecido.</string>
+    <string name="ocr_description">Escaneie recibos para extrair automaticamente a data, o valor e o recebedor, para economizar tempo de digitação.</string>
     <string name="webui_title">Interface Web para computador</string>
     <string name="webui_description">Acesse seus dados financeiros e insira transações confortavelmente pelo navegador do computador.</string>
     <string name="history_title">Histórico financeiro e tendências</string>
