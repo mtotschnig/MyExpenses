@@ -62,10 +62,13 @@ class EncryptedBackupTest {
 
         // Thread 2: Trigger backup (which calls _helper?.close() when encrypted)
         val backupDir = File(context.cacheDir, "test_backup").apply { mkdirs() }
-        provider.backup(context, backupDir, false)
-
-        queryThread.join(2000)
-        running.set(false)
+        try {
+            provider.backup(context, backupDir, false).getOrThrow()
+        } finally {
+            running.set(false)
+            queryThread.join(2000)
+            assertThat(queryThread.isAlive).isFalse()
+        }
 
         // Assert that IllegalStateException was thrown due to closed connection pool
         assertThat(caughtException).isNull()
