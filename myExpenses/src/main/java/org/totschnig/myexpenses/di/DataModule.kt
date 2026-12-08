@@ -92,7 +92,6 @@ open class DataModule {
     ): SecurePreferenceDataStore = SecurePreferenceDataStore(context)
 
     @Provides
-    @Singleton
     open fun provideSQLiteOpenHelper(
         appContext: MyApplication,
         prefHandler: PrefHandler,
