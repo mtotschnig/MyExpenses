@@ -1043,70 +1043,72 @@ abstract class BaseTransactionProvider : ContentProvider() {
         }
 
     @Synchronized
-    fun backup(context: Context, backupDir: File, lenientMode: Boolean): Result<Unit> {
+    fun backup(context: Context, backupDir: File, lenientMode: Boolean): Result<Unit> =
+        backupDatabase(context, backupDir, lenientMode)
+            .mapCatching { backupPreferences(context, backupDir) }
+
+    private fun backupDatabase(
+        context: Context,
+        backupDir: File,
+        lenientMode: Boolean
+    ): Result<Unit> {
         val currentDb = context.getDatabasePath(helper.databaseName)
-        return (
-            if (prefHandler.encryptDatabase) {
-                runCatching {
-                    DataModule.cryptProvider.decrypt(
-                        this.context!!,
-                        _helper!!.writableDatabase,
-                        getBackupDbFile(backupDir)
-                    )
-                }
-            } else {
-                if (lenientMode) {
-                    backupDb(currentDb, backupDir)
-                } else {
-                    helper.readableDatabase.beginTransaction()
-                    try {
-                        backupDb(currentDb, backupDir)
-                    } finally {
-                        helper.readableDatabase.endTransaction()
-                    }
-                }
+        return if (prefHandler.encryptDatabase) {
+            runCatching {
+                DataModule.cryptProvider.decrypt(
+                    context,
+                    helper.writableDatabase,
+                    getBackupDbFile(backupDir)
+                )
             }
-            )
-            .mapCatching {
-                val backupPrefFile = getBackupPrefFile(backupDir)
-                val backupDataStoreFile = getBackupDataStoreFile(backupDir)
-                // Samsung has special path on some devices
-                // http://stackoverflow.com/questions/5531289/copy-the-shared-preferences-xml-file-from-data-on-samsung-device-failed
-                val sharedPrefPath = "/shared_prefs/" + context.packageName + "_preferences.xml"
-                var sharedPrefFile =
-                    File("/dbdata/databases/" + context.packageName + sharedPrefPath)
-                if (!sharedPrefFile.exists()) {
-                    sharedPrefFile = File(getInternalAppDir().path + sharedPrefPath)
-                    log(sharedPrefFile.path)
-                    if (!sharedPrefFile.exists()) {
-                        val message = "Unable to find shared preference file at " +
-                            sharedPrefFile.path
-                        report(message)
-                        throw Throwable(message)
-                    }
-                }
-                val copyPrefSuccess = FileCopyUtils.copy(sharedPrefFile, backupPrefFile)
-                val preferencesDataStoreFile =
-                    context.preferencesDataStoreFile(uiSettingsDataStoreName)
-                dirty =
-                    if (copyPrefSuccess &&
-                        (
-                            !preferencesDataStoreFile.exists() || FileCopyUtils.copy(
-                                preferencesDataStoreFile,
-                                backupDataStoreFile
-                            )
-                            )
-                    ) {
-                        prefHandler.putBoolean(PrefKey.AUTO_BACKUP_DIRTY, false)
-                        false
-                    } else {
-                        val path1 =
-                            (if (copyPrefSuccess) preferencesDataStoreFile else sharedPrefFile).path
-                        val path2 =
-                            (if (copyPrefSuccess) backupDataStoreFile else backupPrefFile).path
-                        throw Throwable("Unable to copy file from $path1 to $path2")
-                    }
+        } else if (lenientMode) {
+            backupDb(currentDb, backupDir)
+        } else {
+            helper.readableDatabase.beginTransaction()
+            try {
+                backupDb(currentDb, backupDir)
+            } finally {
+                helper.readableDatabase.endTransaction()
             }
+        }
+    }
+
+    private fun backupPreferences(context: Context, backupDir: File) {
+        val backupPrefFile = getBackupPrefFile(backupDir)
+        val backupDataStoreFile = getBackupDataStoreFile(backupDir)
+        // Samsung has special path on some devices
+        // http://stackoverflow.com/questions/5531289/copy-the-shared-preferences-xml-file-from-data-on-samsung-device-failed
+        val sharedPrefPath = "/shared_prefs/" + context.packageName + "_preferences.xml"
+        var sharedPrefFile =
+            File("/dbdata/databases/" + context.packageName + sharedPrefPath)
+        if (!sharedPrefFile.exists()) {
+            sharedPrefFile = File(getInternalAppDir().path + sharedPrefPath)
+            log(sharedPrefFile.path)
+            if (!sharedPrefFile.exists()) {
+                val message = "Unable to find shared preference file at " +
+                    sharedPrefFile.path
+                report(message)
+                throw Throwable(message)
+            }
+        }
+        val copyPrefSuccess = FileCopyUtils.copy(sharedPrefFile, backupPrefFile)
+        val preferencesDataStoreFile =
+            context.preferencesDataStoreFile(uiSettingsDataStoreName)
+        dirty = if (copyPrefSuccess &&
+            (
+                !preferencesDataStoreFile.exists() ||
+                    FileCopyUtils.copy(preferencesDataStoreFile, backupDataStoreFile)
+                )
+        ) {
+            prefHandler.putBoolean(PrefKey.AUTO_BACKUP_DIRTY, false)
+            false
+        } else {
+            val path1 =
+                (if (copyPrefSuccess) preferencesDataStoreFile else sharedPrefFile).path
+            val path2 =
+                (if (copyPrefSuccess) backupDataStoreFile else backupPrefFile).path
+            throw Throwable("Unable to copy file from $path1 to $path2")
+        }
     }
 
     @Synchronized
