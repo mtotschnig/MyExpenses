@@ -5752,11 +5752,10 @@
         <error line="334" column="100" source="standard:max-line-length" />
         <error line="336" column="100" source="standard:max-line-length" />
         <error line="338" column="100" source="standard:max-line-length" />
-        <error line="1232" column="101" source="standard:max-line-length" />
-        <error line="1232" column="104" source="standard:binary-expression-wrapping" />
-        <error line="1370" column="101" source="standard:max-line-length" />
-        <error line="1389" column="101" source="standard:max-line-length" />
-        <error line="1408" column="101" source="standard:max-line-length" />
+        <error line="1238" column="101" source="standard:max-line-length" />
+        <error line="1371" column="101" source="standard:max-line-length" />
+        <error line="1390" column="101" source="standard:max-line-length" />
+        <error line="1409" column="101" source="standard:max-line-length" />
     </file>
     <file name="src/main/java/org/totschnig/myexpenses/provider/ChangeLogTriggers.kt">
         <error line="126" column="5" source="standard:comment-spacing" />

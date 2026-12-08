@@ -10,6 +10,7 @@ import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.preferencesDataStoreFile
 import androidx.preference.PreferenceManager
+import androidx.sqlite.db.SupportSQLiteDatabase
 import androidx.sqlite.db.SupportSQLiteOpenHelper
 import androidx.sqlite.db.framework.FrameworkSQLiteOpenHelperFactory
 import dagger.Module
@@ -33,7 +34,7 @@ import timber.log.Timber
 
 interface SqlCryptProvider {
     fun provideEncryptedDatabase(context: Context): SupportSQLiteOpenHelper.Factory
-    fun decrypt(context: Context, encrypted: File, backupDb: File)
+    fun decrypt(context: Context, encrypted: SupportSQLiteDatabase, backupDb: File)
     fun encrypt(context: Context, backupFile: File, currentDb: File)
 }
 
@@ -90,6 +91,8 @@ open class DataModule {
         context: Context
     ): SecurePreferenceDataStore = SecurePreferenceDataStore(context)
 
+    // deliberately not a singleton, because a new instance should be provided after a restore:
+    // https://github.com/mtotschnig/MyExpenses/pull/2147#discussion_r4843179771
     @Provides
     open fun provideSQLiteOpenHelper(
         appContext: MyApplication,

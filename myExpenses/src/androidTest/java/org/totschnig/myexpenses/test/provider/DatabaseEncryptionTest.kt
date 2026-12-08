@@ -17,8 +17,11 @@ class DatabaseEncryptionTest {
         val targetContext = InstrumentationRegistry.getInstrumentation().targetContext
         val prefHandler = targetContext.injector.prefHandler()
 
-        // Test assumes database encryption is enabled
-        Assume.assumeTrue("Test requires encrypted database preference", prefHandler.encryptDatabase)
+        // Test assumes database encryption is enabled (-e withEncryption true)
+        Assume.assumeTrue(
+            "Test requires encrypted database preference",
+            prefHandler.encryptDatabase
+        )
 
         val bundle = targetContext.contentResolver.call(
             TransactionProvider.DUAL_URI,
