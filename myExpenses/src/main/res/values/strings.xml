@@ -539,8 +539,20 @@
     <string name="sync_state_could_not_be_restored" tools:ignore="PluralsCandidate">Sync state could not be restored for %d accounts.</string>
     <string name="onboarding_ui_title">{app_name} adapts to your preference</string>
     <string name="onboarding_data_title">Let\'s set up your first account</string>
+    <string name="onboarding_account_setup_intro">Create your initial account below. Additional accounts can be added at any time.</string>
     <string name="onboarding_restore_from_cloud">Restore from cloud synchronization</string>
     <string name="onboarding_restore_from_local">Restore local backup file</string>
+    <string name="onboarding_welcome_title">Welcome to %s</string>
+    <string name="onboarding_welcome_subtitle">100% Private &amp; Local-First Personal Finance</string>
+    <string name="onboarding_privacy_bullet_no_account">No account or email registration required</string>
+    <string name="onboarding_privacy_bullet_local_only">Your financial data stays exclusively on your device</string>
+    <string name="onboarding_privacy_bullet_byoc">Optional sync with your own cloud storage (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_btn_get_started">Create First Account</string>
+    <string name="onboarding_btn_restore">Restore Backup or Sync</string>
+    <string name="onboarding_step_account">Account Setup</string>
+    <string name="onboarding_step_privacy">Privacy &amp; Security</string>
+    <string name="onboarding_btn_finish">Start Using %s</string>
+    <string name="onboarding_restore_dialog_title">Restore Existing Data</string>
     <string name="contributed_by">Contributed by %s</string>
     <string name="pref_sync_notification_summary">Notify about synchronization progress</string>
     <string name="pref_debug_logging_summary">Write debugging information into system log</string>

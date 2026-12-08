@@ -20,8 +20,7 @@
 
     <PreferenceCategory android:layout="@layout/preference_category_empty"
         android:key="category_main"
-        my:allowDividerAbove="false"
-        my:initialExpandedChildrenCount="3">
+        my:allowDividerAbove="false">
         <Preference
             android:key="@string/pref_backup_key"
             android:summary="@string/pref_backup_summary"
@@ -48,10 +47,11 @@
             android:title="@string/pref_backup_file_prefix_title"
             my:useSimpleSummaryProvider="true" />
 
-        <org.totschnig.myexpenses.preference.SimplePasswordPreference
+        <org.totschnig.myexpenses.preference.SecureEditTextPreference
             android:key="@string/pref_security_export_password_key"
             android:summary="@string/pref_security_export_passphrase_summary"
-            android:title="@string/pref_security_export_passphrase_title" />
+            android:title="@string/pref_security_export_passphrase_title"
+            android:inputType="textPassword" />
 
     </PreferenceCategory>
 

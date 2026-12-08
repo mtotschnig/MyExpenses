@@ -5,8 +5,8 @@ import android.content.SharedPreferences
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.util.Base64
-import androidx.preference.PreferenceDataStore
 import androidx.core.content.edit
+import androidx.preference.PreferenceDataStore
 import java.security.KeyStore
 import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
@@ -20,23 +20,26 @@ class SecurePreferenceDataStore(context: Context) : PreferenceDataStore() {
 
     private val keyAlias = "SecurePrefKeyAlias"
     private val keyStore by lazy { KeyStore.getInstance("AndroidKeyStore").apply { load(null) } }
-    private fun getOrCreateSecretKey(): SecretKey {
-        return (keyStore.getKey(keyAlias, null) as? SecretKey) ?: run {
-            val keyGenerator = KeyGenerator.getInstance(
-                KeyProperties.KEY_ALGORITHM_AES,
-                "AndroidKeyStore"
-            )
-            val spec = KeyGenParameterSpec.Builder(
-                keyAlias,
-                KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT
-            )
-                .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
-                .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
-                .setKeySize(256)
-                .build()
-            keyGenerator.init(spec)
-            keyGenerator.generateKey()
-        }
+    private fun getOrCreateSecretKey(): SecretKey = (
+        keyStore.getKey(
+            keyAlias,
+            null
+        ) as? SecretKey
+        ) ?: run {
+        val keyGenerator = KeyGenerator.getInstance(
+            KeyProperties.KEY_ALGORITHM_AES,
+            "AndroidKeyStore"
+        )
+        val spec = KeyGenParameterSpec.Builder(
+            keyAlias,
+            KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT
+        )
+            .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
+            .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
+            .setKeySize(256)
+            .build()
+        keyGenerator.init(spec)
+        keyGenerator.generateKey()
     }
 
     private fun encrypt(plainText: String): String {

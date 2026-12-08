@@ -4,7 +4,7 @@ entities:
 references:
 - kind: code
   role: implementation
-  target: myExpenses/src/main/java/org/totschnig/myexpenses/fragment/OnboardingDataFragment.kt#buildAccount
+  target: myExpenses/src/main/java/org/totschnig/myexpenses/compose/onboarding/AccountSetupStep.kt
 - kind: code
   role: implementation
   target: myExpenses/src/main/java/org/totschnig/myexpenses/activity/OnboardingActivity.kt
@@ -12,4 +12,4 @@ references:
 
 # Welcome
 
-The first-run setup, where the person creates their first account.
+The first-run setup, where the user learns about privacy, creates their first account, or restores existing data.

@@ -355,7 +355,7 @@ class PreferenceActivity : SyncBackendSetupActivity(), ContribIFace,
     }
 
     private fun showUnencryptedBackupWarning() {
-        if (prefHandler.getString(PrefKey.EXPORT_PASSWORD, null) == null) showMessage(
+        if (injector.securePreferenceDataStore().getString(prefHandler.getKey(PrefKey.EXPORT_PASSWORD), null) == null) showMessage(
             unencryptedBackupWarning
         )
     }

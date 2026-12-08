@@ -3,39 +3,42 @@ package org.totschnig.myexpenses.activity
 import android.content.Intent
 import android.os.Bundle
 import android.view.Menu
-import android.view.ViewGroup.MarginLayoutParams
 import androidx.activity.OnBackPressedCallback
+import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.updateLayoutParams
-import androidx.fragment.app.FragmentActivity
+import androidx.activity.viewModels
 import androidx.lifecycle.lifecycleScope
-import androidx.viewpager2.adapter.FragmentStateAdapter
-import androidx.viewpager2.widget.ViewPager2
 import com.evernote.android.state.State
+import org.totschnig.myexpenses.MyApplication
 import org.totschnig.myexpenses.R
-import org.totschnig.myexpenses.databinding.OnboardingBinding
+import org.totschnig.myexpenses.compose.AppTheme
+import org.totschnig.myexpenses.compose.onboarding.OnboardingScreen
 import org.totschnig.myexpenses.dialog.ConfirmationDialogFragment
 import org.totschnig.myexpenses.dialog.RestoreFromCloudDialogFragment
-import org.totschnig.myexpenses.fragment.OnBoardingPrivacyFragment
-import org.totschnig.myexpenses.fragment.OnboardingDataFragment
-import org.totschnig.myexpenses.fragment.OnboardingUiFragment
+import org.totschnig.myexpenses.model.AccountType
+import org.totschnig.myexpenses.model.ContribFeature
 import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.preference.isOnboardingCompleted
+import org.totschnig.myexpenses.provider.KEY_PATH
 import org.totschnig.myexpenses.provider.KEY_SYNC_ACCOUNT_NAME
+import org.totschnig.myexpenses.sync.BackendService
+import org.totschnig.myexpenses.sync.GenericAccountService.Companion.getAccountNames
 import org.totschnig.myexpenses.sync.json.AccountMetaData
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import org.totschnig.myexpenses.util.distrib.DistributionHelper.versionNumber
 import org.totschnig.myexpenses.util.safeMessage
+import org.totschnig.myexpenses.viewmodel.CurrencyViewModel
+import org.totschnig.myexpenses.viewmodel.OnboardingStep
+import org.totschnig.myexpenses.viewmodel.OnboardingViewModel
 import org.totschnig.myexpenses.viewmodel.RestoreViewModel.Companion.KEY_BACKUP_FROM_SYNC
 import org.totschnig.myexpenses.viewmodel.RestoreViewModel.Companion.KEY_PASSWORD
 import org.totschnig.myexpenses.viewmodel.SyncViewModel.SyncAccountData
 import org.totschnig.myexpenses.widget.updateAllWidgets
 
 class OnboardingActivity : SyncBackendSetupActivity() {
-    private lateinit var binding: OnboardingBinding
-    private lateinit var pagerAdapter: MyPagerAdapter
+    private val viewModel: OnboardingViewModel by viewModels()
+    private val currencyViewModel: CurrencyViewModel by viewModels()
+
     private lateinit var onBackPressedCallback: OnBackPressedCallback
 
     private val startBanking =
@@ -59,66 +62,103 @@ class OnboardingActivity : SyncBackendSetupActivity() {
             finish()
             return
         }
+
+        with((application as MyApplication).appComponent) {
+            inject(currencyViewModel)
+            inject(viewModel)
+            inject(this@OnboardingActivity)
+        }
+
         if (savedInstanceState == null) {
             try {
                 prefHandler.setDefaultValues(this)
             } catch (e: Exception) {
-                // According to report, setDefaultValues fails in some scenario
-                // where there is a value of the wrong type already present
-                // java.lang.ClassCastException: java.lang.Boolean cannot be cast to java.lang.String
-                // maybe when data is restored via Play Store app backup
                 CrashHandler.report(e)
             }
         }
-        binding = OnboardingBinding.inflate(layoutInflater)
-        setContentView(binding.root)
-        pagerAdapter = MyPagerAdapter(this)
-        binding.viewPager.adapter = pagerAdapter
-        binding.viewPager.offscreenPageLimit = 2
-        ViewCompat.setOnApplyWindowInsetsListener(binding.pageIndicatorView) { v, insets ->
-            val bars = insets.getInsets(
-                WindowInsetsCompat.Type.systemBars()
-                    or WindowInsetsCompat.Type.displayCutout()
-            )
-            v.updateLayoutParams<MarginLayoutParams> {
-                topMargin = bars.top
+
+        viewModel.accountSave.observe(this) { result ->
+            result.onSuccess {
+                start()
+            }.onFailure {
+                CrashHandler.report(it)
+                showSnackBar(it.safeMessage)
             }
-            insets
         }
+
         onBackPressedCallback = object : OnBackPressedCallback(false) {
             override fun handleOnBackPressed() {
-                val currentItem = binding.viewPager.currentItem
-                if (currentItem > 0) {
-                    binding.viewPager.currentItem = currentItem - 1
-                } else {
-                    onBackPressedDispatcher.onBackPressed()
+                when (viewModel.uiState.value.currentStep) {
+                    OnboardingStep.ACCOUNT_SETUP -> viewModel.setStep(OnboardingStep.WELCOME)
+                    OnboardingStep.WELCOME -> {
+                        isEnabled = false
+                        onBackPressedDispatcher.onBackPressed()
+                    }
                 }
             }
         }
         onBackPressedDispatcher.addCallback(this, onBackPressedCallback)
-        binding.viewPager.registerOnPageChangeCallback(object :
-            ViewPager2.OnPageChangeCallback() {
-            override fun onPageSelected(position: Int) {
-                onBackPressedCallback.isEnabled = position > 0
+
+        lifecycleScope.launchWhenStarted {
+            viewModel.uiState.collect { state ->
+                onBackPressedCallback.isEnabled = state.currentStep != OnboardingStep.WELCOME
             }
-        })
+        }
+
+        setContent {
+            AppTheme {
+                OnboardingScreen(
+                    viewModel = viewModel,
+                    currencies = currencyViewModel.currenciesFromEnum,
+                    defaultCurrencyCode = currencyViewModel.default.code,
+                    accountTypes = AccountType.initialAccountTypes,
+                    syncAccounts = getAccountNames(this).toList(),
+                    availableSyncBackends = BackendService.allAvailable(this).map { it.id to it.label },
+                    onRestoreLocalClick = {
+                        withResultCallbackLauncher.launch(
+                            Intent(this, BackupRestoreActivity::class.java).apply {
+                                action = BackupRestoreActivity.ACTION_RESTORE
+                            }
+                        )
+                    },
+                    onRestoreCloudClick = { account ->
+                        fetchAccountData(account)
+                    },
+                    onStartSyncBackendClick = { backendId ->
+                        startSetup(backendId)
+                    },
+                    onStartBankingClick = {
+                        contribFeatureCalled(ContribFeature.BANKING, null)
+                    },
+                    onLearnMoreEncrypt = {
+                        ConfirmationDialogFragment.newInstance(Bundle().apply {
+                            putString(
+                                ConfirmationDialogFragment.KEY_MESSAGE,
+                                getString(R.string.encrypt_database_info)
+                            )
+                            putInt(
+                                ConfirmationDialogFragment.KEY_COMMAND_NEGATIVE,
+                                R.id.ENCRYPT_CANCEL_COMMAND
+                            )
+                            putInt(
+                                ConfirmationDialogFragment.KEY_COMMAND_POSITIVE,
+                                R.id.FAQ_COMMAND
+                            )
+                            putInt(
+                                ConfirmationDialogFragment.KEY_POSITIVE_BUTTON_LABEL,
+                                R.string.learn_more
+                            )
+                            putBundle(ConfirmationDialogFragment.KEY_TAG_POSITIVE_BUNDLE, Bundle(1).apply {
+                                putString(KEY_PATH, "data-encryption")
+                            })
+                        }).show(supportFragmentManager, "ENCRYPT")
+                    }
+                )
+            }
+        }
     }
 
-    override fun onCreateOptionsMenu(menu: Menu) = false // skip help
-
-    fun navigateNext() {
-        val currentItem = binding.viewPager.currentItem
-        binding.viewPager.setCurrentItem(currentItem + 1, true)
-    }
-
-    private val dataFragment: OnboardingDataFragment?
-        get() = getFragmentAtPosition(2) as? OnboardingDataFragment
-
-    private val privacyFragment: OnBoardingPrivacyFragment?
-        get() = getFragmentAtPosition(1) as? OnBoardingPrivacyFragment
-
-    private fun getFragmentAtPosition(pos: Int) =
-        supportFragmentManager.findFragmentByTag(pagerAdapter.getFragmentName(pos))
+    override fun onCreateOptionsMenu(menu: Menu) = false
 
     fun start() {
         prefHandler.putInt(PrefKey.CURRENT_VERSION, versionNumber)
@@ -135,7 +175,6 @@ class OnboardingActivity : SyncBackendSetupActivity() {
 
     override fun onReceiveSyncAccountData(data: SyncAccountData) {
         lifecycleScope.launchWhenResumed {
-            dataFragment?.setupMenu()
             accountName = data.accountName
             if (data.backups.isNotEmpty() || data.remoteAccounts.isNotEmpty()) {
                 if (checkForDuplicateUuids(data.remoteAccounts)) {
@@ -184,28 +223,12 @@ class OnboardingActivity : SyncBackendSetupActivity() {
         }
     }
 
-    private class MyPagerAdapter(activity: FragmentActivity) :
-        FragmentStateAdapter(activity) {
-        fun getFragmentName(currentPosition: Int): String {
-            // https://stackoverflow.com/a/61178226/1199911
-            return "f" + getItemId(currentPosition)
-        }
-
-        override fun createFragment(position: Int) = when (position) {
-            0 -> OnboardingUiFragment.newInstance()
-            1 -> OnBoardingPrivacyFragment.newInstance()
-            else -> OnboardingDataFragment.newInstance()
-        }
-
-        override fun getItemCount() = 3
-    }
-
     override fun onNegative(args: Bundle) {
         if (args.getInt(ConfirmationDialogFragment.KEY_COMMAND_NEGATIVE) ==
             R.id.ENCRYPT_CANCEL_COMMAND
         ) {
             prefHandler.putBoolean(PrefKey.ENCRYPT_DATABASE, false)
-            privacyFragment?.setupMenu()
+            viewModel.setSqlEncrypt(false)
         }
     }
 
@@ -216,9 +239,4 @@ class OnboardingActivity : SyncBackendSetupActivity() {
             showSnackBar("BankingFeature not installed")
         }
     }
-
-    override val snackBarContainerId: Int
-        get() {
-            return binding.viewPager.id
-        }
 }

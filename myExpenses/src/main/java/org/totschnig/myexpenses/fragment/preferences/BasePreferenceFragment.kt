@@ -35,8 +35,6 @@ import org.totschnig.myexpenses.preference.PrefHandler
 import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.preference.PreferenceDataStore
 import org.totschnig.myexpenses.preference.SecurityQuestionDialogFragmentCompat
-import org.totschnig.myexpenses.preference.SimplePasswordDialogFragmentCompat
-import org.totschnig.myexpenses.preference.SimplePasswordPreference
 import org.totschnig.myexpenses.preference.YearStartDialogFragmentCompat
 import org.totschnig.myexpenses.preference.YearStartPreference
 import org.totschnig.myexpenses.util.ICurrencyFormatter
@@ -163,9 +161,6 @@ abstract class BasePreferenceFragment :
             preference is YearStartPreference -> YearStartDialogFragmentCompat.newInstance(key)
 
             preference is FontSizeDialogPreference -> FontSizeDialogFragmentCompat.newInstance(key)
-
-            preference is SimplePasswordPreference ->
-                SimplePasswordDialogFragmentCompat.newInstance(key)
 
             matches(preference, PrefKey.MANAGE_APP_DIR_FILES) ->
                 MultiSelectListPreferenceDialogFragment2.newInstance(key)

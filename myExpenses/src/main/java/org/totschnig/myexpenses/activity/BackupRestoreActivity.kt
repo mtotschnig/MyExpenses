@@ -33,6 +33,7 @@ import org.totschnig.myexpenses.dialog.ConfirmationDialogFragment.Companion.KEY_
 import org.totschnig.myexpenses.dialog.ConfirmationDialogFragment.Companion.KEY_POSITIVE_BUTTON_LABEL
 import org.totschnig.myexpenses.dialog.ConfirmationDialogFragment.ConfirmationDialogListener
 import org.totschnig.myexpenses.dialog.getDisplayName
+import org.totschnig.myexpenses.injector
 import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.sync.GenericAccountService
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
@@ -72,7 +73,7 @@ class BackupRestoreActivity :
                         null
                     ) {
                         val isProtected =
-                            !TextUtils.isEmpty(prefHandler.getString(PrefKey.EXPORT_PASSWORD, null))
+                            !TextUtils.isEmpty(injector.securePreferenceDataStore().getString(prefHandler.getKey(PrefKey.EXPORT_PASSWORD), null))
                         val message = StringBuilder().append(
                             getString(
                                 R.string.warning_backup,
@@ -276,7 +277,7 @@ class BackupRestoreActivity :
                     SimpleFormDialog.build().msg(R.string.backup_is_encrypted)
                         .fields(
                             Input.password(KEY_PASSWORD)
-                                .text(prefHandler.getString(PrefKey.EXPORT_PASSWORD, "")).required()
+                                .text(injector.securePreferenceDataStore().getString(prefHandler.getKey(PrefKey.EXPORT_PASSWORD), "")).required()
                         )
                         .extra(args)
                         .show(this, DIALOG_TAG_PASSWORD)

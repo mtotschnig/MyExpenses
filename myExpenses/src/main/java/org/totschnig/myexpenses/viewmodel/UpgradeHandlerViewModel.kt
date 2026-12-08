@@ -681,6 +681,16 @@ class UpgradeHandlerViewModel(application: Application) :
                     migrationInfos.add(MigrationInfo(2))
                 }
 
+                if (fromVersion < 900) {
+                    prefHandler.getString(PrefKey.EXPORT_PASSWORD, null)?.let { legacyPassword ->
+                        if (legacyPassword.isNotEmpty()) {
+                            getApplication<MyApplication>().appComponent.securePreferenceDataStore()
+                                .putString(prefHandler.getKey(PrefKey.EXPORT_PASSWORD), legacyPassword)
+                        }
+                        prefHandler.remove(PrefKey.EXPORT_PASSWORD)
+                    }
+                }
+
                 prefHandler.putInt(PrefKey.CURRENT_VERSION, toVersion)
                 _upgradeInfo.update {
                     UpgradeSuccess(migrationInfos)

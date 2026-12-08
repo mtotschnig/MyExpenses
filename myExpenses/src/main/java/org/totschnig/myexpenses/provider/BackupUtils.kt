@@ -19,6 +19,8 @@ import org.totschnig.myexpenses.util.ZipUtils
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import org.totschnig.myexpenses.util.localizedThrowable
 
+import org.totschnig.myexpenses.injector
+
 const val BACKUP_DB_FILE_NAME = "BACKUP"
 const val BACKUP_PREF_FILE_NAME = "BACKUP_PREF"
 const val BACKUP_DATASTORE_FILE_NAME = "ui_settings.preferences_pb"
@@ -30,7 +32,8 @@ fun doBackup(
     syncBackend: String?,
     lenientMode: Boolean = false
 ): Result<Pair<DocumentFile, List<DocumentFile>>> {
-    val password = prefHandler.getString(PrefKey.EXPORT_PASSWORD, null)
+    val password = context.injector.securePreferenceDataStore()
+        .getString(prefHandler.getKey(PrefKey.EXPORT_PASSWORD), null)
     return AppDirHelper.checkAppDir(context).mapCatching { appDir ->
         val encrypted = !TextUtils.isEmpty(password)
         val backupFile =
