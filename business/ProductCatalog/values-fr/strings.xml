@@ -45,5 +45,5 @@
     <string name="portfolio_title">Suivi de portefeuille d'investissement</string>
     <string name="portfolio_description">Suivez vos investissements en actions, ETF et cryptos aux côtés de vos dépenses quotidiennes.</string>
     <string name="banking_title">Banque en ligne (Allemagne)</string>
-    <string name="banking_description">Intégration bancaire sécurisée via FinTS pour les banques allemandes: synchronisez automatiquement vos transactions et soldes.</string>
+    <string name="banking_description">Intégration bancaire sécurisée via FinTS pour les banques allemandes : synchronisez automatiquement vos transactions et soldes.</string>
 </resources>
