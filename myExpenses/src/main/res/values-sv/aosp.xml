@@ -170,4 +170,6 @@
     <string name="buttons">Knappar</string>
     <string name="not_exist_file_desc">Filen existerar inte</string>
     <string name="search_clear_desc">"Rensa söktext"</string>
+    <string name="next_button_label">"Nästa"</string>
+    <string name="more_button_label">"Mer"</string>
 </resources>

@@ -176,4 +176,6 @@
     <string name="buttons">Кнопки</string>
     <string name="negation">Заперечення</string>
     <string name="search_clear_desc">"Очистити пошуковий запит"</string>
+    <string name="next_button_label">"Далі"</string>
+    <string name="more_button_label">"Більше"</string>
 </resources>

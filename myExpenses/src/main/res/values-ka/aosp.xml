@@ -99,4 +99,6 @@
     <string name="options">"ვარიანტები"</string>
     <string name="actions">"მონიშნულები"</string>
     <string name="search_clear_desc">"ძიების ტექსტის წაშლა"</string>
+    <string name="next_button_label">"შემდეგი"</string>
+    <string name="more_button_label">"დამატებით"</string>
 </resources>

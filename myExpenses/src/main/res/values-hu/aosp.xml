@@ -175,4 +175,6 @@
     <string name="options">"Lehetőségek"</string>
     <string name="actions">"Műveletek"</string>
     <string name="search_clear_desc">"Keresési kifejezés törlése"</string>
+    <string name="next_button_label">"Következő"</string>
+    <string name="more_button_label">"Továbbiak"</string>
 </resources>

@@ -169,4 +169,6 @@
     <string name="delimiter_semicolon">"อัฒภาค"</string>
     <string name="delimiter_tab">"แท็บ"</string>
     <string name="negation">"นิเสธ"</string>
+    <string name="next_button_label">"ถัดไป"</string>
+    <string name="more_button_label">"เพิ่มเติม"</string>
 </resources>

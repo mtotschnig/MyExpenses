@@ -170,4 +170,6 @@
     <string name="at_end">اختتام</string>
     <string name="count">شمار</string>
     <string name="empty">خالی</string>
+    <string name="next_button_label">"آگے"</string>
+    <string name="more_button_label">"مزید"</string>
 </resources>

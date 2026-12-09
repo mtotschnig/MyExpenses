@@ -169,4 +169,6 @@
     <string name="buttons">"Botões"</string>
     <string name="at_start">Início</string>
     <string name="at_end">Fim</string>
+    <string name="next_button_label">"Seguinte"</string>
+    <string name="more_button_label">"Mais"</string>
 </resources>

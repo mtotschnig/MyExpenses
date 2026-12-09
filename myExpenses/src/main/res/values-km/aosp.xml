@@ -172,4 +172,6 @@
     <string name="does_not_contain">មិនមាន</string>
     <string name="at_start">ចាប់ផ្តើម</string>
     <string name="at_end">បញ្ចប់</string>
+    <string name="next_button_label">"បន្ទាប់"</string>
+    <string name="more_button_label">"ច្រើនទៀត"</string>
 </resources>

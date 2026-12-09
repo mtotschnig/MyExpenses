@@ -170,4 +170,6 @@
     <string name="count">গণনা</string>
     <string name="empty">খালি</string>
     <string name="search_clear_desc">"অনুসন্ধান পাঠ্য সাফ করুন"</string>
+    <string name="next_button_label">"পরবর্তী"</string>
+    <string name="more_button_label">"আরও"</string>
 </resources>

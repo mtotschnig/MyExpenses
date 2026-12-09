@@ -173,4 +173,6 @@
     <string name="buttons">"버튼"</string>
     <string name="contains">포함</string>
     <string name="does_not_contain">포함하지 않음</string>
+    <string name="next_button_label">"다음"</string>
+    <string name="more_button_label">"더보기"</string>
 </resources>

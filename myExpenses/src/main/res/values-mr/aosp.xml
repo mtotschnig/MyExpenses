@@ -85,4 +85,6 @@
     <string name="options">"पर्याय"</string>
     <string name="actions">"कृती"</string>
     <string name="search_clear_desc">"शोध मजकूर साफ करा"</string>
+    <string name="next_button_label">"पुढील"</string>
+    <string name="more_button_label">"अधिक"</string>
 </resources>

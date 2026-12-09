@@ -91,4 +91,6 @@
     <string name="options">"विकल्प"</string>
     <string name="actions">"क्रिया सूची"</string>
     <string name="search_clear_desc">"खोज पाठ साफ करें"</string>
+    <string name="next_button_label">"आगे बढ़ें"</string>
+    <string name="more_button_label">"अधिक"</string>
 </resources>

@@ -174,4 +174,6 @@
     <string name="options">"Опции"</string>
     <string name="actions">"Действия"</string>
     <string name="search_clear_desc">"Изчистване на текста за търсене"</string>
+    <string name="next_button_label">"Напред"</string>
+    <string name="more_button_label">"Още"</string>
 </resources>

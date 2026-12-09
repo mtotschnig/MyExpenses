@@ -84,4 +84,6 @@
     <string name="options">"ရွေးစရာများ"</string>
     <string name="actions">"အပိုင်းများ"</string>
     <string name="search_clear_desc">"ရှာဖွေမှု စာသားကို ရှင်းပစ်ရန်"</string>
+    <string name="next_button_label">"ရှေ့သို့"</string>
+    <string name="more_button_label">"နောက်ထပ်"</string>
 </resources>

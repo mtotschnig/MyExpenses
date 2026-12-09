@@ -15,6 +15,8 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.lifecycle.viewModelScope
+import java.io.File
+import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -85,8 +87,6 @@ import org.totschnig.myexpenses.util.validateDateFormat
 import org.totschnig.myexpenses.viewmodel.data.mapper.TransactionMapper
 import org.totschnig.myexpenses.widget.BudgetWidget
 import timber.log.Timber
-import java.io.File
-import javax.inject.Inject
 
 class UpgradeHandlerViewModel(application: Application) :
     ContentResolvingAndroidViewModel(application) {
@@ -109,11 +109,11 @@ class UpgradeHandlerViewModel(application: Application) :
 
     sealed class UpgradeState
 
-    data class UpgradeSuccess(val migrationInfos: List<MigrationInfo>): UpgradeState()
+    data class UpgradeSuccess(val migrationInfos: List<MigrationInfo>) : UpgradeState()
 
-    data class UpgradeError(val info: String): UpgradeState()
+    data class UpgradeError(val info: String) : UpgradeState()
 
-    object UpgradePending: UpgradeState()
+    object UpgradePending : UpgradeState()
 
     private val _upgradeInfo: MutableStateFlow<UpgradeState> = MutableStateFlow(UpgradePending)
     val upgradeInfo: StateFlow<UpgradeState> = _upgradeInfo
@@ -123,7 +123,6 @@ class UpgradeHandlerViewModel(application: Application) :
         fromVersion: Int,
         toVersion: Int
     ) {
-
         viewModelScope.launch(context = coroutineContext()) {
             val migrationInfos = mutableListOf<MigrationInfo>()
             try {
@@ -139,7 +138,8 @@ class UpgradeHandlerViewModel(application: Application) :
                         "Upgrading to version 28: Purging %d transactions from database",
                         contentResolver.delete(
                             TRANSACTIONS_URI,
-                            "$KEY_ACCOUNTID not in (SELECT _id FROM accounts)", null
+                            "$KEY_ACCOUNTID not in (SELECT _id FROM accounts)",
+                            null
                         )
                     )
                 }
@@ -149,20 +149,19 @@ class UpgradeHandlerViewModel(application: Application) :
                     }
                 }
                 if (fromVersion < 40) {
-                    //this no longer works since we migrated time to utc format
+                    // this no longer works since we migrated time to utc format
                     //  DbUtils.fixDateValues(getContentResolver());
-                    //we do not want to show both reminder dialogs too quickly one after the other for upgrading users
-                    //if they are already above both thresholds, so we set some delay
+                    // we do not want to show both reminder dialogs too quickly one after the other for upgrading users
+                    // if they are already above both thresholds, so we set some delay
                     prefHandler.putLong("nextReminderContrib", repository.getSequenceCount() + 23)
                 }
                 if (fromVersion < 163) {
                     prefHandler.remove("qif_export_file_encoding")
                 }
                 if (fromVersion < 199) {
-                    //filter serialization format has changed
+                    // filter serialization format has changed
                     val edit = settings.edit()
-                    for (entry in settings.all.entries) {
-                        val key = entry.key
+                    for ((key) in settings.all) {
                         val keyParts =
                             key.split(("_").toRegex()).dropLastWhile { it.isEmpty() }.toTypedArray()
                         if (keyParts[0] == "filter") {
@@ -172,9 +171,10 @@ class UpgradeHandlerViewModel(application: Application) :
                                     val sepIndex = `val`.indexOf(";")
                                     edit.putString(
                                         key,
-                                        `val`.substring(sepIndex + 1) + ";" + SimpleCriterion.escapeSeparator(
-                                            `val`.take(sepIndex)
-                                        )
+                                        `val`.substring(sepIndex + 1) + ";" +
+                                            SimpleCriterion.escapeSeparator(
+                                                `val`.take(sepIndex)
+                                            )
                                     )
                                 }
 
@@ -199,10 +199,15 @@ class UpgradeHandlerViewModel(application: Application) :
                 if (fromVersion < 221) {
                     prefHandler.putString(
                         PrefKey.SORT_ORDER_LEGACY,
-                        if (prefHandler.getBoolean(PrefKey.CATEGORIES_SORT_BY_USAGES_LEGACY, true))
+                        if (prefHandler.getBoolean(
+                                PrefKey.CATEGORIES_SORT_BY_USAGES_LEGACY,
+                                true
+                            )
+                        ) {
                             "USAGES"
-                        else
+                        } else {
                             "ALPHABETIC"
+                        }
                     )
                 }
                 if (fromVersion < 303) {
@@ -217,22 +222,27 @@ class UpgradeHandlerViewModel(application: Application) :
                     getApplication<MyApplication>().invalidateHomeCurrency()
                 }
 
-/*                if (fromVersion < 354 && GenericAccountService.getAccounts(getApplication())
-                        .isNotEmpty()
-                ) {
-                    upgradeInfoList.add(getString(R.string.upgrade_information_cloud_sync_storage_format))
-                }*/
+                /*                if (fromVersion < 354 && GenericAccountService.getAccounts(getApplication())
+                                        .isNotEmpty()
+                                ) {
+                                    upgradeInfoList.add(getString(R.string.upgrade_information_cloud_sync_storage_format))
+                                }*/
 
                 if (fromVersion < 385) {
                     val hasIncomeColumn = "max(amount * (transfer_peer is null)) > 0 "
                     val projection = arrayOf(hasIncomeColumn)
                     contentResolver.query(
                         TRANSACTIONS_URI,
-                        projection, null, null, null
+                        projection,
+                        null,
+                        null,
+                        null
                     )?.use {
                         if (it.moveToFirst()) {
                             if (it.getInt(0) > 0) {
-                                discoveryHelper.markDiscovered(IDiscoveryHelper.Feature.ExpenseIncomeSwitch)
+                                discoveryHelper.markDiscovered(
+                                    IDiscoveryHelper.Feature.ExpenseIncomeSwitch
+                                )
                             }
                         }
                     }
@@ -277,7 +287,11 @@ class UpgradeHandlerViewModel(application: Application) :
                     //noinspection Recycle
                     try {
                         contentResolver.query(
-                            TEMPLATES_URI, null, "$KEY_PLANID is not null", null, null
+                            TEMPLATES_URI,
+                            null,
+                            "$KEY_PLANID is not null",
+                            null,
+                            null
                         )?.useAndMapToList {
                             Template.fromCursor(it)
                         }?.forEach {
@@ -286,14 +300,13 @@ class UpgradeHandlerViewModel(application: Application) :
                                     planId,
                                     title = null,
                                     description = TransactionMapper.map(it, currencyContext)
-                                        .compileDescription(localizedContext, currencyFormatter),
+                                        .compileDescription(localizedContext, currencyFormatter)
                                 )
                             }
                         }
                     } catch (e: SecurityException) {
-                        //permission missing
+                        // permission missing
                         CrashHandler.report(e)
-
                     }
                 }
 
@@ -304,24 +317,29 @@ class UpgradeHandlerViewModel(application: Application) :
                 if (fromVersion < 486) {
                     with(prefHandler) {
                         putBoolean(
-                            PrefKey.AUTO_FILL_SWITCH, (getBoolean(PrefKey.AUTO_FILL_AMOUNT, false)
-                                    || getBoolean(PrefKey.AUTO_FILL_CATEGORY, false)
-                                    || getBoolean(PrefKey.AUTO_FILL_COMMENT, false)
-                                    || getBoolean(PrefKey.AUTO_FILL_METHOD, false)
-                                    || getString(PrefKey.AUTO_FILL_ACCOUNT, "never") != "never")
+                            PrefKey.AUTO_FILL_SWITCH,
+                            (
+                                getBoolean(PrefKey.AUTO_FILL_AMOUNT, false) ||
+                                    getBoolean(PrefKey.AUTO_FILL_CATEGORY, false) ||
+                                    getBoolean(PrefKey.AUTO_FILL_COMMENT, false) ||
+                                    getBoolean(PrefKey.AUTO_FILL_METHOD, false) ||
+                                    getString(PrefKey.AUTO_FILL_ACCOUNT, "never") != "never"
+                                )
                         )
                     }
                 }
 
                 if (fromVersion < 518) {
                     with(prefHandler) {
-                        //semantics of pref has changed, previously true meant do Aggregate, false means don't
-                        //now unset means do Aggregate, on Distribution Screen true means show income, false means show Expenses
+                        // semantics of pref has changed, previously true meant do Aggregate, false meant don't
+                        // now unset means do Aggregate, on Distribution Screen true means show income, false means show Expenses
                         if (getBoolean(
                                 PrefKey.DISTRIBUTION_AGGREGATE_TYPES,
                                 true
                             )
-                        ) remove(PrefKey.DISTRIBUTION_AGGREGATE_TYPES)
+                        ) {
+                            remove(PrefKey.DISTRIBUTION_AGGREGATE_TYPES)
+                        }
                     }
                 }
 
@@ -329,8 +347,12 @@ class UpgradeHandlerViewModel(application: Application) :
                     contentResolver.call(DUAL_URI, METHOD_CHECK_CORRUPTED_DATA_987, null, null)
                         ?.getLongArray(KEY_RESULT)?.size?.let { corruptedCount ->
                             if (corruptedCount > 0) {
-                                //upgradeInfoList.add(getString(R.string.corrupted_data_detected))
-                                CrashHandler.report(Exception("Bug 987: $corruptedCount corrupted transactions detected"))
+                                // upgradeInfoList.add(getString(R.string.corrupted_data_detected))
+                                CrashHandler.report(
+                                    Exception(
+                                        "Bug 987: $corruptedCount corrupted transactions detected"
+                                    )
+                                )
                             }
                         }
                 }
@@ -340,7 +362,9 @@ class UpgradeHandlerViewModel(application: Application) :
                     val budgetIds: List<Long> = contentResolver.query(
                         BUDGETS_URI,
                         arrayOf("$TABLE_BUDGETS.$KEY_ROWID"),
-                        null, null, null
+                        null,
+                        null,
+                        null
                     )?.useAndMapToList { it.getLong(0) }?.toList() ?: emptyList()
                     val defaultBudgetKeys =
                         settings.all.entries.map { it.key }
@@ -348,7 +372,9 @@ class UpgradeHandlerViewModel(application: Application) :
                     defaultBudgetKeys.forEach {
                         prefHandler.getLong(it, 0).let { budgetId ->
                             if (!budgetIds.contains(budgetId)) {
-                                Timber.w("Removing stale entry for $it, because budget $budgetId no longer exists")
+                                Timber.w(
+                                    "Removing stale entry for $it, because budget $budgetId no longer exists"
+                                )
                                 prefHandler.remove(it)
                             }
                         }
@@ -356,24 +382,30 @@ class UpgradeHandlerViewModel(application: Application) :
                 }
 
                 if (fromVersion < 557) {
-                    settings.all.entries.filter { it.key.startsWith("defaultBudget") && it.value is Long }
+                    settings.all.entries.filter {
+                        it.key.startsWith("defaultBudget") &&
+                            it.value is Long
+                    }
                         .forEach { entry ->
                             val (_, accountIdAsString, grouping) = entry.key.split('_')
                             val accountId = accountIdAsString.toLong()
                             val (selection, selectionArgs) = when {
                                 accountId > 0L -> {
                                     "$KEY_ACCOUNTID = ? AND $KEY_GROUPING = ?" to
-                                            arrayOf(accountIdAsString, grouping)
+                                        arrayOf(accountIdAsString, grouping)
                                 }
 
                                 accountId == HOME_AGGREGATE_ID -> {
                                     "$KEY_CURRENCY = ? AND $KEY_GROUPING = ?" to
-                                            arrayOf(AGGREGATE_HOME_CURRENCY_CODE, grouping)
+                                        arrayOf(AGGREGATE_HOME_CURRENCY_CODE, grouping)
                                 }
 
                                 else -> {
-                                    "$KEY_CURRENCY = (SELECT $KEY_CODE FROM $TABLE_CURRENCIES WHERE -$KEY_ROWID = ?) AND $KEY_GROUPING = ?" to
-                                            arrayOf(accountIdAsString, grouping)
+                                    """$KEY_CURRENCY = (SELECT $KEY_CODE
+                                        | FROM $TABLE_CURRENCIES
+                                        | WHERE -$KEY_ROWID = ?)
+                                        | AND $KEY_GROUPING = ?"""
+                                        .trimMargin() to arrayOf(accountIdAsString, grouping)
                                 }
                             }
                             val updateCount = contentResolver.update(
@@ -383,7 +415,11 @@ class UpgradeHandlerViewModel(application: Application) :
                                 selectionArgs
                             )
                             if (updateCount != 1) {
-                                CrashHandler.report(IllegalStateException("Expected one budget for ${entry.key} to be updated, but updateCount is $updateCount"))
+                                CrashHandler.report(
+                                    IllegalStateException(
+                                        "Expected one budget for ${entry.key} to be updated, but updateCount is $updateCount"
+                                    )
+                                )
                             }
                             prefHandler.remove(entry.key)
                         }
@@ -419,9 +455,13 @@ class UpgradeHandlerViewModel(application: Application) :
                                                 AGGREGATE_HOME_CURRENCY_CODE
                                             } else {
                                                 CurrencyEnum.entries
-                                                    .find { it.name.hashCode() == headerId.toInt() }?.name
+                                                    .find {
+                                                        it.name.hashCode() == headerId.toInt()
+                                                    }?.name
                                             }
-                                        } else headerId
+                                        } else {
+                                            headerId
+                                        }
                                     }
                                     .toSet()
                             }
@@ -431,13 +471,18 @@ class UpgradeHandlerViewModel(application: Application) :
                     }
 
                     dataStore.edit {
-
                         it[prefHandler.getStringPreferencesKey(PrefKey.CRITERION_FUTURE)] =
-                            (if (prefHandler.getString(
-                                    PrefKey.CRITERION_FUTURE,
-                                    "end_of_day"
-                                ) == "current"
-                            ) FutureCriterion.Current else FutureCriterion.EndOfDay).name
+                            (
+                                if (prefHandler.getString(
+                                        PrefKey.CRITERION_FUTURE,
+                                        "end_of_day"
+                                    ) == "current"
+                                ) {
+                                    FutureCriterion.Current
+                                } else {
+                                    FutureCriterion.EndOfDay
+                                }
+                                ).name
 
                         prefHandler.remove(PrefKey.CRITERION_FUTURE)
 
@@ -446,27 +491,31 @@ class UpgradeHandlerViewModel(application: Application) :
                         prefHandler.remove(PrefKey.GROUP_HEADER)
                     }
 
-/*                    upgradeInfoList.add(
-                        getString(
-                            R.string.upgrade_info_557,
-                            getString(R.string.pref_category_title_ui),
-                            "${getString(R.string.help_MyExpenses_title)} -> ${localizedContext.compactItemRendererTitle()}"
-                        )
-                    )*/
+                    /*                    upgradeInfoList.add(
+                                            getString(
+                                                R.string.upgrade_info_557,
+                                                getString(R.string.pref_category_title_ui),
+                                                "${getString(R.string.help_MyExpenses_title)} -> ${localizedContext.compactItemRendererTitle()}"
+                                            )
+                                        )*/
                 }
 
                 if (fromVersion < 563) {
                     settings.all.entries.filter { it.key.startsWith("AGGREGATE_SORT_DIRECTION_") }
                         .forEach { (key, value) ->
                             val currencyIdAsString = key.split('_').last()
-                            if (currencyIdAsString != AGGREGATE_HOME_CURRENCY_CODE && currencyIdAsString.isNotBlank()) {
+                            if (currencyIdAsString != AGGREGATE_HOME_CURRENCY_CODE &&
+                                currencyIdAsString.isNotBlank()
+                            ) {
                                 (value as? String)?.let {
                                     contentResolver.update(
                                         SORT_URI.buildUpon()
                                             .appendEncodedPath(currencyIdAsString)
                                             .appendPath("date")
                                             .appendPath(value).build(),
-                                        null, null, null
+                                        null,
+                                        null,
+                                        null
                                     )
                                 }
                             }
@@ -479,7 +528,11 @@ class UpgradeHandlerViewModel(application: Application) :
                         booleanPreferencesKey(prefHandler.getKey(PrefKey.UI_ITEM_RENDERER_LEGACY))
                     if (dataStore.data.first()[key] == true) {
                         dataStore.edit {
-                            it[booleanPreferencesKey(prefHandler.getKey(PrefKey.UI_ITEM_RENDERER_CATEGORY_ICON))] =
+                            it[
+                                booleanPreferencesKey(
+                                    prefHandler.getKey(PrefKey.UI_ITEM_RENDERER_CATEGORY_ICON)
+                                )
+                            ] =
                                 false
                         }
                     }
@@ -527,7 +580,7 @@ class UpgradeHandlerViewModel(application: Application) :
                 }
 
                 if (fromVersion < 617) {
-                    //For existing installations, we keep JPEG, new installations will use WEBP
+                    // For existing installations, we keep JPEG, new installations will use WEBP
                     prefHandler.putString(PrefKey.OPTIMIZE_PICTURE_FORMAT, "JPEG")
                 }
 
@@ -535,7 +588,9 @@ class UpgradeHandlerViewModel(application: Application) :
                     contentResolver.query(
                         METHODS_URI,
                         arrayOf(KEY_ROWID, preDefinedName),
-                        null, null, null
+                        null,
+                        null,
+                        null
                     )?.use {
                         it.asSequence.forEach { cursor ->
                             cursor.getEnumOrNull<PreDefinedPaymentMethod>(1)?.let { method ->
@@ -545,7 +600,8 @@ class UpgradeHandlerViewModel(application: Application) :
                                     ContentValues(1).apply {
                                         put(KEY_ICON, method.icon)
                                     },
-                                    null, null
+                                    null,
+                                    null
                                 )
                             }
                         }
@@ -598,9 +654,13 @@ class UpgradeHandlerViewModel(application: Application) :
 
                 if (fromVersion < 749) {
                     try {
-                        prefHandler.putString(PrefKey.SCROLL_TO_CURRENT_DATE,
-                            if (prefHandler.getBoolean(PrefKey.SCROLL_TO_CURRENT_DATE, false))
-                                ScrollToCurrentDate.AppLaunch.name else ScrollToCurrentDate.Never.name
+                        prefHandler.putString(
+                            PrefKey.SCROLL_TO_CURRENT_DATE,
+                            if (prefHandler.getBoolean(PrefKey.SCROLL_TO_CURRENT_DATE, false)) {
+                                ScrollToCurrentDate.AppLaunch.name
+                            } else {
+                                ScrollToCurrentDate.Never.name
+                            }
                         )
                     } catch (e: Exception) {
                         // if for any reason (app is killed before upgrade coroutine is finished),
@@ -616,9 +676,19 @@ class UpgradeHandlerViewModel(application: Application) :
                 }
 
                 if (fromVersion < 775) {
-                    contentResolver.query(ACCOUNTS_MINIMAL_URI_WITH_AGGREGATES, null, null, null, null)
+                    contentResolver.query(
+                        ACCOUNTS_MINIMAL_URI_WITH_AGGREGATES,
+                        null,
+                        null,
+                        null,
+                        null
+                    )
                         ?.use { cursor ->
-                            migrateFilterHelper(cursor,MyExpensesViewModel::prefNameForCriteriaLegacy, MyExpensesViewModel::prefNameForCriteria)
+                            migrateFilterHelper(
+                                cursor,
+                                MyExpensesViewModel::prefNameForCriteriaLegacy,
+                                MyExpensesViewModel::prefNameForCriteria
+                            )
                         }
                     contentResolver.query(
                         BUDGETS_URI,
@@ -627,14 +697,22 @@ class UpgradeHandlerViewModel(application: Application) :
                         null,
                         null
                     )?.use { cursor ->
-                        migrateFilterHelper(cursor, BudgetViewModel::prefNameForCriteriaLegacy, BudgetViewModel::prefNameForCriteria)
+                        migrateFilterHelper(
+                            cursor,
+                            BudgetViewModel::prefNameForCriteriaLegacy,
+                            BudgetViewModel::prefNameForCriteria
+                        )
                     }
                 }
 
                 if (fromVersion < 797) {
-                    prefHandler.putString(PrefKey.SCROLL_TO_CURRENT_DATE,
+                    prefHandler.putString(
+                        PrefKey.SCROLL_TO_CURRENT_DATE,
                         try {
-                            prefHandler.enumValueOrDefault("scroll_to_current_date", ScrollToCurrentDate.Never)
+                            prefHandler.enumValueOrDefault(
+                                "scroll_to_current_date",
+                                ScrollToCurrentDate.Never
+                            )
                         } catch (e: Exception) {
                             CrashHandler.report(e)
                             ScrollToCurrentDate.Never
@@ -647,7 +725,10 @@ class UpgradeHandlerViewModel(application: Application) :
                     if (prefHandler.isSet(PrefKey.ACCOUNT_GROUPING)) {
                         dataStore.edit {
                             it[prefHandler.getStringPreferencesKey(PrefKey.ACCOUNT_GROUPING)] =
-                                prefHandler.requireString(PrefKey.ACCOUNT_GROUPING, AccountGrouping.TYPE.name)
+                                prefHandler.requireString(
+                                    PrefKey.ACCOUNT_GROUPING,
+                                    AccountGrouping.TYPE.name
+                                )
                         }
                     }
                 }
@@ -655,7 +736,9 @@ class UpgradeHandlerViewModel(application: Application) :
                 if (fromVersion < 840) {
                     val key = prefHandler.getStringPreferencesKey(PrefKey.ACCOUNT_GROUPING)
                     val grouping = dataStore.data.first()[key]
-                    if (grouping != null && grouping !in AccountGrouping.ALL_VALUES.map { it.name }) {
+                    if (grouping != null &&
+                        grouping !in AccountGrouping.ALL_VALUES.map { it.name }
+                    ) {
                         CrashHandler.report(Exception("Repairing AccountGrouping $grouping"))
                         dataStore.edit { it[key] = AccountGrouping.DEFAULT.name }
                     }
@@ -677,7 +760,11 @@ class UpgradeHandlerViewModel(application: Application) :
                     }
                 }
 
-                if (fromVersion < 888 && prefHandler.encryptDatabase && prefHandler.getInt(PrefKey.FIRST_INSTALL_DB_SCHEMA_VERSION, -1) > 176) {
+                if (fromVersion < 888 && prefHandler.encryptDatabase && prefHandler.getInt(
+                        PrefKey.FIRST_INSTALL_DB_SCHEMA_VERSION,
+                        -1
+                    ) > 176
+                ) {
                     migrationInfos.add(MigrationInfo(2))
                 }
 
@@ -685,7 +772,10 @@ class UpgradeHandlerViewModel(application: Application) :
                     prefHandler.getString(PrefKey.EXPORT_PASSWORD, null)?.let { legacyPassword ->
                         if (legacyPassword.isNotEmpty()) {
                             getApplication<MyApplication>().appComponent.securePreferenceDataStore()
-                                .putString(prefHandler.getKey(PrefKey.EXPORT_PASSWORD), legacyPassword)
+                                .putString(
+                                    prefHandler.getKey(PrefKey.EXPORT_PASSWORD),
+                                    legacyPassword
+                                )
                         }
                         prefHandler.remove(PrefKey.EXPORT_PASSWORD)
                     }
@@ -696,12 +786,17 @@ class UpgradeHandlerViewModel(application: Application) :
                     UpgradeSuccess(migrationInfos)
                 }
             } catch (e: Exception) {
-                CrashHandler.report(Exception(
-                    "upgrade from $fromVersion to $toVersion failed",
-                    e
-                ))
+                CrashHandler.report(
+                    Exception(
+                        "upgrade from $fromVersion to $toVersion failed",
+                        e
+                    )
+                )
                 _upgradeInfo.update {
-                    UpgradeError("upgrade from $fromVersion to $toVersion failed (${e.safeMessage}). Please contact ${getString(R.string.support_email)} .")
+                    UpgradeError(
+                        "upgrade from $fromVersion to $toVersion failed (${e.safeMessage}). " +
+                            "Please contact ${getString(R.string.support_email)}."
+                    )
                 }
             }
         }

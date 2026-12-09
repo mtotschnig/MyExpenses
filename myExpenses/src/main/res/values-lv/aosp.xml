@@ -100,4 +100,6 @@
     <string name="options">"Opcijas"</string>
     <string name="actions">"Darbības"</string>
     <string name="search_clear_desc">"Notīrīt meklēšanas vaicājumu"</string>
+    <string name="next_button_label">"Tālāk"</string>
+    <string name="more_button_label">"Vairāk"</string>
 </resources>

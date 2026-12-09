@@ -80,12 +80,16 @@ class OnboardingActivity : SyncBackendSetupActivity() {
             }
         }
 
-        viewModel.accountSave.observe(this) { result ->
-            result.onSuccess {
-                start()
-            }.onFailure {
-                CrashHandler.report(it)
-                showSnackBar(it.safeMessage)
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.accountSave.collect { result ->
+                    result.onSuccess {
+                        start()
+                    }.onFailure {
+                        CrashHandler.report(it)
+                        showSnackBar(it.safeMessage)
+                    }
+                }
             }
         }
 

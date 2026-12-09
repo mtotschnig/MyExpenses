@@ -172,4 +172,6 @@
     <string name="count">"Bilangan"</string>
     <string name="empty">"Kosong"</string>
     <string name="actions">"Tindakan"</string>
+    <string name="next_button_label">"Seterusnya"</string>
+    <string name="more_button_label">"Lagi"</string>
 </resources>

@@ -172,4 +172,6 @@
     <string name="count">數計數</string>
     <string name="empty">空白</string>
     <string name="actions">動作</string>
+    <string name="next_button_label">"下一步"</string>
+    <string name="more_button_label">"更多"</string>
 </resources>

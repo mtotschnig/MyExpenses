@@ -175,4 +175,6 @@
     <string name="bottom_right">"ימין תחתון"</string>
     <string name="file_format">פורמט קובץ</string>
     <string name="buttons">"לחצנים"</string>
+    <string name="next_button_label">"הבא"</string>
+    <string name="more_button_label">"עוד"</string>
 </resources>

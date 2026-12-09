@@ -170,4 +170,7 @@
     <string name="at_start">شروع</string>
     <string name="at_end">پایان</string>
     <string name="empty">خالی</string>
+
+    <string name="next_button_label">"بعدی"</string>
+    <string name="more_button_label">"بیشتر"</string>
 </resources>

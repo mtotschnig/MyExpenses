@@ -54,7 +54,7 @@ fun PrivacyPrinciplesStep(
             onClick = onNextClick,
             modifier = Modifier.fillMaxWidth().testTag(TestTags.Onboarding.STEP_1_NEXT)
         ) {
-            Text(stringResource(com.android.setupwizardlib.R.string.suw_next_button_label))
+            Text(stringResource(R.string.next_button_label))
         }
     }
 }

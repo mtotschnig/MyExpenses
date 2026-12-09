@@ -85,4 +85,6 @@
     <string name="options">"Izinketho"</string>
     <string name="actions">"Izenzo"</string>
     <string name="search_clear_desc">"Sula umbhalo wokusesha"</string>
+    <string name="next_button_label">"Okulandelayo"</string>
+    <string name="more_button_label">"Okuningi"</string>
 </resources>

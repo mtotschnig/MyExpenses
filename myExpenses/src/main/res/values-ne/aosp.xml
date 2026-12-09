@@ -90,4 +90,6 @@
     <string name="options">"विकल्पहरू"</string>
     <string name="actions">"विभागहरू"</string>
     <string name="search_clear_desc">"खोजी पाठ हटाउनुहोस्"</string>
+    <string name="next_button_label">"अर्को"</string>
+    <string name="more_button_label">"थप"</string>
 </resources>

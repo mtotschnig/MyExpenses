@@ -176,4 +176,6 @@
     <string name="preview">Перадпрагляд</string>
     <string name="negation">Аднамесны мінус</string>
     <string name="search_clear_desc">Ачысціць тэкст пошуку</string>
+    <string name="next_button_label">"Далей"</string>
+    <string name="more_button_label">"Яшчэ"</string>
 </resources>

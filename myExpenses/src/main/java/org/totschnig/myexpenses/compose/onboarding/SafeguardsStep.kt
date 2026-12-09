@@ -269,7 +269,7 @@ fun SafeguardsStep(
             modifier = Modifier.fillMaxWidth().testTag(TestTags.Onboarding.STEP_2_NEXT)
         ) {
             Text(
-                text = stringResource(com.android.setupwizardlib.R.string.suw_next_button_label),
+                text = stringResource(R.string.next_button_label),
                 style = MaterialTheme.typography.titleMedium
             )
         }

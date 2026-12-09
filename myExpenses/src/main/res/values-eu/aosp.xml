@@ -175,4 +175,6 @@
     <string name="calendar_delete">Ezabatu egutegia</string>
     <string name="preferences_calendar_delete_message">Seguru zaude egutegi hau ezabatu nahi duzula?</string>
     <string name="tags">"Etiketak"</string>
+    <string name="next_button_label">"Hurrengoa"</string>
+    <string name="more_button_label">"Gehiago"</string>
 </resources>

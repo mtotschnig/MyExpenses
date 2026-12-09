@@ -66,4 +66,6 @@
     <string name="flag_inactive">"Hindi aktibo"</string>
     <string name="options">"Mga Opsyon"</string>
     <string name="search_clear_desc">"I-clear ang tekstong hinahanap"</string>
+    <string name="next_button_label">"Susunod"</string>
+    <string name="more_button_label">"Higit pa"</string>
 </resources>

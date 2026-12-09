@@ -83,4 +83,6 @@
     <string name="options">"Parametrlar"</string>
     <string name="actions">Actions"</string>
     <!-- no translation found for search_clear_desc (3044261775183044862) -->
+    <string name="next_button_label">"Keyingisi"</string>
+    <string name="more_button_label">"Yana"</string>
 </resources>

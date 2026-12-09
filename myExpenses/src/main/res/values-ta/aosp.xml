@@ -175,4 +175,6 @@
     <string name="negation">"எதிர்மறை"</string>
     <string name="at_start">தொடக்கம்</string>
     <string name="at_end">முடிவு</string>
+    <string name="next_button_label">"அடுத்து"</string>
+    <string name="more_button_label">"மேலும்"</string>
 </resources>

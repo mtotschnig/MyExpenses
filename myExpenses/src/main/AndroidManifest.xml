@@ -119,8 +119,7 @@
                 android:resource="@xml/shortcuts" />
         </activity>
         <activity
-            android:name=".activity.OnboardingActivity"
-            android:theme="@style/Onboarding" />
+            android:name=".activity.OnboardingActivity" />
         <activity
             android:name=".activity.DeepLinkActivity"
             android:excludeFromRecents="true"

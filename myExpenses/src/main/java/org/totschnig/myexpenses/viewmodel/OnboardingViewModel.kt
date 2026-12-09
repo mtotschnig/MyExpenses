@@ -2,14 +2,15 @@ package org.totschnig.myexpenses.viewmodel
 
 import android.app.Application
 import androidx.compose.foundation.text.input.TextFieldState
-import androidx.lifecycle.LiveData
-import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
 import java.math.BigDecimal
 import javax.inject.Inject
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.totschnig.myexpenses.MyApplication
@@ -52,8 +53,8 @@ class OnboardingViewModel(application: Application) :
     private val _uiState = MutableStateFlow(OnboardingUiState())
     val uiState: StateFlow<OnboardingUiState> = _uiState.asStateFlow()
 
-    private val _accountSaved = MutableLiveData<Result<Unit>>()
-    val accountSave: LiveData<Result<Unit>> = _accountSaved
+    private val accountSaveChannel = Channel<Result<Unit>>(Channel.BUFFERED)
+    val accountSave: Flow<Result<Unit>> = accountSaveChannel.receiveAsFlow()
 
     private val securePrefs by lazy {
         getApplication<MyApplication>().appComponent.securePreferenceDataStore()
@@ -154,15 +155,16 @@ class OnboardingViewModel(application: Application) :
         viewModelScope.launch(context = coroutineContext()) {
             applyPrivacySettings()
 
-            _accountSaved.postValue(
-                runCatching {
-                    prefHandler.isOnboardingCompleted = true
-                    val accountType =
-                        account.type?.name?.let { repository.findAccountType(it) } ?: account.type
-                    account.copy(type = accountType).createIn(repository)
-                    Unit
-                }
-            )
+            val result = runCatching {
+                prefHandler.isOnboardingCompleted = true
+                prefHandler.putString(PrefKey.HOME_CURRENCY, account.currency)
+                val accountType =
+                    account.type?.name?.let { repository.findAccountType(it) } ?: account.type
+                account.copy(type = accountType).createIn(repository)
+                Unit
+            }
+
+            accountSaveChannel.send(result)
         }
     }
 }

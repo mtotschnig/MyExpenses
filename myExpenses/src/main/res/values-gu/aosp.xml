@@ -90,4 +90,6 @@
     <string name="options">"વિકલ્પો"</string>
     <string name="actions">"ક્રિયાઓ"</string>
     <string name="search_clear_desc">"શોધ ટેક્સ્ટ સાફ કરો"</string>
+    <string name="next_button_label">"આગલું"</string>
+    <string name="more_button_label">"વધુ"</string>
 </resources>

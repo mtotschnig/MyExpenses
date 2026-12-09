@@ -174,4 +174,6 @@
     <string name="options">"Opcions"</string>
     <string name="actions">"Accions"</string>
     <string name="search_clear_desc">"Esborra el text de la cerca"</string>
+    <string name="next_button_label">"Següent"</string>
+    <string name="more_button_label">"Més"</string>
 </resources>

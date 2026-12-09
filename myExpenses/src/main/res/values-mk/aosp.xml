@@ -171,4 +171,6 @@
     <string name="at_end">Крај</string>
     <string name="empty">Празно</string>
     <string name="search_clear_desc">Исчисти го текстот за пребарување</string>
+    <string name="next_button_label">"Следно"</string>
+    <string name="more_button_label">"Повеќе"</string>
 </resources>

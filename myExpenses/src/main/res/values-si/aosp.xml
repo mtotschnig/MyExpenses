@@ -170,4 +170,6 @@
     <string name="at_start">ආරම්භය</string>
     <string name="at_end">අවසානය</string>
     <string name="empty">හිස්</string>
+    <string name="next_button_label">"ඊළඟ"</string>
+    <string name="more_button_label">"තවත්"</string>
 </resources>
