@@ -15,11 +15,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -31,6 +31,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -47,27 +48,24 @@ import org.totschnig.myexpenses.viewmodel.data.Currency
 
 @Composable
 fun AccountSetupStep(
-    label: String,
-    onLabelChange: (String) -> Unit,
-    amountText: String,
-    onAmountTextChange: (String) -> Unit,
+    labelState: TextFieldState,
+    amountState: TextFieldState,
     selectedCurrencyCode: String,
     onCurrencyCodeChange: (String) -> Unit,
     currencies: List<Currency>,
     selectedAccountType: AccountType,
     onAccountTypeChange: (AccountType) -> Unit,
     accountTypes: List<AccountType>,
-    description: String,
-    onDescriptionChange: (String) -> Unit,
+    descriptionState: TextFieldState,
     accountColor: Int,
     onAccountColorChange: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
-    var moreOptionsExpanded by remember { mutableStateOf(false) }
+    var moreOptionsExpanded by rememberSaveable { mutableStateOf(false) }
 
-    var currencyDropdownExpanded by remember { mutableStateOf(false) }
-    var typeDropdownExpanded by remember { mutableStateOf(false) }
+    var currencyDropdownExpanded by rememberSaveable { mutableStateOf(false) }
+    var typeDropdownExpanded by rememberSaveable { mutableStateOf(false) }
 
     val presetColors = remember {
         listOf(
@@ -96,8 +94,8 @@ fun AccountSetupStep(
 
             // Account Name
             OutlinedTextField(
-                value = label,
-                onValueChange = onLabelChange,
+                value = labelState.text.toString(),
+                onValueChange = { text -> labelState.edit { replace(0, length, text) } },
                 label = { Text(stringResource(R.string.label)) },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true
@@ -107,8 +105,8 @@ fun AccountSetupStep(
 
             // Opening Balance Amount
             OutlinedTextField(
-                value = amountText,
-                onValueChange = onAmountTextChange,
+                value = amountState.text.toString(),
+                onValueChange = { text -> amountState.edit { replace(0, length, text) } },
                 label = { Text(stringResource(R.string.opening_balance)) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 modifier = Modifier.fillMaxWidth(),
@@ -182,8 +180,16 @@ fun AccountSetupStep(
                     Spacer(modifier = Modifier.height(8.dp))
 
                     OutlinedTextField(
-                        value = description,
-                        onValueChange = onDescriptionChange,
+                        value = descriptionState.text.toString(),
+                        onValueChange = { text ->
+                            descriptionState.edit {
+                                replace(
+                                    0,
+                                    length,
+                                    text
+                                )
+                            }
+                        },
                         label = { Text(stringResource(R.string.description)) },
                         modifier = Modifier.fillMaxWidth(),
                         singleLine = true
@@ -230,7 +236,9 @@ fun AccountSetupStep(
                                 DropdownMenuItem(
                                     text = {
                                         Text(
-                                            text = stringResource(R.string.balance_sheet_section_assets),
+                                            text = stringResource(
+                                                R.string.balance_sheet_section_assets
+                                            ),
                                             style = MaterialTheme.typography.labelSmall,
                                             color = MaterialTheme.colorScheme.primary,
                                             fontWeight = FontWeight.Bold
@@ -256,7 +264,9 @@ fun AccountSetupStep(
                                 DropdownMenuItem(
                                     text = {
                                         Text(
-                                            text = stringResource(R.string.balance_sheet_section_liabilities),
+                                            text = stringResource(
+                                                R.string.balance_sheet_section_liabilities
+                                            ),
                                             style = MaterialTheme.typography.labelSmall,
                                             color = MaterialTheme.colorScheme.primary,
                                             fontWeight = FontWeight.Bold
@@ -302,8 +312,16 @@ fun AccountSetupStep(
                                     .clip(CircleShape)
                                     .background(Color(colorInt))
                                     .border(
-                                        width = if (isSelected) 3.dp else 0.dp,
-                                        color = if (isSelected) MaterialTheme.colorScheme.primary else Color.Transparent,
+                                        width = if (isSelected) {
+                                            3.dp
+                                        } else {
+                                            0.dp
+                                        },
+                                        color = if (isSelected) {
+                                            MaterialTheme.colorScheme.primary
+                                        } else {
+                                            Color.Transparent
+                                        },
                                         shape = CircleShape
                                     )
                                     .clickable { onAccountColorChange(colorInt) }

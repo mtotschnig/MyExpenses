@@ -3,8 +3,10 @@ package org.totschnig.myexpenses.test.espresso
 import android.content.Intent
 import android.icu.util.Currency
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ActivityScenario
 import androidx.test.espresso.Espresso.pressBack
 import androidx.test.espresso.intent.Intents
@@ -18,6 +20,7 @@ import org.junit.Test
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.activity.MyExpensesV2
 import org.totschnig.myexpenses.activity.OnboardingActivity
+import org.totschnig.myexpenses.compose.TestTags
 import org.totschnig.myexpenses.injector
 import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.provider.KEY_CODE
@@ -36,14 +39,17 @@ class OnboardingTest : BaseUiTest<OnboardingActivity>() {
 
     @Before
     fun launch() {
-        testScenario = ActivityScenario.launch(Intent(targetContext, OnboardingActivity::class.java))
+        testScenario =
+            ActivityScenario.launch(Intent(targetContext, OnboardingActivity::class.java))
     }
 
     @Test
     fun navigateButtonsAndBackKey() {
         checkWelcomePage()
-        clickGetStarted()
+        clickNextStep1()
+        clickNextStep2()
         checkAccountSetupPage()
+        pressBack()
         pressBack()
         checkWelcomePage()
     }
@@ -52,9 +58,9 @@ class OnboardingTest : BaseUiTest<OnboardingActivity>() {
     fun getStarted() {
         Intents.init()
         checkWelcomePage()
-        clickGetStarted()
+        navigateToAccountSetup()
         checkAccountSetupPage()
-        clickFinishButton()
+        clickGetStarted()
 
         Intents.intended(
             IntentMatchers.hasComponent(
@@ -66,8 +72,8 @@ class OnboardingTest : BaseUiTest<OnboardingActivity>() {
 
     @Test
     fun onboarding_storesCustomFractionDigitsInDatabase() {
+        navigateToAccountSetup()
         clickGetStarted()
-        clickFinishButton()
 
         val homeCurrency = prefHandler.getString(PrefKey.HOME_CURRENCY, null)
         assertThat(homeCurrency).isNotNull()
@@ -86,11 +92,17 @@ class OnboardingTest : BaseUiTest<OnboardingActivity>() {
 
     @Test
     fun onboardingWithEncryption_savesDataToEncryptedDatabase() {
-        // Toggle database encryption switch on Welcome step before starting
+        // Go to Step 2 where Database Encryption switch lives
+        clickNextStep1()
+        composeTestRule.waitForIdle()
         composeTestRule.onNodeWithText(getString(R.string.encrypt_database)).performClick()
+        composeTestRule.waitForIdle()
+
+        // Advance to Step 3 and complete
+        clickNextStep2()
+        composeTestRule.waitForIdle()
 
         clickGetStarted()
-        clickFinishButton()
 
         assertThat(prefHandler.encryptDatabase).isTrue()
 
@@ -102,13 +114,24 @@ class OnboardingTest : BaseUiTest<OnboardingActivity>() {
         assertThat(unencryptedDb.exists()).isFalse()
     }
 
-    private fun clickGetStarted() {
-        composeTestRule.onNodeWithText(getString(R.string.onboarding_btn_get_started)).performClick()
+    private fun navigateToAccountSetup() {
+        clickNextStep1()
+        clickNextStep2()
     }
 
-    private fun clickFinishButton() {
-        val finishText = getString(R.string.onboarding_btn_finish, getString(R.string.app_name))
-        composeTestRule.onNodeWithText(finishText).performClick()
+    private fun clickNextStep1() {
+        composeTestRule.onNodeWithTag(TestTags.Onboarding.STEP_1_NEXT).performScrollTo()
+            .performClick()
+    }
+
+    private fun clickNextStep2() {
+        composeTestRule.onNodeWithTag(TestTags.Onboarding.STEP_2_NEXT).performScrollTo()
+            .performClick()
+    }
+
+    private fun clickGetStarted() {
+        composeTestRule.onNodeWithText(getString(R.string.onboarding_get_started))
+            .performClick()
     }
 
     private fun checkWelcomePage() {
@@ -117,13 +140,16 @@ class OnboardingTest : BaseUiTest<OnboardingActivity>() {
     }
 
     private fun checkAccountSetupPage() {
-        composeTestRule.onNodeWithText(getString(R.string.onboarding_data_title)).assertExists()
+        composeTestRule.onNodeWithText(
+            getString(R.string.onboarding_account_setup_intro)
+        ).assertExists()
     }
 
     companion object {
         @JvmStatic
         @BeforeClass
         fun checkIsOrchestrated() {
+            // when testing via am instrument, precondition of a clean state is not met
             Assume.assumeTrue(isOrchestrated)
         }
     }

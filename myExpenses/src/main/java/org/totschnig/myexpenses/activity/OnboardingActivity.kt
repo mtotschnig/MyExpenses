@@ -7,8 +7,12 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.lifecycle.withResumed
 import com.evernote.android.state.State
+import kotlinx.coroutines.launch
 import org.totschnig.myexpenses.MyApplication
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.compose.AppTheme
@@ -28,7 +32,6 @@ import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import org.totschnig.myexpenses.util.distrib.DistributionHelper.versionNumber
 import org.totschnig.myexpenses.util.safeMessage
 import org.totschnig.myexpenses.viewmodel.CurrencyViewModel
-import org.totschnig.myexpenses.viewmodel.OnboardingStep
 import org.totschnig.myexpenses.viewmodel.OnboardingViewModel
 import org.totschnig.myexpenses.viewmodel.RestoreViewModel.Companion.KEY_BACKUP_FROM_SYNC
 import org.totschnig.myexpenses.viewmodel.RestoreViewModel.Companion.KEY_PASSWORD
@@ -88,20 +91,22 @@ class OnboardingActivity : SyncBackendSetupActivity() {
 
         onBackPressedCallback = object : OnBackPressedCallback(false) {
             override fun handleOnBackPressed() {
-                when (viewModel.uiState.value.currentStep) {
-                    OnboardingStep.ACCOUNT_SETUP -> viewModel.setStep(OnboardingStep.WELCOME)
-                    OnboardingStep.WELCOME -> {
-                        isEnabled = false
-                        onBackPressedDispatcher.onBackPressed()
-                    }
+                val activeChapter = viewModel.uiState.value.activeChapter
+                if (activeChapter > 1) {
+                    viewModel.navigateToChapter(activeChapter - 1)
+                } else {
+                    isEnabled = false
+                    onBackPressedDispatcher.onBackPressed()
                 }
             }
         }
         onBackPressedDispatcher.addCallback(this, onBackPressedCallback)
 
-        lifecycleScope.launchWhenStarted {
-            viewModel.uiState.collect { state ->
-                onBackPressedCallback.isEnabled = state.currentStep != OnboardingStep.WELCOME
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.uiState.collect { state ->
+                    onBackPressedCallback.isEnabled = state.activeChapter > 1
+                }
             }
         }
 
@@ -113,7 +118,8 @@ class OnboardingActivity : SyncBackendSetupActivity() {
                     defaultCurrencyCode = currencyViewModel.default.code,
                     accountTypes = AccountType.initialAccountTypes,
                     syncAccounts = getAccountNames(this).toList(),
-                    availableSyncBackends = BackendService.allAvailable(this).map { it.id to it.label },
+                    availableSyncBackends = BackendService.allAvailable(this)
+                        .map { it.id to it.label },
                     onRestoreLocalClick = {
                         withResultCallbackLauncher.launch(
                             Intent(this, BackupRestoreActivity::class.java).apply {
@@ -131,27 +137,32 @@ class OnboardingActivity : SyncBackendSetupActivity() {
                         contribFeatureCalled(ContribFeature.BANKING, null)
                     },
                     onLearnMoreEncrypt = {
-                        ConfirmationDialogFragment.newInstance(Bundle().apply {
-                            putString(
-                                ConfirmationDialogFragment.KEY_MESSAGE,
-                                getString(R.string.encrypt_database_info)
-                            )
-                            putInt(
-                                ConfirmationDialogFragment.KEY_COMMAND_NEGATIVE,
-                                R.id.ENCRYPT_CANCEL_COMMAND
-                            )
-                            putInt(
-                                ConfirmationDialogFragment.KEY_COMMAND_POSITIVE,
-                                R.id.FAQ_COMMAND
-                            )
-                            putInt(
-                                ConfirmationDialogFragment.KEY_POSITIVE_BUTTON_LABEL,
-                                R.string.learn_more
-                            )
-                            putBundle(ConfirmationDialogFragment.KEY_TAG_POSITIVE_BUNDLE, Bundle(1).apply {
-                                putString(KEY_PATH, "data-encryption")
-                            })
-                        }).show(supportFragmentManager, "ENCRYPT")
+                        ConfirmationDialogFragment.newInstance(
+                            Bundle().apply {
+                                putString(
+                                    ConfirmationDialogFragment.KEY_MESSAGE,
+                                    getString(R.string.encrypt_database_info)
+                                )
+                                putInt(
+                                    ConfirmationDialogFragment.KEY_COMMAND_NEGATIVE,
+                                    R.id.ENCRYPT_CANCEL_COMMAND
+                                )
+                                putInt(
+                                    ConfirmationDialogFragment.KEY_COMMAND_POSITIVE,
+                                    R.id.FAQ_COMMAND
+                                )
+                                putInt(
+                                    ConfirmationDialogFragment.KEY_POSITIVE_BUTTON_LABEL,
+                                    R.string.learn_more
+                                )
+                                putBundle(
+                                    ConfirmationDialogFragment.KEY_TAG_POSITIVE_BUNDLE,
+                                    Bundle(1).apply {
+                                        putString(KEY_PATH, "data-encryption")
+                                    }
+                                )
+                            }
+                        ).show(supportFragmentManager, "ENCRYPT")
                     }
                 )
             }
@@ -174,17 +185,22 @@ class OnboardingActivity : SyncBackendSetupActivity() {
     override val createAccountTaskShouldQueryLocalAccounts = false
 
     override fun onReceiveSyncAccountData(data: SyncAccountData) {
-        lifecycleScope.launchWhenResumed {
-            accountName = data.accountName
-            if (data.backups.isNotEmpty() || data.remoteAccounts.isNotEmpty()) {
-                if (checkForDuplicateUuids(data.remoteAccounts)) {
-                    showSnackBar("Found accounts with duplicate uuids")
+        lifecycleScope.launch {
+            lifecycle.withResumed {
+                accountName = data.accountName
+                if (data.backups.isNotEmpty() || data.remoteAccounts.isNotEmpty()) {
+                    if (checkForDuplicateUuids(data.remoteAccounts)) {
+                        showSnackBar("Found accounts with duplicate uuids")
+                    } else {
+                        RestoreFromCloudDialogFragment.newInstance(
+                            data.backups,
+                            data.remoteAccounts
+                        )
+                            .show(supportFragmentManager, FRAGMENT_TAG_RESTORE)
+                    }
                 } else {
-                    RestoreFromCloudDialogFragment.newInstance(data.backups, data.remoteAccounts)
-                        .show(supportFragmentManager, FRAGMENT_TAG_RESTORE)
+                    showSnackBar("Neither backups nor sync accounts found")
                 }
-            } else {
-                showSnackBar("Neither backups nor sync accounts found")
             }
         }
     }

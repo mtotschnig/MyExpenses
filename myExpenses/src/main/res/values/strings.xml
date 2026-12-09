@@ -547,7 +547,6 @@
     <string name="onboarding_privacy_bullet_no_account">No account or email registration required</string>
     <string name="onboarding_privacy_bullet_local_only">Your financial data stays exclusively on your device</string>
     <string name="onboarding_privacy_bullet_byoc">Optional sync with your own cloud storage (WebDAV, Nextcloud, Drive, Dropbox)</string>
-    <string name="onboarding_btn_get_started">Create First Account</string>
     <string name="onboarding_btn_restore">Restore Backup or Sync</string>
     <string name="onboarding_step_account">Account Setup</string>
     <string name="onboarding_step_privacy">Privacy &amp; Security</string>

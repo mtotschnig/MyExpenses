@@ -73,7 +73,10 @@ class BackupRestoreActivity :
                         null
                     ) {
                         val isProtected =
-                            !TextUtils.isEmpty(injector.securePreferenceDataStore().getString(prefHandler.getKey(PrefKey.EXPORT_PASSWORD), null))
+                            !TextUtils.isEmpty(
+                                injector.securePreferenceDataStore()
+                                    .getString(prefHandler.getKey(PrefKey.EXPORT_PASSWORD), null)
+                            )
                         val message = StringBuilder().append(
                             getString(
                                 R.string.warning_backup,
@@ -277,7 +280,10 @@ class BackupRestoreActivity :
                     SimpleFormDialog.build().msg(R.string.backup_is_encrypted)
                         .fields(
                             Input.password(KEY_PASSWORD)
-                                .text(injector.securePreferenceDataStore().getString(prefHandler.getKey(PrefKey.EXPORT_PASSWORD), "")).required()
+                                .text(
+                                    injector.securePreferenceDataStore()
+                                        .getString(prefHandler.getKey(PrefKey.EXPORT_PASSWORD), "")
+                                ).required()
                         )
                         .extra(args)
                         .show(this, DIALOG_TAG_PASSWORD)
