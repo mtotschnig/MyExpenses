@@ -32,6 +32,7 @@ import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import org.totschnig.myexpenses.util.distrib.DistributionHelper.versionNumber
 import org.totschnig.myexpenses.util.safeMessage
 import org.totschnig.myexpenses.viewmodel.CurrencyViewModel
+import org.totschnig.myexpenses.viewmodel.OnboardingUiState
 import org.totschnig.myexpenses.viewmodel.OnboardingViewModel
 import org.totschnig.myexpenses.viewmodel.RestoreViewModel.Companion.KEY_BACKUP_FROM_SYNC
 import org.totschnig.myexpenses.viewmodel.RestoreViewModel.Companion.KEY_PASSWORD
@@ -96,7 +97,7 @@ class OnboardingActivity : SyncBackendSetupActivity() {
         onBackPressedCallback = object : OnBackPressedCallback(false) {
             override fun handleOnBackPressed() {
                 val activeChapter = viewModel.uiState.value.activeChapter
-                if (activeChapter > 1) {
+                if (activeChapter > OnboardingUiState.CHAPTER_HOW_IT_WORKS) {
                     viewModel.navigateToChapter(activeChapter - 1)
                 } else {
                     isEnabled = false
@@ -109,7 +110,8 @@ class OnboardingActivity : SyncBackendSetupActivity() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.uiState.collect { state ->
-                    onBackPressedCallback.isEnabled = state.activeChapter > 1
+                    onBackPressedCallback.isEnabled =
+                        state.activeChapter > OnboardingUiState.CHAPTER_HOW_IT_WORKS
                 }
             }
         }

@@ -162,8 +162,6 @@
     <ID>EmptyFunctionBlock:MyBackupAgent.kt:MyBackupAgent${}</ID>
     <ID>EmptyFunctionBlock:MyExpensesV2.kt:MyExpensesV2${}</ID>
     <ID>EmptyFunctionBlock:MyTextWatcher.kt:MyTextWatcher${}</ID>
-    <ID>EmptyFunctionBlock:OnboardingDataFragment.kt:OnboardingDataFragment${}</ID>
-    <ID>EmptyFunctionBlock:OnboardingUiFragment.kt:OnboardingUiFragment.&lt;no name provided&gt;${}</ID>
     <ID>EmptyFunctionBlock:PlanMonthFragment.kt:PlanMonthFragment${}</ID>
     <ID>EmptyFunctionBlock:QifImportDialogFragment.kt:QifImportDialogFragment${}</ID>
     <ID>EmptyFunctionBlock:RestoreFromCloudDialogFragment.kt:RestoreFromCloudDialogFragment.&lt;no name provided&gt;${}</ID>
@@ -205,25 +203,18 @@
     <ID>LargeClass:SyncAdapter.kt:SyncAdapter : AbstractThreadedSyncAdapter</ID>
     <ID>LargeClass:TemplatesList.kt:TemplatesList : SortableListFragmentLoaderCallbacksOnDialogResultListener</ID>
     <ID>LargeClass:TransactionDelegate.kt:TransactionDelegate : OnItemSelectedListener</ID>
+    <ID>LargeClass:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel : ContentResolvingAndroidViewModel</ID>
     <ID>LongMethod:AbstractExporter.kt:AbstractExporter$@Throws(IOException::class) open fun export: Result&lt;DocumentFile&gt;</ID>
     <ID>LongMethod:AbstractExporter.kt:AbstractExporter$fun Cursor.toDTO: TransactionDTO</ID>
     <ID>LongMethod:AccountEdit.kt:AccountEdit$@SuppressLint("InlinedApi") override fun onCreate</ID>
     <ID>LongMethod:AccountEdit.kt:AccountEdit$override fun saveState</ID>
-    <ID>LongMethod:AccountList.kt:@Composable fun AccountCardV2</ID>
-    <ID>LongMethod:AccountList.kt:@Composable fun AccountListV2</ID>
-    <ID>LongMethod:AccountList.kt:@Composable fun AccountSummaryV2</ID>
-    <ID>LongMethod:AccountList.kt:@Composable fun PortfolioInventory</ID>
-    <ID>LongMethod:AccountsScreen.kt:@Composable fun AccountsScreen</ID>
     <ID>LongMethod:Archive.kt:fun SupportSQLiteDatabase.archive: Long</ID>
     <ID>LongMethod:AutoBackupWorker.kt:AutoBackupWorker$override suspend fun doWork: Result</ID>
     <ID>LongMethod:BackupRestoreActivity.kt:BackupRestoreActivity$public override fun onCreate</ID>
-    <ID>LongMethod:BalanceSheet.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun ColumnScope.BalanceSheetViewInner</ID>
-    <ID>LongMethod:BalanceSheet.kt:@Preview @Composable fun BalanceSheet</ID>
     <ID>LongMethod:BaseActivity.kt:BaseActivity$@CallSuper override fun dispatchCommand: Boolean</ID>
     <ID>LongMethod:BaseActivity.kt:BaseActivity$open fun handleRootWindowInsets</ID>
     <ID>LongMethod:BaseActivity.kt:BaseActivity$override fun onCreate</ID>
     <ID>LongMethod:BaseActivity.kt:BaseActivity$override fun processOcrResult</ID>
-    <ID>LongMethod:BaseMyExpenses.kt:BaseMyExpenses$@Composable fun Page</ID>
     <ID>LongMethod:BaseMyExpenses.kt:BaseMyExpenses$override fun contribFeatureCalled</ID>
     <ID>LongMethod:BaseMyExpenses.kt:BaseMyExpenses$override fun dispatchCommand: Boolean</ID>
     <ID>LongMethod:BaseMyExpenses.kt:BaseMyExpenses$override fun onCreate</ID>
@@ -238,8 +229,6 @@
     <ID>LongMethod:BaseTransactionProvider.kt:BaseTransactionProvider$fun transactionGroupsQuery: Cursor</ID>
     <ID>LongMethod:BaseTransactionProvider.kt:BaseTransactionProvider$fun updateFractionDigits: Int</ID>
     <ID>LongMethod:BaseTransactionProvider.kt:BaseTransactionProvider$private fun ensureCategoryInternal: Pair&lt;Long, Boolean&gt;</ID>
-    <ID>LongMethod:Budget.kt:@Composable fun Budget</ID>
-    <ID>LongMethod:Budget.kt:@Composable private fun RowScope.BudgetNumbers</ID>
     <ID>LongMethod:BudgetActivity.kt:BudgetActivity$override fun dispatchCommand</ID>
     <ID>LongMethod:BudgetActivity.kt:BudgetActivity$override fun onCreate</ID>
     <ID>LongMethod:BudgetEdit.kt:BudgetEdit$override fun onCreate</ID>
@@ -249,32 +238,20 @@
     <ID>LongMethod:CSVParser.kt:CSVParser$fun parse</ID>
     <ID>LongMethod:CalculatorInput.kt:CalculatorInput$override fun onCreate</ID>
     <ID>LongMethod:CalendarListPreferenceDialogFragmentCompat.kt:CalendarListPreferenceDialogFragmentCompat$override fun onPrepareDialogBuilder</ID>
-    <ID>LongMethod:CategoryDialogs.kt:@Composable fun CategoryEdit</ID>
-    <ID>LongMethod:CategoryDialogs.kt:@Composable fun CategoryMerge</ID>
-    <ID>LongMethod:CategoryTree.kt:@Composable fun Category</ID>
-    <ID>LongMethod:CategoryTree.kt:@OptIn(ExperimentalFoundationApi::class) @Composable fun CategoryRenderer</ID>
     <ID>LongMethod:CategoryViewModelTest.kt:CategoryViewModelTest$@Test fun buildCatTree</ID>
     <ID>LongMethod:ConfirmationDialogFragment.kt:ConfirmationDialogFragment$override fun onCreateDialog: Dialog</ID>
     <ID>LongMethod:ContextualActionBarFragment.kt:ContextualActionBarFragment.&lt;no name provided&gt;$override fun onActionItemClicked: Boolean</ID>
     <ID>LongMethod:ContribDialogFragment.kt:ContribDialogFragment$override fun onCreateDialog: Dialog</ID>
-    <ID>LongMethod:CriterionReachedDialogFragment.kt:@Composable fun CriterionReachedGraph</ID>
     <ID>LongMethod:CsvExporter.kt:CsvExporter$override fun TransactionDTO.marshall</ID>
     <ID>LongMethod:CsvImportParseFragment.kt:CsvImportParseFragment$override fun onCreateView: View</ID>
-    <ID>LongMethod:CustomizeMenuDialogFragment.kt:@Composable private fun MenuConfigurator</ID>
-    <ID>LongMethod:CustomizeMenuDialogFragment.kt:CustomizeMenuDialogFragment$@Composable override fun ColumnScope.MainContent</ID>
     <ID>LongMethod:DbConstants.kt:fun accountQueryCTE: String</ID>
     <ID>LongMethod:DbConstants.kt:fun accountQueryCTEV1: String</ID>
     <ID>LongMethod:DbConstants.kt:fun buildTransactionGroupCte: String</ID>
-    <ID>LongMethod:Debt.kt:@Composable fun DebtRenderer</ID>
     <ID>LongMethod:DebtEdit.kt:DebtEdit$override fun onCreate</ID>
     <ID>LongMethod:DebtOverview.kt:DebtOverview$override fun onCreate</ID>
     <ID>LongMethod:DebtViewModel.kt:DebtViewModel$fun exportHtml: LiveData&lt;Uri&gt;</ID>
-    <ID>LongMethod:DistributionActivity.kt:DistributionActivity$@Composable fun RenderSumLine</ID>
-    <ID>LongMethod:DistributionActivity.kt:DistributionActivity$@Composable private fun RenderCombined</ID>
-    <ID>LongMethod:DistributionActivity.kt:DistributionActivity$@Composable private fun RenderSingle</ID>
     <ID>LongMethod:DualSplitTransactionTest.kt:DualSplitTransactionTest$@Test fun testPromotionToDualSplit</ID>
     <ID>LongMethod:DualSplitTransactionTest.kt:DualSplitTransactionTest$@Test fun testUpdateToDualSplit</ID>
-    <ID>LongMethod:EditCurrencyDialog.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun EditCurrencyDialog</ID>
     <ID>LongMethod:ExpenseEdit.kt:ExpenseEdit$override fun onCreate</ID>
     <ID>LongMethod:ExpenseEdit.kt:ExpenseEdit$override fun saveState</ID>
     <ID>LongMethod:ExpenseEdit.kt:ExpenseEdit$private fun onSaved</ID>
@@ -282,42 +259,25 @@
     <ID>LongMethod:ExportDialogFragment.kt:ExportDialogFragment$override fun onCreateDialog: Dialog</ID>
     <ID>LongMethod:ExportTest.kt:ExportTest$private fun insertData1: Account</ID>
     <ID>LongMethod:ExportViewModel.kt:ExportViewModel$fun startExport</ID>
-    <ID>LongMethod:FilterDialog.kt:@OptIn(ExperimentalMaterial3Api::class) @Suppress( "MaxLineLength", "ktlint:standard:max-line-length", "ktlint:standard:argument-list-wrapping" ) @Composable fun FilterDialog</ID>
-    <ID>LongMethod:FilterHandler.kt:@Composable fun FilterHandler</ID>
-    <ID>LongMethod:FloatingActionButtonMenu.kt:@Composable fun &lt;T : FabMenuAction&gt; FloatingActionButtonMenu</ID>
     <ID>LongMethod:FullAccount.kt:FullAccount.Companion$fun Cursor.fromCursor: FullAccount</ID>
     <ID>LongMethod:HelpDialogHelper.kt:HelpDialogHelper$fun resolveStringOrArray</ID>
     <ID>LongMethod:HelpDialogHelperTest.kt:HelpDialogHelperTest$@Test fun testHelpStringResExists</ID>
     <ID>LongMethod:HistoryChart.kt:HistoryChart$override fun onCreateView: View</ID>
     <ID>LongMethod:HistoryChart.kt:HistoryChart$override fun onLoadFinished</ID>
-    <ID>LongMethod:IconSelector.kt:@Composable fun IconSelector</ID>
     <ID>LongMethod:ImportDataViewModelTest.kt:ImportDataViewModelTest$@Test fun insertSplitTransaction</ID>
     <ID>LongMethod:ImportDataViewModelTest.kt:ImportDataViewModelTest$@Test fun insertTransfer</ID>
-    <ID>LongMethod:ImportTradesDialog.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun ImportTradesDialog</ID>
     <ID>LongMethod:ImportTradesDialog.kt:private suspend fun parseCsv: ImportTradesParseResult</ID>
-    <ID>LongMethod:LicenceHandler.kt:LicenceHandler$@Composable fun ManageLicence</ID>
-    <ID>LongMethod:LicenceKeyDialogFragment.kt:LicenceKeyDialogFragment$@Composable override fun BuildContent</ID>
     <ID>LongMethod:MainDelegate.kt:MainDelegate$fun setupDebtChangedListener</ID>
-    <ID>LongMethod:MainScreen.kt:@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3AdaptiveApi::class) @Composable fun MainScreenAdaptive</ID>
-    <ID>LongMethod:ManageAccountFlags.kt:@Composable fun AccountFlagList</ID>
-    <ID>LongMethod:ManageAccountFlags.kt:@OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class) @Composable fun ManageFlagsScreen</ID>
-    <ID>LongMethod:ManageAccountTypes.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable private fun AddEditAccountTypeDialog</ID>
-    <ID>LongMethod:ManageAccountTypes.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable private fun ManageAccountTypesScreen</ID>
-    <ID>LongMethod:ManageBudgets.kt:@Composable fun BudgetItem</ID>
     <ID>LongMethod:ManageBudgets.kt:ManageBudgets$@OptIn(ExperimentalMaterial3Api::class) public override fun onCreate</ID>
     <ID>LongMethod:ManageCategories.kt:ManageCategories$override fun onCreate</ID>
     <ID>LongMethod:ManageCategories.kt:ManageCategories$private fun observeDeleteResult</ID>
-    <ID>LongMethod:ManageCurrencies.kt:@OptIn(ExperimentalFoundationApi::class) @Composable fun CurrencyListView</ID>
     <ID>LongMethod:ManageCurrencies.kt:ManageCurrencies$@OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3Api::class) override fun onCreate</ID>
-    <ID>LongMethod:MergePartiesDialogFragment.kt:MergePartiesDialogFragment$@OptIn(ExperimentalMaterial3Api::class) @Composable override fun ColumnScope.MainContent</ID>
     <ID>LongMethod:MoreDbUtils.kt:fun parseCategoriesFromXml: List&lt;CategoryTreeItem&gt;</ID>
     <ID>LongMethod:MoreDbUtils.kt:private fun setupCategoriesInternal: Pair&lt;Int, Int&gt;</ID>
-    <ID>LongMethod:MyExpensesV2.kt:MyExpensesV2$@Composable fun PortfolioPage</ID>
     <ID>LongMethod:MyExpensesV2.kt:MyExpensesV2$override fun onCreate</ID>
     <ID>LongMethod:MyExpensesV2ViewModel.kt:MyExpensesV2ViewModel$private fun saveAssetTransfer</ID>
     <ID>LongMethod:MyExpensesV2ViewModel.kt:MyExpensesV2ViewModel$private fun saveTradeInternal</ID>
-    <ID>LongMethod:NewProgressDialogFragment.kt:NewProgressDialogFragment$@Composable override fun ColumnScope.MainContent</ID>
-    <ID>LongMethod:OnboardingUiFragment.kt:OnboardingUiFragment$override fun configureView</ID>
+    <ID>LongMethod:OnboardingActivity.kt:OnboardingActivity$override fun onCreate</ID>
     <ID>LongMethod:PartiesList.kt:PartiesList.PayeeAdapter$override fun onItemClick</ID>
     <ID>LongMethod:PartyListViewModel.kt:PartyListViewModel$fun mergeParties</ID>
     <ID>LongMethod:PdfPrinter.kt:PdfPrinter$@Throws(DocumentException::class, IOException::class) private fun addTransactionList</ID>
@@ -328,20 +288,16 @@
     <ID>LongMethod:PlanNotificationClickHandler.kt:PlanNotificationClickHandler$@Deprecated("Deprecated in Java") override fun onHandleIntent</ID>
     <ID>LongMethod:PlannerFragment.kt:PlannerFragment.PlanInstanceViewHolder$fun bind</ID>
     <ID>LongMethod:PlannerUtils.kt:PlannerUtils$@RequiresPermission(Manifest.permission.READ_CALENDAR, conditional = true) fun onPlannerCalendarIdChanged</ID>
-    <ID>LongMethod:PortfolioSetupDialog.kt:@Composable fun PortfolioSetupDialog</ID>
     <ID>LongMethod:PreferenceActivity.kt:PreferenceActivity$override fun dispatchCommand</ID>
     <ID>LongMethod:PreferenceActivity.kt:PreferenceActivity$override fun onSharedPreferenceChanged</ID>
     <ID>LongMethod:PreferenceDataFragment.kt:PreferenceDataFragment$override fun onCreatePreferences</ID>
     <ID>LongMethod:PreferenceUiFragment.kt:PreferenceUiFragment$override fun onCreatePreferences</ID>
     <ID>LongMethod:PreferencesOcrFragment.kt:PreferencesOcrFragment$override fun onCreatePreferences</ID>
     <ID>LongMethod:PriceCalculationViewModel.kt:PriceCalculationViewModel$suspend fun reCalculatePrices</ID>
-    <ID>LongMethod:PriceHistory.kt:@Composable fun PriceListScreen</ID>
     <ID>LongMethod:PriceHistory.kt:PriceHistory$@OptIn(ExperimentalMaterial3Api::class) override fun onCreate</ID>
     <ID>LongMethod:PriceHistoryViewModel.kt:PriceHistoryViewModel$fun importPricesFromUri</ID>
-    <ID>LongMethod:PrintLayoutConfiguration.kt:PrintLayoutConfiguration$@Composable fun DraggableTableRow</ID>
     <ID>LongMethod:QifParserTest.kt:QifParserTest$@Test fun should_parse_transfer_splits</ID>
     <ID>LongMethod:QifUtils.kt:QifUtils$private fun reduceTransfers: List&lt;ImportTransaction&gt;</ID>
-    <ID>LongMethod:RemapDialogFragment.kt:RemapDialogFragment$@Composable override fun ColumnScope.MainContent</ID>
     <ID>LongMethod:RepositoryBudget.kt:suspend fun Repository.importBudget: Long</ID>
     <ID>LongMethod:RepositoryBudget.kt:suspend fun Repository.loadBudgetProgress</ID>
     <ID>LongMethod:RepositoryTransaction.kt:@VisibleForTesting @JvmName("createSplitTransactionWithTransfers") fun Repository.createSplitTransaction: RepositoryTransaction</ID>
@@ -353,9 +309,6 @@
     <ID>LongMethod:RestoreViewModel.kt:RestoreViewModel$fun startRestore</ID>
     <ID>LongMethod:RestoreViewModel.kt:RestoreViewModel$private fun restorePlanner: Int</ID>
     <ID>LongMethod:RoadmapVoteActivity.kt:RoadmapVoteActivity$override fun dispatchCommand: Boolean</ID>
-    <ID>LongMethod:Scrollbar.kt:@Composable fun Scrollbar</ID>
-    <ID>LongMethod:SetupSyncDialogFragment.kt:@Composable private fun Account</ID>
-    <ID>LongMethod:SetupSyncDialogFragment.kt:SetupSyncDialogFragment$@Composable override fun BuildContent</ID>
     <ID>LongMethod:SplitCalculationBugsTest.kt:SplitCalculationBugsTest$@Before fun setup</ID>
     <ID>LongMethod:SplitCalculationBugsTest.kt:SplitCalculationBugsTest$@Test fun testGlobalDynamicOverrideWithStaticAccount</ID>
     <ID>LongMethod:SplitCalculationBugsTest.kt:SplitCalculationBugsTest$@Test fun testGlobalStaticOverrideWithDynamicAccount</ID>
@@ -368,33 +321,16 @@
     <ID>LongMethod:TemplateWidgetService.kt:TemplateRemoteViewsFactory$override fun RemoteViews.populate</ID>
     <ID>LongMethod:TemplatesList.kt:TemplatesList$override fun onLoadFinished</ID>
     <ID>LongMethod:TemplatesList.kt:TemplatesList.MyAdapter$@SuppressLint("SetTextI18n") override fun bindView</ID>
-    <ID>LongMethod:TooltipAction.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun TooltipIconMenu</ID>
-    <ID>LongMethod:TradeList.kt:@Composable fun TradeRow</ID>
-    <ID>LongMethod:TradeScreen.kt:@Composable fun AssetSelector</ID>
-    <ID>LongMethod:TradeScreen.kt:@Composable fun FundingSourceSelector</ID>
-    <ID>LongMethod:TradeScreen.kt:@Composable fun TradeScreen</ID>
     <ID>LongMethod:Transaction2.kt:Transaction2.Companion$fun fromCursor: Transaction2</ID>
     <ID>LongMethod:TransactionDelegate.kt:TransactionDelegate$open fun bind</ID>
     <ID>LongMethod:TransactionDelegate.kt:TransactionDelegate$open fun syncStateAndValidate: TransactionEditData?</ID>
     <ID>LongMethod:TransactionDelegate.kt:TransactionDelegate$override fun onItemSelected</ID>
-    <ID>LongMethod:TransactionDetailFragment.kt:TransactionDetailFragment$@Composable fun CondensedRenderer</ID>
-    <ID>LongMethod:TransactionDetailFragment.kt:TransactionDetailFragment$@Composable override fun ColumnScope.MainContent</ID>
-    <ID>LongMethod:TransactionDetailFragment.kt:TransactionDetailFragment$@OptIn(ExperimentalLayoutApi::class) @Composable fun ExpandedRenderer</ID>
-    <ID>LongMethod:TransactionList.kt:@Composable fun HeaderRenderer</ID>
-    <ID>LongMethod:TransactionList.kt:@Composable fun TransactionList</ID>
     <ID>LongMethod:TransactionList.kt:private fun transactionMenu</ID>
     <ID>LongMethod:TransactionPagingSource.kt:TransactionPagingSource$@SuppressLint("InlinedApi") override suspend fun load: LoadResult&lt;Int, Transaction2&gt;</ID>
-    <ID>LongMethod:TransactionRenderer.kt:ItemRenderer$@Composable fun TextWithInlineContent</ID>
-    <ID>LongMethod:TransactionRenderer.kt:ItemRenderer$@Composable fun Transaction2.buildSecondaryInfo: Pair&lt;AnnotatedString, List&lt;String&gt;&gt;</ID>
-    <ID>LongMethod:TransactionRenderer.kt:ItemRenderer$@Composable protected fun Transaction2.CategoryIcon</ID>
-    <ID>LongMethod:TransactionScreen.kt:@Composable fun TransactionScreen</ID>
-    <ID>LongMethod:TransactionScreen.kt:@Composable private fun BalanceHeader</ID>
     <ID>LongMethod:TransactionTest.kt:BaseTransactionTest$@Test fun testUpdateSplitAddTransferPart</ID>
     <ID>LongMethod:TransactionTest.kt:BaseTransactionTest$@Test fun testUpdateSplitRemoveTransferPart</ID>
     <ID>LongMethod:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$fun upgrade</ID>
-    <ID>LongMethod:VersionDialogFragment.kt:VersionDialogFragment$@Composable override fun BuildContent</ID>
     <ID>LongMethod:VersionInfo.kt:VersionInfo$fun getChanges: Array&lt;String&gt;?</ID>
-    <ID>LongMethod:YearStartDialogFragmentCompat.kt:@Composable private fun YearStartPickerContent</ID>
     <ID>LoopWithTooManyJumpStatements:ImportTradesDialog.kt:while</ID>
     <ID>LoopWithTooManyJumpStatements:LazyFontSelector.kt:LazyFontSelector$for</ID>
     <ID>LoopWithTooManyJumpStatements:QifParser.kt:QifParser$do</ID>
@@ -524,7 +460,6 @@
     <ID>MagicNumber:MyApplication.kt:MyApplication$1000000</ID>
     <ID>MagicNumber:NetworkUtils.kt:3</ID>
     <ID>MagicNumber:OnboardingActivity.kt:OnboardingActivity$4</ID>
-    <ID>MagicNumber:OnboardingUiFragment.kt:OnboardingUiFragment$4.6f</ID>
     <ID>MagicNumber:OrphanedTransactionDialog.kt:OrphanedTransactionDialog$1000</ID>
     <ID>MagicNumber:Package.kt:AddOnPackage$590</ID>
     <ID>MagicNumber:Package.kt:Package.Contrib$1540</ID>
@@ -652,6 +587,7 @@
     <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$868</ID>
     <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$880</ID>
     <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$888</ID>
+    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$900</ID>
     <ID>MagicNumber:VersionInfo.kt:VersionInfo$740</ID>
     <ID>MagicNumber:tidBits.kt:0.5f</ID>
     <ID>MagicNumber:tidBits.kt:1.8f</ID>
@@ -677,7 +613,6 @@
     <ID>MaxLineLength:AccountWidgetConfigurationFragment.kt:AccountWidgetConfigurationFragment$(list.map { it.label } + getString(R.string.budget_filter_all_accounts)).toTypedArray()</ID>
     <ID>MaxLineLength:AmountInput.kt:AmountInput$throw IllegalArgumentException("alternateLayout cannot be used together with typeSwitch and currencySelection")</ID>
     <ID>MaxLineLength:AmountInputHostDialog.kt:AmountInputHostDialog$Toast.makeText(context, "CALCULATOR_REQUEST launched with incorrect EXTRA_KEY_INPUT_ID", Toast.LENGTH_LONG).show()</ID>
-    <ID>MaxLineLength:AppComponent.kt:AppComponent$modules = [AppModule::class, UiModule::class, NetworkModule::class, LicenceModule::class, DataModule::class, CoroutineModule::class, ViewModelModule::class, FeatureModule::class, CrashHandlerModule::class, SyncModule::class, ConfigurationModule::class]</ID>
     <ID>MaxLineLength:Archive.kt: | WHERE </ID>
     <ID>MaxLineLength:Archive.kt:"UPDATE $TABLE_TRANSACTIONS SET $KEY_PARENTID = null, $KEY_STATUS = $STATUS_NONE WHERE $KEY_PARENTID = $rowIdSubSelect "</ID>
     <ID>MaxLineLength:Archive.kt://If we archive a cash account, where we find multiple states (which can happen when user updates account type),</ID>
@@ -889,10 +824,6 @@
     <ID>MaxLineLength:MyExpensesViewModel.kt:MyExpensesViewModel$*</ID>
     <ID>MaxLineLength:NetworkModule.kt:NetworkModule.Companion$fun</ID>
     <ID>MaxLineLength:NewDialogUtils.kt:headerToString = { context.getString(if(it) R.string.balance_sheet_section_assets else R.string.balance_sheet_section_liabilities) }</ID>
-    <ID>MaxLineLength:OnBoardingPrivacyFragment.kt:OnBoardingPrivacyFragment$hostActivity.requestNotificationPermission(PermissionHelper.PERMISSIONS_REQUEST_NOTIFICATIONS_AUTO_BACKUP)</ID>
-    <ID>MaxLineLength:OnboardingDataFragment.kt:OnboardingDataFragment$if</ID>
-    <ID>MaxLineLength:OnboardingUiFragment.kt:OnboardingUiFragment$(Utils.ensureDateFormatWithShortYear(context) as SimpleDateFormat).asDateTimeFormatter</ID>
-    <ID>MaxLineLength:OnboardingUiFragment.kt:OnboardingUiFragment$(if (isChecked) ProtectedFragmentActivity.ThemeType.light else ProtectedFragmentActivity.ThemeType.dark).name</ID>
     <ID>MaxLineLength:PartiesList.kt:PartiesList.ViewHolder$setImageResource(if (viewModel.expandedItem == party.id) R.drawable.ic_expand_less else R.drawable.ic_expand_more)</ID>
     <ID>MaxLineLength:Party.kt:Party$get() = id != NULL_ITEM_ID &amp;&amp; !mappedTransactions &amp;&amp; !mappedTemplates &amp;&amp; !mappedDebts &amp;&amp; duplicates.all { it.isUnused }</ID>
     <ID>MaxLineLength:PartyListViewModel.kt:PartyListViewModel$)</ID>
@@ -909,7 +840,6 @@
     <ID>MaxLineLength:PlanInstance.kt:PlanInstance$constructor</ID>
     <ID>MaxLineLength:PlanInstance.kt:PlanInstanceUpdate</ID>
     <ID>MaxLineLength:PlanMonthFragment.kt:PlanMonthFragment.CaldroidCustomAdapter$if (brightColor) com.caldroid.R.color.cell_text_color else com.caldroid.R.color.cell_text_color_dark</ID>
-    <ID>MaxLineLength:PreferenceActivity.kt:PreferenceActivity$getString(R.string.pref_home_currency_title) + ": " + currencyContext[currencyCode].description</ID>
     <ID>MaxLineLength:PreferenceDataFragment.kt:PreferenceDataFragment$getString(R.string.pref_home_currency_title) + ": " + viewModel.currencyContext[newHomeCurrency].description</ID>
     <ID>MaxLineLength:PreferenceDataFragment.kt:PreferenceDataFragment$preferenceActivity.showSnackBar(getString(R.string.exchange_rate_not_supported, currency, homeCurrency))</ID>
     <ID>MaxLineLength:PreferenceDataFragment.kt:PreferenceDataFragment$title = if (base.code == homeCurrency) commodity.description else "${commodity.description} (${base.code})"</ID>
@@ -993,15 +923,10 @@
     <ID>MaxLineLength:TransactionPagingSource.kt:TransactionPagingSource$if</ID>
     <ID>MaxLineLength:TransactionRenderer.kt:ItemRenderer$is ResolvedExtraInfo.Trade -&gt; context.getString(resolvedExtraInfo.trade.type.label) + " " + resolvedExtraInfo.trade.assetSymbol</ID>
     <ID>MaxLineLength:TransferTest.kt:TransferTest$TransactionProvider.TRANSACTIONS_URI.buildUpon().appendPath(TransactionProvider.URI_SEGMENT_UNLINK_TRANSFER)</ID>
-    <ID>MaxLineLength:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$"$KEY_CURRENCY = (SELECT $KEY_CODE FROM $TABLE_CURRENCIES WHERE -$KEY_ROWID = ?) AND $KEY_GROUPING = ?"</ID>
+    <ID>MaxLineLength:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$"Expected one budget for ${entry.key} to be updated, but updateCount is $updateCount"</ID>
+    <ID>MaxLineLength:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$/* if (fromVersion &lt; 354 &amp;&amp; GenericAccountService.getAccounts(getApplication()) .isNotEmpty() ) { upgradeInfoList.add(getString(R.string.upgrade_information_cloud_sync_storage_format)) }*/</ID>
     <ID>MaxLineLength:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$/* upgradeInfoList.add( getString( R.string.upgrade_info_557, getString(R.string.pref_category_title_ui), "${getString(R.string.help_MyExpenses_title)} -&gt; ${localizedContext.compactItemRendererTitle()}" ) )*/</ID>
-    <ID>MaxLineLength:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$//now unset means do Aggregate, on Distribution Screen true means show income, false means show Expenses</ID>
-    <ID>MaxLineLength:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$CrashHandler.report(Exception("Bug 987: $corruptedCount corrupted transactions detected"))</ID>
-    <ID>MaxLineLength:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$CrashHandler.report(IllegalStateException("Expected one budget for ${entry.key} to be updated, but updateCount is $updateCount"))</ID>
-    <ID>MaxLineLength:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$UpgradeError("upgrade from $fromVersion to $toVersion failed (${e.safeMessage}). Please contact ${getString(R.string.support_email)} .")</ID>
-    <ID>MaxLineLength:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$if</ID>
-    <ID>MaxLineLength:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$migrateFilterHelper(cursor, BudgetViewModel::prefNameForCriteriaLegacy, BudgetViewModel::prefNameForCriteria)</ID>
-    <ID>MaxLineLength:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$migrateFilterHelper(cursor,MyExpensesViewModel::prefNameForCriteriaLegacy, MyExpensesViewModel::prefNameForCriteria)</ID>
+    <ID>MaxLineLength:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$// now unset means do Aggregate, on Distribution Screen true means show income, false means show Expenses</ID>
     <ID>MaxLineLength:VersionDialogFragment.kt:VersionDialogFragment$colors = CardDefaults.cardColors(containerColor = colorResource(id = R.color.cardBackground))</ID>
     <ID>MaxLineLength:VersionDialogFragment.kt:VersionDialogFragment$showMoreInfo("https://github.com/mtotschnig/MyExpenses/issues/$ticketNumber")</ID>
     <ID>MaxLineLength:VersionInfo.kt:VersionInfo$"${t(R.string.menu_print)}: ${t(R.string.configuration)} (${t(R.string.paper_format)}, ${t(R.string.header_footer)})"</ID>
@@ -1282,12 +1207,6 @@
     <ID>NewLineAtEndOfFile:NewProgressDialogFragment.kt:org.totschnig.myexpenses.dialog.progress.NewProgressDialogFragment.kt</ID>
     <ID>NewLineAtEndOfFile:NonScrollListView.kt:org.totschnig.myexpenses.ui.NonScrollListView.kt</ID>
     <ID>NewLineAtEndOfFile:NotifyingBaseWorker.kt:org.totschnig.myexpenses.service.NotifyingBaseWorker.kt</ID>
-    <ID>NewLineAtEndOfFile:OnBoardingDataViewModel.kt:org.totschnig.myexpenses.viewmodel.OnBoardingDataViewModel.kt</ID>
-    <ID>NewLineAtEndOfFile:OnBoardingPrivacyFragment.kt:org.totschnig.myexpenses.fragment.OnBoardingPrivacyFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:OnBoardingUiViewModel.kt:org.totschnig.myexpenses.viewmodel.OnBoardingUiViewModel.kt</ID>
-    <ID>NewLineAtEndOfFile:OnboardingDataFragment.kt:org.totschnig.myexpenses.fragment.OnboardingDataFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:OnboardingFragment.kt:org.totschnig.myexpenses.fragment.OnboardingFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:OnboardingUiFragment.kt:org.totschnig.myexpenses.fragment.OnboardingUiFragment.kt</ID>
     <ID>NewLineAtEndOfFile:OpenExchangeRates.kt:org.totschnig.myexpenses.retrofit.OpenExchangeRates.kt</ID>
     <ID>NewLineAtEndOfFile:Operation.kt:org.totschnig.myexpenses.provider.filter.Operation.kt</ID>
     <ID>NewLineAtEndOfFile:OperationTest.kt:org.totschnig.myexpenses.provider.filter.OperationTest.kt</ID>
@@ -1316,7 +1235,6 @@
     <ID>NewLineAtEndOfFile:PopupMenuPreference.kt:org.totschnig.myexpenses.preference.PopupMenuPreference.kt</ID>
     <ID>NewLineAtEndOfFile:PreDefinedPaymentMethod.kt:org.totschnig.myexpenses.model.PreDefinedPaymentMethod.kt</ID>
     <ID>NewLineAtEndOfFile:PrefHandlerImpl.kt:org.totschnig.myexpenses.preference.PrefHandlerImpl.kt</ID>
-    <ID>NewLineAtEndOfFile:PreferenceActivity.kt:org.totschnig.myexpenses.activity.PreferenceActivity.kt</ID>
     <ID>NewLineAtEndOfFile:PreferenceDataFragment.kt:org.totschnig.myexpenses.fragment.preferences.PreferenceDataFragment.kt</ID>
     <ID>NewLineAtEndOfFile:PreferenceDataStore.kt:org.totschnig.myexpenses.preference.PreferenceDataStore.kt</ID>
     <ID>NewLineAtEndOfFile:PreferencesAdvancedFragment.kt:org.totschnig.myexpenses.fragment.preferences.PreferencesAdvancedFragment.kt</ID>
@@ -1376,7 +1294,6 @@
     <ID>NewLineAtEndOfFile:RoadmapVoteActivity.kt:org.totschnig.myexpenses.activity.RoadmapVoteActivity.kt</ID>
     <ID>NewLineAtEndOfFile:SafSetup.kt:org.totschnig.myexpenses.activity.SafSetup.kt</ID>
     <ID>NewLineAtEndOfFile:SafePreference.kt:org.totschnig.myexpenses.preference.SafePreference.kt</ID>
-    <ID>NewLineAtEndOfFile:SecurePreferenceDataStore.kt:org.totschnig.myexpenses.preference.SecurePreferenceDataStore.kt</ID>
     <ID>NewLineAtEndOfFile:SelectCategoryBaseDialogFragment.kt:org.totschnig.myexpenses.dialog.SelectCategoryBaseDialogFragment.kt</ID>
     <ID>NewLineAtEndOfFile:SelectCategoryMoveTargetDialogFragment.kt:org.totschnig.myexpenses.dialog.SelectCategoryMoveTargetDialogFragment.kt</ID>
     <ID>NewLineAtEndOfFile:SelectCrStatusDialogFragment.kt:org.totschnig.myexpenses.dialog.select.SelectCrStatusDialogFragment.kt</ID>
@@ -1402,8 +1319,6 @@
     <ID>NewLineAtEndOfFile:ShareUtilsTest.kt:org.totschnig.myexpenses.util.ShareUtilsTest.kt</ID>
     <ID>NewLineAtEndOfFile:ShortcutHelper.kt:org.totschnig.myexpenses.util.ShortcutHelper.kt</ID>
     <ID>NewLineAtEndOfFile:SimpleCriterion.kt:org.totschnig.myexpenses.provider.filter.SimpleCriterion.kt</ID>
-    <ID>NewLineAtEndOfFile:SimplePasswordDialogFragmentCompat.kt:org.totschnig.myexpenses.preference.SimplePasswordDialogFragmentCompat.kt</ID>
-    <ID>NewLineAtEndOfFile:SimplePasswordPreference.kt:org.totschnig.myexpenses.preference.SimplePasswordPreference.kt</ID>
     <ID>NewLineAtEndOfFile:SimpleValuePreference.kt:org.totschnig.myexpenses.preference.SimpleValuePreference.kt</ID>
     <ID>NewLineAtEndOfFile:SnackbarAction.kt:org.totschnig.myexpenses.ui.SnackbarAction.kt</ID>
     <ID>NewLineAtEndOfFile:Sort.kt:org.totschnig.myexpenses.model.sort.Sort.kt</ID>
@@ -1474,7 +1389,6 @@
     <ID>NewLineAtEndOfFile:UiText.kt:org.totschnig.myexpenses.compose.UiText.kt</ID>
     <ID>NewLineAtEndOfFile:UiUtilsDateModeTest.kt:org.totschnig.myexpenses.util.UiUtilsDateModeTest.kt</ID>
     <ID>NewLineAtEndOfFile:UnsplitTest.kt:org.totschnig.myexpenses.provider.UnsplitTest.kt</ID>
-    <ID>NewLineAtEndOfFile:UpgradeHandlerViewModel.kt:org.totschnig.myexpenses.viewmodel.UpgradeHandlerViewModel.kt</ID>
     <ID>NewLineAtEndOfFile:UriExt.kt:org.totschnig.myexpenses.provider.UriExt.kt</ID>
     <ID>NewLineAtEndOfFile:VersionDialogFragment.kt:org.totschnig.myexpenses.dialog.VersionDialogFragment.kt</ID>
     <ID>NewLineAtEndOfFile:VersionInfoTest.kt:org.totschnig.myexpenses.util.VersionInfoTest.kt</ID>
@@ -1492,7 +1406,6 @@
     <ID>NewLineAtEndOfFile:menus.kt:org.totschnig.myexpenses.compose.transactions.menus.kt</ID>
     <ID>NewLineAtEndOfFile:modifiers.kt:org.totschnig.myexpenses.compose.modifiers.kt</ID>
     <ID>NewLineAtEndOfFile:naturalSort.kt:org.totschnig.myexpenses.viewmodel.naturalSort.kt</ID>
-    <ID>NewLineAtEndOfFile:testTags.kt:org.totschnig.myexpenses.compose.testTags.kt</ID>
     <ID>NewLineAtEndOfFile:tidBits.kt:org.totschnig.myexpenses.compose.tidBits.kt</ID>
     <ID>NewLineAtEndOfFile:uuid.kt:org.totschnig.myexpenses.model.uuid.kt</ID>
     <ID>ReturnCount:AbstractSyncSetup.kt:AbstractSyncSetup$override fun onResult: Boolean</ID>
@@ -1713,7 +1626,7 @@
     <ID>TooManyFunctions:MyExpensesV2.kt:MyExpensesV2 : BaseMyExpensesOnConfirmListener</ID>
     <ID>TooManyFunctions:MyExpensesV2ViewModel.kt:MyExpensesV2ViewModel : MyExpensesViewModel</ID>
     <ID>TooManyFunctions:MyExpensesViewModel.kt:MyExpensesViewModel : PrintViewModel</ID>
-    <ID>TooManyFunctions:OnboardingDataFragment.kt:OnboardingDataFragment : OnboardingFragmentOnItemSelectedListenerOnDialogResultListener</ID>
+    <ID>TooManyFunctions:OnboardingViewModel.kt:OnboardingViewModel : ContentResolvingAndroidViewModel</ID>
     <ID>TooManyFunctions:PartiesList.kt:PartiesList : FragmentOnDialogResultListener</ID>
     <ID>TooManyFunctions:PartiesList.kt:PartiesList$PayeeAdapter : ListAdapterItemCallback</ID>
     <ID>TooManyFunctions:PrefHandler.kt:PrefHandler</ID>

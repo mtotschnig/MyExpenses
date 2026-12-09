@@ -23,8 +23,8 @@ import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import org.totschnig.myexpenses.util.tracking.Tracker
 
 data class OnboardingUiState(
-    val activeChapter: Int = 1,
-    val maxChapterReached: Int = 1,
+    val activeChapter: Int = CHAPTER_HOW_IT_WORKS,
+    val maxChapterReached: Int = CHAPTER_HOW_IT_WORKS,
     val showRestoreBottomSheet: Boolean = false,
     val sqlEncrypt: Boolean = false,
     val trackingEnabled: Boolean = true,
@@ -33,7 +33,14 @@ data class OnboardingUiState(
     val selectedCurrencyCode: String = "EUR",
     val selectedAccountType: AccountType = AccountType.CASH,
     val accountColor: Int = Account.DEFAULT_COLOR
-)
+) {
+    companion object {
+        const val CHAPTER_NONE = 0
+        const val CHAPTER_HOW_IT_WORKS = 1
+        const val CHAPTER_SECURITY_PRIVACY = 2
+        const val CHAPTER_INITIAL_SETUP = 3
+    }
+}
 
 class OnboardingViewModel(application: Application) :
     ContentResolvingAndroidViewModel(application) {

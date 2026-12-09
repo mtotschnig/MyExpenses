@@ -1,5 +1,6 @@
 package org.totschnig.myexpenses.compose.onboarding
 
+import android.content.Context
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.Image
@@ -34,6 +35,7 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SheetState
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -55,6 +57,11 @@ import androidx.compose.ui.unit.dp
 import com.google.accompanist.drawablepainter.rememberDrawablePainter
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.model.AccountType
+import org.totschnig.myexpenses.viewmodel.OnboardingUiState
+import org.totschnig.myexpenses.viewmodel.OnboardingUiState.Companion.CHAPTER_HOW_IT_WORKS
+import org.totschnig.myexpenses.viewmodel.OnboardingUiState.Companion.CHAPTER_INITIAL_SETUP
+import org.totschnig.myexpenses.viewmodel.OnboardingUiState.Companion.CHAPTER_NONE
+import org.totschnig.myexpenses.viewmodel.OnboardingUiState.Companion.CHAPTER_SECURITY_PRIVACY
 import org.totschnig.myexpenses.viewmodel.OnboardingViewModel
 import org.totschnig.myexpenses.viewmodel.data.Currency
 
@@ -90,43 +97,16 @@ fun OnboardingScreen(
     Scaffold(
         modifier = modifier.fillMaxSize(),
         bottomBar = {
-            Surface(
-                tonalElevation = 2.dp,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 8.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    IconButton(
-                        onClick = {
-                            viewModel.applyPrivacySettings()
-                            viewModel.setShowRestoreBottomSheet(true)
-                        }
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.CloudDownload,
-                            contentDescription = stringResource(R.string.onboarding_btn_restore),
-                            tint = MaterialTheme.colorScheme.primary
-                        )
-                    }
-
-                    Button(
-                        enabled = uiState.maxChapterReached >= 3,
-                        onClick = {
-                            viewModel.saveAccountAndComplete()
-                        }
-                    ) {
-                        Text(
-                            text = stringResource(R.string.onboarding_get_started),
-                            style = MaterialTheme.typography.titleMedium
-                        )
-                    }
+            OnboardingBottomBar(
+                maxChapterReached = uiState.maxChapterReached,
+                onRestoreClick = {
+                    viewModel.applyPrivacySettings()
+                    viewModel.setShowRestoreBottomSheet(true)
+                },
+                onGetStartedClick = {
+                    viewModel.saveAccountAndComplete()
                 }
-            }
+            )
         }
     ) { innerPadding ->
         Column(
@@ -138,357 +118,452 @@ fun OnboardingScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            // App Header
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Image(
-                    painter = rememberDrawablePainter(
-                        remember(context) {
-                            AppCompatResources.getDrawable(context, R.mipmap.ic_myexpenses)
-                        }
-                    ),
-                    contentDescription = stringResource(id = R.string.app_name),
-                    modifier = Modifier
-                        .size(64.dp)
-                        .clip(CircleShape)
-                )
+            OnboardingHeader(context = context)
 
-                Spacer(modifier = Modifier.height(8.dp))
+            HowItWorksCard(
+                uiState = uiState,
+                onNavigateToChapter = viewModel::navigateToChapter
+            )
 
-                Text(
-                    text = stringResource(
-                        R.string.onboarding_welcome_title,
-                        stringResource(R.string.app_name)
-                    ),
-                    style = MaterialTheme.typography.headlineMedium,
-                    fontWeight = FontWeight.Bold,
-                    textAlign = TextAlign.Center
-                )
+            SecurityPrivacyCard(
+                uiState = uiState,
+                viewModel = viewModel,
+                onLearnMoreEncrypt = onLearnMoreEncrypt
+            )
 
-                Text(
-                    text = stringResource(R.string.onboarding_welcome_subtitle),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center
-                )
-            }
-
-            // ==========================================
-            // STEP 1: How it works
-            // ==========================================
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(
-                    containerColor = if (uiState.activeChapter == 1) {
-                        MaterialTheme.colorScheme.surfaceContainerHigh
-                    } else {
-                        MaterialTheme.colorScheme.surfaceContainerLow
-                    }
-                )
-            ) {
-                Column {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable(enabled = uiState.maxChapterReached >= 1) {
-                                viewModel.navigateToChapter(
-                                    if (uiState.activeChapter ==
-                                        1
-                                    ) {
-                                        2
-                                    } else {
-                                        1
-                                    }
-                                )
-                            }
-                            .padding(16.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = "1. How it works",
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.SemiBold,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-
-                        Icon(
-                            imageVector = if (uiState.activeChapter == 1) {
-                                Icons.Default.ExpandLess
-                            } else {
-                                Icons.Default.ExpandMore
-                            },
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-
-                    AnimatedVisibility(
-                        modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
-                        visible = uiState.activeChapter == 1
-                    ) {
-                        PrivacyPrinciplesStep(
-                            onNextClick = { viewModel.navigateToChapter(2) }
-                        )
-                    }
-                }
-            }
-
-            // ==========================================
-            // STEP 2: Security & Privacy
-            // ==========================================
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(
-                    containerColor = if (uiState.activeChapter == 2) {
-                        MaterialTheme.colorScheme.surfaceContainerHigh
-                    } else {
-                        MaterialTheme.colorScheme.surfaceContainerLow
-                    }
-                )
-            ) {
-                Column {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable(enabled = uiState.maxChapterReached >= 2) {
-                                viewModel.navigateToChapter(
-                                    if (uiState.activeChapter ==
-                                        2
-                                    ) {
-                                        3
-                                    } else {
-                                        2
-                                    }
-                                )
-                            }
-                            .padding(16.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = "2. Security & Privacy",
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.SemiBold,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-
-                        if (uiState.maxChapterReached >= 2) {
-                            Icon(
-                                imageVector = if (uiState.activeChapter == 2) {
-                                    Icons.Default.ExpandLess
-                                } else {
-                                    Icons.Default.ExpandMore
-                                },
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    }
-
-                    AnimatedVisibility(
-                        modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
-                        visible = uiState.activeChapter == 2
-                    ) {
-                        SafeguardsStep(
-                            sqlEncrypt = uiState.sqlEncrypt,
-                            onSqlEncryptChanged = { viewModel.setSqlEncrypt(it) },
-                            trackingEnabled = uiState.trackingEnabled,
-                            onTrackingChanged = { viewModel.setTrackingEnabled(it) },
-                            crashReportsEnabled = uiState.crashReportsEnabled,
-                            onCrashReportsChanged = { viewModel.setCrashReportsEnabled(it) },
-                            autoBackupEnabled = uiState.autoBackupEnabled,
-                            onAutoBackupChanged = { viewModel.setAutoBackupEnabled(it) },
-                            backupPassphrase = viewModel.backupPassphraseState,
-                            onLearnMoreEncrypt = onLearnMoreEncrypt,
-                            onNextClick = {
-                                viewModel.applyPrivacySettings()
-                                viewModel.navigateToChapter(3)
-                            }
-                        )
-                    }
-                }
-            }
-
-            // ==========================================
-            // STEP 3: Initial Setup
-            // ==========================================
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(
-                    containerColor = if (uiState.activeChapter == 3) {
-                        MaterialTheme.colorScheme.surfaceContainerHigh
-                    } else {
-                        MaterialTheme.colorScheme.surfaceContainerLow
-                    }
-                )
-            ) {
-                Column {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable(enabled = uiState.maxChapterReached >= 3) {
-                                viewModel.navigateToChapter(
-                                    if (uiState.activeChapter ==
-                                        3
-                                    ) {
-                                        0
-                                    } else {
-                                        3
-                                    }
-                                )
-                            }
-                            .padding(16.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = "3. Initial Setup",
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.SemiBold,
-                            color = if (uiState.activeChapter == 3) {
-                                MaterialTheme.colorScheme.primary
-                            } else {
-                                MaterialTheme.colorScheme.onSurfaceVariant
-                            }
-                        )
-
-                        if (uiState.maxChapterReached >= 3) {
-                            Icon(
-                                imageVector = if (uiState.activeChapter == 3) {
-                                    Icons.Default.ExpandLess
-                                } else {
-                                    Icons.Default.ExpandMore
-                                },
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    }
-
-                    AnimatedVisibility(
-                        modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
-                        visible = uiState.activeChapter == 3
-                    ) {
-                        AccountSetupStep(
-                            labelState = viewModel.labelState,
-                            amountState = viewModel.amountState,
-                            selectedCurrencyCode = uiState.selectedCurrencyCode,
-                            onCurrencyCodeChange = { viewModel.setSelectedCurrencyCode(it) },
-                            currencies = currencies,
-                            selectedAccountType = uiState.selectedAccountType,
-                            onAccountTypeChange = { viewModel.setSelectedAccountType(it) },
-                            accountTypes = accountTypes,
-                            descriptionState = viewModel.descriptionState,
-                            accountColor = uiState.accountColor,
-                            onAccountColorChange = { viewModel.setAccountColor(it) }
-                        )
-                    }
-                }
-            }
+            InitialSetupCard(
+                uiState = uiState,
+                viewModel = viewModel,
+                currencies = currencies,
+                accountTypes = accountTypes
+            )
         }
     }
 
     if (uiState.showRestoreBottomSheet) {
-        ModalBottomSheet(
-            onDismissRequest = { viewModel.setShowRestoreBottomSheet(false) },
-            sheetState = sheetState
+        RestoreBottomSheet(
+            sheetState = sheetState,
+            syncAccounts = syncAccounts,
+            availableSyncBackends = availableSyncBackends,
+            isBankingAvailable = isBankingAvailable,
+            onDismiss = { viewModel.setShowRestoreBottomSheet(false) },
+            onRestoreLocalClick = {
+                viewModel.setShowRestoreBottomSheet(false)
+                viewModel.applyPrivacySettings()
+                onRestoreLocalClick()
+            },
+            onRestoreCloudClick = { accountName ->
+                viewModel.setShowRestoreBottomSheet(false)
+                viewModel.applyPrivacySettings()
+                onRestoreCloudClick(accountName)
+            },
+            onStartSyncBackendClick = { backendId ->
+                viewModel.setShowRestoreBottomSheet(false)
+                viewModel.applyPrivacySettings()
+                onStartSyncBackendClick(backendId)
+            },
+            onStartBankingClick = {
+                viewModel.setShowRestoreBottomSheet(false)
+                viewModel.applyPrivacySettings()
+                onStartBankingClick()
+            }
+        )
+    }
+}
+
+@Composable
+private fun OnboardingBottomBar(
+    maxChapterReached: Int,
+    onRestoreClick: () -> Unit,
+    onGetStartedClick: () -> Unit
+) {
+    Surface(
+        tonalElevation = 2.dp,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 8.dp)
+            IconButton(onClick = onRestoreClick) {
+                Icon(
+                    imageVector = Icons.Default.CloudDownload,
+                    contentDescription = stringResource(R.string.onboarding_btn_restore),
+                    tint = MaterialTheme.colorScheme.primary
+                )
+            }
+
+            Button(
+                enabled = maxChapterReached >= CHAPTER_INITIAL_SETUP,
+                onClick = onGetStartedClick
             ) {
                 Text(
-                    text = stringResource(R.string.onboarding_restore_dialog_title),
-                    style = MaterialTheme.typography.titleLarge,
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+                    text = stringResource(R.string.onboarding_get_started),
+                    style = MaterialTheme.typography.titleMedium
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun OnboardingHeader(context: Context) {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Image(
+            painter = rememberDrawablePainter(
+                remember(context) {
+                    AppCompatResources.getDrawable(context, R.mipmap.ic_myexpenses)
+                }
+            ),
+            contentDescription = stringResource(id = R.string.app_name),
+            modifier = Modifier
+                .size(64.dp)
+                .clip(CircleShape)
+        )
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        Text(
+            text = stringResource(
+                R.string.onboarding_welcome_title,
+                stringResource(R.string.app_name)
+            ),
+            style = MaterialTheme.typography.headlineMedium,
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.Center
+        )
+
+        Text(
+            text = stringResource(R.string.onboarding_welcome_subtitle),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center
+        )
+    }
+}
+
+@Composable
+private fun HowItWorksCard(
+    uiState: OnboardingUiState,
+    onNavigateToChapter: (Int) -> Unit
+) {
+    val isCurrentActive = uiState.activeChapter == CHAPTER_HOW_IT_WORKS
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(
+            containerColor = if (isCurrentActive) {
+                MaterialTheme.colorScheme.surfaceContainerHigh
+            } else {
+                MaterialTheme.colorScheme.surfaceContainerLow
+            }
+        )
+    ) {
+        Column {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable(enabled = uiState.maxChapterReached >= CHAPTER_HOW_IT_WORKS) {
+                        onNavigateToChapter(
+                            if (isCurrentActive) {
+                                CHAPTER_SECURITY_PRIVACY
+                            } else {
+                                CHAPTER_HOW_IT_WORKS
+                            }
+                        )
+                    }
+                    .padding(16.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "1. How it works",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.primary
                 )
 
-                ListItem(
-                    leadingContent = { Icon(Icons.Default.FolderZip, contentDescription = null) },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable {
-                            viewModel.setShowRestoreBottomSheet(false)
-                            viewModel.applyPrivacySettings()
-                            onRestoreLocalClick()
-                        }
-                ) {
-                    Text(stringResource(R.string.onboarding_restore_from_local))
-                }
+                Icon(
+                    imageVector = if (isCurrentActive) {
+                        Icons.Default.ExpandLess
+                    } else {
+                        Icons.Default.ExpandMore
+                    },
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
 
-                if (syncAccounts.isNotEmpty()) {
-                    HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
-                    syncAccounts.forEach { accountName ->
-                        ListItem(
-                            leadingContent = {
-                                Icon(
-                                    Icons.Default.CloudDownload,
-                                    contentDescription = null
-                                )
-                            },
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable {
-                                    viewModel.setShowRestoreBottomSheet(false)
-                                    viewModel.applyPrivacySettings()
-                                    onRestoreCloudClick(accountName)
-                                }
-                        ) { Text(accountName) }
+            AnimatedVisibility(
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
+                visible = isCurrentActive
+            ) {
+                PrivacyPrinciplesStep(
+                    onNextClick = { onNavigateToChapter(CHAPTER_SECURITY_PRIVACY) }
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun SecurityPrivacyCard(
+    uiState: OnboardingUiState,
+    viewModel: OnboardingViewModel,
+    onLearnMoreEncrypt: () -> Unit
+) {
+    val isCurrentActive = uiState.activeChapter == CHAPTER_SECURITY_PRIVACY
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(
+            containerColor = if (isCurrentActive) {
+                MaterialTheme.colorScheme.surfaceContainerHigh
+            } else {
+                MaterialTheme.colorScheme.surfaceContainerLow
+            }
+        )
+    ) {
+        Column {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable(enabled = uiState.maxChapterReached >= CHAPTER_SECURITY_PRIVACY) {
+                        viewModel.navigateToChapter(
+                            if (isCurrentActive) {
+                                CHAPTER_INITIAL_SETUP
+                            } else {
+                                CHAPTER_SECURITY_PRIVACY
+                            }
+                        )
                     }
-                }
+                    .padding(16.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "2. Security & Privacy",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.primary
+                )
 
-                if (availableSyncBackends.isNotEmpty()) {
-                    HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
-                    Text(
-                        text = stringResource(R.string.onboarding_restore_from_cloud),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
+                if (uiState.maxChapterReached >= CHAPTER_SECURITY_PRIVACY) {
+                    Icon(
+                        imageVector = if (isCurrentActive) {
+                            Icons.Default.ExpandLess
+                        } else {
+                            Icons.Default.ExpandMore
+                        },
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
                     )
-                    availableSyncBackends.forEach { (backendId, backendLabel) ->
-                        ListItem(
-                            leadingContent = {
-                                Icon(
-                                    Icons.Default.Cloud,
-                                    contentDescription = null
-                                )
-                            },
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable {
-                                    viewModel.setShowRestoreBottomSheet(false)
-                                    viewModel.applyPrivacySettings()
-                                    onStartSyncBackendClick(backendId)
-                                }
-                        ) { Text(backendLabel) }
-                    }
                 }
+            }
 
-                if (isBankingAvailable) {
-                    HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+            AnimatedVisibility(
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
+                visible = isCurrentActive
+            ) {
+                SafeguardsStep(
+                    sqlEncrypt = uiState.sqlEncrypt,
+                    onSqlEncryptChanged = { viewModel.setSqlEncrypt(it) },
+                    trackingEnabled = uiState.trackingEnabled,
+                    onTrackingChanged = { viewModel.setTrackingEnabled(it) },
+                    crashReportsEnabled = uiState.crashReportsEnabled,
+                    onCrashReportsChanged = { viewModel.setCrashReportsEnabled(it) },
+                    autoBackupEnabled = uiState.autoBackupEnabled,
+                    onAutoBackupChanged = { viewModel.setAutoBackupEnabled(it) },
+                    backupPassphrase = viewModel.backupPassphraseState,
+                    onLearnMoreEncrypt = onLearnMoreEncrypt,
+                    onNextClick = {
+                        viewModel.applyPrivacySettings()
+                        viewModel.navigateToChapter(CHAPTER_INITIAL_SETUP)
+                    }
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun InitialSetupCard(
+    uiState: OnboardingUiState,
+    viewModel: OnboardingViewModel,
+    currencies: List<Currency>,
+    accountTypes: List<AccountType>
+) {
+    val isCurrentActive = uiState.activeChapter == CHAPTER_INITIAL_SETUP
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(
+            containerColor = if (isCurrentActive) {
+                MaterialTheme.colorScheme.surfaceContainerHigh
+            } else {
+                MaterialTheme.colorScheme.surfaceContainerLow
+            }
+        )
+    ) {
+        Column {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable(enabled = uiState.maxChapterReached >= CHAPTER_INITIAL_SETUP) {
+                        viewModel.navigateToChapter(
+                            if (isCurrentActive) {
+                                CHAPTER_NONE
+                            } else {
+                                CHAPTER_INITIAL_SETUP
+                            }
+                        )
+                    }
+                    .padding(16.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "3. Initial Setup",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = if (isCurrentActive) {
+                        MaterialTheme.colorScheme.primary
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    }
+                )
+
+                if (uiState.maxChapterReached >= CHAPTER_INITIAL_SETUP) {
+                    Icon(
+                        imageVector = if (isCurrentActive) {
+                            Icons.Default.ExpandLess
+                        } else {
+                            Icons.Default.ExpandMore
+                        },
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+
+            AnimatedVisibility(
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
+                visible = isCurrentActive
+            ) {
+                AccountSetupStep(
+                    labelState = viewModel.labelState,
+                    amountState = viewModel.amountState,
+                    selectedCurrencyCode = uiState.selectedCurrencyCode,
+                    onCurrencyCodeChange = { viewModel.setSelectedCurrencyCode(it) },
+                    currencies = currencies,
+                    selectedAccountType = uiState.selectedAccountType,
+                    onAccountTypeChange = { viewModel.setSelectedAccountType(it) },
+                    accountTypes = accountTypes,
+                    descriptionState = viewModel.descriptionState,
+                    accountColor = uiState.accountColor,
+                    onAccountColorChange = { viewModel.setAccountColor(it) }
+                )
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun RestoreBottomSheet(
+    sheetState: SheetState,
+    syncAccounts: List<String>,
+    availableSyncBackends: List<Pair<Int, String>>,
+    isBankingAvailable: Boolean,
+    onDismiss: () -> Unit,
+    onRestoreLocalClick: () -> Unit,
+    onRestoreCloudClick: (String) -> Unit,
+    onStartSyncBackendClick: (Int) -> Unit,
+    onStartBankingClick: () -> Unit
+) {
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = sheetState
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 8.dp)
+        ) {
+            Text(
+                text = stringResource(R.string.onboarding_restore_dialog_title),
+                style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+            )
+
+            ListItem(
+                leadingContent = { Icon(Icons.Default.FolderZip, contentDescription = null) },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable(onClick = onRestoreLocalClick)
+            ) {
+                Text(stringResource(R.string.onboarding_restore_from_local))
+            }
+
+            if (syncAccounts.isNotEmpty()) {
+                HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+                syncAccounts.forEach { accountName ->
                     ListItem(
                         leadingContent = {
                             Icon(
-                                Icons.Default.AccountBalance,
+                                Icons.Default.CloudDownload,
                                 contentDescription = null
                             )
                         },
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clickable {
-                                viewModel.setShowRestoreBottomSheet(false)
-                                viewModel.applyPrivacySettings()
-                                onStartBankingClick()
-                            }
-                    ) { Text("Banking") }
+                            .clickable { onRestoreCloudClick(accountName) }
+                    ) { Text(accountName) }
                 }
-
-                Spacer(modifier = Modifier.height(24.dp))
             }
+
+            if (availableSyncBackends.isNotEmpty()) {
+                HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+                Text(
+                    text = stringResource(R.string.onboarding_restore_from_cloud),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
+                )
+                availableSyncBackends.forEach { (backendId, backendLabel) ->
+                    ListItem(
+                        leadingContent = {
+                            Icon(
+                                Icons.Default.Cloud,
+                                contentDescription = null
+                            )
+                        },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { onStartSyncBackendClick(backendId) }
+                    ) { Text(backendLabel) }
+                }
+            }
+
+            if (isBankingAvailable) {
+                HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+                ListItem(
+                    leadingContent = {
+                        Icon(
+                            Icons.Default.AccountBalance,
+                            contentDescription = null
+                        )
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable(onClick = onStartBankingClick)
+                ) { Text("Banking") }
+            }
+
+            Spacer(modifier = Modifier.height(24.dp))
         }
     }
 }

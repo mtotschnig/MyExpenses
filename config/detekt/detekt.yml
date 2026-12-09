@@ -8,6 +8,10 @@ naming:
       - Composable
 
 complexity:
+  LongMethod:
+    # Compose code is declarative UI specification, not procedural logic
+    ignoreAnnotated:
+      - Composable
   LongParameterList:
     # Composables take state and callbacks as parameters.
     ignoreAnnotated:
