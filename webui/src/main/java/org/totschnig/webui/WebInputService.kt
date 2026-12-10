@@ -6,8 +6,6 @@ import android.app.PendingIntent.FLAG_ONE_SHOT
 import android.content.Context
 import android.content.Intent
 import android.os.IBinder
-import androidx.annotation.PluralsRes
-import androidx.annotation.StringRes
 import androidx.core.app.ServiceCompat
 import androidx.core.database.getLongOrNull
 import androidx.datastore.core.DataStore
@@ -43,6 +41,13 @@ import io.ktor.server.routing.post
 import io.ktor.server.routing.put
 import io.ktor.server.routing.routing
 import io.ktor.utils.io.jvm.javaio.toByteReadChannel
+import java.io.IOException
+import java.lang.ref.WeakReference
+import java.net.ServerSocket
+import java.security.Security
+import java.time.LocalDate
+import java.time.LocalTime
+import javax.inject.Inject
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.SharingStarted
@@ -60,7 +65,6 @@ import org.apache.commons.text.lookup.StringLookup
 import org.bouncycastle.jce.provider.BouncyCastleProvider
 import org.totschnig.myexpenses.MyApplication
 import org.totschnig.myexpenses.R
-import org.totschnig.myexpenses.injector
 import org.totschnig.myexpenses.db2.Repository
 import org.totschnig.myexpenses.db2.createTransaction
 import org.totschnig.myexpenses.db2.getCurrencyUnitForAccount
@@ -76,6 +80,7 @@ import org.totschnig.myexpenses.feature.RESTART_ACTION
 import org.totschnig.myexpenses.feature.START_ACTION
 import org.totschnig.myexpenses.feature.ServerStateObserver
 import org.totschnig.myexpenses.feature.WebUiBinder
+import org.totschnig.myexpenses.injector
 import org.totschnig.myexpenses.model.ContribFeature
 import org.totschnig.myexpenses.model.CurrencyContext
 import org.totschnig.myexpenses.model.generateUuid
@@ -103,13 +108,6 @@ import org.totschnig.myexpenses.util.NotificationBuilderWrapper.NOTIFICATION_WEB
 import org.totschnig.myexpenses.util.Utils
 import org.totschnig.myexpenses.util.io.getActiveIpAddress
 import org.totschnig.myexpenses.util.licence.LicenceHandler
-import java.io.IOException
-import java.lang.ref.WeakReference
-import java.net.ServerSocket
-import java.security.Security
-import java.time.LocalDate
-import java.time.LocalTime
-import javax.inject.Inject
 
 private const val STOP_CLICK_ACTION = "STOP_CLICK_ACTION"
 
@@ -156,9 +154,9 @@ class WebInputService : LifecycleService(), IWebInputService {
         DaggerWebUiComponent.builder().appComponent((application as MyApplication).appComponent)
             .build().inject(this)
         wrappedContext = (application as MyApplication).wrapContext(this)
-        //This shows the notification also if we bind to the service from WebUiViewModel.
-        //unfortunately I am not aware of any means to distinguish between being created in the context
-        //bindService or startService
+        // This shows the notification also if we bind to the service from WebUiViewModel.
+        // unfortunately I am not aware of any means to distinguish between being created in the context
+        // bindService or startService
         /*        val notification: Notification =
                     NotificationBuilderWrapper.defaultBigTextStyleBuilder(
                         this,
@@ -215,7 +213,6 @@ class WebInputService : LifecycleService(), IWebInputService {
         "${getProtocol(useHttps)}://$it:$port"
     } ?: "Listening on port $port"
 
-
     private fun readTextFromAssets(fileName: String) = assets.open(fileName).bufferedReader()
         .use {
             it.readText()
@@ -236,7 +233,6 @@ class WebInputService : LifecycleService(), IWebInputService {
         }
 
         if (action == START_ACTION || action == RESTART_ACTION) {
-
             licenceHandler.recordUsage(ContribFeature.WEB_UI)
             if (action == START_ACTION) {
                 updateNotification()
@@ -274,7 +270,8 @@ class WebInputService : LifecycleService(), IWebInputService {
                                     keyStore = keystore,
                                     keyAlias = "myKey",
                                     keyStorePassword = { charArrayOf() },
-                                    privateKeyPassword = { charArrayOf() }) {
+                                    privateKeyPassword = { charArrayOf() }
+                                ) {
                                     port = this@WebInputService.port
                                 }
                             } else {
@@ -329,7 +326,6 @@ class WebInputService : LifecycleService(), IWebInputService {
                             }
 
                             routing {
-
                                 get("/styles.css") {
                                     call.respondText(
                                         readTextFromAssets("styles.css"),
@@ -343,41 +339,10 @@ class WebInputService : LifecycleService(), IWebInputService {
                                     )
                                 }
                                 get("messages.js") {
-                                    //@formatter:off
                                     call.respondText(
-                                        """
-                                        let messages = {
-                                        ${i18nJson("app_name", R.string.app_name)},
-                                        ${i18nJson("title_webui", R.string.title_webui)},
-                                        ${i18nJson("account", R.string.account)},
-                                        ${i18nJson("amount", R.string.amount)},
-                                        ${i18nJson("date", R.string.date)},
-                                        ${i18nJson("time", R.string.time)},
-                                        ${i18nJson("booking_date", R.string.booking_date)},
-                                        ${i18nJson("value_date", R.string.value_date)},
-                                        ${i18nJson("payer_or_payee", R.string.payer_or_payee)},
-                                        ${i18nJson("category", R.string.category)},
-                                        ${i18nJson("tags", R.string.tags)},
-                                        ${i18nJson("comment", R.string.notes)},
-                                        ${i18nJson("method", R.string.method)},
-                                        ${i18nJson("menu_save", R.string.menu_save)},
-                                        ${i18nJson("menu_create_transaction", R.string.menu_create_transaction)},
-                                        ${i18nJson("menu_edit_transaction", R.string.menu_edit_transaction)},
-                                        ${i18nJson("reference_number", R.string.reference_number)},
-                                        ${i18nJson("menu_edit", R.string.menu_edit)},
-                                        ${i18nJson("dialog_confirm_discard_changes", R.string.dialog_confirm_discard_changes)},
-                                        ${i18nJson("menu_clone_transaction", R.string.menu_clone_transaction)},
-                                        ${i18nJson("menu_delete", R.string.menu_delete)},
-                                        ${i18nJson("no_expenses", R.string.no_expenses)},
-                                        ${i18nJson("webui_warning_move_transaction", R.string.webui_warning_move_transaction)},
-                                        ${i18nJson("validate_error_not_empty", R.string.validate_error_not_empty)},
-                                        ${i18nJsonPlurals("warning_delete_transaction", R.plurals.warning_delete_transaction)},
-                                        ${i18nJson("action_download", R.string.action_download)},
-                                        ${i18nJson("split_transaction", R.string.split_transaction)},
-                                        };
-                                    """.trimIndent(), ContentType.Text.JavaScript
+                                        "let messages = ${gson.toJson(getMessagesMap())};",
+                                        ContentType.Text.JavaScript
                                     )
-                                    //@formatter:on
                                 }
                                 if (passWord == null) {
                                     serve()
@@ -422,7 +387,6 @@ class WebInputService : LifecycleService(), IWebInputService {
     }
 
     private fun Route.serve() {
-
         get("data.js") {
             //noinspection Recycle
             val categories = contentResolver.query(
@@ -431,7 +395,9 @@ class WebInputService : LifecycleService(), IWebInputService {
                         TransactionProvider.QUERY_PARAMETER_HIERARCHICAL
                     ).build(),
                 arrayOf(KEY_ROWID, KEY_PARENTID, KEY_LABEL, KEY_LEVEL),
-                null, null, null
+                null,
+                null,
+                null
             )?.useAndMapToList {
                 mapOf(
                     "id" to it.getLong(0),
@@ -445,7 +411,9 @@ class WebInputService : LifecycleService(), IWebInputService {
                 "accounts" to contentResolver.query(
                     TransactionProvider.ACCOUNTS_BASE_URI,
                     arrayOf(KEY_ROWID, KEY_LABEL, KEY_TYPE, KEY_CURRENCY),
-                    "$KEY_SEALED = 0", null, null
+                    "$KEY_SEALED = 0",
+                    null,
+                    null
                 )?.useAndMapToList {
                     mapOf(
                         "id" to it.getLong(0),
@@ -458,7 +426,9 @@ class WebInputService : LifecycleService(), IWebInputService {
                 "payees" to contentResolver.query(
                     TransactionProvider.PAYEES_URI,
                     arrayOf(KEY_ROWID, KEY_PAYEE_NAME),
-                    "$KEY_PARENTID IS  NULL", null, null
+                    "$KEY_PARENTID IS  NULL",
+                    null,
+                    null
                 )?.useAndMapToList {
                     mapOf(
                         "id" to it.getLong(0),
@@ -470,7 +440,9 @@ class WebInputService : LifecycleService(), IWebInputService {
                 "tags" to contentResolver.query(
                     TransactionProvider.TAGS_URI,
                     arrayOf(KEY_ROWID, KEY_LABEL),
-                    null, null, null
+                    null,
+                    null,
+                    null
                 )?.useAndMapToList {
                     mapOf(
                         "id" to it.getLong(0),
@@ -487,7 +459,9 @@ class WebInputService : LifecycleService(), IWebInputService {
                         KEY_TYPE,
                         KEY_ACCOUNT_TYPE_LIST
                     ),
-                    null, null, null
+                    null,
+                    null,
+                    null
                 )?.useAndMapToList {
                     mapOf(
                         "id" to it.getLong(0),
@@ -496,19 +470,24 @@ class WebInputService : LifecycleService(), IWebInputService {
                         "type" to it.getInt(3),
                         "accountTypes" to it.getString(4)?.split(',')
                     )
-                },
+                }
             )
             val categoryTreeDepth = categories?.maxOfOrNull { it["level"] as Int } ?: 0
             val categoryWatchers = if (categoryTreeDepth > 1) {
                 (0..categoryTreeDepth - 2).joinToString(separator = "\n") {
                     "this.\$watch('categoryPath[$it].id', value => { this.categoryPath[${it + 1}].id=0 } );"
                 }
-            } else ""
+            } else {
+                ""
+            }
             val lookup = StringLookup { key ->
                 when (key) {
                     "category_tree_depth" -> categoryTreeDepth.toString()
+
                     "data" -> gson.toJson(data)
+
                     "categoryWatchers" -> categoryWatchers
+
                     "withValueDate" -> prefHandler.getBoolean(
                         PrefKey.TRANSACTION_WITH_VALUE_DATE,
                         false
@@ -616,6 +595,7 @@ class WebInputService : LifecycleService(), IWebInputService {
                     }
 
                     "no_results" -> getString(R.string.webui_download_no_data)
+
                     else -> throw IllegalStateException("Unknown substitution key $key")
                 }
             }
@@ -651,20 +631,49 @@ class WebInputService : LifecycleService(), IWebInputService {
         false
     }
 
-    private fun i18nJsonPlurals(
-        resourceName: String,
-        @PluralsRes resourceId: Int,
-        quantity: Int = 1,
-    ) =
-        "$resourceName : '${tqPlurals(resourceId, quantity)}'"
-
-    private fun i18nJson(resourceName: String, @StringRes resourceId: Int) =
-        "$resourceName : '${tq(resourceId)}'"
-
-    private fun tq(@StringRes resId: Int) = wrappedContext.getString(resId).replace("'", "\\'")
-
-    private fun tqPlurals(@PluralsRes resId: Int, quantity: Int) =
-        wrappedContext.resources.getQuantityString(resId, quantity, quantity).replace("'", "\\'")
+    private fun getMessagesMap(): Map<String, String> {
+        val stringResources = mapOf(
+            "app_name" to R.string.app_name,
+            "title_webui" to R.string.title_webui,
+            "account" to R.string.account,
+            "amount" to R.string.amount,
+            "date" to R.string.date,
+            "time" to R.string.time,
+            "booking_date" to R.string.booking_date,
+            "value_date" to R.string.value_date,
+            "payer_or_payee" to R.string.payer_or_payee,
+            "category" to R.string.category,
+            "tags" to R.string.tags,
+            "comment" to R.string.notes,
+            "method" to R.string.method,
+            "menu_save" to R.string.menu_save,
+            "menu_create_transaction" to R.string.menu_create_transaction,
+            "menu_edit_transaction" to R.string.menu_edit_transaction,
+            "reference_number" to R.string.reference_number,
+            "menu_edit" to R.string.menu_edit,
+            "dialog_confirm_discard_changes" to R.string.dialog_confirm_discard_changes,
+            "menu_clone_transaction" to R.string.menu_clone_transaction,
+            "menu_delete" to R.string.menu_delete,
+            "no_expenses" to R.string.no_expenses,
+            "webui_warning_move_transaction" to R.string.webui_warning_move_transaction,
+            "validate_error_not_empty" to R.string.validate_error_not_empty,
+            "action_download" to R.string.action_download,
+            "split_transaction" to R.string.split_transaction
+        )
+        return buildMap {
+            stringResources.forEach { (key, resId) ->
+                put(key, wrappedContext.getString(resId))
+            }
+            put(
+                "warning_delete_transaction",
+                wrappedContext.resources.getQuantityString(
+                    R.plurals.warning_delete_transaction,
+                    1,
+                    1
+                )
+            )
+        }
+    }
 
     override fun onDestroy() {
         stopServer()
@@ -678,7 +687,9 @@ class WebInputService : LifecycleService(), IWebInputService {
         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
         serverStateObserver?.onStopped()
         true
-    } else false
+    } else {
+        false
+    }
 
     private fun updateNotification() {
         val content = serverAddress ?: getString(R.string.service_starting)
