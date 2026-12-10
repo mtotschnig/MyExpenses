@@ -59,6 +59,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalResources
@@ -77,6 +78,11 @@ import org.totschnig.myexpenses.viewmodel.OnboardingChapter.SECURITY_PRIVACY
 import org.totschnig.myexpenses.viewmodel.OnboardingUiState
 import org.totschnig.myexpenses.viewmodel.OnboardingViewModel
 import org.totschnig.myexpenses.viewmodel.data.Currency
+
+const val NAV_PANE_WEIGHT = 1f
+const val CONTENT_PANE_WEIGHT = 1.3f
+
+val stepInnerPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 16.dp, top = 4.dp)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -325,6 +331,172 @@ fun OnboardingScreen(
 }
 
 @Composable
+private fun OnboardingStepCard(
+    chapter: OnboardingChapter,
+    isCurrentActive: Boolean,
+    isEnabled: Boolean,
+    onTitleClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit
+) {
+    Card(
+        modifier = modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(
+            containerColor = if (isCurrentActive) {
+                MaterialTheme.colorScheme.surfaceContainerHigh
+            } else {
+                MaterialTheme.colorScheme.surfaceContainerLow
+            }
+        )
+    ) {
+        Column {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable(enabled = isEnabled, onClick = onTitleClick)
+                    .padding(16.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = chapter.title(),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = if (isCurrentActive) {
+                        MaterialTheme.colorScheme.primary
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    }
+                )
+
+                if (isEnabled) {
+                    Icon(
+                        imageVector = if (isCurrentActive) {
+                            Icons.Default.ExpandLess
+                        } else {
+                            Icons.Default.ExpandMore
+                        },
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+
+            AnimatedVisibility(
+                modifier = Modifier.padding(stepInnerPadding),
+                visible = isCurrentActive
+            ) {
+                content()
+            }
+        }
+    }
+}
+
+@Composable
+private fun HowItWorksCard(
+    uiState: OnboardingUiState,
+    onNavigateToChapter: (OnboardingChapter) -> Unit
+) {
+    val isCurrentActive = uiState.activeChapter == HOW_IT_WORKS
+    OnboardingStepCard(
+        chapter = HOW_IT_WORKS,
+        isCurrentActive = isCurrentActive,
+        isEnabled = true,
+        onTitleClick = {
+            onNavigateToChapter(
+                if (isCurrentActive) {
+                    SECURITY_PRIVACY
+                } else {
+                    HOW_IT_WORKS
+                }
+            )
+        }
+    ) {
+        PrivacyPrinciplesStep(
+            onNextClick = { onNavigateToChapter(SECURITY_PRIVACY) }
+        )
+    }
+}
+
+@Composable
+private fun SecurityPrivacyCard(
+    uiState: OnboardingUiState,
+    viewModel: OnboardingViewModel,
+    onLearnMoreEncrypt: () -> Unit
+) {
+    val isCurrentActive = uiState.activeChapter == SECURITY_PRIVACY
+    OnboardingStepCard(
+        chapter = SECURITY_PRIVACY,
+        isCurrentActive = isCurrentActive,
+        isEnabled = uiState.maxChapterReached >= SECURITY_PRIVACY,
+        onTitleClick = {
+            viewModel.navigateToChapter(
+                if (isCurrentActive) {
+                    INITIAL_SETUP
+                } else {
+                    SECURITY_PRIVACY
+                }
+            )
+        }
+    ) {
+        SafeguardsStep(
+            sqlEncrypt = uiState.sqlEncrypt,
+            onSqlEncryptChanged = { viewModel.setSqlEncrypt(it) },
+            trackingEnabled = uiState.trackingEnabled,
+            onTrackingChanged = { viewModel.setTrackingEnabled(it) },
+            crashReportsEnabled = uiState.crashReportsEnabled,
+            onCrashReportsChanged = { viewModel.setCrashReportsEnabled(it) },
+            autoBackupEnabled = uiState.autoBackupEnabled,
+            onAutoBackupChanged = { viewModel.setAutoBackupEnabled(it) },
+            backupPassphrase = viewModel.backupPassphraseState,
+            onLearnMoreEncrypt = onLearnMoreEncrypt,
+            onNextClick = {
+                viewModel.applyPrivacySettings()
+                viewModel.navigateToChapter(INITIAL_SETUP)
+            }
+        )
+    }
+}
+
+@Composable
+private fun InitialSetupCard(
+    uiState: OnboardingUiState,
+    viewModel: OnboardingViewModel,
+    currencies: List<Currency>,
+    accountTypes: List<AccountType>
+) {
+    val isCurrentActive = uiState.activeChapter == INITIAL_SETUP
+    OnboardingStepCard(
+        chapter = INITIAL_SETUP,
+        isCurrentActive = isCurrentActive,
+        isEnabled = uiState.maxChapterReached >= INITIAL_SETUP,
+        onTitleClick = {
+            viewModel.navigateToChapter(
+                if (isCurrentActive) {
+                    null
+                } else {
+                    INITIAL_SETUP
+                }
+            )
+        }
+    ) {
+        AccountSetupStep(
+            labelState = viewModel.labelState,
+            amountState = viewModel.amountState,
+            selectedCurrencyCode = uiState.selectedCurrencyCode,
+            onCurrencyCodeChange = { viewModel.setSelectedCurrencyCode(it) },
+            currencies = currencies,
+            selectedAccountType = uiState.selectedAccountType,
+            onAccountTypeChange = { viewModel.setSelectedAccountType(it) },
+            accountTypes = accountTypes,
+            descriptionState = viewModel.descriptionState,
+            accountColor = uiState.accountColor,
+            onAccountColorChange = { viewModel.setAccountColor(it) }
+        )
+    }
+}
+
+@Composable
 private fun OnboardingNavRail(
     uiState: OnboardingUiState,
     onNavigateToChapter: (OnboardingChapter) -> Unit,
@@ -346,147 +518,81 @@ private fun OnboardingNavRail(
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
-            val step1Selected = uiState.activeChapter == HOW_IT_WORKS
-            Surface(
-                onClick = { onNavigateToChapter(HOW_IT_WORKS) },
-                shape = MaterialTheme.shapes.medium,
-                color = if (step1Selected) {
-                    MaterialTheme.colorScheme.surfaceContainerHigh
-                } else {
-                    MaterialTheme.colorScheme.surfaceContainerLow
-                },
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Row(
-                    modifier = Modifier.padding(12.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Filled.HelpOutline,
-                        contentDescription = null,
-                        tint = if (step1Selected) {
-                            MaterialTheme.colorScheme.primary
-                        } else {
-                            MaterialTheme.colorScheme.onSurfaceVariant
-                        },
-                        modifier = Modifier.size(20.dp)
-                    )
-                    Spacer(modifier = Modifier.width(12.dp))
-                    Text(
-                        text = HOW_IT_WORKS.title(),
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = if (step1Selected) FontWeight.Bold else FontWeight.Medium,
-                        color = if (step1Selected) {
-                            MaterialTheme.colorScheme.primary
-                        } else {
-                            MaterialTheme.colorScheme.onSurface
-                        }
-                    )
-                }
-            }
+            OnboardingNavItem(
+                chapter = HOW_IT_WORKS,
+                isSelected = uiState.activeChapter == HOW_IT_WORKS,
+                isEnabled = true,
+                icon = Icons.AutoMirrored.Filled.HelpOutline,
+                onSelect = { onNavigateToChapter(HOW_IT_WORKS) }
+            )
 
-            val step2Selected = uiState.activeChapter == SECURITY_PRIVACY
-            val step2Enabled = uiState.maxChapterReached >= SECURITY_PRIVACY
-            Surface(
-                onClick = { if (step2Enabled) onNavigateToChapter(SECURITY_PRIVACY) },
-                enabled = step2Enabled,
-                shape = MaterialTheme.shapes.medium,
-                color = if (step2Selected) {
-                    MaterialTheme.colorScheme.surfaceContainerHigh
+            OnboardingNavItem(
+                chapter = SECURITY_PRIVACY,
+                isSelected = uiState.activeChapter == SECURITY_PRIVACY,
+                isEnabled = uiState.maxChapterReached >= SECURITY_PRIVACY,
+                icon = Icons.Default.Security,
+                onSelect = { onNavigateToChapter(SECURITY_PRIVACY) }
+            )
+
+            OnboardingNavItem(
+                chapter = INITIAL_SETUP,
+                isSelected = uiState.activeChapter == INITIAL_SETUP,
+                isEnabled = uiState.maxChapterReached >= INITIAL_SETUP,
+                icon = Icons.Default.AccountBalanceWallet,
+                onSelect = { onNavigateToChapter(INITIAL_SETUP) }
+            )
+        }
+    }
+}
+
+@Composable
+private fun OnboardingNavItem(
+    chapter: OnboardingChapter,
+    isSelected: Boolean,
+    isEnabled: Boolean,
+    icon: ImageVector,
+    onSelect: () -> Unit
+) {
+    Surface(
+        onClick = { if (isEnabled) onSelect() },
+        enabled = isEnabled,
+        shape = MaterialTheme.shapes.medium,
+        color = if (isSelected) {
+            MaterialTheme.colorScheme.surfaceContainerHigh
+        } else {
+            MaterialTheme.colorScheme.surfaceContainerLow
+        },
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Row(
+            modifier = Modifier.padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = if (isSelected) {
+                    MaterialTheme.colorScheme.primary
                 } else {
-                    MaterialTheme.colorScheme.surfaceContainerLow
+                    MaterialTheme.colorScheme.onSurfaceVariant
                 },
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Row(
-                    modifier = Modifier.padding(12.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Security,
-                        contentDescription = null,
-                        tint = if (step2Selected) {
-                            MaterialTheme.colorScheme.primary
-                        } else {
-                            MaterialTheme.colorScheme.onSurfaceVariant
-                        },
-                        modifier = Modifier.size(20.dp)
-                    )
-                    Spacer(modifier = Modifier.width(12.dp))
-                    Column {
-                        Text(
-                            text = SECURITY_PRIVACY.title(),
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = if (step2Selected) FontWeight.Bold else FontWeight.Medium,
-                            color = if (step2Enabled) {
-                                if (step2Selected) {
-                                    MaterialTheme.colorScheme.primary
-                                } else {
-                                    MaterialTheme.colorScheme.onSurface
-                                }
-                            } else {
-                                MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
-                            }
-                        )
-                        if (step2Enabled) {
-                            Text(
-                                text = if (uiState.sqlEncrypt) {
-                                    "Database Encrypted"
-                                } else {
-                                    "Standard Storage"
-                                },
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
+                modifier = Modifier.size(20.dp)
+            )
+            Spacer(modifier = Modifier.width(12.dp))
+            Text(
+                text = chapter.title(),
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                color = if (isEnabled) {
+                    if (isSelected) {
+                        MaterialTheme.colorScheme.primary
+                    } else {
+                        MaterialTheme.colorScheme.onSurface
                     }
-                }
-            }
-
-            val step3Selected = uiState.activeChapter == INITIAL_SETUP
-            val step3Enabled = uiState.maxChapterReached >= INITIAL_SETUP
-            Surface(
-                onClick = { if (step3Enabled) onNavigateToChapter(INITIAL_SETUP) },
-                enabled = step3Enabled,
-                shape = MaterialTheme.shapes.medium,
-                color = if (step3Selected) {
-                    MaterialTheme.colorScheme.surfaceContainerHigh
                 } else {
-                    MaterialTheme.colorScheme.surfaceContainerLow
-                },
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Row(
-                    modifier = Modifier.padding(12.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.AccountBalanceWallet,
-                        contentDescription = null,
-                        tint = if (step3Selected) {
-                            MaterialTheme.colorScheme.primary
-                        } else {
-                            MaterialTheme.colorScheme.onSurfaceVariant
-                        },
-                        modifier = Modifier.size(20.dp)
-                    )
-                    Spacer(modifier = Modifier.width(12.dp))
-                    Text(
-                        text = INITIAL_SETUP.title(),
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = if (step3Selected) FontWeight.Bold else FontWeight.Medium,
-                        color = if (step3Enabled) {
-                            if (step3Selected) {
-                                MaterialTheme.colorScheme.primary
-                            } else {
-                                MaterialTheme.colorScheme.onSurface
-                            }
-                        } else {
-                            MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
-                        }
-                    )
+                    MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
                 }
-            }
+            )
         }
     }
 }
@@ -571,231 +677,6 @@ private fun OnboardingHeader(context: Context) {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center
         )
-    }
-}
-
-val stepInnerPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 16.dp, top = 4.dp)
-
-@Composable
-private fun HowItWorksCard(
-    uiState: OnboardingUiState,
-    onNavigateToChapter: (OnboardingChapter) -> Unit
-) {
-    val isCurrentActive = uiState.activeChapter == HOW_IT_WORKS
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(
-            containerColor = if (isCurrentActive) {
-                MaterialTheme.colorScheme.surfaceContainerHigh
-            } else {
-                MaterialTheme.colorScheme.surfaceContainerLow
-            }
-        )
-    ) {
-        Column {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable {
-                        onNavigateToChapter(
-                            if (isCurrentActive) {
-                                SECURITY_PRIVACY
-                            } else {
-                                HOW_IT_WORKS
-                            }
-                        )
-                    }
-                    .padding(16.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = HOW_IT_WORKS.title(),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.primary
-                )
-
-                Icon(
-                    imageVector = if (isCurrentActive) {
-                        Icons.Default.ExpandLess
-                    } else {
-                        Icons.Default.ExpandMore
-                    },
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-
-            AnimatedVisibility(
-                modifier = Modifier.padding(stepInnerPadding),
-                visible = isCurrentActive
-            ) {
-                PrivacyPrinciplesStep(
-                    onNextClick = { onNavigateToChapter(SECURITY_PRIVACY) }
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun SecurityPrivacyCard(
-    uiState: OnboardingUiState,
-    viewModel: OnboardingViewModel,
-    onLearnMoreEncrypt: () -> Unit
-) {
-    val isCurrentActive = uiState.activeChapter == SECURITY_PRIVACY
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(
-            containerColor = if (isCurrentActive) {
-                MaterialTheme.colorScheme.surfaceContainerHigh
-            } else {
-                MaterialTheme.colorScheme.surfaceContainerLow
-            }
-        )
-    ) {
-        Column {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable(enabled = uiState.maxChapterReached >= SECURITY_PRIVACY) {
-                        viewModel.navigateToChapter(
-                            if (isCurrentActive) {
-                                INITIAL_SETUP
-                            } else {
-                                SECURITY_PRIVACY
-                            }
-                        )
-                    }
-                    .padding(16.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = SECURITY_PRIVACY.title(),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.primary
-                )
-
-                if (uiState.maxChapterReached >= SECURITY_PRIVACY) {
-                    Icon(
-                        imageVector = if (isCurrentActive) {
-                            Icons.Default.ExpandLess
-                        } else {
-                            Icons.Default.ExpandMore
-                        },
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-            }
-
-            AnimatedVisibility(
-                modifier = Modifier.padding(stepInnerPadding),
-                visible = isCurrentActive
-            ) {
-                SafeguardsStep(
-                    sqlEncrypt = uiState.sqlEncrypt,
-                    onSqlEncryptChanged = { viewModel.setSqlEncrypt(it) },
-                    trackingEnabled = uiState.trackingEnabled,
-                    onTrackingChanged = { viewModel.setTrackingEnabled(it) },
-                    crashReportsEnabled = uiState.crashReportsEnabled,
-                    onCrashReportsChanged = { viewModel.setCrashReportsEnabled(it) },
-                    autoBackupEnabled = uiState.autoBackupEnabled,
-                    onAutoBackupChanged = { viewModel.setAutoBackupEnabled(it) },
-                    backupPassphrase = viewModel.backupPassphraseState,
-                    onLearnMoreEncrypt = onLearnMoreEncrypt,
-                    onNextClick = {
-                        viewModel.applyPrivacySettings()
-                        viewModel.navigateToChapter(INITIAL_SETUP)
-                    }
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun InitialSetupCard(
-    uiState: OnboardingUiState,
-    viewModel: OnboardingViewModel,
-    currencies: List<Currency>,
-    accountTypes: List<AccountType>
-) {
-    val isCurrentActive = uiState.activeChapter == INITIAL_SETUP
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(
-            containerColor = if (isCurrentActive) {
-                MaterialTheme.colorScheme.surfaceContainerHigh
-            } else {
-                MaterialTheme.colorScheme.surfaceContainerLow
-            }
-        )
-    ) {
-        Column {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable(enabled = uiState.maxChapterReached >= INITIAL_SETUP) {
-                        viewModel.navigateToChapter(
-                            if (isCurrentActive) {
-                                null
-                            } else {
-                                INITIAL_SETUP
-                            }
-                        )
-                    }
-                    .padding(16.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = INITIAL_SETUP.title(),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold,
-                    color = if (isCurrentActive) {
-                        MaterialTheme.colorScheme.primary
-                    } else {
-                        MaterialTheme.colorScheme.onSurfaceVariant
-                    }
-                )
-
-                if (uiState.maxChapterReached >= INITIAL_SETUP) {
-                    Icon(
-                        imageVector = if (isCurrentActive) {
-                            Icons.Default.ExpandLess
-                        } else {
-                            Icons.Default.ExpandMore
-                        },
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-            }
-
-            AnimatedVisibility(
-                modifier = Modifier.padding(stepInnerPadding),
-                visible = isCurrentActive
-            ) {
-                AccountSetupStep(
-                    labelState = viewModel.labelState,
-                    amountState = viewModel.amountState,
-                    selectedCurrencyCode = uiState.selectedCurrencyCode,
-                    onCurrencyCodeChange = { viewModel.setSelectedCurrencyCode(it) },
-                    currencies = currencies,
-                    selectedAccountType = uiState.selectedAccountType,
-                    onAccountTypeChange = { viewModel.setSelectedAccountType(it) },
-                    accountTypes = accountTypes,
-                    descriptionState = viewModel.descriptionState,
-                    accountColor = uiState.accountColor,
-                    onAccountColorChange = { viewModel.setAccountColor(it) }
-                )
-            }
-        }
     }
 }
 
@@ -895,9 +776,6 @@ private fun RestoreBottomSheet(
         }
     }
 }
-
-private const val NAV_PANE_WEIGHT = 1f
-private const val CONTENT_PANE_WEIGHT = 1.5f // 40% navigation rail, 60% active step content
 
 @Composable
 fun OnboardingChapter.title(): String = stringResource(

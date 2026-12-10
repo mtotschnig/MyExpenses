@@ -79,7 +79,6 @@
     <ID>CyclomaticComplexMethod:MyExpensesV2.kt:MyExpensesV2$override fun onCreate</ID>
     <ID>CyclomaticComplexMethod:MyExpensesV2ViewModel.kt:MyExpensesV2ViewModel$private fun saveAssetTransfer</ID>
     <ID>CyclomaticComplexMethod:MyExpensesV2ViewModel.kt:MyExpensesV2ViewModel$private fun saveTradeInternal</ID>
-    <ID>CyclomaticComplexMethod:OnboardingScreen.kt:@Composable private fun OnboardingNavRail</ID>
     <ID>CyclomaticComplexMethod:PartiesList.kt:PartiesList.PayeeAdapter$override fun onItemClick</ID>
     <ID>CyclomaticComplexMethod:PdfHelper.kt:PdfHelper$@Throws(DocumentException::class, IOException::class) fun print0: List&lt;Chunk&gt;</ID>
     <ID>CyclomaticComplexMethod:PdfHelper.kt:PdfHelper$@Throws(DocumentException::class, IOException::class) fun print: Phrase</ID>
