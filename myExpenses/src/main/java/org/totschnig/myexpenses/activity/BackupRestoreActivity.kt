@@ -25,6 +25,7 @@ import com.google.android.material.snackbar.Snackbar
 import eltos.simpledialogfragment.SimpleDialog.OnDialogResultListener
 import eltos.simpledialogfragment.form.Input
 import eltos.simpledialogfragment.form.SimpleFormDialog
+import javax.inject.Inject
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.dialog.BackupSourcesDialogFragment
 import org.totschnig.myexpenses.dialog.ConfirmBackupDialogFragment
@@ -34,7 +35,9 @@ import org.totschnig.myexpenses.dialog.ConfirmationDialogFragment.Companion.KEY_
 import org.totschnig.myexpenses.dialog.ConfirmationDialogFragment.ConfirmationDialogListener
 import org.totschnig.myexpenses.dialog.getDisplayName
 import org.totschnig.myexpenses.injector
+import org.totschnig.myexpenses.preference.DecryptionException
 import org.totschnig.myexpenses.preference.PrefKey
+import org.totschnig.myexpenses.preference.SecurePreferenceDataStore
 import org.totschnig.myexpenses.sync.GenericAccountService
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import org.totschnig.myexpenses.util.io.displayName
@@ -51,7 +54,15 @@ class BackupRestoreActivity :
     ConfirmationDialogListener,
     ConfirmBackupDialogFragment.ConfirmBackupDialogListener,
     OnDialogResultListener {
+
+    @Inject
+    lateinit var securePreferenceDataStore: SecurePreferenceDataStore
+
     private val backupViewModel: BackupViewModel by viewModels()
+
+    override fun injectDependencies() {
+        injector.inject(this)
+    }
 
     @State
     var taskResult = RESULT_OK
@@ -72,11 +83,17 @@ class BackupRestoreActivity :
                     if (supportFragmentManager.findFragmentByTag(FRAGMENT_TAG_CONFIRM_BACKUP) ==
                         null
                     ) {
-                        val isProtected =
+                        val isProtected = try {
                             !TextUtils.isEmpty(
-                                injector.securePreferenceDataStore()
-                                    .getString(prefHandler.getKey(PrefKey.EXPORT_PASSWORD), null)
+                                securePreferenceDataStore.getString(
+                                    prefHandler.getKey(PrefKey.EXPORT_PASSWORD),
+                                    null
+                                )
                             )
+                        } catch (_: DecryptionException) {
+                            abort(getString(R.string.backup_error_passphrase_decryption))
+                            return@onSuccess
+                        }
                         val message = StringBuilder().append(
                             getString(
                                 R.string.warning_backup,
@@ -281,8 +298,14 @@ class BackupRestoreActivity :
                         .fields(
                             Input.password(KEY_PASSWORD)
                                 .text(
-                                    injector.securePreferenceDataStore()
-                                        .getString(prefHandler.getKey(PrefKey.EXPORT_PASSWORD), "")
+                                    try {
+                                        securePreferenceDataStore.getString(
+                                            prefHandler.getKey(PrefKey.EXPORT_PASSWORD),
+                                            ""
+                                        )
+                                    } catch (_: DecryptionException) {
+                                        ""
+                                    }
                                 ).required()
                         )
                         .extra(args)

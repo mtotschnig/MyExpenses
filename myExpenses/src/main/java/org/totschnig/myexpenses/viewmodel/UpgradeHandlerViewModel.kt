@@ -40,6 +40,7 @@ import org.totschnig.myexpenses.model.CurrencyEnum
 import org.totschnig.myexpenses.model.PreDefinedPaymentMethod
 import org.totschnig.myexpenses.model.sort.Sort
 import org.totschnig.myexpenses.preference.PrefKey
+import org.totschnig.myexpenses.preference.SecurePreferenceDataStore
 import org.totschnig.myexpenses.preference.enableAutoFill
 import org.totschnig.myexpenses.preference.enumValueOrDefault
 import org.totschnig.myexpenses.preference.menu
@@ -104,6 +105,9 @@ class UpgradeHandlerViewModel(application: Application) :
 
     @Inject
     lateinit var currencyFormatter: ICurrencyFormatter
+
+    @Inject
+    lateinit var securePreferenceDataStore: SecurePreferenceDataStore
 
     data class MigrationInfo(val id: Int)
 
@@ -771,14 +775,24 @@ class UpgradeHandlerViewModel(application: Application) :
                 if (fromVersion < 900) {
                     prefHandler.getString(PrefKey.EXPORT_PASSWORD, null)?.let { legacyPassword ->
                         if (legacyPassword.isNotEmpty()) {
-                            getApplication<MyApplication>().appComponent.securePreferenceDataStore()
-                                .putString(
-                                    prefHandler.getKey(PrefKey.EXPORT_PASSWORD),
-                                    legacyPassword
-                                )
+                            securePreferenceDataStore.putString(
+                                prefHandler.getKey(PrefKey.EXPORT_PASSWORD),
+                                legacyPassword
+                            )
                         }
                         prefHandler.remove(PrefKey.EXPORT_PASSWORD)
                     }
+
+                    prefHandler.getString(PrefKey.WEBUI_PASSWORD, null)
+                        ?.let { legacyWebUiPassword ->
+                            if (legacyWebUiPassword.isNotEmpty()) {
+                                securePreferenceDataStore.putString(
+                                    prefHandler.getKey(PrefKey.WEBUI_PASSWORD),
+                                    legacyWebUiPassword
+                                )
+                            }
+                            prefHandler.remove(PrefKey.WEBUI_PASSWORD)
+                        }
                 }
 
                 prefHandler.putInt(PrefKey.CURRENT_VERSION, toVersion)

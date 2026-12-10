@@ -15,7 +15,7 @@ import org.totschnig.myexpenses.util.PermissionHelper
 import org.totschnig.myexpenses.util.safeMessage
 import org.totschnig.myexpenses.viewmodel.RestoreViewModel
 
-abstract class RestoreActivity: ProtectedFragmentActivity() {
+abstract class RestoreActivity : ProtectedFragmentActivity() {
     private val restoreViewModel: RestoreViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -72,7 +72,7 @@ abstract class RestoreActivity: ProtectedFragmentActivity() {
                 cancellable = false
             )
         } else {
-           block()
+            block()
         }
     }
 
@@ -90,7 +90,10 @@ abstract class RestoreActivity: ProtectedFragmentActivity() {
             supportFragmentManager
                 .beginTransaction()
                 .add(
-                    ProgressDialogFragment.newInstance(getString(R.string.pref_restore_title), true),
+                    ProgressDialogFragment.newInstance(
+                        getString(R.string.pref_restore_title),
+                        true
+                    ),
                     PROGRESS_TAG
                 ).commitNow()
             restoreViewModel.startRestore(args)
@@ -116,7 +119,7 @@ abstract class RestoreActivity: ProtectedFragmentActivity() {
     override fun onPermissionsDenied(requestCode: Int, perms: List<String>) {
         super.onPermissionsDenied(requestCode, perms)
         if (requestCode == PermissionHelper.PERMISSIONS_REQUEST_WRITE_CALENDAR) {
-           restoreViewModel.submitPermissionRequestResult(false)
+            restoreViewModel.submitPermissionRequestResult(false)
         }
     }
 

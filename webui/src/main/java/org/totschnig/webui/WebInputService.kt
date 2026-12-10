@@ -60,6 +60,7 @@ import org.apache.commons.text.lookup.StringLookup
 import org.bouncycastle.jce.provider.BouncyCastleProvider
 import org.totschnig.myexpenses.MyApplication
 import org.totschnig.myexpenses.R
+import org.totschnig.myexpenses.injector
 import org.totschnig.myexpenses.db2.Repository
 import org.totschnig.myexpenses.db2.createTransaction
 import org.totschnig.myexpenses.db2.getCurrencyUnitForAccount
@@ -295,7 +296,8 @@ class WebInputService : LifecycleService(), IWebInputService {
                                     )
                                 }
                             }
-                            val passWord = prefHandler.getString(PrefKey.WEBUI_PASSWORD, "")
+                            val passWord = applicationContext.injector.securePreferenceDataStore()
+                                .getString(prefHandler.getKey(PrefKey.WEBUI_PASSWORD), "")
                                 .takeIf { !it.isNullOrBlank() }
                             passWord?.let {
                                 install(Authentication) {

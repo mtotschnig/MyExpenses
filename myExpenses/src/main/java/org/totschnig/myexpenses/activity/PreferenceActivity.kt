@@ -33,6 +33,7 @@ import org.totschnig.myexpenses.fragment.preferences.PreferencesWebUiFragment
 import org.totschnig.myexpenses.injector
 import org.totschnig.myexpenses.model.ContribFeature
 import org.totschnig.myexpenses.model.ContribPayload
+import org.totschnig.myexpenses.preference.DecryptionException
 import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.provider.TransactionProvider.ACCOUNTS_URI
 import org.totschnig.myexpenses.provider.TransactionProvider.DYNAMIC_CURRENCIES_URI
@@ -378,9 +379,13 @@ class PreferenceActivity :
     }
 
     private fun showUnencryptedBackupWarning() {
-        if (injector.securePreferenceDataStore()
-                .getString(prefHandler.getKey(PrefKey.EXPORT_PASSWORD), null) == null
-        ) {
+        val hasPassword = try {
+            injector.securePreferenceDataStore()
+                .getString(prefHandler.getKey(PrefKey.EXPORT_PASSWORD), null) != null
+        } catch (_: DecryptionException) {
+            false
+        }
+        if (!hasPassword) {
             showMessage(
                 unencryptedBackupWarning
             )

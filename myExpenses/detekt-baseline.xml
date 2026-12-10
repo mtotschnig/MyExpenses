@@ -199,6 +199,7 @@
     <ID>LargeClass:MyExpensesViewModel.kt:MyExpensesViewModel : PrintViewModel</ID>
     <ID>LargeClass:PdfPrinter.kt:PdfPrinter</ID>
     <ID>LargeClass:QifParserTest.kt:QifParserTest</ID>
+    <ID>LargeClass:RestoreViewModel.kt:RestoreViewModel : ContentResolvingAndroidViewModel</ID>
     <ID>LargeClass:SplitCalculationBugsTest.kt:SplitCalculationBugsTest : BaseTestWithRepository</ID>
     <ID>LargeClass:SyncAdapter.kt:SyncAdapter : AbstractThreadedSyncAdapter</ID>
     <ID>LargeClass:TemplatesList.kt:TemplatesList : SortableListFragmentLoaderCallbacksOnDialogResultListener</ID>
@@ -308,6 +309,7 @@
     <ID>LongMethod:RepositoryTransaction.kt:fun addOps</ID>
     <ID>LongMethod:RestoreViewModel.kt:RestoreViewModel$fun startRestore</ID>
     <ID>LongMethod:RestoreViewModel.kt:RestoreViewModel$private fun restorePlanner: Int</ID>
+    <ID>LongMethod:RestoreViewModel.kt:RestoreViewModel$private fun restoreSyncState: String</ID>
     <ID>LongMethod:RoadmapVoteActivity.kt:RoadmapVoteActivity$override fun dispatchCommand: Boolean</ID>
     <ID>LongMethod:SplitCalculationBugsTest.kt:SplitCalculationBugsTest$@Before fun setup</ID>
     <ID>LongMethod:SplitCalculationBugsTest.kt:SplitCalculationBugsTest$@Test fun testGlobalDynamicOverrideWithStaticAccount</ID>
@@ -864,7 +866,6 @@
     <ID>MaxLineLength:RepositoryTransaction.kt:*</ID>
     <ID>MaxLineLength:RestoreActivity.kt:RestoreActivity$message = "The module required for database encryption has not yet been downloaded from Play Store. Please try again!"</ID>
     <ID>MaxLineLength:RestoreFromCloudDialogFragment.kt:RestoreFromCloudDialogFragment$if (binding.passwordLayout.passwordLayout.visibility == View.VISIBLE) binding.passwordLayout.passwordEdit.text.toString() else null</ID>
-    <ID>MaxLineLength:RestoreViewModel.kt:RestoreViewModel$CalendarContract.Events.CALENDAR_ID + " = ? AND " + CalendarContract.Events.DESCRIPTION</ID>
     <ID>MaxLineLength:RoadmapViewModel.kt:RoadmapViewModel$it?.compareTo(VOTE_REMINDER_DAYS) == 1 &amp;&amp; TimeUnit.MILLISECONDS.toDays(System.currentTimeMillis() - prefHandler.getLong(PrefKey.VOTE_REMINDER_LAST_CHECK, 0)) &gt; VOTE_REMINDER_DAYS</ID>
     <ID>MaxLineLength:SelectSingleMethodDialogFragment.kt:SelectSingleMethodDialogFragment.Companion$fun</ID>
     <ID>MaxLineLength:SetupSyncDialogFragment.kt:SetupSyncDialogFragment$if (!it) CrashHandler.report(IllegalStateException("setupSynchronization returned false "))</ID>
@@ -1011,7 +1012,6 @@
     <ID>NewLineAtEndOfFile:Bank.kt:org.totschnig.myexpenses.model2.Bank.kt</ID>
     <ID>NewLineAtEndOfFile:BankingFeature.kt:org.totschnig.myexpenses.feature.BankingFeature.kt</ID>
     <ID>NewLineAtEndOfFile:BaseDialogFragment.kt:org.totschnig.myexpenses.dialog.BaseDialogFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:BaseFunctionalityViewModel.kt:org.totschnig.myexpenses.viewmodel.BaseFunctionalityViewModel.kt</ID>
     <ID>NewLineAtEndOfFile:BaseHelpTest.kt:org.totschnig.myexpenses.util.BaseHelpTest.kt</ID>
     <ID>NewLineAtEndOfFile:BasePreferenceIOBRFragment.kt:org.totschnig.myexpenses.fragment.preferences.BasePreferenceIOBRFragment.kt</ID>
     <ID>NewLineAtEndOfFile:BaseTestWithRepository.kt:org.totschnig.myexpenses.BaseTestWithRepository.kt</ID>
@@ -1283,9 +1283,7 @@
     <ID>NewLineAtEndOfFile:RepositoryTagsTest.kt:org.totschnig.myexpenses.db2.RepositoryTagsTest.kt</ID>
     <ID>NewLineAtEndOfFile:ResourceStorage.kt:org.totschnig.myexpenses.sync.ResourceStorage.kt</ID>
     <ID>NewLineAtEndOfFile:ResourceStorageTest.kt:org.totschnig.myexpenses.sync.ResourceStorageTest.kt</ID>
-    <ID>NewLineAtEndOfFile:RestoreActivity.kt:org.totschnig.myexpenses.activity.RestoreActivity.kt</ID>
     <ID>NewLineAtEndOfFile:RestoreFromCloudDialogFragment.kt:org.totschnig.myexpenses.dialog.RestoreFromCloudDialogFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:RestoreViewModel.kt:org.totschnig.myexpenses.viewmodel.RestoreViewModel.kt</ID>
     <ID>NewLineAtEndOfFile:ReviewManager.kt:org.totschnig.myexpenses.util.distrib.ReviewManager.kt</ID>
     <ID>NewLineAtEndOfFile:RoadmapRepository.kt:org.totschnig.myexpenses.viewmodel.repository.RoadmapRepository.kt</ID>
     <ID>NewLineAtEndOfFile:RoadmapService.kt:org.totschnig.myexpenses.retrofit.RoadmapService.kt</ID>
@@ -1494,7 +1492,6 @@
     <ID>ThrowingExceptionsWithoutMessageOrCause:TransactionMapper.kt:TransactionMapper$NullPointerException()</ID>
     <ID>ThrowsCount:AbstractSyncBackendProvider.kt:AbstractSyncBackendProvider$@Throws(Exception::class) override suspend fun setUp</ID>
     <ID>ThrowsCount:Archive.kt:fun SupportSQLiteDatabase.archive: Long</ID>
-    <ID>ThrowsCount:BackupUtils.kt:@Synchronized fun doBackup: Result&lt;Pair&lt;DocumentFile, List&lt;DocumentFile&gt;&gt;&gt;</ID>
     <ID>ThrowsCount:ImageOptimizer.kt:ImageOptimizer$fun optimize</ID>
     <ID>ThrowsCount:ImportDataViewModel.kt:ImportDataViewModel$fun insertAccounts: Int</ID>
     <ID>ThrowsCount:MoreDbUtils.kt:fun parseCategoriesFromXml: List&lt;CategoryTreeItem&gt;</ID>

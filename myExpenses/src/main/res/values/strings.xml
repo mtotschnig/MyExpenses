@@ -669,6 +669,7 @@
     <string name="pref_security_export_passphrase_summary">Backups will be encrypted with this passphrase</string>
     <string name="backup_is_encrypted">The backup file is encrypted. In order to decrypt it, you need to specify its passphrase.</string>
     <string name="backup_wrong_password">The backup file seems encrypted with a different passphrase.</string>
+    <string name="backup_error_passphrase_decryption">The saved backup passphrase cannot be decrypted. Please reset your passphrase in Settings.</string>
     <string name="passphrase_for_synchronization">Enter a passphrase, if you want synchronization data on this backend to be encrypted.</string>
     <string name="sync_backend_is_encrypted">Remote backend is encrypted. You need to specify a passphrase.</string>
     <string name="sync_backend_wrong_passphrase">Remote backend seems encrypted with a different passphrase.</string>

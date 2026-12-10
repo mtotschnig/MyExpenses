@@ -13,6 +13,9 @@ import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
+class DecryptionException(message: String? = null, cause: Throwable? = null) :
+    RuntimeException(message, cause)
+
 class SecurePreferenceDataStore(context: Context) : PreferenceDataStore() {
 
     private val prefs: SharedPreferences =
@@ -53,19 +56,18 @@ class SecurePreferenceDataStore(context: Context) : PreferenceDataStore() {
         return Base64.encodeToString(combined, Base64.NO_WRAP)
     }
 
-    private fun decrypt(encryptedBase64: String): String? {
-        return try {
-            val combined = Base64.decode(encryptedBase64, Base64.NO_WRAP)
-            if (combined.size < 12) return null
-            val iv = combined.copyOfRange(0, 12)
-            val encryptedBytes = combined.copyOfRange(12, combined.size)
-            val cipher = Cipher.getInstance("AES/GCM/NoPadding")
-            val spec = GCMParameterSpec(128, iv)
-            cipher.init(Cipher.DECRYPT_MODE, getOrCreateSecretKey(), spec)
-            String(cipher.doFinal(encryptedBytes), Charsets.UTF_8)
-        } catch (_: Exception) {
-            null
-        }
+    @Suppress("TooGenericExceptionCaught")
+    private fun decrypt(encryptedBase64: String): String = try {
+        val combined = Base64.decode(encryptedBase64, Base64.NO_WRAP)
+        require(combined.size >= 12) { "Invalid encrypted data size" }
+        val iv = combined.copyOfRange(0, 12)
+        val encryptedBytes = combined.copyOfRange(12, combined.size)
+        val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+        val spec = GCMParameterSpec(128, iv)
+        cipher.init(Cipher.DECRYPT_MODE, getOrCreateSecretKey(), spec)
+        String(cipher.doFinal(encryptedBytes), Charsets.UTF_8)
+    } catch (e: Exception) {
+        throw DecryptionException("Failed to decrypt preference", e)
     }
 
     override fun putString(key: String, value: String?) {
@@ -75,7 +77,7 @@ class SecurePreferenceDataStore(context: Context) : PreferenceDataStore() {
 
     override fun getString(key: String, defValue: String?): String? {
         val encryptedValue = prefs.getString(key, null) ?: return defValue
-        return decrypt(encryptedValue) ?: defValue
+        return decrypt(encryptedValue)
     }
 
     override fun putBoolean(key: String, value: Boolean) {

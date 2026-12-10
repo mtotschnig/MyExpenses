@@ -15,6 +15,11 @@ import androidx.datastore.preferences.core.edit
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
+import java.io.File
+import java.io.IOException
+import java.io.PushbackInputStream
+import java.security.GeneralSecurityException
+import javax.inject.Inject
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -29,13 +34,13 @@ import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.provider.BACKUP_DB_FILE_NAME
 import org.totschnig.myexpenses.provider.BACKUP_PREF_FILE_NAME
 import org.totschnig.myexpenses.provider.CALENDAR_FULL_PATH_PROJECTION
-import org.totschnig.myexpenses.provider.KEY_URI
 import org.totschnig.myexpenses.provider.DatabaseVersionPeekHelper
 import org.totschnig.myexpenses.provider.DbUtils
 import org.totschnig.myexpenses.provider.INVALID_CALENDAR_ID
 import org.totschnig.myexpenses.provider.KEY_PLANID
 import org.totschnig.myexpenses.provider.KEY_ROWID
 import org.totschnig.myexpenses.provider.KEY_SYNC_ACCOUNT_NAME
+import org.totschnig.myexpenses.provider.KEY_URI
 import org.totschnig.myexpenses.provider.KEY_UUID
 import org.totschnig.myexpenses.provider.PlannerUtils
 import org.totschnig.myexpenses.provider.PlannerUtils.Companion.copyEventData
@@ -60,11 +65,6 @@ import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import org.totschnig.myexpenses.util.crypt.EncryptionHelper
 import org.totschnig.myexpenses.util.io.FileCopyUtils
 import timber.log.Timber
-import java.io.File
-import java.io.IOException
-import java.io.PushbackInputStream
-import java.security.GeneralSecurityException
-import javax.inject.Inject
 
 class RestoreViewModel(application: Application) : ContentResolvingAndroidViewModel(application) {
 
@@ -178,19 +178,21 @@ class RestoreViewModel(application: Application) : ContentResolvingAndroidViewMo
                 if (!backupFile.exists()) {
                     failureResult(
                         R.string.restore_backup_file_not_found,
-                        BACKUP_DB_FILE_NAME, workingDir
+                        BACKUP_DB_FILE_NAME,
+                        workingDir
                     )
                     return@launch
                 }
                 if (!backupPrefFile.exists()) {
                     failureResult(
                         R.string.restore_backup_file_not_found,
-                        BACKUP_PREF_FILE_NAME, workingDir
+                        BACKUP_PREF_FILE_NAME,
+                        workingDir
                     )
                     return@launch
                 }
 
-                //peek into file to inspect version
+                // peek into file to inspect version
                 versionPeekHelper.checkVersion(application, backupFile.path).onFailure {
                     failureResult(it)
                     if (it is SQLiteException) {
@@ -199,13 +201,15 @@ class RestoreViewModel(application: Application) : ContentResolvingAndroidViewMo
                     return@launch
                 }
 
-                //peek into preferences to see if there is a calendar configured
+                // peek into preferences to see if there is a calendar configured
                 val internalAppDir = application.filesDir.parentFile!!
                 val sharedPrefsDir = File(internalAppDir.path + "/shared_prefs/")
                 sharedPrefsDir.mkdir()
                 if (!sharedPrefsDir.isDirectory) {
                     CrashHandler.report(
-                        Exception("Could not access shared preferences directory at ${sharedPrefsDir.absolutePath}")
+                        Exception(
+                            "Could not access shared preferences directory at ${sharedPrefsDir.absolutePath}"
+                        )
                     )
                     failureResult(R.string.restore_preferences_failure)
                     return@launch
@@ -214,7 +218,8 @@ class RestoreViewModel(application: Application) : ContentResolvingAndroidViewMo
                 if (!FileCopyUtils.copy(backupPrefFile, tempPrefFile)) {
                     CrashHandler.report(
                         Exception("Preferences restore failed"),
-                        "FAILED_COPY_OPERATION", String.format(
+                        "FAILED_COPY_OPERATION",
+                        String.format(
                             "%s => %s",
                             backupPrefFile.absolutePath,
                             tempPrefFile.absolutePath
@@ -260,12 +265,12 @@ class RestoreViewModel(application: Application) : ContentResolvingAndroidViewMo
                             return@launch
                         } == false
                     ) {
-                        //the calendar configured in the backup does not exist
+                        // the calendar configured in the backup does not exist
                         currentPlannerId = plannerUtils.checkPlanner()
                         currentPlannerPath =
                             prefHandler.getString(PrefKey.PLANNER_CALENDAR_PATH, "")
                         if (INVALID_CALENDAR_ID == currentPlannerId) {
-                            //there is no locally configured calendar, we create a new one
+                            // there is no locally configured calendar, we create a new one
                             //noinspection MissingPermission
                             currentPlannerId = plannerUtils.createPlanner(false)
                             currentPlannerPath =
@@ -293,24 +298,26 @@ class RestoreViewModel(application: Application) : ContentResolvingAndroidViewMo
                 if (DbUtils.restore(getApplication(), backupFile, encrypt)) {
                     publishProgress(R.string.restore_db_success)
 
-                    //since we already started reading settings, we can not just copy the file
-                    //unless I found a way
-                    //either to close the shared preferences and read it again
-                    //or to find out if we are on a new install without reading preferences
+                    // since we already started reading settings, we can not just copy the file
+                    // unless I found a way
+                    // either to close the shared preferences and read it again
+                    // or to find out if we are on a new install without reading preferences
                     //
-                    //we open the backup file and read every entry
-                    //getSharedPreferences does not allow to access file if it not in private data directory
-                    //hence we copy it there first
-                    //upon application install does not exist yet
+                    // we open the backup file and read every entry
+                    // getSharedPreferences does not allow to access file if it not in private data directory
+                    // hence we copy it there first
+                    // upon application install does not exist yet
                     application.settings
                         .unregisterOnSharedPreferenceChangeListener(application)
                     val edit = application.settings.edit()
                     application.settings.all.forEach {
                         val key = it.key
-                        if (key != prefHandler.getKey(PrefKey.NEW_LICENCE) && key != prefHandler.getKey(
+                        if (key != prefHandler.getKey(PrefKey.NEW_LICENCE) &&
+                            key != prefHandler.getKey(
                                 PrefKey.LICENCE_EMAIL
-                            )
-                            && !key.startsWith("acra") && key != prefHandler.getKey(PrefKey.FIRST_INSTALL_VERSION)
+                            ) &&
+                            !key.startsWith("acra") &&
+                            key != prefHandler.getKey(PrefKey.FIRST_INSTALL_VERSION)
                         ) {
                             edit.remove(key)
                         }
@@ -363,9 +370,16 @@ class RestoreViewModel(application: Application) : ContentResolvingAndroidViewMo
                     }
                     edit.putBoolean(prefHandler.getKey(PrefKey.ENCRYPT_DATABASE), encrypt)
                     edit.apply()
+                    if (isEncrypted && !password.isNullOrEmpty()) {
+                        application.appComponent.securePreferenceDataStore()
+                            .putString(prefHandler.getKey(PrefKey.EXPORT_PASSWORD), password)
+                    } else {
+                        application.appComponent.securePreferenceDataStore()
+                            .putString(prefHandler.getKey(PrefKey.EXPORT_PASSWORD), null)
+                    }
                     tempPrefFile.delete()
                     publishProgress(R.string.restore_preferences_success)
-                    //if a user restores a backup we do not want past plan instances to flood the database
+                    // if a user restores a backup we do not want past plan instances to flood the database
                     prefHandler.putLong(
                         PrefKey.PLANNER_LAST_EXECUTION_TIMESTAMP,
                         System.currentTimeMillis()
@@ -378,21 +392,25 @@ class RestoreViewModel(application: Application) : ContentResolvingAndroidViewMo
                         .registerOnSharedPreferenceChangeListener(application)
                     Timber.i("now emptying event cache")
                     contentResolver.delete(
-                        TransactionProvider.EVENT_CACHE_URI, null, null
+                        TransactionProvider.EVENT_CACHE_URI,
+                        null,
+                        null
                     )
 
-                    //now handling pictures
-                    //1.stale uris in the backup can be ignored1
-                    //delete from db
+                    // now handling pictures
+                    // 1.stale uris in the backup can be ignored1
+                    // delete from db
                     contentResolver.delete(
-                        TransactionProvider.STALE_IMAGES_URI, null, null
+                        TransactionProvider.STALE_IMAGES_URI,
+                        null,
+                        null
                     )
-                    //2. all images that are left over in external and
-                    //internal picture dir are now stale
+                    // 2. all images that are left over in external and
+                    // internal picture dir are now stale
                     registerAsStale(false)
                     registerAsStale(true)
 
-                    //3. move pictures home and update uri
+                    // 3. move pictures home and update uri
                     val backupPictureDir = File(workingDir, ZipUtils.PICTURES)
                     val backupFiles = backupPictureDir.listFiles() ?: emptyArray()
                     contentResolver.query(
@@ -408,15 +426,17 @@ class RestoreViewModel(application: Application) : ContentResolvingAndroidViewMo
                             val fromBackup = cursor.getString(1)
                             val selection = "$KEY_URI = ?"
                             val selectionArguments = arrayOf(fromBackup)
-                            val restored = (backupFiles.firstOrNull { file ->
-                                file.name.startsWith("${rowId}_")
-                            }?.let {
-                                it to it.nameWithoutExtension.substringAfter('_')
-                            } ?: Uri.parse(fromBackup).lastPathSegment?.let { fileName ->
-                                //legacy backups
-                                backupFiles.firstOrNull { it.name == fileName }
-                                    ?.let { it to it.nameWithoutExtension }
-                            })?.let { (image, fileName) ->
+                            val restored = (
+                                backupFiles.firstOrNull { file ->
+                                    file.name.startsWith("${rowId}_")
+                                }?.let {
+                                    it to it.nameWithoutExtension.substringAfter('_')
+                                } ?: Uri.parse(fromBackup).lastPathSegment?.let { fileName ->
+                                    // legacy backups
+                                    backupFiles.firstOrNull { it.name == fileName }
+                                        ?.let { it to it.nameWithoutExtension }
+                                }
+                                )?.let { (image, fileName) ->
                                 val restoredImage = PictureDirHelper.getOutputMediaFile(
                                     fileName = fileName,
                                     temp = false,
@@ -438,7 +458,9 @@ class RestoreViewModel(application: Application) : ContentResolvingAndroidViewMo
                                         selectionArguments
                                     )
                                     true
-                                } else false
+                                } else {
+                                    false
+                                }
                             }
                             if (restored != true) {
                                 CrashHandler.report(
@@ -456,7 +478,8 @@ class RestoreViewModel(application: Application) : ContentResolvingAndroidViewMo
                 }
             } catch (e: Exception) {
                 CrashHandler.report(
-                    e, mapOf(
+                    e,
+                    mapOf(
                         "fileUri" to (fileUri?.toString() ?: "null"),
                         "syncAccountName" to (syncAccountName ?: "null"),
                         "backupFromSync" to (backupFromSync ?: "null")
@@ -479,8 +502,11 @@ class RestoreViewModel(application: Application) : ContentResolvingAndroidViewMo
         val projection =
             arrayOf(KEY_ROWID, KEY_SYNC_ACCOUNT_NAME)
         contentResolver.query(
-            TransactionProvider.ACCOUNTS_URI, projection,
-            "$KEY_SYNC_ACCOUNT_NAME IS NOT null", null, null
+            TransactionProvider.ACCOUNTS_URI,
+            projection,
+            "$KEY_SYNC_ACCOUNT_NAME IS NOT null",
+            null,
+            null
         )?.use {
             val sharedPreferences = application.settings
             val editor = sharedPreferences.edit()
@@ -560,7 +586,8 @@ class RestoreViewModel(application: Application) : ContentResolvingAndroidViewMo
         )
         val calendarPath = prefHandler.getString(PrefKey.PLANNER_CALENDAR_PATH, "")
         Timber.d(
-            "restore plans to calendar with id %s and path %s", calendarIdFromBackup,
+            "restore plans to calendar with id %s and path %s",
+            calendarIdFromBackup,
             calendarPath
         )
         var restoredPlansCount = 0
@@ -568,8 +595,8 @@ class RestoreViewModel(application: Application) : ContentResolvingAndroidViewMo
             contentResolver.query(
                 CalendarContract.Calendars.CONTENT_URI,
                 arrayOf(CalendarContract.Calendars._ID),
-                CALENDAR_FULL_PATH_PROJECTION
-                        + " = ?",
+                CALENDAR_FULL_PATH_PROJECTION +
+                    " = ?",
                 arrayOf(calendarPath),
                 null
             )?.use {
@@ -584,10 +611,15 @@ class RestoreViewModel(application: Application) : ContentResolvingAndroidViewMo
                         calendarId
                     )
                     contentResolver.query(
-                        TEMPLATES_URI, arrayOf(
-                            KEY_ROWID, KEY_PLANID,
+                        TEMPLATES_URI,
+                        arrayOf(
+                            KEY_ROWID,
+                            KEY_PLANID,
                             KEY_UUID
-                        ), "$KEY_PLANID IS NOT null", null, null
+                        ),
+                        "$KEY_PLANID IS NOT null",
+                        null,
+                        null
                     )?.use { plan ->
                         if (plan.moveToFirst()) {
                             do {
@@ -597,8 +629,9 @@ class RestoreViewModel(application: Application) : ContentResolvingAndroidViewMo
                                 if (contentResolver.query(
                                         CalendarContract.Events.CONTENT_URI,
                                         arrayOf(CalendarContract.Events._ID),
-                                        CalendarContract.Events.CALENDAR_ID + " = ? AND " + CalendarContract.Events.DESCRIPTION
-                                                + " LIKE ?",
+                                        CalendarContract.Events.CALENDAR_ID + " = ? AND " +
+                                            CalendarContract.Events.DESCRIPTION +
+                                            " LIKE ?",
                                         arrayOf(calendarId.toString(), "%$uuid%"),
                                         null
                                     )?.use { event ->
@@ -606,7 +639,9 @@ class RestoreViewModel(application: Application) : ContentResolvingAndroidViewMo
                                             val newPlanId = event.getLong(0)
                                             Timber.d(
                                                 "Looking for event with uuid %s: found id %d. Original event had id %d",
-                                                uuid, newPlanId, oldPlanId
+                                                uuid,
+                                                newPlanId,
+                                                oldPlanId
                                             )
                                             if (newPlanId != oldPlanId) {
                                                 planValues.put(
@@ -615,8 +650,11 @@ class RestoreViewModel(application: Application) : ContentResolvingAndroidViewMo
                                                 )
                                                 val updated = contentResolver.update(
                                                     ContentUris.withAppendedId(
-                                                        TEMPLATES_URI, templateId
-                                                    ), planValues, null,
+                                                        TEMPLATES_URI,
+                                                        templateId
+                                                    ),
+                                                    planValues,
+                                                    null,
                                                     null
                                                 )
                                                 if (updated > 0) {
@@ -630,7 +668,9 @@ class RestoreViewModel(application: Application) : ContentResolvingAndroidViewMo
                                                 restoredPlansCount++
                                             }
                                             true
-                                        } else false
+                                        } else {
+                                            false
+                                        }
                                     } == false
                                 ) {
                                     Timber.d(
@@ -659,17 +699,21 @@ class RestoreViewModel(application: Application) : ContentResolvingAndroidViewMo
                                                     restoredPlansCount++
                                                 }
                                                 true
-                                            } else false
+                                            } else {
+                                                false
+                                            }
                                         } == false
                                     ) {
-                                        //need to set eventId to null
+                                        // need to set eventId to null
                                         planValues.putNull(KEY_PLANID)
                                         contentResolver.update(
                                             ContentUris.withAppendedId(
                                                 TEMPLATES_URI,
                                                 templateId
                                             ),
-                                            planValues, null, null
+                                            planValues,
+                                            null,
+                                            null
                                         )
                                     }
                                 }

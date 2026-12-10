@@ -54,4 +54,10 @@ class SecureEditTextPreference @JvmOverloads constructor(
             }
         }
     }
+
+    override fun getPersistedString(defaultReturnValue: String?): String? = try {
+        super.getPersistedString(defaultReturnValue)
+    } catch (_: DecryptionException) {
+        defaultReturnValue
+    }
 }
