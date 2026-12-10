@@ -179,6 +179,7 @@ open class MyApplication :
         if (!syncService) {
             ProcessLifecycleOwner.get().lifecycle.addObserver(this)
             settings.registerOnSharedPreferenceChangeListener(this)
+            appComponent.securePreferenceDataStore().registerOnSharedPreferenceChangeListener(this)
             register(this)
         }
         licenceHandler.init()

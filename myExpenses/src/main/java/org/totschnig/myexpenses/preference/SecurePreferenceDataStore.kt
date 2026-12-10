@@ -70,6 +70,18 @@ class SecurePreferenceDataStore(context: Context) : PreferenceDataStore() {
         throw DecryptionException("Failed to decrypt preference", e)
     }
 
+    fun registerOnSharedPreferenceChangeListener(
+        listener: SharedPreferences.OnSharedPreferenceChangeListener
+    ) {
+        prefs.registerOnSharedPreferenceChangeListener(listener)
+    }
+
+    fun unregisterOnSharedPreferenceChangeListener(
+        listener: SharedPreferences.OnSharedPreferenceChangeListener
+    ) {
+        prefs.unregisterOnSharedPreferenceChangeListener(listener)
+    }
+
     override fun putString(key: String, value: String?) {
         val encryptedValue = value?.let { encrypt(it) }
         prefs.edit { putString(key, encryptedValue) }
