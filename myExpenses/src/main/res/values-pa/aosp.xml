@@ -65,4 +65,6 @@
     <string name="menu_import">"ਆਯਾਤ ਕਰੋ"</string>
     <string name="flag_inactive">"ਅਕਿਰਿਆਸ਼ੀਲ"</string>
     <string name="options">"ਵਿਕਲਪ"</string>
+    <string name="next_button_label">"ਅੱਗੇ"</string>
+    <string name="more_button_label">"ਹੋਰ"</string>
 </resources>

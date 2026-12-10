@@ -175,4 +175,6 @@
     <string name="negation">"ನಕಾರ"</string>
     <string name="at_start">ಪ್ರಾರಂಭ</string>
     <string name="at_end">ಕೊನೆ</string>
+    <string name="next_button_label">"ಮುಂದೆ"</string>
+    <string name="more_button_label">"ಇನ್ನಷ್ಟು"</string>
 </resources>

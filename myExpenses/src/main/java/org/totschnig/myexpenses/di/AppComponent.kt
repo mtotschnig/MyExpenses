@@ -7,6 +7,8 @@ import com.google.gson.Gson
 import com.squareup.picasso.Picasso
 import dagger.BindsInstance
 import dagger.Component
+import javax.inject.Named
+import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineDispatcher
 import okhttp3.OkHttpClient
 import org.totschnig.myexpenses.MyApplication
@@ -39,9 +41,6 @@ import org.totschnig.myexpenses.feature.OcrFeature
 import org.totschnig.myexpenses.fragment.CsvImportDataFragment
 import org.totschnig.myexpenses.fragment.CsvImportParseFragment
 import org.totschnig.myexpenses.fragment.HistoryChart
-import org.totschnig.myexpenses.fragment.OnBoardingPrivacyFragment
-import org.totschnig.myexpenses.fragment.OnboardingDataFragment
-import org.totschnig.myexpenses.fragment.OnboardingUiFragment
 import org.totschnig.myexpenses.fragment.PartiesList
 import org.totschnig.myexpenses.fragment.PlannerFragment.PlanInstanceViewHolder
 import org.totschnig.myexpenses.fragment.StaleImagesList
@@ -81,6 +80,7 @@ import org.totschnig.myexpenses.viewmodel.FeatureViewModel
 import org.totschnig.myexpenses.viewmodel.LicenceValidationViewModel
 import org.totschnig.myexpenses.viewmodel.MyExpensesViewModel
 import org.totschnig.myexpenses.viewmodel.OcrViewModel
+import org.totschnig.myexpenses.viewmodel.OnboardingViewModel
 import org.totschnig.myexpenses.viewmodel.PlannerViewModel
 import org.totschnig.myexpenses.viewmodel.PriceHistoryViewModel
 import org.totschnig.myexpenses.viewmodel.PrintLayoutConfigurationViewModel
@@ -94,12 +94,14 @@ import org.totschnig.myexpenses.widget.AbstractListWidget
 import org.totschnig.myexpenses.widget.AccountRemoteViewsFactory
 import org.totschnig.myexpenses.widget.BudgetWidget
 import org.totschnig.myexpenses.widget.TemplateRemoteViewsFactory
-import javax.inject.Named
-import javax.inject.Singleton
 
 @Singleton
 @Component(
-    modules = [AppModule::class, UiModule::class, NetworkModule::class, LicenceModule::class, DataModule::class, CoroutineModule::class, ViewModelModule::class, FeatureModule::class, CrashHandlerModule::class, SyncModule::class, ConfigurationModule::class]
+    modules = [
+        AppModule::class, UiModule::class, NetworkModule::class, LicenceModule::class,
+        DataModule::class, CoroutineModule::class, ViewModelModule::class, FeatureModule::class,
+        CrashHandlerModule::class, SyncModule::class, ConfigurationModule::class
+    ]
 )
 interface AppComponent {
     @Component.Builder
@@ -211,7 +213,7 @@ interface AppComponent {
 
     fun inject(transactionProvider: BaseTransactionProvider)
 
-    fun inject(onboardingDataFragment: OnboardingDataFragment)
+    fun inject(onboardingViewModel: OnboardingViewModel)
 
     fun inject(budgetViewModel: BudgetViewModel)
 
@@ -231,8 +233,6 @@ interface AppComponent {
 
     fun inject(selectFromTableDialogFragment: SelectFromTableDialogFragment)
 
-    fun inject(onBoardingPrivacyFragment: OnBoardingPrivacyFragment)
-
     fun inject(remindRateDialogFragment: RemindRateDialogFragment)
 
     fun inject(templateRemoteViewsFactory: TemplateRemoteViewsFactory)
@@ -243,13 +243,11 @@ interface AppComponent {
 
     fun inject(budgetWidget: BudgetWidget)
 
-    fun inject(onboardingUiFragment: OnboardingUiFragment)
-
     fun inject(planInstanceViewHolder: PlanInstanceViewHolder)
 
     fun inject(basePreferenceFragment: BasePreferenceFragment)
 
-    fun inject(calendarListPreferenceDialogFragmentCompat: CalendarListPreferenceDialogFragmentCompat)
+    fun inject(clpdfc: CalendarListPreferenceDialogFragmentCompat)
 
     fun inject(extendProLicenceDialogFragment: ExtendProLicenceDialogFragment)
 

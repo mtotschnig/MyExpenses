@@ -44,66 +44,6 @@
         <error line="48" column="101" source="standard:max-line-length" />
         <error line="91" column="1" source="standard:final-newline" />
     </file>
-    <file name="src/main/java/org/totschnig/webui/WebInputService.kt">
-        <error line="3" column="1" source="standard:import-ordering" />
-        <error line="158" column="9" source="standard:comment-spacing" />
-        <error line="159" column="9" source="standard:comment-spacing" />
-        <error line="160" column="9" source="standard:comment-spacing" />
-        <error line="217" column="1" source="standard:no-consecutive-blank-lines" />
-        <error line="238" column="1" source="standard:no-empty-first-line-in-method-block" />
-        <error line="276" column="74" source="standard:wrapping" />
-        <error line="276" column="75" source="standard:argument-list-wrapping" />
-        <error line="327" column="1" source="standard:no-empty-first-line-in-method-block" />
-        <error line="341" column="37" source="standard:comment-spacing" />
-        <error line="359" column="52" source="standard:argument-list-wrapping" />
-        <error line="359" column="79" source="standard:argument-list-wrapping" />
-        <error line="359" column="111" source="standard:argument-list-wrapping" />
-        <error line="360" column="52" source="standard:argument-list-wrapping" />
-        <error line="360" column="77" source="standard:argument-list-wrapping" />
-        <error line="360" column="107" source="standard:argument-list-wrapping" />
-        <error line="363" column="52" source="standard:argument-list-wrapping" />
-        <error line="363" column="86" source="standard:argument-list-wrapping" />
-        <error line="363" column="125" source="standard:argument-list-wrapping" />
-        <error line="364" column="52" source="standard:argument-list-wrapping" />
-        <error line="364" column="78" source="standard:argument-list-wrapping" />
-        <error line="364" column="109" source="standard:argument-list-wrapping" />
-        <error line="367" column="52" source="standard:argument-list-wrapping" />
-        <error line="367" column="86" source="standard:argument-list-wrapping" />
-        <error line="367" column="125" source="standard:argument-list-wrapping" />
-        <error line="368" column="52" source="standard:argument-list-wrapping" />
-        <error line="368" column="80" source="standard:argument-list-wrapping" />
-        <error line="368" column="113" source="standard:argument-list-wrapping" />
-        <error line="369" column="59" source="standard:argument-list-wrapping" />
-        <error line="369" column="89" source="standard:argument-list-wrapping" />
-        <error line="369" column="125" source="standard:argument-list-wrapping" />
-        <error line="371" column="52" source="standard:argument-list-wrapping" />
-        <error line="371" column="73" source="standard:argument-list-wrapping" />
-        <error line="371" column="99" source="standard:argument-list-wrapping" />
-        <error line="373" column="1" source="standard:indent" />
-        <error line="373" column="54" source="standard:wrapping" />
-        <error line="373" column="55" source="standard:argument-list-wrapping" />
-        <error line="375" column="37" source="standard:comment-spacing" />
-        <error line="420" column="1" source="standard:no-empty-first-line-in-method-block" />
-        <error line="429" column="23" source="standard:argument-list-wrapping" />
-        <error line="429" column="29" source="standard:argument-list-wrapping" />
-        <error line="443" column="40" source="standard:argument-list-wrapping" />
-        <error line="443" column="46" source="standard:argument-list-wrapping" />
-        <error line="456" column="47" source="standard:argument-list-wrapping" />
-        <error line="456" column="53" source="standard:argument-list-wrapping" />
-        <error line="468" column="27" source="standard:argument-list-wrapping" />
-        <error line="468" column="33" source="standard:argument-list-wrapping" />
-        <error line="485" column="27" source="standard:argument-list-wrapping" />
-        <error line="485" column="33" source="standard:argument-list-wrapping" />
-        <error line="494" column="18" source="standard:trailing-comma-on-call-site" />
-        <error line="501" column="20" source="standard:multiline-if-else" />
-        <error line="505" column="1" source="standard:blank-line-between-when-conditions" />
-        <error line="506" column="1" source="standard:blank-line-between-when-conditions" />
-        <error line="507" column="1" source="standard:blank-line-between-when-conditions" />
-        <error line="614" column="1" source="standard:blank-line-between-when-conditions" />
-        <error line="652" column="26" source="standard:trailing-comma-on-declaration-site" />
-        <error line="676" column="12" source="standard:multiline-if-else" />
-        <error line="725" column="1" source="standard:final-newline" />
-    </file>
     <file name="src/main/java/org/totschnig/webui/WebUiComponent.kt">
         <error line="25" column="1" source="standard:indent" />
         <error line="29" column="1" source="standard:final-newline" />

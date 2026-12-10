@@ -173,4 +173,6 @@
     <string name="options">"Επιλογές"</string>
     <string name="actions">"Ενέργειες"</string>
     <string name="search_clear_desc">"Εκκαθάριση κειμένου αναζήτησης"</string>
+    <string name="next_button_label">"Επόμενο"</string>
+    <string name="more_button_label">"Περισσότερα"</string>
 </resources>

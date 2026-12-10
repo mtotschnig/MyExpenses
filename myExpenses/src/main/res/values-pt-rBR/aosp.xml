@@ -174,4 +174,6 @@
     <string name="preview">"Visualizar"</string>
     <string name="widgets">"Widgets"</string>
     <string name="search_clear_desc">"Limpar texto da pesquisa"</string>
+    <string name="next_button_label">"Próxima"</string>
+    <string name="more_button_label">"Mais"</string>
 </resources>

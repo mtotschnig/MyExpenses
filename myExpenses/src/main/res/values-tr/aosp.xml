@@ -173,4 +173,6 @@
     <string name="actions">"Eylemler"</string>
     <string name="buttons">Düğmeler</string>
     <string name="search_clear_desc">"Arama metnini temizle"</string>
+    <string name="next_button_label">"İleri"</string>
+    <string name="more_button_label">"Diğer"</string>
 </resources>

@@ -322,4 +322,5 @@
     <string name="pref_share_target_username_key">share_target_username</string>
     <string name="pref_share_target_password_key">share_target_password</string>
     <string name="upgrade_licence_status">%1$s → %2$s</string>
+    <string name="onboarding_step_title_format" translatable="false">%1$d. %2$s</string>
 </resources>

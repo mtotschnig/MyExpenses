@@ -90,4 +90,6 @@
     <string name="options">"Сонголтууд"</string>
     <string name="actions">"Үйлдлүүд"</string>
     <string name="search_clear_desc">"Хайлтын текстийг арилгах"</string>
+    <string name="next_button_label">"Дараах"</string>
+    <string name="more_button_label">"Илүү"</string>
 </resources>

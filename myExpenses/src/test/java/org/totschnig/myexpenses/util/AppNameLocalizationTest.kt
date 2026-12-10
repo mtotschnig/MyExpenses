@@ -16,20 +16,22 @@ class AppNameLocalizationTest {
     @Test
     fun shouldBuildWithAppName() {
         val context = ApplicationProvider.getApplicationContext<Application>()
-        LocalizationTestHelper.checkAppNameLocalization(context, intArrayOf(
-            R.string.dialog_contrib_reminder_remove_limitation,
-            R.string.dialog_contrib_text_1,
-            R.string.dialog_contrib_text_2,
-            R.string.dialog_remind_rate_how_many_stars,
-            R.string.dialog_remind_rate_1,
-            R.string.plan_calendar_name,
-            R.string.calendar_permission_required,
-            R.string.warning_synchronization_folder_usage,
-            R.string.onboarding_ui_title,
-            R.string.crash_dialog_title,
-            R.string.crash_reports_user_info,
-            R.string.notifications_permission_required_planner
-        )) {
+        LocalizationTestHelper.checkAppNameLocalization(
+            context,
+            intArrayOf(
+                R.string.dialog_contrib_reminder_remove_limitation,
+                R.string.dialog_contrib_text_1,
+                R.string.dialog_contrib_text_2,
+                R.string.dialog_remind_rate_how_many_stars,
+                R.string.dialog_remind_rate_1,
+                R.string.plan_calendar_name,
+                R.string.calendar_permission_required,
+                R.string.warning_synchronization_folder_usage,
+                R.string.crash_dialog_title,
+                R.string.crash_reports_user_info,
+                R.string.notifications_permission_required_planner
+            )
+        ) {
             RuntimeEnvironment.setQualifiers(mapToQualifier(it))
             context
         }
@@ -45,12 +47,13 @@ class AppNameLocalizationTest {
             setLocale(locale)
             try {
                 Utils.getTellAFriendMessage(context)
-            } catch (e: Exception) {
+            } catch (_: Exception) {
                 failures.add(locale)
             }
         }
         if (failures.isNotEmpty()) {
-            Assert.fail("Non-compliant resources: " + failures.joinToString()
+            Assert.fail(
+                "Non-compliant resources: " + failures.joinToString()
             )
         }
     }
@@ -63,7 +66,8 @@ class AppNameLocalizationTest {
         val parts = locale.split("-").toTypedArray()
         return if (parts.size == 2) {
             parts[0] + "-r" + parts[1]
-        } else locale
+        } else {
+            locale
+        }
     }
-
 }

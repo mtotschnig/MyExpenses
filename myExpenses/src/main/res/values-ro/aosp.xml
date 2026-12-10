@@ -175,4 +175,6 @@
     <string name="delimiter_semicolon">"Punct și virgulă"</string>
     <string name="delimiter_tab">"Tabulator"</string>
     <string name="negation">"Negație"</string>
+    <string name="next_button_label">"Înainte"</string>
+    <string name="more_button_label">"Mai mult"</string>
 </resources>

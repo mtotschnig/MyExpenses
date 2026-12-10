@@ -72,4 +72,6 @@
     <string name="empty">"Prazno"</string>
     <string name="options">"Opcije"</string>
     <string name="actions">"Radnje"</string>
+    <string name="next_button_label">"Dalje"</string>
+    <string name="more_button_label">"Još"</string>
 </resources>

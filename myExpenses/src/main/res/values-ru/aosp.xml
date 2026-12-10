@@ -175,4 +175,6 @@
     <string name="actions">"Действия"</string>
     <string name="buttons">Кнопки</string>
     <string name="search_clear_desc">"Очистить поле поиска"</string>
+    <string name="next_button_label">"Далее"</string>
+    <string name="more_button_label">"Ещё"</string>
 </resources>

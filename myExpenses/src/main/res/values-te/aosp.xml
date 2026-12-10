@@ -170,4 +170,6 @@
     <string name="negation">"నిషేధం"</string>
     <string name="at_start">ప్రారంభం</string>
     <string name="at_end">ముగింపు</string>
+    <string name="next_button_label">"తర్వాత"</string>
+    <string name="more_button_label">"మరింత"</string>
 </resources>

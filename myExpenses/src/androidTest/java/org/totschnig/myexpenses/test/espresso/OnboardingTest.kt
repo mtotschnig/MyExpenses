@@ -2,98 +2,72 @@ package org.totschnig.myexpenses.test.espresso
 
 import android.content.Intent
 import android.icu.util.Currency
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextClearance
+import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ActivityScenario
-import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.Espresso.pressBack
-import androidx.test.espresso.IdlingRegistry
-import androidx.test.espresso.IdlingResource
-import androidx.test.espresso.action.ViewActions.click
-import androidx.test.espresso.action.ViewActions.swipeLeft
-import androidx.test.espresso.action.ViewActions.swipeRight
 import androidx.test.espresso.intent.Intents
 import androidx.test.espresso.intent.matcher.IntentMatchers
-import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
-import androidx.test.espresso.matcher.ViewMatchers.withId
-import androidx.test.espresso.matcher.ViewMatchers.withText
-import androidx.viewpager2.widget.ViewPager2
-import com.adevinta.android.barista.assertion.BaristaVisibilityAssertions
 import com.google.common.truth.Truth.assertThat
-import org.hamcrest.CoreMatchers.allOf
-import org.junit.After
 import org.junit.Assume
 import org.junit.Before
 import org.junit.BeforeClass
+import org.junit.Rule
 import org.junit.Test
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.activity.MyExpensesV2
 import org.totschnig.myexpenses.activity.OnboardingActivity
+import org.totschnig.myexpenses.compose.TestTags
 import org.totschnig.myexpenses.injector
 import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.provider.KEY_CODE
 import org.totschnig.myexpenses.provider.KEY_FRACTION_DIGITS
+import org.totschnig.myexpenses.provider.KEY_LABEL
+import org.totschnig.myexpenses.provider.KEY_OPENING_BALANCE
+import org.totschnig.myexpenses.provider.TABLE_ACCOUNTS
 import org.totschnig.myexpenses.provider.TransactionProvider
 import org.totschnig.myexpenses.testutils.BaseUiTest
 import org.totschnig.myexpenses.testutils.TestShard4
 import org.totschnig.myexpenses.testutils.isOrchestrated
-import org.totschnig.myexpenses.util.Utils
 import org.totschnig.shared_test.CursorSubject.Companion.useAndAssert
 
 @TestShard4
 class OnboardingTest : BaseUiTest<OnboardingActivity>() {
 
-    private lateinit var viewPager2IdlingResource: ViewPager2IdlingResource
+    @get:Rule
+    val composeTestRule = createAndroidComposeRule<OnboardingActivity>()
 
     @Before
     fun launch() {
         testScenario =
             ActivityScenario.launch(Intent(targetContext, OnboardingActivity::class.java))
-        testScenario.onActivity {
-            viewPager2IdlingResource =
-                ViewPager2IdlingResource(it.findViewById(R.id.viewPager), "viewPagerIdlingResource")
-            IdlingRegistry.getInstance().register(viewPager2IdlingResource)
-        }
-    }
-
-    @After
-    fun tearDown() {
-        IdlingRegistry.getInstance().unregister(viewPager2IdlingResource)
-    }
-
-    @Test
-    fun navigateSwipe() {
-        checkPage(0)
-        swipeNext()
-        checkPage(1)
-        swipeNext()
-        checkPage(2)
-        swipePrevious()
-        checkPage(1)
-        swipePrevious()
-        checkPage(0)
     }
 
     @Test
     fun navigateButtonsAndBackKey() {
-        checkPage(0)
-        clickNextButton()
-        checkPage(1)
-        clickNextButton()
-        checkPage(2)
+        checkWelcomePage()
+        clickNextStep1()
+        clickNextStep2()
+        checkAccountSetupPage()
         pressBack()
-        checkPage(1)
         pressBack()
-        checkPage(0)
+        checkWelcomePage()
     }
 
     @Test
     fun getStarted() {
         Intents.init()
-        checkPage(0)
-        clickNextButton()
-        checkPage(1)
-        clickNextButton()
-        checkPage(2)
-        clickButton(R.id.suw_navbar_done)
+        checkWelcomePage()
+        navigateToAccountSetup()
+        checkAccountSetupPage()
+        clickGetStarted()
+
         Intents.intended(
             IntentMatchers.hasComponent(
                 MyExpensesV2::class.java.name
@@ -103,13 +77,72 @@ class OnboardingTest : BaseUiTest<OnboardingActivity>() {
     }
 
     @Test
+    fun onboarding_opensRestoreBottomSheet() {
+        // Click bottom-left restore icon button in fixed bottom bar
+        composeTestRule.onNodeWithContentDescription(getString(R.string.onboarding_btn_restore))
+            .performClick()
+
+        // Verify bottom sheet options appear
+        composeTestRule.onNodeWithText(getString(R.string.onboarding_restore_dialog_title))
+            .assertExists()
+        composeTestRule.onNodeWithText(getString(R.string.onboarding_restore_from_local))
+            .assertExists()
+    }
+
+    @Test
+    fun onboarding_createsAccountWithCustomDetails() {
+        navigateToAccountSetup()
+
+        // Type custom account label "Checking Account"
+        composeTestRule.onNodeWithText(getString(R.string.default_account_name))
+            .performTextClearance()
+        composeTestRule.onNodeWithText(getString(R.string.label))
+            .performTextInput("Checking Account")
+
+        // Enter custom opening balance "1500"
+        composeTestRule.onNodeWithText(getString(R.string.opening_balance))
+            .performTextClearance()
+        composeTestRule.onNodeWithText(getString(R.string.opening_balance))
+            .performTextInput("1500")
+
+        clickGetStarted()
+
+        // Verify custom account label and balance in database
+        targetContext.contentResolver.query(
+            TransactionProvider.ACCOUNTS_URI,
+            arrayOf(KEY_LABEL, KEY_OPENING_BALANCE),
+            "$TABLE_ACCOUNTS.$KEY_LABEL = ?",
+            arrayOf("Checking Account"),
+            null
+        ).useAndAssert {
+            movesToFirst()
+            hasString(0, "Checking Account")
+            hasLong(1, 150000L) // 1500.00 in minor units
+        }
+    }
+
+    @Test
+    fun onboarding_preservesStateOnOrientationChange() {
+        navigateToAccountSetup()
+
+        // Type custom account label "My Wallet"
+        composeTestRule.onNodeWithText(getString(R.string.default_account_name))
+            .performTextClearance()
+        composeTestRule.onNodeWithText(getString(R.string.label))
+            .performTextInput("My Wallet")
+
+        // Recreate activity to simulate orientation / configuration change
+        testScenario.recreate()
+
+        // Verify Step 3 remains open and custom label is preserved
+        checkAccountSetupPage()
+        composeTestRule.onNodeWithText("My Wallet").assertExists()
+    }
+
+    @Test
     fun onboarding_storesCustomFractionDigitsInDatabase() {
-        checkPage(0)
-        clickNextButton()
-        checkPage(1)
-        clickNextButton()
-        checkPage(2)
-        clickButton(R.id.suw_navbar_done)
+        navigateToAccountSetup()
+        clickGetStarted()
 
         val homeCurrency = prefHandler.getString(PrefKey.HOME_CURRENCY, null)
         assertThat(homeCurrency).isNotNull()
@@ -128,102 +161,62 @@ class OnboardingTest : BaseUiTest<OnboardingActivity>() {
 
     @Test
     fun onboardingWithEncryption_savesDataToEncryptedDatabase() {
+        // Go to Step 2 where Database Encryption switch lives
+        clickNextStep1()
+        composeTestRule.onNodeWithText(getString(R.string.encrypt_database)).performClick()
+        composeTestRule.waitForIdle()
+        clickNextStep2()
+        clickGetStarted()
 
-        // 2. Navigate to Privacy Page (Page 1) and enable Encryption
-        clickNextButton() // Move to Privacy
-        onView(withText(R.string.experimental)).perform(click())
-        onView(withText(R.string.encrypt_database)).perform(click()) // Toggle Encrypt Database
-        pressBack() // Dismiss info dialog if shown
-
-        // 3. Navigate to Data Page (Page 2) and save account
-        clickNextButton() // Move to Data
-        clickButton(R.id.suw_navbar_done) // Save account and finish onboarding
-
-        // 4. Verify preference was saved
         assertThat(prefHandler.encryptDatabase).isTrue()
 
-        // 5. Assert that the ENCRYPTED database file exists and contains the data,
-        // rather than the unencrypted database file.
         val dbNameProvider = targetContext.injector.databaseNameProvider()
         val unencryptedDb = targetContext.getDatabasePath(dbNameProvider(false))
         val encryptedDb = targetContext.getDatabasePath(dbNameProvider(true))
 
-        // Bug verification: Under the bug, data went to unencryptedDb, and encryptedDb either doesn't exist or is empty.
         assertThat(encryptedDb.exists()).isTrue()
         assertThat(unencryptedDb.exists()).isFalse()
-
     }
 
-    private fun swipeNext() {
-        onView(withId(R.id.viewPager)).perform(swipeLeft())
+    private fun navigateToAccountSetup() {
+        clickNextStep1()
+        clickNextStep2()
     }
 
-    private fun swipePrevious() {
-        onView(withId(R.id.viewPager)).perform(swipeRight())
+    private fun clickNextStep1() {
+        composeTestRule.onNodeWithTag(TestTags.Onboarding.STEP_1_NEXT).performScrollTo()
+            .performClick()
+        composeTestRule.waitForIdle()
     }
 
-    private fun clickNextButton() {
-        clickButton(R.id.suw_navbar_next)
+    private fun clickNextStep2() {
+        composeTestRule.onNodeWithTag(TestTags.Onboarding.STEP_2_NEXT).performScrollTo()
+            .performClick()
+        composeTestRule.waitForIdle()
     }
 
-    private fun clickButton(id: Int) {
-        onView(allOf(withId(id), isDisplayed())).perform(click())
+    private fun clickGetStarted() {
+        composeTestRule.onNodeWithText(getString(R.string.onboarding_get_started))
+            .performClick()
     }
 
-    private fun checkPage(page: Int) {
-        BaristaVisibilityAssertions.assertDisplayed(
-            withText(
-                when (page) {
-                    0 -> Utils.getTextWithAppName(
-                        targetContext, R.string.onboarding_ui_title
-                    ).toString()
+    private fun checkWelcomePage() {
+        val titleText = getString(R.string.onboarding_welcome_title, getString(R.string.app_name))
+        composeTestRule.onNodeWithText(titleText).assertExists()
+    }
 
-                    1 -> getString(R.string.onboarding_privacy_title)
-                    else -> getString(R.string.onboarding_data_title)
-                }
-            )
-        )
+    private fun checkAccountSetupPage() {
+        composeTestRule.onNodeWithText(
+            getString(R.string.onboarding_account_setup_intro)
+        ).assertExists()
     }
 
     companion object {
         @JvmStatic
         @BeforeClass
         fun checkIsOrchestrated() {
-            //when testing via am instrument, precondition of a clean state is not met
+            // when testing via am instrument, precondition of a clean state is not met
             Assume.assumeTrue(isOrchestrated)
         }
-    }
-}
-
-//https://stackoverflow.com/a/64931776/1199911
-class ViewPager2IdlingResource(viewPager: ViewPager2, name: String) : IdlingResource {
-
-    private val name: String
-    private var isIdle = true // Default to idle since we can't query the scroll state.
-    private var resourceCallback: IdlingResource.ResourceCallback? = null
-
-    init {
-        viewPager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
-            override fun onPageScrollStateChanged(state: Int) {
-                isIdle = (state == ViewPager2.SCROLL_STATE_IDLE // Treat dragging as idle, or Espresso will block itself when swiping.
-                        || state == ViewPager2.SCROLL_STATE_DRAGGING)
-                if (isIdle && resourceCallback != null) {
-                    resourceCallback!!.onTransitionToIdle()
-                }
-            }
-        })
-        this.name = name
-    }
-
-    override fun getName(): String {
-        return name
-    }
-
-    override fun isIdleNow(): Boolean {
-        return isIdle
-    }
-
-    override fun registerIdleTransitionCallback(resourceCallback: IdlingResource.ResourceCallback) {
-        this.resourceCallback = resourceCallback
     }
 }

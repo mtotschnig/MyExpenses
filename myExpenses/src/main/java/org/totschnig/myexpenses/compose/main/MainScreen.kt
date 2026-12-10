@@ -34,6 +34,7 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.ScaffoldDefaults
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
@@ -49,7 +50,7 @@ import androidx.compose.material3.adaptive.navigation.rememberListDetailPaneScaf
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffoldDefaults
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteType
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
@@ -81,9 +82,7 @@ import org.totschnig.myexpenses.activity.HELP_VARIANT_BALANCE_SHEET
 import org.totschnig.myexpenses.activity.HELP_VARIANT_PORTFOLIO
 import org.totschnig.myexpenses.activity.HELP_VARIANT_TRANSACTIONS
 import org.totschnig.myexpenses.activity.StartScreen
-import org.totschnig.myexpenses.compose.TEST_TAG_NAV_ACCOUNTS
-import org.totschnig.myexpenses.compose.TEST_TAG_NAV_OVERFLOW
-import org.totschnig.myexpenses.compose.TEST_TAG_NAV_TRANSACTIONS
+import org.totschnig.myexpenses.compose.TestTags
 import org.totschnig.myexpenses.compose.accounts.AccountEventHandler
 import org.totschnig.myexpenses.compose.accounts.AccountsScreen
 import org.totschnig.myexpenses.compose.conditional
@@ -118,14 +117,14 @@ sealed class Screen(
         icon = Icons.Default.AccountBalance,
         resourceId = R.string.accounts,
         paneRole = ListDetailPaneScaffoldRole.List,
-        testTag = TEST_TAG_NAV_ACCOUNTS
+        testTag = TestTags.Nav.ACCOUNTS
     )
 
     object Transactions : Screen(
         icon = Icons.AutoMirrored.Default.ReceiptLong,
         resourceId = R.string.import_select_transactions,
         paneRole = ListDetailPaneScaffoldRole.Detail,
-        testTag = TEST_TAG_NAV_TRANSACTIONS
+        testTag = TestTags.Nav.TRANSACTIONS
     )
 }
 
@@ -263,7 +262,7 @@ fun MainScreenAdaptive(
     val isLandscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
 
     var showBottomSheet by remember { mutableStateOf(false) }
-    val sheetState = rememberModalBottomSheetState()
+    val sheetState = rememberBottomSheetState(initialValue = SheetValue.Hidden)
 
     val calculatedLayoutType = NavigationSuiteScaffoldDefaults.navigationSuiteType(adaptiveInfo)
     val layoutType = when (preferredNavMode) {
@@ -455,7 +454,7 @@ fun MainScreenAdaptive(
 
                 (if (splitMenu) quickItems else menuConfig).forEach {
                     item(
-                        selected = if (it == MenuItem.WebUI) isWebUiActive else false,
+                        selected = it == MenuItem.WebUI && isWebUiActive,
                         onClick = {
                             it.onMenuItemClicked()
                         },
@@ -475,11 +474,11 @@ fun MainScreenAdaptive(
                             label = {
                                 NavigationItem(
                                     stringResource(
-                                        com.android.setupwizardlib.R.string.suw_more_button_label
+                                        R.string.more_button_label
                                     )
                                 )
                             },
-                            modifier = Modifier.testTag(TEST_TAG_NAV_OVERFLOW)
+                            modifier = Modifier.testTag(TestTags.Nav.OVERFLOW)
                         )
                     }
                 }
@@ -619,7 +618,6 @@ fun MainScreenAdaptive(
                                 showBottomSheet = false
                                 it.onMenuItemClicked()
                             },
-                        headlineContent = { Text(it.getLabel(LocalContext.current)) },
                         leadingContent = {
                             Icon(
                                 if (it == MenuItem.WebUI) {
@@ -636,7 +634,7 @@ fun MainScreenAdaptive(
                                 contentDescription = null
                             )
                         }
-                    )
+                    ) { Text(it.getLabel(LocalContext.current)) }
                 }
         }
     }

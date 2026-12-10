@@ -70,4 +70,6 @@
     <string name="flag_inactive">"İnaktiv"</string>
     <string name="options">"Seçimlər"</string>
     <string name="search_clear_desc">"Axtarış mətnini təmizləyin"</string>
+    <string name="next_button_label">"Növbəti"</string>
+    <string name="more_button_label">"Daha çox"</string>
 </resources>

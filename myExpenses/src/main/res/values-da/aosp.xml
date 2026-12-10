@@ -174,4 +174,6 @@
     <string name="options">"Valgmuligheder"</string>
     <string name="actions">"Handlinger"</string>
     <string name="search_clear_desc">"Ryd søgeteksten"</string>
+    <string name="next_button_label">"Næste"</string>
+    <string name="more_button_label">"Mere"</string>
 </resources>

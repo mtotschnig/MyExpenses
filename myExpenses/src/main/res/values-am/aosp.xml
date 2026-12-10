@@ -102,4 +102,6 @@
     <string name="options">"አማራጮች"</string>
     <string name="actions">"ተግባሮች"</string>
     <string name="search_clear_desc">"የፍለጋ ጽሑፍ ያጽዱ"</string>
+    <string name="next_button_label">"ቀጣይ"</string>
+    <string name="more_button_label">"ተጨማሪ"</string>
 </resources>

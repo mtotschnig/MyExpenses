@@ -66,4 +66,6 @@
     <string name="flag_inactive">"Haitumiki"</string>
     <string name="options">"Chaguo"</string>
     <string name="search_clear_desc">"Futa maandishi ya utafutaji"</string>
+    <string name="next_button_label">"Endelea"</string>
+    <string name="more_button_label">"Zaidi"</string>
 </resources>

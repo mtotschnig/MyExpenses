@@ -91,4 +91,6 @@
     <string name="empty">"Bosh"</string>
     <string name="options">"Opsionet"</string>
     <string name="actions">"Veprimet"</string>
+    <string name="next_button_label">"Përpara"</string>
+    <string name="more_button_label">"Më shumë"</string>
 </resources>

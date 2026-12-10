@@ -109,4 +109,6 @@
     <string name="options">"Asetukset"</string>
     <string name="actions">"Toiminnot"</string>
     <string name="search_clear_desc">"Tyhjennä hakuteksti"</string>
+    <string name="next_button_label">"Seuraava"</string>
+    <string name="more_button_label">"Lisää"</string>
 </resources>

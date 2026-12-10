@@ -172,4 +172,6 @@
     <string name="buttons">"Nút"</string>
     <string name="add_filter">Thêm bộ lọc</string>
     <string name="empty">RỖNG</string>
+    <string name="next_button_label">"Tiếp theo"</string>
+    <string name="more_button_label">"Khác"</string>
 </resources>

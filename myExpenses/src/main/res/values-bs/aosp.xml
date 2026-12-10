@@ -88,4 +88,6 @@
     <string name="empty">"Prazno"</string>
     <string name="options">"Opcije"</string>
     <string name="actions">"Akcije"</string>
+    <string name="next_button_label">"Naprijed"</string>
+    <string name="more_button_label">"Još"</string>
 </resources>

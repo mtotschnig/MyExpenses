@@ -173,4 +173,6 @@
     <string name="options">"Opzioni"</string>
     <string name="actions">"Azioni"</string>
     <string name="search_clear_desc">"Cancella testo di ricerca"</string>
+    <string name="next_button_label">"Avanti"</string>
+    <string name="more_button_label">"Altro"</string>
 </resources>

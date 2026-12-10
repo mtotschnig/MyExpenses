@@ -177,4 +177,6 @@
     <string name="delimiter_semicolon">فاصلة منقوطة</string>
     <string name="negation">نفي</string>
     <string name="search_clear_desc">"مسح نص البحث"</string>
+    <string name="next_button_label">"التالي"</string>
+    <string name="more_button_label">"المزيد"</string>
 </resources>

@@ -111,4 +111,6 @@
     <string name="options">"Valikud"</string>
     <string name="actions">"Toimingud"</string>
     <string name="search_clear_desc">"Otsinguteksti kustutamine"</string>
+    <string name="next_button_label">"Edasi"</string>
+    <string name="more_button_label">"Rohkem"</string>
 </resources>

@@ -172,4 +172,6 @@
     <string name="actions">"操作"</string>
     <string name="buttons">按钮</string>
     <string name="search_clear_desc">"清除搜索文字"</string>
+    <string name="next_button_label">"下一步"</string>
+    <string name="more_button_label">"更多"</string>
 </resources>

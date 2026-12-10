@@ -110,4 +110,6 @@
     <string name="options">"Možnosti"</string>
     <string name="actions">"Akcie"</string>
     <string name="search_clear_desc">"Vymazať text vyhľadávania"</string>
+    <string name="next_button_label">"Ďalej"</string>
+    <string name="more_button_label">"Viac"</string>
 </resources>

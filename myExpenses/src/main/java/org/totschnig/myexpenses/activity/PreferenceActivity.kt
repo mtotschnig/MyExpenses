@@ -33,6 +33,7 @@ import org.totschnig.myexpenses.fragment.preferences.PreferencesWebUiFragment
 import org.totschnig.myexpenses.injector
 import org.totschnig.myexpenses.model.ContribFeature
 import org.totschnig.myexpenses.model.ContribPayload
+import org.totschnig.myexpenses.preference.DecryptionException
 import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.provider.TransactionProvider.ACCOUNTS_URI
 import org.totschnig.myexpenses.provider.TransactionProvider.DYNAMIC_CURRENCIES_URI
@@ -59,7 +60,9 @@ import org.totschnig.myexpenses.widget.WIDGET_CONTEXT_CHANGED
 import org.totschnig.myexpenses.widget.updateWidgets
 import timber.log.Timber
 
-class PreferenceActivity : SyncBackendSetupActivity(), ContribIFace,
+class PreferenceActivity :
+    SyncBackendSetupActivity(),
+    ContribIFace,
     SortUtilityDialogFragment.OnConfirmListener {
 
     @State
@@ -78,10 +81,11 @@ class PreferenceActivity : SyncBackendSetupActivity(), ContribIFace,
     private val dismissCallback = object : Snackbar.Callback() {
         override fun onDismissed(
             transientBottomBar: Snackbar,
-            event: Int,
+            event: Int
         ) {
-            if (event == DISMISS_EVENT_SWIPE || event == DISMISS_EVENT_ACTION)
+            if (event == DISMISS_EVENT_SWIPE || event == DISMISS_EVENT_ACTION) {
                 licenceValidationViewModel.messageShown()
+            }
         }
     }
 
@@ -138,7 +142,9 @@ class PreferenceActivity : SyncBackendSetupActivity(), ContribIFace,
     override fun onCreateOptionsMenu(menu: Menu) = false
 
     val twoPanePreference: TwoPanePreference
-        get() = supportFragmentManager.findFragmentById(R.id.fragment_container) as TwoPanePreference
+        get() = supportFragmentManager.findFragmentById(
+            R.id.fragment_container
+        ) as TwoPanePreference
 
     override fun doHome() {
         if (!twoPanePreference.doHome()) {
@@ -148,83 +154,92 @@ class PreferenceActivity : SyncBackendSetupActivity(), ContribIFace,
     }
 
     override fun dispatchCommand(command: Int, tag: Any?) =
-        if (super.dispatchCommand(command, tag)) true
-        else when (command) {
+        if (super.dispatchCommand(command, tag)) {
+            true
+        } else {
+            when (command) {
+                R.id.CHANGE_COMMAND -> {
+                    val currencyCode = tag as String
+                    supportFragmentManager.beginTransaction()
+                        .add(
+                            NewProgressDialogFragment.newInstance(
+                                getString(R.string.pref_home_currency_title) + ": " +
+                                    currencyContext[currencyCode].description
+                            ).apply { isCancelable = false },
+                            PROGRESS_TAG
+                        )
+                        .commitNow()
+                    lifecycleScope.launch {
+                        progressViewModel.appendToMessage(
+                            TextUtils.concatResStrings(
+                                this@PreferenceActivity,
+                                ": ",
+                                R.string.progress_recalculating,
+                                R.string.price_history
+                            )
+                        )
+                        val updatedPrices = priceCalculationViewModel.reCalculatePrices(
+                            currencyCode
+                        )
+                        progressViewModel.appendToMessage(updatedPrices.toString())
+                        progressViewModel.appendToMessage(
+                            TextUtils.concatResStrings(
+                                this@PreferenceActivity,
+                                ": ",
+                                R.string.progress_recalculating,
+                                R.string.equivalent_amount_plural
+                            )
+                        )
+                        val updatedTransactions =
+                            priceCalculationViewModel.reCalculateEquivalentAmounts(currencyCode)
+                        progressViewModel.appendToMessage(
+                            updatedTransactions.let { it.first + it.second }.toString()
+                        )
+                        val dataFragment: PreferenceDataFragment? =
+                            twoPanePreference.getDetailFragment()
+                        if (dataFragment != null) {
+                            dataFragment.updateHomeCurrency(currencyCode)
+                        } else {
+                            prefHandler.putString(PrefKey.HOME_CURRENCY, currencyCode)
+                        }
+                        requireApplication().invalidateHomeCurrency()
+                        contentResolver.notifyChange(DYNAMIC_CURRENCIES_URI, null, false)
 
-            R.id.CHANGE_COMMAND -> {
-                val currencyCode = tag as String
-                supportFragmentManager.beginTransaction()
-                    .add(
-                        NewProgressDialogFragment.newInstance(
-                            getString(R.string.pref_home_currency_title) + ": " + currencyContext[currencyCode].description
-                        ).apply { isCancelable = false },
-                        PROGRESS_TAG
-                    )
-                    .commitNow()
-                lifecycleScope.launch {
-                    progressViewModel.appendToMessage(
-                        TextUtils.concatResStrings(
-                            this@PreferenceActivity,
-                            ": ",
-                            R.string.progress_recalculating,
-                            R.string.price_history
-                        )
-                    )
-                    val updatedPrices = priceCalculationViewModel.reCalculatePrices(currencyCode)
-                    progressViewModel.appendToMessage(updatedPrices.toString())
-                    progressViewModel.appendToMessage(
-                        TextUtils.concatResStrings(
-                            this@PreferenceActivity,
-                            ": ",
-                            R.string.progress_recalculating,
-                            R.string.equivalent_amount_plural
-                        )
-                    )
-                    val updatedTransactions =
-                        priceCalculationViewModel.reCalculateEquivalentAmounts(currencyCode)
-                    progressViewModel.appendToMessage(updatedTransactions.let { (it.first + it.second) }
-                        .toString())
-                    val dataFragment: PreferenceDataFragment? =
-                        twoPanePreference.getDetailFragment()
-                    if (dataFragment != null) {
-                        dataFragment.updateHomeCurrency(currencyCode)
-                    } else {
-                        prefHandler.putString(PrefKey.HOME_CURRENCY, currencyCode)
+                        progressViewModel.appendToMessage(getString(R.string.done_label))
+                        progressViewModel.onTaskCompleted(emptyList())
                     }
-                    requireApplication().invalidateHomeCurrency()
-                    contentResolver.notifyChange(DYNAMIC_CURRENCIES_URI, null, false)
-
-                    progressViewModel.appendToMessage(getString(R.string.done_label))
-                    progressViewModel.onTaskCompleted(emptyList())
+                    true
                 }
-                true
-            }
 
-            R.id.REMOVE_LICENCE_COMMAND -> {
-                showSnackBarIndefinite(R.string.progress_removing_licence)
-                licenceValidationViewModel.removeLicence()
-                true
-            }
+                R.id.REMOVE_LICENCE_COMMAND -> {
+                    showSnackBarIndefinite(R.string.progress_removing_licence)
+                    licenceValidationViewModel.removeLicence()
+                    true
+                }
 
-            R.id.DELETE_CALENDAR_COMMAND -> {
-                //noinspection MissingPermission
-                viewModel?.deleteLocalCalendar()?.observe(this) {
-                    when (it) {
-                        1 -> twoPanePreference.getDetailFragment<PreferencesAdvancedFragment>()
-                            ?.configureDeleteCalendarPreference(false)
+                R.id.DELETE_CALENDAR_COMMAND -> {
+                    //noinspection MissingPermission
+                    viewModel?.deleteLocalCalendar()?.observe(this) {
+                        when (it) {
+                            1 -> twoPanePreference.getDetailFragment<PreferencesAdvancedFragment>()
+                                ?.configureDeleteCalendarPreference(false)
 
-                        else -> {
-                            val message = if (it == 0) "Deletion of local calendar failed" else
-                                "PANIC: DeleteLocalCalendar returned $it"
-                            CrashHandler.report(Exception(message))
-                            showSnackBar(message)
+                            else -> {
+                                val message = if (it == 0) {
+                                    "Deletion of local calendar failed"
+                                } else {
+                                    "PANIC: DeleteLocalCalendar returned $it"
+                                }
+                                CrashHandler.report(Exception(message))
+                                showSnackBar(message)
+                            }
                         }
                     }
+                    true
                 }
-                true
-            }
 
-            else -> false
+                else -> false
+            }
         }
 
     private fun getKey(prefKey: PrefKey) = prefHandler.getKey(prefKey)
@@ -254,9 +269,13 @@ class PreferenceActivity : SyncBackendSetupActivity(), ContribIFace,
             getKey(PrefKey.AUTO_BACKUP) -> {
                 val autoBackup = sharedPreferences.getBoolean(key, false)
                 if (autoBackup &&
-                    (prefHandler.getBoolean(PrefKey.PROTECTION_LEGACY, false) ||
-                            prefHandler.getBoolean(PrefKey.PROTECTION_DEVICE_LOCK_SCREEN, false)
+                    (
+                        prefHandler.getBoolean(PrefKey.PROTECTION_LEGACY, false) ||
+                            prefHandler.getBoolean(
+                                PrefKey.PROTECTION_DEVICE_LOCK_SCREEN,
+                                false
                             )
+                        )
                 ) {
                     showUnencryptedBackupWarning()
                 }
@@ -323,7 +342,9 @@ class PreferenceActivity : SyncBackendSetupActivity(), ContribIFace,
 
             getKey(PrefKey.PRINT_FONT_SIZE) -> LazyFontSelector.FontType.clearCache()
 
-            getKey(PrefKey.AUTOMATIC_EXCHANGE_RATE_DOWNLOAD) -> DailyExchangeRateDownloadService.enqueueOrCancel(
+            getKey(
+                PrefKey.AUTOMATIC_EXCHANGE_RATE_DOWNLOAD
+            ) -> DailyExchangeRateDownloadService.enqueueOrCancel(
                 this,
                 prefHandler
             )
@@ -355,9 +376,17 @@ class PreferenceActivity : SyncBackendSetupActivity(), ContribIFace,
     }
 
     private fun showUnencryptedBackupWarning() {
-        if (prefHandler.getString(PrefKey.EXPORT_PASSWORD, null) == null) showMessage(
-            unencryptedBackupWarning
-        )
+        val hasPassword = try {
+            injector.securePreferenceDataStore()
+                .getString(prefHandler.getKey(PrefKey.EXPORT_PASSWORD), null) != null
+        } catch (_: DecryptionException) {
+            false
+        }
+        if (!hasPassword) {
+            showMessage(
+                unencryptedBackupWarning
+            )
+        }
     }
 
     fun onStartWebUi() {
@@ -373,11 +402,12 @@ class PreferenceActivity : SyncBackendSetupActivity(), ContribIFace,
     override fun onPositive(args: Bundle, checked: Boolean) {
         super.onPositive(args, checked)
         when (args.getInt(ConfirmationDialogFragment.KEY_COMMAND_POSITIVE)) {
-            R.id.DELETE_FILES_COMMAND -> twoPanePreference.headerFragment.viewModel
-                .deleteAppFiles(args.getStringArray(KEY_CHECKED_FILES)!!)
-                .observe(this) {
-                    showSnackBar(resources.getQuantityString(R.plurals.delete_success, it, it))
-                }
+            R.id.DELETE_FILES_COMMAND ->
+                twoPanePreference.headerFragment.viewModel
+                    .deleteAppFiles(args.getStringArray(KEY_CHECKED_FILES)!!)
+                    .observe(this) {
+                        showSnackBar(resources.getQuantityString(R.plurals.delete_success, it, it))
+                    }
 
             R.id.WEB_UI_COMMAND -> onStartWebUi()
         }
@@ -441,8 +471,9 @@ class PreferenceActivity : SyncBackendSetupActivity(), ContribIFace,
                 shouldLock = false
             )
             false
-        } else true
-
+        } else {
+            true
+        }
 
     @Deprecated("Deprecated in Java")
     override fun onCreateDialog(id: Int): Dialog? = run {

@@ -108,4 +108,6 @@
     <string name="options">"Opcións"</string>
     <string name="actions">"Accións"</string>
     <string name="search_clear_desc">"Borra o texto da busca"</string>
+    <string name="next_button_label">"Seguinte"</string>
+    <string name="more_button_label">"Máis"</string>
 </resources>

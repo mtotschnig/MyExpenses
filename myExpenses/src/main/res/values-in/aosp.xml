@@ -169,4 +169,6 @@
     <string name="buttons">Tombol</string>
     <string name="count">Jumlah</string>
     <string name="search_clear_desc">"Hapus teks penelusuran"</string>
+    <string name="next_button_label">"Berikutnya"</string>
+    <string name="more_button_label">"Lainnya"</string>
 </resources>

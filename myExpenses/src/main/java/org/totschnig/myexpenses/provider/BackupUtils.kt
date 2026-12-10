@@ -10,6 +10,8 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import org.totschnig.myexpenses.R
+import org.totschnig.myexpenses.injector
+import org.totschnig.myexpenses.preference.DecryptionException
 import org.totschnig.myexpenses.preference.PrefHandler
 import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.sync.GenericAccountService
@@ -29,37 +31,43 @@ fun doBackup(
     prefHandler: PrefHandler,
     syncBackend: String?,
     lenientMode: Boolean = false
-): Result<Pair<DocumentFile, List<DocumentFile>>> {
-    val password = prefHandler.getString(PrefKey.EXPORT_PASSWORD, null)
-    return AppDirHelper.checkAppDir(context).mapCatching { appDir ->
-        val encrypted = !TextUtils.isEmpty(password)
-        val backupFile =
-            requireBackupFile(appDir, prefHandler.backupFilePrefix, encrypted)
-                ?: throw localizedThrowable(context, R.string.io_error_backupdir_null)
-        val cacheDir = AppDirHelper.newWorkingDirectory(context, "backup").getOrThrow()
-        backup(cacheDir, context, prefHandler, lenientMode).getOrThrow()
-        try {
-            ZipUtils.zipBackup(context, cacheDir, backupFile, password, lenientMode)
-            syncBackend?.let {
-                try {
-                    sync(context.contentResolver, it, backupFile)
-                } catch (e: Exception) {
-                    if (!lenientMode) throw e
-                }
+): Result<Pair<DocumentFile, List<DocumentFile>>> = AppDirHelper.checkAppDir(
+    context
+).mapCatching { appDir ->
+    val password = try {
+        val legacyPassword = prefHandler.getString(PrefKey.EXPORT_PASSWORD, null)
+        context.injector.securePreferenceDataStore()
+            .getString(prefHandler.getKey(PrefKey.EXPORT_PASSWORD), legacyPassword)
+    } catch (_: DecryptionException) {
+        throw localizedThrowable(context, R.string.backup_error_passphrase_decryption)
+    }
+    val encrypted = !TextUtils.isEmpty(password)
+    val backupFile =
+        requireBackupFile(appDir, prefHandler.backupFilePrefix, encrypted)
+            ?: throw localizedThrowable(context, R.string.io_error_backupdir_null)
+    val cacheDir = AppDirHelper.newWorkingDirectory(context, "backup").getOrThrow()
+    backup(cacheDir, context, prefHandler, lenientMode).getOrThrow()
+    try {
+        ZipUtils.zipBackup(context, cacheDir, backupFile, password, lenientMode)
+        syncBackend?.let {
+            try {
+                sync(context.contentResolver, it, backupFile)
+            } catch (e: Exception) {
+                if (!lenientMode) throw e
             }
-            backupFile to listOldBackups(appDir, prefHandler)
-        } catch (e: Throwable) {
-            CrashHandler.report(e)
-            throw if (e is OutOfMemoryError && encrypted) {
-                Exception(
-                    "Encrypting large backup file has failed. Unencrypted backups should work."
-                )
-            } else {
-                e
-            }
-        } finally {
-            cacheDir.deleteRecursively()
         }
+        backupFile to listOldBackups(appDir, prefHandler)
+    } catch (e: Throwable) {
+        CrashHandler.report(e)
+        throw if (e is OutOfMemoryError && encrypted) {
+            Exception(
+                "Encrypting large backup file has failed. Unencrypted backups should work."
+            )
+        } else {
+            e
+        }
+    } finally {
+        cacheDir.deleteRecursively()
     }
 }
 

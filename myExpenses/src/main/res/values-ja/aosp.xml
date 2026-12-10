@@ -173,4 +173,6 @@
     <string name="search_clear_desc">"検索テキストを消去"</string>
     <string name="file_format">ファイル形式</string>
     <string name="buttons">"ボタン"</string>
+    <string name="next_button_label">"次へ"</string>
+    <string name="more_button_label">"もっと見る"</string>
 </resources>

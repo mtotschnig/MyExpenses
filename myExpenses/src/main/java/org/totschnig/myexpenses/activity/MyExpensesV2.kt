@@ -90,9 +90,6 @@ const val HELP_VARIANT_TRANSACTIONS = "transactions"
 const val HELP_VARIANT_PORTFOLIO = "portfolio"
 const val HELP_VARIANT_BALANCE_SHEET = "balanceSheet"
 
-/**
- * Help,
- */
 class MyExpensesV2 :
     BaseMyExpenses<MyExpensesV2ViewModel>(),
     SortUtilityDialogFragment.OnConfirmListener {

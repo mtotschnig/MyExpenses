@@ -86,4 +86,6 @@
     <string name="options">"Опције"</string>
     <string name="actions">"Радње"</string>
     <string name="search_clear_desc">"Обришите текст претраге"</string>
+    <string name="next_button_label">"Даље"</string>
+    <string name="more_button_label">"Још"</string>
 </resources>
