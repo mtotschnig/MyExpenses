@@ -297,7 +297,10 @@ class WebInputService : LifecycleService(), IWebInputService {
                                 }
                             }
                             val passWord = applicationContext.injector.securePreferenceDataStore()
-                                .getString(prefHandler.getKey(PrefKey.WEBUI_PASSWORD), "")
+                                .getString(
+                                    prefHandler.getKey(PrefKey.WEBUI_PASSWORD),
+                                    prefHandler.getString(PrefKey.WEBUI_PASSWORD, "")
+                                )
                                 .takeIf { !it.isNullOrBlank() }
                             passWord?.let {
                                 install(Authentication) {
