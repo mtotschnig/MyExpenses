@@ -37,6 +37,8 @@ import java.security.GeneralSecurityException;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
+import java.security.spec.AlgorithmParameterSpec;
+import java.security.spec.KeySpec;
 import java.util.Arrays;
 import java.util.Collections;
 
@@ -44,15 +46,23 @@ import javax.crypto.Cipher;
 import javax.crypto.CipherInputStream;
 import javax.crypto.CipherOutputStream;
 import javax.crypto.SecretKey;
-import javax.crypto.spec.IvParameterSpec;
+import javax.crypto.SecretKeyFactory;
+import javax.crypto.spec.GCMParameterSpec;
+import javax.crypto.spec.PBEKeySpec;
 import javax.crypto.spec.SecretKeySpec;
 
 //Credits: https://github.com/andOTP/andOTP
 public class EncryptionHelper {
   public final static int ENCRYPTION_IV_LENGTH = 12;
+  public final static int GCM_TAG_LENGTH = 128;
+  public final static int SALT_LENGTH = 16;
+  public final static int PBKDF2_ITERATIONS = 600000;
   public final static String ALGORITHM_SYMMETRIC = "AES/GCM/NoPadding";
-  public final static String MAGIC_NUMBER = "ME_ENC_01";
-
+  public final static String MAGIC_NUMBER_V1 = "ME_ENC_01";
+  public final static String MAGIC_NUMBER_V2 = "ME_ENC_02";
+  @Deprecated
+  @SuppressWarnings("unused")
+  public final static String MAGIC_NUMBER = MAGIC_NUMBER_V2;
 
   public static byte[] generateRandom(int length) {
     final byte[] raw = new byte[length];
@@ -61,79 +71,169 @@ public class EncryptionHelper {
     return raw;
   }
 
+  @Deprecated
   public static SecretKey generateSymmetricKeyFromPassword(String password)
+      throws NoSuchAlgorithmException {
+    return generateSymmetricKeyFromPasswordV1(password);
+  }
+
+  public static SecretKey generateSymmetricKeyFromPasswordV1(String password)
       throws NoSuchAlgorithmException {
     MessageDigest sha = MessageDigest.getInstance("SHA-256");
 
     return new SecretKeySpec(sha.digest(password.getBytes(StandardCharsets.UTF_8)), "AES");
   }
 
+  public static SecretKey generateSymmetricKeyFromPasswordV2(String password, byte[] salt)
+      throws GeneralSecurityException {
+    KeySpec spec = new PBEKeySpec(password.toCharArray(), salt, PBKDF2_ITERATIONS, 256);
+    SecretKeyFactory factory = SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256");
+    byte[] keyBytes = factory.generateSecret(spec).getEncoded();
+    return new SecretKeySpec(keyBytes, "AES");
+  }
+
   public static byte[] encrypt(byte[] plaintext, String password) throws GeneralSecurityException {
-    final byte[] magicNumber = MAGIC_NUMBER.getBytes();
+    final byte[] salt = generateRandom(SALT_LENGTH);
+    SecretKey key = generateSymmetricKeyFromPasswordV2(password, salt);
+    return encrypt(plaintext, key, salt);
+  }
+
+  public static byte[] encrypt(byte[] plaintext, SecretKey secretKey, byte[] salt) throws GeneralSecurityException {
+    final byte[] magicNumber = MAGIC_NUMBER_V2.getBytes(StandardCharsets.UTF_8);
     final byte[] iv = generateRandom(ENCRYPTION_IV_LENGTH);
-    final byte[] cipherText = encrypt(generateSymmetricKeyFromPassword(password), new IvParameterSpec(iv), plaintext);
-    final byte[] combined = new byte[magicNumber.length + iv.length + cipherText.length];
+    final byte[] cipherText = encrypt(secretKey, new GCMParameterSpec(GCM_TAG_LENGTH, iv), plaintext);
+    final byte[] combined = new byte[magicNumber.length + salt.length + iv.length + cipherText.length];
 
     System.arraycopy(magicNumber, 0, combined, 0, magicNumber.length);
-    System.arraycopy(iv, 0, combined, magicNumber.length, iv.length);
-    System.arraycopy(cipherText, 0, combined, magicNumber.length + iv.length, cipherText.length);
+    System.arraycopy(salt, 0, combined, magicNumber.length, salt.length);
+    System.arraycopy(iv, 0, combined, magicNumber.length + salt.length, iv.length);
+    System.arraycopy(cipherText, 0, combined, magicNumber.length + salt.length + iv.length, cipherText.length);
 
     return combined;
   }
 
-  private static byte[] encrypt(SecretKey secretKey, IvParameterSpec iv, byte[] plainText)
+  private static byte[] encrypt(SecretKey secretKey, AlgorithmParameterSpec params, byte[] plainText)
       throws GeneralSecurityException {
     Cipher cipher = Cipher.getInstance(ALGORITHM_SYMMETRIC);
-    cipher.init(Cipher.ENCRYPT_MODE, secretKey, iv);
+    cipher.init(Cipher.ENCRYPT_MODE, secretKey, params);
 
     return cipher.doFinal(plainText);
   }
 
-  public static byte[] decrypt(SecretKey secretKey, IvParameterSpec iv, byte[] cipherText) throws GeneralSecurityException {
+  public static byte[] decrypt(SecretKey secretKey, AlgorithmParameterSpec params, byte[] cipherText) throws GeneralSecurityException {
     Cipher cipher = Cipher.getInstance(ALGORITHM_SYMMETRIC);
-    cipher.init(Cipher.DECRYPT_MODE, secretKey, iv);
+    cipher.init(Cipher.DECRYPT_MODE, secretKey, params);
 
     return cipher.doFinal(cipherText);
   }
 
   public static byte[] decrypt(byte[] cipherText, String password) throws GeneralSecurityException {
-    final int magicLength = MAGIC_NUMBER.length();
+    return decrypt(cipherText, password, null, null);
+  }
+
+  public static byte[] decrypt(byte[] cipherText, String password, @Nullable SecretKey cachedKey, @Nullable byte[] cachedSalt)
+      throws GeneralSecurityException {
+    final int magicLength = MAGIC_NUMBER_V2.length();
+    if (cipherText.length < magicLength) {
+      throw new GeneralSecurityException("Invalid Ciphertext");
+    }
     byte[] magic = Arrays.copyOfRange(cipherText, 0, magicLength);
-    if (!MAGIC_NUMBER.equals(new String(magic))) {
+    String magicStr = new String(magic, StandardCharsets.UTF_8);
+
+    if (MAGIC_NUMBER_V2.equals(magicStr)) {
+      final int saltTo = magicLength + SALT_LENGTH;
+      final int ivTo = saltTo + ENCRYPTION_IV_LENGTH;
+      if (cipherText.length < ivTo) {
+        throw new GeneralSecurityException("Invalid Ciphertext Length");
+      }
+      byte[] salt = Arrays.copyOfRange(cipherText, magicLength, saltTo);
+      byte[] iv = Arrays.copyOfRange(cipherText, saltTo, ivTo);
+      byte[] encrypted = Arrays.copyOfRange(cipherText, ivTo, cipherText.length);
+
+      SecretKey key;
+      if (cachedKey != null && cachedSalt != null && Arrays.equals(salt, cachedSalt)) {
+        key = cachedKey;
+      } else {
+        key = generateSymmetricKeyFromPasswordV2(password, salt);
+      }
+      return decrypt(key, new GCMParameterSpec(GCM_TAG_LENGTH, iv), encrypted);
+    } else if (MAGIC_NUMBER_V1.equals(magicStr)) {
+      final int to = magicLength + ENCRYPTION_IV_LENGTH;
+      if (cipherText.length < to) {
+        throw new GeneralSecurityException("Invalid Ciphertext Length");
+      }
+      byte[] iv = Arrays.copyOfRange(cipherText, magicLength, to);
+      byte[] encrypted = Arrays.copyOfRange(cipherText, to, cipherText.length);
+      return decrypt(generateSymmetricKeyFromPasswordV1(password), new GCMParameterSpec(GCM_TAG_LENGTH, iv), encrypted);
+    } else {
       throw new GeneralSecurityException("Invalid Magic Number");
     }
-    final int to = magicLength + ENCRYPTION_IV_LENGTH;
-    byte[] iv = Arrays.copyOfRange(cipherText, magicLength, to);
-    byte[] encrypted = Arrays.copyOfRange(cipherText, to, cipherText.length);
-
-    return decrypt(generateSymmetricKeyFromPassword(password), new IvParameterSpec(iv), encrypted);
   }
 
   public static OutputStream encrypt(@NonNull OutputStream outputStream, String password)
       throws IOException, GeneralSecurityException {
-    outputStream.write(MAGIC_NUMBER.getBytes());
-    SecretKey key = generateSymmetricKeyFromPassword(password);
+    final byte[] salt = generateRandom(SALT_LENGTH);
+    SecretKey key = generateSymmetricKeyFromPasswordV2(password, salt);
+    return encrypt(outputStream, key, salt);
+  }
+
+  public static OutputStream encrypt(@NonNull OutputStream outputStream, SecretKey secretKey, byte[] salt)
+      throws IOException, GeneralSecurityException {
+    outputStream.write(MAGIC_NUMBER_V2.getBytes(StandardCharsets.UTF_8));
+    outputStream.write(salt);
     final Cipher cipher = Cipher.getInstance(ALGORITHM_SYMMETRIC);
     final byte[] iv = generateRandom(ENCRYPTION_IV_LENGTH);
-    cipher.init(Cipher.ENCRYPT_MODE, key, new IvParameterSpec(iv));
+    cipher.init(Cipher.ENCRYPT_MODE, secretKey, new GCMParameterSpec(GCM_TAG_LENGTH, iv));
     outputStream.write(iv);
     return new CipherOutputStream(outputStream, cipher);
   }
 
   public static InputStream decrypt(InputStream inputStream, String password)
       throws IOException, GeneralSecurityException {
-    byte[] magic = new byte[MAGIC_NUMBER.length()];
+    return decrypt(inputStream, password, null, null);
+  }
+
+  public static InputStream decrypt(InputStream inputStream, String password, @Nullable SecretKey cachedKey, @Nullable byte[] cachedSalt)
+      throws IOException, GeneralSecurityException {
+    final int magicLength = MAGIC_NUMBER_V2.length();
+    byte[] magic = new byte[magicLength];
     int read = read(inputStream, magic);
     if (read == 0) return inputStream;
-    if (!MAGIC_NUMBER.equals(new String(magic))) {
+    if (read < magicLength) {
       throw new GeneralSecurityException("Invalid Magic Number");
     }
-    byte[] iv = new byte[ENCRYPTION_IV_LENGTH];
-    read(inputStream, iv);
-    SecretKey key = generateSymmetricKeyFromPassword(password);
-    final Cipher cipher = Cipher.getInstance(ALGORITHM_SYMMETRIC);
-    cipher.init(Cipher.DECRYPT_MODE, key, new IvParameterSpec(iv));
-    return new CipherInputStream(inputStream, cipher);
+    String magicStr = new String(magic, StandardCharsets.UTF_8);
+
+    if (MAGIC_NUMBER_V2.equals(magicStr)) {
+      byte[] salt = new byte[SALT_LENGTH];
+      if (read(inputStream, salt) < SALT_LENGTH) {
+        throw new GeneralSecurityException("Truncated salt");
+      }
+      byte[] iv = new byte[ENCRYPTION_IV_LENGTH];
+      if (read(inputStream, iv) < ENCRYPTION_IV_LENGTH) {
+        throw new GeneralSecurityException("Truncated IV");
+      }
+      SecretKey key;
+      if (cachedKey != null && cachedSalt != null && Arrays.equals(salt, cachedSalt)) {
+        key = cachedKey;
+      } else {
+        key = generateSymmetricKeyFromPasswordV2(password, salt);
+      }
+      final Cipher cipher = Cipher.getInstance(ALGORITHM_SYMMETRIC);
+      cipher.init(Cipher.DECRYPT_MODE, key, new GCMParameterSpec(GCM_TAG_LENGTH, iv));
+      return new CipherInputStream(inputStream, cipher);
+    } else if (MAGIC_NUMBER_V1.equals(magicStr)) {
+      byte[] iv = new byte[ENCRYPTION_IV_LENGTH];
+      if (read(inputStream, iv) < ENCRYPTION_IV_LENGTH) {
+        throw new GeneralSecurityException("Truncated IV");
+      }
+      SecretKey key = generateSymmetricKeyFromPasswordV1(password);
+      final Cipher cipher = Cipher.getInstance(ALGORITHM_SYMMETRIC);
+      cipher.init(Cipher.DECRYPT_MODE, key, new GCMParameterSpec(GCM_TAG_LENGTH, iv));
+      return new CipherInputStream(inputStream, cipher);
+    } else {
+      throw new GeneralSecurityException("Invalid Magic Number");
+    }
   }
 
   public static int read(InputStream in, byte[] b)
@@ -150,29 +250,38 @@ public class EncryptionHelper {
   }
 
   public static @Nullable PushbackInputStream wrap(@Nullable InputStream is) {
-    return is == null ? null : new PushbackInputStream(is, MAGIC_NUMBER.length());
+    return is == null ? null : new PushbackInputStream(is, MAGIC_NUMBER_V2.length());
   }
 
   public static boolean isEncrypted(@NonNull InputStream pb) throws IOException {
-    byte[] magic = new byte[MAGIC_NUMBER.length()];
+    final int magicLength = MAGIC_NUMBER_V2.length();
+    byte[] magic = new byte[magicLength];
     //noinspection ResultOfMethodCallIgnored
     pb.read(magic);
     if (pb instanceof PushbackInputStream) {
       ((PushbackInputStream) pb).unread(magic);
     }
-    return MAGIC_NUMBER.equals(new String(magic));
+    String magicStr = new String(magic, StandardCharsets.UTF_8);
+    return MAGIC_NUMBER_V2.equals(magicStr) || MAGIC_NUMBER_V1.equals(magicStr);
   }
 
   public static InputStream encrypt(InputStream inputStream, String password)
       throws GeneralSecurityException {
-    InputStream magicNumber = new ByteArrayInputStream(MAGIC_NUMBER.getBytes());
-    SecretKey key = generateSymmetricKeyFromPassword(password);
+    final byte[] salt = generateRandom(SALT_LENGTH);
+    SecretKey key = generateSymmetricKeyFromPasswordV2(password, salt);
+    return encrypt(inputStream, key, salt);
+  }
+
+  public static InputStream encrypt(InputStream inputStream, SecretKey secretKey, byte[] salt)
+      throws GeneralSecurityException {
+    InputStream magicNumber = new ByteArrayInputStream(MAGIC_NUMBER_V2.getBytes(StandardCharsets.UTF_8));
+    InputStream saltStream = new ByteArrayInputStream(salt);
     final Cipher cipher = Cipher.getInstance(ALGORITHM_SYMMETRIC);
     final byte[] iv = generateRandom(ENCRYPTION_IV_LENGTH);
-    cipher.init(Cipher.ENCRYPT_MODE, key, new IvParameterSpec(iv));
+    cipher.init(Cipher.ENCRYPT_MODE, secretKey, new GCMParameterSpec(GCM_TAG_LENGTH, iv));
     InputStream ivStream = new ByteArrayInputStream(iv);
     return new SequenceInputStream(Collections.enumeration(Arrays.asList(
-        magicNumber, ivStream, new CipherInputStream(inputStream, cipher) {
+        magicNumber, saltStream, ivStream, new CipherInputStream(inputStream, cipher) {
           @Override
           public void close() throws IOException {
             try {

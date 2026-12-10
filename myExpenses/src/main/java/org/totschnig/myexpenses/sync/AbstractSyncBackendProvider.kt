@@ -53,6 +53,7 @@ import java.io.InputStream
 import java.io.InputStreamReader
 import java.io.OutputStream
 import java.security.GeneralSecurityException
+import javax.crypto.SecretKey
 import java.util.Locale
 import androidx.core.content.edit
 
@@ -67,6 +68,9 @@ abstract class AbstractSyncBackendProvider<Res>(protected val context: Context) 
     }
     private var appInstance: String? = null
     private var encryptionPassword: String? = null
+    private var syncSalt: ByteArray? = null
+    private var cachedSecretKey: SecretKey? = null
+
     val mimeTypeForData: String
         get() = if (isEncrypted) MIME_TYPE_OCTET_STREAM else MIME_TYPE_JSON
     protected val isEncrypted: Boolean
@@ -100,6 +104,14 @@ abstract class AbstractSyncBackendProvider<Res>(protected val context: Context) 
         create: Boolean,
     ) {
         this.encryptionPassword = encryptionPassword
+        if (encryptionPassword != null) {
+            val salt = EncryptionHelper.generateRandom(EncryptionHelper.SALT_LENGTH)
+            this.syncSalt = salt
+            this.cachedSecretKey = EncryptionHelper.generateSymmetricKeyFromPasswordV2(encryptionPassword, salt)
+        } else {
+            this.syncSalt = null
+            this.cachedSecretKey = null
+        }
         encryptionToken?.also {
             if (encryptionPassword == null) {
                 throw encrypted(context)
@@ -129,7 +141,9 @@ abstract class AbstractSyncBackendProvider<Res>(protected val context: Context) 
         return String(
             EncryptionHelper.decrypt(
                 Base64.decode(input, Base64.DEFAULT),
-                encryptionPassword
+                encryptionPassword,
+                cachedSecretKey,
+                syncSalt
             )
         )
     }
@@ -156,8 +170,15 @@ abstract class AbstractSyncBackendProvider<Res>(protected val context: Context) 
 
     @Throws(GeneralSecurityException::class)
     protected fun encrypt(plain: ByteArray?): String {
+        val key = cachedSecretKey
+        val salt = syncSalt
+        val encryptedBytes = if (key != null && salt != null) {
+            EncryptionHelper.encrypt(plain, key, salt)
+        } else {
+            EncryptionHelper.encrypt(plain, encryptionPassword)
+        }
         return Base64.encodeToString(
-            EncryptionHelper.encrypt(plain, encryptionPassword),
+            encryptedBytes,
             Base64.DEFAULT
         )
     }
@@ -165,10 +186,15 @@ abstract class AbstractSyncBackendProvider<Res>(protected val context: Context) 
     @Throws(IOException::class)
     protected fun maybeEncrypt(outputStream: OutputStream): OutputStream {
         return try {
-            if (isEncrypted) EncryptionHelper.encrypt(
-                outputStream,
-                encryptionPassword
-            ) else outputStream
+            if (isEncrypted) {
+                val key = cachedSecretKey
+                val salt = syncSalt
+                if (key != null && salt != null) {
+                    EncryptionHelper.encrypt(outputStream, key, salt)
+                } else {
+                    EncryptionHelper.encrypt(outputStream, encryptionPassword)
+                }
+            } else outputStream
         } catch (e: GeneralSecurityException) {
             throw IOException(e)
         }
@@ -180,10 +206,13 @@ abstract class AbstractSyncBackendProvider<Res>(protected val context: Context) 
         maybeEncrypt: Boolean = true,
     ): InputStream =
         if (maybeEncrypt && isEncrypted) try {
-            EncryptionHelper.encrypt(
-                inputStream,
-                encryptionPassword
-            )
+            val key = cachedSecretKey
+            val salt = syncSalt
+            if (key != null && salt != null) {
+                EncryptionHelper.encrypt(inputStream, key, salt)
+            } else {
+                EncryptionHelper.encrypt(inputStream, encryptionPassword)
+            }
         } catch (e: GeneralSecurityException) {
             throw IOException(e)
         } else inputStream
@@ -195,7 +224,9 @@ abstract class AbstractSyncBackendProvider<Res>(protected val context: Context) 
     ): InputStream = try {
         if (maybeDecrypt && isEncrypted) EncryptionHelper.decrypt(
             inputStream,
-            encryptionPassword
+            encryptionPassword,
+            cachedSecretKey,
+            syncSalt
         ) else inputStream
     } catch (e: GeneralSecurityException) {
         throw IOException(e)
