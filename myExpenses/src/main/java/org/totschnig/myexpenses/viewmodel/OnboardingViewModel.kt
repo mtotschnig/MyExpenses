@@ -1,6 +1,7 @@
 package org.totschnig.myexpenses.viewmodel
 
 import android.app.Application
+import androidx.annotation.StringRes
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.lifecycle.viewModelScope
 import java.math.BigDecimal
@@ -14,6 +15,7 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.totschnig.myexpenses.MyApplication
+import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.db2.findAccountType
 import org.totschnig.myexpenses.model.AccountType
 import org.totschnig.myexpenses.model2.Account
@@ -22,9 +24,29 @@ import org.totschnig.myexpenses.preference.isOnboardingCompleted
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import org.totschnig.myexpenses.util.tracking.Tracker
 
+enum class OnboardingChapter(@StringRes val titleResId: Int) {
+    HOW_IT_WORKS(R.string.onboarding_step_1_title),
+    SECURITY_PRIVACY(R.string.onboarding_step_2_title),
+    INITIAL_SETUP(R.string.onboarding_step_3_title);
+
+    val stepNumber: Int get() = ordinal + 1
+
+    fun previous(): OnboardingChapter? = when (this) {
+        HOW_IT_WORKS -> null
+        SECURITY_PRIVACY -> HOW_IT_WORKS
+        INITIAL_SETUP -> SECURITY_PRIVACY
+    }
+
+    fun next(): OnboardingChapter? = when (this) {
+        HOW_IT_WORKS -> SECURITY_PRIVACY
+        SECURITY_PRIVACY -> INITIAL_SETUP
+        INITIAL_SETUP -> null
+    }
+}
+
 data class OnboardingUiState(
-    val activeChapter: Int = CHAPTER_HOW_IT_WORKS,
-    val maxChapterReached: Int = CHAPTER_HOW_IT_WORKS,
+    val activeChapter: OnboardingChapter? = OnboardingChapter.HOW_IT_WORKS,
+    val maxChapterReached: OnboardingChapter = OnboardingChapter.HOW_IT_WORKS,
     val showRestoreBottomSheet: Boolean = false,
     val sqlEncrypt: Boolean = false,
     val trackingEnabled: Boolean = true,
@@ -33,14 +55,7 @@ data class OnboardingUiState(
     val selectedCurrencyCode: String = "EUR",
     val selectedAccountType: AccountType = AccountType.CASH,
     val accountColor: Int = Account.DEFAULT_COLOR
-) {
-    companion object {
-        const val CHAPTER_NONE = 0
-        const val CHAPTER_HOW_IT_WORKS = 1
-        const val CHAPTER_SECURITY_PRIVACY = 2
-        const val CHAPTER_INITIAL_SETUP = 3
-    }
-}
+)
 
 class OnboardingViewModel(application: Application) :
     ContentResolvingAndroidViewModel(application) {
@@ -87,11 +102,14 @@ class OnboardingViewModel(application: Application) :
         }
     }
 
-    fun navigateToChapter(chapter: Int) {
+    fun navigateToChapter(onboardingChapter: OnboardingChapter?) {
         _uiState.update {
             it.copy(
-                activeChapter = chapter,
-                maxChapterReached = maxOf(it.maxChapterReached, chapter)
+                activeChapter = onboardingChapter,
+                maxChapterReached = maxOf(
+                    it.maxChapterReached,
+                    onboardingChapter ?: OnboardingChapter.HOW_IT_WORKS
+                )
             )
         }
     }

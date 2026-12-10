@@ -2,11 +2,17 @@ package org.totschnig.myexpenses.compose.onboarding
 
 import android.content.Context
 import androidx.appcompat.content.res.AppCompatResources
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -14,16 +20,21 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.filled.AccountBalance
+import androidx.compose.material.icons.filled.AccountBalanceWallet
 import androidx.compose.material.icons.filled.Cloud
 import androidx.compose.material.icons.filled.CloudDownload
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.FolderZip
+import androidx.compose.material.icons.filled.Security
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -49,7 +60,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -57,11 +70,11 @@ import androidx.compose.ui.unit.dp
 import com.google.accompanist.drawablepainter.rememberDrawablePainter
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.model.AccountType
+import org.totschnig.myexpenses.viewmodel.OnboardingChapter
+import org.totschnig.myexpenses.viewmodel.OnboardingChapter.HOW_IT_WORKS
+import org.totschnig.myexpenses.viewmodel.OnboardingChapter.INITIAL_SETUP
+import org.totschnig.myexpenses.viewmodel.OnboardingChapter.SECURITY_PRIVACY
 import org.totschnig.myexpenses.viewmodel.OnboardingUiState
-import org.totschnig.myexpenses.viewmodel.OnboardingUiState.Companion.CHAPTER_HOW_IT_WORKS
-import org.totschnig.myexpenses.viewmodel.OnboardingUiState.Companion.CHAPTER_INITIAL_SETUP
-import org.totschnig.myexpenses.viewmodel.OnboardingUiState.Companion.CHAPTER_NONE
-import org.totschnig.myexpenses.viewmodel.OnboardingUiState.Companion.CHAPTER_SECURITY_PRIVACY
 import org.totschnig.myexpenses.viewmodel.OnboardingViewModel
 import org.totschnig.myexpenses.viewmodel.data.Currency
 
@@ -86,6 +99,11 @@ fun OnboardingScreen(
     val context = LocalContext.current
     val defaultLabel = stringResource(R.string.default_account_name)
 
+    val windowInfo = LocalWindowInfo.current
+    val density = LocalDensity.current
+    val widthDp = with(density) { windowInfo.containerSize.width.toDp() }
+    val isExpandedWindow = widthDp >= 840.dp
+
     LaunchedEffect(defaultLabel, defaultCurrencyCode, accountTypes) {
         viewModel.initDefaultLabel(defaultLabel)
         viewModel.initDefaultCurrency(defaultCurrencyCode)
@@ -109,34 +127,169 @@ fun OnboardingScreen(
             )
         }
     ) { innerPadding ->
-        Column(
+        Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(innerPadding)
-                .verticalScroll(rememberScrollState())
-                .padding(24.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+                .padding(innerPadding),
+            contentAlignment = Alignment.TopCenter
         ) {
-            OnboardingHeader(context = context)
+            if (isExpandedWindow) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .widthIn(max = 1100.dp)
+                        .verticalScroll(rememberScrollState())
+                        .padding(32.dp),
+                    horizontalArrangement = Arrangement.spacedBy(32.dp)
+                ) {
+                    // Left Column: Branding & Step Navigation Rail
+                    Column(
+                        modifier = Modifier.weight(NAV_PANE_WEIGHT),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        OnboardingHeader(context = context)
 
-            HowItWorksCard(
-                uiState = uiState,
-                onNavigateToChapter = viewModel::navigateToChapter
-            )
+                        Spacer(modifier = Modifier.height(24.dp))
 
-            SecurityPrivacyCard(
-                uiState = uiState,
-                viewModel = viewModel,
-                onLearnMoreEncrypt = onLearnMoreEncrypt
-            )
+                        OnboardingNavRail(
+                            uiState = uiState,
+                            onNavigateToChapter = viewModel::navigateToChapter
+                        )
+                    }
 
-            InitialSetupCard(
-                uiState = uiState,
-                viewModel = viewModel,
-                currencies = currencies,
-                accountTypes = accountTypes
-            )
+                    // Right Column: Active Step Content
+                    Column(
+                        modifier = Modifier.weight(CONTENT_PANE_WEIGHT)
+                    ) {
+                        AnimatedContent(
+                            targetState = uiState.activeChapter,
+                            transitionSpec = { fadeIn() togetherWith fadeOut() },
+                            label = "onboarding_step_crossfade"
+                        ) { activeChapter ->
+                            Card(
+                                modifier = Modifier.fillMaxWidth(),
+                                colors = CardDefaults.cardColors(
+                                    containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
+                                )
+                            ) {
+                                Column(modifier = Modifier.padding(24.dp)) {
+                                    when (activeChapter) {
+                                        HOW_IT_WORKS -> {
+                                            Text(
+                                                text = HOW_IT_WORKS.title(),
+                                                style = MaterialTheme.typography.titleLarge,
+                                                fontWeight = FontWeight.Bold,
+                                                color = MaterialTheme.colorScheme.primary
+                                            )
+                                            PrivacyPrinciplesStep(
+                                                onNextClick = {
+                                                    viewModel.navigateToChapter(
+                                                        SECURITY_PRIVACY
+                                                    )
+                                                }
+                                            )
+                                        }
+
+                                        SECURITY_PRIVACY -> {
+                                            Text(
+                                                text = SECURITY_PRIVACY.title(),
+                                                style = MaterialTheme.typography.titleLarge,
+                                                fontWeight = FontWeight.Bold,
+                                                color = MaterialTheme.colorScheme.primary
+                                            )
+                                            SafeguardsStep(
+                                                sqlEncrypt = uiState.sqlEncrypt,
+                                                onSqlEncryptChanged = {
+                                                    viewModel.setSqlEncrypt(it)
+                                                },
+                                                trackingEnabled = uiState.trackingEnabled,
+                                                onTrackingChanged = {
+                                                    viewModel.setTrackingEnabled(it)
+                                                },
+                                                crashReportsEnabled = uiState.crashReportsEnabled,
+                                                onCrashReportsChanged = {
+                                                    viewModel.setCrashReportsEnabled(it)
+                                                },
+                                                autoBackupEnabled = uiState.autoBackupEnabled,
+                                                onAutoBackupChanged = {
+                                                    viewModel.setAutoBackupEnabled(it)
+                                                },
+                                                backupPassphrase = viewModel.backupPassphraseState,
+                                                onLearnMoreEncrypt = onLearnMoreEncrypt,
+                                                onNextClick = {
+                                                    viewModel.applyPrivacySettings()
+                                                    viewModel.navigateToChapter(
+                                                        INITIAL_SETUP
+                                                    )
+                                                }
+                                            )
+                                        }
+
+                                        else -> {
+                                            Text(
+                                                text = INITIAL_SETUP.title(),
+                                                style = MaterialTheme.typography.titleLarge,
+                                                fontWeight = FontWeight.Bold,
+                                                color = MaterialTheme.colorScheme.primary
+                                            )
+                                            Spacer(modifier = Modifier.height(8.dp))
+                                            AccountSetupStep(
+                                                labelState = viewModel.labelState,
+                                                amountState = viewModel.amountState,
+                                                selectedCurrencyCode = uiState.selectedCurrencyCode,
+                                                onCurrencyCodeChange = {
+                                                    viewModel.setSelectedCurrencyCode(it)
+                                                },
+                                                currencies = currencies,
+                                                selectedAccountType = uiState.selectedAccountType,
+                                                onAccountTypeChange = {
+                                                    viewModel.setSelectedAccountType(it)
+                                                },
+                                                accountTypes = accountTypes,
+                                                descriptionState = viewModel.descriptionState,
+                                                accountColor = uiState.accountColor,
+                                                onAccountColorChange = {
+                                                    viewModel.setAccountColor(it)
+                                                }
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            } else {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .widthIn(max = 680.dp)
+                        .verticalScroll(rememberScrollState())
+                        .padding(24.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                ) {
+                    OnboardingHeader(context = context)
+
+                    HowItWorksCard(
+                        uiState = uiState,
+                        onNavigateToChapter = viewModel::navigateToChapter
+                    )
+
+                    SecurityPrivacyCard(
+                        uiState = uiState,
+                        viewModel = viewModel,
+                        onLearnMoreEncrypt = onLearnMoreEncrypt
+                    )
+
+                    InitialSetupCard(
+                        uiState = uiState,
+                        viewModel = viewModel,
+                        currencies = currencies,
+                        accountTypes = accountTypes
+                    )
+                }
+            }
         }
     }
 
@@ -172,8 +325,175 @@ fun OnboardingScreen(
 }
 
 @Composable
+private fun OnboardingNavRail(
+    uiState: OnboardingUiState,
+    onNavigateToChapter: (OnboardingChapter) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Card(
+        modifier = modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
+        )
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Text(
+                text = "Steps",
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+
+            val step1Selected = uiState.activeChapter == HOW_IT_WORKS
+            Surface(
+                onClick = { onNavigateToChapter(HOW_IT_WORKS) },
+                shape = MaterialTheme.shapes.medium,
+                color = if (step1Selected) {
+                    MaterialTheme.colorScheme.surfaceContainerHigh
+                } else {
+                    MaterialTheme.colorScheme.surfaceContainerLow
+                },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Row(
+                    modifier = Modifier.padding(12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.HelpOutline,
+                        contentDescription = null,
+                        tint = if (step1Selected) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        },
+                        modifier = Modifier.size(20.dp)
+                    )
+                    Spacer(modifier = Modifier.width(12.dp))
+                    Text(
+                        text = HOW_IT_WORKS.title(),
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = if (step1Selected) FontWeight.Bold else FontWeight.Medium,
+                        color = if (step1Selected) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            MaterialTheme.colorScheme.onSurface
+                        }
+                    )
+                }
+            }
+
+            val step2Selected = uiState.activeChapter == SECURITY_PRIVACY
+            val step2Enabled = uiState.maxChapterReached >= SECURITY_PRIVACY
+            Surface(
+                onClick = { if (step2Enabled) onNavigateToChapter(SECURITY_PRIVACY) },
+                enabled = step2Enabled,
+                shape = MaterialTheme.shapes.medium,
+                color = if (step2Selected) {
+                    MaterialTheme.colorScheme.surfaceContainerHigh
+                } else {
+                    MaterialTheme.colorScheme.surfaceContainerLow
+                },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Row(
+                    modifier = Modifier.padding(12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Security,
+                        contentDescription = null,
+                        tint = if (step2Selected) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        },
+                        modifier = Modifier.size(20.dp)
+                    )
+                    Spacer(modifier = Modifier.width(12.dp))
+                    Column {
+                        Text(
+                            text = SECURITY_PRIVACY.title(),
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = if (step2Selected) FontWeight.Bold else FontWeight.Medium,
+                            color = if (step2Enabled) {
+                                if (step2Selected) {
+                                    MaterialTheme.colorScheme.primary
+                                } else {
+                                    MaterialTheme.colorScheme.onSurface
+                                }
+                            } else {
+                                MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
+                            }
+                        )
+                        if (step2Enabled) {
+                            Text(
+                                text = if (uiState.sqlEncrypt) {
+                                    "Database Encrypted"
+                                } else {
+                                    "Standard Storage"
+                                },
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                }
+            }
+
+            val step3Selected = uiState.activeChapter == INITIAL_SETUP
+            val step3Enabled = uiState.maxChapterReached >= INITIAL_SETUP
+            Surface(
+                onClick = { if (step3Enabled) onNavigateToChapter(INITIAL_SETUP) },
+                enabled = step3Enabled,
+                shape = MaterialTheme.shapes.medium,
+                color = if (step3Selected) {
+                    MaterialTheme.colorScheme.surfaceContainerHigh
+                } else {
+                    MaterialTheme.colorScheme.surfaceContainerLow
+                },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Row(
+                    modifier = Modifier.padding(12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.AccountBalanceWallet,
+                        contentDescription = null,
+                        tint = if (step3Selected) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        },
+                        modifier = Modifier.size(20.dp)
+                    )
+                    Spacer(modifier = Modifier.width(12.dp))
+                    Text(
+                        text = INITIAL_SETUP.title(),
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = if (step3Selected) FontWeight.Bold else FontWeight.Medium,
+                        color = if (step3Enabled) {
+                            if (step3Selected) {
+                                MaterialTheme.colorScheme.primary
+                            } else {
+                                MaterialTheme.colorScheme.onSurface
+                            }
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
+                        }
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
 private fun OnboardingBottomBar(
-    maxChapterReached: Int,
+    maxChapterReached: OnboardingChapter,
     onRestoreClick: () -> Unit,
     onGetStartedClick: () -> Unit
 ) {
@@ -181,29 +501,35 @@ private fun OnboardingBottomBar(
         tonalElevation = 2.dp,
         modifier = Modifier.fillMaxWidth()
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 8.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
+        Box(
+            modifier = Modifier.fillMaxWidth(),
+            contentAlignment = Alignment.Center
         ) {
-            IconButton(onClick = onRestoreClick) {
-                Icon(
-                    imageVector = Icons.Default.CloudDownload,
-                    contentDescription = stringResource(R.string.onboarding_btn_restore),
-                    tint = MaterialTheme.colorScheme.primary
-                )
-            }
-
-            Button(
-                enabled = maxChapterReached >= CHAPTER_INITIAL_SETUP,
-                onClick = onGetStartedClick
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .widthIn(max = 1100.dp)
+                    .padding(horizontal = 24.dp, vertical = 8.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
-                    text = stringResource(R.string.onboarding_get_started),
-                    style = MaterialTheme.typography.titleMedium
-                )
+                IconButton(onClick = onRestoreClick) {
+                    Icon(
+                        imageVector = Icons.Default.CloudDownload,
+                        contentDescription = stringResource(R.string.onboarding_btn_restore),
+                        tint = MaterialTheme.colorScheme.primary
+                    )
+                }
+
+                Button(
+                    enabled = maxChapterReached >= INITIAL_SETUP,
+                    onClick = onGetStartedClick
+                ) {
+                    Text(
+                        text = stringResource(R.string.onboarding_get_started),
+                        style = MaterialTheme.typography.titleMedium
+                    )
+                }
             }
         }
     }
@@ -248,12 +574,14 @@ private fun OnboardingHeader(context: Context) {
     }
 }
 
+val stepInnerPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 16.dp, top = 4.dp)
+
 @Composable
 private fun HowItWorksCard(
     uiState: OnboardingUiState,
-    onNavigateToChapter: (Int) -> Unit
+    onNavigateToChapter: (OnboardingChapter) -> Unit
 ) {
-    val isCurrentActive = uiState.activeChapter == CHAPTER_HOW_IT_WORKS
+    val isCurrentActive = uiState.activeChapter == HOW_IT_WORKS
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(
@@ -268,12 +596,12 @@ private fun HowItWorksCard(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable(enabled = uiState.maxChapterReached >= CHAPTER_HOW_IT_WORKS) {
+                    .clickable {
                         onNavigateToChapter(
                             if (isCurrentActive) {
-                                CHAPTER_SECURITY_PRIVACY
+                                SECURITY_PRIVACY
                             } else {
-                                CHAPTER_HOW_IT_WORKS
+                                HOW_IT_WORKS
                             }
                         )
                     }
@@ -282,7 +610,7 @@ private fun HowItWorksCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "1. How it works",
+                    text = HOW_IT_WORKS.title(),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.primary
@@ -300,11 +628,11 @@ private fun HowItWorksCard(
             }
 
             AnimatedVisibility(
-                modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
+                modifier = Modifier.padding(stepInnerPadding),
                 visible = isCurrentActive
             ) {
                 PrivacyPrinciplesStep(
-                    onNextClick = { onNavigateToChapter(CHAPTER_SECURITY_PRIVACY) }
+                    onNextClick = { onNavigateToChapter(SECURITY_PRIVACY) }
                 )
             }
         }
@@ -317,7 +645,7 @@ private fun SecurityPrivacyCard(
     viewModel: OnboardingViewModel,
     onLearnMoreEncrypt: () -> Unit
 ) {
-    val isCurrentActive = uiState.activeChapter == CHAPTER_SECURITY_PRIVACY
+    val isCurrentActive = uiState.activeChapter == SECURITY_PRIVACY
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(
@@ -332,12 +660,12 @@ private fun SecurityPrivacyCard(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable(enabled = uiState.maxChapterReached >= CHAPTER_SECURITY_PRIVACY) {
+                    .clickable(enabled = uiState.maxChapterReached >= SECURITY_PRIVACY) {
                         viewModel.navigateToChapter(
                             if (isCurrentActive) {
-                                CHAPTER_INITIAL_SETUP
+                                INITIAL_SETUP
                             } else {
-                                CHAPTER_SECURITY_PRIVACY
+                                SECURITY_PRIVACY
                             }
                         )
                     }
@@ -346,13 +674,13 @@ private fun SecurityPrivacyCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "2. Security & Privacy",
+                    text = SECURITY_PRIVACY.title(),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.primary
                 )
 
-                if (uiState.maxChapterReached >= CHAPTER_SECURITY_PRIVACY) {
+                if (uiState.maxChapterReached >= SECURITY_PRIVACY) {
                     Icon(
                         imageVector = if (isCurrentActive) {
                             Icons.Default.ExpandLess
@@ -366,7 +694,7 @@ private fun SecurityPrivacyCard(
             }
 
             AnimatedVisibility(
-                modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
+                modifier = Modifier.padding(stepInnerPadding),
                 visible = isCurrentActive
             ) {
                 SafeguardsStep(
@@ -382,7 +710,7 @@ private fun SecurityPrivacyCard(
                     onLearnMoreEncrypt = onLearnMoreEncrypt,
                     onNextClick = {
                         viewModel.applyPrivacySettings()
-                        viewModel.navigateToChapter(CHAPTER_INITIAL_SETUP)
+                        viewModel.navigateToChapter(INITIAL_SETUP)
                     }
                 )
             }
@@ -397,7 +725,7 @@ private fun InitialSetupCard(
     currencies: List<Currency>,
     accountTypes: List<AccountType>
 ) {
-    val isCurrentActive = uiState.activeChapter == CHAPTER_INITIAL_SETUP
+    val isCurrentActive = uiState.activeChapter == INITIAL_SETUP
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(
@@ -412,12 +740,12 @@ private fun InitialSetupCard(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable(enabled = uiState.maxChapterReached >= CHAPTER_INITIAL_SETUP) {
+                    .clickable(enabled = uiState.maxChapterReached >= INITIAL_SETUP) {
                         viewModel.navigateToChapter(
                             if (isCurrentActive) {
-                                CHAPTER_NONE
+                                null
                             } else {
-                                CHAPTER_INITIAL_SETUP
+                                INITIAL_SETUP
                             }
                         )
                     }
@@ -426,7 +754,7 @@ private fun InitialSetupCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "3. Initial Setup",
+                    text = INITIAL_SETUP.title(),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                     color = if (isCurrentActive) {
@@ -436,7 +764,7 @@ private fun InitialSetupCard(
                     }
                 )
 
-                if (uiState.maxChapterReached >= CHAPTER_INITIAL_SETUP) {
+                if (uiState.maxChapterReached >= INITIAL_SETUP) {
                     Icon(
                         imageVector = if (isCurrentActive) {
                             Icons.Default.ExpandLess
@@ -450,7 +778,7 @@ private fun InitialSetupCard(
             }
 
             AnimatedVisibility(
-                modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
+                modifier = Modifier.padding(stepInnerPadding),
                 visible = isCurrentActive
             ) {
                 AccountSetupStep(
@@ -567,3 +895,13 @@ private fun RestoreBottomSheet(
         }
     }
 }
+
+private const val NAV_PANE_WEIGHT = 1f
+private const val CONTENT_PANE_WEIGHT = 1.5f // 40% navigation rail, 60% active step content
+
+@Composable
+fun OnboardingChapter.title(): String = stringResource(
+    R.string.onboarding_step_title_format,
+    stepNumber,
+    stringResource(titleResId)
+)

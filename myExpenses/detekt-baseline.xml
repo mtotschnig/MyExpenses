@@ -79,6 +79,7 @@
     <ID>CyclomaticComplexMethod:MyExpensesV2.kt:MyExpensesV2$override fun onCreate</ID>
     <ID>CyclomaticComplexMethod:MyExpensesV2ViewModel.kt:MyExpensesV2ViewModel$private fun saveAssetTransfer</ID>
     <ID>CyclomaticComplexMethod:MyExpensesV2ViewModel.kt:MyExpensesV2ViewModel$private fun saveTradeInternal</ID>
+    <ID>CyclomaticComplexMethod:OnboardingScreen.kt:@Composable private fun OnboardingNavRail</ID>
     <ID>CyclomaticComplexMethod:PartiesList.kt:PartiesList.PayeeAdapter$override fun onItemClick</ID>
     <ID>CyclomaticComplexMethod:PdfHelper.kt:PdfHelper$@Throws(DocumentException::class, IOException::class) fun print0: List&lt;Chunk&gt;</ID>
     <ID>CyclomaticComplexMethod:PdfHelper.kt:PdfHelper$@Throws(DocumentException::class, IOException::class) fun print: Phrase</ID>
@@ -997,7 +998,6 @@
     <ID>NewLineAtEndOfFile:AndCriterion.kt:org.totschnig.myexpenses.provider.filter.AndCriterion.kt</ID>
     <ID>NewLineAtEndOfFile:AppDirHelper.kt:org.totschnig.myexpenses.util.AppDirHelper.kt</ID>
     <ID>NewLineAtEndOfFile:AppModule.kt:org.totschnig.myexpenses.di.AppModule.kt</ID>
-    <ID>NewLineAtEndOfFile:AppNameLocalizationTest.kt:org.totschnig.myexpenses.util.AppNameLocalizationTest.kt</ID>
     <ID>NewLineAtEndOfFile:AppScrollbars.kt:org.totschnig.myexpenses.compose.scrollbar.AppScrollbars.kt</ID>
     <ID>NewLineAtEndOfFile:Archive.kt:org.totschnig.myexpenses.provider.Archive.kt</ID>
     <ID>NewLineAtEndOfFile:ArchiveTest.kt:org.totschnig.myexpenses.provider.ArchiveTest.kt</ID>
@@ -1464,7 +1464,6 @@
     <ID>StringShouldBeRawString:ExportTest.kt:ExportTest$"\"\",\"$date\",\"\",\"0,40\",\"0\",\"Main &gt; Sub\",\"Note for myself with \"\"quote\"\"\",\"\",\"\",\"\",\"\",\"\""</ID>
     <ID>StringShouldBeRawString:ExportTest.kt:ExportTest$"\"\";\"$date\";\"\";\"0.40\";\"0\";\"Main &gt; Sub\";\"Note for myself with \"\"quote\"\"\";\"\";\"\";\"\";\"\";\"\""</ID>
     <ID>SwallowedException:AbstractSyncBackendProvider.kt:AbstractSyncBackendProvider$e: FileNotFoundException</ID>
-    <ID>SwallowedException:AppNameLocalizationTest.kt:AppNameLocalizationTest$e: Exception</ID>
     <ID>SwallowedException:CalendarListPreferenceDialogFragmentCompat.kt:CalendarListPreferenceDialogFragmentCompat$e: SecurityException</ID>
     <ID>SwallowedException:ConfigurationModule.kt:ConfigurationModule$e: Exception</ID>
     <ID>ThrowingExceptionsWithoutMessageOrCause:AmountCriterion.kt:AmountCriterion$IllegalArgumentException()</ID>

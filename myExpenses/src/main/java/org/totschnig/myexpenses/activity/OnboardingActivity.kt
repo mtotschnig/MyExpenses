@@ -96,9 +96,9 @@ class OnboardingActivity : SyncBackendSetupActivity() {
 
         onBackPressedCallback = object : OnBackPressedCallback(false) {
             override fun handleOnBackPressed() {
-                val activeChapter = viewModel.uiState.value.activeChapter
-                if (activeChapter > OnboardingUiState.CHAPTER_HOW_IT_WORKS) {
-                    viewModel.navigateToChapter(activeChapter - 1)
+                val previousChapter = viewModel.uiState.value.activeChapter?.previous()
+                if (previousChapter != null) {
+                    viewModel.navigateToChapter(previousChapter)
                 } else {
                     isEnabled = false
                     onBackPressedDispatcher.onBackPressed()
@@ -110,8 +110,7 @@ class OnboardingActivity : SyncBackendSetupActivity() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.uiState.collect { state ->
-                    onBackPressedCallback.isEnabled =
-                        state.activeChapter > OnboardingUiState.CHAPTER_HOW_IT_WORKS
+                    onBackPressedCallback.isEnabled = state.activeChapter?.previous() != null
                 }
             }
         }

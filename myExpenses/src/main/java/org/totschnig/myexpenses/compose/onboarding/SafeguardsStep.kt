@@ -63,8 +63,6 @@ fun SafeguardsStep(
     var showBackupPassphrase by remember { mutableStateOf(false) }
 
     Column(modifier = modifier.fillMaxWidth()) {
-        Spacer(modifier = Modifier.height(12.dp))
-
         Text(
             text = stringResource(R.string.onboarding_privacy_intro),
             style = MaterialTheme.typography.bodySmall,

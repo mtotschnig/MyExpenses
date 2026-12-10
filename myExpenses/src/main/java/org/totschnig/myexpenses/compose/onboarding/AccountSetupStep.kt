@@ -17,13 +17,15 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowDropDown
-import androidx.compose.material3.DropdownMenu
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExposedDropdownMenu
+import androidx.compose.material3.ExposedDropdownMenuAnchorType.Companion.PrimaryNotEditable
+import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -36,7 +38,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -115,38 +119,29 @@ fun AccountSetupStep(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // Currency Selector
-            Text(
-                text = stringResource(R.string.currency),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-
-            Spacer(modifier = Modifier.height(4.dp))
-
-            Box(modifier = Modifier.fillMaxWidth()) {
-                OutlinedCard(
+            // Currency Selector (ExposedDropdownMenuBox)
+            ExposedDropdownMenuBox(
+                expanded = currencyDropdownExpanded,
+                onExpandedChange = { currencyDropdownExpanded = !currencyDropdownExpanded },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                OutlinedTextField(
+                    value = selectedCurrencyCode,
+                    onValueChange = {},
+                    readOnly = true,
+                    label = { Text(stringResource(R.string.currency)) },
+                    trailingIcon = {
+                        ExposedDropdownMenuDefaults.TrailingIcon(
+                            expanded = currencyDropdownExpanded
+                        )
+                    },
+                    colors = ExposedDropdownMenuDefaults.outlinedTextFieldColors(),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clickable { currencyDropdownExpanded = true }
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(16.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = selectedCurrencyCode,
-                            style = MaterialTheme.typography.bodyLarge,
-                            fontWeight = FontWeight.Medium
-                        )
-                        Icon(Icons.Default.ArrowDropDown, contentDescription = null)
-                    }
-                }
+                        .menuAnchor(PrimaryNotEditable)
+                )
 
-                DropdownMenu(
+                ExposedDropdownMenu(
                     expanded = currencyDropdownExpanded,
                     onDismissRequest = { currencyDropdownExpanded = false }
                 ) {
@@ -197,37 +192,29 @@ fun AccountSetupStep(
 
                     Spacer(modifier = Modifier.height(16.dp))
 
-                    // Account Type
-                    Text(
-                        text = stringResource(R.string.type),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-
-                    Spacer(modifier = Modifier.height(4.dp))
-
-                    Box(modifier = Modifier.fillMaxWidth()) {
-                        OutlinedCard(
+                    // Account Type Selector (ExposedDropdownMenuBox)
+                    ExposedDropdownMenuBox(
+                        expanded = typeDropdownExpanded,
+                        onExpandedChange = { typeDropdownExpanded = !typeDropdownExpanded },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        OutlinedTextField(
+                            value = selectedAccountType.title(context),
+                            onValueChange = {},
+                            readOnly = true,
+                            label = { Text(stringResource(R.string.type)) },
+                            trailingIcon = {
+                                ExposedDropdownMenuDefaults.TrailingIcon(
+                                    expanded = typeDropdownExpanded
+                                )
+                            },
+                            colors = ExposedDropdownMenuDefaults.outlinedTextFieldColors(),
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clickable { typeDropdownExpanded = true }
-                        ) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(16.dp),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Text(
-                                    text = selectedAccountType.title(context),
-                                    style = MaterialTheme.typography.bodyLarge
-                                )
-                                Icon(Icons.Default.ArrowDropDown, contentDescription = null)
-                            }
-                        }
+                                .menuAnchor(PrimaryNotEditable)
+                        )
 
-                        DropdownMenu(
+                        ExposedDropdownMenu(
                             expanded = typeDropdownExpanded,
                             onDismissRequest = { typeDropdownExpanded = false }
                         ) {
@@ -306,26 +293,37 @@ fun AccountSetupStep(
                     ) {
                         presetColors.forEach { colorInt ->
                             val isSelected = accountColor == colorInt
+                            var isFocused by remember { mutableStateOf(false) }
+
                             Box(
                                 modifier = Modifier
-                                    .size(32.dp)
-                                    .clip(CircleShape)
-                                    .background(Color(colorInt))
+                                    .size(36.dp)
+                                    .onFocusChanged { isFocused = it.isFocused }
                                     .border(
-                                        width = if (isSelected) {
-                                            3.dp
-                                        } else {
-                                            0.dp
-                                        },
-                                        color = if (isSelected) {
+                                        width = if (isFocused) 3.dp else 0.dp,
+                                        color = if (isFocused) {
                                             MaterialTheme.colorScheme.primary
                                         } else {
                                             Color.Transparent
                                         },
                                         shape = CircleShape
                                     )
-                                    .clickable { onAccountColorChange(colorInt) }
-                            )
+                                    .padding(3.dp)
+                                    .clip(CircleShape)
+                                    .background(Color(colorInt))
+                                    .clickable { onAccountColorChange(colorInt) },
+                                contentAlignment = Alignment.Center
+                            ) {
+                                if (isSelected) {
+                                    val isDarkColor = Color(colorInt).luminance() < 0.5f
+                                    Icon(
+                                        imageVector = Icons.Default.Check,
+                                        contentDescription = null,
+                                        tint = if (isDarkColor) Color.White else Color.Black,
+                                        modifier = Modifier.size(18.dp)
+                                    )
+                                }
+                            }
                         }
                     }
                 }

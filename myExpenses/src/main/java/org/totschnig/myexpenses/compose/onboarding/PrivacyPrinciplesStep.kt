@@ -31,8 +31,6 @@ fun PrivacyPrinciplesStep(
     modifier: Modifier = Modifier
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
-        Spacer(modifier = Modifier.height(12.dp))
-
         PrivacyFeatureRow(
             icon = Icons.Default.Lock,
             text = stringResource(R.string.onboarding_privacy_bullet_no_account)

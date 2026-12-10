@@ -537,8 +537,9 @@
     <string name="pref_webdav_timeout_title">WebDAV Timeout (in seconds)</string>
     <string name="sync_state_restored" tools:ignore="PluralsCandidate">Sync state was restored for %d accounts.</string>
     <string name="sync_state_could_not_be_restored" tools:ignore="PluralsCandidate">Sync state could not be restored for %d accounts.</string>
-    <string name="onboarding_ui_title">{app_name} adapts to your preference</string>
-    <string name="onboarding_data_title">Let\'s set up your first account</string>
+    <string name="onboarding_step_1_title">First things first</string>
+    <string name="onboarding_step_2_title">Keep it safe</string>
+    <string name="onboarding_step_3_title">Set up your wallet</string>
     <string name="onboarding_account_setup_intro">Create your initial account below. Additional accounts can be added at any time.</string>
     <string name="onboarding_restore_from_cloud">Restore from cloud synchronization</string>
     <string name="onboarding_restore_from_local">Restore local backup file</string>
@@ -1234,4 +1235,5 @@
     <string name="single_pane_view">Single pane</string>
     <string name="split_pane_view">Split view</string>
     <string name="inactive_accounts_tooltip_text">Accounts flagged as inactive are hidden from the account list. You can manage or unhide them under %1$s > %2$s.</string>
+
 </resources>
