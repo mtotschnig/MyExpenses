@@ -193,13 +193,7 @@ class PreferenceActivity :
                         val updatedTransactions =
                             priceCalculationViewModel.reCalculateEquivalentAmounts(currencyCode)
                         progressViewModel.appendToMessage(
-                            updatedTransactions.let {
-                                (
-                                    it.first +
-                                        it.second
-                                    )
-                            }
-                                .toString()
+                            updatedTransactions.let { it.first + it.second }.toString()
                         )
                         val dataFragment: PreferenceDataFragment? =
                             twoPanePreference.getDetailFragment()
@@ -277,7 +271,10 @@ class PreferenceActivity :
                 if (autoBackup &&
                     (
                         prefHandler.getBoolean(PrefKey.PROTECTION_LEGACY, false) ||
-                            prefHandler.getBoolean(PrefKey.PROTECTION_DEVICE_LOCK_SCREEN, false)
+                            prefHandler.getBoolean(
+                                PrefKey.PROTECTION_DEVICE_LOCK_SCREEN,
+                                false
+                            )
                         )
                 ) {
                     showUnencryptedBackupWarning()

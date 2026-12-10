@@ -322,13 +322,11 @@ class UpgradeHandlerViewModel(application: Application) :
                     with(prefHandler) {
                         putBoolean(
                             PrefKey.AUTO_FILL_SWITCH,
-                            (
-                                getBoolean(PrefKey.AUTO_FILL_AMOUNT, false) ||
-                                    getBoolean(PrefKey.AUTO_FILL_CATEGORY, false) ||
-                                    getBoolean(PrefKey.AUTO_FILL_COMMENT, false) ||
-                                    getBoolean(PrefKey.AUTO_FILL_METHOD, false) ||
-                                    getString(PrefKey.AUTO_FILL_ACCOUNT, "never") != "never"
-                                )
+                            getBoolean(PrefKey.AUTO_FILL_AMOUNT, false) ||
+                                getBoolean(PrefKey.AUTO_FILL_CATEGORY, false) ||
+                                getBoolean(PrefKey.AUTO_FILL_COMMENT, false) ||
+                                getBoolean(PrefKey.AUTO_FILL_METHOD, false) ||
+                                getString(PrefKey.AUTO_FILL_ACCOUNT, "never") != "never"
                         )
                     }
                 }

@@ -43,8 +43,8 @@ class SecureEditTextPreference @JvmOverloads constructor(
                     else -> false
                 }
 
-                val textInputLayout = (editText.parent?.parent as? TextInputLayout)
-                    ?: (editText.parent as? TextInputLayout)
+                val textInputLayout = editText.parent?.parent as? TextInputLayout
+                    ?: editText.parent as? TextInputLayout
 
                 textInputLayout?.endIconMode = if (isPassword) {
                     TextInputLayout.END_ICON_PASSWORD_TOGGLE

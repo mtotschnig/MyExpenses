@@ -23,27 +23,23 @@ class SecurePreferenceDataStore(context: Context) : PreferenceDataStore() {
 
     private val keyAlias = "SecurePrefKeyAlias"
     private val keyStore by lazy { KeyStore.getInstance("AndroidKeyStore").apply { load(null) } }
-    private fun getOrCreateSecretKey(): SecretKey = (
-        keyStore.getKey(
-            keyAlias,
-            null
-        ) as? SecretKey
-        ) ?: run {
-        val keyGenerator = KeyGenerator.getInstance(
-            KeyProperties.KEY_ALGORITHM_AES,
-            "AndroidKeyStore"
-        )
-        val spec = KeyGenParameterSpec.Builder(
-            keyAlias,
-            KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT
-        )
-            .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
-            .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
-            .setKeySize(256)
-            .build()
-        keyGenerator.init(spec)
-        keyGenerator.generateKey()
-    }
+    private fun getOrCreateSecretKey() =
+        keyStore.getKey(keyAlias, null) as? SecretKey ?: run {
+            val keyGenerator = KeyGenerator.getInstance(
+                KeyProperties.KEY_ALGORITHM_AES,
+                "AndroidKeyStore"
+            )
+            val spec = KeyGenParameterSpec.Builder(
+                keyAlias,
+                KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT
+            )
+                .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
+                .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
+                .setKeySize(256)
+                .build()
+            keyGenerator.init(spec)
+            keyGenerator.generateKey()
+        }
 
     private fun encrypt(plainText: String): String {
         val cipher = Cipher.getInstance("AES/GCM/NoPadding")
