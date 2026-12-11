@@ -29,9 +29,6 @@ references:
 - kind: code
   role: implementation
   target: myExpenses/src/main/java/org/totschnig/myexpenses/model/ContribFeature.kt#ContribFeature
-- kind: code
-  role: context
-  target: myExpenses/src/main/res/xml/locales_config.xml
 ---
 
 # My Expenses

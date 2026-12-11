@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="hint_url">URL</string>
+    <string name="description_webdav_url">Zadajte adresu URL špeciálneho priečinka na serveri WebDAV. Aplikácia {app_name} uloží svoje údaje do tohto priečinka a nebude sa dotýkať ničoho mimo neho.</string>
+    <string name="description_webdav_trust_certificate">Webová stránka používa certifikát, ktorý nie je pre Android dôveryhodný.</string>
+    <string name="label_trust_certificate">Dôverovať tomuto certifikátu</string>
+    <string name="label_client_certificate">Klientsky certifikát (mTLS)</string>
+    <string name="label_client_certificate_selected">Certifikát: %s</string>
+    <string name="label_client_certificate_not_selected">Nie je vybraný žiaden klientsky certifikát</string>
+    <string name="label_select_certificate">Vybrať certifikát</string>
+    <string name="error_client_cert_missing">Nakonfigurovaný klientsky certifikát už nie je v tomto zariadení k dispozícii. Prekonfigurujte prosím WebDAV a vyberte nový certifikát.</string>
+    <string name="validate_error_webdav_invalid_certificate">Certifikátu nie je možné dôverovať. Zdá sa, že je neplatný.</string>
+    <string name="validate_error_webdav_not_compliant">URL neukazuje na zdroj WebDAV.</string>
+    <string name="validate_error_webdav_404">URL na serveri neexistuje.</string>
+    <string name="url_not_valid">Adresa URL nie je platná</string>
+    <string name="no_client_cert_available">Nie je k dispozícii žiaden klientsky certifikát. Nainštalujte si prosím jeden v systémových nastaveniach.</string>
+</resources>

@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  This file is part of My Expenses.
+  My Expenses is free software: you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation, either version 3 of the License, or
+  (at your option) any later version.
+  
+  My Expenses is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+  
+  You should have received a copy of the GNU General Public License
+  along with My Expenses.  If not, see <http://www.gnu.org/licenses/>.
+ --><resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="UnusedResources">
+    <string name="help_menu_commands">Príkazy ponuky</string>
+    <string name="help_contextual_actions">Kontextové akcie</string>
+    <string name="help_contextual_actions_help">Ponuka pre kontextové akcie sa zobrazí dlhým stlačením položky v zozname.</string>
+    <string name="help_form_fields">Polia formulára</string>
+    <string name="cab_delete_help_text">Vymazať vybrané položky.</string>
+    <string name="cab_edit_help_text">Upraviť vybranú položku.</string>
+    <string name="help_MyExpenses_title">Zoznam transakcií</string>
+    <string name="help_MyExpensesV2_accounts_info"><![CDATA[Spravujte svoje účty a sledujte svoje čisté imanie. Medzi zoznamom účtov a rozvahou prepínajte pomocou rozbaľovacej ponuky na paneli nástrojov. Použite ponuku <img src="tune"> <b>%1$s</b> na zoskupenie a zoradenie účtov a ponuku <img src="data"> <b>%2$s</b> na konfiguráciu typov, značiek a mien. Klepnutím na účet zobrazíte jeho súhrn alebo klepnutím na ikonu <img src="ic_chevron_end"> zobrazíte jeho transakcie. Ikona <img src="more"> poskytuje ďalšie akcie pre každý účet.]]></string>
+    <string name="help_MyExpensesV2_transactions_info">Zobrazenie a správa transakcií pre vybraný účet. Na pridávanie nových transakcií použite plávajúce tlačidlo akcie.</string>
+    <string name="help_MyExpensesV2_portfolio_info">Sledujte svoje investície v tomto portfóliu. Môžete importovať obchody a zobraziť rozloženie svojich aktív. Súhrn účtu odkazuje na obrazovku cien, kde je možné nastaviť aktuálnu cenu aktíva.</string>
+    <string name="menu_import_trades_help_text">Importujte investičné obchody zo súboru CSV do vášho portfólia.</string>
+    <string name="menu_sync_help_text">Spustite okamžitú synchronizáciu s cloudovou službou nakonfigurovanou pre aktuálny účet.</string>
+    <string name="popup_MyExpenses_toolbar_intro">Klepnutím na panel nástrojov (názov účtu alebo aktuálny zostatok) sa zobrazí podrobný súhrn účtu a ponuka s nasledujúcimi položkami:</string>
+    <string name="popup_MyExpenses_toolbar_copy_text">Skopírovať aktuálny zostatok do schránky.</string>
+    <string name="popup_MyExpenses_toolbar_new_balance">Vypočítať rozdiel medzi aktuálnym zostatkom a novou hodnotou.</string>
+    <string name="menu_status_handle_help_text">Stav transakcie je označený farebným obdĺžnikom: sivý pre neodsúhlasené, modrý pre zaúčtované, zelený pre odsúhlasené. Kliknutím na obdĺžnik sa stav zmení.</string>
+    <string name="menu_reset_help_text">Tento príkaz exportuje všetky transakcie aktuálneho účtu do súboru na SD karte vo formáte QIF alebo CSV. Môžete sa rozhodnúť exportované transakcie vymazať, v takom prípade sa automaticky upraví počiatočný zostatok. Prípadne, ak transakcie nevymažete, budú označené ako exportované. Aplikácia Moje výdavky dokáže súbor ihneď po exporte zdieľať prostredníctvom FTP, e-mailu alebo akejkoľvek inej aplikácie na zdieľanie súborov, ak to nastavíte v Nastaveniach. Ak je aktívny filter vyhľadávania, do úvahy sa vezmú iba transakcie zodpovedajúce tomuto filtru.</string>
+    <string name="menu_grouping_help_text">Transakcie môžete zoskupovať podľa dňa, týždňa, mesiaca alebo roka. Pre každú skupinu sa vypočíta a zobrazí súčet príjmov, výdavkov a prevodov. Kliknutím na hlavičku skupiny sa skupina transakcií zbalí a zobrazí sa iba hlavička. Opätovným kliknutím ju rozbalíte.</string>
+    <string name="menu_sort_direction_help_text">Transakcie je možné zoradiť vo vzostupnom (najstaršie hore) alebo zostupnom (najnovšie hore) poradí.</string>
+    <string name="menu_distribution_help_text">Zobrazenie distribúcie vašich výdavkov podľa kategórií. Dlhým stlačením hlavičky skupiny zobrazíte distribúciu pre konkrétne časové obdobie.</string>
+    <string name="menu_budget_help_text">Správa denných, týždenných, mesačných alebo ročných rozpočtov pre aktuálne zobrazený účet.</string>
+    <string name="menu_history_help_text">Zobrazenie diagramu peňažných tokov: Ako sa vyvíjali vaše výdavky a príjmy počas posledných dní, týždňov, mesiacov alebo rokov?</string>
+    <string name="menu_manage_plans_help_text">Otvorí zoznam šablón a plánov, kde ich môžete použiť, upraviť alebo vymazať, a tiež definovať plány pre budúce a opakované transakcie.</string>
+    <string name="menu_balance_help_text">Tento príkaz otvorí dialóg zobrazujúci posledný odsúhlasený zostatok a zaúčtovaný zostatok. Môžete ho porovnať s vaším bankovým výpisom a označiť všetky zaúčtované transakcie ako odsúhlasené. Voliteľne sa môžete rozhodnúť vymazať odsúhlasené transakcie.</string>
+    <string name="menu_print_help_text">Vygeneruje tlačový pohľad na aktuálne zobrazené transakcie.</string>
+    <string name="menu_search_help_text">Táto položka otvorí podponuku, ktorá vám umožní definovať kritériá vyhľadávania na základe kategórie, sumy, poznámky, stavu, platiteľa/príjemcu a spôsobu platby.</string>
+    <string name="cab_create_template_from_transaction_help_text">Definujte novú šablónu na základe vybranej transakcie. Zobrazí sa výzva na zadanie názvu šablóny.</string>
+    <string name="cab_clone_transaction_help_text">Vybrané transakcie budú klonované s aktuálnym dátumom a časom. Pred uložením kópie môžete vykonať zmeny.</string>
+    <string name="cab_split_help_text">Transakciu môžete neskôr upraviť a vytvoriť ďalšie časti podľa potreby.</string>
+    <string name="menu_scan_mode_help_text">Aktivujte režim skenovania na rýchle skenovanie pokladničných dokladov.</string>
+    <string name="cab_link_help_text">Výdavok na jednom účte je možné prepojiť s príjmom na inom účte. Ak majú účty rovnakú menu, obe transakcie musia mať rovnakú sumu.</string>
+    <string name="help_ManageMethods_info">Táto obrazovka uvádza preddefinované spôsoby platby (Šek, Kreditná karta, Vklad, Priamy debet) a umožňuje definovať nové. Na otvorenie formulára pre vytvorenie nového spôsobu použite plávajúce tlačidlo akcie.</string>
+    <string name="help_ManageParties_manage_info">Táto obrazovka uvádza partnerov používaných na automatické dopĺňanie poľa Platiteľ/Príjemca.</string>
+    <string name="help_ManageParties_select_mapping_info">Vyberte partnera klepnutím naňho.</string>
+    <string name="help_ManageParties_select_filter_info">Vyberte všetkých partnerov, ktorých chcete použiť na filtrovanie zoznamu transakcií.</string>
+    <string name="help_ManageParties_floating_action_button">Na pridanie nového záznamu použite plávajúce tlačidlo akcie.</string>
+    <string name="help_fab_confirm_selection">Na potvrdenie výberu použite plávajúce tlačidlo akcie.</string>
+    <string name="help_ManageParties_mergeMode_info_1">Vyberte duplicitných partnerov, ktorých chcete zlúčiť.</string>
+    <string name="help_ManageParties_mergeMode_info_2">Budete vyzvaní na výber variantu, ktorý chcete zachovať.</string>
+    <string name="menu_merge_help_text">Ak sa rovnaký partner zobrazuje v zozname viackrát s rôznymi pravopisnými odchýlkami, môžete ich zlúčiť dohromady.</string>
+    <string name="help_ManageTemplates_plans_title">Zobrazenie kalendára plánov</string>
+    <string name="help_ManageTemplates_planner_title">Nadchádzajúce opakovania</string>
+    <string name="help_ManageTemplates_templates_info"><![CDATA[<img src="ic_menu_template">Hoci šablóny možno vytvoriť z transakcií cez ich kontextovú ponuku, tu môžete vytvárať nové šablóny od začiatku (pre transakcie alebo prevody) klepnutím na plávajúce tlačidlo akcie. Klepnutím na šablónu vytvoríte jej inštanciu.<br><img src="ic_event">Plán je šablóna, pre ktorú ste vytvorili udalosť (jednorazovú alebo opakovanú) v kalendári plánovača. Klepnutím na plán otvoríte zobrazenie kalendára s minulými a nadchádzajúcimi inštanciami plánu.]]></string>
+    <string name="help_ManageTemplates_planner_intro">Dlhé stlačenie otvorenej inštancie spustí viacnásobný výber. Klepnutím na začiatok alebo koniec rozsahu dátumov môžete rozsah rozšíriť do minulosti alebo budúcnosti.</string>
+    <string name="help_ManageTemplates_plans_intro">Každý zvýraznený dátum predstavuje inštanciu plánu.</string>
+    <string name="help_ManageTemplates_plans_info_header">Stav inštancie je označený nasledujúcimi ikonami:</string>
+    <string name="help_ManageTemplates_plans_info_open">Inštancia ešte nebola použitá.</string>
+    <string name="help_ManageTemplates_plans_info_applied">Inštancia bola použitá.</string>
+    <string name="help_ManageTemplates_plans_info_cancelled">Inštancia bola zrušená, t. j. označili ste ju na preskočenie. Pre túto inštanciu sa nevytvorí žiadna transakcia.</string>
+    <string name="cab_ManageTemplates_templates_create_instance_save_help_text">Vytvorte inštancie vybraných šablón a okamžite ich uložte.</string>
+    <string name="cab_ManageTemplates_templates_create_instance_edit_help_text">Vytvorte inštanciu vybranej šablóny a otvorte jej formulár na úpravu, kde ju môžete pred uložením upraviť.</string>
+    <string name="cab_ManageTemplates_delete_help_text">Vymažte vybrané šablóny a všetky pridružené plány.</string>
+    <string name="cab_ManageTemplates_edit_help_text">Upravte vybranú šablónu a vytvorte alebo upravte pridružený plán.</string>
+    <string name="cab_ManageTemplates_plans_create_instance_save_help_text">Vytvorte transakcie v čase vybraných inštancií udalostí a okamžite ich uložte.</string>
+    <string name="cab_ManageTemplates_plans_create_instance_edit_help_text">Vytvorte transakciu v čase vybranej inštancie udalosti a otvorte jej formulár na úpravu, kde ju môžete pred uložením upraviť.</string>
+    <string name="cab_ManageTemplates_plans_cancel_plan_instance_help_text">Označte, že pri vybraných inštanciách udalostí by sa nemali vytvárať žiadne transakcie. Ak boli pre vybrané inštancie udalostí vytvorené transakcie, budú vymazané.</string>
+    <string name="cab_ManageTemplates_plans_reset_plan_instance_help_text">Ak boli pre vybrané inštancie udalostí vytvorené transakcie, budú vymazané. Ak boli označené ako zrušené, príznaky sa odstránia.</string>
+    <string name="cab_ManageTemplates_plans_edit_plan_instance_help_text">Upravte transakciu, ktorá bola vytvorená pre vybranú inštanciu plánu.</string>
+    <string name="menu_ManageTemplates_templates_sort_help_text">Zoznam šablón je možné zoradiť podľa názvu (abecedne), sumy, frekvencie používania alebo podľa posledného času, kedy z nej bola vytvorená transakcia.</string>
+    <string name="help_ManageCategories_distribution_info">Táto obrazovka zobrazuje rozdelenie vašich výdavkov a príjmov podľa kategórií pre všetky transakcie na účte alebo pre konkrétnu skupinu. Ak v zozname rozbalíte hlavnú kategóriu, koláčový graf zobrazí rozdelenie jej podkategórií. Ak v zozname vyberiete kategóriu, zvýrazní sa v koláčovom grafe a naopak. Dlhým stlačením kategórie zobrazíte súhrnný zoznam transakcií, ktoré sú k nej priradené.</string>
+    <string name="help_ManageCategories_select_mapping_info">Okrem akcií, ktoré môžete vykonávať pri správe kategórií z obrazovky Nastavenia (vytvoriť, upraviť, vymazať), na tejto obrazovke priradíte transakciu k vybranej kategórii jednoduchým kliknutím na ňu.</string>
+    <string name="help_ManageCategories_select_filter_info">Kliknite na položku na spustenie viacnásobného výberu.</string>
+    <string name="help_ManageCategories_manage_info">Táto obrazovka umožňuje vytvárať, upravovať a mazať kategórie. Štandardne je hlavným kritériom zoradenia v zozname kategórií počet použití kategórie (sekundárnym kritériom je abecedné poradie). Získate tak rýchly prístup k najčastejšie používaným kategóriám.</string>
+    <string name="help_ManageCategories_expand_collapse"><![CDATA[Kliknutím na ikonu <img src="ic_expand_more">/<img src="ic_expand_less"> rozbalíte alebo zbalíte kategóriu.]]></string>
+    <string name="help_ManageCategories_manage_context">Kliknutím na položku zobrazíte jej kontextovú ponuku. Dlhé stlačenie spustí viacnásobný výber.</string>
+    <string name="menu_ManageCategories_distribution_grouping_help_text">Nastavte typ zoskupenia a zobrazte distribúciu podľa dní, mesiacov, týždňov alebo rokov.</string>
+    <string name="menu_back_help_text">Prejdite na predchádzajúcu skupinu. Je to možné vykonať aj gestom potiahnutia zľava doprava.</string>
+    <string name="menu_forward_help_text">Prejdite na nasledujúcu skupinu. Je to možné vykonať aj gestom potiahnutia sprava doľava.</string>
+    <string name="cab_ManageCategories_create_sub_cat_help_text">Otvorí dialógové okno na vytvorenie novej podkategórie pod vybranou kategóriou. Podkategórie je možné vnoriť do ľubovoľnej hĺbky.</string>
+    <string name="cab_ManageCategories_move_help_text">Akúkoľvek kategóriu (spolu s jej podkategóriami) je možné presunúť do novej nadradenej kategórie. Podkategórie je možné premeniť na hlavné kategórie.</string>
+    <string name="cab_ManageCategories_merge_help_text">Kategórie rovnakého typu je možné zlúčiť.</string>
+    <string name="menu_categories_setup_default_help_text">Bude importovaná súprava predvolených kategórií.</string>
+    <string name="menu_categories_export_help_text">Kategórie budú exportované do súboru QIF.</string>
+    <string name="menu_chart_help_text">Prepne viditeľnosť grafu.</string>
+    <string name="cab_ManageCategories_select_filter_select_help_text">Vybrané kategórie sa použijú na filtrovanie zoznamu transakcií.</string>
+    <string name="menu_ManageCategories_search_help_text">Zobrazia sa iba hlavné kategórie a podkategórie, ktoré zodpovedajú vášmu vyhľadávaniu.</string>
+    <string name="menu_ManageCategories_sort_help_text">Zoznam kategórií je možné zoradiť podľa názvu (abecedne), frekvencie používania alebo podľa posledného času, kedy k nej bola priradená transakcia.</string>
+    <string name="cab_ManageCategories_color_help_text">Hlavným kategóriám môžete priradiť farbu. Táto farba sa použije na reprezentáciu kategórie v grafoch. Podkategórie budú používať odtiene farby svojej hlavnej kategórie.</string>
+    <string name="help_ExpenseEdit_transaction_title">Formulár pre transakcie</string>
+    <string name="help_ExpenseEdit_transfer_title">Formulár pre prevody</string>
+    <string name="help_ExpenseEdit_split_title">Formulár pre delené transakcie</string>
+    <string name="help_ExpenseEdit_splitPartCategory_title">Formulár pre kategóriu delenia</string>
+    <string name="help_ExpenseEdit_splitPartTransfer_title">Formulár pre prevod delenia</string>
+    <string name="help_ExpenseEdit_templateCategory_title">Formulár pre šablóny transakcií</string>
+    <string name="help_ExpenseEdit_templateTransfer_title">Formulár pre šablóny prevodov</string>
+    <string name="help_ExpenseEdit_templateSplit_title">Formulár pre šablóny delenia</string>
+    <string name="help_ExpenseEdit_transaction_info">Tento formulár použite na zadanie novej transakcie alebo úpravu existujúcej. Pomocou rozbaľovacej ponuky v paneli akcií sa prepnite na formulár na pridanie nového prevodu alebo delenej transakcie.</string>
+    <string name="help_ExpenseEdit_templateCategory_info">Tento formulár použite na zadanie novej šablóny alebo úpravu existujúcej. Pomocou rozbaľovacej ponuky v paneli akcií sa prepínajte medzi šablónami pre transakcie, prevody a delenia.</string>
+    <string name="help_ExpenseEdit_split_info">Delená transakcia je jediná transakcia rozdelená na časti, pričom každú časť je možné priradiť do inej kategórie alebo previesť na iný účet.</string>
+    <string name="form_account_help_text">Vyberte účet, ku ktorému transakcia patrí.</string>
+    <string name="form_date_time_help_text">Zadajte dátum a čas, kedy sa transakcia uskutočnila.</string>
+    <string name="form_date_time_help_text_configuration">V nastaveniach môžete zakázať zadávanie času a povoliť rozlišovanie medzi dátumom zaúčtovania a dátumom valuty.</string>
+    <string name="form_date_time_help_text_link"><![CDATA[Ak je prepínač <img src="ic_hchain">/<img src="ic_hchain_broken"> v prepojenom stave, nastavením dátumu valuty alebo dátumu zaúčtovania sa aktualizuje aj druhý dátum.]]></string>
+    <string name="form_amount_switch_help_text">Pomocou prepínača prepínajte medzi výdavkom a príjmom.</string>
+    <string name="form_calculator_help_text"><![CDATA[Tlačidlo <img src="?calcIcon"> otvorí kalkulačku.]]></string>
+    <string name="form_crstatus_help_text">Pri transakciách patriacich k bankovým účtom môžete zmeniť stav transakcie na zaúčtované. Pre nastavenie na odsúhlasené musíte použiť príkaz \"Odsúhlasiť účet\" zo zoznamu transakcií. Ak je stav nastavený na zrušené, transakcia sa nezapočíta.</string>
+    <string name="form_comment_help_text">Zadajte ľubovoľnú poznámku k objektu.</string>
+    <string name="form_method_help_text">Toto pole je dostupné iba vtedy, ak je typ aktuálneho účtu prepojený s nejakým spôsobom platby. Štandardne sú so spôsobmi platby (šek, kreditná karta, vklad, priamy debet) prepojené iba bankové účty. Prejdite do časti Nastavenia -&gt; Správa -&gt; Spôsoby platby, kde môžete nakonfigurovať prepojenie medzi typmi účtov a spôsobmi platby. Keď vyberiete spôsob platby definovaný ako číslovaný, zobrazí sa ďalšie pole na zadanie referenčného čísla.</string>
+    <string name="form_attach_image_help_text"><![CDATA[Tlačidlo <img src="android:ic_menu_camera"> umožňuje pripojiť k položke obrázok (napr. z galérie alebo fotoaparátu).]]></string>
+    <string name="form_default_action_help_text">Pre každú šablónu môžete nakonfigurovať, či krátke klepnutie na ňu v zozname šablón buď okamžite uloží inštanciu, alebo otvorí jej formulár na úpravu. K obom akciám máte vždy prístup dlhým klepnutím.</string>
+    <string name="form_category_help_text">Týmto tlačidlom sa otvorí zoznam kategórií, kde si môžete vybrať kategóriu, ktorú chcete priradiť k transakcii.</string>
+    <string name="form_split_parts_heading_help_text_1">Pomocou ikony + zadajte požadovaný počet častí delenia.</string>
+    <string name="form_split_parts_heading_help_text_2">Pole sumy sa automaticky aktualizuje o súčet častí, pokiaľ nezadáte sumu ručne. V takom prípade sa zobrazí rozdiel medzi súčtom častí a sumou (nerozdelená suma).</string>
+    <string name="form_split_parts_heading_help_text_3">Delenú transakciu môžete uložiť iba vtedy, ak bola suma transakcie presne priradená.</string>
+    <string name="form_ExpenseEdit_splitPartCategory_category_help_text">Vyberte kategóriu pre túto časť delenia.</string>
+    <string name="form_transfer_from_account_transfer_to_account_help_text">Priraďte účty, z ktorých alebo na ktoré sa tento objekt prevádza.</string>
+    <string name="form_exchange_rate_help_text">Kurz môžete zadať v ktoromkoľvek smere prevodu. Obrátený kurz a suma zodpovedajúca závislej časti výmenného kurzu sa vypočítajú automaticky.</string>
+    <string name="form_title_help_text">Zadajte názov, ktorý jednoznačne identifikuje šablónu.</string>
+    <string name="form_plan_help_text">Keď vytvoríte plán pre šablónu, pridá sa do súkromného kalendára spravovaného vašou aplikáciou Kalendár. Plán môžete definovať ako jednorazovú udalosť alebo ako opakovanú denne, týždenne, mesačne alebo ročne.</string>
+    <string name="form_plan_help_text_advanced">Po uložení šablóny môžete nakonfigurovať pokročilejšie typy opakovania pomocou vašej aplikácie kalendára.</string>
+    <string name="form_plan_help_text_mode">Plán je možné nastaviť na automatický alebo manuálny. Keď nastane inštancia automatického plánu, transakcia sa vytvorí a dostanete oznámenie. Keď je plán manuálny, dostanete tiež oznámenie, ktoré vám ponecháva voľbu zrušenia, úpravy alebo použitia šablóny.</string>
+    <string name="menu_save_help_text">Uložiť údaje a zatvoriť formulár.</string>
+    <string name="menu_save_and_new_help_text">Ak je toto začiarknuté, po uložení údajov zostane formulár otvorený na vytvorenie novej transakcie s rovnakými údajmi.</string>
+    <string name="menu_original_amount_help_text">Zobraziť pole, ktoré umožňuje definovať dodatočnú sumu. Napríklad ak platíte kreditnou kartou v cudzej mene, môžete si zapamätať pôvodnú cenu okrem sumy odpočítanej z vašej karty. Pôvodná suma sa pri výpočte súčtov ignoruje.</string>
+    <string name="menu_equivalent_amount_help_text">Na výpočet celkového súčtu za všetky účty sa transakcie na účtoch v cudzích menách vynásobia výmenným kurzom, ktorý nastavíte pre daný účet.</string>
+    <string name="menu_invert_transfer_help_text">Obrátiť smer prevodu výmenou účtov \'Z\' a \'Na\'.</string>
+    <string name="form_ExpenseEdit_templateTransfer_foreign_currency_help_text">Ak sa meny účtu \'Z\' a \'Na\' líšia, zadáte sumu len pre jeden z nich. Druhá sa vypočíta pri vytvorení inštancií zo šablóny.</string>
+    <string name="form_goal_or_limit_help_text">Toto pole umožňuje špecifikovať buď kladný cieľ sporenia alebo záporný úverový limit. V oboch prípadoch ukazovateľ priebehu v zozname účtov vizualizuje vzdialenosť medzi aktuálnym zostatkom a cieľom alebo limitom.</string>
+    <string name="menu_templates_help_text">Otvorí ponuku so zoznamom všetkých šablón, čo umožňuje ich rýchle načítanie do formulára.</string>
+    <string name="menu_create_template_from_transaction_help_text">Ak je toto začiarknuté, transakcia sa uloží aj ako šablóna. Môžete definovať jej názov a voliteľne nastaviť plán pre automatické opakovanie.</string>
+    <string name="help_AccountEdit_title">Formulár pre účty</string>
+    <string name="form_AccountEdit_label_help_text">Názov identifikuje účet v zozname účtov.</string>
+    <string name="form_description_help_text">Popis má len informatívny účel.</string>
+    <string name="form_AccountEdit_amount_switch_help_text">Pomocou prepínača začnite so záporným počiatočným zostatkom.</string>
+    <string name="form_currency_help_text">Vyberte menu zo zoznamu všetkých aktuálnych mien.</string>
+    <string name="form_AccountEdit_type_help_text"><![CDATA[Typ účtu môžete definovať ako jeden z: Hotovosť, Banka, Aktíva, Záväzky, Kreditná karta. Typ určuje dostupné spôsoby platby, ktoré môžete nakonfigurovať v časti Nastavenia -> Správa -> Spôsoby platby.]]></string>
+    <string name="form_AccountEdit_type_help_text_reconciliation">Funkcia odsúhlasenia je dostupná pre všetky okrem hotovostných účtov: Umožňuje nastaviť stav transakcie na zaúčtované po jej potvrdení a odsúhlasiť celý účet s bankovým výpisom pomocou príkazu \"Odsúhlasiť účet\".</string>
+    <string name="form_color_help_text">V zozname transakcií pre účet sa jeho farba použije ako primárna farba používateľského rozhrania.</string>
+    <string name="form_synchronization_help_text_select">Vyberte backend pre cloudovú synchronizáciu.</string>
+    <string name="form_synchronization_help_text_add">Backendy je možné pridať z obrazovky Nastavenia.</string>
+    <string name="form_AccountEdit_active_tags_help_text">Ku každému účtu môžete priradiť jeden alebo viac aktívnych štítkov. Keď vytvoríte novú transakciu, automaticky sa nimi označí na základe vybraného účtu.</string>
+    <string name="menu_exclude_from_totals_help_text">Ak začiarknete túto možnosť, tento účet nebude zahrnutý do súhrnov podľa meny.</string>
+    <string name="help_MethodEdit_title">Formulár pre spôsoby platby</string>
+    <string name="form_MethodEdit_label_help_text">Názov identifikuje spôsob platby pri priraďovaní transakcie.</string>
+    <string name="form_MethodEdit_type_help_text">Prostredníctvom typu spôsobu určujete, či sa vzťahuje na výdavky (debet), príjmy (kredit) alebo oboje (neutrálny).</string>
+    <string name="form_MethodEdit_numbered_help_text">Keď je spôsob číslovaný, transakcie k nemu priradené budú mať dodatočné pole na zadanie referenčného čísla.</string>
+    <string name="form_MethodEdit_account_types_help_text">Vyberte typy účtov, pre ktoré je tento spôsob platby použiteľný.</string>
+    <string name="help_ManageCurrencies_info">Pre každú menu môžete upraviť počet používaných desatinných miest. Napríklad ak pre euro potrebujete spracovať 1/10 ¢, t. j. 1/1000 eura, nastavíte číslo na tri. Existujúce účty, ktoré používajú túto menu, sa prepnú na nové nastavenie.</string>
+    <string name="help_ManageCurrencies_symbol">Môžete tiež nakonfigurovať symbol meny, ktorý sa používa pri formátovaní súm v konkrétnej mene.</string>
+    <string name="help_ManageCurrencies_new">Pre vlastné meny dodatočne definujete názov, ktorý sa zobrazuje v ponukách na výber meny, a abecedný kód, ktorý sa podľa konvencie skladá z troch znakov.</string>
+    <string name="help_ManageStaleImages_info">Táto obrazovka vám umožňuje spravovať obrázkové súbory, ktoré zostali po vymazaných transakciách. Dlhým stlačením položiek ich môžete vymazať alebo presunúť z priečinka úložiska do záložného priečinka (%s) na externom úložisku.</string>
+    <string name="help_CsvImportActivity_info"><![CDATA[Po výbere súboru, ktorý chcete importovať, musíte nakonfigurovať kódovanie súboru (UTF-8 alebo ISO-8859-1), znak oddeľujúci polia (čiarka, bodkočiarka alebo tabulátor) a formát dátumov. Údaje možno importovať buď do existujúceho účtu, alebo do nového, pri ktorom môžete nastaviť menu a typ účtu.<br><br>Po stlačení tlačidla Analyzovať na paneli akcií sa údaje zobrazia v tabuľke. Pred spustením importu tlačidlom na paneli akcií môžete označiť riadky, ktoré chcete zahodiť, a musíte priradiť stĺpce k príslušným dátovým poliam.<br><br>Keď zahodíte prvý riadok, zobrazí sa výzva, či sa má považovať za riadok hlavičky. V takom prípade sa aplikácia <i>Moje výdavky</i> pokúsi automaticky priradiť stĺpce na základe obsahu buniek hlavičky. Toto priradenie si tiež zapamätá podľa riadku hlavičky a obnoví ho pri ďalšom importe súboru s rovnakým formátom hlavičky.]]></string>
+    <string name="help_ExportDialog_date_format"><![CDATA[Text je možné uzavrieť do jednoduchých úvodzoviek (\'), aby sa neinterpretoval. \'\' (dve jednoduché úvodzovky) predstavujú jednu jednoduchú úvodzovku. Podrobnosti nájdete v úplnej <a href="%s">špecifikácii</a>, alebo kontaktujte support@myexpenses.mobi so žiadosťou o pomoc.]]></string>
+    <string name="menu_create_account_help_text">Vytvoriť nový účet. Bezplatná verzia je obmedzená na päť účtov.</string>
+    <string name="cab_close_reopen_help_text">Zatvorením účtu môžete zabrániť akýmkoľvek zmenám (pridávanie, vymazávanie, úpravy) v jeho údajoch, ale stále umožniť jeho zohľadnenie vo všetkých štatistických výpočtoch.</string>
+    <string name="help_ManageSyncBackends_intro">Moje výdavky umožňujú nakonfigurovať rôzne backendy synchronizácie pre každý účet. Napríklad môžete synchronizovať jeden účet so zdieľaným priečinkom, zatiaľ čo druhý synchronizujete so súkromným priečinkom. Na tejto obrazovke pridávate alebo odoberáte backendy synchronizácie, spúšťate alebo zastavujete synchronizáciu so vzdialene dostupnými účtami. Zatiaľ čo synchronizácia prebieha automaticky v pravidelných intervaloch, tu ju môžete spustiť aj manuálne. Uvedomte si, že Moje výdavky potrebujú plnú kontrolu nad vzdialeným priečinkom. Nemali by ste používať iné nástroje na zmenu jeho obsahu, pretože to s najväčšou pravdepodobnosťou povedie k zlyhaniam počas synchronizácie.</string>
+    <string name="help_ManageSyncBackends_webdav">Ak váš poskytovateľ cloudového úložiska podporuje tento protokol, Moje výdavky s ním budú môcť synchronizovať údaje. Jednoducho zadajte URL adresu priečinka s vaším používateľským menom a heslom. Ak používate https a váš webový server používa samopodpísaný certifikát, budete mu môcť explicitne dôverovať.</string>
+    <string name="help_ManageSyncBackends_drive">Vyberte ľubovoľný priečinok, ktorý vlastníte alebo ktorý je s vami zdieľaný.</string>
+    <string name="help_ManageSyncBackends_encryption">Pre každý backend môžete nastaviť iné heslo na šifrovanie údajov synchronizácie. Existujúci backend nemôžete prepnúť z nešifrovaného na šifrovaný. V takom prípade musíte vytvoriť nový backend. Ak používate funkciu ukladania automatických záloh na backend synchronizácie, tieto súbory nie sú šifrované heslom pre konkrétny backend. Namiesto toho môžete v časti Zabezpečenie na obrazovke Nastavenia nastaviť heslo, ktoré sa vzťahuje na všetky súbory záloh.</string>
+    <string name="help_ManageSyncBackends_saf">Táto možnosť umožňuje vybrať priečinok prostredníctvom dialógového okna výberu súborov Androidu. Je to užitočné najmä vtedy, ak máte nainštalovanú aplikáciu cloudového úložiska, ktorá podporuje výber priečinka na ukladanie obsahu, ako je NextCloud.</string>
+    <string name="menu_create_sync_backend_help_text">Z podponuky vyberte typ backendu synchronizácie, ktorý chcete pridať, a zadajte podrobnosti špecifické pre každý z nich.</string>
+    <string name="cab_sync_now_help_text">Spustiť okamžitú synchronizáciu s vybraným backendom.</string>
+    <string name="cab_remove_help_text">Odstrániť vybraný backend.</string>
+    <string name="cab_sync_download_help_text">Stiahnuť účet dostupný v backende. Účet sa vytvorí lokálne a nakonfiguruje pre synchronizáciu s backendom.</string>
+    <string name="cab_sync_link_help_text">Spustiť synchronizáciu pre účet, ktorý existuje lokálne aj vzdialene. Pri prvej synchronizácii sa musíte rozhodnúť, či sa majú zachovať lokálne alebo vzdialené údaje.</string>
+    <string name="cab_sync_unlink_help_text">Vybraný účet sa už nebude synchronizovať s backendom.</string>
+    <string name="help_HistoryActivity_info">Táto obrazovka zobrazuje váš peňažný tok, ako sa vaše výdavky a príjmy vyvíjajú v priebehu rokov, mesiacov, týždňov alebo dní.</string>
+    <string name="menu_HistoryActivity_grouping_help_text">Prepínanie medzi denným, týždenným, mesačným alebo ročným zoskupením údajov o peňažných tokoch.</string>
+    <string name="menu_HistoryActivity_history_show_balance_help_text">Prepne viditeľnosť zostatku.</string>
+    <string name="menu_HistoryActivity_history_transfers_help_text">Prepne, či sa má s prevodmi zaobchádzať ako s bežným príjmom alebo výdavkom.</string>
+    <string name="help_BudgetActivity_info" tools:ignore="UnusedResources">Definovaním rozpočtu určíte celkovú sumu, ktorú chcete minúť počas daného obdobia. Môžete tiež vyčleniť sumy pre kategórie a podkategórie. Potom sledujete, koľko ste minuli a koľko vám zostáva minúť.</string>
+    <string name="help_Budget_amount_click">Kliknutím na rozpočtované sumy ich môžete zmeniť.</string>
+    <string name="help_Budget_amount_click_1">Zmena sumy nikdy neovplyvní minulé obdobia. Pokiaľ sa nerozhodnete nastaviť ju len pre aktuálne obdobie, ovplyvní budúce obdobia.</string>
+    <string name="help_Budget_spent_click">Kliknutím na minuté sumy sa zobrazí zoznam všetkých transakcií relevantných pre aktuálny rozpočet a príslušnú kategóriu.</string>
+    <string name="cab_show_transactions_help_text">Otvorí dialógové okno so zoznamom všetkých transakcií priradených k vybranej kategórii na aktuálnom účte.</string>
+    <string name="menu_BudgetActivity_back_forward_help_text">Porovnajte rozpočet s výdavkami z minulých a budúcich časových období.</string>
+    <string name="menu_BudgetActivity_edit_help_text">Zmeniť definíciu rozpočtu.</string>
+    <string name="menu_budget_allocated_only_help_text">Aktivovaním tejto možnosti sa zobrazia iba kategórie, pre ktoré bola pridelená nejaká suma.</string>
+    <string name="menu_BudgetActivity_delete_help_text">Aktuálne zobrazený rozpočet bude vymazaný.</string>
+    <string name="menu_BudgetActivity_rollover_help_text">Ak v rozpočte miniete menej alebo viac, môžete rozdiel preniesť do nasledujúceho obdobia, čím sa suma, ktorú tam môžete prideliť, buď zvýši, alebo zníži. Existujú tri možnosti:</string>
+    <string name="menu_BudgetActivity_rollover_total">Prenesie sa iba zostatok celkového rozpočtu, takže sa zvýši alebo zníži iba celkový rozpočet nasledujúceho obdobia.</string>
+    <string name="menu_BudgetActivity_rollover_categories">Prenesie sa zostatok za každú kategóriu, čo ovplyvní príslušné pridelenie v nasledujúcom období.</string>
+    <string name="menu_BudgetActivity_rollover_edit">Táto možnosť umožňuje presne nakonfigurovať prenos. Môžete napríklad nastaviť čiastočný prenos len pre niektoré kategórie alebo podkategórie a zvyšnú časť preniesť do celkového rozpočtu.</string>
+    <string name="help_ManageBudgets_title">Zoznam všetkých rozpočtov</string>
+    <string name="help_ManageBudgets_info">Táto obrazovka zobrazuje súhrn všetkých rozpočtov, ktoré ste vytvorili. Na vytvorenie nového rozpočtu použite plávajúce tlačidlo akcie. Kliknutím na položku v zozname zobrazíte konkrétny rozpočet.</string>
+    <string name="help_BudgetEdit_title">Formulár pre rozpočty</string>
+    <string name="help_BudgetEdit_info">Tento formulár použite na vytvorenie nového rozpočtu alebo úpravu existujúceho.</string>
+    <string name="form_BudgetEdit_title_help_text">Názov rozpočtu pomáha identifikovať ho v zozname rozpočtov.</string>
+    <string name="form_BudgetEdit_amount_help_text">Koľko peňazí je k dispozícii v rámci tohto rozpočtu.</string>
+    <string name="form_BudgetEdit_accounts_help_text">Rozpočet je buď obmedzený na jeden účet, pokrýva všetky účty v rovnakej mene, alebo sa vzťahuje na celkový súhrn naprieč všetkými menami.</string>
+    <string name="form_BudgetEdit_filter_help_text">Rozpočty je možné filtrovať podľa kategórií, partnerov, spôsobov platby alebo stavov. Do úvahy sa berú iba transakcie zodpovedajúce týmto filtrom.</string>
+    <string name="form_BudgetEdit_type_help_text">Rozpočet môže byť definovaný ako pravidelný (denný, týždenný, mesačný, ročný) alebo jednorazový. Pri jednorazových rozpočtoch určíte začiatok a koniec ich trvania. Pravidelný rozpočet (ktorý nie je filtrovaný) možno nastaviť ako predvolený: znamená to, že zoznam transakcií (ak je nakonfigurovaný na zoskupovanie údajov podľa dňa, týždňa, mesiaca alebo roka) zobrazí priebeh tohto rozpočtu pre každé obdobie.</string>
+    <string name="cab_remap_help_text">Príkazy v tejto podponuke použite, ak chcete zmeniť danú vlastnosť (účet, kategóriu, platiteľa/príjemcu alebo spôsob platby) pre všetky vybrané transakcie.</string>
+    <string name="form_tags_help_text">Ikona + umožňuje vybrať existujúce štítky a vytvoriť nové. Ikona x na každom štítku umožňuje odstrániť prepojenie medzi transakciou a štítkom.</string>
+    <string name="help_ManageTags_select_filter_info">Klepnutím na štítky ich vyberiete alebo zrušíte ich výber na filtrovanie zoznamu transakcií.</string>
+    <string name="help_ManageTags_manage_info">Nové štítky vytvoríte ich zadaním do textového poľa.</string>
+    <string name="help_ManageTags_select_mapping_info">Štítky priradíte alebo odoberiete klepnutím na ne. Na potvrdenie priradenia použite plávajúce tlačidlo akcie.</string>
+    <string name="help_ManageTags_context_menu_info">Klepnutím na ikonu &lt;img src=more&gt; štítok upravíte, priradíte mu farbu alebo ho vymažete.</string>
+    <string name="help_debt_managment">Priraďte dlhy k partnerom, skontrolujte zoznam transakcií a vypočítajte zostávajúci zostatok.</string>
+    <string name="cab_debts_help_text">Táto podponuka umožňuje definovať nové dlhy priradené k vybranému partnerovi a spravovať existujúce dlhy: prezerať históriu transakcií a zostávajúci zostatok a upravovať, uzatvárať alebo mazať ich.</string>
+    <string name="form_DebtEdit_label_help_text">Názov umožňuje vybrať dlh vo formulári transakcií a označiť tak transakciu ako splátku.</string>
+    <string name="form_DebtEdit_amount_help_text">Zadajte pôvodnú sumu dlhu. Transakcie prepojené s dlhom znížia alebo zvýšia jeho zostatok. Pomocou prepínača rozlíšite medzi dlhmi, ktoré dlhujete vy, a dlhmi, ktoré dlhujú iní vám. Ak vyberiete inú menu než vašu domácu menu, dlh bude viditeľný iba na účtoch v rovnakej mene.</string>
+    <string name="form_DebtEdit_date_help_text">Zadajte dátum vzniku dlhu.</string>
+    <string name="help_SetupSync_info">Táto obrazovka umožňuje vybrať údaje, ktoré chcete synchronizovať medzi zariadením a backendom. Zobrazuje všetky účty vo vašom zariadení, ktoré ešte nie sú synchronizované s inými backendmi, a všetky účty uložené v backende. Kliknutím na &lt;img src=ic_hchain_broken&gt; / &lt;img src=ic_hchain&gt; vyberiete alebo zrušíte výber účtu na synchronizáciu. Ak vyberiete účet, ktorý už existuje lokálne aj vzdialene, musíte sa rozhodnúť, či na začiatku údaje vo vašom zariadení prepíšu existujúce údaje v backende, alebo naopak.</string>
+    <string name="menu_parent_category_selection_help_text">Touto možnosťou prispôsobíte klepnutie na kategóriu, ktorá má podkategórie: ak je začiarknutá, krátke klepnutie kategóriu vyberie; ak nie je začiarknutá, krátke klepnutie kategóriu rozbalí alebo zbalí. V druhom prípade je výber dostupný z kontextovej ponuky.</string>
+    <string name="cab_ManageCategories_select_help_text">Priradí vybranú kategóriu k transakcii a vráti sa do formulára transakcie.</string>
+    <string name="help_WebUI_info_1">Otvorte URL adresu zobrazenú v podnadpise vo webovom prehliadači na vašom počítači.</string>
+    <string name="help_WebUI_info_2">Webové používateľské rozhranie momentálne nepodporuje prevody ani delené transakcie.</string>
+    <string name="help_WebUI_info_3">Na ochranu prístupu môžete nastaviť heslo. V dialógovom okne zobrazenom webovým prehliadačom sa berie do úvahy iba heslo, používateľské meno sa ignoruje.</string>
+    <string name="help_WebUI_info_4">Pri zobrazovaní transakcií pre vybraný účet použije webové používateľské rozhranie rovnaké filtre, aké ste nastavili v aplikácii na zariadení so systémom Android.</string>
+    <string name="cab_MyExpenses_select_help_text">Viacnásobný výber možno spustiť výberom tohto príkazu alebo dlhým stlačením položky v zozname.</string>
+    <string name="help_DebtOverview_info">Kliknutím na položku ju rozbalíte alebo zbalíte.</string>
+    <string name="debt_help_overflow">Pre každý dlh použite ponuku v pravom hornom rohu na jeho úpravu, zatvorenie, vymazanie alebo zdieľanie. Dlhy v cudzej mene môžu byť voliteľne zobrazené s ekvivalentnými sumami v domácej mene.</string>
+    <string name="menu_show_all_help_text">Dlhy, ktoré boli uzavreté alebo splatené (ich zostatok je 0), sa zobrazia iba vtedy, ak je táto možnosť začiarknutá.</string>
+    <string name="menu_type_filter_help_text">Keď je táto možnosť aktivovaná, môžete vybrať zobrazenie iba výdavkových, príjmových alebo prevodových kategórií.</string>
+    <string name="menu_aggregate_neutral_categories_help_text">Transakcie priradené k príjmovým kategóriám sa vždy započítavajú ako príjem, transakcie priradené k výdavkovým kategóriám sa vždy započítavajú ako výdavok. Táto možnosť umožňuje nastaviť, ako sa započítavajú transakcie priradené k neutrálnym kategóriám: štandardne, ak sú kladné, predstavujú príjem, ak sú záporné, predstavujú výdavok. Ak je však táto možnosť aktivovaná, vždy sa zahrnú do súčtu vašich príjmov aj výdavkov.</string>
+    <string name="cab_MyExpenses_filter_help_text">Vyhľadať transakcie s rovnakými vlastnosťami.</string>
+    <string name="menu_archive_help_text">Po výbere rozsahu dátumov sa všetky transakcie za toto obdobie zhrnú do jednej súhrnnej položky Archív vo vašom zozname transakcií. Klepnutím na položku Archív zobrazíte jej obsiahnuté transakcie, alebo pomocou jej ponuky archív rozbaľte či vymažte.</string>
+    <string name="fab_create_portfolio_help_text">Vytvorte portfólio na sledovanie investícií, akcií alebo iných nepeňažných aktív. Bezplatná verzia je obmedzená na jedno portfólio.</string>
+    <string name="fab_expense_help_text">Vytvoriť novú výdavkovú transakciu.</string>
+    <string name="fab_income_help_text">Vytvoriť novú príjmovú transakciu.</string>
+    <string name="fab_transfer_help_text">Vytvoriť prevod medzi dvoma účtami.</string>
+    <string name="fab_split_help_text">Vytvoriť delenú transakciu na samostatné zatriedenie častí jedného výdavku alebo príjmu.</string>
+    <string name="fab_scan_help_text">Naskenujte doklad na automatické rozpoznanie údajov pomocou OCR.</string>
+    <string name="fab_trade_buy_help_text">Zaznamenať nákup aktíva vo vašom portfóliu.</string>
+    <string name="fab_trade_sell_help_text">Zaznamenať predaj aktíva vo vašom portfóliu.</string>
+    <string name="fab_trade_deposit_help_text">Pridať hotovosť do zostatku vášho portfólia.</string>
+    <string name="fab_trade_withdraw_help_text">Vybrať hotovosť zo zostatku vášho portfólia.</string>
+    <string name="fab_trade_transfer_help_text">Previesť aktíva medzi portfóliami.</string>
+    <string name="menu_ManageBudgets_grouping_help_text">Zoznam rozpočtov je možné zoskupiť buď podľa účtu, alebo podľa typu rozpočtu.</string>
+    <string name="help_PriceHistory_info">Účty v cudzej mene je možné nakonfigurovať na používanie dynamických výmenných kurzov. Pre každý deň si môžete buď stiahnuť, alebo zadať konkrétny kurz voči vašej domácej mene. Táto obrazovka zobrazuje uložené kurzy pre danú menu za každý deň spätne až k dátumu najstaršej transakcie. Zdroj kurzu je označený nasledovne:</string>
+    <string name="cab_PriceHistory_download_help_text">Stiahne kurz pre daný dátum od nakonfigurovaného poskytovateľa. Niektorí poskytovatelia neposkytujú kurzy pre každý dátum, napr. cez víkendy alebo štátne sviatky, a namiesto toho vrátia skorší kurz.</string>
+    <string name="cab_PriceHistory_add_help_text">Ručne zadajte kurz pre daný dátum. Kurz zadaný používateľom má prednosť pred stiahnutými kurzami.</string>
+    <string name="dynamic_exchange_rate_help_text_1">Ak je účet v cudzej mene nakonfigurovaný na používanie dynamických výmenných kurzov, môžete pre každú transakciu nastaviť konkrétnu ekvivalentnú sumu.</string>
+    <string name="dynamic_exchange_rate_help_text_2">Aktuálna hodnota účtu v cudzej mene s dynamickými výmennými kurzami sa vypočíta na základe najnovšieho výmenného kurzu.</string>
+    <string name="dynamic_exchange_rate_help_text_3">Možnosť %s vám umožňuje sledovať aktuálne čisté imanie všetkých vašich účtov.</string>
+    <string name="help_user_exchange_rate">Tento kurz zadal používateľ pri úprave ekvivalentnej sumy transakcie.</string>
+    <string name="help_calculated_exchange_rate">Tento kurz bol vypočítaný automaticky z existujúcich kurzov pri zmene nastavenia domácej meny.</string>
+    <string name="help_PrintLayoutConfiguration_info">Šírku stĺpcov môžete meniť potiahnutím čierneho obdĺžnika medzi stĺpcami. Ikony &lt;img src=add_column_start&gt; a &lt;img src=add_column_end&gt; umožňujú pridávať nové stĺpce. Polia možno potiahnuť a pustiť na novú pozíciu alebo do oblasti koša. Ak pustíte jedno pole na druhé, vytvoríte kombinované pole, t. j. obe polia sa vytlačia spolu na jednom riadku.</string>
+    <string name="account_types_help_v2">Typy účtov rozdeľujú účty na
+        \n\u2022 <b>Aktíva</b> (niečo, čo vlastníte, napríklad hotovosť, bankové účty alebo investície) alebo
+        \n\u2022 <b>Záväzky</b> (niečo, čo dlhujete, napríklad kreditné karty alebo pôžičky).
+        \nMôžete pridať vlastné typy a nastaviť ich poradie, čo ovplyvňuje najmä ich zobrazenie v rozvahe.</string>
+    <string name="account_flags_help_v2">Značky vám umožňujú nastaviť viditeľnosť a prioritu účtu:
+        \n\u2022 Skryte zriedkavo používané účty, pričom si stále môžete zvoliť, či sa skryté účty zahrnú do súhrnných účtov a rozvahy.
+        \n\u2022 Uprednostnite obľúbené účty pri výbere účtu vo formulári transakcie.
+        \nZnačky môžete použiť aj na označenie účtov patriacich k určitému účelu, napríklad pre domácnosť oproti osobným účtom, a následne striedavo zobrazovať iba jedny alebo druhé.</string>
+    <string name="menu_balance_sheet_help_text">Rozvaha zobrazuje čisté imanie všetkých vašich účtov ako rozdiel medzi vašimi aktívami (čo vlastníte) a záväzkami (čo dlhujete). Odráža vašu finančnú situáciu vo zvolenom okamihu – v minulosti, súčasnosti alebo aj v budúcnosti. Zobrazenie rozvahy ovplyvňujú aj značky (ktoré môžu meniť zahrnutie účtov do súčtov).</string>
+    <string name="menu_balance_sheet_help_text_date">Kliknutím na dátum vyberiete iný dátum.</string>
+    <string name="cab_flag_help_text">Priradí značku vybranému účtu, napr. Obľúbené alebo Neaktívne.</string>
+    <string name="form_payer_or_payee_help_text"><![CDATA[Toto pole umožňuje vybrať alebo vytvoriť platiteľa/príjemcu. Začnite písať meno a zobrazia sa návrhy. Ak nie je vybraný žiadny návrh, vytvorí sa nový partner. Ak je návrh vybraný, zobrazí sa ako čip.
+        <br><img src="ic_menu_edit"> Upraviť podrobnosti vybraného partnera.
+        <br><img src="ic_menu_close_clear_cancel"> Odstrániť aktuálny výber. Textové pole sa potom znova zobrazí.]]></string>
+</resources>

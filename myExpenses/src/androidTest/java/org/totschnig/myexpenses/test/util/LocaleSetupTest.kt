@@ -19,10 +19,11 @@ class LocaleSetupTest {
     fun languageArrayIsComplete() {
         val context = ApplicationProvider.getApplicationContext<Application>()
         Assume.assumeTrue(VERSION.SDK_INT >= VERSION_CODES.TIRAMISU)
-        val supportedLocales = LocaleConfig(context).supportedLocales
-        val stringArray = context.resources.getStringArray(R.array.pref_ui_language_values)
-        for (i in 0..<supportedLocales!!.size()) {
-            assertThat(stringArray).asList().contains(supportedLocales.get(i).toLanguageTag())
-        }
+        val supportedLocales = LocaleConfig(context).supportedLocales!!
+        val configTags = List(supportedLocales.size()) { supportedLocales[it].toLanguageTag() }
+        val pickerTags = context.resources
+            .getStringArray(R.array.pref_ui_language_values)
+            .filterNot { it == "default" }
+        assertThat(pickerTags).containsExactlyElementsIn(configTags)
     }
 }
