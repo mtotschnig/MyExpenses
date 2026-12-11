@@ -154,7 +154,7 @@ data class RepositoryTransaction(
             id = 0L,
             accountId = targetAccountId,
             amount = -data.amount,
-            uuid = data.uuid,
+            uuid = generateUuid(),
             transferAccountId = null
         )
         val parts2 = splitParts?.map { part1 ->
@@ -239,12 +239,11 @@ fun Repository.updateTransaction(repositoryTransaction: RepositoryTransaction):
             )
             updateSplitTransaction(
                 repositoryTransaction.copy(
-                    splitParts = repositoryTransaction.splitParts?.map {
-                        it.copy(
-                            transferPeer = it.transferPeer?.copy(
-                                parentId = it.transferPeer.parentId.takeIf {
-                                    it !=
-                                        existingSiblingParentId
+                    splitParts = repositoryTransaction.splitParts?.map { transaction ->
+                        transaction.copy(
+                            transferPeer = transaction.transferPeer?.copy(
+                                parentId = transaction.transferPeer.parentId.takeIf {
+                                    it != existingSiblingParentId
                                 }
                             )
                         )
@@ -1252,15 +1251,15 @@ fun Repository.loadTrades(
         } else {
             null
         }
-    }.let {
+    }.let { trades ->
         if (sortOrder?.first == KEY_AMOUNT) {
             if (sortOrder.second == SortDirection.DESC) {
-                it.sortedByDescending { it.principal.amountMinor.absoluteValue }
+                trades.sortedByDescending { it.principal.amountMinor.absoluteValue }
             } else {
-                it.sortedBy { it.principal.amountMinor.absoluteValue }
+                trades.sortedBy { it.principal.amountMinor.absoluteValue }
             }
         } else {
-            it
+            trades
         }
     }
 }

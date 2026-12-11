@@ -2364,7 +2364,7 @@ abstract class BaseTransactionProvider : ContentProvider() {
     }
 
     private fun subSelectTemplate(colum: String) =
-        "(SELECT %1\$s FROM $TABLE_TRANSACTIONS WHERE $KEY_UUID = ?)".format(Locale.ROOT, colum)
+        "(SELECT %1\$s FROM $TABLE_TRANSACTIONS WHERE $KEY_ROWID = ?)".format(Locale.ROOT, colum)
 
     /**
      * @return number of split parts + 1 (for parent)
@@ -2372,12 +2372,13 @@ abstract class BaseTransactionProvider : ContentProvider() {
     fun SupportSQLiteDatabase.unsplit(values: ContentValues, callerIsNotSyncAdapter: Boolean): Int {
         val passedInUuid = values.getAsString(KEY_UUID)
         val passedInRowId = values.getAsLong(KEY_ROWID)
+        val passedInAccountId = values.getAsLong(KEY_ACCOUNTID)
         require(passedInUuid != null || passedInRowId != null)
         val uuid = passedInUuid
             ?: uuidForTransaction(passedInRowId)
             ?: throw Exception("Missing uuid")
         val transactionId = passedInRowId
-            ?: findTransactionByUuid(passedInUuid)
+            ?: findTransactionByUuid(passedInUuid, passedInAccountId)
             ?: throw Exception("Missing transaction id")
 
         val crStatusSubSelect = subSelectTemplate(KEY_CR_STATUS)
@@ -2405,8 +2406,8 @@ abstract class BaseTransactionProvider : ContentProvider() {
                 compileStatement(
                     "UPDATE $TABLE_TRANSACTIONS SET $KEY_PARENTID = null, $KEY_CR_STATUS = $crStatusSubSelect, $KEY_PAYEEID = $payeeIdSubSelect WHERE $KEY_PARENTID = ?"
                 ).use {
-                    it.bindString(1, uuid)
-                    it.bindString(2, uuid)
+                    it.bindLong(1, transactionId)
+                    it.bindLong(2, transactionId)
                     it.bindLong(3, transactionId)
                     it.executeUpdateDelete()
                 }
@@ -2419,11 +2420,12 @@ abstract class BaseTransactionProvider : ContentProvider() {
                             | FROM $TABLE_ACCOUNTS
                             | WHERE $KEY_ROWID = $accountIdSubSelect AND $KEY_SYNC_ACCOUNT_NAME IS NOT NULL
                     """.trimMargin(),
-                    arrayOf(uuid, uuid)
+                    arrayOf<Any>(uuid, transactionId)
                 )
             }
             // parent is deleted
-            val parentDeleteCount = delete(TABLE_TRANSACTIONS, "$KEY_UUID = ?", arrayOf(uuid))
+            val parentDeleteCount =
+                delete(TABLE_TRANSACTIONS, "$KEY_ROWID = ?", arrayOf(transactionId))
             resumeChangeTrigger(this)
             setTransactionSuccessful()
             partUpdateCount + parentDeleteCount
