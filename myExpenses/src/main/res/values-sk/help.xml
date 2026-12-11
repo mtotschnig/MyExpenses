@@ -243,10 +243,10 @@
     <string name="help_user_exchange_rate">This rate has been provided by the user while editing the equivalent suma of a transakcia.</string>
     <string name="help_calculated_exchange_rate">This rate has been calculated automatically from existing rates, when the home mena was reconfigured.</string>
     <string name="help_PrintLayoutConfiguration_info">Columns can be resized by dragging the black rectangle between columns. The icons &lt;img src=add_column_start&gt; and &lt;img src=add_column_end&gt; allow to add new columns. Fields can be dragged, and either dropped to a new position or to the recycle area. If you drop a field onto another field, you vytvoriť a combined field, i.e. the two fields will be printed together on one line.</string>
-    <string name="account_types_help_v2"><![CDATA[účet types classify účty as
+    <string name="account_types_help_v2">účet types classify účty as
         \n\u2022 <b>Assets</b> (something you own, such as cash, bank účty, or investments) or as
         \n\u2022 <b>Liabilities</b> (something you owe, such as credit cards or loans).
-        \nYou can add custom types and set their order, which mainly affects how they appear on the zostatok sheet.]]></string>
+        \nYou can add custom types and set their order, which mainly affects how they appear on the zostatok sheet.</string>
     <string name="account_flags_help_v2">Flags let you configure an účet’s visibility and priority:
         \n\u2022 Hide rarely used účty, while still choosing whether invisible účty are included in aggregate účty and the zostatok sheet.
         \n\u2022 Prioritize favorite účty in the účet selection on the transakcia form.
