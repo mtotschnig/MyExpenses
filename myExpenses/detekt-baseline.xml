@@ -740,12 +740,6 @@
     <ID>MaxLineLength:DistributionBaseActivity.kt:DistributionBaseActivity$accountId = if (accountInfo.accountId == 0L &amp;&amp; accountInfo.accountGrouping == AccountGrouping.NONE) HOME_AGGREGATE_ID else accountInfo.accountId</ID>
     <ID>MaxLineLength:DistributionTest.kt:DistributionTest$@Ignore("For unknown reason, testing for expense works, while testing for income fails. We run this test connected for the moment.")</ID>
     <ID>MaxLineLength:DistributionTest.kt:DistributionTest$assertThat(it.supportFragmentManager.findFragmentByTag(ProtectedFragmentActivity.EDIT_COLOR_DIALOG)).isNotNull()</ID>
-    <ID>MaxLineLength:DualSplitTransactionTest.kt:DualSplitTransactionTest$TransactionData(accountId = accountA, amount = 100L, transferAccount = accountB, transferPeer = peers1.second)</ID>
-    <ID>MaxLineLength:DualSplitTransactionTest.kt:DualSplitTransactionTest$TransactionData(accountId = accountA, amount = 200L, transferAccount = accountB, transferPeer = peers2.second)</ID>
-    <ID>MaxLineLength:DualSplitTransactionTest.kt:DualSplitTransactionTest$TransactionData(accountId = accountB, amount = -100L, transferAccount = accountA, transferPeer = peers1.first)</ID>
-    <ID>MaxLineLength:DualSplitTransactionTest.kt:DualSplitTransactionTest$TransactionData(accountId = accountB, amount = -100L, transferAccount = accountA, transferPeer = peers2.first)</ID>
-    <ID>MaxLineLength:DualSplitTransactionTest.kt:DualSplitTransactionTest$TransactionData(accountId = accountB, amount = -200L, transferAccount = accountA, transferPeer = peers2.first)</ID>
-    <ID>MaxLineLength:DualSplitTransactionTest.kt:DualSplitTransactionTest$assertThat(finalA.splitParts!!.any { it.data.transferPeerId != null }).isTrue()</ID>
     <ID>MaxLineLength:EditActivity.kt:EditActivity$if (newInstance) getString(R.string.discard) + "?" else getString(R.string.dialog_confirm_discard_changes)</ID>
     <ID>MaxLineLength:EditCurrencyDialog.kt:if (delta &gt; 0) R.string.warning_change_fraction_digits_2_multiplied else R.string.warning_change_fraction_digits_2_divided</ID>
     <ID>MaxLineLength:Event.kt://https://medium.com/androiddevelopers/livedata-with-snackbar-navigation-and-other-events-the-singleliveevent-case-ac2622673150</ID>
@@ -815,13 +809,6 @@
     <ID>MaxLineLength:Money.kt:Money.Companion$fun</ID>
     <ID>MaxLineLength:MoreDbUtils.kt:"""UPDATE $TABLE_TRANSACTIONS SET $KEY_TRANSFER_ACCOUNT = ?, $KEY_TRANSFER_PEER = ?, $KEY_METHODID = null, $KEY_CATID = coalesce($KEY_CATID, ?) WHERE $KEY_ROWID = ?"""</ID>
     <ID>MaxLineLength:MoreDbUtils.kt:"INSERT INTO $TABLE_CATEGORIES ($KEY_LABEL, $KEY_LABEL_NORMALIZED, $KEY_PARENTID, $KEY_COLOR, $KEY_ICON, $KEY_UUID, $KEY_TYPE) VALUES (?, ?, ?, ?, ?, ?, ?)"</ID>
-    <ID>MaxLineLength:MoreDbUtils.kt:"INSERT INTO $TABLE_CHANGES ($KEY_TYPE, $KEY_ACCOUNTID, $KEY_SYNC_SEQUENCE_LOCAL, $KEY_UUID, $KEY_REFERENCE_NUMBER) "</ID>
-    <ID>MaxLineLength:MoreDbUtils.kt:"SELECT '${TransactionChange.Type.link.name}', $KEY_ROWID, $KEY_SYNC_SEQUENCE_LOCAL, ?, ? FROM "</ID>
-    <ID>MaxLineLength:MoreDbUtils.kt://we write identical changes for the two accounts, so that on the other end of the synchronization we know which part of the transfer keeps its uuid</ID>
-    <ID>MaxLineLength:MoreDbUtils.kt:?:</ID>
-    <ID>MaxLineLength:MoreDbUtils.kt:throw XmlPullParserException("&lt;subcategory&gt; tag must be inside &lt;category&gt; at line ${parser.lineNumber}")</ID>
-    <ID>MaxLineLength:MoreDbUtils.kt:throw XmlPullParserException("Invalid or missing 'type' attribute ($typeStr) on &lt;category&gt; at line ${parser.lineNumber}")</ID>
-    <ID>MaxLineLength:MoreDbUtils.kt:throw XmlPullParserException("Nested &lt;category&gt; tag is not supported at line ${parser.lineNumber}")</ID>
     <ID>MaxLineLength:MoreInfoDialogFragment.kt:MoreInfoDialogFragment$Utils.makeBulletList(context, resources.getStringArray(R.array.additional_credits).toList(), R.drawable.ic_menu_forward)</ID>
     <ID>MaxLineLength:MyExpensesViewModel.kt:MyExpensesViewModel$*</ID>
     <ID>MaxLineLength:NetworkModule.kt:NetworkModule.Companion$fun</ID>
@@ -897,7 +884,8 @@
     <ID>MaxLineLength:SyncDelegate.kt:SyncDelegate$tagsV2 = if ((tags != null || tagsV2 != null) &amp;&amp; (merged.tags != null || merged.tagsV2 != null) &amp;&amp; (merged.tags != tags || merged.tagsV2 != tagsV2)) null else tagsV2</ID>
     <ID>MaxLineLength:SyncDelegate.kt:SyncDelegate$transferAccount = if (transferAccount != null &amp;&amp; merged.transferAccount != null &amp;&amp; merged.transferAccount != transferAccount) null else transferAccount</ID>
     <ID>MaxLineLength:SyncDelegate.kt:SyncDelegate$valueDate = if (valueDate != null &amp;&amp; merged.valueDate != null &amp;&amp; merged.valueDate != valueDate) null else valueDate</ID>
-    <ID>MaxLineLength:SyncHandler.kt:SyncHandler$.</ID>
+    <ID>MaxLineLength:SyncHandler.kt:SyncHandler$"Uuid found in changes already exists locally, likely a transfer implicitly created from its peer"</ID>
+    <ID>MaxLineLength:SyncHandler.kt:SyncHandler$// if we find a split part that already exists, we need to assume that it has already been synced</ID>
     <ID>MaxLineLength:SyncViewModel.kt:SyncViewModel$.</ID>
     <ID>MaxLineLength:TabbedActivity.kt:TabbedActivity$leftMargin = insets.getInsets(WindowInsetsCompat.Type.systemBars() + WindowInsetsCompat.Type.displayCutout()).left</ID>
     <ID>MaxLineLength:TabbedActivity.kt:TabbedActivity$rightMargin = insets.getInsets(WindowInsetsCompat.Type.systemBars() + WindowInsetsCompat.Type.displayCutout()).right</ID>
@@ -1341,7 +1329,6 @@
     <ID>NewLineAtEndOfFile:SyncBackendProvider.kt:org.totschnig.myexpenses.sync.SyncBackendProvider.kt</ID>
     <ID>NewLineAtEndOfFile:SyncBackendProviderFactory.kt:org.totschnig.myexpenses.sync.SyncBackendProviderFactory.kt</ID>
     <ID>NewLineAtEndOfFile:SyncBackendViewModel.kt:org.totschnig.myexpenses.viewmodel.SyncBackendViewModel.kt</ID>
-    <ID>NewLineAtEndOfFile:SyncHandler.kt:org.totschnig.myexpenses.provider.SyncHandler.kt</ID>
     <ID>NewLineAtEndOfFile:SyncHandlerTest.kt:org.totschnig.myexpenses.provider.SyncHandlerTest.kt</ID>
     <ID>NewLineAtEndOfFile:SyncModule.kt:org.totschnig.myexpenses.di.SyncModule.kt</ID>
     <ID>NewLineAtEndOfFile:SyncNotificationDismissHandler.kt:org.totschnig.myexpenses.service.SyncNotificationDismissHandler.kt</ID>
@@ -1384,7 +1371,6 @@
     <ID>NewLineAtEndOfFile:TwoPanePreference.kt:org.totschnig.myexpenses.fragment.TwoPanePreference.kt</ID>
     <ID>NewLineAtEndOfFile:UiText.kt:org.totschnig.myexpenses.compose.UiText.kt</ID>
     <ID>NewLineAtEndOfFile:UiUtilsDateModeTest.kt:org.totschnig.myexpenses.util.UiUtilsDateModeTest.kt</ID>
-    <ID>NewLineAtEndOfFile:UnsplitTest.kt:org.totschnig.myexpenses.provider.UnsplitTest.kt</ID>
     <ID>NewLineAtEndOfFile:UriExt.kt:org.totschnig.myexpenses.provider.UriExt.kt</ID>
     <ID>NewLineAtEndOfFile:VersionDialogFragment.kt:org.totschnig.myexpenses.dialog.VersionDialogFragment.kt</ID>
     <ID>NewLineAtEndOfFile:VersionInfoTest.kt:org.totschnig.myexpenses.util.VersionInfoTest.kt</ID>
@@ -1440,7 +1426,6 @@
     <ID>ReturnCount:PlanNotificationClickHandler.kt:PlanNotificationClickHandler$@Deprecated("Deprecated in Java") override fun onHandleIntent</ID>
     <ID>ReturnCount:PlannerUtils.kt:PlannerUtils$@RequiresPermission(allOf = [Manifest.permission.READ_CALENDAR, Manifest.permission.WRITE_CALENDAR]) fun createPlanner: String</ID>
     <ID>ReturnCount:QifUtils.kt:QifUtils$@JvmStatic fun parseDate: Date</ID>
-    <ID>ReturnCount:RepositoryTemplate.kt:suspend fun Repository.instantiateTemplate: Result&lt;RepositoryTransaction&gt;</ID>
     <ID>ReturnCount:RepositoryTransaction.kt:RepositoryTransaction$fun isDualSplitCandidate: Long?</ID>
     <ID>ReturnCount:RoadmapVoteActivity.kt:RoadmapVoteActivity$override fun onContextItemSelected: Boolean</ID>
     <ID>ReturnCount:RoadmapVoteActivity.kt:RoadmapVoteActivity$override fun onResult: Boolean</ID>

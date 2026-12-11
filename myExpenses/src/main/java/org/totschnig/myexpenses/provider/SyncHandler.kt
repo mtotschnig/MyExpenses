@@ -3,6 +3,7 @@ package org.totschnig.myexpenses.provider
 import android.content.ContentProviderOperation
 import android.content.ContentUris
 import android.content.ContentValues
+import java.io.IOException
 import org.totschnig.myexpenses.db2.CategoryHelper
 import org.totschnig.myexpenses.db2.Repository
 import org.totschnig.myexpenses.db2.ensureCategoryPath
@@ -20,7 +21,6 @@ import org.totschnig.myexpenses.provider.TransactionProvider.TRANSACTIONS_URI
 import org.totschnig.myexpenses.provider.TransactionProvider.UNSPLIT_URI
 import org.totschnig.myexpenses.sync.SyncAdapter
 import org.totschnig.myexpenses.sync.json.TransactionChange
-import java.io.IOException
 
 class SyncHandler(
     val accountId: Long,
@@ -28,7 +28,10 @@ class SyncHandler(
     val type: Long,
     val repository: Repository,
     val currencyContext: CurrencyContext,
-    val resolver: (accountId: Long, transactionUUid: String) -> Long = repository.contentResolver::findByAccountAndUuid,
+    val resolver: (
+        accountId: Long,
+        transactionUUid: String
+    ) -> Long = repository.contentResolver::findByAccountAndUuid
 ) {
 
     val homeCurrency = currencyContext.homeCurrencyUnit
@@ -41,7 +44,7 @@ class SyncHandler(
 
     fun collectOperations(
         change: TransactionChange,
-        parentOffset: Int = -1,
+        parentOffset: Int = -1
     ): ArrayList<ContentProviderOperation> {
         val ops = ArrayList<ContentProviderOperation>()
         val uri = TRANSACTIONS_URI.fromSyncAdapter()
@@ -55,9 +58,9 @@ class SyncHandler(
                 val transactionId = resolver(accountId, change.uuid)
                 if (transactionId > -1) {
                     if (parentOffset > -1) {
-                        //if we find a split part that already exists, we need to assume that it has already been synced
-                        //by a previous sync of its transfer account, so all we do here is reparent it as child
-                        //of the split transaction we currently ingest
+                        // if we find a split part that already exists, we need to assume that it has already been synced
+                        // by a previous sync of its transfer account, so all we do here is reparent it as child
+                        // of the split transaction we currently ingest
                         ops.add(
                             ContentProviderOperation.newUpdate(uri)
                                 .withValues(change.toContentValues(false))
@@ -78,22 +81,26 @@ class SyncHandler(
                     } else {
                         skipped = true
                         SyncAdapter.log()
-                            .i("Uuid found in changes already exists locally, likely a transfer implicitly created from its peer")
+                            .i(
+                                "Uuid found in changes already exists locally, likely a transfer implicitly created from its peer"
+                            )
                     }
                 } else {
                     ops.add(
                         ContentProviderOperation.newInsert(uri)
-                            .withValues(change.toContentValues(true).apply {
-                                put(KEY_ACCOUNTID, accountId)
-                                if (parentOffset == -1) {
-                                    change.parentUuid?.let {
-                                        val parentId = resolver(accountId, it)
-                                        if (parentId != -1L) {
-                                            put(KEY_PARENTID, parentId)
+                            .withValues(
+                                change.toContentValues(true).apply {
+                                    put(KEY_ACCOUNTID, accountId)
+                                    if (parentOffset == -1) {
+                                        change.parentUuid?.let {
+                                            val parentId = resolver(accountId, it)
+                                            if (parentId != -1L) {
+                                                put(KEY_PARENTID, parentId)
+                                            }
                                         }
                                     }
                                 }
-                            }).apply {
+                            ).apply {
                                 if (parentOffset != -1) {
                                     withValueBackReference(KEY_PARENTID, parentOffset)
                                 }
@@ -121,7 +128,7 @@ class SyncHandler(
                                 "$KEY_ROWID = ?",
                                 arrayOf(transactionId.toString())
                             )
-                            //Make sure we set the parent, in case the change is caused by "Transform to split"
+                            // Make sure we set the parent, in case the change is caused by "Transform to split"
                         } else {
                             builder.withSelection(
                                 "$KEY_UUID = ?",
@@ -141,7 +148,8 @@ class SyncHandler(
                             saveTagLinks(
                                 list,
                                 transactionId.takeIf { it != -1L },
-                                parentOffset.takeIf { it != -1 })
+                                parentOffset.takeIf { it != -1 }
+                            )
                         )
                     }
                     change.attachments?.let { set ->
@@ -174,6 +182,7 @@ class SyncHandler(
                 ops.add(
                     ContentProviderOperation.newUpdate(UNSPLIT_URI.fromSyncAdapter())
                         .withValue(KEY_UUID, change.uuid)
+                        .withValue(KEY_ACCOUNTID, accountId)
                         .build()
                 )
             }
@@ -215,8 +224,8 @@ class SyncHandler(
             change.splitParts?.let { splitParts ->
                 splitParts.forEach { splitChange: TransactionChange ->
                     require(change.uuid == splitChange.parentUuid)
-                    //back reference is only used when we insert a new split,
-                    //for updating an existing split we search for its _id via its uuid
+                    // back reference is only used when we insert a new split,
+                    // for updating an existing split we search for its _id via its uuid
                     ops.addAll(
                         collectOperations(
                             splitChange,
@@ -298,7 +307,7 @@ class SyncHandler(
                 values.put(KEY_ORIGINAL_CURRENCY, originalCurrency)
             }
         }
-        if (equivalentAmount!= null && equivalentCurrency != null) {
+        if (equivalentAmount != null && equivalentCurrency != null) {
             if (equivalentAmount == Long.MIN_VALUE || equivalentCurrency != homeCurrency.code) {
                 values.putNull(KEY_EQUIVALENT_AMOUNT)
             } else {
@@ -311,7 +320,7 @@ class SyncHandler(
     private fun saveTagLinks(
         tagIds: List<Long>,
         transactionId: Long?,
-        backReference: Int? = null,
+        backReference: Int? = null
     ) = buildList {
         val uri = TransactionProvider.TRANSACTIONS_TAGS_URI.fromSyncAdapter()
         transactionId?.let {
@@ -336,7 +345,7 @@ class SyncHandler(
     private fun saveAttachmentLinks(
         attachments: Set<String>,
         transactionId: Long?,
-        backReference: Int?,
+        backReference: Int?
     ) = buildList {
         attachments.forEach { uuid ->
             val insert =
@@ -351,12 +360,10 @@ class SyncHandler(
         }
     }
 
-    private fun TransactionChange.extractCatId(): Long? {
-        return label?.let {
-            CategoryHelper.insert(repository, it, categoryToId, false)
-            categoryToId[it] ?: throw IOException("Saving category $it failed")
-        } ?: categoryInfo?.let { repository.ensureCategoryPath(it) }
-    }
+    private fun TransactionChange.extractCatId(): Long? = label?.let {
+        CategoryHelper.insert(repository, it, categoryToId, false)
+        categoryToId[it] ?: throw IOException("Saving category $it failed")
+    } ?: categoryInfo?.let { repository.ensureCategoryPath(it) }
 
     private fun extractParty(party: String): Long? =
         payeeToId[party] ?: repository.requireParty(party)?.also {
@@ -364,8 +371,10 @@ class SyncHandler(
         }
 
     private fun extractMethodId(methodLabel: String): Long =
-        methodToId[methodLabel] ?: (repository.findPaymentMethod(methodLabel).takeIf { it != -1L }
-            ?: repository.writePaymentMethod(methodLabel, type)).also {
+        methodToId[methodLabel] ?: (
+            repository.findPaymentMethod(methodLabel).takeIf { it != -1L }
+                ?: repository.writePaymentMethod(methodLabel, type)
+            ).also {
             methodToId[methodLabel] = it
         }
 

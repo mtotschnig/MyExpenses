@@ -17,6 +17,7 @@ import androidx.sqlite.db.SimpleSQLiteQuery
 import androidx.sqlite.db.SupportSQLiteDatabase
 import androidx.sqlite.db.SupportSQLiteQueryBuilder
 import androidx.sqlite.db.SupportSQLiteStatement
+import java.io.File
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.db2.DEFAULT_CATEGORY_PATH_SEPARATOR
 import org.totschnig.myexpenses.db2.FLAG_EXPENSE
@@ -42,10 +43,9 @@ import org.totschnig.myexpenses.util.PermissionHelper.PermissionGroup
 import org.totschnig.myexpenses.util.Utils
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import org.totschnig.myexpenses.viewmodel.data.Category
-import timber.log.Timber
-import java.io.File
 import org.xmlpull.v1.XmlPullParser
 import org.xmlpull.v1.XmlPullParserException
+import timber.log.Timber
 
 fun <T> SupportSQLiteDatabase.safeUpdateWithSealed(
     protectAccounts: Boolean = true,
@@ -88,23 +88,33 @@ fun <T> SupportSQLiteDatabase.safeUpdateWithSealed(
 
 fun unlinkTransfers(
     db: SupportSQLiteDatabase,
-    id: String,
+    id: String
 ): Int {
     db.beginTransaction()
     try {
-        val result1 = db.update(TABLE_TRANSACTIONS, ContentValues().apply {
-            putNull(KEY_TRANSFER_PEER)
-            putNull(KEY_TRANSFER_ACCOUNT)
-            put(KEY_UUID, generateUuid())
-        }, "$KEY_ROWID = ?", arrayOf(id))
+        val result1 = db.update(
+            TABLE_TRANSACTIONS,
+            ContentValues().apply {
+                putNull(KEY_TRANSFER_PEER)
+                putNull(KEY_TRANSFER_ACCOUNT)
+                put(KEY_UUID, generateUuid())
+            },
+            "$KEY_ROWID = ?",
+            arrayOf(id)
+        )
         check(result1 == 1) {
             "Update by rowId yielded $result1 affected rows"
         }
-        val result2 = db.update(TABLE_TRANSACTIONS, ContentValues().apply {
-            putNull(KEY_TRANSFER_PEER)
-            putNull(KEY_TRANSFER_ACCOUNT)
-            put(KEY_UUID, generateUuid())
-        }, "$KEY_TRANSFER_PEER = ?", arrayOf(id))
+        val result2 = db.update(
+            TABLE_TRANSACTIONS,
+            ContentValues().apply {
+                putNull(KEY_TRANSFER_PEER)
+                putNull(KEY_TRANSFER_ACCOUNT)
+                put(KEY_UUID, generateUuid())
+            },
+            "$KEY_TRANSFER_PEER = ?",
+            arrayOf(id)
+        )
         check(result2 == 1) {
             "Update by transferPeer yielded $result2 affected rows"
         }
@@ -119,12 +129,12 @@ fun linkTransfers(
     db: SupportSQLiteDatabase,
     uuid1: String,
     uuid2: String,
-    writeChange: Boolean,
+    writeChange: Boolean
 ): Int {
     db.beginTransaction()
     try {
         pauseChangeTrigger(db)
-        //both transactions get uuid from first transaction
+        // both transactions get uuid from first transaction
 
         val sql = """UPDATE $TABLE_TRANSACTIONS SET
             $KEY_CATID = null,
@@ -135,12 +145,14 @@ fun linkTransfers(
             WHERE $KEY_UUID = ? AND EXISTS (SELECT 1 FROM $TABLE_TRANSACTIONS where $KEY_UUID = ?)"""
         db.compileStatement(sql).use {
             it.bindAllArgsAsStrings(listOf(uuid1, uuid2, uuid2, uuid1, uuid2))
-            when(val result1 = it.executeUpdateDelete()) {
+            when (val result1 = it.executeUpdateDelete()) {
                 0 -> {
                     Timber.d("$uuid1 maybe already linked")
                     return@use
                 }
+
                 1 -> {}
+
                 else -> {
                     throw IllegalStateException("Update for $uuid1 yielded $result1 affected rows")
                 }
@@ -153,15 +165,15 @@ fun linkTransfers(
         }
 
         if (writeChange) {
-            // This is a hack, we abuse the number field of the changes table for storing uuid of transfer_peer
-            // We do not want to extend the table since the whole trigger based concept of recording changes
-            // should be abandoned in a future new architecture of the synchronization mechanism
+            // This is a hack, we abuse the number field of the changes table for storing uuid of
+            // transfer_peer. We do not want to extend the table since the whole trigger based
+            // concept of recording changes should be abandoned in a future new architecture of the
+            // synchronization mechanism
             val updateSql =
-                "INSERT INTO $TABLE_CHANGES ($KEY_TYPE, $KEY_ACCOUNTID, $KEY_SYNC_SEQUENCE_LOCAL, $KEY_UUID, $KEY_REFERENCE_NUMBER) " +
-                        "SELECT '${TransactionChange.Type.link.name}', $KEY_ROWID, $KEY_SYNC_SEQUENCE_LOCAL, ?, ? FROM " +
-                        "$TABLE_ACCOUNTS WHERE $KEY_ROWID IN ((SELECT $KEY_ACCOUNTID FROM $TABLE_TRANSACTIONS WHERE $KEY_UUID = ?), (SELECT $KEY_TRANSFER_ACCOUNT FROM $TABLE_TRANSACTIONS WHERE $KEY_UUID = ?)) AND $KEY_SYNC_ACCOUNT_NAME IS NOT NULL"
+                """INSERT INTO $TABLE_CHANGES ($KEY_TYPE, $KEY_ACCOUNTID, $KEY_SYNC_SEQUENCE_LOCAL, $KEY_UUID, $KEY_REFERENCE_NUMBER) SELECT '${TransactionChange.Type.link.name}', $KEY_ROWID, $KEY_SYNC_SEQUENCE_LOCAL, ?, ? FROM $TABLE_ACCOUNTS WHERE $KEY_ROWID IN ((SELECT $KEY_ACCOUNTID FROM $TABLE_TRANSACTIONS WHERE $KEY_UUID = ?), (SELECT $KEY_TRANSFER_ACCOUNT FROM $TABLE_TRANSACTIONS WHERE $KEY_UUID = ?)) AND $KEY_SYNC_ACCOUNT_NAME IS NOT NULL"""
             db.compileStatement(updateSql).use {
-                //we write identical changes for the two accounts, so that on the other end of the synchronization we know which part of the transfer keeps its uuid
+                // we write identical changes for the two accounts, so that on the other end of the
+                // synchronization we know which part of the transfer keeps its uuid
                 it.bindAllArgsAsStrings(listOf(uuid1, uuid2, uuid1, uuid1))
                 it.execute()
             }
@@ -177,14 +189,14 @@ fun linkTransfers(
 fun transformToTransfer(
     db: SupportSQLiteDatabase,
     uri: Uri,
-    defaultTransferCategory: Long?,
+    defaultTransferCategory: Long?
 ): Long {
     val (transactionId, transferAccountId) = with(uri.pathSegments) {
         get(1) to get(3)
     }
     db.beginTransaction()
     return try {
-        //insert transfer peer into transfer account
+        // insert transfer peer into transfer account
         val transferPeer = db.compileStatement(
             """INSERT INTO $TABLE_TRANSACTIONS (
                    $KEY_ACCOUNTID,     $KEY_TRANSFER_ACCOUNT, $KEY_UUID, $KEY_TRANSFER_PEER, $KEY_COMMENT, $KEY_DATE, $KEY_VALUE_DATE, $KEY_AMOUNT,  $KEY_CATID)
@@ -201,7 +213,7 @@ fun transformToTransfer(
             it.bindString(2, transactionId)
             it.executeInsert()
         }
-        //update original transaction
+        // update original transaction
         val updateCount = db.compileStatement(
             """UPDATE $TABLE_TRANSACTIONS SET $KEY_TRANSFER_ACCOUNT = ?, $KEY_TRANSFER_PEER = ?, $KEY_METHODID = null, $KEY_CATID = coalesce($KEY_CATID, ?) WHERE $KEY_ROWID = ?"""
         ).use {
@@ -233,13 +245,20 @@ fun groupByForPaymentMethodQuery(projection: Array<String>?) =
     if (projection?.contains(KEY_ACCOUNT_TYPE_LIST) == true) KEY_ROWID else null
 
 fun havingForPaymentMethodQuery(projection: Array<String>?) =
-    if (projection?.contains(KEY_ACCOUNT_TYPE_LIST) == true) "$KEY_ACCOUNT_TYPE_LIST is not null" else null
+    if (projection?.contains(KEY_ACCOUNT_TYPE_LIST) ==
+        true
+    ) {
+        "$KEY_ACCOUNT_TYPE_LIST is not null"
+    } else {
+        null
+    }
 
 fun tableForPaymentMethodQuery(projection: Array<String>?) =
-    if (projection?.contains(KEY_ACCOUNT_TYPE_LIST) == true)
+    if (projection?.contains(KEY_ACCOUNT_TYPE_LIST) == true) {
         "$TABLE_METHODS left join $TABLE_ACCOUNTTYES_METHODS on $KEY_METHODID = $KEY_ROWID"
-    else
+    } else {
         TABLE_METHODS
+    }
 
 fun mapPaymentMethodProjection(projection: Array<String>, ctx: Context) =
     projection.map { column ->
@@ -254,8 +273,11 @@ fun mapPaymentMethodProjection(projection: Array<String>, ctx: Context) =
 fun mapAccountProjection(projection: Array<String>?) =
     projection?.map { column ->
         when (column) {
-            KEY_LABEL, KEY_DESCRIPTION, KEY_ROWID, KEY_CURRENCY, KEY_GROUPING -> "$TABLE_ACCOUNTS.$column AS $column"
+            KEY_LABEL, KEY_DESCRIPTION, KEY_ROWID, KEY_CURRENCY, KEY_GROUPING ->
+                "$TABLE_ACCOUNTS.$column AS $column"
+
             KEY_ACCOUNT_TYPE_LABEL -> "$TABLE_ACCOUNT_TYPES.$KEY_LABEL AS $column"
+
             else -> column
         }
     }?.toTypedArray()
@@ -291,11 +313,10 @@ fun SupportSQLiteDatabase.findCategoryByUuid(uuid: String) = findCategory(
     selectionArgs = arrayOf(uuid)
 )
 
-
 data class SubCategoryTreeItem(
     val label: String,
     val uuid: String,
-    val icon: String,
+    val icon: String
 )
 
 data class CategoryTreeItem(
@@ -303,7 +324,7 @@ data class CategoryTreeItem(
     val label: String,
     val uuid: String,
     val icon: String,
-    val subcategories: List<SubCategoryTreeItem>,
+    val subcategories: List<SubCategoryTreeItem>
 )
 
 private fun XmlResourceParser.resolveLabel(resources: Resources): String {
@@ -318,7 +339,9 @@ private fun XmlResourceParser.validateAttributes(allowed: Set<String>) {
     for (i in 0 until attributeCount) {
         val attrName = getAttributeName(i)
         if (attrName !in allowed) {
-            throw XmlPullParserException("Unexpected attribute '$attrName' on <$name> at line $lineNumber")
+            throw XmlPullParserException(
+                "Unexpected attribute '$attrName' on <$name> at line $lineNumber"
+            )
         }
     }
 }
@@ -341,40 +364,65 @@ fun parseCategoriesFromXml(resources: Resources): List<CategoryTreeItem> {
                 "categories" -> {
                     // Root tag
                 }
+
                 "category" -> {
                     if (inCategory) {
-                        throw XmlPullParserException("Nested <category> tag is not supported at line ${parser.lineNumber}")
+                        throw XmlPullParserException(
+                            "Nested <category> tag is not supported at line ${parser.lineNumber}"
+                        )
                     }
                     parser.validateAttributes(ALLOWED_CATEGORY_ATTRS)
                     val typeStr = parser.getAttributeValue(null, "type")
                     if (typeStr != "income" && typeStr != "expense") {
-                        throw XmlPullParserException("Invalid or missing 'type' attribute ($typeStr) on <category> at line ${parser.lineNumber}")
+                        throw XmlPullParserException(
+                            "Invalid or missing 'type' attribute ($typeStr) on <category> at line ${parser.lineNumber}"
+                        )
                     }
                     currentMainType = if (typeStr == "income") FLAG_INCOME else FLAG_EXPENSE
-                    currentMainUuid = parser.getAttributeValue(null, "uuid")?.takeIf { it.isNotEmpty() }
-                        ?: throw XmlPullParserException("Missing 'uuid' attribute on <category> at line ${parser.lineNumber}")
-                    currentMainIcon = parser.getAttributeValue(null, "icon")?.takeIf { it.isNotEmpty() }
-                        ?: throw XmlPullParserException("Missing 'icon' attribute on <category> at line ${parser.lineNumber}")
+                    currentMainUuid =
+                        parser.getAttributeValue(null, "uuid")?.takeIf { it.isNotEmpty() }
+                            ?: throw XmlPullParserException(
+                                "Missing 'uuid' attribute on <category> at line ${parser.lineNumber}"
+                            )
+                    currentMainIcon =
+                        parser.getAttributeValue(null, "icon")?.takeIf { it.isNotEmpty() }
+                            ?: throw XmlPullParserException(
+                                "Missing 'icon' attribute on <category> at line ${parser.lineNumber}"
+                            )
                     currentMainLabel = parser.resolveLabel(resources).takeIf { it.isNotEmpty() }
-                        ?: throw XmlPullParserException("Missing 'label' attribute on <category> at line ${parser.lineNumber}")
+                        ?: throw XmlPullParserException(
+                            "Missing 'label' attribute on <category> at line ${parser.lineNumber}"
+                        )
                     currentSubcategories = mutableListOf()
                     inCategory = true
                 }
+
                 "subcategory" -> {
                     if (!inCategory) {
-                        throw XmlPullParserException("<subcategory> tag must be inside <category> at line ${parser.lineNumber}")
+                        throw XmlPullParserException(
+                            "<subcategory> tag must be inside <category> at line ${parser.lineNumber}"
+                        )
                     }
                     parser.validateAttributes(ALLOWED_SUBCATEGORY_ATTRS)
                     val subUuid = parser.getAttributeValue(null, "uuid")?.takeIf { it.isNotEmpty() }
-                        ?: throw XmlPullParserException("Missing 'uuid' attribute on <subcategory> at line ${parser.lineNumber}")
+                        ?: throw XmlPullParserException(
+                            "Missing 'uuid' attribute on <subcategory> at line ${parser.lineNumber}"
+                        )
                     val subIcon = parser.getAttributeValue(null, "icon")?.takeIf { it.isNotEmpty() }
-                        ?: throw XmlPullParserException("Missing 'icon' attribute on <subcategory> at line ${parser.lineNumber}")
+                        ?: throw XmlPullParserException(
+                            "Missing 'icon' attribute on <subcategory> at line ${parser.lineNumber}"
+                        )
                     val subLabel = parser.resolveLabel(resources).takeIf { it.isNotEmpty() }
-                        ?: throw XmlPullParserException("Missing 'label' attribute on <subcategory> at line ${parser.lineNumber}")
+                        ?: throw XmlPullParserException(
+                            "Missing 'label' attribute on <subcategory> at line ${parser.lineNumber}"
+                        )
                     currentSubcategories.add(SubCategoryTreeItem(subLabel, subUuid, subIcon))
                 }
+
                 else -> {
-                    throw XmlPullParserException("Unexpected tag <${parser.name}> at line ${parser.lineNumber}")
+                    throw XmlPullParserException(
+                        "Unexpected tag <${parser.name}> at line ${parser.lineNumber}"
+                    )
                 }
             }
         } else if (eventType == XmlPullParser.END_TAG && parser.name == "category") {
@@ -385,7 +433,7 @@ fun parseCategoriesFromXml(resources: Resources): List<CategoryTreeItem> {
                         label = currentMainLabel,
                         uuid = currentMainUuid ?: "",
                         icon = currentMainIcon ?: "",
-                        subcategories = currentSubcategories,
+                        subcategories = currentSubcategories
                     )
                 )
             }
@@ -400,7 +448,7 @@ fun parseCategoriesFromXml(resources: Resources): List<CategoryTreeItem> {
 
 fun getImportableCategories(
     database: SupportSQLiteDatabase,
-    resources: Resources,
+    resources: Resources
 ): Category {
     val categories = parseCategoriesFromXml(resources)
     return Category(
@@ -409,36 +457,48 @@ fun getImportableCategories(
             val mainUuid = mainCategory.uuid
             val catIdMain = database.findMainCategory(mainLabel)
                 ?: database.findCategoryByUuid(mainUuid)
-            val mainPath = if (catIdMain == null) mainLabel else
+            val mainPath = if (catIdMain == null) {
+                mainLabel
+            } else {
                 database.query(categoryPathFromLeave(catIdMain.toString())).use { cursor ->
                     cursor.asSequence.map { it.getString(KEY_LABEL) }.toList().asReversed()
                 }.joinToString(DEFAULT_CATEGORY_PATH_SEPARATOR)
+            }
             val subCategories = mainCategory.subcategories
                 .mapIndexedNotNull { indexSub, sub ->
-                    if ((catIdMain?.let { main ->
-                            database.findSubCategory(main, sub.label)
-                        } ?: database.findCategoryByUuid(sub.uuid)) == null) {
+                    if ((
+                            catIdMain?.let { main ->
+                                database.findSubCategory(main, sub.label)
+                            } ?: database.findCategoryByUuid(sub.uuid)
+                            ) == null
+                    ) {
                         Category(
                             id = indexMain * 100L + indexSub + 1,
                             parentId = indexMain.toLong(),
                             label = sub.label,
-                            level = 2,
+                            level = 2
                         )
-                    } else null
+                    } else {
+                        null
+                    }
                 }
-            if (catIdMain != null && subCategories.isEmpty()) null else Category(
-                id = indexMain.toLong() * 100L,
-                label = mainPath,
-                children = subCategories,
-                level = 1,
-            )
+            if (catIdMain != null && subCategories.isEmpty()) {
+                null
+            } else {
+                Category(
+                    id = indexMain.toLong() * 100L,
+                    label = mainPath,
+                    children = subCategories,
+                    level = 1
+                )
+            }
         }
     )
 }
 
 private fun setupCategoriesInternal(
     database: SupportSQLiteDatabase,
-    categoryDefinitions: List<CategoryTreeItem>,
+    categoryDefinitions: List<CategoryTreeItem>
 ): Pair<Int, Int> {
     var totalInserted = 0
     var totalUpdated = 0
@@ -567,10 +627,12 @@ fun cacheSyncState(context: Context) {
     }
 }
 
-const val CALENDAR_FULL_PATH_PROJECTION: String = ("ifnull("
-        + Calendars.ACCOUNT_NAME + ",'') || '/' ||" + "ifnull("
-        + Calendars.ACCOUNT_TYPE + ",'') || '/' ||" + "ifnull(" + Calendars.NAME
-        + ",'')")
+const val CALENDAR_FULL_PATH_PROJECTION: String = (
+    "ifnull(" +
+        Calendars.ACCOUNT_NAME + ",'') || '/' ||" + "ifnull(" +
+        Calendars.ACCOUNT_TYPE + ",'') || '/' ||" + "ifnull(" + Calendars.NAME +
+        ",'')"
+    )
 
 fun getCalendarPath(contentResolver: ContentResolver, calendarId: String) =
     contentResolver.query(
@@ -591,15 +653,20 @@ fun cacheEventData(context: Context, prefHandler: PrefHandler) {
     }
     val eventValues = ContentValues()
     val cr = context.contentResolver
-    //remove old cache
+    // remove old cache
     cr.delete(
-        TransactionProvider.EVENT_CACHE_URI, null, null
+        TransactionProvider.EVENT_CACHE_URI,
+        null,
+        null
     )
     cr.query(
-        TEMPLATES_URI, arrayOf(
+        TEMPLATES_URI,
+        arrayOf(
             KEY_PLANID
         ),
-        "$KEY_PLANID IS NOT null", null, null
+        "$KEY_PLANID IS NOT null",
+        null,
+        null
     )?.use { planCursor ->
         if (planCursor.moveToFirst()) {
             do {
@@ -609,8 +676,11 @@ fun cacheEventData(context: Context, prefHandler: PrefHandler) {
                     planId
                 )
                 cr.query(
-                    eventUri, PlannerUtils.eventProjection,
-                    CalendarContract.Events.CALENDAR_ID + " = ?", arrayOf(plannerCalendarId), null
+                    eventUri,
+                    PlannerUtils.eventProjection,
+                    CalendarContract.Events.CALENDAR_ID + " = ?",
+                    arrayOf(plannerCalendarId),
+                    null
                 )?.use { eventCursor ->
                     if (eventCursor.moveToFirst()) {
                         eventValues.copyEventData(eventCursor)
@@ -640,7 +710,6 @@ fun SupportSQLiteDatabase.insert(table: String, values: ContentValues): Long =
 fun SupportSQLiteDatabase.safeInsert(table: String, values: ContentValues): Long =
     insert(table, SQLiteDatabase.CONFLICT_IGNORE, values)
 
-
 fun SupportSQLiteDatabase.query(
     table: String,
     columns: Array<String>?,
@@ -649,7 +718,7 @@ fun SupportSQLiteDatabase.query(
     groupBy: String? = null,
     having: String? = null,
     orderBy: String? = null,
-    limit: String? = null,
+    limit: String? = null
 ): Cursor = query(
     SupportSQLiteQueryBuilder.builder(table)
         .columns(columns)
@@ -662,10 +731,11 @@ fun SupportSQLiteDatabase.query(
                 limit(limit)
             }
         }
-        .create())
+        .create()
+)
 
 fun SupportSQLiteDatabase.dualQuery(
-    columns: Array<String>,
+    columns: Array<String>
 ): Cursor = query(SimpleSQLiteQuery("SELECT ${columns.joinToString(", ")}"))
 
 fun suggestNewCategoryColor(db: SupportSQLiteDatabase) = db.query(
@@ -685,10 +755,10 @@ fun buildUnionQuery(
     subQueries: Array<String?>,
     sortOrder: String? = null,
     limit: String? = null,
-    distinct: Boolean = false,
+    distinct: Boolean = false
 ): String = subQueries.joinToString(if (distinct) " UNION " else " UNION ALL ") +
-        (if (sortOrder != null) " ORDER BY $sortOrder" else "") +
-        if (limit != null) " LIMIT $limit" else ""
+    (if (sortOrder != null) " ORDER BY $sortOrder" else "") +
+    if (limit != null) " LIMIT $limit" else ""
 
 fun computeWhere(vararg parts: CharSequence?) = parts
     .mapNotNull { part -> part?.takeIf { it.isNotEmpty() }?.let { "($it)" } }
@@ -699,7 +769,7 @@ fun backup(
     backupDir: File,
     context: Context,
     prefHandler: PrefHandler,
-    lenientMode: Boolean,
+    lenientMode: Boolean
 ): Result<Unit> {
     try {
         cacheEventData(context, prefHandler)
@@ -707,37 +777,38 @@ fun backup(
     } catch (e: Exception) {
         if (!lenientMode) throw e
     }
-    return with(context.contentResolver.acquireContentProviderClient(TransactionProvider.AUTHORITY)!!) {
-        try {
-            (localContentProvider as BaseTransactionProvider).backup(
+    return context.contentResolver.acquireContentProviderClient(TransactionProvider.AUTHORITY)!!
+        .use {
+            (it.localContentProvider as BaseTransactionProvider).backup(
                 context,
                 backupDir,
                 lenientMode
             )
-        } finally {
-            release()
         }
-    }
 }
 
 fun checkSyncAccounts(context: Context) {
     val validAccounts = getAccountNames(context)
     val where =
-        if (validAccounts.isNotEmpty())
+        if (validAccounts.isNotEmpty()) {
             "$KEY_SYNC_ACCOUNT_NAME NOT " + Operation.IN.getOp(validAccounts.size)
-        else null
+        } else {
+            null
+        }
     context.contentResolver.update(
-        TransactionProvider.ACCOUNTS_URI, ContentValues(1).apply {
+        TransactionProvider.ACCOUNTS_URI,
+        ContentValues(1).apply {
             putNull(KEY_SYNC_ACCOUNT_NAME)
         },
-        where, validAccounts
+        where,
+        validAccounts
     )
 }
 
 fun insertEventAndUpdatePlan(
     contentResolver: ContentResolver,
     eventValues: ContentValues,
-    templateId: Long,
+    templateId: Long
 ): Boolean {
     val uri = contentResolver.insert(CalendarContract.Events.CONTENT_URI, eventValues)
     val planId = ContentUris.parseId(uri!!)
@@ -746,7 +817,9 @@ fun insertEventAndUpdatePlan(
     planValues.put(KEY_PLANID, planId)
     val updated = contentResolver.update(
         ContentUris.withAppendedId(TEMPLATES_URI, templateId),
-        planValues, null, null
+        planValues,
+        null,
+        null
     )
     return updated > 0
 }
@@ -763,14 +836,21 @@ fun SupportSQLiteDatabase.uuidForTransaction(id: Long): String? = query(
     if (it.moveToFirst()) it.getString(0) else null
 }
 
-fun SupportSQLiteDatabase.findTransactionByUuid(uuid: String): Long? = query(
-    table = TABLE_TRANSACTIONS,
-    columns = arrayOf(KEY_ROWID),
-    selection = "$KEY_UUID = ?",
-    selectionArgs = arrayOf(uuid)
-).use {
-    if (it.moveToFirst()) it.getLong(0) else null
-}
+fun SupportSQLiteDatabase.findTransactionByUuid(uuid: String, accountId: Long? = null): Long? =
+    query(
+        table = TABLE_TRANSACTIONS,
+        columns = arrayOf(KEY_ROWID),
+        selection = if (accountId !=
+            null
+        ) {
+            "$KEY_UUID = ? AND $KEY_ACCOUNTID = ?"
+        } else {
+            "$KEY_UUID = ?"
+        },
+        selectionArgs = if (accountId != null) arrayOf(uuid, accountId) else arrayOf(uuid)
+    ).use {
+        if (it.moveToFirst()) it.getLong(0) else null
+    }
 
 fun SupportSQLiteDatabase.getForeignKeyInfoAsString(tableName: String) =
     query("PRAGMA foreign_key_list($tableName)").useAndMapToList { cursor ->

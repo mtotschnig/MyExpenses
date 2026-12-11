@@ -79,8 +79,10 @@ class DualSplitTransactionTest : BaseTestWithRepository() {
 
         // Get the generated peer IDs for the assertion
         val partsA = result.splitParts!!
-        val peers1 = partsA.find { it.data.amount == 100L }!!.data.let { it.id to it.transferPeerId }
-        val peers2 = partsA.find { it.data.amount == 200L }!!.data.let { it.id to it.transferPeerId }
+        val peers1 =
+            partsA.find { it.data.amount == 100L }!!.data.let { it.id to it.transferPeerId }
+        val peers2 =
+            partsA.find { it.data.amount == 200L }!!.data.let { it.id to it.transferPeerId }
 
         // Verify Account A
         repository.assertTransaction(
@@ -89,8 +91,18 @@ class DualSplitTransactionTest : BaseTestWithRepository() {
                 accountId = accountA,
                 amount = 300L,
                 splitParts = listOf(
-                    TransactionData(accountId = accountA, amount = 100L, transferAccount = accountB, transferPeer = peers1.second),
-                    TransactionData(accountId = accountA, amount = 200L, transferAccount = accountB, transferPeer = peers2.second)
+                    TransactionData(
+                        accountId = accountA,
+                        amount = 100L,
+                        transferAccount = accountB,
+                        transferPeer = peers1.second
+                    ),
+                    TransactionData(
+                        accountId = accountA,
+                        amount = 200L,
+                        transferAccount = accountB,
+                        transferPeer = peers2.second
+                    )
                 )
             )
         )
@@ -106,8 +118,18 @@ class DualSplitTransactionTest : BaseTestWithRepository() {
                 accountId = accountB,
                 amount = -300L,
                 splitParts = listOf(
-                    TransactionData(accountId = accountB, amount = -100L, transferAccount = accountA, transferPeer = peers1.first),
-                    TransactionData(accountId = accountB, amount = -200L, transferAccount = accountA, transferPeer = peers2.first)
+                    TransactionData(
+                        accountId = accountB,
+                        amount = -100L,
+                        transferAccount = accountA,
+                        transferPeer = peers1.first
+                    ),
+                    TransactionData(
+                        accountId = accountB,
+                        amount = -200L,
+                        transferAccount = accountA,
+                        transferPeer = peers2.first
+                    )
                 )
             )
         )
@@ -116,6 +138,7 @@ class DualSplitTransactionTest : BaseTestWithRepository() {
         val restoredA = repository.loadTransaction(idA)
         val restoredB = repository.loadTransaction(idB)
 
+        assertThat(restoredA.data.uuid).isNotEqualTo(restoredB.data.uuid)
         assertThat(restoredA.splitParts).hasSize(2)
         assertThat(restoredB.splitParts).hasSize(2)
 
@@ -127,6 +150,7 @@ class DualSplitTransactionTest : BaseTestWithRepository() {
         }
     }
 
+    @Suppress("LongMethod")
     @Test
     fun testDemotionFromDualSplit() {
         val now = System.currentTimeMillis() / 1000
@@ -186,10 +210,15 @@ class DualSplitTransactionTest : BaseTestWithRepository() {
 
         val finalA = repository.loadTransaction(idA)
         assertThat(finalA.splitParts).hasSize(2)
-        assertThat(finalA.splitParts!!.any { it.data.transferPeerId != null }).isTrue() // The transfer part stays linked
+        assertThat(
+            finalA.splitParts!!.any {
+                it.data.transferPeerId != null
+            }
+        ).isTrue() // The transfer part stays linked
 
         // The transfer part in account B should still exist but have no parent
-        val transferPartB = finalA.splitParts.first { it.data.transferPeerId != null }.data.transferPeerId!!
+        val transferPartB =
+            finalA.splitParts.first { it.data.transferPeerId != null }.data.transferPeerId!!
         val restoredPartB = repository.loadTransaction(transferPartB).data
         assertThat(restoredPartB.parentId).isNull()
         assertThat(restoredPartB.accountId).isEqualTo(accountB)
@@ -282,10 +311,22 @@ class DualSplitTransactionTest : BaseTestWithRepository() {
                 accountId = accountB,
                 amount = -200L,
                 splitParts = listOf(
-                    TransactionData(accountId = accountB, amount = -100L, transferAccount = accountA, transferPeer = peers1.first),
-                    TransactionData(accountId = accountB, amount = -100L, transferAccount = accountA, transferPeer = peers2.first)
+                    TransactionData(
+                        accountId = accountB,
+                        amount = -100L,
+                        transferAccount = accountA,
+                        transferPeer = peers1.first
+                    ),
+                    TransactionData(
+                        accountId = accountB,
+                        amount = -100L,
+                        transferAccount = accountA,
+                        transferPeer = peers2.first
+                    )
                 )
             )
         )
+        val finalB = repository.loadTransaction(idB)
+        assertThat(finalA.data.uuid).isNotEqualTo(finalB.data.uuid)
     }
 }
