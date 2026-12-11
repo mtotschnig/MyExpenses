@@ -441,7 +441,6 @@
     <string name="sync_io_exception_syncing">เกิดข้อผิดพลาดขณะซิงค์การเปลี่ยนแปลงกับเซิร์ฟเวอร์</string>
     <string name="synchronization_end_success_none">ไม่มีการเปลี่ยนแปลงที่ต้องซิงโครไนซ์</string>
     <string name="pref_webdav_timeout_title">เวลา timeout ของ WebDAV (ในหน่วยวินาที)</string>
-    <string name="onboarding_data_title">มาเริ่มตั้งค่าบัญชีแรกของคุณกัน</string>
     <string name="onboarding_restore_from_cloud">กู้คืนจากการซิงค์ข้อมูลบนคลาวด์</string>
     <string name="contributed_by">สนับสนุนโดย %s</string>
     <string name="pref_sync_notification_summary">แจ้งเตือนความคืบหน้าการซิงโครไนซ์</string>
@@ -551,7 +550,6 @@
     <string name="template">แม่แบบ</string>
     <string name="buy">ซื้อ</string>
     <string name="sync_state_could_not_be_restored" tools:ignore="PluralsCandidate">ไม่สามารถกู้คืนสถานะการซิงค์สำหรับ %d บัญชีได้</string>
-    <string name="onboarding_ui_title">{app_name} ปรับให้เหมาะกับความชอบของคุณ</string>
     <string name="sync_state_restored" tools:ignore="PluralsCandidate">กู้คืนสถานะการซิงค์สำหรับ %d บัญชีเรียบร้อยแล้ว</string>
     <string name="menu_ungroup_split_transaction">ยกเลิกการจัดกลุ่มรายการแยกส่วน</string>
     <string name="value_date">วันที่มูลค่า</string>

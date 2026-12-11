@@ -540,8 +540,6 @@
     <string name="pref_webdav_timeout_title">Batas waktu WebDAV (dalam detik)</string>
     <string name="sync_state_restored" tools:ignore="PluralsCandidate">Status sinkronisasi dipulihkan untuk %d akun.</string>
     <string name="sync_state_could_not_be_restored" tools:ignore="PluralsCandidate">Status sinkronisasi tidak dapat dipulihkan untuk %d akun.</string>
-    <string name="onboarding_ui_title">{app_name} menyesuaikan dengan preferensi Anda</string>
-    <string name="onboarding_data_title">Mari siapkan akun pertama Anda</string>
     <string name="pref_debug_logging_summary">Tulis informasi debug ke log sistem</string>
     <string name="plan_custom_recurrence_info">Harap simpan templat terlebih dahulu. Rencana kemudian akan dibuka di aplikasi kalender, tempat Anda dapat menetapkan pengulangan kustom.</string>
     <string name="menu_create_template_for_split">Templat pembagian baru</string>

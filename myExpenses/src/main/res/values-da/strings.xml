@@ -484,8 +484,6 @@
     <string name="pref_webdav_timeout_title">WebDAV-timeout (i sekunder)</string>
     <string name="sync_state_restored" tools:ignore="PluralsCandidate">Synkroniseringsstatus blev gendannet for %d konti.</string>
     <string name="sync_state_could_not_be_restored" tools:ignore="PluralsCandidate">Synkroniseringsstatus kunne ikke gendannes for %d konti.</string>
-    <string name="onboarding_ui_title">{app_name} tilpasser sig dine præferencer</string>
-    <string name="onboarding_data_title">Lad os opsætte din første konto</string>
     <string name="onboarding_restore_from_cloud">Gendan fra cloud-synkronisering</string>
     <string name="onboarding_restore_from_local">Gendan lokal sikkerhedskopifil</string>
     <string name="contributed_by">Bidraget af %s</string>
@@ -897,21 +895,21 @@
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">Vis ny saldo, når transaktionen er gemt</string>
     <string name="print_configuration_empty">Tilføj venligst mindst ét felt, der skal udskrives.</string>
     <plurals name="import_prices_success_message">
-            <item quantity="one">Gyldige data fundet på %d linje.</item>
-            <item quantity="other">Gyldige data fundet på %d linjer.</item>
-        </plurals>
+        <item quantity="one">Gyldige data fundet på %d linje.</item>
+        <item quantity="other">Gyldige data fundet på %d linjer.</item>
+    </plurals>
     <plurals name="import_prices_failure_message">
-            <item quantity="one">%d linje kunne ikke behandles.</item>
-            <item quantity="other">%d linjer kunne ikke behandles.</item>
-        </plurals>
+        <item quantity="one">%d linje kunne ikke behandles.</item>
+        <item quantity="other">%d linjer kunne ikke behandles.</item>
+    </plurals>
     <string name="confirm_process_file_message">Er du sikker på, at du vil importere priser for \'%1$s\' fra \'%2$s\'? Nye priser kan påvirke eksisterende modsvarende beløb.</string>
     <string name="category_type_main">Hovedkategori</string>
     <string name="category_type_sub">Underkategori</string>
     <string name="category_description_base">%1$s, niveau %2$d</string>
     <plurals name="category_description_children_suffix">
-            <item quantity="one">, indeholder én underkategori på niveau %2$d.</item>
-            <item quantity="other">, indeholder %1$d underkategorier på niveau %2$d.</item>
-        </plurals>
+        <item quantity="one">, indeholder én underkategori på niveau %2$d.</item>
+        <item quantity="other">, indeholder %1$d underkategorier på niveau %2$d.</item>
+    </plurals>
     <string name="account_type_investment">Investeringer</string>
     <string name="warning_expense_category_credit">Du tildeler en udgiftskategori til en indtægtstransaktion. Som følge heraf vil transaktionen reducere summen af dine udgifter og vil som standard blive vist med rødt.</string>
     <string name="warning_income_category_debit">Du tildeler en indtægtskategori til en udgiftstransaktion. Som følge heraf vil transaktionen reducere summen af dine indtægter og vil som standard blive vist med grønt.</string>
@@ -934,9 +932,9 @@
     <string name="remap_payee_null">Modpart vil blive fjernet fra alle valgte transaktioner.</string>
     <string name="menu_cleanup">Oprydning</string>
     <plurals name="warning_cleanup_parties">
-            <item quantity="one">%d ubrugt part slettes.</item>
-            <item quantity="other">%d ubrugte parter slettes.</item>
-        </plurals>
+        <item quantity="one">%d ubrugt part slettes.</item>
+        <item quantity="other">%d ubrugte parter slettes.</item>
+    </plurals>
     <string name="show_invisible">Skjulte konti</string>
     <string name="show_zero">Konti med nulsaldo</string>
     <string name="content_description_clear_party">Ryd valgt part</string>
@@ -979,9 +977,9 @@
     <string name="rounding">Afrunding</string>
     <string name="parse_error_at_line">Fejl på linje %1$d: %2$s</string>
     <plurals name="import_trades_missing_assets_message">
-            <item quantity="one">%1$d linje henviser til ukendte aktiver: %2$s.</item>
-            <item quantity="other">%1$d linjer henviser til ukendte aktiver: %2$s.</item>
-        </plurals>
+        <item quantity="one">%1$d linje henviser til ukendte aktiver: %2$s.</item>
+        <item quantity="other">%1$d linjer henviser til ukendte aktiver: %2$s.</item>
+    </plurals>
     <string name="service_starting">Starter…</string>
     <string name="trade_transfer">Overførsel</string>
     <string name="important_upgrade_information_heading">Vigtige oplysninger</string>

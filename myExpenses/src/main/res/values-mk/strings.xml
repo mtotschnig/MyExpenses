@@ -484,8 +484,6 @@
     <string name="pref_webdav_timeout_title">Време на чекање за WebDAV (во секунди)</string>
     <string name="sync_state_restored" tools:ignore="PluralsCandidate">Состојбата на синхронизацијата е вратена (сметки: %d).</string>
     <string name="sync_state_could_not_be_restored" tools:ignore="PluralsCandidate">Состојбата на синхронизацијата не можеше да се врати (сметки: %d).</string>
-    <string name="onboarding_ui_title">{app_name} се прилагодува на Вашите желби</string>
-    <string name="onboarding_data_title">Да ја поставиме Вашата прва сметка</string>
     <string name="onboarding_restore_from_cloud">Врати од синхронизација во облак</string>
     <string name="onboarding_restore_from_local">Врати од локална резерва</string>
     <string name="contributed_by">Придонес од %s</string>

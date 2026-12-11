@@ -600,8 +600,6 @@
     <string name="pref_webdav_timeout_title">WebDAV-timeout (i sekunder)</string>
     <string name="sync_state_restored" tools:ignore="PluralsCandidate">Synkroniseringstillståndet återställdes för %d konton.</string>
     <string name="sync_state_could_not_be_restored" tools:ignore="PluralsCandidate">Synkroniseringstillståndet kunde inte återställas för %d konton.</string>
-    <string name="onboarding_ui_title">{app_name} anpassar sig efter dina önskemål</string>
-    <string name="onboarding_data_title">Låt oss skapa ditt första konto</string>
     <string name="contributed_by">Bidrag från %s</string>
     <string name="pref_sync_notification_summary">Meddela om synkroniseringsframsteg</string>
     <string name="pref_debug_logging_summary">Skriv felsökningsinformation i systemloggen</string>

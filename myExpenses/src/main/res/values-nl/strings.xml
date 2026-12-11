@@ -406,7 +406,6 @@
     <string name="pref_backup_cloud_summary">Naast lokale opslag op het apparaat kan het back-upbestand worden gekopieerd naar een externe backend.</string>
     <string name="sync_io_error_cannot_connect">Kan geen verbinding maken met synchronisatie-backend.</string>
     <string name="pref_webdav_timeout_title">WebDAV-time-out (in seconden)</string>
-    <string name="onboarding_ui_title">{app_name} past zich aan je voorkeur aan</string>
     <string name="onboarding_restore_from_cloud">Herstel vanuit cloudsynchronisatie</string>
     <string name="onboarding_restore_from_local">Herstel lokaal back-upbestand</string>
     <string name="plan_custom_recurrence_info">Sla eerst het sjabloon op. Het plan wordt vervolgens geopend in de kalender-app, waar je een aangepast herhalingspatroon kunt instellen.</string>
@@ -748,7 +747,6 @@
     <string name="synchronization_end_success_none">Geen wijzigingen om te synchroniseren.</string>
     <string name="sync_state_restored">De synchronisatiestatus is hersteld voor %d-rekeningen.</string>
     <string name="sync_state_could_not_be_restored">De synchronisatiestatus kan niet worden hersteld voor %d-rekeningen.</string>
-    <string name="onboarding_data_title">Laten we je eerste rekening instellen</string>
     <string name="pref_warning_only_one_protection">Voordat je de beveiliging door %1$s kunt gebruiken, moet je de beveiliging door %2$s uitschakelen.</string>
     <string name="value_date">Waarde datum</string>
     <string name="menu_budget">Budgettering</string>

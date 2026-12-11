@@ -190,7 +190,6 @@
     <string name="sync_io_exception_setup_remote_account">Памылка пры наладжванні аддаленага акаўнта.</string>
     <string name="sync_io_exception_syncing">Памылка падчас сінхранізацыі змяненняў з серверам.</string>
     <string name="sync_state_could_not_be_restored" tools:ignore="PluralsCandidate">Не ўдалося аднавіць стан сінхранізацыі для акаўнтаў %d.</string>
-    <string name="onboarding_ui_title">{app_name} падладжваецца пад вашы перавагі</string>
     <string name="comparison_operator_date_before">перад</string>
     <string name="comparison_operator_equal">роўна</string>
     <string name="menu_undelete_transaction">Не выдаляць</string>
@@ -443,7 +442,6 @@
     <string name="number_of_fraction_digits">Колькасць лічбаў дробу</string>
     <string name="warning_auto_backup_deactivated">Аўтаматычнае рэзервовае капіраванне адключана. Вы можаце зноў уключыць яго ў наладах пасля вырашэння праблемы (напрыклад, выбару іншай тэчкі для рэзервовых копій).</string>
     <string name="sync_success_reset_account_data">Аддаленыя даныя для акаўнта %s былі выдалены.</string>
-    <string name="onboarding_data_title">Давайце наладзім ваш першы акаўнт</string>
     <string name="planner_create_calendar_failure">Немагчыма стварыць лакальны каляндар планавання</string>
     <string name="password_not_valid">Пароль няправільны. Паўтарыце!</string>
     <string name="payer">Плацельшчык</string>

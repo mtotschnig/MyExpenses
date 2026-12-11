@@ -533,8 +533,6 @@
     <string name="pref_webdav_timeout_title">WebDAV টাইমআউট (সেকেন্ডে)</string>
     <string name="sync_state_restored" tools:ignore="PluralsCandidate">%d অ্যাকাউন্টের জন্য সিঙ্ক স্টেট পুনরুদ্ধার করা হয়েছে।</string>
     <string name="sync_state_could_not_be_restored" tools:ignore="PluralsCandidate">%d অ্যাকাউন্টের জন্য সিঙ্ক স্টেট পুনরুদ্ধার করা যায়নি।</string>
-    <string name="onboarding_ui_title">{app_name} আপনার পছন্দের সাথে মানিয়ে নেয়</string>
-    <string name="onboarding_data_title">আপনার প্রথম অ্যাকাউন্ট সেট আপ করা যাক</string>
     <string name="onboarding_restore_from_cloud">ক্লাউড সিঙ্ক্রোনাইজেশন থেকে পুনরুদ্ধার করুন</string>
     <string name="onboarding_restore_from_local">লোকাল ব্যাকআপ ফাইল পুনরুদ্ধার করুন</string>
     <string name="contributed_by">অবদান রেখেছেন %s</string>

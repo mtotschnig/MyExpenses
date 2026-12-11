@@ -434,8 +434,6 @@
     <string name="sync_database_error">Un error a la base de dades s\'ha produït durant la sincronització.</string>
     <string name="sync_io_exception_unlocking">Error mentre s\'eliminava el bloqueig del sistema de servei remot.</string>
     <string name="onboarding_restore_from_cloud">Restaurar des de sincronització al núvol</string>
-    <string name="onboarding_ui_title">{app_name} s\'adapta a les vostres preferències</string>
-    <string name="onboarding_data_title">Configurem el vostre primer compte</string>
     <string name="pref_sync_notification_summary">Notifica el progrés de sincronització</string>
     <string name="pref_debug_logging_summary">Escriu informació de depuració al registre del sistema</string>
     <string name="eu_vat_info">Per residents a l\'Unió Europea, els preus apareixen sense IVA.</string>
@@ -945,17 +943,17 @@
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">Mostra el nou saldo després de desar la transacció</string>
     <string name="print_configuration_empty">Afegiu almenys un camp per imprimir.</string>
     <plurals name="import_prices_success_message">
-            <item quantity="one">S\'han trobat dades vàlides en %d línia.</item>
-            <item quantity="other">S\'han trobat dades vàlides en %d línies.</item>
-        </plurals>
+        <item quantity="one">S\'han trobat dades vàlides en %d línia.</item>
+        <item quantity="other">S\'han trobat dades vàlides en %d línies.</item>
+    </plurals>
     <plurals name="import_prices_failure_message">
-            <item quantity="one">No s\'ha pogut processar %d línia.</item>
-            <item quantity="other">No s\'han pogut processar %d línies.</item>
-        </plurals>
+        <item quantity="one">No s\'ha pogut processar %d línia.</item>
+        <item quantity="other">No s\'han pogut processar %d línies.</item>
+    </plurals>
     <plurals name="import_trades_missing_assets_message">
-            <item quantity="one">%1$d línia fa referència a actius desconeguts: %2$s.</item>
-            <item quantity="other">%1$d línies fan referència a actius desconeguts: %2$s.</item>
-        </plurals>
+        <item quantity="one">%1$d línia fa referència a actius desconeguts: %2$s.</item>
+        <item quantity="other">%1$d línies fan referència a actius desconeguts: %2$s.</item>
+    </plurals>
     <string name="confirm_process_file_message">Esteu segur que voleu importar els preus de \'%1$s\' des de \'%2$s\'? Els nous preus poden afectar els imports equivalents existents.</string>
     <string name="warning_expense_category_credit">Esteu assignant una categoria de despesa a una transacció d\'ingrés. Com a conseqüència, la transacció reduirà la suma de les vostres despeses i, per defecte, es mostrarà en vermell.</string>
     <string name="warning_income_category_debit">Esteu assignant una categoria d\'ingrés a una transacció de despesa. Com a conseqüència, la transacció reduirà la suma dels vostres ingressos i, per defecte, es mostrarà en verd.</string>
@@ -967,9 +965,9 @@
     <string name="parent_category">Categoria mare</string>
     <string name="category_description_base">%1$s, nivell %2$d</string>
     <plurals name="category_description_children_suffix">
-            <item quantity="one">, conté una subcategoria de nivell %2$d.</item>
-            <item quantity="other">, conté %1$d subcategories de nivell %2$d.</item>
-        </plurals>
+        <item quantity="one">, conté una subcategoria de nivell %2$d.</item>
+        <item quantity="other">, conté %1$d subcategories de nivell %2$d.</item>
+    </plurals>
     <string name="edit_account_type">Edita el tipus de compte</string>
     <string name="new_account_type">Nou tipus de compte</string>
     <string name="pref_print_layout_summary">Configura l\'amplada i la composició de les columnes</string>
@@ -984,9 +982,9 @@
     <string name="select_accounts_for_flag">Selecciona els comptes per al marcador %s</string>
     <string name="menu_cleanup">Neteja</string>
     <plurals name="warning_cleanup_parties">
-            <item quantity="one">S\'eliminarà %d tercer no utilitzat.</item>
-            <item quantity="other">S\'eliminaran %d tercers no utilitzats.</item>
-        </plurals>
+        <item quantity="one">S\'eliminarà %d tercer no utilitzat.</item>
+        <item quantity="other">S\'eliminaran %d tercers no utilitzats.</item>
+    </plurals>
     <string name="show_invisible">Comptes ocults</string>
     <string name="show_zero">Comptes amb saldo zero</string>
     <string name="content_description_clear_party">Esborra el tercer seleccionat</string>
