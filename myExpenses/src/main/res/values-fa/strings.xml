@@ -419,6 +419,7 @@
     <string name="pref_security_export_passphrase_summary">پشتیبان‌ها با این عبارت عبور رمزگذاری خواهند شد</string>
     <string name="backup_is_encrypted">فایل پشتیبان رمزگذاری شده است. برای رمزگشایی، باید عبارت عبور آن را مشخص کنید.</string>
     <string name="backup_wrong_password">به نظر می‌رسد فایل پشتیبان با عبارت عبور دیگری رمزگذاری شده است.</string>
+    <string name="backup_error_passphrase_decryption">رمزگشایی عبارت عبور ذخیره‌شده برای پشتیبان‌گیری ممکن نیست. لطفاً عبارت عبور خود را در تنظیمات بازنشانی کنید.</string>
     <string name="passphrase_for_synchronization">اگر می‌خواهید داده‌های همگام‌سازی در این سرویس رمزگذاری شوند، عبارت عبور وارد کنید.</string>
     <string name="sync_backend_is_encrypted">سرویس از راه دور رمزگذاری شده است. باید عبارت عبور وارد کنید.</string>
     <string name="sync_backend_wrong_passphrase">به نظر می‌رسد سرویس از راه دور با عبارت عبور دیگری رمزگذاری شده است.</string>
@@ -761,7 +762,17 @@
     <string name="warning_auto_backup_deactivated">پشتیبان گیری خودکار غیرفعال شده است. پس از حل مشکل (به عنوان مثال انتخاب پوشه دیگری برای پشتیبان گیری) می توانید آن را دوباره از تنظیمات روشن کنید.</string>
     <string name="pref_backup_cloud_summary">علاوه بر فضای ذخیره سازی محلی روی دستگاه، فایل پشتیبان را می توان در یک سرور کپی کرد.</string>
     <string name="auto_backup_cloud_success">فایل پشتیبان %1$s با موفقیت در سرور %2$s ذخیره شد.</string>
+    <string name="onboarding_step_1_title">اول از همه</string>
+    <string name="onboarding_step_2_title">امن نگه دارید</string>
+    <string name="onboarding_step_3_title">کیف پول خود را تنظیم کنید</string>
+    <string name="onboarding_account_setup_intro">حساب اولیه خود را در زیر ایجاد کنید. در هر زمان می‌توانید حساب‌های بیشتری اضافه کنید.</string>
     <string name="onboarding_restore_from_local">فایل پشتیبان محلی را بازیابی کنید</string>
+    <string name="onboarding_welcome_title">به %s خوش آمدید</string>
+    <string name="onboarding_welcome_subtitle">مدیریت مالی شخصی ۱۰۰٪ خصوصی و محلی‌محور</string>
+    <string name="onboarding_privacy_bullet_no_account">نیازی به ثبت حساب کاربری یا ایمیل نیست</string>
+    <string name="onboarding_privacy_bullet_local_only">داده‌های مالی شما منحصراً در دستگاه شما باقی می‌مانند</string>
+    <string name="onboarding_privacy_bullet_byoc">همگام‌سازی اختیاری با فضای ابری خودتان (WebDAV، Nextcloud، Drive، Dropbox)</string>
+    <string name="onboarding_restore_dialog_title">بازیابی داده‌های موجود</string>
     <string name="synchronization_end_success">%1$d تغییر در سرور در پایگاه داده محلی نوشته شد. %2$d تغییرات محلی در سرور نوشته شد.</string>
     <string name="button_validate">صحت سنجی</string>
     <string name="feature_deprecated">منسوخ شده</string>

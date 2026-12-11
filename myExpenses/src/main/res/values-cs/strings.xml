@@ -536,8 +536,18 @@
     <string name="pref_webdav_timeout_title">Časová lhůta WebDAV (vteřin)</string>
     <string name="sync_state_restored">Stav synchronizace účtů (%d) byl obnoven.</string>
     <string name="sync_state_could_not_be_restored">U %d účtů se nepovedlo obnovit status synchronizace.</string>
+    <string name="onboarding_step_1_title">Nejprve to nejdůležitější</string>
+    <string name="onboarding_step_2_title">Udržujte data v bezpečí</string>
+    <string name="onboarding_step_3_title">Nastavte si peněženku</string>
+    <string name="onboarding_account_setup_intro">Níže vytvořte svůj první účet. Další účty můžete přidat kdykoli.</string>
     <string name="onboarding_restore_from_cloud">Obnovit z cloudové synchronizace</string>
     <string name="onboarding_restore_from_local">Obnovit místní zálohovací soubor</string>
+    <string name="onboarding_welcome_title">Vítejte v %s</string>
+    <string name="onboarding_welcome_subtitle">100% soukromé osobní finance uložené lokálně</string>
+    <string name="onboarding_privacy_bullet_no_account">Nevyžaduje se žádná registrace účtu ani e-mailu</string>
+    <string name="onboarding_privacy_bullet_local_only">Vaše finanční údaje zůstávají výhradně ve vašem zařízení</string>
+    <string name="onboarding_privacy_bullet_byoc">Volitelná synchronizace s vlastním cloudovým úložištěm (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_restore_dialog_title">Obnovit existující data</string>
     <string name="contributed_by">Přispěno %s</string>
     <string name="pref_sync_notification_summary">Upozornit na průběh synchronizace</string>
     <string name="pref_debug_logging_summary">Zápis informací ladění do systémového protokolu</string>
@@ -650,6 +660,7 @@
     <string name="pref_security_export_passphrase_summary">Zálohy budou šifrovány touto přístupovou frází</string>
     <string name="backup_is_encrypted">Soubor zálohy je šifrovaný. Chcete-li ho dešifrovat, je nutné zadat jeho přístupovou frázi.</string>
     <string name="backup_wrong_password">Soubor zálohy je pravděpodobně šifrovaný pomocí jiné přístupové fráze.</string>
+    <string name="backup_error_passphrase_decryption">Uloženou přístupovou frázi zálohy nelze dešifrovat. Obnovte prosím svou přístupovou frázi v Nastavení.</string>
     <string name="passphrase_for_synchronization">Pokud chcete šifrovat data synchronizace v tomto backendu, zadejte přístupovou frázi.</string>
     <string name="sync_backend_is_encrypted">Vzdálený backend je zašifrovaný. Je nutné zadat přístupovou frázi.</string>
     <string name="sync_backend_wrong_passphrase">Vzdálený backend je zřejmě šifrován jinou přístupovou frází.</string>

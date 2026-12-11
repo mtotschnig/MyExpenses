@@ -533,8 +533,18 @@
     <string name="pref_webdav_timeout_title">WebDAV টাইমআউট (সেকেন্ডে)</string>
     <string name="sync_state_restored" tools:ignore="PluralsCandidate">%d অ্যাকাউন্টের জন্য সিঙ্ক স্টেট পুনরুদ্ধার করা হয়েছে।</string>
     <string name="sync_state_could_not_be_restored" tools:ignore="PluralsCandidate">%d অ্যাকাউন্টের জন্য সিঙ্ক স্টেট পুনরুদ্ধার করা যায়নি।</string>
+    <string name="onboarding_step_1_title">প্রথম কাজটি আগে</string>
+    <string name="onboarding_step_2_title">নিরাপদ রাখুন</string>
+    <string name="onboarding_step_3_title">আপনার ওয়ালেট সেট আপ করুন</string>
+    <string name="onboarding_account_setup_intro">নিচে আপনার প্রাথমিক অ্যাকাউন্ট তৈরি করুন। যেকোনো সময় অতিরিক্ত অ্যাকাউন্ট যোগ করা যাবে।</string>
     <string name="onboarding_restore_from_cloud">ক্লাউড সিঙ্ক্রোনাইজেশন থেকে পুনরুদ্ধার করুন</string>
     <string name="onboarding_restore_from_local">লোকাল ব্যাকআপ ফাইল পুনরুদ্ধার করুন</string>
+    <string name="onboarding_welcome_title">%s-এ স্বাগতম</string>
+    <string name="onboarding_welcome_subtitle">100% ব্যক্তিগত এবং লোকাল-ফার্স্ট ব্যক্তিগত অর্থব্যবস্থাপনা</string>
+    <string name="onboarding_privacy_bullet_no_account">কোনো অ্যাকাউন্ট বা ইমেল নিবন্ধনের প্রয়োজন নেই</string>
+    <string name="onboarding_privacy_bullet_local_only">আপনার আর্থিক ডেটা শুধুমাত্র আপনার ডিভাইসেই থাকে</string>
+    <string name="onboarding_privacy_bullet_byoc">আপনার নিজস্ব ক্লাউড স্টোরেজের সাথে ঐচ্ছিক সিঙ্ক (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_restore_dialog_title">বিদ্যমান ডেটা পুনরুদ্ধার করুন</string>
     <string name="contributed_by">অবদান রেখেছেন %s</string>
     <string name="pref_sync_notification_summary">সিঙ্ক্রোনাইজেশন অগ্রগতি সম্পর্কে অবহিত করুন</string>
     <string name="pref_debug_logging_summary">ডিবাগিং তথ্য সিস্টেম লগে লিখুন</string>
@@ -651,6 +661,7 @@
     <string name="pref_security_export_passphrase_summary">ব্যাকআপগুলি এই পাসফ্রেজ দিয়ে এনক্রিপ্ট করা হবে</string>
     <string name="backup_is_encrypted">ব্যাকআপ ফাইল এনক্রিপ্ট করা আছে। এটি ডিক্রিপ্ট করতে, আপনাকে এর পাসফ্রেজ উল্লেখ করতে হবে।</string>
     <string name="backup_wrong_password">ব্যাকআপ ফাইল একটি ভিন্ন পাসফ্রেজ দিয়ে এনক্রিপ্ট করা হয়েছে বলে মনে হচ্ছে।</string>
+    <string name="backup_error_passphrase_decryption">সংরক্ষিত ব্যাকআপ পাসফ্রেজটি ডিক্রিপ্ট করা যাচ্ছে না। অনুগ্রহ করে সেটিংসে আপনার পাসফ্রেজ রিসেট করুন।</string>
     <string name="passphrase_for_synchronization">যদি আপনি চান যে এই ব্যাকএন্ডে সিঙ্ক্রোনাইজেশন ডাটা এনক্রিপ্ট করা হোক, তাহলে একটি পাসফ্রেজ লিখুন।</string>
     <string name="sync_backend_is_encrypted">রিমোট ব্যাকএন্ড এনক্রিপ্ট করা আছে। আপনাকে একটি পাসফ্রেজ উল্লেখ করতে হবে।</string>
     <string name="sync_backend_wrong_passphrase">রিমোট ব্যাকএন্ড একটি ভিন্ন পাসফ্রেজ দিয়ে এনক্রিপ্ট করা হয়েছে বলে মনে হচ্ছে।</string>

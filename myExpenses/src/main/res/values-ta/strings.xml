@@ -518,8 +518,18 @@
     <string name="pref_webdav_timeout_title">WebDAV காலாவதி நேரம் (நொடிகளில்)</string>
     <string name="sync_state_restored">%d கணக்குகளுக்கான ஒத்திசைவு நிலை மீட்டமைக்கப்பட்டது.</string>
     <string name="sync_state_could_not_be_restored">%d கணக்குகளுக்குக்கான ஒத்திசைவு நிலையை மீட்டமைக்க முடியவில்லை.</string>
+    <string name="onboarding_step_1_title">முதலில் முக்கியமானவை</string>
+    <string name="onboarding_step_2_title">பாதுகாப்பாக வைத்திருங்கள்</string>
+    <string name="onboarding_step_3_title">உங்கள் பணப்பையை அமைக்கவும்</string>
+    <string name="onboarding_account_setup_intro">கீழே உங்கள் தொடக்கக் கணக்கை உருவாக்கவும். கூடுதல் கணக்குகளை எந்த நேரத்திலும் சேர்க்கலாம்.</string>
     <string name="onboarding_restore_from_cloud">மேகக்கணினி ஒத்திசைவிலிருந்து மீட்டமை</string>
     <string name="onboarding_restore_from_local">உள் காப்புப்பிரதி கோப்பை மீட்டமை</string>
+    <string name="onboarding_welcome_title">%s-க்கு வரவேற்கிறோம்</string>
+    <string name="onboarding_welcome_subtitle">100% தனிப்பட்ட &amp; உள்ளூரில் முதன்மையாகச் சேமிக்கப்படும் தனிநபர் நிதி</string>
+    <string name="onboarding_privacy_bullet_no_account">கணக்கு அல்லது மின்னஞ்சல் பதிவு தேவையில்லை</string>
+    <string name="onboarding_privacy_bullet_local_only">உங்கள் நிதித் தரவு உங்கள் சாதனத்தில் மட்டுமே இருக்கும்</string>
+    <string name="onboarding_privacy_bullet_byoc">உங்கள் சொந்த மேகக்கணினி சேமிப்பகத்துடன் விருப்ப ஒத்திசைவு (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_restore_dialog_title">இருக்கும் தரவை மீட்டமை</string>
     <string name="contributed_by">%s-ஆல் பங்களிக்கப்பட்டது</string>
     <string name="pref_sync_notification_summary">ஒத்திசைவின் முன்னேற்றம் பற்றி தெரிவிக்கவும்</string>
     <string name="pref_debug_logging_summary">கணினி குறிப்பில் பிழைத்திருத்த உதவும் தகவல்களை எழுதவும்</string>
@@ -630,6 +640,7 @@
     <string name="pref_security_export_passphrase_summary">இந்த கடவுச்சொற்றொடரை கொண்டு காப்புப்பிரதிகள் மறையாக்கம் செய்யப்படும்</string>
     <string name="backup_is_encrypted">காப்புப்பிரதி கோப்பு மறையாக்கப்பட்டுள்ளது. அதை மறையீடு நீக்க, நீங்கள் அதன் கடவுச்சொற்றொடரை குறிப்பிட வேண்டும்.</string>
     <string name="backup_wrong_password">காப்புப்பிரதி கோப்பு வேறு கடவுச்சொல்லைக் கொண்டு மறையாக்கப்பட்டுள்ளது போல தெரிகிறது.</string>
+    <string name="backup_error_passphrase_decryption">சேமிக்கப்பட்ட காப்புப்பிரதி கடவுச்சொற்றொடரை மறையீடு நீக்க முடியவில்லை. அமைப்புகளில் உங்கள் கடவுச்சொற்றொடரை மீட்டமைக்கவும்.</string>
     <string name="passphrase_for_synchronization">இந்த பின்தளத்தில் உள்ள ஒத்திசைவுத் தரவை மறையாக்க வேண்டுமெனில் கடவுச்சொற்றொடரை உள்ளிடவும்.</string>
     <string name="sync_backend_is_encrypted">தொலை பின்தளம் மறையாக்கம் செய்யப்பட்டது. நீங்கள் கடவுச்சொற்றொடரை குறிப்பிட வேண்டும்.</string>
     <string name="sync_backend_wrong_passphrase">தொலை பின்தளம் வேறு கடவுச்சொற்றொடரைக் கொண்டு மறையாக்கப்பட்டுள்ளது போல தெரிகிறது.</string>

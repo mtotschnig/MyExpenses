@@ -526,8 +526,18 @@
     <string name="pref_webdav_timeout_title">פסק זמן של WebDAV (בשניות)</string>
     <string name="sync_state_restored">מצב הסינכרון שוחזר עבור %d חשבונות.</string>
     <string name="sync_state_could_not_be_restored">לא ניתן לשחזר את מצב הסנכרון עבור %d חשבונות.</string>
+    <string name="onboarding_step_1_title">קודם כול הדברים החשובים</string>
+    <string name="onboarding_step_2_title">שמור על המידע מאובטח</string>
+    <string name="onboarding_step_3_title">הגדר את הארנק שלך</string>
+    <string name="onboarding_account_setup_intro">צור את החשבון הראשוני שלך למטה. ניתן להוסיף חשבונות נוספים בכל עת.</string>
     <string name="onboarding_restore_from_cloud">שחזר מסנכרון ענן</string>
     <string name="onboarding_restore_from_local">שחזור קובץ גיבוי מקומי</string>
+    <string name="onboarding_welcome_title">ברוך הבא אל %s</string>
+    <string name="onboarding_welcome_subtitle">ניהול כספים אישי 100% פרטי ומקומי תחילה</string>
+    <string name="onboarding_privacy_bullet_no_account">אין צורך ברישום חשבון או כתובת דוא״ל</string>
+    <string name="onboarding_privacy_bullet_local_only">הנתונים הכספיים שלך נשארים אך ורק במכשיר שלך</string>
+    <string name="onboarding_privacy_bullet_byoc">סנכרון אופציונלי עם אחסון הענן שלך (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_restore_dialog_title">שחזור נתונים קיימים</string>
     <string name="contributed_by">נתרם על ידי %s</string>
     <string name="pref_sync_notification_summary">הודע על התקדמות הסנכרון</string>
     <string name="pref_debug_logging_summary">כתוב מידע לצורך פתרון באגים ביומן המערכת</string>
@@ -641,6 +651,7 @@
     <string name="pref_security_export_passphrase_summary">גיבויים יוצפנו בסיסמה זו</string>
     <string name="backup_is_encrypted">קובץ הגיבוי מוצפן. כדי לפענח את זה, אתה צריך לציין את  הסיסמה שלו.</string>
     <string name="backup_wrong_password">קובץ הגיבוי נראה מוצפן בסיסמה שונה.</string>
+    <string name="backup_error_passphrase_decryption">לא ניתן לפענח את ביטוי הסיסמה השמור לגיבוי. אנא אפס את ביטוי הסיסמה שלך בהגדרות.</string>
     <string name="passphrase_for_synchronization">הזן ביטוי סיסמה, אם ברצונך להצפין נתוני סנכרון ב- backend זה.</string>
     <string name="sync_backend_is_encrypted">Backend מרחוק מוצפן. עליך לציין ביטוי סיסמה.</string>
     <string name="sync_backend_wrong_passphrase">Backend מרחוק נראה מוצפן עם ביטוי סיסמה שונה.</string>

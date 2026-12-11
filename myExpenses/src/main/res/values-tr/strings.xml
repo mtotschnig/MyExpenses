@@ -516,8 +516,18 @@
     <string name="pref_webdav_timeout_title">WebDAV Zaman Aşımı (saniye olarak)</string>
     <string name="sync_state_restored">%d hesap için eşzamanlama durumu geri yüklendi.</string>
     <string name="sync_state_could_not_be_restored">%d hesap için eşzamanlama durumu geri yüklenemedi.</string>
+    <string name="onboarding_step_1_title">Önce en önemlileri</string>
+    <string name="onboarding_step_2_title">Güvende tutun</string>
+    <string name="onboarding_step_3_title">Cüzdanınızı oluşturun</string>
+    <string name="onboarding_account_setup_intro">İlk hesabınızı aşağıda oluşturun. İstediğiniz zaman ek hesaplar ekleyebilirsiniz.</string>
     <string name="onboarding_restore_from_cloud">Bulut eşzamanlamasından geri yükle</string>
     <string name="onboarding_restore_from_local">Yerel yedekleme dosyasını geri getir</string>
+    <string name="onboarding_welcome_title">%s uygulamasına hoş geldiniz</string>
+    <string name="onboarding_welcome_subtitle">%100 Gizli ve Yerel Öncelikli Kişisel Finans</string>
+    <string name="onboarding_privacy_bullet_no_account">Hesap veya e-posta kaydı gerekmez</string>
+    <string name="onboarding_privacy_bullet_local_only">Finansal verileriniz yalnızca cihazınızda kalır</string>
+    <string name="onboarding_privacy_bullet_byoc">Kendi bulut depolama alanınızla isteğe bağlı eşzamanlama (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_restore_dialog_title">Mevcut Verileri Geri Yükle</string>
     <string name="contributed_by">Katkıda bulunan: %s</string>
     <string name="pref_sync_notification_summary">Eşzamanlama ilerlemesi hakkında bildirim göster</string>
     <string name="pref_debug_logging_summary">Hata ayıklama verilerini sistem günlüğüne yaz</string>
@@ -628,6 +638,7 @@
     <string name="pref_security_export_passphrase_summary">Yedeklemeler bu parola ile şifrelenecektir</string>
     <string name="backup_is_encrypted">Yedekleme dosyası şifrelenmiştir. Şifrelemeyi çözmek için parolayı girmeniz gerekir.</string>
     <string name="backup_wrong_password">Yedekleme dosyası başka bir parola ile şifrelenmiş görünmektedir.</string>
+    <string name="backup_error_passphrase_decryption">Kaydedilen yedekleme parolasının şifresi çözülemiyor. Lütfen parolanızı Ayarlar\'dan sıfırlayın.</string>
     <string name="passphrase_for_synchronization">Eğer bu arka uçtaki eşzamanlama verilerinin şifrelenmesini istiyorsanız bir parola girin.</string>
     <string name="sync_backend_is_encrypted">Uzaktaki arka uç şifrelenmiştir. Bir parola girmeniz gerekmektedir.</string>
     <string name="sync_backend_wrong_passphrase">Uzaktaki arka uç başka bir parola ile şifrelenmiş görünmektedir.</string>

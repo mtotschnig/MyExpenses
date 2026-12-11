@@ -474,8 +474,18 @@
     <string name="pref_webdav_timeout_title">WebDAV 타임아웃 (초)</string>
     <string name="sync_state_restored">%d개 계좌의 동기화 상태가 복원되었습니다.</string>
     <string name="sync_state_could_not_be_restored">%d개 계좌의 동기화 상태를 복원할 수 없습니다.</string>
+    <string name="onboarding_step_1_title">가장 중요한 것부터</string>
+    <string name="onboarding_step_2_title">안전하게 보호하기</string>
+    <string name="onboarding_step_3_title">지갑 설정하기</string>
+    <string name="onboarding_account_setup_intro">아래에서 첫 계좌를 생성하세요. 추가 계좌는 언제든지 추가할 수 있습니다.</string>
     <string name="onboarding_restore_from_cloud">클라우드 동기화에서 복원</string>
     <string name="onboarding_restore_from_local">로컬 백업 파일 복원</string>
+    <string name="onboarding_welcome_title">%s에 오신 것을 환영합니다</string>
+    <string name="onboarding_welcome_subtitle">100% 비공개 및 로컬 우선 개인 재무 관리</string>
+    <string name="onboarding_privacy_bullet_no_account">계정이나 이메일 등록이 필요하지 않습니다</string>
+    <string name="onboarding_privacy_bullet_local_only">재무 데이터는 오직 사용자 기기에만 저장됩니다</string>
+    <string name="onboarding_privacy_bullet_byoc">자신의 클라우드 저장소와 선택적 동기화 (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_restore_dialog_title">기존 데이터 복원</string>
     <string name="contributed_by">기여자: %s</string>
     <string name="pref_sync_notification_summary">동기화 진행 상황에 대해 알림</string>
     <string name="pref_debug_logging_summary">디버깅 정보를 시스템 로그에 기록</string>
@@ -577,6 +587,7 @@
     <string name="pref_security_export_passphrase_summary">백업은 이 암호 문구로 암호화됩니다</string>
     <string name="backup_is_encrypted">백업 파일이 암호화되었습니다. 암호를 해독하려면 암호 문구를 지정해야 합니다.</string>
     <string name="backup_wrong_password">백업 파일이 다른 암호 문구로 암호화된 것 같습니다.</string>
+    <string name="backup_error_passphrase_decryption">저장된 백업 암호 문구를 해독할 수 없습니다. 설정에서 암호 문구를 재설정해 주세요.</string>
     <string name="passphrase_for_synchronization">이 백엔드의 동기화 데이터를 암호화하려면 암호 문구를 입력하세요.</string>
     <string name="sync_backend_is_encrypted">원격 백엔드가 암호화되어 있습니다. 암호 문구를 지정해야 합니다.</string>
     <string name="sync_backend_wrong_passphrase">원격 백엔드가 다른 암호 문구로 암호화된 것 같습니다.</string>

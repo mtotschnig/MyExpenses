@@ -406,8 +406,18 @@
     <string name="pref_backup_cloud_summary">Naast lokale opslag op het apparaat kan het back-upbestand worden gekopieerd naar een externe backend.</string>
     <string name="sync_io_error_cannot_connect">Kan geen verbinding maken met synchronisatie-backend.</string>
     <string name="pref_webdav_timeout_title">WebDAV-time-out (in seconden)</string>
+    <string name="onboarding_step_1_title">Het belangrijkste eerst</string>
+    <string name="onboarding_step_2_title">Houd het veilig</string>
+    <string name="onboarding_step_3_title">Stel je portemonnee in</string>
+    <string name="onboarding_account_setup_intro">Maak hieronder je eerste rekening aan. Extra rekeningen kunnen op elk moment worden toegevoegd.</string>
     <string name="onboarding_restore_from_cloud">Herstel vanuit cloudsynchronisatie</string>
     <string name="onboarding_restore_from_local">Herstel lokaal back-upbestand</string>
+    <string name="onboarding_welcome_title">Welkom bij %s</string>
+    <string name="onboarding_welcome_subtitle">100% privé &amp; lokaal gerichte persoonlijke financiën</string>
+    <string name="onboarding_privacy_bullet_no_account">Geen account of e-mailregistratie vereist</string>
+    <string name="onboarding_privacy_bullet_local_only">Je financiële gegevens blijven uitsluitend op je apparaat</string>
+    <string name="onboarding_privacy_bullet_byoc">Optionele synchronisatie met je eigen cloudopslag (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_restore_dialog_title">Bestaande gegevens herstellen</string>
     <string name="plan_custom_recurrence_info">Sla eerst het sjabloon op. Het plan wordt vervolgens geopend in de kalender-app, waar je een aangepast herhalingspatroon kunt instellen.</string>
     <string name="progress_validating_licence">Licentie valideren</string>
     <string name="button_validate">Valideren</string>
@@ -440,6 +450,7 @@
     <string name="currency_still_used">Valuta is in gebruik, kan niet worden verwijderd.</string>
     <string name="pref_security_export_passphrase_summary">Back-ups worden versleuteld met deze wachtwoordzin</string>
     <string name="backup_wrong_password">Het back-upbestand lijkt versleuteld met een andere wachtwoordzin.</string>
+    <string name="backup_error_passphrase_decryption">De opgeslagen wachtwoordzin voor back-ups kan niet worden ontsleuteld. Stel je wachtwoordzin opnieuw in bij Instellingen.</string>
     <string name="sync_backend_is_encrypted">Externe backend is versleuteld. Je moet een wachtwoordzin opgeven.</string>
     <string name="sync_backend_wrong_passphrase">Externe backend lijkt versleuteld met een andere wachtwoordzin.</string>
     <string name="warning_backup_protected">Het archief wordt beschermd door je wachtwoordzin.</string>

@@ -18,6 +18,7 @@
     <string name="sync_backend_is_encrypted">రిమోట్ బ్యాకెండ్ గుప్తీకరించబడింది. మీరు పాస్‌ఫ్రేజ్‌ని పేర్కొనాలి.</string>
     <string name="passphrase_for_synchronization">ఈ బ్యాకెండ్‌లోని సమకాలీకరణ డేటాను గుప్తీకరించాలనుకుంటే పాస్‌ఫ్రేజ్‌ని నమోదు చేయండి.</string>
     <string name="backup_wrong_password">బ్యాకప్ ఫైల్ వేరే పాస్‌ఫ్రేజ్‌తో గుప్తీకరించబడింది.</string>
+    <string name="backup_error_passphrase_decryption">సేవ్ చేసిన బ్యాకప్ పాస్‌ఫ్రేజ్‌ను డీక్రిప్ట్ చేయడం సాధ్యం కాలేదు. దయచేసి సెట్టింగ్‌లలో మీ పాస్‌ఫ్రేజ్‌ను రీసెట్ చేయండి.</string>
     <string name="backup_is_encrypted">బ్యాకప్ ఫైల్ గుప్తీకరించబడింది. దీన్ని డీక్రిప్ట్ చేయడానికి, మీరు దాని పాస్‌ఫ్రేజ్‌ని పేర్కొనాలి.</string>
     <string name="pref_security_export_passphrase_summary">ఈ పాస్‌ఫ్రేజ్‌తో బ్యాకప్‌లు గుప్తీకరించబడతాయి</string>
     <string name="pref_security_export_passphrase_title">బ్యాకప్‌ల కోసం పాస్‌ఫ్రేజ్</string>
@@ -103,8 +104,18 @@
     <string name="pref_debug_logging_summary">సిస్టమ్ లాగ్‌లో డీబగ్గింగ్ సమాచారాన్ని వ్రాయండి</string>
     <string name="pref_sync_notification_summary">సమకాలీకరణ పురోగతి గురించి తెలియజేయండి</string>
     <string name="contributed_by">%s తోడ్పడింది</string>
+    <string name="onboarding_step_1_title">ముందుగా ముఖ్యమైనవి</string>
+    <string name="onboarding_step_2_title">సురక్షితంగా ఉంచండి</string>
+    <string name="onboarding_step_3_title">మీ వాలెట్‌ను సెటప్ చేయండి</string>
+    <string name="onboarding_account_setup_intro">క్రింద మీ ప్రారంభ ఖాతాను సృష్టించండి. అదనపు ఖాతాలను ఎప్పుడైనా జోడించవచ్చు.</string>
     <string name="onboarding_restore_from_local">స్థానిక బ్యాకప్ ఫైల్‌ను పునరుద్ధరించండి</string>
     <string name="onboarding_restore_from_cloud">క్లౌడ్ సమకాలీకరణ నుండి పునరుద్ధరించండి</string>
+    <string name="onboarding_welcome_title">%sకి స్వాగతం</string>
+    <string name="onboarding_welcome_subtitle">100% ప్రైవేట్ &amp; లోకల్-ఫస్ట్ వ్యక్తిగత ఆర్థిక నిర్వహణ</string>
+    <string name="onboarding_privacy_bullet_no_account">ఖాతా లేదా ఇమెయిల్ నమోదు అవసరం లేదు</string>
+    <string name="onboarding_privacy_bullet_local_only">మీ ఆర్థిక డేటా మీ పరికరంలో మాత్రమే ఉంటుంది</string>
+    <string name="onboarding_privacy_bullet_byoc">మీ స్వంత క్లౌడ్ నిల్వతో ఐచ్ఛిక సమకాలీకరణ (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_restore_dialog_title">ఇప్పటికే ఉన్న డేటాను పునరుద్ధరించండి</string>
     <string name="sync_state_could_not_be_restored">%d ఖాతాల కోసం సమకాలీకరణ స్థితిని పునరుద్ధరించడం సాధ్యం కాలేదు.</string>
     <string name="sync_state_restored">%d ఖాతాల కోసం సమకాలీకరణ స్థితి పునరుద్ధరించబడింది.</string>
     <string name="pref_webdav_timeout_title">వెబ్‌డావ్ సమయం ముగిసింది (సెకన్లలో)</string>

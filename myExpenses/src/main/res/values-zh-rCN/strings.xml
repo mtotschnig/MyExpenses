@@ -477,8 +477,18 @@
     <string name="pref_webdav_timeout_title">WebDAV 超时（以秒为单位）</string>
     <string name="sync_state_restored">已为%d账户恢复了同步状态。</string>
     <string name="sync_state_could_not_be_restored">无法为%d账户恢复同步状态。</string>
+    <string name="onboarding_step_1_title">首要事项</string>
+    <string name="onboarding_step_2_title">保障安全</string>
+    <string name="onboarding_step_3_title">设置您的钱包</string>
+    <string name="onboarding_account_setup_intro">请在下方创建您的初始账户。您可以随时添加更多账户。</string>
     <string name="onboarding_restore_from_cloud">从云同步还原</string>
     <string name="onboarding_restore_from_local">恢复本地备份文件</string>
+    <string name="onboarding_welcome_title">欢迎使用 %s</string>
+    <string name="onboarding_welcome_subtitle">100% 私密且本地优先的个人财务管理</string>
+    <string name="onboarding_privacy_bullet_no_account">无需注册账号或电子邮件</string>
+    <string name="onboarding_privacy_bullet_local_only">您的财务数据仅保存在您的设备上</string>
+    <string name="onboarding_privacy_bullet_byoc">可选与您自己的云存储同步 (WebDAV、Nextcloud、Drive、Dropbox)</string>
+    <string name="onboarding_restore_dialog_title">还原现有数据</string>
     <string name="contributed_by">由%s贡献</string>
     <string name="pref_sync_notification_summary">通知同步进度</string>
     <string name="pref_debug_logging_summary">将调试信息写入系统日志</string>
@@ -580,6 +590,7 @@
     <string name="pref_security_export_passphrase_summary">备份将使用此密码短语(Passphrase)进行加密</string>
     <string name="backup_is_encrypted">备份文件已加密。为了解密它，您需要输入它的密码短语(Passphrase)。</string>
     <string name="backup_wrong_password">备份文件似乎使用了不同的加密密码短语(Passphrase)。</string>
+    <string name="backup_error_passphrase_decryption">无法解密已保存的备份密码短语。请在设置中重置您的密码短语。</string>
     <string name="passphrase_for_synchronization">如果要对该后端上的同步数据进行加密，请输入密码短语(Passphrase)。</string>
     <string name="sync_backend_is_encrypted">远程后端已加密。您需要输入一个密码短语(Passphrase)。</string>
     <string name="sync_backend_wrong_passphrase">远程后端似乎使用不同的加密密码短语(Passphrase)。</string>

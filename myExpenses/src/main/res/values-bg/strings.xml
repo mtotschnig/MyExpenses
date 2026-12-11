@@ -516,8 +516,18 @@
     <string name="pref_webdav_timeout_title">WebDAV таймаут (в секунди)</string>
     <string name="sync_state_restored">Възстановена е синхронизацията на %d сметки.</string>
     <string name="sync_state_could_not_be_restored">Не може да се възстанови синхронизацията на %d сметки.</string>
+    <string name="onboarding_step_1_title">Най-важното първо</string>
+    <string name="onboarding_step_2_title">Защитете данните си</string>
+    <string name="onboarding_step_3_title">Настройте портфейла си</string>
+    <string name="onboarding_account_setup_intro">Създайте първоначалната си сметка по-долу. По всяко време можете да добавите допълнителни сметки.</string>
     <string name="onboarding_restore_from_cloud">Възстановяване от облачната синхронизация</string>
     <string name="onboarding_restore_from_local">Възстановяване от локален архивен файл</string>
+    <string name="onboarding_welcome_title">Добре дошли в %s</string>
+    <string name="onboarding_welcome_subtitle">100% поверителни и локално съхранени лични финанси</string>
+    <string name="onboarding_privacy_bullet_no_account">Не се изисква регистрация на профил или имейл</string>
+    <string name="onboarding_privacy_bullet_local_only">Вашите финансови данни остават изключително на вашето устройство</string>
+    <string name="onboarding_privacy_bullet_byoc">Синхронизация по избор със собствено облачно хранилище (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_restore_dialog_title">Възстановяване на съществуващи данни</string>
     <string name="contributed_by">Принос чрез %s</string>
     <string name="pref_sync_notification_summary">Уведомяване за хода на синхронизацията</string>
     <string name="pref_debug_logging_summary">Запис на информация за отстраняване на грешки в системния дневник</string>
@@ -628,6 +638,7 @@
     <string name="pref_security_export_passphrase_summary">Архивните файлове ще бъдат шифровани с тази парола</string>
     <string name="backup_is_encrypted">Архивният файл е шифрован. За да се дешифрира, трябва да зададете неговата парола.</string>
     <string name="backup_wrong_password">Архивният файл е шифрован с различна парола.</string>
+    <string name="backup_error_passphrase_decryption">Запазената парола за архивиране не може да бъде дешифрирана. Моля, нулирайте паролата си в Настройки.</string>
     <string name="passphrase_for_synchronization">Въведете парола, ако искате данните за синхронизация в това отдалечено хранилище да бъдат шифровани.</string>
     <string name="sync_backend_is_encrypted">Отдалеченото хранилище е шифровано. Трябва да зададете парола.</string>
     <string name="sync_backend_wrong_passphrase">Отдалеченото хранилище е шифровано с различна парола.</string>

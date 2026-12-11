@@ -509,8 +509,18 @@
     <string name="synchronization_end_success_none">Sinkronizatzeko aldaketarik ez.</string>
     <string name="sync_state_restored">%d konturen sinkronizazio egoera leheneratu da.</string>
     <string name="sync_state_could_not_be_restored">%d konturen sinkronizazio egoera ezin izan da leheneratu.</string>
+    <string name="onboarding_step_1_title">Lehenengo gauzak lehenengo</string>
+    <string name="onboarding_step_2_title">Mantendu seguru</string>
+    <string name="onboarding_step_3_title">Konfiguratu zure diru-zorroa</string>
+    <string name="onboarding_account_setup_intro">Sortu zure hasierako kontua behean. Edozein unetan gehi ditzakezu kontu gehiago.</string>
     <string name="onboarding_restore_from_cloud">Leheneratu hodeiko sinkronizaziotik</string>
     <string name="onboarding_restore_from_local">Leheneratu babeskopia fitxategi lokala</string>
+    <string name="onboarding_welcome_title">Ongi etorri %s aplikaziora</string>
+    <string name="onboarding_welcome_subtitle">100% pribatuak eta lokalean gordetako finantza pertsonalak</string>
+    <string name="onboarding_privacy_bullet_no_account">Ez da konturik edo posta elektroniko bidezko erregistrorik behar</string>
+    <string name="onboarding_privacy_bullet_local_only">Zure finantza-datuak zure gailuan bakarrik gordetzen dira</string>
+    <string name="onboarding_privacy_bullet_byoc">Aukerako sinkronizazioa zure hodeiko biltegiratzearekin (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_restore_dialog_title">Leheneratu lehendik dauden datuak</string>
     <string name="contributed_by">%s-(r)en laguntzaz</string>
     <string name="pref_sync_notification_summary">Jakinarazi sinkronizazioaren aurreratzeari buruz</string>
     <string name="pref_debug_logging_summary">Idatzi arazketa informazioa sistemaren egunkarian</string>
@@ -600,4 +610,5 @@
     <string name="search_fts_help_column">Gehitu aurrizkia bilaketa zutabe jakin batera mugatzeko (adib. payee:eroski, category:janaria, tag:lana). Erabilgarri: \'comment\' (oharrak), \'payee\' (kontrapartidea), \'category\' (kategoria), \'tag\' (etiketak), \'ref\' (erreferentzia zenbakia)</string>
     <string name="search_fts_error_malformed">Bilaketa-operadore osatugabea edo parekatu gabeko komatxoak</string>
     <string name="inactive_accounts_tooltip_text">Inaktibo gisa markatutako kontuak kontuen zerrendatik ezkutatuta daude. %1$s &gt; %2$s atalean kudeatu edo berriro bistaratu ditzakezu.</string>
+    <string name="backup_error_passphrase_decryption">Ezin da gordetako babeskopiaren pasa-esaldia desenkriptatu. Mesedez, berrezarri zure pasa-esaldia Ezarpenak atalean.</string>
 </resources>

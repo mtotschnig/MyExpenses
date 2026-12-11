@@ -514,8 +514,18 @@
     <string name="pref_webdav_timeout_title">ವೆಬ್‌ಡ್ಯಾವ್ ಕಾಲಾವಧಿ (ಸೆಕೆಂಡುಗಳಲ್ಲಿ)</string>
     <string name="sync_state_restored">%d ಖಾತೆಗಳಿಗಾಗಿ ಸಿಂಕ್ ಸ್ಥಿತಿಯನ್ನು ಮರುಸ್ಥಾಪಿಸಲಾಗಿದೆ.</string>
     <string name="sync_state_could_not_be_restored">%d ಖಾತೆಗಳಿಗಾಗಿ ಸಿಂಕ್ ಸ್ಥಿತಿಯನ್ನು ಮರುಸ್ಥಾಪಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.</string>
+    <string name="onboarding_step_1_title">ಮೊದಲಿಗೆ ಪ್ರಮುಖ ವಿಷಯಗಳು</string>
+    <string name="onboarding_step_2_title">ಸುರಕ್ಷಿತವಾಗಿರಿಸಿ</string>
+    <string name="onboarding_step_3_title">ನಿಮ್ಮ ವಾಲೆಟ್ ಹೊಂದಿಸಿ</string>
+    <string name="onboarding_account_setup_intro">ಕೆಳಗೆ ನಿಮ್ಮ ಆರಂಭಿಕ ಖಾತೆಯನ್ನು ರಚಿಸಿ. ಹೆಚ್ಚುವರಿ ಖಾತೆಗಳನ್ನು ಯಾವಾಗ ಬೇಕಾದರೂ ಸೇರಿಸಬಹುದು.</string>
     <string name="onboarding_restore_from_cloud">ಮೋಡದ ಸಿಂಕ್ರೊನೈಸೇಶನ್‌ನಿಂದ ಮರುಸ್ಥಾಪಿಸಿ</string>
     <string name="onboarding_restore_from_local">ಸ್ಥಳೀಯ ಬ್ಯಾಕಪ್ ಫೈಲ್ ಅನ್ನು ಮರುಸ್ಥಾಪಿಸಿ</string>
+    <string name="onboarding_welcome_title">%s ಗೆ ಸ್ವಾಗತ</string>
+    <string name="onboarding_welcome_subtitle">100% ಖಾಸಗಿ ಮತ್ತು ಲೋಕಲ್-ಫಸ್ಟ್ ವೈಯಕ್ತಿಕ ಹಣಕಾಸು</string>
+    <string name="onboarding_privacy_bullet_no_account">ಯಾವುದೇ ಖಾತೆ ಅಥವಾ ಇಮೇಲ್ ನೋಂದಣಿ ಅಗತ್ಯವಿಲ್ಲ</string>
+    <string name="onboarding_privacy_bullet_local_only">ನಿಮ್ಮ ಹಣಕಾಸಿನ ಡೇಟಾ ನಿಮ್ಮ ಸಾಧನದಲ್ಲಿ ಮಾತ್ರ ಉಳಿಯುತ್ತದೆ</string>
+    <string name="onboarding_privacy_bullet_byoc">ನಿಮ್ಮ ಸ್ವಂತ ಕ್ಲೌಡ್ ಸ್ಟೋರೇಜ್‌ನೊಂದಿಗೆ ಐಚ್ಛಿಕ ಸಿಂಕ್ (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_restore_dialog_title">ಅಸ್ತಿತ್ವದಲ್ಲಿರುವ ಡೇಟಾವನ್ನು ಮರುಸ್ಥಾಪಿಸಿ</string>
     <string name="contributed_by">%s ಕೊಡುಗೆ ನೀಡಿದೆ</string>
     <string name="pref_sync_notification_summary">ಸಿಂಕ್ರೊನೈಸೇಶನ್ ಪ್ರಗತಿಯ ಬಗ್ಗೆ ತಿಳಿಸಿ</string>
     <string name="pref_debug_logging_summary">ಡೀಬಗ್ ಮಾಡುವ ಮಾಹಿತಿಯನ್ನು ಸಿಸ್ಟಮ್ ಲಾಗ್‌ಗೆ ಬರೆಯಿರಿ</string>
@@ -626,6 +636,7 @@
     <string name="pref_security_export_passphrase_summary">ಈ ಪಾಸ್‌ಫ್ರೇಸ್‌ನೊಂದಿಗೆ ಬ್ಯಾಕಪ್‌ಗಳನ್ನು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಲಾಗುತ್ತದೆ</string>
     <string name="backup_is_encrypted">ಬ್ಯಾಕಪ್ ಫೈಲ್ ಅನ್ನು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಲಾಗಿದೆ. ಅದನ್ನು ಡೀಕ್ರಿಪ್ಟ್ ಮಾಡಲು, ನೀವು ಅದರ ಪಾಸ್‌ಫ್ರೇಸ್ ಅನ್ನು ನಿರ್ದಿಷ್ಟಪಡಿಸಬೇಕು.</string>
     <string name="backup_wrong_password">ಬ್ಯಾಕಪ್ ಫೈಲ್ ಬೇರೆ ಪಾಸ್‌ಫ್ರೇಸ್‌ನೊಂದಿಗೆ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಲಾಗಿದೆ.</string>
+    <string name="backup_error_passphrase_decryption">ಉಳಿಸಿದ ಬ್ಯಾಕಪ್ ಪಾಸ್‌ಫ್ರೇಸ್ ಅನ್ನು ಡೀಕ್ರಿಪ್ಟ್ ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ. ದಯವಿಟ್ಟು ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ನಿಮ್ಮ ಪಾಸ್‌ಫ್ರೇಸ್ ಅನ್ನು ಮರುಹೊಂದಿಸಿ.</string>
     <string name="passphrase_for_synchronization">ಈ ಬ್ಯಾಕೆಂಡ್‌ನಲ್ಲಿ ಸಿಂಕ್ರೊನೈಸೇಶನ್ ಡೇಟಾವನ್ನು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಲು ನೀವು ಬಯಸಿದರೆ ಪಾಸ್‌ಫ್ರೇಸ್ ಅನ್ನು ನಮೂದಿಸಿ.</string>
     <string name="sync_backend_is_encrypted">ರಿಮೋಟ್ ಬ್ಯಾಕೆಂಡ್ ಅನ್ನು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಲಾಗಿದೆ. ನೀವು ಪಾಸ್ಫ್ರೇಸ್ ಅನ್ನು ನಿರ್ದಿಷ್ಟಪಡಿಸಬೇಕು.</string>
     <string name="sync_backend_wrong_passphrase">ರಿಮೋಟ್ ಬ್ಯಾಕೆಂಡ್ ಬೇರೆ ಪಾಸ್‌ಫ್ರೇಸ್‌ನೊಂದಿಗೆ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಲಾಗಿದೆ.</string>

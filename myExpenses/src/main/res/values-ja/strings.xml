@@ -503,8 +503,18 @@
     <string name="pref_webdav_timeout_title">WebDAVタイムアウト（秒）</string>
     <string name="sync_state_restored">%d アカウントの同期状態が復元されました。</string>
     <string name="sync_state_could_not_be_restored">%d のアカウントで同期状態を復元できませんでした。</string>
+    <string name="onboarding_step_1_title">まずは基本から</string>
+    <string name="onboarding_step_2_title">安全に保護する</string>
+    <string name="onboarding_step_3_title">ウォレットを設定</string>
+    <string name="onboarding_account_setup_intro">以下から最初のアカウントを作成してください。追加のアカウントはいつでも作成できます。</string>
     <string name="onboarding_restore_from_cloud">クラウド同期から復元</string>
     <string name="onboarding_restore_from_local">ローカルのバックアップファイルを復元</string>
+    <string name="onboarding_welcome_title">%s へようこそ</string>
+    <string name="onboarding_welcome_subtitle">100% プライベート＆ローカルファーストの個人家計管理</string>
+    <string name="onboarding_privacy_bullet_no_account">アカウント登録やメールアドレスの登録は不要</string>
+    <string name="onboarding_privacy_bullet_local_only">あなたの財務データはお使いの端末内にのみ保存されます</string>
+    <string name="onboarding_privacy_bullet_byoc">ご自身のクラウドストレージとの任意同期 (WebDAV、Nextcloud、Drive、Dropbox)</string>
+    <string name="onboarding_restore_dialog_title">既存データの復元</string>
     <string name="contributed_by">貢献者 %s</string>
     <string name="pref_sync_notification_summary">同期の進行状況を通知する</string>
     <string name="pref_debug_logging_summary">システムログにデバッグ情報を書き込む</string>
@@ -614,6 +624,7 @@
     <string name="pref_security_export_passphrase_summary">このパスフレーズでバックアップが暗号化されます</string>
     <string name="backup_is_encrypted">バックアップファイルが暗号化されます。復号化するには、パスフレーズを指定する必要があります。</string>
     <string name="backup_wrong_password">バックアップファイルは違うパスフレーズで暗号化されているようです。</string>
+    <string name="backup_error_passphrase_decryption">保存されたバックアップのパスフレーズを復号できません。設定でパスフレーズを再設定してください。</string>
     <string name="passphrase_for_synchronization">このバックエンドで暗号化して同期したい場合は、パスフレーズを入力してください。</string>
     <string name="sync_backend_is_encrypted">リモートバックエンドが暗号化されます。パスフレーズを指定する必要があります。</string>
     <string name="sync_backend_wrong_passphrase">リモートバックエンドは違うパスフレーズで暗号化されているようです。</string>

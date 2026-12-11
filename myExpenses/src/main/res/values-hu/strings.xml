@@ -516,8 +516,18 @@
     <string name="pref_webdav_timeout_title">WebDAV időtúllépés (másodpercben)</string>
     <string name="sync_state_restored">%d fiók szinkronizálási állapota visszaállt.</string>
     <string name="sync_state_could_not_be_restored">%d fióknál nem sikerült visszaállítani a szinkronizálási állapotot.</string>
+    <string name="onboarding_step_1_title">Először a legfontosabbak</string>
+    <string name="onboarding_step_2_title">Tartsa biztonságban</string>
+    <string name="onboarding_step_3_title">Pénztárca beállítása</string>
+    <string name="onboarding_account_setup_intro">Hozza létre az első fiókját alább. További fiókokat bármikor hozzáadhat.</string>
     <string name="onboarding_restore_from_cloud">Visszaállítás a felhőalapú szinkronizálásból</string>
     <string name="onboarding_restore_from_local">Helyi biztonsági mentés visszaállítása</string>
+    <string name="onboarding_welcome_title">Üdvözöljük a(z) %s alkalmazásban</string>
+    <string name="onboarding_welcome_subtitle">100%-ban privát és helyi tárolású személyes pénzügyek</string>
+    <string name="onboarding_privacy_bullet_no_account">Nincs szükség fiók- vagy e-mail-regisztrációra</string>
+    <string name="onboarding_privacy_bullet_local_only">Pénzügyi adatai kizárólag az Ön eszközén maradnak</string>
+    <string name="onboarding_privacy_bullet_byoc">Opcionális szinkronizálás saját felhőtárhellyel (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_restore_dialog_title">Meglévő adatok visszaállítása</string>
     <string name="contributed_by">%s közreműködésével</string>
     <string name="pref_sync_notification_summary">Értesítés a szinkronizálás állapotáról</string>
     <string name="pref_debug_logging_summary">Írjon hibakeresési információt a rendszernaplóba</string>
@@ -630,6 +640,7 @@
     <string name="pref_security_export_passphrase_summary">A biztonsági másolatokat ezzel a jelszóval titkosítják</string>
     <string name="backup_is_encrypted">A biztonsági fájl titkosított. A titkosítás feloldásához meg kell adnia a jelszavát.</string>
     <string name="backup_wrong_password">A biztonsági mentés egy más jelszóval van titkosítva.</string>
+    <string name="backup_error_passphrase_decryption">A mentett biztonsági mentési jelszó nem fejthető vissza. Kérjük, állítsa vissza a jelszavát a Beállításokban.</string>
     <string name="passphrase_for_synchronization">Adjon meg egy jelszót, ha titkosítani szeretné a szinkronizációs adatokat ebben a háttérprogramban.</string>
     <string name="sync_backend_is_encrypted">A távoli háttérrendszer titkosított. Meg kell adnia egy jelszót.</string>
     <string name="sync_backend_wrong_passphrase">Úgy tűnik a távoli háttérrendszer más jelszóval van titkosítva.</string>

@@ -488,8 +488,18 @@
     <string name="pref_webdav_timeout_title">រយៈពេលផុតកំណត់ WebDAV (គិតជាវិនាទី)</string>
     <string name="sync_state_restored" tools:ignore="PluralsCandidate">ស្ថានភាពធ្វើសមកាលកម្មត្រូវបានស្ដារឡើងវិញសម្រាប់គណនី %d។</string>
     <string name="sync_state_could_not_be_restored" tools:ignore="PluralsCandidate">ស្ថានភាពធ្វើសមកាលកម្មមិនអាចស្ដារឡើងវិញសម្រាប់គណនី %d។</string>
+    <string name="onboarding_step_1_title">រឿងសំខាន់ជាមុនសិន</string>
+    <string name="onboarding_step_2_title">រក្សាវាឱ្យមានសុវត្ថិភាព</string>
+    <string name="onboarding_step_3_title">រៀបចំកាបូបលុយរបស់អ្នក</string>
+    <string name="onboarding_account_setup_intro">បង្កើតគណនីដំបូងរបស់អ្នកខាងក្រោម។ គណនីបន្ថែមអាចត្រូវបានបន្ថែមនៅពេលណាក៏បាន។</string>
     <string name="onboarding_restore_from_cloud">ស្ដារឡើងវិញពីការធ្វើសមកាលកម្មពពក</string>
     <string name="onboarding_restore_from_local">ស្ដារឯកសារបម្រុងទុកក្នុងស្រុក</string>
+    <string name="onboarding_welcome_title">សូមស្វាគមន៍មកកាន់ %s</string>
+    <string name="onboarding_welcome_subtitle">ហិរញ្ញវត្ថុផ្ទាល់ខ្លួនឯកជន 100% និងរក្សាទុកក្នុងម៉ាស៊ីនជាចម្បង</string>
+    <string name="onboarding_privacy_bullet_no_account">មិនចាំបាច់ចុះឈ្មោះគណនី ឬអ៊ីមែលទេ</string>
+    <string name="onboarding_privacy_bullet_local_only">ទិន្នន័យហិរញ្ញវត្ថុរបស់អ្នកស្ថិតនៅលើឧបករណ៍របស់អ្នកតែប៉ុណ្ណោះ</string>
+    <string name="onboarding_privacy_bullet_byoc">ការធ្វើសមកាលកម្មជាជម្រើសជាមួយឧបករណ៍ផ្ទុកពពកផ្ទាល់ខ្លួនរបស់អ្នក (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_restore_dialog_title">ស្ដារទិន្នន័យដែលមានស្រាប់</string>
     <string name="contributed_by">រួមចំណែកដោយ %s</string>
     <string name="pref_sync_notification_summary">ជូនដំណឹងអំពីដំណើរកើនឡើងនៃការធ្វើសមកាលកម្ម</string>
     <string name="pref_debug_logging_summary">សរសេរព័ត៌មានបំបាត់កំហុសទៅក្នុងកំណត់ហេតុប្រព័ន្ធ</string>
@@ -591,6 +601,7 @@
     <string name="pref_security_export_passphrase_summary">ការបម្រុងទុកនឹងត្រូវរ៉កខូដជាមួយឃ្លាសម្ងាត់នេះ</string>
     <string name="backup_is_encrypted">ឯកសារបម្រុងទុកត្រូវបានរ៉កខូដ។ ដើម្បីដោះរ៉កខូដវា អ្នកត្រូវបញ្ជាក់ឃ្លាសម្ងាត់របស់វា។</string>
     <string name="backup_wrong_password">ឯកសារបម្រុងទុកហាក់ដូចជាត្រូវបានរ៉កខូដជាមួយឃ្លាសម្ងាត់ផ្សេងទៀត។</string>
+    <string name="backup_error_passphrase_decryption">មិនអាចដោះរ៉កខូដឃ្លាសម្ងាត់បម្រុងទុកដែលបានរក្សាទុកទេ។ សូមកំណត់ឃ្លាសម្ងាត់របស់អ្នកឡើងវិញនៅក្នុងការកំណត់។</string>
     <string name="passphrase_for_synchronization">បញ្ចូលឃ្លាសម្ងាត់ ប្រសិនបើអ្នកចង់ឱ្យទិន្នន័យធ្វើសមកាលកម្មនៅលើផ្នែកខាងក្រោយនេះត្រូវបានរ៉កខូដ។</string>
     <string name="sync_backend_is_encrypted">ផ្នែកខាងក្រោយពីចម្ងាយត្រូវបានរ៉កខូដ។ អ្នកត្រូវបញ្ជាក់ឃ្លាសម្ងាត់។</string>
     <string name="sync_backend_wrong_passphrase">ផ្នែកខាងក្រោយពីចម្ងាយហាក់ដូចជាត្រូវបានរ៉កខូដជាមួយឃ្លាសម្ងាត់ផ្សេងទៀត។</string>

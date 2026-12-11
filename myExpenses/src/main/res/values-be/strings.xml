@@ -356,7 +356,17 @@
     <string name="account_deleted">Акаўнт выдален</string>
     <string name="cvs_import_set_first_line_as_header">Ці варта першы радок разглядаць як загаловак?</string>
     <string name="dialog_title_select_target">Абярыце мэта</string>
+    <string name="onboarding_step_1_title">Перш за ўсё</string>
+    <string name="onboarding_step_2_title">Захавайце ў бяспецы</string>
+    <string name="onboarding_step_3_title">Наладзьце свой кашалёк</string>
+    <string name="onboarding_account_setup_intro">Стварыце свой пачатковы акаўнт ніжэй. Дадатковыя акаўнты можна дадаць у любы час.</string>
     <string name="onboarding_restore_from_local">Аднавіць файл лакальнай рэзервовай копіі</string>
+    <string name="onboarding_welcome_title">Вітаем у %s</string>
+    <string name="onboarding_welcome_subtitle">100% прыватныя і лакальныя асабістыя фінансы</string>
+    <string name="onboarding_privacy_bullet_no_account">Рэгістрацыя ўліковага запісу або электроннай пошты не патрабуецца</string>
+    <string name="onboarding_privacy_bullet_local_only">Вашы фінансавыя дадзеныя застаюцца выключна на вашай прыладзе</string>
+    <string name="onboarding_privacy_bullet_byoc">Неабавязковая сінхранізацыя з уласным воблачным сховішчам (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_restore_dialog_title">Аднавіць існуючыя дадзеныя</string>
     <string name="dialog_contrib_reminder_remove_limitation">Выдаліце гэтае абмежаванне і атрымайце доступ да дадатковых функцый, абнавіўшы <i>{app_name}</i>.</string>
     <string name="dialog_command_disabled_insert_transfer">Для аперацый перадачы патрабуецца другі акаўнт.</string>
     <string name="dialog_remind_rate_how_many_stars">Колькі зорачак вы б паставілі {app_name}?</string>
@@ -644,6 +654,7 @@
     <string name="no_budgets">Вызначце свой першы бюджэт, націснуўшы кнопку «+».</string>
     <string name="menu_history_transfers">Уключаць пераводы</string>
     <string name="backup_wrong_password">Здаецца, што файл рэзервовай копіі зашыфраваны іншай парольнай фразай.</string>
+    <string name="backup_error_passphrase_decryption">Захаваную парольную фразу рэзервовай копіі немагчыма расшыфраваць. Калі ласка, скіньце парольную фразу ў Наладах.</string>
     <string name="pref_clone_with_current_date_summary_off">Кланаваныя аперацыі захоўваюць зыходную дату</string>
     <string name="warning_ungroup_split_transactions">Выбраныя падзеленыя транзакцыі будуць разгрупаваныя, г.зн. іх падзеленыя часткі стануць звычайнымі транзакцыямі.</string>
     <string name="dialog_title_edit_budget">Рэдагаваць бюджэт</string>

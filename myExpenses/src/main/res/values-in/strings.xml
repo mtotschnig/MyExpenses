@@ -43,8 +43,18 @@
     <string name="licence_validation_error_expired">Lisensi kedaluwarsa</string>
     <string name="pref_sync_notification_summary">Beritahukan kemajuan sinkronisasi</string>
     <string name="contributed_by">Dikontribusikan oleh %s</string>
+    <string name="onboarding_step_1_title">Hal utama terlebih dahulu</string>
+    <string name="onboarding_step_2_title">Jaga keamanannya</string>
+    <string name="onboarding_step_3_title">Atur dompet Anda</string>
+    <string name="onboarding_account_setup_intro">Buat akun awal Anda di bawah ini. Akun tambahan dapat ditambahkan kapan saja.</string>
     <string name="onboarding_restore_from_local">Pulihkan file cadangan lokal</string>
     <string name="onboarding_restore_from_cloud">Pulihkan dari sinkronisasi cloud</string>
+    <string name="onboarding_welcome_title">Selamat datang di %s</string>
+    <string name="onboarding_welcome_subtitle">Keuangan Pribadi 100% Privat &amp; Mengutamakan Lokal</string>
+    <string name="onboarding_privacy_bullet_no_account">Tidak memerlukan pendaftaran akun atau email</string>
+    <string name="onboarding_privacy_bullet_local_only">Data keuangan Anda tetap tersimpan eksklusif di perangkat Anda</string>
+    <string name="onboarding_privacy_bullet_byoc">Sinkronisasi opsional dengan penyimpanan cloud Anda sendiri (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_restore_dialog_title">Pulihkan Data yang Ada</string>
     <string name="dialog_confirm_discard_changes">Buang perubahan\?</string>
     <string name="contrib_key_requires">Memerlukan %1$s.</string>
     <string name="licence_status_free">Gratis</string>
@@ -628,6 +638,7 @@
     <string name="pref_security_export_passphrase_summary">Cadangan akan dienkripsi dengan frasa sandi ini</string>
     <string name="backup_is_encrypted">File cadangan dienkripsi. Untuk mendekripsinya, Anda perlu menentukan frasa sandinya.</string>
     <string name="backup_wrong_password">File cadangan tampaknya dienkripsi dengan frasa sandi yang berbeda.</string>
+    <string name="backup_error_passphrase_decryption">Frasa sandi cadangan yang tersimpan tidak dapat didekripsi. Silakan atur ulang frasa sandi Anda di Pengaturan.</string>
     <string name="passphrase_for_synchronization">Masukkan frasa sandi jika Anda ingin data sinkronisasi pada backend ini dienkripsi.</string>
     <string name="sync_backend_is_encrypted">Backend jarak jauh dienkripsi. Anda perlu menentukan frasa sandi.</string>
     <string name="sync_backend_wrong_passphrase">Backend jarak jauh tampaknya dienkripsi dengan frasa sandi yang berbeda.</string>

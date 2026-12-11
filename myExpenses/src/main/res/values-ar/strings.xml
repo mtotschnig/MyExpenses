@@ -555,8 +555,18 @@
     <string name="pref_webdav_timeout_title">انتهاء مهلة WebDAV (بالثواني)</string>
     <string name="sync_state_restored">تمت استعادة حالة المزامنة لـ %d حسابات.</string>
     <string name="sync_state_could_not_be_restored">تعذر استعادة حالة المزامنة لحسابات %d.</string>
+    <string name="onboarding_step_1_title">أولاً وقبل كل شيء</string>
+    <string name="onboarding_step_2_title">حافظ على أمان بياناتك</string>
+    <string name="onboarding_step_3_title">إعداد محفظتك</string>
+    <string name="onboarding_account_setup_intro">أنشئ حسابك الأول أدناه. يمكنك إضافة حسابات إضافية في أي وقت.</string>
     <string name="onboarding_restore_from_cloud">استعادة من المزامنة السحابية</string>
     <string name="onboarding_restore_from_local">استعادة ملف النسخ الاحتياطي المحلي</string>
+    <string name="onboarding_welcome_title">مرحبًا بك في %s</string>
+    <string name="onboarding_welcome_subtitle">إدارة مالية شخصية خاصة 100% ومخزنة محليًا أولاً</string>
+    <string name="onboarding_privacy_bullet_no_account">لا يلزم إنشاء حساب أو التسجيل بالبريد الإلكتروني</string>
+    <string name="onboarding_privacy_bullet_local_only">تبقى بياناتك المالية حصريًا على جهازك</string>
+    <string name="onboarding_privacy_bullet_byoc">مزامنة اختيارية مع التخزين السحابي الخاص بك (WebDAV، Nextcloud، Drive، Dropbox)</string>
+    <string name="onboarding_restore_dialog_title">استعادة البيانات الحالية</string>
     <string name="contributed_by">تمت المساهمة بواسطة %s</string>
     <string name="pref_sync_notification_summary">قم بالإخطار حول تقدم المزامنة المُحرز</string>
     <string name="pref_debug_logging_summary">اكتب معلومات التصحيح في سجل النظام</string>
@@ -671,6 +681,7 @@
     <string name="pref_security_export_passphrase_summary">سيتم تشفير النسخ الاحتياطية بعبارة المرور هذه</string>
     <string name="backup_is_encrypted">ملف النسخ الاحتياطي مشفر. لفك تشفيره، تحتاج إلى تحديد عبارة المرور الخاصة به.</string>
     <string name="backup_wrong_password">يبدو أن ملف النسخة الاحتياطية مشفر بعبارة مرور مختلفة.</string>
+    <string name="backup_error_passphrase_decryption">تعذر فك تشفير عبارة مرور النسخ الاحتياطي المحفوظة. يُرجى إعادة تعيين عبارة المرور في الإعدادات.</string>
     <string name="passphrase_for_synchronization">أدخل عبارة مرور، إذا كنت تريد تشفير بيانات المزامنة على هذه الخلفية.</string>
     <string name="sync_backend_is_encrypted">الواجهة الخلفية البعيدة مشفرة. أنت بحاجة إلى تحديد عبارة مرور.</string>
     <string name="sync_backend_wrong_passphrase">تبدو الخلفية البعيدة مشفرة بعبارة مرور مختلفة.</string>

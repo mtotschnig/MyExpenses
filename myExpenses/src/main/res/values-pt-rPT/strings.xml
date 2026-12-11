@@ -495,8 +495,18 @@
     <string name="synchronization_end_success_none">Sem alterações para sincronizar.</string>
     <string name="sync_state_restored">O estado de sincronização de %d contas foi restaurado.</string>
     <string name="sync_state_could_not_be_restored">Não foi possível restaurar o estado de sincronização de %d contas.</string>
+    <string name="onboarding_step_1_title">Primeiro o mais importante</string>
+    <string name="onboarding_step_2_title">Mantenha seguro</string>
+    <string name="onboarding_step_3_title">Configure a sua carteira</string>
+    <string name="onboarding_account_setup_intro">Crie a sua conta inicial abaixo. Pode adicionar contas adicionais a qualquer momento.</string>
     <string name="onboarding_restore_from_cloud">Restaurar a partir da sincronização na nuvem</string>
     <string name="onboarding_restore_from_local">Restaurar ficheiro de backup local</string>
+    <string name="onboarding_welcome_title">Bem-vindo ao %s</string>
+    <string name="onboarding_welcome_subtitle">Finanças pessoais 100% privadas e locais</string>
+    <string name="onboarding_privacy_bullet_no_account">Não requer conta nem registo de e-mail</string>
+    <string name="onboarding_privacy_bullet_local_only">Os seus dados financeiros permanecem exclusivamente no seu dispositivo</string>
+    <string name="onboarding_privacy_bullet_byoc">Sincronização opcional com o seu próprio armazenamento na nuvem (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_restore_dialog_title">Restaurar dados existentes</string>
     <string name="pref_category_exchange_rates">Taxas de câmbio</string>
     <!-- Title of a section on the Settings screen where each entry corresponds to a subsection dedicated to one feature (functionality)  -->
     <string name="pref_category_title_features">Características</string>
@@ -624,6 +634,7 @@
     <string name="sync_backend_is_encrypted">O destino remoto é criptografado. Você precisa especificar uma senha.</string>
     <string name="passphrase_for_synchronization">Digite uma senha, se quiser que os dados sincronizados nesse destino sejam criptografados.</string>
     <string name="backup_wrong_password">O ficheiro de backup parece criptografado com uma senha diferente.</string>
+    <string name="backup_error_passphrase_decryption">Não é possível desencriptar a senha de backup guardada. Por favor, redefina a sua senha nas Definições.</string>
     <string name="backup_is_encrypted">O ficheiro de backup está criptografado. Para descriptografá-lo é necessário fornecer sua senha.</string>
     <string name="pref_security_export_passphrase_summary">Os backups serão criptografados com essa senha</string>
     <string name="pref_security_export_passphrase_title">Senha para backups</string>

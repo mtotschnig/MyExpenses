@@ -446,8 +446,18 @@
     <string name="pref_debug_logging_summary">Piši podatke o otklanjanju grešaka u dnevnik sustava</string>
     <string name="pref_sync_notification_summary">Obavijesti o napretku sinkronizacije</string>
     <string name="contributed_by">Doprinositelj: %s</string>
+    <string name="onboarding_step_1_title">Prvo najvažnije</string>
+    <string name="onboarding_step_2_title">Čuvaj na sigurnom</string>
+    <string name="onboarding_step_3_title">Postavi svoj novčanik</string>
+    <string name="onboarding_account_setup_intro">Izradi svoj početni račun u nastavku. Dodatne račune možeš dodati u bilo kojem trenutku.</string>
     <string name="onboarding_restore_from_local">Obnovi lokalnu datoteku sigurnosne kopije</string>
     <string name="onboarding_restore_from_cloud">Obnovi putem sinkronizacije iz oblaka</string>
+    <string name="onboarding_welcome_title">Dobrodošli u %s</string>
+    <string name="onboarding_welcome_subtitle">100 % privatne i lokalne osobne financije</string>
+    <string name="onboarding_privacy_bullet_no_account">Nije potrebna registracija računa ni e-pošte</string>
+    <string name="onboarding_privacy_bullet_local_only">Tvoji financijski podaci ostaju isključivo na tvom uređaju</string>
+    <string name="onboarding_privacy_bullet_byoc">Neobavezna sinkronizacija s vlastitom pohranom u oblaku (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_restore_dialog_title">Obnovi postojeće podatke</string>
     <string name="sync_state_could_not_be_restored">Nije moguće obnoviti stanje sinkronizacije za %d računa.</string>
     <string name="sync_state_restored">Stanje sinkronizacije je obnovljeno za %d računa.</string>
     <string name="pref_webdav_timeout_title">Vrijeme rada WebDAV-a (u sekundama)</string>
@@ -680,6 +690,7 @@
     <string name="sync_backend_is_encrypted">Udaljeni pozadinski sustav je šifriran. Moraš odrediti dugačku lozinku.</string>
     <string name="passphrase_for_synchronization">Upiši dugačku lozinku ako želiš da se podaci sinkronizacije na ovom pozadinskom sustavu šifriraju.</string>
     <string name="backup_wrong_password">Čini se da je datoteka sigurnosne kopije je šifrirana drugačijom dugačkom lozinkom.</string>
+    <string name="backup_error_passphrase_decryption">Spremljena dugačka lozinka sigurnosne kopije ne može se dešifrirati. Ponovno postavi svoju dugačku lozinku u Postavkama.</string>
     <string name="backup_is_encrypted">Datoteka sigurnosne kopije je šifrirana. Za dešifriranje navedi njenu dugačku lozinku.</string>
     <string name="pref_security_export_passphrase_summary">Sigurnosne kopije će se šifrirati pomoću ove dugačke lozinke</string>
     <string name="pref_security_export_passphrase_title">Dugačka lozinka za sigurnosne kopije</string>

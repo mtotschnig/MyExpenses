@@ -498,8 +498,18 @@
     <string name="pref_webdav_timeout_title">Χρονικό όριο WebDAV (σε δευτερόλεπτα)</string>
     <string name="sync_state_restored">Έγινε επαναφορά της κατάστασης συγχρονισμού για %d λογαριασμούς.</string>
     <string name="sync_state_could_not_be_restored">Δεν ήταν δυνατή η επαναφορά της κατάστασης συγχρονισμού για %d λογαριασμούς.</string>
+    <string name="onboarding_step_1_title">Πρώτα τα βασικά</string>
+    <string name="onboarding_step_2_title">Κρατήστε τα ασφαλή</string>
+    <string name="onboarding_step_3_title">Ρυθμίστε το πορτοφόλι σας</string>
+    <string name="onboarding_account_setup_intro">Δημιουργήστε τον αρχικό σας λογαριασμό παρακάτω. Μπορείτε να προσθέσετε επιπλέον λογαριασμούς ανά πάσα στιγμή.</string>
     <string name="onboarding_restore_from_cloud">Επαναφορά από συγχρονισμό με το σύννεφο</string>
     <string name="onboarding_restore_from_local">Επαναφορά τοπικού αντιγράφου ασφαλείας</string>
+    <string name="onboarding_welcome_title">Καλώς ήρθατε στο %s</string>
+    <string name="onboarding_welcome_subtitle">100% ιδιωτική &amp; τοπική διαχείριση προσωπικών οικονομικών</string>
+    <string name="onboarding_privacy_bullet_no_account">Δεν απαιτείται δημιουργία λογαριασμού ή εγγραφή με email</string>
+    <string name="onboarding_privacy_bullet_local_only">Τα οικονομικά σας δεδομένα παραμένουν αποκλειστικά στη συσκευή σας</string>
+    <string name="onboarding_privacy_bullet_byoc">Προαιρετικός συγχρονισμός με τον δικό σας χώρο αποθήκευσης στο σύννεφο (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_restore_dialog_title">Επαναφορά υπαρχόντων δεδομένων</string>
     <string name="pref_sync_notification_summary">Ειδοποίηση σχετικά με την πρόοδο του συγχρονισμού</string>
     <string name="pref_debug_logging_summary">Εγγραφή πληροφοριών εντοπισμού σφαλμάτων στο αρχείο καταγραφής συστήματος</string>
     <string name="plan_custom_recurrence_info">Αποθηκεύστε πρώτα το πρότυπο. Στη συνέχεια, το σχέδιο θα ανοίξει στην εφαρμογή ημερολογίου, όπου μπορείτε να ορίσετε μια προσαρμοσμένη περιοδικότητα.</string>
@@ -768,6 +778,7 @@
     <string name="warning_backup_protected">Το αρχείο θα προστατεύεται από τη φράση πρόσβασης.</string>
     <string name="pref_manage_sync_backends_summary">Προσθέστε backend για συγχρονισμό λογαριασμών (%s).</string>
     <string name="backup_wrong_password">Το αντίγραφο ασφαλείας φαίνεται κρυπτογραφημένο με διαφορετική φράση πρόσβασης.</string>
+    <string name="backup_error_passphrase_decryption">Δεν είναι δυνατή η αποκρυπτογράφηση της αποθηκευμένης φράσης πρόσβασης αντιγράφου ασφαλείας. Επαναφέρετε τη φράση πρόσβασης στις Ρυθμίσεις.</string>
     <string name="unmapped">Χωρίς χαρτογράφηση</string>
     <string name="budget_filter_all_states">Όλη η κατάσταση</string>
     <string name="menu_save_and_new_content_description">Αποθηκεύστε τα δεδομένα, αφήστε τη φόρμα ανοιχτή για τη δημιουργία μιας νέας συναλλαγής με τα ίδια δεδομένα.</string>

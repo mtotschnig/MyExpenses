@@ -315,7 +315,17 @@
     <string name="plan_instance_state_open">เปิด</string>
     <string name="dialog_confirm_sync_link_remote">ข้อมูลท้องถิ่นสำหรับบัญชีนี้จะถูกลบ</string>
     <string name="sync_error_will_try_again_later">จะลองอีกครั้งในภายหลัง</string>
+    <string name="onboarding_step_1_title">สิ่งสำคัญอันดับแรก</string>
+    <string name="onboarding_step_2_title">เก็บรักษาให้ปลอดภัย</string>
+    <string name="onboarding_step_3_title">ตั้งค่ากระเป๋าเงินของคุณ</string>
+    <string name="onboarding_account_setup_intro">สร้างบัญชีเริ่มต้นของคุณด้านล่าง คุณสามารถเพิ่มบัญชีเพิ่มเติมได้ตลอดเวลา</string>
     <string name="onboarding_restore_from_local">กู้คืนจากไฟล์สำรองข้อมูลในเครื่อง</string>
+    <string name="onboarding_welcome_title">ยินดีต้อนรับสู่ %s</string>
+    <string name="onboarding_welcome_subtitle">การเงินส่วนบุคคลที่เป็นส่วนตัว 100% และจัดเก็บในเครื่องเป็นหลัก</string>
+    <string name="onboarding_privacy_bullet_no_account">ไม่จำเป็นต้องลงทะเบียนบัญชีหรืออีเมล</string>
+    <string name="onboarding_privacy_bullet_local_only">ข้อมูลทางการเงินของคุณจะอยู่บนอุปกรณ์ของคุณเท่านั้น</string>
+    <string name="onboarding_privacy_bullet_byoc">ซิงค์กับพื้นที่จัดเก็บข้อมูลบนคลาวด์ของคุณเองได้ตามต้องการ (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_restore_dialog_title">กู้คืนข้อมูลที่มีอยู่</string>
     <string name="pref_protection_device_lock_screen_title">หน้าจอล็อกอุปกรณ์</string>
     <string name="gdpr_consent_button_no">ชำระเงินสำหรับเวอร์ชันไม่มีโฆษณา</string>
     <string name="budget_table_header_budgeted">งบประมาณที่กำหนดไว้</string>
@@ -493,6 +503,7 @@
     <string name="unmapped">ยังไม่ได้แมป</string>
     <string name="pref_security_export_passphrase_summary">การสำรองข้อมูลจะถูกเข้ารหัสด้วยวลีรหัสนี้</string>
     <string name="backup_wrong_password">ดูเหมือนว่าไฟล์สำรองข้อมูลถูกเข้ารหัสด้วยวลีรหัสอื่น</string>
+    <string name="backup_error_passphrase_decryption">ไม่สามารถถอดรหัสวลีรหัสสำรองข้อมูลที่บันทึกไว้ได้ โปรดรีเซ็ตวลีรหัสของคุณในการตั้งค่า</string>
     <string name="split_transaction_one_success">แปลงรายการเป็นแบบแยกส่วนเรียบร้อยแล้ว</string>
     <string name="split_transaction_group_success" tools:ignore="PluralsCandidate">รวม %1$d รายการเป็นรายการแยกส่วนเดียวเรียบร้อยแล้ว</string>
     <string name="licence_expires_today">คีย์มืออาชีพของคุณหมดอายุวันนี้</string>

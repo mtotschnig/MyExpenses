@@ -500,8 +500,18 @@
     <string name="pref_webdav_timeout_title">Had Tamat Masa WebDAV (dalam saat)</string>
     <string name="sync_state_restored">Keadaan segerak telah dipulihkan untuk akaun %d.</string>
     <string name="sync_state_could_not_be_restored">Keadaan segerak tidak dapat dipulihkan untuk akaun %d.</string>
+    <string name="onboarding_step_1_title">Perkara utama dahulu</string>
+    <string name="onboarding_step_2_title">Pastikan ia selamat</string>
+    <string name="onboarding_step_3_title">Sediakan dompet anda</string>
+    <string name="onboarding_account_setup_intro">Cipta akaun awal anda di bawah. Akaun tambahan boleh ditambah pada bila-bila masa.</string>
     <string name="onboarding_restore_from_cloud">Pulihkan melalui penyegerakan awan</string>
     <string name="onboarding_restore_from_local">Pulih fail sandar setempat</string>
+    <string name="onboarding_welcome_title">Selamat datang ke %s</string>
+    <string name="onboarding_welcome_subtitle">Kewangan Peribadi 100% Privasi &amp; Mengutamakan Setempat</string>
+    <string name="onboarding_privacy_bullet_no_account">Tiada pendaftaran akaun atau e-mel diperlukan</string>
+    <string name="onboarding_privacy_bullet_local_only">Data kewangan anda kekal secara eksklusif pada peranti anda</string>
+    <string name="onboarding_privacy_bullet_byoc">Penyegerakan pilihan dengan storan awan anda sendiri (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_restore_dialog_title">Pulihkan Data Sedia Ada</string>
     <string name="contributed_by">%sDisumbang oleh </string>
     <string name="pref_sync_notification_summary">Makluman berkenaan kemajuan penyegerakan</string>
     <string name="pref_debug_logging_summary">Tuli maklumat penyahpepijatan ke dalam log sistem</string>
@@ -601,6 +611,7 @@
     <string name="pref_security_export_passphrase_summary">Sandar akan disulitkan dengan frasa laluan ini</string>
     <string name="backup_is_encrypted">Fail sandar disulitkan. Untuk menyahsulitkannya, anda perlu tentukan frasa laluannya.</string>
     <string name="backup_wrong_password">Fail sandar nampaknya telah disulitkan dengan frasa laluan yang lain.</string>
+    <string name="backup_error_passphrase_decryption">Frasa laluan sandar yang disimpan tidak dapat dinyahsulitkan. Sila tetapkan semula frasa laluan anda dalam Tetapan.</string>
     <string name="passphrase_for_synchronization">Masukkan satu frasa laluan, jika anda mahu data penyegerakan dalam bahagian belakang ini disulitkan.</string>
     <string name="sync_backend_is_encrypted">Bahagian belakang jauh disulitkan. Anda perlu nyatakan satu frasa laluan.</string>
     <string name="sync_backend_wrong_passphrase">Bahagian belakang jauh nampaknya telah disulitkan dengan frasa laluan yang lain.</string>

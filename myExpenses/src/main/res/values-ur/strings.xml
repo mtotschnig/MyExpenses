@@ -427,8 +427,18 @@
     <string name="synchronization_end_success_none">مطابقت پذیری کے لیے کوئی تبدیلیاں نہیں.</string>
     <string name="pref_webdav_timeout_title">WebDAV ٹائم آؤٹ (سیکنڈ میں)</string>
     <string name="sync_state_restored">%d اکاؤنٹس کے لیے مطابقت پذیری کی حالت بحال کر دی گئی.</string>
+    <string name="onboarding_step_1_title">سب سے پہلے اہم باتیں</string>
+    <string name="onboarding_step_2_title">اسے محفوظ رکھیں</string>
+    <string name="onboarding_step_3_title">اپنا والیٹ ترتیب دیں</string>
+    <string name="onboarding_account_setup_intro">ذیل میں اپنا ابتدائی اکاؤنٹ بنائیں۔ اضافی اکاؤنٹس کسی بھی وقت شامل کیے جا سکتے ہیں۔</string>
     <string name="onboarding_restore_from_cloud">کلاؤڈ سنکرونائزیشن سے بحال کریں</string>
     <string name="onboarding_restore_from_local">مقامی بیک اپ فائل کو بحال کریں</string>
+    <string name="onboarding_welcome_title">%s میں خوش آمدید</string>
+    <string name="onboarding_welcome_subtitle">100% نجی اور مقامی سطح پر محفوظ ذاتی مالیات</string>
+    <string name="onboarding_privacy_bullet_no_account">کسی اکاؤنٹ یا ای میل رجسٹریشن کی ضرورت نہیں</string>
+    <string name="onboarding_privacy_bullet_local_only">آپ کا مالیاتی ڈیٹا صرف آپ کے آلے پر رہتا ہے</string>
+    <string name="onboarding_privacy_bullet_byoc">آپ کے اپنے کلاؤڈ اسٹوریج کے ساتھ اختیاری مطابقت پذیری (WebDAV، Nextcloud، Drive، Dropbox)</string>
+    <string name="onboarding_restore_dialog_title">موجودہ ڈیٹا بحال کریں</string>
     <string name="contributed_by">%s کے ذریعے تعاون کیا گیا</string>
     <string name="pref_sync_notification_summary">مطابقت پذیری کی پیشرفت کے بارے میں مطلع کریں</string>
     <string name="feature_deprecated">فرسودہ</string>
@@ -464,6 +474,7 @@
     <string name="budget_allocated_amount">مختص رقم</string>
     <string name="backup_is_encrypted">بیک اپ فائل انکرپٹڈ ہے. اسے ڈکرپٹ کرنے کے لیے، آپ کو اس کا پاس فریز بتانا ہوگا.</string>
     <string name="backup_wrong_password">بیک اپ فائل ایک مختلف پاس فریز کے ساتھ خفیہ کردہ معلوم ہوتی ہے.</string>
+    <string name="backup_error_passphrase_decryption">محفوظ کردہ بیک اپ پاس فریز کو ڈکرپٹ نہیں کیا جا سکتا۔ براہ کرم ترتیبات میں اپنا پاس فریز ری سیٹ کریں۔</string>
     <string name="sync_backend_wrong_passphrase">ریموٹ بیک اینڈ ایک مختلف پاس فریز کے ساتھ خفیہ کردہ لگتا ہے.</string>
     <string name="warning_backup_protected">آرکائیو کو آپ کے پاس فریز کے ذریعے محفوظ کیا جائے گا.</string>
     <string name="input_label_passphrase">‍پاس فریز</string>

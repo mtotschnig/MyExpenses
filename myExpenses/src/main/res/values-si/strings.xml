@@ -364,4 +364,15 @@
     <string name="search_fts_error_malformed">අසම්පූර්ණ සෙවුම් මෙහෙයුම්කරු හෝ නොගැලපෙන උද්ධෘත ලකුණු</string>
     <string name="preferences_year_start_date_title">වසර ආරම්භ වන්නේ</string>
     <string name="inactive_accounts_tooltip_text">අක්‍රිය ලෙස ලකුණු කළ ගිණුම් ගිණුම් ලැයිස්තුවෙන් සැඟවී ඇත. ඔබට %1$s &gt; %2$s යටතේ ඒවා කළමනාකරණය කිරීමට හෝ නැවත දර්ශනය කිරීමට හැක.</string>
+    <string name="onboarding_step_1_title">මුලින්ම වැදගත්ම දේ</string>
+    <string name="onboarding_step_2_title">ආරක්ෂිතව තබා ගන්න</string>
+    <string name="onboarding_step_3_title">ඔබේ පසුම්බිය සකසන්න</string>
+    <string name="onboarding_account_setup_intro">පහතින් ඔබේ මූලික ගිණුම සාදන්න. ඕනෑම වේලාවක අමතර ගිණුම් එක් කළ හැක.</string>
+    <string name="onboarding_welcome_title">%s වෙත සාදරයෙන් පිළිගනිමු</string>
+    <string name="onboarding_welcome_subtitle">100% පෞද්ගලික සහ ප්‍රාදේශීයව ගබඩා වන පෞද්ගලික මූල්‍ය කළමනාකරණය</string>
+    <string name="onboarding_privacy_bullet_no_account">ගිණුමක් හෝ විද්‍යුත් තැපැල් ලියාපදිංචියක් අවශ්‍ය නොවේ</string>
+    <string name="onboarding_privacy_bullet_local_only">ඔබේ මූල්‍ය දත්ත ඔබේ උපාංගයේ පමණක් පවතී</string>
+    <string name="onboarding_privacy_bullet_byoc">ඔබේම වලාකුළු ආචයනය සමඟ විකල්ප සමමුහුර්තකරණය (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_restore_dialog_title">පවතින දත්ත ප්‍රතිසාධනය කරන්න</string>
+    <string name="backup_error_passphrase_decryption">සුරැකි උපස්ථ මුරවැකිය විකේතනය කළ නොහැක. කරුණාකර සැකසීම් තුළ ඔබේ මුරවැකිය යළි සකසන්න.</string>
 </resources>

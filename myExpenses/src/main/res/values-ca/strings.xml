@@ -383,7 +383,17 @@
     <string name="progress_dialog_checking_sync_backend">Verificant sistema de servei</string>
     <string name="sync_io_error_cannot_connect">Impossible connectar amb la sincronització a sistema de servei.</string>
     <string name="synchronization_end_success_none">No hi ha canvis per sincronitzar.</string>
+    <string name="onboarding_step_1_title">El més important primer</string>
+    <string name="onboarding_step_2_title">Mantingueu-ho segur</string>
+    <string name="onboarding_step_3_title">Configureu la vostra cartera</string>
+    <string name="onboarding_account_setup_intro">Creeu el vostre compte inicial a continuació. Podeu afegir comptes addicionals en qualsevol moment.</string>
     <string name="onboarding_restore_from_local">Restaurar des de còpia de seguretat local</string>
+    <string name="onboarding_welcome_title">Us donem la benvinguda a %s</string>
+    <string name="onboarding_welcome_subtitle">Finances personals 100% privades i locals</string>
+    <string name="onboarding_privacy_bullet_no_account">No cal registrar cap compte ni correu electrònic</string>
+    <string name="onboarding_privacy_bullet_local_only">Les vostres dades financeres romanen exclusivament al vostre dispositiu</string>
+    <string name="onboarding_privacy_bullet_byoc">Sincronització opcional amb el vostre propi emmagatzematge al núvol (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_restore_dialog_title">Restaura les dades existents</string>
     <string name="contributed_by">Contribució de %s</string>
     <string name="plan_custom_recurrence_info">Siuplau desi la plantilla. abans. S\'obrirà el projecte a l\'aplicació de calendari on podrà configurar una reaparició personalitzada.</string>
     <string name="button_validate">Valida</string>
@@ -609,6 +619,7 @@
     <string name="roadmap_vote">Votar full de ruta</string>
     <string name="warning_account_for_transaction_is_closed">Com a mínim una de les següents transaccions no pot ser editada:</string>
     <string name="backup_wrong_password">La còpia de seguretat sembla encriptada amb una contrasenya diferent.</string>
+    <string name="backup_error_passphrase_decryption">No es pot desencriptar la contrasenya de còpia de seguretat desada. Si us plau, restabliu la contrasenya a Configuració.</string>
     <string name="pref_exchange_rates_api_key_summary">Siusplau registri un compte gratuït a %s i proveeixi la seva App ID</string>
     <string name="budget_onetime">Un cop</string>
     <string name="content_description_download_exchange_rate">Descarregar tipus de canvi</string>

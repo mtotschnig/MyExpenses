@@ -526,8 +526,18 @@
     <string name="pref_webdav_timeout_title">Limite de tempo para o WebDAV (em segundos)</string>
     <string name="sync_state_restored">O estado de sincronização de %d contas foi restaurado.</string>
     <string name="sync_state_could_not_be_restored">Não foi possível restaurar o estado de sincronização de %d contas.</string>
+    <string name="onboarding_step_1_title">Primeiro o mais importante</string>
+    <string name="onboarding_step_2_title">Mantenha seguro</string>
+    <string name="onboarding_step_3_title">Configure sua carteira</string>
+    <string name="onboarding_account_setup_intro">Crie sua conta inicial abaixo. Contas adicionais podem ser adicionadas a qualquer momento.</string>
     <string name="onboarding_restore_from_cloud">Restaurar a partir da sincronização na nuvem</string>
     <string name="onboarding_restore_from_local">Restaurar ficheiro de backup local</string>
+    <string name="onboarding_welcome_title">Bem-vindo ao %s</string>
+    <string name="onboarding_welcome_subtitle">Finanças pessoais 100% privadas e locais</string>
+    <string name="onboarding_privacy_bullet_no_account">Não requer conta nem cadastro de e-mail</string>
+    <string name="onboarding_privacy_bullet_local_only">Seus dados financeiros permanecem exclusivamente no seu dispositivo</string>
+    <string name="onboarding_privacy_bullet_byoc">Sincronização opcional com seu próprio armazenamento em nuvem (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_restore_dialog_title">Restaurar dados existentes</string>
     <string name="contributed_by">Contribuído por %s</string>
     <string name="pref_sync_notification_summary">Notificar sobre o progresso da sincronização</string>
     <string name="pref_debug_logging_summary">Escreva informações de depuração no registro do sistema</string>
@@ -639,6 +649,7 @@
     <string name="pref_security_export_passphrase_summary">Os backups serão criptografados com essa senha</string>
     <string name="backup_is_encrypted">O ficheiro de backup está criptografado. Para descriptografá-lo é necessário fornecer sua senha.</string>
     <string name="backup_wrong_password">O ficheiro de backup parece criptografado com uma senha diferente.</string>
+    <string name="backup_error_passphrase_decryption">A senha de backup salva não pode ser descriptografada. Redefina sua senha nas Configurações.</string>
     <string name="passphrase_for_synchronization">Digite uma senha, se quiser que os dados sincronizados nesse destino sejam criptografados.</string>
     <string name="sync_backend_is_encrypted">O destino remoto é criptografado. Você precisa especificar uma senha.</string>
     <string name="sync_backend_wrong_passphrase">O destino remoto parece ter sido criptografado com uma senha diferente.</string>

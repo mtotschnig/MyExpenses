@@ -496,8 +496,18 @@
     <string name="pref_webdav_timeout_title">Thời gian chờ WebDAV (tính bằng giây)</string>
     <string name="sync_state_restored">Trạng thái đồng bộ hóa đã được khôi phục cho %d tài khoản.</string>
     <string name="sync_state_could_not_be_restored">Không thể khôi phục trạng thái đồng bộ hóa cho %d tài khoản.</string>
+    <string name="onboarding_step_1_title">Điều quan trọng trước tiên</string>
+    <string name="onboarding_step_2_title">Giữ an toàn cho dữ liệu</string>
+    <string name="onboarding_step_3_title">Thiết lập ví của bạn</string>
+    <string name="onboarding_account_setup_intro">Tạo tài khoản ban đầu của bạn bên dưới. Bạn có thể thêm các tài khoản khác bất cứ lúc nào.</string>
     <string name="onboarding_restore_from_cloud">Khôi phục từ bản đồng bộ trực tuyến</string>
     <string name="onboarding_restore_from_local">Khôi phục từ tập tin sao lưu trong máy</string>
+    <string name="onboarding_welcome_title">Chào mừng đến với %s</string>
+    <string name="onboarding_welcome_subtitle">Tài chính cá nhân 100% riêng tư &amp; ưu tiên lưu trữ cục bộ</string>
+    <string name="onboarding_privacy_bullet_no_account">Không cần đăng ký tài khoản hay email</string>
+    <string name="onboarding_privacy_bullet_local_only">Dữ liệu tài chính của bạn chỉ nằm duy nhất trên thiết bị của bạn</string>
+    <string name="onboarding_privacy_bullet_byoc">Tùy chọn đồng bộ hóa với bộ nhớ đám mây của riêng bạn (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_restore_dialog_title">Khôi phục dữ liệu hiện có</string>
     <string name="contributed_by">Đóng góp bởi %s</string>
     <string name="pref_sync_notification_summary">Thông báo về quá trình đồng bộ hoá</string>
     <string name="pref_debug_logging_summary">Ghi thông tin gỡ lỗi vào nhật ký hệ thống</string>
@@ -843,6 +853,7 @@
     <string name="pref_sync_changes_immediately_summary">Viết các thay đổi cục bộ ngay lập tức vào phần phụ trợ</string>
     <string name="synchronization_postponed">Đồng bộ hóa bị hoãn lại.</string>
     <string name="backup_wrong_password">Tệp sao lưu dường như được mã hóa bằng một cụm mật khẩu khác.</string>
+    <string name="backup_error_passphrase_decryption">Không thể giải mã cụm mật khẩu sao lưu đã lưu. Vui lòng đặt lại cụm mật khẩu của bạn trong Cài đặt.</string>
     <string name="passphrase_for_synchronization">Nhập cụm mật khẩu, nếu bạn muốn dữ liệu đồng bộ hóa trên chương trình phụ trợ này được mã hóa.</string>
     <string name="sync_backend_is_encrypted">Backend từ xa được mã hóa. Bạn cần chỉ định một cụm mật khẩu.</string>
     <string name="sync_backend_wrong_passphrase">Phụ trợ từ xa dường như được mã hóa bằng một cụm mật khẩu khác.</string>

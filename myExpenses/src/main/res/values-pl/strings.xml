@@ -529,8 +529,18 @@
     <string name="pref_webdav_timeout_title">Limit czasu WebDAV (w sekundach)</string>
     <string name="sync_state_restored">Stan synchronizacji został przywrócony dla %d kont.</string>
     <string name="sync_state_could_not_be_restored">Nie można przywrócić stanu synchronizacji dla %d kont.</string>
+    <string name="onboarding_step_1_title">Najpierw najważniejsze</string>
+    <string name="onboarding_step_2_title">Zadbaj o bezpieczeństwo</string>
+    <string name="onboarding_step_3_title">Skonfiguruj swój portfel</string>
+    <string name="onboarding_account_setup_intro">Utwórz swoje pierwsze konto poniżej. Dodatkowe konta możesz dodać w dowolnym momencie.</string>
     <string name="onboarding_restore_from_cloud">Przywróć z synchronizowanej chmury</string>
     <string name="onboarding_restore_from_local">Przywróć lokalną kopię</string>
+    <string name="onboarding_welcome_title">Witamy w %s</string>
+    <string name="onboarding_welcome_subtitle">W 100% prywatne i lokalne finanse osobiste</string>
+    <string name="onboarding_privacy_bullet_no_account">Nie wymaga zakładania konta ani rejestracji e-mail</string>
+    <string name="onboarding_privacy_bullet_local_only">Twoje dane finansowe pozostają wyłącznie na Twoim urządzeniu</string>
+    <string name="onboarding_privacy_bullet_byoc">Opcjonalna synchronizacja z własną chmurą (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_restore_dialog_title">Przywróć istniejące dane</string>
     <string name="contributed_by">Wniesione przez %s</string>
     <string name="pref_sync_notification_summary">Powiadamiaj o postępie synchronizacji</string>
     <string name="pref_debug_logging_summary">Zapisuj informacje debugowania w dzienniku systemowym</string>
@@ -839,6 +849,7 @@
     <string name="debt_installment_pay">Płacę ratę w wysokości %s.</string>
     <string name="notifications_permission_required_planner"><i>{app_name}</i> potrzebuje uprawnień do wysyłania powiadomień o księgowaniu przyszłych transakcji.</string>
     <string name="backup_wrong_password">Plik kopii zapasowej wydaje się zaszyfrowany przy użyciu innego hasła.</string>
+    <string name="backup_error_passphrase_decryption">Zapisane hasło kopii zapasowej nie może zostać odszyfrowane. Zresetuj swoje hasło w Ustawieniach.</string>
     <string name="menu_tag">Tag</string>
     <string name="warning_delete_category_with_budget">Dla co najmniej jednej wybranej kategorii istnieją przydziały budżetowe, które również zostaną usunięte.</string>
     <string name="backup_save_to_sync_backend">Zapisz w %s</string>

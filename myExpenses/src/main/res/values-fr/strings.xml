@@ -525,8 +525,18 @@
     <string name="pref_webdav_timeout_title">Expiration du délai WebDAV (en secondes)</string>
     <string name="sync_state_restored">L\'état de synchronisation a été restauré pour %d comptes.</string>
     <string name="sync_state_could_not_be_restored">L\'état de synchronisation n\'a pas pu être restauré pour %d comptes.</string>
+    <string name="onboarding_step_1_title">L\'essentiel d\'abord</string>
+    <string name="onboarding_step_2_title">Gardez vos données en sécurité</string>
+    <string name="onboarding_step_3_title">Configurez votre portefeuille</string>
+    <string name="onboarding_account_setup_intro">Créez votre premier compte ci-dessous. Vous pourrez ajouter d\'autres comptes à tout moment.</string>
     <string name="onboarding_restore_from_cloud">Restaurer à partir de la synchronisation distante</string>
     <string name="onboarding_restore_from_local">Restaurer le fichier de sauvegarde local</string>
+    <string name="onboarding_welcome_title">Bienvenue dans %s</string>
+    <string name="onboarding_welcome_subtitle">Finances personnelles 100 % privées et locales</string>
+    <string name="onboarding_privacy_bullet_no_account">Aucun compte ni inscription par e-mail requis</string>
+    <string name="onboarding_privacy_bullet_local_only">Vos données financières restent exclusivement sur votre appareil</string>
+    <string name="onboarding_privacy_bullet_byoc">Synchronisation facultative avec votre propre stockage cloud (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_restore_dialog_title">Restaurer des données existantes</string>
     <string name="contributed_by">Contribution de %s</string>
     <string name="pref_sync_notification_summary">Notifier sur la progression de la synchronisation</string>
     <string name="pref_debug_logging_summary">Écrire des informations de débogage dans le journal du système</string>
@@ -638,6 +648,7 @@
     <string name="pref_security_export_passphrase_summary">Les sauvegardes seront cryptées avec cette phrase secrète</string>
     <string name="backup_is_encrypted">Le fichier de sauvegarde est crypté. Pour le déchiffrer, vous devez spécifier sa phrase secrète.</string>
     <string name="backup_wrong_password">Le fichier de sauvegarde semble crypté avec une phrase secrète différente.</string>
+    <string name="backup_error_passphrase_decryption">La phrase secrète de sauvegarde enregistrée ne peut pas être déchiffrée. Veuillez réinitialiser votre phrase secrète dans les Paramètres.</string>
     <string name="passphrase_for_synchronization">Entrez une phrase secrète si vous souhaitez que les données de synchronisation sur ce backend soient cryptées.</string>
     <string name="sync_backend_is_encrypted">Le backend distant est crypté. Vous devez spécifier une phrase secrète.</string>
     <string name="sync_backend_wrong_passphrase">Le backend distant semble crypté avec une phrase secrète différente.</string>

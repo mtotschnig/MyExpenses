@@ -534,8 +534,18 @@
     <string name="pref_webdav_timeout_title">Время ожидания WebDAV (в секундах)</string>
     <string name="sync_state_restored">Состояние синхронизации было восстановлено для %d счетов.</string>
     <string name="sync_state_could_not_be_restored">Не удалось восстановить состояние синхронизации для %d счетов.</string>
+    <string name="onboarding_step_1_title">Сначала о главном</string>
+    <string name="onboarding_step_2_title">Храните в безопасности</string>
+    <string name="onboarding_step_3_title">Настройте свой кошелёк</string>
+    <string name="onboarding_account_setup_intro">Создайте свой первый счёт ниже. Дополнительные счета можно добавить в любое время.</string>
     <string name="onboarding_restore_from_cloud">Восстановить из облака</string>
     <string name="onboarding_restore_from_local">Восстановить из локального файла</string>
+    <string name="onboarding_welcome_title">Добро пожаловать в %s</string>
+    <string name="onboarding_welcome_subtitle">100% приватные и локальные личные финансы</string>
+    <string name="onboarding_privacy_bullet_no_account">Не требуется регистрация учётной записи или электронной почты</string>
+    <string name="onboarding_privacy_bullet_local_only">Ваши финансовые данные остаются исключительно на вашем устройстве</string>
+    <string name="onboarding_privacy_bullet_byoc">Необязательная синхронизация с вашим собственным облачным хранилищем (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_restore_dialog_title">Восстановить существующие данные</string>
     <string name="contributed_by">Вклад внесен %s</string>
     <string name="pref_sync_notification_summary">Уведомить о состоянии синхронизации</string>
     <string name="pref_debug_logging_summary">Записывать отладочную информацию в системный лог</string>
@@ -648,6 +658,7 @@
     <string name="pref_security_export_passphrase_summary">Резервные копии будут зашифрованы этой парольной фразой</string>
     <string name="backup_is_encrypted">Файл резервной копии зашифрован. Чтобы расшифровать его, вам нужно указать его парольную фразу. </string>
     <string name="backup_wrong_password">Файл резервной копии кажется зашифрован с другой парольной фразой.</string>
+    <string name="backup_error_passphrase_decryption">Невозможно расшифровать сохранённую парольную фразу резервной копии. Пожалуйста, сбросьте парольную фразу в Настройках.</string>
     <string name="passphrase_for_synchronization">Введите парольную фразу, если вы хотите, чтобы данные синхронизации на этом сервере были зашифрованы.</string>
     <string name="sync_backend_is_encrypted">Удаленный сервер зашифрован. Вам нужно указать парольную фразу.</string>
     <string name="sync_backend_wrong_passphrase">Удаленный сервер кажется зашифрован с другой парольной фразой.</string>
