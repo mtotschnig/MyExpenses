@@ -529,10 +529,6 @@
     <string name="onboarding_privacy_bullet_no_account">Nevyžaduje sa žiadna registrácia účtu ani e-mailu</string>
     <string name="onboarding_privacy_bullet_local_only">Vaše finančné údaje zostávajú výlučne vo vašom zariadení</string>
     <string name="onboarding_privacy_bullet_byoc">Voliteľná synchronizácia s vlastným cloudovým úložiskom (WebDAV, Nextcloud, Disk, Dropbox)</string>
-    <string name="onboarding_btn_restore">Obnoviť zálohu alebo synchronizáciu</string>
-    <string name="onboarding_step_account">Nastavenie účtu</string>
-    <string name="onboarding_step_privacy">Súkromie a zabezpečenie</string>
-    <string name="onboarding_btn_finish">Začať používať %s</string>
     <string name="onboarding_restore_dialog_title">Obnoviť existujúce údaje</string>
     <string name="contributed_by">Prispel %s</string>
     <string name="pref_sync_notification_summary">Upozorňovať na priebeh synchronizácie</string>

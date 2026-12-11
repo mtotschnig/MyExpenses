@@ -622,7 +622,7 @@ private fun OnboardingBottomBar(
                 IconButton(onClick = onRestoreClick) {
                     Icon(
                         imageVector = Icons.Default.CloudDownload,
-                        contentDescription = stringResource(R.string.onboarding_btn_restore),
+                        contentDescription = stringResource(R.string.menu_restore),
                         tint = MaterialTheme.colorScheme.primary
                     )
                 }

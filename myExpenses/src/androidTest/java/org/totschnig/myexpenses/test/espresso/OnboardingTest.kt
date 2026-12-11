@@ -79,7 +79,7 @@ class OnboardingTest : BaseUiTest<OnboardingActivity>() {
     @Test
     fun onboarding_opensRestoreBottomSheet() {
         // Click bottom-left restore icon button in fixed bottom bar
-        composeTestRule.onNodeWithContentDescription(getString(R.string.onboarding_btn_restore))
+        composeTestRule.onNodeWithContentDescription(getString(R.string.menu_restore))
             .performClick()
 
         // Verify bottom sheet options appear
