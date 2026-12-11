@@ -157,18 +157,23 @@ class GoogleDriveBackendProvider internal constructor(
         mimeType: String,
         driveFolder: File
     ) {
-        val file = driveServiceHelper.createFile(
-            driveFolder.id, fileName, mimeType, null
-        )
-        try {
-            driveServiceHelper.saveFile(file.id, mimeType, contents)
-        } catch (e: Exception) {
+        val existingFile = driveServiceHelper.getFileByNameAndParent(driveFolder, fileName)
+        if (existingFile != null) {
+            driveServiceHelper.saveFile(existingFile.id, mimeType, contents)
+        } else {
+            val file = driveServiceHelper.createFile(
+                driveFolder.id, fileName, mimeType, null
+            )
             try {
-                driveServiceHelper.delete(file.id)
+                driveServiceHelper.saveFile(file.id, mimeType, contents)
             } catch (e: Exception) {
-                log().w(e)
+                try {
+                    driveServiceHelper.delete(file.id)
+                } catch (e: Exception) {
+                    log().w(e)
+                }
+                throw e
             }
-            throw e
         }
     }
 

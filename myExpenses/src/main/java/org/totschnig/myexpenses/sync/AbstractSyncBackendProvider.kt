@@ -104,43 +104,56 @@ abstract class AbstractSyncBackendProvider<Res>(protected val context: Context) 
         create: Boolean,
     ) {
         this.encryptionPassword = encryptionPassword
+        this.syncSalt = null
+        this.cachedSecretKey = null
         val token = encryptionToken
         // One salt per sync account: the one embedded in the V2 encryption token. All devices then
         // derive the same key once per setUp and every file written with it decrypts with the
         // cached key. A new salt is only generated if there is no token yet or a legacy V1 token.
-        val tokenSalt = token?.let {
-            runCatching {
-                EncryptionHelper.extractSaltV2(Base64.decode(it, Base64.DEFAULT))
-            }.getOrNull()
-        }
-        if (encryptionPassword != null) {
-            val salt = tokenSalt ?: EncryptionHelper.generateRandom(EncryptionHelper.SALT_LENGTH)
-            this.syncSalt = salt
-            this.cachedSecretKey = EncryptionHelper.generateSymmetricKeyFromPasswordV2(encryptionPassword, salt)
-        } else {
-            this.syncSalt = null
-            this.cachedSecretKey = null
-        }
         token?.also {
             if (encryptionPassword == null) {
                 throw encrypted(context)
             } else {
+                val tokenSalt = runCatching {
+                    EncryptionHelper.extractSaltV2(Base64.decode(it, Base64.DEFAULT))
+                }.getOrNull()
+                if (tokenSalt != null) {
+                    deriveAndCacheKey(encryptionPassword, tokenSalt)
+                }
                 try {
                     decrypt(it)
                 } catch (_: GeneralSecurityException) {
+                    this.syncSalt = null
+                    this.cachedSecretKey = null
                     throw wrongPassphrase(context)
                 }
-                if (tokenSalt == null) migrateLegacyToken()
+                if (tokenSalt == null) {
+                    deriveAndCacheKey(
+                        encryptionPassword,
+                        EncryptionHelper.generateRandom(EncryptionHelper.SALT_LENGTH)
+                    )
+                    migrateLegacyToken()
+                }
             }
         } ?: run {
             if (encryptionPassword != null) {
                 if (create && isEmpty) {
+                    deriveAndCacheKey(
+                        encryptionPassword,
+                        EncryptionHelper.generateRandom(EncryptionHelper.SALT_LENGTH)
+                    )
                     initEncryption()
                 } else {
                     throw notEncrypted(context)
                 }
             }
         }
+    }
+
+    @Throws(GeneralSecurityException::class)
+    private fun deriveAndCacheKey(password: String, salt: ByteArray) {
+        this.syncSalt = salt
+        this.cachedSecretKey = EncryptionHelper.generateSymmetricKeyFromPasswordV2(password, salt)
     }
 
     /**

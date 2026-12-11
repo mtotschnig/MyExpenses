@@ -83,15 +83,25 @@ public class EncryptionHelper {
     return new SecretKeySpec(sha.digest(password.getBytes(StandardCharsets.UTF_8)), "AES");
   }
 
-  public static SecretKey generateSymmetricKeyFromPasswordV2(String password, byte[] salt)
+  public static SecretKey generateSymmetricKeyFromPasswordV2(@NonNull String password, @NonNull byte[] salt)
       throws GeneralSecurityException {
     PBEKeySpec spec = new PBEKeySpec(password.toCharArray(), salt, PBKDF2_ITERATIONS, 256);
+    byte[] keyBytes = null;
     try {
       SecretKeyFactory factory = SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256");
-      byte[] keyBytes = factory.generateSecret(spec).getEncoded();
+      keyBytes = factory.generateSecret(spec).getEncoded();
       return new SecretKeySpec(keyBytes, "AES");
     } finally {
       spec.clearPassword();
+      if (keyBytes != null) {
+        Arrays.fill(keyBytes, (byte) 0);
+      }
+    }
+  }
+
+  private static void validateSalt(byte[] salt) {
+    if (salt == null || salt.length != SALT_LENGTH) {
+      throw new IllegalArgumentException("Salt must be " + SALT_LENGTH + " bytes");
     }
   }
 
@@ -112,6 +122,7 @@ public class EncryptionHelper {
   }
 
   public static byte[] encrypt(byte[] plaintext, SecretKey secretKey, byte[] salt) throws GeneralSecurityException {
+    validateSalt(salt);
     final byte[] magicNumber = MAGIC_NUMBER_V2.getBytes(StandardCharsets.UTF_8);
     final byte[] iv = generateRandom(ENCRYPTION_IV_LENGTH);
     final byte[] cipherText = encrypt(secretKey, new GCMParameterSpec(GCM_TAG_LENGTH, iv), plaintext);
@@ -192,6 +203,7 @@ public class EncryptionHelper {
 
   public static OutputStream encrypt(@NonNull OutputStream outputStream, SecretKey secretKey, byte[] salt)
       throws IOException, GeneralSecurityException {
+    validateSalt(salt);
     outputStream.write(MAGIC_NUMBER_V2.getBytes(StandardCharsets.UTF_8));
     outputStream.write(salt);
     final Cipher cipher = Cipher.getInstance(ALGORITHM_SYMMETRIC);
@@ -269,10 +281,12 @@ public class EncryptionHelper {
   public static boolean isEncrypted(@NonNull InputStream pb) throws IOException {
     final int magicLength = MAGIC_NUMBER_V2.length();
     byte[] magic = new byte[magicLength];
-    //noinspection ResultOfMethodCallIgnored
-    pb.read(magic);
-    if (pb instanceof PushbackInputStream) {
-      ((PushbackInputStream) pb).unread(magic);
+    int bytesRead = read(pb, magic);
+    if (pb instanceof PushbackInputStream && bytesRead > 0) {
+      ((PushbackInputStream) pb).unread(magic, 0, bytesRead);
+    }
+    if (bytesRead < magicLength) {
+      return false;
     }
     String magicStr = new String(magic, StandardCharsets.UTF_8);
     return MAGIC_NUMBER_V2.equals(magicStr) || MAGIC_NUMBER_V1.equals(magicStr);
@@ -287,6 +301,7 @@ public class EncryptionHelper {
 
   public static InputStream encrypt(InputStream inputStream, SecretKey secretKey, byte[] salt)
       throws GeneralSecurityException {
+    validateSalt(salt);
     InputStream magicNumber = new ByteArrayInputStream(MAGIC_NUMBER_V2.getBytes(StandardCharsets.UTF_8));
     InputStream saltStream = new ByteArrayInputStream(salt);
     final Cipher cipher = Cipher.getInstance(ALGORITHM_SYMMETRIC);
