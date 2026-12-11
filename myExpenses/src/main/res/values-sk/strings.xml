@@ -848,7 +848,7 @@
     <string name="debt_installment_receive">Dostávám splátku %s.</string>
     <string name="debt_lend_additional">Pújčuji %s.</string>
     <string name="debt_borrow_additional">Pújčuji si %s.</string>
-    <string name="debt_paid_off_other">%sdluh je splacen.</string>
+    <string name="debt_paid_off_other">Dlh osoby %s je splatený.</string>
     <string name="debt_paid_off_self">Múj dluh je splacen.</string>
     <string name="debt_balance_i_owe">Nyní dlužím %s.</string>
     <string name="debt_balance_they_owe">%1$s nyní dluží %2$s.</string>
