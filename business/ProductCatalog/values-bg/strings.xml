@@ -44,6 +44,6 @@
     <string name="print_description">Експортирайте и печатайте списъци с транзакции и извлечения в PDF.</string>
     <string name="synchronization_title">Облачна синхронизация</string>
     <string name="synchronization_description">Синхронизирайте финансовите си данни между устройства чрез облака.</string>
-    <string name="adfree_title">Без реклами</string>
+    <string name="adfree_title">Без реклaми</string>
     <string name="adfree_description">Премахнете всички реклами завинаги за комфортно проследяване без разсейване.</string>
 </resources>
