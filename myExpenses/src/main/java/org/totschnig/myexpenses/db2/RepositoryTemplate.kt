@@ -9,6 +9,7 @@ import androidx.core.content.contentValuesOf
 import java.lang.UnsupportedOperationException
 import java.time.LocalDate
 import kotlin.math.roundToLong
+import kotlinx.coroutines.CancellationException
 import org.totschnig.myexpenses.db2.Repository.Companion.RECORD_SEPARATOR
 import org.totschnig.myexpenses.db2.entities.Plan
 import org.totschnig.myexpenses.db2.entities.Template
@@ -484,7 +485,7 @@ suspend fun Repository.instantiateTemplate(
     planInstanceInfo: PlanInstanceInfo,
     currencyContext: CurrencyContext,
     ifOpen: Boolean = false
-): Result<RepositoryTransaction> {
+): Result<RepositoryTransaction> = runCatching {
     val template = (
         if (ifOpen) {
             loadTemplateIfInstanceIsOpen(
@@ -497,11 +498,12 @@ suspend fun Repository.instantiateTemplate(
         )
         ?: return Result.failure(Exception("Template not found"))
 
-    val account = loadAccount(template.data.accountId)!!
+    val account = loadAccount(template.data.accountId)
+        ?: return Result.failure(Exception("Account not found"))
 
     if (account.isSealed) return Result.failure(AccountSealedException())
 
-    val t = createTransaction(
+    createTransaction(
         template.instantiate(currencyContext, exchangeRateHandler, planInstanceInfo)
             .let { transaction ->
                 if (template.data.dynamic) {
@@ -534,11 +536,18 @@ suspend fun Repository.instantiateTemplate(
                     transaction
                 }
             }
-    )
-    if (planInstanceInfo.instanceId != null) {
-        linkTemplateWithTransaction(planInstanceInfo.templateId, t.id, planInstanceInfo.instanceId)
+    ).also { t ->
+        if (planInstanceInfo.instanceId != null) {
+            linkTemplateWithTransaction(
+                planInstanceInfo.templateId,
+                t.id,
+                planInstanceInfo.instanceId
+            )
+        }
     }
-    return Result.success(t)
+}.onFailure {
+    if (it is CancellationException) throw it
+    CrashHandler.report(it)
 }
 
 fun Repository.updateNewPlanEnabled(licenceHandler: LicenceHandler) {

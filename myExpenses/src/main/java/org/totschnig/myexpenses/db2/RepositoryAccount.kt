@@ -52,6 +52,7 @@ import org.totschnig.myexpenses.provider.TransactionProvider.ACCOUNTS_URI
 import org.totschnig.myexpenses.provider.TransactionProvider.AGGREGATE_V2_URI
 import org.totschnig.myexpenses.provider.TransactionProvider.QUERY_PARAMETER_BREAKDOWN_BY_ACCOUNT
 import org.totschnig.myexpenses.provider.TransactionProvider.SORT_URI
+import org.totschnig.myexpenses.provider.TransactionProvider.TEMPLATES_URI
 import org.totschnig.myexpenses.provider.TransactionProvider.TRANSACTIONS_URI
 import org.totschnig.myexpenses.provider.filter.Criterion
 import org.totschnig.myexpenses.provider.getBoolean
@@ -389,6 +390,15 @@ fun Repository.deleteAccount(accountId: Long): String? {
         ops,
         "$KEY_TRANSFER_ACCOUNT = ?",
         arrayOf(accountIdString)
+    )
+    ops.add(
+        ContentProviderOperation.newUpdate(TEMPLATES_URI)
+            .withValue(KEY_TRANSFER_ACCOUNT, null)
+            .withSelection(
+                "$KEY_TRANSFER_ACCOUNT = ? AND $KEY_PARENTID IS NOT NULL",
+                arrayOf(accountIdString)
+            )
+            .build()
     )
     ops.add(
         ContentProviderOperation.newDelete(

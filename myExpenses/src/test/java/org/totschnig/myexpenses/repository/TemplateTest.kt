@@ -1,5 +1,6 @@
 package org.totschnig.myexpenses.repository
 
+import android.content.ContentUris
 import com.google.common.truth.Truth
 import com.google.common.truth.Truth.assertThat
 import java.time.LocalDate
@@ -13,6 +14,7 @@ import org.robolectric.RobolectricTestRunner
 import org.totschnig.myexpenses.BaseTestWithRepository
 import org.totschnig.myexpenses.db2.RepositoryTemplate
 import org.totschnig.myexpenses.db2.createTemplate
+import org.totschnig.myexpenses.db2.deleteAccount
 import org.totschnig.myexpenses.db2.deleteTemplate
 import org.totschnig.myexpenses.db2.entities.Template
 import org.totschnig.myexpenses.db2.findPaymentMethod
@@ -33,6 +35,7 @@ import org.totschnig.myexpenses.model.PreDefinedPaymentMethod
 import org.totschnig.myexpenses.model.generateUuid
 import org.totschnig.myexpenses.provider.CalendarProviderProxy.calculateId
 import org.totschnig.myexpenses.provider.SPLIT_CATID
+import org.totschnig.myexpenses.provider.TransactionProvider.TEMPLATES_URI
 import org.totschnig.myexpenses.util.toEpoch
 import org.totschnig.myexpenses.util.toEpochMillis
 import org.totschnig.myexpenses.viewmodel.PlanInstanceInfo
@@ -262,6 +265,56 @@ class TemplateTest : BaseTestWithRepository() {
         val dateInThePast = LocalDateTime.now().minusDays(30)
         val transaction = template.instantiate(dateInThePast.toEpochMillis()).data
         assertThat(transaction.date).isEqualTo(dateInThePast.toEpoch())
+    }
+
+    @Test
+    fun instantiateCorruptedSplitTemplateReturnsFailure() = runTest {
+        val template = buildSplitTemplateCategory(splitPartCount = 2)
+        // Corrupt the template by deleting one split part so the sum no longer matches parent amount
+        val partId = template.splitParts!!.first().id
+        assertThat(
+            repository.contentResolver.delete(
+                ContentUris.withAppendedId(TEMPLATES_URI, partId),
+                null,
+                null
+            )
+        ).isEqualTo(1)
+
+        val result = repository.instantiateTemplate(
+            exchangeRateHandler,
+            PlanInstanceInfo(templateId = template.id),
+            currencyContext
+        )
+        assertThat(result.isFailure).isTrue()
+        assertThat(result.exceptionOrNull()).isInstanceOf(IllegalArgumentException::class.java)
+    }
+
+    @Test
+    fun deleteTransferAccountPreservesSplitTemplateParts() = runTest {
+        val splitTemplate = buildSplitTemplateCategoryAndTransfer()
+        val standaloneTransferTemplate = buildTransferTemplate()
+
+        repository.deleteAccount(account2)
+
+        assertThat(repository.loadTemplate(standaloneTransferTemplate.id, require = false)).isNull()
+
+        val reloadedSplitTemplate = repository.loadTemplate(splitTemplate.id, require = false)
+        assertThat(reloadedSplitTemplate).isNotNull()
+        val splitParts = reloadedSplitTemplate!!.splitParts!!
+        assertThat(splitParts).hasSize(2)
+        assertThat(splitParts.all { it.data.transferAccountId == null }).isTrue()
+        assertThat(splitParts.sumOf { it.data.amount })
+            .isEqualTo(reloadedSplitTemplate.data.amount)
+
+        val result = repository.instantiateTemplate(
+            exchangeRateHandler,
+            PlanInstanceInfo(templateId = splitTemplate.id),
+            currencyContext
+        )
+        assertThat(result.isSuccess).isTrue()
+        val instantiated = result.getOrThrow()
+        assertThat(instantiated.splitParts).hasSize(2)
+        assertThat(instantiated.splitParts!!.all { it.transferPeer == null }).isTrue()
     }
 
     @Test
