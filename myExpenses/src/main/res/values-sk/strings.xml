@@ -843,7 +843,7 @@
     <string name="notifications_permission_required_webui">Udelením oprávnení k odesílání oznámení múžete rídit stav webového serveru.</string>
     <string name="notifications_permission_required_sync">Udelením oprávnení k odesílání oznámení múžete sledovat prúbeh synchronizačnoch operací.</string>
     <string name="notifications_permission_required_auto_backup">Udelením oprávnení k zasílání oznámení budete informováni o automatických zálohách.</string>
-    <string name="notifications_channel_required">Povolte %skanálu.</string>
+    <string name="notifications_channel_required">Povoľte kanál %s.</string>
     <string name="debt_installment_pay">Platím splátku %s.</string>
     <string name="debt_installment_receive">Dostávám splátku %s.</string>
     <string name="debt_lend_additional">Pújčuji %s.</string>
