@@ -474,8 +474,6 @@
     <string name="pref_webdav_timeout_title">WebDAV 타임아웃 (초)</string>
     <string name="sync_state_restored">%d개 계좌의 동기화 상태가 복원되었습니다.</string>
     <string name="sync_state_could_not_be_restored">%d개 계좌의 동기화 상태를 복원할 수 없습니다.</string>
-    <string name="onboarding_ui_title">{app_name}은(는) 귀하의 기본 설정을 따릅니다</string>
-    <string name="onboarding_data_title">첫 번째 계좌를 설정해 봅시다</string>
     <string name="onboarding_restore_from_cloud">클라우드 동기화에서 복원</string>
     <string name="onboarding_restore_from_local">로컬 백업 파일 복원</string>
     <string name="contributed_by">기여자: %s</string>
@@ -505,7 +503,9 @@
     <string name="auto_fill_account_from_aggregate_only">집계 계좌에서 시작할 때만.</string>
     <string name="sync_auth_exception">인증에 실패했습니다.</string>
     <string name="sync_login_again">다시 로그인하세요.</string>
-    <plurals name="delete_success"><item quantity="other">%d개의 개체가 성공적으로 삭제되었습니다.</item></plurals>
+    <plurals name="delete_success">
+        <item quantity="other">%d개의 개체가 성공적으로 삭제되었습니다.</item>
+    </plurals>
     <string name="feature_deprecated">더 이상 사용되지 않음</string>
     <string name="pref_protection_device_lock_screen_title">기기 화면 잠금</string>
     <string name="pref_warning_only_one_protection">%1$s에 의한 보호를 사용하려면 먼저 %2$s에 의한 보호를 꺼야 합니다.</string>
@@ -718,19 +718,27 @@
     <string name="debt">채무</string>
     <string name="debts">채무</string>
     <string name="warning_party_delete_debt">이 거래처를 삭제하면 해당 거래처에 대해 정의된 채무도 삭제됩니다.</string>
-    <plurals name="debt_mapped_transactions"><item quantity="other">채무 "%1$s"에 %2$d개의 매핑된 거래가 있습니다.</item></plurals>
+    <plurals name="debt_mapped_transactions">
+        <item quantity="other">채무 "%1$s"에 %2$d개의 매핑된 거래가 있습니다.</item>
+    </plurals>
     <string name="object_sealed_debt">개체가 닫힌 채무를 참조합니다.</string>
     <string name="debt_managment">부채 관리</string>
     <string name="title_activity_debt_overview">채무 개요</string>
     <string name="cb_label_merge_accounts">계좌 병합</string>
     <string name="pref_mlkit_script_title">MlKit 스크립트</string>
-    <plurals name="import_categories_icons_updated"><item quantity="other">%1$d개 카테고리가 아이콘으로 업데이트되었습니다.</item></plurals>
+    <plurals name="import_categories_icons_updated">
+        <item quantity="other">%1$d개 카테고리가 아이콘으로 업데이트되었습니다.</item>
+    </plurals>
     <string name="setup_completed">설정 완료</string>
     <string name="menu_parent_category_selection">짧게 탭할 때 상위 카테고리 선택</string>
     <string name="dialog_title_purge_backups">오래된 백업 삭제</string>
     <string name="purge_backups">다음 오래된 백업 파일이 삭제됩니다:</string>
-    <plurals name="purge_backup_success"><item quantity="other">%d개의 오래된 백업 파일이 영구 삭제되었습니다.</item></plurals>
-    <plurals name="purge_backup_failure"><item quantity="other">%d개의 오래된 백업 파일을 삭제할 수 없습니다.</item></plurals>
+    <plurals name="purge_backup_success">
+        <item quantity="other">%d개의 오래된 백업 파일이 영구 삭제되었습니다.</item>
+    </plurals>
+    <plurals name="purge_backup_failure">
+        <item quantity="other">%d개의 오래된 백업 파일을 삭제할 수 없습니다.</item>
+    </plurals>
     <string name="pref_purge_backup_keep_title">유지할 최신 백업 파일의 최대 수</string>
     <string name="pref_purge_backup_require_confirmation_summary">파일이 삭제되기 전에 확인 메시지 표시</string>
     <string name="pref_debug_logging_share_summary">로그 파일 공유</string>
@@ -871,9 +879,15 @@
     <string name="batch_download_result">%d개의 가격이 다운로드되어 데이터베이스에 저장되었습니다.</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">거래 저장 후 새 잔고 표시</string>
     <string name="print_configuration_empty">인쇄할 필드를 하나 이상 추가하세요.</string>
-    <plurals name="import_prices_success_message"><item quantity="other">%d개 행에서 유효한 데이터를 찾았습니다.</item></plurals>
-    <plurals name="import_prices_failure_message"><item quantity="other">%d개 행을 처리할 수 없습니다.</item></plurals>
-    <plurals name="import_trades_missing_assets_message"><item quantity="other">%1$d개 행이 알 수 없는 자산을 참조합니다: %2$s.</item></plurals>
+    <plurals name="import_prices_success_message">
+        <item quantity="other">%d개 행에서 유효한 데이터를 찾았습니다.</item>
+    </plurals>
+    <plurals name="import_prices_failure_message">
+        <item quantity="other">%d개 행을 처리할 수 없습니다.</item>
+    </plurals>
+    <plurals name="import_trades_missing_assets_message">
+        <item quantity="other">%1$d개 행이 알 수 없는 자산을 참조합니다: %2$s.</item>
+    </plurals>
     <string name="confirm_process_file_message">\'%2$s\'에서 \'%1$s\'의 가격을 가져오시겠습니까? 새 가격은 기존 환산 금액에 영향을 미칠 수 있습니다.</string>
     <string name="warning_expense_category_credit">수입 거래에 지출 카테고리를 할당하고 있습니다. 결과적으로 거래는 지출 합계를 줄이고 기본적으로 빨간색으로 표시됩니다.</string>
     <string name="warning_income_category_debit">지출 거래에 수입 카테고리를 할당하고 있습니다. 결과적으로 거래는 수입 합계를 줄이고 기본적으로 녹색으로 표시됩니다.</string>
@@ -884,7 +898,9 @@
     <string name="category_type_sub">하위 카테고리</string>
     <string name="parent_category">상위 카테고리</string>
     <string name="category_description_base">%1$s, %2$d단계</string>
-    <plurals name="category_description_children_suffix"><item quantity="other">, %2$d단계의 하위 카테고리 %1$d개를 포함합니다.</item></plurals>
+    <plurals name="category_description_children_suffix">
+        <item quantity="other">, %2$d단계의 하위 카테고리 %1$d개를 포함합니다.</item>
+    </plurals>
     <string name="edit_account_type">계좌 유형 편집</string>
     <string name="new_account_type">새 계좌 유형</string>
     <string name="pref_account_list_display_configuration_title">계정 목록</string>
@@ -899,7 +915,9 @@
     <string name="aggregate_invisible">보이지 않는 계좌를 집계 계좌 및 대차대조표에 포함</string>
     <string name="select_accounts_for_flag">플래그 %s에 대한 계좌 선택</string>
     <string name="menu_cleanup">정리</string>
-    <plurals name="warning_cleanup_parties"><item quantity="other">%d개의 사용되지 않는 거래처가 삭제됩니다.</item></plurals>
+    <plurals name="warning_cleanup_parties">
+        <item quantity="other">%d개의 사용되지 않는 거래처가 삭제됩니다.</item>
+    </plurals>
     <string name="show_invisible">숨겨진 계좌</string>
     <string name="show_zero">잔고 0인 계좌</string>
     <string name="content_description_clear_party">선택한 거래처 지우기</string>

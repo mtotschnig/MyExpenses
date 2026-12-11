@@ -488,8 +488,6 @@
     <string name="pref_webdav_timeout_title">រយៈពេលផុតកំណត់ WebDAV (គិតជាវិនាទី)</string>
     <string name="sync_state_restored" tools:ignore="PluralsCandidate">ស្ថានភាពធ្វើសមកាលកម្មត្រូវបានស្ដារឡើងវិញសម្រាប់គណនី %d។</string>
     <string name="sync_state_could_not_be_restored" tools:ignore="PluralsCandidate">ស្ថានភាពធ្វើសមកាលកម្មមិនអាចស្ដារឡើងវិញសម្រាប់គណនី %d។</string>
-    <string name="onboarding_ui_title">{app_name} កែប្រែទៅតាមចំណូលចិត្តរបស់អ្នក</string>
-    <string name="onboarding_data_title">សូមរៀបចំគណនីដំបូងរបស់អ្នក</string>
     <string name="onboarding_restore_from_cloud">ស្ដារឡើងវិញពីការធ្វើសមកាលកម្មពពក</string>
     <string name="onboarding_restore_from_local">ស្ដារឯកសារបម្រុងទុកក្នុងស្រុក</string>
     <string name="contributed_by">រួមចំណែកដោយ %s</string>

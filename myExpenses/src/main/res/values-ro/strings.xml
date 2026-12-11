@@ -545,7 +545,6 @@
     <string name="synchronization_start">Se începe sincronizarea pentru contul %s.</string>
     <string name="synchronization_end_success_none">Nu există modificări de sincronizat.</string>
     <string name="sync_state_could_not_be_restored" tools:ignore="PluralsCandidate">Starea de sincronizare nu a putut fi restabilită pentru conturile %d .</string>
-    <string name="onboarding_data_title">Să creăm primul cont</string>
     <string name="sync_io_exception_syncing">Eroare la sincronizarea modificărilor cu serverul.</string>
     <string name="warning_auto_backup_deactivated">Backup-ul automat a fost dezactivat. Puteți să-l porniți din nou din setări după rezolvarea problemei (de exemplu, selectarea unui folder diferit pentru copii de rezervă).</string>
     <string name="sync_io_error_cannot_connect">Nu se poate conecta la backend-ul de sincronizare.</string>
@@ -555,7 +554,6 @@
     <string name="sync_io_exception_unlocking">Eroare la eliminarea blocării din backend-ul la distanță.</string>
     <string name="synchronization_end_success" tools:ignore="PluralsCandidate">%1$d modificări de la distanță au fost scrise în baza de date locală. %2$d modificările locale au fost scrise în backend la distanță.</string>
     <string name="sync_state_restored" tools:ignore="PluralsCandidate">Starea de sincronizare a fost restabilită pentru conturile %d.</string>
-    <string name="onboarding_ui_title">{app_name} se adaptează preferințelor dvs</string>
     <string name="pref_tracking_summary">Permiteți-ne să colectăm date anonime despre modelele de utilizare care ne ajută să planificăm îmbunătățiri.</string>
     <string name="pref_tracking_title">Colectarea datelor de utilizare</string>
     <string name="sync_database_error">A apărut o eroare a bazei de date în timpul sincronizării.</string>

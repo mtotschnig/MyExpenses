@@ -518,8 +518,6 @@
     <string name="pref_webdav_timeout_title">WebDAV காலாவதி நேரம் (நொடிகளில்)</string>
     <string name="sync_state_restored">%d கணக்குகளுக்கான ஒத்திசைவு நிலை மீட்டமைக்கப்பட்டது.</string>
     <string name="sync_state_could_not_be_restored">%d கணக்குகளுக்குக்கான ஒத்திசைவு நிலையை மீட்டமைக்க முடியவில்லை.</string>
-    <string name="onboarding_ui_title">{app_name} உங்கள் விருப்பத்திற்கு ஏற்ப, மாறிக் கொள்ளும்</string>
-    <string name="onboarding_data_title">உங்கள் முதல் கணக்கை அமைப்போம்</string>
     <string name="onboarding_restore_from_cloud">மேகக்கணினி ஒத்திசைவிலிருந்து மீட்டமை</string>
     <string name="onboarding_restore_from_local">உள் காப்புப்பிரதி கோப்பை மீட்டமை</string>
     <string name="contributed_by">%s-ஆல் பங்களிக்கப்பட்டது</string>
@@ -1001,8 +999,8 @@
         <item quantity="other">%d வரிகளை செயலாக்க முடியவில்லை.</item>
     </plurals>
     <plurals name="import_trades_missing_assets_message">
-    <item quantity="one">%1$d வரி அறியப்படாத சொத்துக்களைக் குறிக்கிறது: %2$s.</item>
-    <item quantity="other">%1$d வரிகள் அறியப்படாத சொத்துக்களைக் குறிக்கின்றன: %2$s.</item>
+        <item quantity="one">%1$d வரி அறியப்படாத சொத்துக்களைக் குறிக்கிறது: %2$s.</item>
+        <item quantity="other">%1$d வரிகள் அறியப்படாத சொத்துக்களைக் குறிக்கின்றன: %2$s.</item>
     </plurals>
     <string name="confirm_process_file_message">\'%2$s\' இலிருந்து \'%1$s\'க்கான விலைகளை நிச்சயமாக இறக்குமதி செய்ய விரும்புகிறீர்களா? புதிய விலைகள் ஏற்கனவே உள்ள சமமான தொகைகளை பாதிக்கலாம்.</string>
     <string name="warning_expense_category_credit">வருமான பரிவர்த்தனைக்கு செலவு வகையை ஒதுக்குகிறீர்கள். இதன் விளைவாக, பரிவர்த்தனை உங்கள் செலவுகளின் தொகையைக் குறைக்கும், மேலும் இயல்பாக சிவப்பு நிறத்தில் காட்டப்படும்.</string>

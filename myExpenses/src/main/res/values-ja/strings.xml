@@ -503,8 +503,6 @@
     <string name="pref_webdav_timeout_title">WebDAVタイムアウト（秒）</string>
     <string name="sync_state_restored">%d アカウントの同期状態が復元されました。</string>
     <string name="sync_state_could_not_be_restored">%d のアカウントで同期状態を復元できませんでした。</string>
-    <string name="onboarding_ui_title">{app_name}はあなたのお好みに適応します</string>
-    <string name="onboarding_data_title">最初のアカウントを設定しましょう</string>
     <string name="onboarding_restore_from_cloud">クラウド同期から復元</string>
     <string name="onboarding_restore_from_local">ローカルのバックアップファイルを復元</string>
     <string name="contributed_by">貢献者 %s</string>
@@ -821,24 +819,24 @@
     <string name="debts">債務・債権</string>
     <string name="warning_party_delete_debt">この取引先を削除すると、関連する債務も削除されます。</string>
     <plurals name="debt_mapped_transactions">
-            <item quantity="other">債務 %1$s には %2$d 件の取引が関連付けられています。</item>
-        </plurals>
+        <item quantity="other">債務 %1$s には %2$d 件の取引が関連付けられています。</item>
+    </plurals>
     <string name="object_sealed_debt">オブジェクトは完了した債務を参照しています。</string>
     <string name="title_activity_debt_overview">債務概要</string>
     <string name="cb_label_merge_accounts">勘定を統合</string>
     <string name="pref_mlkit_script_title">MlKit 用スクリプト</string>
     <plurals name="import_categories_icons_updated">
-            <item quantity="other">%1$d 個の分類のアイコンが更新されました。</item>
-        </plurals>
+        <item quantity="other">%1$d 個の分類のアイコンが更新されました。</item>
+    </plurals>
     <string name="setup_completed">セットアップ完了</string>
     <string name="menu_parent_category_selection">短押しで親分類を選択</string>
     <string name="purge_backups">以下の古いバックアップが削除されます:</string>
     <plurals name="purge_backup_success">
-            <item quantity="other">%d 件の古いバックアップが削除されました。</item>
-        </plurals>
+        <item quantity="other">%d 件の古いバックアップが削除されました。</item>
+    </plurals>
     <plurals name="purge_backup_failure">
-            <item quantity="other">%d 件の古いバックアップを削除できませんでした。</item>
-        </plurals>
+        <item quantity="other">%d 件の古いバックアップを削除できませんでした。</item>
+    </plurals>
     <string name="pref_purge_backup_keep_title">保持する最新バックアップの最大数</string>
     <string name="pref_purge_backup_require_confirmation_summary">ファイルを削除する前に確認メッセージを表示</string>
     <string name="pref_debug_logging_share_summary">ログファイルを共有</string>
@@ -967,14 +965,14 @@
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">取引保存後に新しい残高を表示</string>
     <string name="print_configuration_empty">印刷するフィールドを少なくとも1つ追加してください。</string>
     <plurals name="import_prices_success_message">
-            <item quantity="other">%d 行目に有効なデータが見つかりました。</item>
-        </plurals>
+        <item quantity="other">%d 行目に有効なデータが見つかりました。</item>
+    </plurals>
     <plurals name="import_prices_failure_message">
-            <item quantity="other">%d 行を処理できませんでした。</item>
-        </plurals>
+        <item quantity="other">%d 行を処理できませんでした。</item>
+    </plurals>
     <plurals name="import_trades_missing_assets_message">
-            <item quantity="other">%1$d 行が不明な資産を参照しています: %2$s。</item>
-        </plurals>
+        <item quantity="other">%1$d 行が不明な資産を参照しています: %2$s。</item>
+    </plurals>
     <string name="confirm_process_file_message">\'%2$s\' から \'%1$s\' の価格をインポートしてもよろしいですか? 新しい価格は既存の換算額に影響を与える可能性があります。</string>
     <string name="warning_expense_category_credit">収入取引に支出分類を割り当てようとしています。その結果、この取引は支出合計を減少させ、デフォルトでは赤字で表示されます。</string>
     <string name="warning_income_category_debit">支出取引に収入分類を割り当てようとしています。その結果、この取引は収入合計を減少させ、デフォルトでは緑字で表示されます。</string>
@@ -986,8 +984,8 @@
     <string name="parent_category">親分類</string>
     <string name="category_description_base">%1$s、レベル %2$d</string>
     <plurals name="category_description_children_suffix">
-            <item quantity="other">、レベル %2$d の副分類が %1$d 個含まれています。</item>
-        </plurals>
+        <item quantity="other">、レベル %2$d の副分類が %1$d 個含まれています。</item>
+    </plurals>
     <string name="edit_account_type">勘定種類を編集</string>
     <string name="new_account_type">新しい勘定種類</string>
     <string name="pref_print_layout_summary">列の幅と構成を設定</string>
@@ -1002,8 +1000,8 @@
     <string name="select_accounts_for_flag">フラグ %s の勘定を選択</string>
     <string name="menu_cleanup">クリーンアップ</string>
     <plurals name="warning_cleanup_parties">
-            <item quantity="other">%d 件の未使用の取引先が削除されます。</item>
-        </plurals>
+        <item quantity="other">%d 件の未使用の取引先が削除されます。</item>
+    </plurals>
     <string name="show_invisible">非表示の勘定</string>
     <string name="show_zero">残高ゼロの勘定</string>
     <string name="content_description_clear_party">選択した取引先をクリア</string>

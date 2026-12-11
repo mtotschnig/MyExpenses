@@ -515,8 +515,6 @@
     <string name="pref_webdav_timeout_title">WebDAV Zeitüberschreitung (in Sekunden)</string>
     <string name="sync_state_restored">Sync-Status wurde für %d Konten wiederhergestellt.</string>
     <string name="sync_state_could_not_be_restored">Sync-Status konnte für %d Konten nicht wiederhergestellt werden.</string>
-    <string name="onboarding_ui_title">{app_name} passt sich Ihren Vorlieben an</string>
-    <string name="onboarding_data_title">Lassen Sie uns Ihr erstes Konto einrichten</string>
     <string name="onboarding_restore_from_cloud">Wiederherstellung von Cloud-Synchronisation</string>
     <string name="onboarding_restore_from_local">Wiederherstellung einer lokalen Sicherungsdatei</string>
     <string name="contributed_by">Beigetragen von %s</string>

@@ -747,7 +747,6 @@
     <string name="sync_io_exception_setup_remote_account">خطا هنگام راه اندازی حساب سرور.</string>
     <string name="sync_io_exception_locking">سرور قفل است یا نمی تواند قفل شود.</string>
     <string name="sync_success_reset_account_data">داده های سرور برای حساب %s حذف شده است.</string>
-    <string name="onboarding_data_title">اجازه دهید اولین حساب شما را راه اندازی کنیم</string>
     <string name="sync_io_exception_unlocking">خطا هنگام برداشتن قفل از سرور.</string>
     <string name="sync_io_exception_syncing">خطا هنگام همگام سازی تغییرات با سرور.</string>
     <string name="progress_dialog_checking_sync_backend">در خال تایید سرور</string>
@@ -770,7 +769,6 @@
     <string name="contributed_by">ارائه شده توسط %s</string>
     <string name="pref_sync_notification_summary">از پیشرفت همگام سازی مطلع شوید</string>
     <string name="pref_tracking_title">جمع آوری داده ها کاربردی</string>
-    <string name="onboarding_ui_title">{app_name} با اولویت شما سازگار است</string>
     <string name="pref_debug_logging_summary">اطلاعات اشکال زدایی را در گزارش سیستم بنویسید</string>
     <string name="contrib_feature_category_tree_label">دسته بندی درختی</string>
     <string name="dialog_contrib_usage_limit_with_dialog">با وضعیت مجوز فعلی شما (%1$s)، این گفتگو در هر استفاده، نمایش داده می شود.</string>
