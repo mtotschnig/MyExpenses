@@ -8,6 +8,7 @@ import android.os.Parcelable
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.lifecycle.liveData
 import androidx.lifecycle.viewModelScope
+import javax.inject.Inject
 import kotlinx.coroutines.launch
 import kotlinx.parcelize.Parcelize
 import org.totschnig.myexpenses.MyApplication
@@ -25,7 +26,6 @@ import org.totschnig.myexpenses.util.ExchangeRateHandler
 import org.totschnig.myexpenses.util.ShortcutHelper
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import org.totschnig.myexpenses.viewmodel.data.PlanInstanceState
-import javax.inject.Inject
 
 @Parcelize
 data class PlanInstanceInfo(
@@ -33,7 +33,7 @@ data class PlanInstanceInfo(
     val instanceId: Long? = null,
     val date: Long? = null,
     val transactionId: Long? = null,
-    val state: PlanInstanceState = PlanInstanceState.OPEN,
+    val state: PlanInstanceState = PlanInstanceState.OPEN
 ) : Parcelable
 
 class TemplatesListViewModel(application: Application) :
@@ -49,7 +49,8 @@ class TemplatesListViewModel(application: Application) :
                 ContentValues().apply {
                     put(KEY_DEFAULT_ACTION, action.name)
                 },
-                "$KEY_ROWID IN (${itemIds.joinToString()})", null
+                "$KEY_ROWID IN (${itemIds.joinToString()})",
+                null
             ) == itemIds.size
             val context = getApplication<MyApplication>()
             val shortcuts = ShortcutManagerCompat.getShortcuts(
@@ -76,19 +77,23 @@ class TemplatesListViewModel(application: Application) :
 
     fun newFromTemplate(vararg plans: PlanInstanceInfo) =
         liveData(context = coroutineContext()) {
-            emit(plans.map { plan ->
-                repository.instantiateTemplate(
-                    exchangeRateHandler,
-                    plan,
-                    currencyContext
-                )
-            }.sumOf { if (it.isFailure) 0 else 1 })
+            emit(
+                plans.map { plan ->
+                    repository.instantiateTemplate(
+                        exchangeRateHandler,
+                        plan,
+                        currencyContext
+                    )
+                }.sumOf { if (it.isFailure) 0 else 1 }
+            )
         }
 
     fun instantiateTemplateForResult(templateId: Long) = liveData(context = coroutineContext()) {
         emit(
             repository.instantiateTemplate(
-                exchangeRateHandler, PlanInstanceInfo(templateId), currencyContext
+                exchangeRateHandler,
+                PlanInstanceInfo(templateId),
+                currencyContext
             )
         )
     }
@@ -102,7 +107,9 @@ class TemplatesListViewModel(application: Application) :
                 TransactionProvider.PLAN_INSTANCE_SINGLE_URI(
                     instance.templateId,
                     instance.instanceId!!
-                ), null, null
+                ),
+                null,
+                null
             )
         }
     }
@@ -118,7 +125,8 @@ class TemplatesListViewModel(application: Application) :
                     putNull(KEY_TRANSACTIONID)
                     put(KEY_TEMPLATEID, instance.templateId)
                     put(KEY_INSTANCEID, instance.instanceId!!)
-                })
+                }
+            )
         }
     }
 
@@ -135,7 +143,8 @@ class TemplatesListViewModel(application: Application) :
                 ContentValues(1).apply {
                     put(KEY_INSTANCEID, instance.instanceId)
                 },
-                "$KEY_TRANSACTIONID = ?", whereArguments
+                "$KEY_TRANSACTIONID = ?",
+                whereArguments
             )
             if (update == 1) {
                 if (adjustDate) {
@@ -144,7 +153,8 @@ class TemplatesListViewModel(application: Application) :
                         ContentValues(1).apply {
                             put(KEY_DATE, instance.date!! / 1000)
                         },
-                        "$KEY_ROWID = ?", whereArguments
+                        "$KEY_ROWID = ?",
+                        whereArguments
                     )
                 }
             } else {

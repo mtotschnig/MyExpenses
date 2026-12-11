@@ -1361,7 +1361,6 @@
     <ID>NewLineAtEndOfFile:TemplateShortcutSelect.kt:org.totschnig.myexpenses.activity.TemplateShortcutSelect.kt</ID>
     <ID>NewLineAtEndOfFile:TemplateWidget.kt:org.totschnig.myexpenses.widget.TemplateWidget.kt</ID>
     <ID>NewLineAtEndOfFile:TemplateWidgetService.kt:org.totschnig.myexpenses.widget.TemplateWidgetService.kt</ID>
-    <ID>NewLineAtEndOfFile:TemplatesListViewModel.kt:org.totschnig.myexpenses.viewmodel.TemplatesListViewModel.kt</ID>
     <ID>NewLineAtEndOfFile:TestMyApplication.kt:org.totschnig.myexpenses.TestMyApplication.kt</ID>
     <ID>NewLineAtEndOfFile:TextCriterion.kt:org.totschnig.myexpenses.provider.filter.TextCriterion.kt</ID>
     <ID>NewLineAtEndOfFile:TextUtilsTest.kt:org.totschnig.myexpenses.util.TextUtilsTest.kt</ID>
