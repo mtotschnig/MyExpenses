@@ -627,12 +627,8 @@ fun cacheSyncState(context: Context) {
     }
 }
 
-const val CALENDAR_FULL_PATH_PROJECTION: String = (
-    "ifnull(" +
-        Calendars.ACCOUNT_NAME + ",'') || '/' ||" + "ifnull(" +
-        Calendars.ACCOUNT_TYPE + ",'') || '/' ||" + "ifnull(" + Calendars.NAME +
-        ",'')"
-    )
+const val CALENDAR_FULL_PATH_PROJECTION: String =
+    "ifnull(${Calendars.ACCOUNT_NAME},'') || '/' ||ifnull(${Calendars.ACCOUNT_TYPE},'') || '/' ||ifnull(${Calendars.NAME},'')"
 
 fun getCalendarPath(contentResolver: ContentResolver, calendarId: String) =
     contentResolver.query(
