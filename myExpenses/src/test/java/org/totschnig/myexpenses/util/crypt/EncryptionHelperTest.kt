@@ -3,6 +3,7 @@ package org.totschnig.myexpenses.util.crypt
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.ByteArrayInputStream
@@ -133,6 +134,36 @@ class EncryptionHelperTest {
     fun decrypt_invalidMagicNumber_throwsException() {
         val invalidMagicData = "INVALID_MAGIC_HEADER_DATA_STREAM".toByteArray(StandardCharsets.UTF_8)
         EncryptionHelper.decrypt(invalidMagicData, testPassword)
+    }
+
+    @Test
+    fun extractSaltV2_returnsEmbeddedSalt() {
+        val salt = EncryptionHelper.generateRandom(EncryptionHelper.SALT_LENGTH)
+        val key = EncryptionHelper.generateSymmetricKeyFromPasswordV2(testPassword, salt)
+        val encrypted = EncryptionHelper.encrypt(testData, key, salt)
+
+        assertArrayEquals(salt, EncryptionHelper.extractSaltV2(encrypted))
+    }
+
+    @Test
+    fun extractSaltV2_returnsNullForV1AndShortInput() {
+        val v1 = "ME_ENC_01".toByteArray(StandardCharsets.UTF_8) + ByteArray(40)
+        assertNull(EncryptionHelper.extractSaltV2(v1))
+        assertNull(EncryptionHelper.extractSaltV2("ME_ENC_02".toByteArray(StandardCharsets.UTF_8)))
+    }
+
+    @Test(expected = GeneralSecurityException::class)
+    fun decrypt_v2_truncatedHeader_throwsException() {
+        val encrypted = EncryptionHelper.encrypt(testData, testPassword)
+        val truncated = encrypted.copyOf(EncryptionHelper.MAGIC_NUMBER_V2.length + 5)
+        EncryptionHelper.decrypt(truncated, testPassword)
+    }
+
+    @Test(expected = GeneralSecurityException::class)
+    fun decrypt_v2_tamperedCiphertext_throwsException() {
+        val encrypted = EncryptionHelper.encrypt(testData, testPassword)
+        encrypted[encrypted.size - 1] = (encrypted[encrypted.size - 1].toInt() xor 1).toByte()
+        EncryptionHelper.decrypt(encrypted, testPassword)
     }
 
     private fun ByteArray.toHex(): String = joinToString("") { "%02x".format(it) }

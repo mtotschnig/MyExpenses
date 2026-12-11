@@ -38,7 +38,6 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
 import java.security.spec.AlgorithmParameterSpec;
-import java.security.spec.KeySpec;
 import java.util.Arrays;
 import java.util.Collections;
 
@@ -86,10 +85,24 @@ public class EncryptionHelper {
 
   public static SecretKey generateSymmetricKeyFromPasswordV2(String password, byte[] salt)
       throws GeneralSecurityException {
-    KeySpec spec = new PBEKeySpec(password.toCharArray(), salt, PBKDF2_ITERATIONS, 256);
-    SecretKeyFactory factory = SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256");
-    byte[] keyBytes = factory.generateSecret(spec).getEncoded();
-    return new SecretKeySpec(keyBytes, "AES");
+    PBEKeySpec spec = new PBEKeySpec(password.toCharArray(), salt, PBKDF2_ITERATIONS, 256);
+    try {
+      SecretKeyFactory factory = SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256");
+      byte[] keyBytes = factory.generateSecret(spec).getEncoded();
+      return new SecretKeySpec(keyBytes, "AES");
+    } finally {
+      spec.clearPassword();
+    }
+  }
+
+  /**
+   * @return the salt embedded in a V2 ciphertext, or null if the input is not in V2 format
+   */
+  public static @Nullable byte[] extractSaltV2(@NonNull byte[] cipherText) {
+    final byte[] magic = MAGIC_NUMBER_V2.getBytes(StandardCharsets.UTF_8);
+    if (cipherText.length < magic.length + SALT_LENGTH) return null;
+    if (!Arrays.equals(Arrays.copyOfRange(cipherText, 0, magic.length), magic)) return null;
+    return Arrays.copyOfRange(cipherText, magic.length, magic.length + SALT_LENGTH);
   }
 
   public static byte[] encrypt(byte[] plaintext, String password) throws GeneralSecurityException {

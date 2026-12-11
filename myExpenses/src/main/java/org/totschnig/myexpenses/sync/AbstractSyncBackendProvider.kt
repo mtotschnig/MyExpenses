@@ -104,15 +104,24 @@ abstract class AbstractSyncBackendProvider<Res>(protected val context: Context) 
         create: Boolean,
     ) {
         this.encryptionPassword = encryptionPassword
+        val token = encryptionToken
+        // One salt per sync account: the one embedded in the V2 encryption token. All devices then
+        // derive the same key once per setUp and every file written with it decrypts with the
+        // cached key. A new salt is only generated if there is no token yet or a legacy V1 token.
+        val tokenSalt = token?.let {
+            runCatching {
+                EncryptionHelper.extractSaltV2(Base64.decode(it, Base64.DEFAULT))
+            }.getOrNull()
+        }
         if (encryptionPassword != null) {
-            val salt = EncryptionHelper.generateRandom(EncryptionHelper.SALT_LENGTH)
+            val salt = tokenSalt ?: EncryptionHelper.generateRandom(EncryptionHelper.SALT_LENGTH)
             this.syncSalt = salt
             this.cachedSecretKey = EncryptionHelper.generateSymmetricKeyFromPasswordV2(encryptionPassword, salt)
         } else {
             this.syncSalt = null
             this.cachedSecretKey = null
         }
-        encryptionToken?.also {
+        token?.also {
             if (encryptionPassword == null) {
                 throw encrypted(context)
             } else {
@@ -121,6 +130,7 @@ abstract class AbstractSyncBackendProvider<Res>(protected val context: Context) 
                 } catch (_: GeneralSecurityException) {
                     throw wrongPassphrase(context)
                 }
+                if (tokenSalt == null) migrateLegacyToken()
             }
         } ?: run {
             if (encryptionPassword != null) {
@@ -130,6 +140,20 @@ abstract class AbstractSyncBackendProvider<Res>(protected val context: Context) 
                     throw notEncrypted(context)
                 }
             }
+        }
+    }
+
+    /**
+     * Legacy V1 token, password already verified: rewrite it as V2 so that the salt becomes stable
+     * for this account. Best effort, retried on next setUp. Existing data files are left untouched.
+     */
+    private fun migrateLegacyToken() {
+        try {
+            initEncryption()
+        } catch (e: IOException) {
+            log().w(e, "Could not migrate encryption token")
+        } catch (e: GeneralSecurityException) {
+            log().w(e, "Could not migrate encryption token")
         }
     }
 
@@ -168,17 +192,22 @@ abstract class AbstractSyncBackendProvider<Res>(protected val context: Context) 
         saveFileContents(true, null, LOCK_FILE, lockToken, "text/plain", false)
     }
 
+    /** Key and salt are always set together with a non-null encryption password in [setUp]. */
     @Throws(GeneralSecurityException::class)
-    protected fun encrypt(plain: ByteArray?): String {
+    private fun requireKeyAndSalt(): Pair<SecretKey, ByteArray> {
         val key = cachedSecretKey
         val salt = syncSalt
-        val encryptedBytes = if (key != null && salt != null) {
-            EncryptionHelper.encrypt(plain, key, salt)
-        } else {
-            EncryptionHelper.encrypt(plain, encryptionPassword)
+        if (key == null || salt == null) {
+            throw GeneralSecurityException("Encryption key not initialized")
         }
+        return key to salt
+    }
+
+    @Throws(GeneralSecurityException::class)
+    protected fun encrypt(plain: ByteArray?): String {
+        val (key, salt) = requireKeyAndSalt()
         return Base64.encodeToString(
-            encryptedBytes,
+            EncryptionHelper.encrypt(plain, key, salt),
             Base64.DEFAULT
         )
     }
@@ -187,13 +216,8 @@ abstract class AbstractSyncBackendProvider<Res>(protected val context: Context) 
     protected fun maybeEncrypt(outputStream: OutputStream): OutputStream {
         return try {
             if (isEncrypted) {
-                val key = cachedSecretKey
-                val salt = syncSalt
-                if (key != null && salt != null) {
-                    EncryptionHelper.encrypt(outputStream, key, salt)
-                } else {
-                    EncryptionHelper.encrypt(outputStream, encryptionPassword)
-                }
+                val (key, salt) = requireKeyAndSalt()
+                EncryptionHelper.encrypt(outputStream, key, salt)
             } else outputStream
         } catch (e: GeneralSecurityException) {
             throw IOException(e)
@@ -206,13 +230,8 @@ abstract class AbstractSyncBackendProvider<Res>(protected val context: Context) 
         maybeEncrypt: Boolean = true,
     ): InputStream =
         if (maybeEncrypt && isEncrypted) try {
-            val key = cachedSecretKey
-            val salt = syncSalt
-            if (key != null && salt != null) {
-                EncryptionHelper.encrypt(inputStream, key, salt)
-            } else {
-                EncryptionHelper.encrypt(inputStream, encryptionPassword)
-            }
+            val (key, salt) = requireKeyAndSalt()
+            EncryptionHelper.encrypt(inputStream, key, salt)
         } catch (e: GeneralSecurityException) {
             throw IOException(e)
         } else inputStream
