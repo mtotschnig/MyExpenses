@@ -1,10 +1,77 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<!--
+     Copyright (C) 2011 Google Inc.
+     Licensed to The Android Open Source Project.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="drawer_open">"Otvoriť navigáciu"</string>
+    <string name="drawer_close">"Zatvoriť navigáciu"</string>
+    <string name="sort_direction_ascending">"Vzestupně"</string>
+    <string name="sort_direction_descending">"Sostupne"</string>
+    <plurals name="delete_files_confirmation_message">
+        <item quantity="one">Smazat %1$d súbor?</item>
+        <item quantity="few">Smazat %1$d súbory?</item>
+        <item quantity="many">Smazat %1$d souboru?</item>
+        <item quantity="other">Smazat %1$d súborov?</item>
+    </plurals>
+    <string name="files_label">"Soubory"</string>
+    <string name="saving">"Ukládání…"</string>
+    <string name="license_title">"Licence"</string>
+    <string name="button_label_continue">"Pokračovat"</string>
+    <string name="permissions_label">"Oprávnění"</string>
+    <string name="time_format">"Formát času"</string>
+    <string name="encryption">"Šifrování"</string>
+    <string name="experimental">"Experimentální"</string>
+    <string name="learn_more">"Další informácie"</string>
+    <string name="confirm">"Potvrdit"</string>
+    <string name="menu_search">"Vyhledávání"</string>
+    <string name="customize">"Přizpůsobit"</string>
+    <string name="available">"Dostupné"</string>
+    <string name="settings_label">"Nastavení"</string>
+    <string name="security_settings_title">"Zabezpečení"</string>
+    <string name="screen_lock">"Zámek obrazovky"</string>
+    <string name="default_action">"Výchozí akce"</string>
+    <string name="add_file_attachment">"Přiložit súbor"</string>
+    <string name="full_name">"Jméno"</string>
+    <string name="postal_country">"Země"</string>
+    <string name="toast_text_copied">"Text skopírovaný"</string>
+    <string name="copy_text">"Zkopírovat do schránky"</string>
+    <string name="menu_export">"Exportovat"</string>
+    <string name="menu_import">"Importovať"</string>
+    <string name="display_options_sort_list_by">"Řadit podľa"</string>
+    <string name="take_photo">"Vyfotit"</string>
+    <string name="start">"Spustit"</string>
+    <string name="stop">"Zastavit"</string>
+    <string name="style">"Styl"</string>
+    <string name="loading">"Načítání…"</string>
+    <string name="discard">"Zahodit"</string>
+    <string name="dialog_dismiss">"Zavřít"</string>
+    <string name="details">"Podrobnosti"</string>
+    <string name="response_yes">"Ano"</string>
+    <string name="response_no">"Ne"</string>
+    <string name="show_all">"Zobrazit vše"</string>
+    <string name="add_widget">"Přidat widget"</string>
+    <string name="calendar">"Kalendář"</string>
+    <string name="setup">"Nastavit"</string>
+    <string name="compact">"kompaktní"</string>
+    <string name="write_fail_reason_cannot_write">"Při zápisu obsahu došlo k chybě"</string>
+    <string name="not_exist_file_desc">"Soubor neexistuje"</string>
+    <string name="today">"Dnes"</string>
+    <string name="tomorrow">"Zítra"</string>
+    <string name="yesterday">"Včera"</string>
+    <string name="data">"Data"</string>
+    <string name="nickname">"Přezývka"</string>
+    <string name="screenshot">"Snímky obrazovky"</string>
+    <string name="menu_add">"Přidat"</string>
+    <string name="about_ads">"Reklamy"</string>
+    <string name="menu_merge">"Sloučit"</string>
     <string name="checkbox_is_default">"Predvolené"</string>
     <string name="action_download">"Stiahnuť"</string>
     <string name="menu">"Ponuka"</string>
     <string name="action_move_down">"Presunúť nadol"</string>
     <string name="action_move_up">"Presunúť nahor"</string>
+    <string name="action_move_bottom">"Presunúť na koniec"</string>
+    <string name="action_move_top">"Presunúť na začiatok"</string>
     <string name="calendar_delete">Vymazať kalendár</string>
     <string name="preferences_calendar_delete_message">Naozaj chcete vymazať tento kalendár?</string>
     <string name="default_camera_app_title">"Kamerová aplikácia"</string>
@@ -32,7 +99,9 @@
     <string name="pixels">"pixely"</string>
     <string name="frequency">"Frekvencia"</string>
     <string name="required">"Požadované"</string>
+    <string name="file_format">"Formát súboru"</string>
     <string name="quality">"Kvalita"</string>
+    <string name="buttons">"Tlačítka"</string>
     <string name="no_data">"Žiadne údaje"</string>
     <string name="color_component_title">"Vyberte farbu"</string>
     <string name="backups">"Zálohy"</string>
@@ -89,8 +158,6 @@
     <string name="source">"Zdroj"</string>
     <string name="value">"Hodnota"</string>
     <string name="done_label">"Hotovo"</string>
-    <string name="action_move_top">"Presunúť na začiatok"</string>
-    <string name="action_move_bottom">"Presunúť na koniec"</string>
     <string name="negation">"Negácia"</string>
     <string name="layout">"Rozloženie"</string>
     <string name="top">"Hore"</string>
@@ -102,7 +169,6 @@
     <string name="at_start">Začiatok</string>
     <string name="at_end">Koniec</string>
     <string name="widgets">"Miniaplikácie"</string>
-    <string name="menu_import">"Importovať"</string>
     <string name="already_exists">"Názov už existuje"</string>
     <string name="flag_inactive">"Neaktívna"</string>
     <string name="count">"Počet"</string>

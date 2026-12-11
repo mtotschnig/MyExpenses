@@ -139,6 +139,10 @@ android {
         }
     }
 
+    androidResources {
+        generateLocaleConfig = true
+    }
+
     namespace 'org.totschnig.myexpenses'
 }
 

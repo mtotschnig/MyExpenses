@@ -87,7 +87,6 @@
         android:icon="@mipmap/ic_myexpenses"
         android:label="${appName}"
         android:largeHeap="true"
-        android:localeConfig="@xml/locales_config"
         android:networkSecurityConfig="@xml/network_security_config"
         android:supportsRtl="true"
         android:theme="@style/MyTheme"
