@@ -4,8 +4,8 @@
      Licensed to The Android Open Source Project.
 -->
 <resources>
-    <string name="drawer_open">"Otevřít navigační složku"</string>
-    <string name="drawer_close">"Zavřít navigační složku"</string>
+    <string name="drawer_open">"Otevřít navigační panel"</string>
+    <string name="drawer_close">"Zavřít navigační panel"</string>
     <string name="sort_direction_ascending">"Vzestupně"</string>
     <string name="sort_direction_descending">"Sestupně"</string>
     <string name="saving">"Ukládání…"</string>
@@ -30,7 +30,7 @@
     <string name="time_format">"Formát času"</string>
     <string name="setup">"Nastavit"</string>
     <string name="customize">"Přizpůsobit"</string>
-    <string name="compact">kompaktní</string>
+    <string name="compact">"Kompaktní"</string>
     <string name="encryption">"Šifrování"</string>
     <string name="learn_more">"Další informace"</string>
     <string name="show_all">"Zobrazit vše"</string>
@@ -60,7 +60,7 @@
     <string name="settings_label">"Nastavení"</string>
     <string name="security_settings_title">"Zabezpečení"</string>
     <string name="screen_lock">"Zámek obrazovky"</string>
-    <string name="screenshot">"Snímky obrazovky"</string>
+    <string name="screenshot">"Snímek obrazovky"</string>
     <string name="menu_add">"Přidat"</string>
     <string name="about_ads">"Reklamy"</string>
     <string name="menu_merge">Sloučit</string>
@@ -71,7 +71,7 @@
     <string name="action_move_up">"Přesunout nahoru"</string>
     <string name="calendar_delete">Odstranit kalendář</string>
     <string name="preferences_calendar_delete_message">Opravdu si přejete odstranit tento kalendář?</string>
-    <string name="default_camera_app_title">"Aplikace kfocení anatáčení"</string>
+    <string name="default_camera_app_title">"Aplikace fotoaparátu"</string>
     <string name="help_and_feedback">"Nápověda a zpětná vazba"</string>
     <string name="currencies_exchange">"Měny a kurzy měn"</string>
     <string name="menu_sync_now">"Synchronizovat"</string>
@@ -171,11 +171,11 @@
     <string name="menu_import">"Importovat"</string>
     <string name="already_exists">"Název již existuje"</string>
     <string name="flag_inactive">"Neaktivní"</string>
-    <string name="count">"Počet čísel"</string>
+    <string name="count">"Počet"</string>
     <string name="empty">"Prázdné"</string>
     <string name="options">"Možnosti"</string>
     <string name="actions">"Akce"</string>
     <string name="search_clear_desc">"Vymazat text vyhledávání"</string>
     <string name="next_button_label">"Další"</string>
-    <string name="more_button_label">"Další"</string>
+    <string name="more_button_label">"Více"</string>
 </resources>

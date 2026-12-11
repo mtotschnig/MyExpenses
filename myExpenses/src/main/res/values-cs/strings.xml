@@ -46,7 +46,7 @@
     <string name="currency">Měna</string>
     <string name="current_balance">Aktuální zůstatek</string>
     <string name="date">Datum</string>
-    <string name="date_format">Formát datumu</string>
+    <string name="date_format">Formát data</string>
     <string name="date_format_illegal">Neplatný formát data</string>
     <string name="number_format_illegal">Neplatný formát čísla</string>
     <string name="decimal_separator">Oddělovač čísel</string>
@@ -55,12 +55,12 @@
     <string name="dialog_balance_delete">Odstranit odsouhlasené transakce</string>
     <string name="dialog_confirm_discard_changes">Zrušit změny?</string>
     <string name="dialog_command_disabled_balance">Žádné zúčtované transakce k odsouhlasení.</string>
-    <string name="dialog_command_disabled_insert_transfer">Odeslání transakce vyžaduje druhý účet.</string>
+    <string name="dialog_command_disabled_insert_transfer">Převody vyžadují druhý účet.</string>
     <string name="dialog_contrib_reminder_remove_limitation">Užívejte více funkcí a bez omezení. Stačí provést upgrade <i>{app_name}</i>.</string>
     <string name="dialog_contrib_text_1"><i>{app_name}</i> je nabízena jako open source software.</string>
     <string name="dialog_contrib_text_2">Proveďte upgrade aplikace <i>{app_name}</i> a získejte neomezený přístup k následujícím funkcím:</string>
     <string name="dialog_contrib_usage_limit_accounts" tools:ignore="PluralsCandidate">Váš aktuální status licence (%2$s) vám umožňuje vytvořit %1$d účtů.</string>
-    <string name="dialog_contrib_usage_limit_plans" tools:ignore="PluralsCandidate">Váš aktuální stav licence (%2$s) vám umožňuje vytvářet plány %1$d.</string>
+    <string name="dialog_contrib_usage_limit_plans" tools:ignore="PluralsCandidate">Váš aktuální stav licence (%2$s) vám umožňuje vytvořit %1$d plánů.</string>
     <string name="dialog_contrib_usage_limit_split_templates">Váš momentální stav licence (%1$s) vám umožní vytvořit 1 rozdělenou šablonu.</string>
     <string name="dialog_export_delete">Odstranit exportované transakce</string>
     <string name="dialog_export_not_yet_exported">Exportovat pouze transakce, které ještě nebyly exportovány.</string>
@@ -70,14 +70,14 @@
     <string name="dialog_password_new_password_confirmation">Nové heslo (potvrzení)</string>
     <string name="dialog_remind_later">Později</string>
     <string name="dialog_remind_rate_how_many_stars">Kolik hvězdiček byste dali aplikaci {app_name}?</string>
-    <string name="dialog_remind_rate_1">Prosím věnujte chvílí hodnocení a recenzi aplikace {app_name}.</string>
+    <string name="dialog_remind_rate_1">Věnujte prosím chvíli hodnocení a recenzi aplikace {app_name}.</string>
     <string name="dialog_remind_rate_2">Vaše komentáře nám pomáhají k neustálému zlepšování aplikace.</string>
     <string name="dialog_remind_rate_1_suggest_improvement">Věnujte nám prosím okamžik a zašlete nám své návrhy na vylepšení.</string>
     <string name="dialog_remind_rate_yes">Ohodnoťte nyní</string>
     <string name="dialog_security_answer">Odpověď</string>
     <string name="dialog_security_question">Otázka</string>
     <!-- %1$s is replace with account label -->
-    <string name="dialog_title_balance_account">Zůstatek účtu %1$s</string>
+    <string name="dialog_title_balance_account">Odsouhlasit účet %1$s</string>
     <string name="dialog_title_contrib_feature">Prémiové funkce</string>
     <string name="dialog_title_warning_delete_account">Chcete účet odstranit?</string>
     <string name="dialog_title_warning_delete_category">Chcete odstranit kategorii?</string>
@@ -85,17 +85,17 @@
     <string name="dialog_title_warning_delete_transaction">Odstranit transakci?</string>
     <string name="expense">Výdaj</string>
     <!-- 1$s is replaced with path to file, 2$s with error message -->
-    <string name="export_sdcard_failure">Export výdajů na sdkartu se nezdařil %1$s: %2$s</string>
+    <string name="export_sdcard_failure">Export výdajů na SD kartu se nezdařil %1$s: %2$s</string>
     <!-- 1$s is replaced with path to file -->
     <string name="export_sdcard_success">Výdaje vyexportovány do souboru %1$s</string>
     <string name="feedback">Zpětná vazba</string>
     <string name="ftp_uri_malformed">Chybné URI %1$s</string>
     <string name="grisbi_import_categories_loading">Načítání kategorií z %1$s</string>
-    <string name="grisbi_import_parties_loading">Načítání stran z %1$s</string>
+    <string name="grisbi_import_parties_loading">Načítání protistran z %1$s</string>
     <string name="grouping_day">Den</string>
     <string name="grouping_last_week">Minulý týden</string>
     <string name="grouping_month">Měsíc</string>
-    <string name="grouping_none">Rozloženo</string>
+    <string name="grouping_none">Neseskupeno</string>
     <string name="grouping_this_week">Tento týden</string>
     <string name="grouping_week">Týden</string>
     <string name="grouping_year">Rok</string>
@@ -114,7 +114,7 @@
     <string name="menu_back">Zpět</string>
     <string name="menu_backup">Zálohování</string>
     <!-- Balance: compare cleared balance in app with balance on statement received from bank -->
-    <string name="menu_balance">Účet se zůstatkem</string>
+    <string name="menu_balance">Odsouhlasit účet</string>
     <!-- Cancelling a plan instance means setting a flag so that this instance will not trigger the creation of a new transaction -->
     <string name="menu_cancel_plan_instance">Storno</string>
     <string name="menu_clone_transaction">Klon</string>
@@ -124,10 +124,10 @@
     <string name="menu_create_instance_save">Použít a uložit</string>
     <string name="menu_create_main_cat">Nová hlavní kategorie</string>
     <string name="menu_create_method">Nový způsob platby</string>
-    <string name="menu_create_party">Nová strana</string>
+    <string name="menu_create_party">Nová protistrana</string>
     <string name="menu_create_split">Nové rozdělení</string>
-    <string name="menu_create_split_part_category">Nová kategorie rozdělení.</string>
-    <string name="menu_create_split_part_transfer">Nový převod rozdělený na část</string>
+    <string name="menu_create_split_part_category">Nová část rozdělení (kategorie)</string>
+    <string name="menu_create_split_part_transfer">Nová část rozdělení (převod)</string>
     <string name="menu_create_sub_cat">Nová dílčí kategorie</string>
     <string name="menu_create_template">Nová šablona</string>
     <string name="menu_create_template_from_transaction">Uložit jako šablonu</string>
@@ -141,11 +141,11 @@
     <string name="menu_edit_account">Upravit účet</string>
     <string name="menu_edit_cat">Upravit kategorii</string>
     <string name="menu_edit_method">Upravit způsob platby</string>
-    <string name="menu_edit_party">Upravit stranu</string>
+    <string name="menu_edit_party">Upravit protistranu</string>
     <string name="menu_edit_plan_instance">Upravit výskyt jednoho plánu</string>
     <string name="menu_edit_split">Upravit rozdělenou transakci</string>
-    <string name="menu_edit_split_part_category">Upravit kategorie rozdělení</string>
-    <string name="menu_edit_split_part_transfer">Úprava převodu rozdělit část</string>
+    <string name="menu_edit_split_part_category">Upravit část rozdělení (kategorie)</string>
+    <string name="menu_edit_split_part_transfer">Upravit část rozdělení (převod)</string>
     <string name="menu_edit_template">Upravit šablonu</string>
     <string name="menu_edit_transaction">Upravit transakci</string>
     <string name="menu_edit_transfer">Úprava převodu</string>
@@ -176,8 +176,8 @@
     <string name="image_capture_not_installed">Nebyla nalezena žádná aplikace pro focení.</string>
     <string name="no_mapped_transactions">Během tohoto období nebyly namapovány žádné transakce do kategorií.</string>
     <string name="no_methods">Žádné platební metody.</string>
-    <string name="no_parties">Žádné oddíly.</string>
-    <string name="no_split_parts">Žádné rozdělené oddíly.</string>
+    <string name="no_parties">Žádné protistrany.</string>
+    <string name="no_split_parts">Žádné části rozdělení.</string>
     <string name="no_templates">Nebyly nalezeny žádné šablony.</string>
     <string name="no_accounts">Žádné účty.</string>
     <plurals name="not_deletable_mapped_transactions">
@@ -215,14 +215,14 @@
     <string name="planner_notification_channel_name">Plánovač</string>
     <string name="plan_event_deleted">Plán spojený s touto předlohou byl odstraněn z kalendáře.</string>
     <!-- This message is shown, after a user decides to not apply a manual plan -->
-    <string name="plan_execution_canceled">Plán vykonání zrušeno</string>
+    <string name="plan_execution_canceled">Provedení plánu zrušeno</string>
     <string name="planner_create_calendar_failure">Nelze vytvořit místní plánovací kalendář</string>
     <string name="planner_create_calendar_success">Místní plánovací kalendář byl úspěšně vytvořen</string>
     <!-- payment methods -->
     <string name="pm_cheque">Šek</string>
     <string name="pm_creditcard">Kreditní karta</string>
     <string name="pm_deposit">Vklad</string>
-    <string name="pm_directdebit">Přímý zůstatek</string>
+    <string name="pm_directdebit">Inkaso</string>
     <string name="pm_type_credit">Kredit</string>
     <string name="pm_type_debit">Má dáti</string>
     <string name="pm_type_neutral">Neutrální</string>
@@ -238,10 +238,10 @@
     <string name="pref_contrib_purchase_title_upgrade">Klíč pro upgrade</string>
     <string name="pref_enter_licence_title">Vložte klíč</string>
     <string name="pref_export_format_title">Formát dat</string>
-    <string name="pref_import_from_grisbi_summary">Import kategorií a stran Grisbi XML</string>
+    <string name="pref_import_from_grisbi_summary">Import kategorií a protistran z Grisbi XML</string>
     <string name="pref_import_from_grisbi_title">Importovat z Grisbi</string>
     <!-- %s is replaced with QIF or CSV -->
-    <string name="pref_import_summary">Importujte transakce, kategorie a součásti ze souboru %s</string>
+    <string name="pref_import_summary">Importujte transakce, kategorie a protistrany ze souboru %s</string>
     <!-- %s is replaced with QIF or CSV -->
     <string name="pref_import_title">Import ve formátu %s</string>
     <string name="pref_manage_accounts_title">Účty</string>
@@ -249,19 +249,19 @@
     <string name="pref_manage_categories_title">Kategorie</string>
     <string name="pref_manage_methods_summary">Vytvořit a upravovat způsoby plateb a spojit je s typy účtů.</string>
     <string name="pref_manage_methods_title">Způsoby plateb</string>
-    <string name="pref_manage_parties_summary">Přidání, úprava, odstranění strany (plátci a příjemci).</string>
-    <string name="pref_manage_parties_title">Oddíly</string>
-    <string name="pref_manage_sync_backends_title">Synchronizace backendů</string>
+    <string name="pref_manage_parties_summary">Přidání, úprava a odstranění protistran (plátci a příjemci).</string>
+    <string name="pref_manage_parties_title">Protistrany</string>
+    <string name="pref_manage_sync_backends_title">Synchronizační backendy</string>
     <!-- %s will be replaced with list of backends -->
-    <string name="pref_manage_sync_backends_summary">Přidejte rozhraní backend pro synchronizaci účtů (%s).</string>
+    <string name="pref_manage_sync_backends_summary">Přidejte backend pro synchronizaci účtů (%s).</string>
     <string name="pref_more_info_dialog_title">Licence a kredity</string>
     <string name="pref_password_not_equal">Hesla si neodpovídají.</string>
     <string name="pref_perform_share_title">Sdílet soubor pro export</string>
     <!-- This entry is added to the list of available calendars, if no local calendar has been set up yet -->
     <string name="pref_planning_calendar_create_local">Vytvoření nového místního plánovacího kalendáře</string>
     <string name="pref_planning_calendar_summary">Vyberte kalendář, kde jsou uloženy plány pro budoucí a opakované transakce</string>
-    <string name="pref_protection_delay_seconds_summary">Doba nečinnosti v sekundá než bude aplikace uzamčena heslem.</string>
-    <string name="pref_protection_delay_seconds_title">Odložit do ochránění</string>
+    <string name="pref_protection_delay_seconds_summary">Doba nečinnosti v sekundách, než bude aplikace uzamčena heslem.</string>
+    <string name="pref_protection_delay_seconds_title">Prodleva před uzamčením</string>
     <string name="pref_protection_enable_data_entry_from_widget_title">Zadávání dat z widgetů a zástupců</string>
     <string name="pref_protection_enable_data_entry_from_widget_summary_on">Povoleno bez hesla.</string>
     <string name="pref_protection_enable_data_entry_from_widget_summary_off">Je vyžadováno heslo.</string>
@@ -272,7 +272,7 @@
     <string name="pref_security_question_title">Bezpečnostní otázka</string>
     <string name="pref_send_feedback_title">Odeslat názor</string>
     <string name="pref_share_target_summary">Ponechte prázdné, pokud si chcete vybrat mezi vhodnými aplikacemi (E-mail, Dropbox, Google Docs, …), nebo poskytněte URL v jednom z podporovaných schémat</string>
-    <string name="pref_share_target_title">Odeslat URL</string>
+    <string name="pref_share_target_title">URL pro nahrání</string>
     <string name="pref_shortcut_summary">Přidání zástupce do výchozí obrazovky.</string>
     <string name="pref_ui_home_screen_shortcuts">Zástupci na domovské obrazovce</string>
     <!-- Title of the preference for selecting the UI language -->
@@ -284,13 +284,13 @@
     <string name="pref_visit_website_title">Navštivte webové stránky</string>
     <string name="progress_dialog_deleting">Odstraňování objektů</string>
     <string name="progress_dialog_printing">Vytváření souboru %s</string>
-    <string name="qif_parse_result">Zanalyzováno: %1$s účty, %2$s kategorie a %3$s strany</string>
+    <string name="qif_parse_result">Zanalyzováno: %1$s účty, %2$s kategorie a %3$s protistrany</string>
     <string name="qif_parse_failure_found_multiple_accounts">V souboru %s bylo nalezeno několik účtů.</string>
     <string name="qif_parse_failure_found_multiple_accounts_cannot_merge">Nelze sloučit do stávajícího účtu.</string>
     <string name="reference_number">Referenční číslo</string>
     <string name="restore_db_failure">Obnovení databáze se nezdařilo.</string>
     <string name="restore_db_success">Databáze byla obnovena ze zálohy.</string>
-    <string name="restore_preferences_failure">Nastavení obnovení se nezdařilo.</string>
+    <string name="restore_preferences_failure">Obnovení nastavení se nezdařilo.</string>
     <string name="restore_backup_file_not_found">V archivu „%2$s“ nebyl nalezen žádný soubor %1$s</string>
     <string name="restore_preferences_success">Preference byly obnoveny ze zálohy.</string>
     <string name="restore_calendar_success" tools:ignore="PluralsCandidate">Ze zálohy bylo obnoveno %d plánů</string>
@@ -298,7 +298,7 @@
     <string name="save_transaction_error">Nelze uložit novou transakci ze šablony</string>
     <plurals name="save_transaction_from_template_success">
         <item quantity="one">Nová transakce úspěšně uložena ze šablony.</item>
-        <item quantity="few">%1$d nových transakcí bylo úspěšně uloženo ze šablon.</item>
+        <item quantity="few">%1$d nové transakce byly úspěšně uloženy ze šablon.</item>
         <item quantity="many">%1$d nových transakcí bylo úspěšně uloženo ze šablon.</item>
         <item quantity="other">%1$d nových transakcí bylo úspěšně uloženo ze šablon.</item>
     </plurals>
@@ -308,7 +308,7 @@
     <string name="select_payee">Zvolte plátce/příjemce</string>
     <string name="share_scheme_not_supported">Schéma %1$s není podporováno</string>
     <string name="share_sending">Odeslat soubor exportu</string>
-    <string name="split_parts_heading">Rozdělení stran</string>
+    <string name="split_parts_heading">Části rozdělení</string>
     <string name="split_transaction">Rozdělení transakce</string>
     <string name="status">Stav</string>
     <string name="status_cleared">zaúčtováno</string>
@@ -323,7 +323,7 @@
     <string name="tell_a_friend_message">{app_name}, Správa osobních výdajů pro {platform}, {website}</string>
     <string name="thank_you">Děkujeme vám za vaši podporu!</string>
     <string name="time">Čas</string>
-    <string name="title">Titul</string>
+    <string name="title">Název</string>
     <string name="total_cleared">Zaúčtováno celkem</string>
     <string name="total_reconciled">Odsouhlaseno celkem</string>
     <string name="transaction">Transakce</string>
@@ -352,14 +352,14 @@
     </plurals>
     <plurals name="warning_delete_transaction">
         <item quantity="one">Vybraná transakce bude odstraněna.</item>
-        <item quantity="few">%1$d vybrané transakce bude odstraněny.</item>
+        <item quantity="few">%1$d vybrané transakce budou odstraněny.</item>
         <item quantity="many">%1$d vybraných transakcí bude odstraněno.</item>
         <item quantity="other">%1$d vybraných transakcí bude odstraněno.</item>
     </plurals>
     <string name="move_category_success">Byla úspěšně přesunuta jedna kategorie.</string>
-    <string name="move_category_failure">Jedna kategorie nebyla přesunuta, protože v cíli již existuje stejný štítek.</string>
+    <string name="move_category_failure">Jedna kategorie nebyla přesunuta, protože v cíli již existuje stejný název.</string>
     <string name="warning_delete_reconciled">Odstranění odsouhlasených transakcí způsobí, že se vaše záznamy budou lišit od bankovního výpisu.</string>
-    <string name="warning_balance_account">Porovnejte prosím zaplacený součet s konečným zůstatkem na vašem bankovním výpisu. Pokud budete pokračovat, transakce platby budou označeny jako vyřízené.</string>
+    <string name="warning_balance_account">Porovnejte prosím zaúčtovaný součet s konečným zůstatkem na vašem bankovním výpisu. Pokud budete pokračovat, zaúčtované transakce budou označeny jako odsouhlasené.</string>
     <string name="warning_password_protected">Aplikace je chráněna heslem</string>
     <string name="warning_widget_disabled">Tento widget musíte zapnout v nastavení aplikace.</string>
     <string name="warning_instantiate_template_from_widget_password_protected">Rychlé vytváření šablon z tohoto widgetu funguje pouze, pokud v nastavení aplikace povolíte zadávání dat z widgetu bez hesla.</string>
@@ -370,9 +370,9 @@
     <string name="warning_reset_account_matched">Pokud budete pokračovat, transakce odpovídající aktuálnímu filtru budou odstraněny z databáze a nebudete je moci obnovit.</string>
     <string name="warning_restore">Databáze a předvolby budou obnoveny ze zálohy (%1$s). Aktuální data budou odstraněna.</string>
     <string name="validation_error_number_out_of_range" tools:ignore="PluralsCandidate">Nastavte číslo mezi %1$d a %2$d</string>
-    <string name="warning_change_fraction_digits_1">Částky v databázi musí být aktualizovány, aby se shodovaly s novým počtem číslic zlomku.</string>
+    <string name="warning_change_fraction_digits_1">Částky v databázi musí být aktualizovány, aby se shodovaly s novým počtem desetinných míst.</string>
     <string name="warning_change_fraction_digits_2_multiplied" tools:ignore="PluralsCandidate">Pokud částky nejsou aktualizovány, zobrazí se po změně vynásobené hodnotou %d.</string>
-    <string name="warning_change_fraction_digits_2_divided" tools:ignore="PluralsCandidate">Pokud nedojde k aktualizaci částek, po změně se zobrazí jako rozdělené podle %d.</string>
+    <string name="warning_change_fraction_digits_2_divided" tools:ignore="PluralsCandidate">Pokud nedojde k aktualizaci částek, po změně se zobrazí vydělené hodnotou %d.</string>
     <string name="warning_change_fraction_digits_3">Pokud budou částky aktualizovány, přijdete o informace o jejich desetinné části.</string>
     <string name="warning_change_fraction_digits_checkbox_label">Aktualizovat částky v databázi</string>
     <plurals name="import_categories_result">
@@ -382,10 +382,10 @@
         <item quantity="other">%1$d kategorií bylo úspěšně importováno.</item>
     </plurals>
     <plurals name="import_parties_result">
-        <item quantity="one">%1$d strana byla úspěšně importována.</item>
-        <item quantity="few">%1$d strany byly úspěšně importovány.</item>
-        <item quantity="many">%1$d stran bylo úspěšně importováno.</item>
-        <item quantity="other">%1$d stran bylo úspěšně importováno.</item>
+        <item quantity="one">%1$d protistrana byla úspěšně importována.</item>
+        <item quantity="few">%1$d protistrany byly úspěšně importovány.</item>
+        <item quantity="many">%1$d protistran bylo úspěšně importováno.</item>
+        <item quantity="other">%1$d protistran bylo úspěšně importováno.</item>
     </plurals>
     <plurals name="import_accounts_result">
         <item quantity="one">%1$d účet byl úspěšně importován.</item>
@@ -408,7 +408,7 @@
     <string name="search_category">Hledat kategorii</string>
     <string name="search_comment">Hledat poznámky</string>
     <string name="search_date">Hledat datum</string>
-    <string name="search_status">Hledat status</string>
+    <string name="search_status">Hledat stav</string>
     <string name="search_payee">Vyhledejte příjemce/plátce</string>
     <string name="search_method">Hledat způsob</string>
     <string name="search_tag">Hledat štítek</string>
@@ -426,7 +426,7 @@
     <!-- Used in dialogue where user can filter transactions based on their date. This is one of three possible values populating a dropdown. Allows to select transactions after a specified date. -->
     <string name="comparison_operator_date_after">po</string>
     <string name="premium_failed_or_canceled" tools:ignore="UnusedResources">Nákup se nezdařil nebo byl zrušen.</string>
-    <string name="hint_auto_fill">Měla by být data vyplněna automaticky podle poslední transakce pro stejného příjemce/odesílate platby? Toto chování můžete v kdykoliv změnit v nastavení.</string>
+    <string name="hint_auto_fill">Měla by být data vyplněna automaticky podle poslední transakce pro stejného příjemce/plátce platby? Toto chování můžete kdykoliv změnit v nastavení.</string>
     <string name="change_fraction_digits_result" tools:ignore="PluralsCandidate">Bylo aktualizováno %1$d účtů s měnou %2$s.</string>
     <string name="import_source_file">Soubor</string>
     <!-- Stale refers to pictures left over from deleted transactions  -->
@@ -445,7 +445,7 @@
     <string name="io_error_unable_to_create_file">Nezdařilo se vytvořit soubor %1$s ve složce %2$s</string>
     <string name="export_to_format">Exportovat do souboru %s</string>
     <string name="pref_csv_import_delimiter">Oddělovač</string>
-    <string name="menu_parse">Spojit</string>
+    <string name="menu_parse">Analyzovat</string>
     <string name="csv_import_field_mapped_more_than_once">Položka %s je namapována více než jednou.</string>
     <string name="csv_import_records_discarded" tools:ignore="PluralsCandidate">%d záznamů bylo zahozeno.</string>
     <string name="csv_import_subcategory_requires_category">Pokud mapujete podkategorii, musíte také mapovat kategorii.</string>
@@ -474,12 +474,12 @@
     <string name="pref_sort_order_custom">Vlastní</string>
     <string name="content_description_calculator">Kalkulačka</string>
     <!-- describes the state of a plan instance that has not yet been applied, i.e. no transaction has been entered into the database for it. Used as content description for icon in list. -->
-    <string name="plan_instance_state_open">otevřít</string>
+    <string name="plan_instance_state_open">otevřeno</string>
     <!-- describes the state of a plan instance that has been cancelled, i.e. it has been flagged it to be skipped. Used as content description for icon in list. -->
     <string name="plan_instance_state_cancelled">zrušeno</string>
     <!-- describes the state of a plan instance that has been applied, i.e. a transaction has been entered into the database for it. Used as content description for icon in list. -->
     <string name="plan_instance_state_applied">použito</string>
-    <string name="warning_cannot_move_split_transaction">Tuto rozdělenou transakci nelze přesunout na účet %1$s, protože některé části přenosu odkazují na tento účet.</string>
+    <string name="warning_cannot_move_split_transaction">Tuto rozdělenou transakci nelze přesunout na účet %1$s, protože některé části převodu odkazují na tento účet.</string>
     <string name="content_description_calculator_delete_button">Odstranit poslední číslici</string>
     <string name="paypal_callback_info">Vaše transakce byla dokončena. Potvrzení o nákupu vám bylo zasláno e-mailem. Můžete se přihlásit ke svému účtu na adrese www.paypal.com a zobrazit podrobnosti o této transakci.</string>
     <string name="search_transfer">Hledat převod</string>
@@ -490,8 +490,8 @@
     <string name="crash_dialog_comment_prompt">Komentáře týkající se problému můžete přidat níže:</string>
     <string name="synchronization">Synchronizace</string>
     <string name="synchronization_none">Žádná synchronizace</string>
-    <string name="no_sync_backends">Žádné synchronizační back-endy</string>
-    <string name="menu_create_sync_backend">Nové synchronizační rozhraní backend</string>
+    <string name="no_sync_backends">Žádné synchronizační backendy</string>
+    <string name="menu_create_sync_backend">Nový synchronizační backend</string>
     <string name="validate_error_not_empty">Nesmí být prázdné</string>
     <string name="menu_sync_unlink">Zastavit synchronizaci</string>
     <string name="menu_sync_link">Zahájit synchronizaci</string>
@@ -501,35 +501,35 @@
     <string name="dialog_sync_link">Účet s UUID %s existuje jak v místní databázi, tak ve vzdáleném backendu. Když oba propojíte, budete se muset rozhodnout, zda zpočátku nahrát místní data do vzdáleného backendu nebo stáhnout vzdálená data do místní databáze.</string>
     <string name="dialog_command_sync_link_remote">Stáhnout ze vzdáleného zdroje</string>
     <string name="dialog_command_sync_link_local">Nahrát z místního</string>
-    <string name="dialog_synced_to_other">Účet s uuid %s již v místní databázi existuje a je propojen s jiným vzdáleným rozhraním backend.</string>
-    <string name="dialog_confirm_sync_remove_backend">Vzdálený backend %s bude odebrán. Neovlivní to data uložená lokálně ani vzdáleně, ale dojde ke ztrátě statusu synchronizace.</string>
+    <string name="dialog_synced_to_other">Účet s UUID %s již v místní databázi existuje a je propojen s jiným vzdáleným backendem.</string>
+    <string name="dialog_confirm_sync_remove_backend">Vzdálený backend %s bude odebrán. Neovlivní to data uložená lokálně ani vzdáleně, ale dojde ke ztrátě stavu synchronizace.</string>
     <string name="dialog_confirm_sync_link_local">Vzdálené údaje o tomto účtu budou smazány. Zajistěte, aby s ním nebyla propojena žádná další zařízení.</string>
     <string name="dialog_confirm_sync_link_remote">Místní data tohoto účtu budou smazána.</string>
     <string name="warning_trial_limit_reached">Zkušební období pro testování funkce %s skončilo.</string>
     <string name="warning_synchronization_folder_usage">Tato složka se využívá k synchronizaci dat mezi instalacemi aplikace {app_name} v různých zařízeních. Neupravujte ručně žádnou součást jejího obsahu.</string>
-    <string name="warning_synchronization_select_parent" tools:ignore="UnusedResources">Vámi zvolená složka se shoduje s jedním účtem existujícího back-endu. Abyste tento back-end mohli znovu použít, musíte zvolit nadřazenou složku.</string>
+    <string name="warning_synchronization_select_parent" tools:ignore="UnusedResources">Vámi zvolená složka se shoduje s jedním účtem existujícího backendu. Abyste tento backend mohli znovu použít, musíte zvolit nadřazenou složku.</string>
     <string name="link_account_failure_2">Účet se stejným UUID již existuje ve vzdáleném backendu.</string>
     <string name="link_account_failure_3">Konflikt je možné vyřešit ručně z kontextového menu položky.</string>
-    <string name="progress_dialog_checking_sync_backend">Ověřování rozhraní backend</string>
+    <string name="progress_dialog_checking_sync_backend">Ověřování synchronizačního backendu</string>
     <string name="template">Šablona</string>
     <string name="contrib_feature_synchronization_label">Cloudová synchronizace</string>
     <string name="all_contrib_key_features">Všechny funkce přispěvatelského klíče</string>
     <string name="all_extended_key_features">Všechny funkce Rozšířeného klíče</string>
-    <string name="pref_backup_cloud_summary">Kromě lokálního úložiště na zařízení může být zálohovací soubor zkopírován na vzdálený back-end.</string>
-    <string name="auto_backup_cloud_success">Záložní soubor %1$s byl úspěšně uložen do rozhraní backend %2$s.</string>
-    <string name="number_of_fraction_digits">Počet číslic zlomku</string>
+    <string name="pref_backup_cloud_summary">Kromě lokálního úložiště na zařízení může být zálohovací soubor zkopírován na vzdálený backend.</string>
+    <string name="auto_backup_cloud_success">Záložní soubor %1$s byl úspěšně uložen do backendu %2$s.</string>
+    <string name="number_of_fraction_digits">Počet desetinných míst</string>
     <string name="warning_auto_backup_deactivated">Automatická záloha byla deaktivována. Po vyřešení problému (tj. zvolení jiné složky pro zálohu) ji můžete opět zapnout v nastavení.</string>
     <string name="pref_tracking_summary">Povolte nám shromažďovat anonymní údaje o vzorcích používání, které nám pomáhají plánovat vylepšení.</string>
     <string name="pref_tracking_title">Shromažďování údajů o používání</string>
     <string name="sync_database_error">Chyba databáze během synchronizace.</string>
-    <string name="sync_io_error_cannot_connect">Nelze se připojit k rozhraní backend synchronizace.</string>
+    <string name="sync_io_error_cannot_connect">Nelze se připojit k synchronizačnímu backendu.</string>
     <string name="sync_error_will_try_again_later">Zkusím to později.</string>
     <string name="sync_io_exception_reset_account_data">Při obnovování vzdáleného účtu došlo k chybě.</string>
     <string name="sync_success_reset_account_data">Vzdálená data pro účet %s byla smazána.</string>
     <string name="sync_io_exception_setup_remote_account">Při zakládání vzdáleného účtu došlo k chybě.</string>
     <string name="sync_io_exception_syncing">Chyba při synchronizaci změn se serverem.</string>
     <string name="sync_io_exception_unlocking">Při odebírání zámku ze vzdáleného backendu došlo k chybě.</string>
-    <string name="sync_io_exception_locking">Vzdálené rozhraní backend je uzamčeno nebo ho nelze uzamknout.</string>
+    <string name="sync_io_exception_locking">Vzdálený backend je uzamčen nebo jej nelze uzamknout.</string>
     <string name="synchronization_start">Zahajuji synchronizaci pro účet %s.</string>
     <string name="synchronization_end_success">Do místní databáze bylo zapsáno %1$d vzdálených změn. Do vzdáleného backendu bylo zapsáno %2$d místních změn.</string>
     <string name="synchronization_end_success_none">Žádné změny k synchronizaci.</string>
@@ -550,7 +550,7 @@
     <string name="licence_key">Licenční klíč</string>
     <string name="licence_removal_information">Pokud již v tomto zařízení nepotřebujete prémiové funkce, můžete licenční klíč odebrat. Takto uvolníte klíč pro aktivaci na jednom dalším zařízení. Klíč lze aktivovat až na %d zařízeních.</string>
     <string name="progress_removing_licence">Odebírání licence</string>
-    <string name="licence_removal_success">Licenční klín byl úspěšně uvolněn z toho zařízení.</string>
+    <string name="licence_removal_success">Licenční klíč byl úspěšně uvolněn z tohoto zařízení.</string>
     <string name="professional_key">Profesionální klíč</string>
     <string name="n_months">%d měs.</string>
     <string name="eu_vat_info">U obyvatel Evropské unie zobrazené ceny nezahrnují DPH.</string>
@@ -561,16 +561,16 @@
     <string name="switch_to_yearly" tools:ignore="UnusedResources">Přepnout na roční předplatné</string>
     <string name="switch_to_monthly" tools:ignore="UnusedResources">Přepnout na měsíční předplatné</string>
     <string name="extend_validity">Prodloužit platnost</string>
-    <string name="progress_dialog_fetching_data_from_sync_backend">Probíhá načítání dat ze vzdáleného rozhraní backend. Může to nějakou dobu trvat.</string>
+    <string name="progress_dialog_fetching_data_from_sync_backend">Probíhá načítání dat ze vzdáleného backendu. Může to nějakou dobu trvat.</string>
     <string name="donate_button_invoice">Faktura</string>
     <string name="auto_fill_account_from_aggregate_only">Pouze při začínání ze souhrnného účtu.</string>
     <string name="sync_auth_exception">Autorizace se nezdařila.</string>
     <string name="sync_login_again">Přihlaste se prosím znovu.</string>
     <plurals name="delete_success">
-        <item quantity="one">Jeden předmět byl úspěšně smazán.</item>
-        <item quantity="few">%d předmětů bylo úspěšně smazáno.</item>
-        <item quantity="many">%d předmětů bylo úspěšně smazáno.</item>
-        <item quantity="other">%d předmětů bylo úspěšně smazáno.</item>
+        <item quantity="one">Jedna položka byla úspěšně smazána.</item>
+        <item quantity="few">%d položky byly úspěšně smazány.</item>
+        <item quantity="many">%d položek bylo úspěšně smazáno.</item>
+        <item quantity="other">%d položek bylo úspěšně smazáno.</item>
     </plurals>
     <string name="feature_deprecated">Zastaralé</string>
     <string name="pref_protection_device_lock_screen_title">Zamykací obrazovka zařízení</string>
@@ -597,11 +597,11 @@
     <string name="split_transaction_group_success">%1$d transakcí bylo úspěšně seskupeno do jedné rozdělené transakce.</string>
     <string name="split_transaction_not_possible">Do jedné rozdělené transakce lze seskupit pouze transakce, které mají stejný účet, příjemce a stav.</string>
     <string name="pref_transaction_time_summary">Umožněte nastavit přesný čas transakce.</string>
-    <string name="pref_value_date_summary">Povolit kromě zadávání data rezervace také zadávání data hodnoty. Čas transakce bude skrytý. Toto nastavení se nepoužije na peněžní účty.</string>
+    <string name="pref_value_date_summary">Povolit kromě zadávání data zaúčtování také zadávání data valuty. Čas transakce bude skrytý. Toto nastavení se nepoužije na peněžní účty.</string>
     <!-- the date on which the transaction took place, aka transaction date, as opposed to value date -->
-    <string name="booking_date">Datum rezervace</string>
+    <string name="booking_date">Datum zaúčtování</string>
     <!-- the date when the entry to an account is considered effective in accounting (https://en.wikipedia.org/wiki/Value_date) as opposed to booking date -->
-    <string name="value_date">Datum hodnoty</string>
+    <string name="value_date">Datum valuty</string>
     <string name="licence_expires_n_days">Váš profesionální klíč vyprší za %d dnů.</string>
     <string name="licence_expires_tomorrow">Váš profesionální klíč zítra vyprší.</string>
     <string name="licence_expires_today">Váš profesionální klíč dnes vyprší.</string>
@@ -610,13 +610,13 @@
     <string name="gdpr_consent_button_no">Zaplaťte si verzi bez reklam</string>
     <string name="sort_order">Pořadí řazení</string>
     <string name="pref_sync_wifi_only_summary">Synchronizovat pouze při připojení k síti Wi-Fi</string>
-    <string name="pref_sync_changes_immediately_summary">Okamžitě zapsat místní změny na back-end</string>
+    <string name="pref_sync_changes_immediately_summary">Okamžitě zapsat místní změny na backend</string>
     <string name="synchronization_postponed">Synchronizace je odložena.</string>
     <!-- title of an entry on the Settings screen that shows information on how to contribute to the My Expenses Translations Project -->
     <string name="pref_translation_title">Překlad</string>
     <!-- Short label for the amount input where user can set either saving goal or credit limit -->
     <string name="goal_or_limit">Cíl / Limit</string>
-    <string name="saving_goal">Ukládání cíle</string>
+    <string name="saving_goal">Cíl spoření</string>
     <string name="credit_limit">Kreditní limit</string>
     <string name="clear_all_filters">Vymazat všechny filtry</string>
     <string name="menu_budget">Rozpočty</string>
@@ -645,13 +645,13 @@
     <!-- In the filters for categories, payees and methods, there is a special "Unmapped" item allowing
     to search for transactions without category, payee or method. The UI allows selection of multiple items,
     but we warn the user if he includes this special item in the selection.   -->
-    <string name="unmapped_filter_only_single">Filtr „Nezmapované“ nelze zahrnout do vícenásobného výběru</string>
+    <string name="unmapped_filter_only_single">Filtr „Nenamapováno“ nelze zahrnout do vícenásobného výběru</string>
     <string name="pref_security_export_passphrase_title">Přístupová fráze pro zálohování</string>
     <string name="pref_security_export_passphrase_summary">Zálohy budou šifrovány touto přístupovou frází</string>
     <string name="backup_is_encrypted">Soubor zálohy je šifrovaný. Chcete-li ho dešifrovat, je nutné zadat jeho přístupovou frázi.</string>
     <string name="backup_wrong_password">Soubor zálohy je pravděpodobně šifrovaný pomocí jiné přístupové fráze.</string>
-    <string name="passphrase_for_synchronization">Pokud chcete šifrovat data synchronizace v tomto rozhraní backend, zadejte přístupovou frázi.</string>
-    <string name="sync_backend_is_encrypted">Vzdálené rozhraní backend je zašifrované. Je nutné zadat přístupovou frázi.</string>
+    <string name="passphrase_for_synchronization">Pokud chcete šifrovat data synchronizace v tomto backendu, zadejte přístupovou frázi.</string>
+    <string name="sync_backend_is_encrypted">Vzdálený backend je zašifrovaný. Je nutné zadat přístupovou frázi.</string>
     <string name="sync_backend_wrong_passphrase">Vzdálený backend je zřejmě šifrován jinou přístupovou frází.</string>
     <string name="sync_backend_is_not_encrypted">Vzdálený backend není šifrovaný.</string>
     <string name="warning_backup_protected">Archiv bude chráněn vaším heslem.</string>
@@ -665,10 +665,10 @@
     <string name="menu_reopen">Znovu otevřít</string>
     <!-- Content description for icon that indicates that an account has been closed. A closed account does not allow any modifications on its data. -->
     <string name="content_description_closed">Uzavřeno</string>
-    <string name="warning_synced_account_cannot_be_closed">Účet spojený se synchronizačním back-endem nelze zavřít</string>
+    <string name="warning_synced_account_cannot_be_closed">Účet spojený se synchronizačním backendem nelze zavřít</string>
     <string name="translated_by">Přeložil</string>
-    <string name="content_description_dates_are_linked">Datum rezervace a datum hodnoty jsou aktualizovány společně</string>
-    <string name="content_description_dates_are_not_linked">Datum rezervace a datum hodnoty nejsou aktualizovány společně</string>
+    <string name="content_description_dates_are_linked">Datum zaúčtování a datum valuty jsou aktualizovány společně</string>
+    <string name="content_description_dates_are_not_linked">Datum zaúčtování a datum valuty nejsou aktualizovány společně</string>
     <string name="roadmap_vote">Hlasování o plánovaných součástech</string>
     <string name="warning_account_for_transaction_is_closed">Nejméně jednu z vybraných transakcí nelze upravit:</string>
     <string name="object_sealed">Předmět se vztahuje k uzavřenému účtu.</string>
@@ -688,9 +688,9 @@
     <string name="budget_date_end_after_start">Datum konce rozpočtu musí být později, než datum jeho začátku.</string>
     <string name="menu_budget_allocated_only">Zobrazit pouze kategorie s přidělením</string>
     <string name="budget_filter_all_categories">Všechny kategorie</string>
-    <string name="budget_filter_all_parties">Všechny strany</string>
+    <string name="budget_filter_all_parties">Všechny protistrany</string>
     <string name="budget_filter_all_methods">Všechny způsoby</string>
-    <string name="budget_filter_all_states">Status vše</string>
+    <string name="budget_filter_all_states">Všechny stavy</string>
     <string name="budget_filter_all_tags">Všechny štítky</string>
     <string name="budget_filter_all_accounts">Všechny účty</string>
     <string name="dialog_title_warning_delete_budget">Chcete odstranit rozpočet?</string>
@@ -728,7 +728,7 @@
     <string name="dialog_multi_tag_clear">Z vybraných transakcí budou odebrány všechny štítky.</string>
     <plurals name="warning_delete_tag">
         <item quantity="one">Štítek %1$s je namapován na %2$d transakci. Měl by být smazán?</item>
-        <item quantity="few">Štítek %1$s je namapován na %2$d transakcí. Měl by být smazán?</item>
+        <item quantity="few">Štítek %1$s je namapován na %2$d transakce. Měl by být smazán?</item>
         <item quantity="many">Štítek %1$s je namapován na %2$d transakcí. Měl by být smazán?</item>
         <item quantity="other">Štítek %1$s je namapován na %2$d transakcí. Měl by být smazán?</item>
     </plurals>
@@ -739,15 +739,15 @@
     <!-- Title for a preference that allows to decide how the time will be set for a new instance of a recurring transaction -->
     <string name="pref_planner_manual_time_title">Čas pro ručně použitou naplánovanou transakci</string>
     <!-- Option for a preference that allows to decide how the time will be set for a new instance of a recurring transaction -->
-    <string name="pref_planner_manual_time_noon">12 pm (poledne)</string>
+    <string name="pref_planner_manual_time_noon">12:00 (poledne)</string>
     <!-- Option for a preference that allows to decide how the time will be set for a new instance of a recurring transaction (current time at moment of application) -->
-    <string name="pref_planner_manual_time_current">Čas aplikace</string>
+    <string name="pref_planner_manual_time_current">Čas použití</string>
     <!-- Title in Settings screen, and title of dynamically loaded feature module -->
-    <string name="title_scan_receipt_feature">Skenovat fakturu</string>
+    <string name="title_scan_receipt_feature">Skenovat účtenku</string>
     <string name="feature_download_requested">Je požadována funkce %s z obchodu Play Store.</string>
     <string name="feature_downloaded">Byla nainstalována funkce %s.</string>
     <!-- If this mode is active, the action button will open the camera for scanning a receipt  -->
-    <string name="menu_scan_mode">Mód skenu</string>
+    <string name="menu_scan_mode">Režim skenování</string>
     <!-- Button that triggers the scan operation -->
     <string name="button_scan">Skenovat</string>
     <string name="pref_ocr_total_indicators_title">Indikátory celkové částky</string>
@@ -780,13 +780,13 @@
     <string name="template_default_action_without_amount_hint">Šablona bez částky by měla být uložena s výchozí akcí „Upravit“</string>
     <string name="plan_automatic_without_amount_hint">Plán bez částky nebude uložen automatickým vykonáním plánu</string>
     <string name="content_description_edit_plan">Upravit plán v aplikaci kalendáře</string>
-    <string name="menu_save_and_new_content_description">Uložte data,  formulář ponechte otevřený pro vytvoření nové transakce se stejnými daty.</string>
+    <string name="menu_save_and_new_content_description">Uložte data a formulář ponechte otevřený pro vytvoření nové transakce se stejnými daty.</string>
     <!-- Title of a preference where user can select between Ml Kit and Tesseract as Engine for Optical character recognition -->
     <string name="pref_ocr_engine_title">Modul pro rozpoznávání textu</string>
     <!-- Title of a preference where user can select language for text recognition with Tesseract -->
     <string name="pref_tesseract_language_title">Jazyk pro Tesseract</string>
     <!-- %s is replaced with language -->
-    <string name="tesseract_download_confirmation">Chcete stáhnout data rozpoznávání textu pro aplikaci %s?</string>
+    <string name="tesseract_download_confirmation">Chcete stáhnout data rozpoznávání textu pro jazyk %s?</string>
     <!-- %s is replaced with language -->
     <string name="download_completed">Stahování (%s) bylo dokončeno.</string>
     <!-- %s is replaced with information on the engine or application used for running text recognition -->
@@ -809,7 +809,7 @@
     <!-- Title of dialogue that allows to configure account widget -->
     <string name="account_widget_configuration">Konfigurace widgetu účtu</string>
     <!-- When user selects duplicate parties to be merged, he sees this prompt asking him to select which name should be selected for the merged party -->
-    <string name="merge_parties_select">Vyberte název sloučené strany</string>
+    <string name="merge_parties_select">Vyberte název sloučené protistrany</string>
     <string name="crash_reports_user_info">{app_name} pošle automaticky záznamy o pádech aplikace vývojářům, což umožní napravení chyb mnohem rychleji.</string>
     <string name="pref_category_title_crash_reports">Hlášení o pádech</string>
     <string name="pref_enable_acra">Povolí automatické posílání záznamů o pádech</string>
@@ -828,7 +828,7 @@
     <string name="dialog_contrib_subscription_info_play">Toto předplatné nabývá okamžité účinnosti, je účtováno měsíčně nebo ročně a lze jej kdykoli zrušit.</string>
     <string name="one_time_payment">Jednorázová platba</string>
     <string name="stability_improvements" tools:ignore="UnusedResources">Vylepšení stability</string>
-    <string name="debt_paid_off_other">%sdluh je splacen.</string>
+    <string name="debt_paid_off_other">Dluh (%s) je splacen.</string>
     <string name="debt_paid_off_self">Můj dluh je splacen.</string>
     <string name="pref_backup_file_prefix_title">Předpona souboru</string>
     <string name="pref_attachment_mime_types_title">Povolené typy MIME pro přílohy</string>
@@ -836,29 +836,29 @@
     <plurals name="purge_backup_success">
         <item quantity="one">Jeden starý záložní soubor byl vyčištěn.</item>
         <item quantity="few">%d staré záložní soubory byly vymazány.</item>
-        <item quantity="other">%d staré záložní soubory byly vymazány.</item>
+        <item quantity="other">%d starých záložních souborů bylo vymazáno.</item>
     </plurals>
     <string name="search_account">Vyhledat účet</string>
-    <string name="warning_party_delete_debt">Při smazání této strany budou smazány i dluhy, které jsou pro ni definovány.</string>
+    <string name="warning_party_delete_debt">Při smazání této protistrany budou smazány i dluhy, které jsou pro ni definovány.</string>
     <string name="debt_owes_me">%s mi dluží</string>
     <string name="debts">Dluhy</string>
     <string name="menu_parent_category_selection">Krátkým klepnutím vyberte nadřazenou kategorii</string>
     <string name="remove_from_group">Odebrat ze skupiny</string>
     <string name="request_for_invoice">Žádost o fakturu</string>
-    <string name="active_tags">Aktivní značky</string>
+    <string name="active_tags">Aktivní štítky</string>
     <string name="performance_enhancement" tools:ignore="UnusedResources">Zlepšení výkonu</string>
     <string name="setup_completed">Nastavování dokončeno.</string>
     <string name="orphaned_transaction_info">Transakce je propojena s plánem k tomuto datu, ale k tomuto datu neexistuje žádná instance události.</string>
-    <string name="button_relink_update_date">Datum opětovného propojení a aktualizace</string>
+    <string name="button_relink_update_date">Znovu propojit a aktualizovat datum</string>
     <string name="title_activity_debt_overview">Přehled dluhu</string>
     <string name="button_relink_keep_date">Znovu propojit, ale zachovat datum</string>
     <plurals name="purge_backup_failure">
         <item quantity="one">Jeden starý záložní soubor nelze smazat.</item>
         <item quantity="few">%d staré záložní soubory nelze smazat.</item>
-        <item quantity="other">%d staré záložní soubory nelze smazat.</item>
+        <item quantity="other">%d starých záložních souborů nelze smazat.</item>
     </plurals>
     <string name="pref_csv_export_split_amount_summary">Pro příjmy a výdaje použijte samostatné sloupce</string>
-    <string name="notifications_channel_required">Povolte %skanálu.</string>
+    <string name="notifications_channel_required">Povolte prosím kanál %s.</string>
     <string name="debt_balance_they_owe">%1$s nyní dluží %2$s.</string>
     <string name="show_duplicates">Zobrazit duplikáty</string>
     <string name="pref_copy_attachments_title">Kopírování příloh do složky aplikace</string>
@@ -867,12 +867,12 @@
     <string name="cb_label_merge_accounts">Sloučení účtů</string>
     <string name="purge_backups">Budou odstraněny následující staré záložní soubory:</string>
     <plurals name="debt_mapped_transactions">
-        <item quantity="one">Dluhová %1$s má %2$d zmapovanou transakci.</item>
-        <item quantity="few">Dluhová %1$s má %2$d zmapované transakce.</item>
-        <item quantity="other">Dluhová %1$s má %2$d zmapované transakce.</item>
+        <item quantity="one">Dluh %1$s má %2$d přiřazenou transakci.</item>
+        <item quantity="few">Dluh %1$s má %2$d přiřazené transakce.</item>
+        <item quantity="other">Dluh %1$s má %2$d přiřazených transakcí.</item>
     </plurals>
     <string name="encrypt_database">Šifrování databáze</string>
-    <string name="menu_unlink_transfer">Odpojit přenos</string>
+    <string name="menu_unlink_transfer">Odpojit převod</string>
     <string name="roadmap_intro">Hlasování o plánu %d je nyní otevřeno! Hlasujte pro funkce a vylepšení, které jsou pro vás nejdůležitější.</string>
     <string name="backup_save_to_sync_backend">Uložit do %s</string>
     <string name="contact_us">Napište nám</string>
@@ -880,8 +880,8 @@
     <string name="menu_new_debt">Nový dluh</string>
     <string name="webui_warning_move_transaction">Transakce bude přesunuta na účet {account}.</string>
     <string name="pref_csv_export_split_categories_summary">Použití samostatných sloupců pro každou úroveň hierarchie kategorií</string>
-    <string name="budget_table_header_rollover">Převrácení</string>
-    <string name="rollover_edit_invalid">Součet rolloverů přiřazených ke kategorii a rolloverů přiřazených k podkategoriím nesmí překročit zbývající část.</string>
+    <string name="budget_table_header_rollover">Převod zůstatku</string>
+    <string name="rollover_edit_invalid">Součet převodů zůstatku přiřazených ke kategorii a podkategoriím nesmí překročit zbývající částku.</string>
     <string name="debt_lend_additional">Půjčuji %s.</string>
     <string name="image_optimize_quality_summary">Kvalita 0 znamená kompresi pro nejmenší velikost. 100 znamená kompresi pro maximální vizuální kvalitu.</string>
     <string name="template_shortcut">Zástupce šablony</string>
@@ -891,24 +891,24 @@
     <string name="merge_parties_strategy_group">Duplikáty jsou seskupeny jako závislé osoby.</string>
     <string name="pref_unmapped_transaction_as_transfer_title">Nenamapované transakce</string>
     <string name="pref_unmapped_transaction_as_transfer_summary_off">se počítají jako náklad/výnos</string>
-    <string name="warning_delete_default_transfer_category">Kategorie %s je nakonfigurována jako výchozí kategorie přenosu a neměla by být odstraněna.</string>
+    <string name="warning_delete_default_transfer_category">Kategorie %s je nakonfigurována jako výchozí kategorie převodu a neměla by být odstraněna.</string>
     <string name="contrib_feature_category_tree_label">Libovolně hluboká hierarchie kategorií</string>
     <string name="merge_categories_dialog_title">Sloučit kategorie</string>
     <string name="pref_unmapped_transaction_as_transfer_summary_on">se počítají jako převod</string>
-    <string name="budget_table_header_overspent">Překročil rozpočet</string>
+    <string name="budget_table_header_overspent">Přečerpáno</string>
     <string name="optimize_image_file_size">Optimalizace velikosti souboru obrázku</string>
     <string name="maximum_size">Maximální velikost</string>
     <string name="debt_balance_i_owe">Nyní dlužím %s.</string>
-    <string name="menu_aggregate_neutral_categories">Souhrnně neutrální kategorie</string>
+    <string name="menu_aggregate_neutral_categories">Započítávat neutrální kategorie souhrnně</string>
     <string name="budget_widget_configuration">Vyberte rozpočet</string>
     <string name="warning_plan_instance_delete">Transakce vytvořená pro vybrané datum bude smazána.</string>
     <string name="debt_I_owe">Dlužím %s</string>
     <string name="object_sealed_debt">Předmět se vztahuje k uzavřenému dluhu.</string>
-    <string name="pref_mlkit_script_title">Skript pro MlKit</string>
+    <string name="pref_mlkit_script_title">Písmo pro ML Kit</string>
     <string name="budget_only_current_period">Nastavit pouze pro %s</string>
     <string name="content_description_attachment">Příloha</string>
-    <string name="redesign">Předělat</string>
-    <string name="encrypt_database_info">Databáze bude zašifrována přístupovou frází, kterou nelze z tohoto zařízení extrahovat. V důsledku toho nebude zálohován zálohovací službou vašeho zařízení.</string>
+    <string name="redesign">Nový design</string>
+    <string name="encrypt_database_info">Databáze bude zašifrována přístupovou frází, kterou nelze z tohoto zařízení extrahovat. V důsledku toho nebude zálohována zálohovací službou vašeho zařízení.</string>
     <string name="database_is_encrypted">Databáze je šifrována.</string>
     <string name="notifications_permission_required_planner"><i>{app_name}</i> potřebuje oprávnění, aby vám mohla zasílat oznámení, když budou zveřejněny budoucí transakce.</string>
     <string name="notifications_permission_required_sync">Udělením oprávnění k odesílání oznámení můžete sledovat průběh synchronizačních operací.</string>
@@ -917,13 +917,13 @@
     <string name="debt_borrow_additional">Půjčuji si %s.</string>
     <string name="read_from_data">Čtení z dat</string>
     <string name="merge_parties_strategy_delete">Duplikáty jsou odstraněny.</string>
-    <string name="default_transfer_category">Výchozí kategorie přenosu</string>
-    <string name="pref_transaction_amount_color_source_title">Barvy pro množství</string>
+    <string name="default_transfer_category">Výchozí kategorie převodu</string>
+    <string name="pref_transaction_amount_color_source_title">Barvy pro částky</string>
     <string name="warning_unlink_transfer">Vybraný převod bude odpojen: Bude nahrazen běžnými transakcemi na obou účtech.</string>
     <string name="menu_transform_to_transfer">Převést na převod</string>
     <string name="warning_transform_to_transfer">Vybraná transakce bude nahrazena převodem z %1$s do %2$s.</string>
     <string name="remap_date">U všech vybraných transakcí bude datum nastaveno na %s.</string>
-    <string name="subcategories_merged_recursively">Pokud má některá ze sloučených kategorií podkategorie se stejným štítkem, budou tyto sloučeny jako první, rekurzivně.</string>
+    <string name="subcategories_merged_recursively">Pokud má některá ze sloučených kategorií podkategorie se stejným názvem, budou tyto sloučeny jako první, rekurzivně.</string>
     <string name="pref_csv_export_category_separator_summary">Oddělovač mezi úrovněmi hierarchie kategorií</string>
     <string name="content_description_remove_icon">Odebrat ikonu</string>
     <string name="auto_fill_focus">Nastavte zaměření na příjemce platby</string>
@@ -931,7 +931,7 @@
     <plurals name="import_categories_icons_updated">
         <item quantity="one">%1$d kategorie byla aktualizována ikonou.</item>
         <item quantity="few">%1$d kategorie byly aktualizovány ikonami.</item>
-        <item quantity="other">%1$d kategorie byly aktualizovány ikonami.</item>
+        <item quantity="other">%1$d kategorií bylo aktualizováno ikonami.</item>
     </plurals>
     <string name="pref_debug_logging_share_summary">Sdílení souborů protokolu</string>
     <string name="dialog_confirm_rollover_delete">Všechny částky za toto období budou smazány.</string>
@@ -939,7 +939,7 @@
     <string name="github_sponsors"><![CDATA[Licenční klíče jsou také poskytovány <a href=%s>Github Sponsors</a>.]]></string>
     <string name="notifications_permission_required_webui">Udělením oprávnění k odesílání oznámení můžete řídit stav webového serveru.</string>
     <string name="notifications_permission_required_auto_backup">Udělením oprávnění k zasílání oznámení budete informováni o automatických zálohách.</string>
-    <string name="pref_sync_now_all_summary">%s synchronizuje všechny účty pro stejný back-end.</string>
+    <string name="pref_sync_now_all_summary">%s synchronizuje všechny účty pro stejný backend.</string>
     <string name="budget_deleted">Rozpočet byl smazán</string>
     <string name="attachments">Přílohy</string>
     <string name="merge_categories_prompt">Vyberte kategorii, kterou chcete zachovat</string>
@@ -983,15 +983,15 @@
     <string name="button_activate_again">Aktivujte znovu</string>
     <string name="credit_limit_reached">Dosáhli jste svého kreditního limitu.</string>
     <string name="saving_goal_reached">Dosáhli jste svého cíle spoření.</string>
-    <string name="credit_limit_exceeded">Překročil jste svůj kreditní limit.</string>
+    <string name="credit_limit_exceeded">Překročili jste svůj kreditní limit.</string>
     <string name="saving_goal_exceeded">Překročili jste svůj cíl spoření.</string>
     <string name="overage">Překročení</string>
-    <string name="credit_limit_available_credit">Dostupné kredity</string>
+    <string name="credit_limit_available_credit">Dostupný kredit</string>
     <string name="saving_goal_short_fall">Schodek</string>
     <string name="content_description_original_amount">Definujte původní částku této transakce výběrem měny a zadáním částky. Můžete také definovat směnný kurz, který bude použit k výpočtu efektivní částky.</string>
     <string name="content_description_exchange_rate">Směnný kurz 1 %1$s za %2$s</string>
-    <string name="content_description_equivalent_amount">Definujte hodnotu této transakce ve své domácí měně. Místo zadávání částky můžete také zadat směnný kurz pro její výpočt.</string>
-    <string name="warning_archived_transfer_cannot_be_edited">Přenos nelze upravovat, protože jeho druhá strana je archivována.</string>
+    <string name="content_description_equivalent_amount">Definujte hodnotu této transakce ve své domácí měně. Místo zadávání částky můžete také zadat směnný kurz pro její výpočet.</string>
+    <string name="warning_archived_transfer_cannot_be_edited">Převod nelze upravovat, protože jeho druhá strana je archivována.</string>
     <string name="warning_budget_sync_import">Konfigurace tohoto rozpočtu bude importována ze synchronizačního backendu. Všechny lokální změny budou ztraceny.</string>
     <string name="budget_import_can_be_imported">Lze importovat následující rozpočty:</string>
     <string name="budget_import_cannot_be_imported">Následující rozpočty se týkají účtů, které nejsou synchronizované:</string>
@@ -1013,31 +1013,32 @@
     <string name="sort_direction">Směr řazení</string>
     <string name="batch_download">Hromadné stahování</string>
     <string name="warning_batch_download_quota">Hromadné stahování z %s nese riziko vyčerpání limitu spotřeby.</string>
-    <string name="batch_download_result">%d ceny byly staženy a uloženy do databáze.</string>
+    <string name="batch_download_result">Počet stažených a uložených cen do databáze: %d.</string>
     <string name="pref_ui_home_screen_shortcuts_show_new_balance_title">Zobrazit nový zůstatek po uložení transakce</string>
     <string name="print_configuration_empty">Prosím, přidejte alespoň jedno pole, které bude vytištěno.</string>
     <plurals name="import_prices_success_message">
-        <item quantity="one">Platná data nalezena na %d lince.</item>
-        <item quantity="few">Platná data nalezená na %d řádkech.</item>
-        <item quantity="many">Platná data nalezená na %d řádkech.</item>
-        <item quantity="other">Platná data nalezená na %d řádkech.</item>
+        <item quantity="one">Platná data nalezena na %d řádku.</item>
+        <item quantity="few">Platná data nalezena na %d řádcích.</item>
+        <item quantity="many">Platná data nalezena na %d řádcích.</item>
+        <item quantity="other">Platná data nalezena na %d řádcích.</item>
     </plurals>
     <plurals name="import_prices_failure_message">
-        <item quantity="few">Řádky %d se nepodařilo zpracovat.</item>
-        <item quantity="many">Řádky %d se nepodařilo zpracovat.</item>
-        <item quantity="other">Řádky %d se nepodařilo zpracovat.</item>
+        <item quantity="one">%d řádek se nepodařilo zpracovat.</item>
+        <item quantity="few">%d řádky se nepodařilo zpracovat.</item>
+        <item quantity="many">%d řádků se nepodařilo zpracovat.</item>
+        <item quantity="other">%d řádků se nepodařilo zpracovat.</item>
     </plurals>
     <plurals name="import_trades_missing_assets_message">
         <item quantity="one">%1$d řádek odkazuje na neznámá aktiva: %2$s.</item>
-        <item quantity="few">%1$d řádky označují neznámá aktiva: %2$s.</item>
-        <item quantity="many">%1$d řádky označují neznámá aktiva: %2$s.</item>
-        <item quantity="other">%1$d řádky označují neznámá aktiva: %2$s.</item>
+        <item quantity="few">%1$d řádky odkazují na neznámá aktiva: %2$s.</item>
+        <item quantity="many">%1$d řádků odkazuje na neznámá aktiva: %2$s.</item>
+        <item quantity="other">%1$d řádků odkazuje na neznámá aktiva: %2$s.</item>
     </plurals>
-    <string name="confirm_process_file_message">Jste si jistý, že chcete dovážet ceny za \'%1$s\' z \'%2$s\'? Nové ceny mohou ovlivnit stávající ekvivalentní částky.</string>
+    <string name="confirm_process_file_message">Opravdu chcete importovat ceny pro \'%1$s\' z \'%2$s\'? Nové ceny mohou ovlivnit stávající ekvivalentní částky.</string>
     <string name="warning_expense_category_credit">Přiřazujete kategorii výdajů k transakci s příjmem. V důsledku toho transakce sníží součet vašich výdajů a ve výchozím nastavení bude zobrazena červeně.</string>
-    <string name="warning_income_category_debit">Přiřazujete příjmovou kategorii výdajové transakci. V důsledku toho transakce sníží součet vašich příjmů a výchozí hodnota bude zobrazena zeleně.</string>
-    <string name="pref_dynamic_exchange_rates_dynamic">Dynamické sazby pro všechny účty</string>
-    <string name="pref_dynamic_exchange_rates_static">Statické sazby pro všechny účty</string>
+    <string name="warning_income_category_debit">Přiřazujete příjmovou kategorii výdajové transakci. V důsledku toho transakce sníží součet vašich příjmů a ve výchozím nastavení bude zobrazena zeleně.</string>
+    <string name="pref_dynamic_exchange_rates_dynamic">Dynamické kurzy pro všechny účty</string>
+    <string name="pref_dynamic_exchange_rates_static">Statické kurzy pro všechny účty</string>
     <string name="pref_dynamic_exchange_rates_per_account">Konfigurujte každý účet zvlášť</string>
     <string name="category_type_main">Hlavní kategorie</string>
     <string name="category_type_sub">Podkategorie</string>
@@ -1045,8 +1046,8 @@
     <plurals name="category_description_children_suffix">
         <item quantity="one">, obsahuje jednu podkategorii úrovně %2$d.</item>
         <item quantity="few">, obsahuje %1$d podkategorie úrovně %2$d.</item>
-        <item quantity="many">, obsahuje %1$d podkategorie úrovně %2$d.</item>
-        <item quantity="other">, obsahuje %1$d podkategorie úrovně %2$d.</item>
+        <item quantity="many">, obsahuje %1$d podkategorií úrovně %2$d.</item>
+        <item quantity="other">, obsahuje %1$d podkategorií úrovně %2$d.</item>
     </plurals>
     <string name="edit_account_type">Upravit typ účtu</string>
     <string name="new_account_type">Nový typ účtu</string>
@@ -1057,28 +1058,28 @@
     <string name="new_account_flag">Přidat značku</string>
     <string name="flag_unflagged">Bez značky</string>
     <string name="flag_favorite">Oblíbené</string>
-    <string name="supports_reconciliation">Podporuje usmíření</string>
+    <string name="supports_reconciliation">Podporuje odsouhlasení</string>
     <string name="aggregate_invisible">Zahrňte neviditelné účty do souhrnných účtů a rozvahy</string>
     <string name="select_accounts_for_flag">Vyberte účty pro značku „%s“</string>
     <string name="menu_cleanup">Vyčistit</string>
     <plurals name="warning_cleanup_parties">
-        <item quantity="one">%d nepoužitá strana bude smazána.</item>
-        <item quantity="few">%d nevyužité strany budou smazány.</item>
-        <item quantity="many">%d nevyužité strany budou smazány.</item>
-        <item quantity="other">%d nevyužité strany budou smazány.</item>
+        <item quantity="one">%d nepoužitá protistrana bude smazána.</item>
+        <item quantity="few">%d nepoužité protistrany budou smazány.</item>
+        <item quantity="many">%d nepoužitých protistran bude smazáno.</item>
+        <item quantity="other">%d nepoužitých protistran bude smazáno.</item>
     </plurals>
     <string name="show_invisible">Skryté účty</string>
     <string name="show_zero">Účty s nulovým zůstatkem</string>
-    <string name="content_description_clear_party">Vyřiďte vybranou stranu</string>
+    <string name="content_description_clear_party">Vymazat vybranou protistranu</string>
     <string name="content_description_browse_device_files">Prohlížejte soubory na tomto zařízení</string>
     <string name="content_description_select_recent_file">Vyberte z nedávných souborů</string>
     <string name="content_description_show_balance_details">Zobrazit podrobné informace</string>
     <string name="main_navigation">Hlavní navigace</string>
     <string name="pref_fab_style_title">Styl plovoucího akčního tlačítka</string>
-    <string name="pref_fab_style_standard_description">Standard (klepněte na šipku pro menu)</string>
-    <string name="pref_fab_style_compact_description">Compact (Klepněte a podržte pro menu)</string>
+    <string name="pref_fab_style_standard_description">Standardní (klepnutím na šipku otevřete nabídku)</string>
+    <string name="pref_fab_style_compact_description">Kompaktní (klepnutím a podržením otevřete nabídku)</string>
     <string name="number_too_large">Příliš velké číslo</string>
-    <string name="prioritize_flag_order">Prioritizace pořadí vlajek</string>
+    <string name="prioritize_flag_order">Upřednostnit pořadí značek</string>
     <string name="pref_content_based_colors_title">Dynamická barva založená na účtu</string>
     <string name="pref_content_based_colors_summary">Odvozte barvy tématu z barvy aktuálního účtu. Vypněte je, pokud je text obtížně čitelný.</string>
     <string name="service_starting">Spouštím</string>
@@ -1088,7 +1089,7 @@
     <string name="trade_quantity">Množství</string>
     <string name="trade_price">Cena</string>
     <string name="trade_fee">Poplatek</string>
-    <string name="trade_target_asset">Aktiva</string>
+    <string name="trade_target_asset">Aktivum</string>
     <string name="menu_create_portfolio">Nové portfolio</string>
     <string name="asset_type_fiat_plural">Měny</string>
     <string name="asset_type_security">Cenný papír</string>
@@ -1114,7 +1115,7 @@
     <string name="search_fts_help_or">káva OR čaj : najde transakce s kávou nebo čajem</string>
     <string name="search_fts_help_phrase">\"káva a čaj\" : najde přesnou frázi \"káva a čaj\"</string>
     <string name="search_fts_help_prefix">káv* : najde slova začínající na káv (např. káva, kavárna)</string>
-    <string name="search_fts_help_column">Použijte předponu pro omezení vyhledávání na konkrétní sloupec (např. payee:obchod, category:jídlo, tag:práce). Dostupné: \'comment\' (poznámky), \'payee\' (příjemce/platce), \'category\' (kategorie), \'tag\' (štítky), \'ref\' (referenční číslo)</string>
+    <string name="search_fts_help_column">Použijte předponu pro omezení vyhledávání na konkrétní sloupec (např. payee:obchod, category:jídlo, tag:práce). Dostupné: \'comment\' (poznámky), \'payee\' (příjemce/plátce), \'category\' (kategorie), \'tag\' (štítky), \'ref\' (referenční číslo)</string>
     <string name="full_text_search">Celotextové vyhledávání</string>
     <string name="search_full_text">Hledat ve všech polích</string>
     <string name="search_fts_error_malformed">Neúplný vyhledávací operátor nebo neuzavřené uvozovky</string>
