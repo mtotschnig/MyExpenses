@@ -12,6 +12,7 @@ import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineDispatcher
 import okhttp3.OkHttpClient
 import org.totschnig.myexpenses.MyApplication
+import org.totschnig.myexpenses.activity.BackupRestoreActivity
 import org.totschnig.myexpenses.activity.BaseActivity
 import org.totschnig.myexpenses.activity.CsvImportActivity
 import org.totschnig.myexpenses.activity.EditActivity
@@ -316,6 +317,8 @@ interface AppComponent {
     fun inject(editActivity: EditActivity)
 
     fun inject(planNotificationClickHandler: PlanNotificationClickHandler)
+
+    fun inject(backupRestoreActivity: BackupRestoreActivity)
 
     companion object {
         const val USER_COUNTRY: String = "userCountry"
