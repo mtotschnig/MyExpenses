@@ -84,7 +84,7 @@ class TemplatesListViewModel(application: Application) :
                         plan,
                         currencyContext
                     )
-                }.sumOf { if (it.isFailure) 0 else 1 }
+                }
             )
         }
 

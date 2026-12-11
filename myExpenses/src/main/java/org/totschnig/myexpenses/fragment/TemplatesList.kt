@@ -126,8 +126,10 @@ import org.totschnig.myexpenses.util.Utils
 import org.totschnig.myexpenses.util.convAmount
 import org.totschnig.myexpenses.util.enumValueOrDefault
 import org.totschnig.myexpenses.util.readPrimaryTextColor
+import org.totschnig.myexpenses.util.safeMessage
 import org.totschnig.myexpenses.util.setEnabledAndVisible
 import org.totschnig.myexpenses.util.ui.UiUtils
+import org.totschnig.myexpenses.viewmodel.AccountSealedException
 import org.totschnig.myexpenses.viewmodel.PlanInstanceInfo
 import org.totschnig.myexpenses.viewmodel.TemplatesListViewModel
 import org.totschnig.myexpenses.viewmodel.data.RIGHT_ARROW
@@ -431,20 +433,33 @@ class TemplatesList :
     private fun dispatchCreateInstanceSaveDo(vararg plans: PlanInstanceInfo) {
         viewModel.newFromTemplate(*plans).observe(
             viewLifecycleOwner
-        ) { successCount: Int ->
-            showSnackbar(
-                if (successCount ==
-                    0
-                ) {
-                    getString(R.string.save_transaction_error)
-                } else {
-                    resources.getQuantityString(
-                        R.plurals.save_transaction_from_template_success,
-                        successCount,
-                        successCount
+        ) { results ->
+            val (successes, failures) = results.partition { it.isSuccess }
+            buildList {
+                if (successes.isNotEmpty()) {
+                    add(
+                        resources.getQuantityString(
+                            R.plurals.save_transaction_from_template_success,
+                            successes.size,
+                            successes.size
+                        )
                     )
                 }
-            )
+                if (failures.isNotEmpty()) {
+                    val errorMessages = failures
+                        .mapNotNull { result ->
+                            result.exceptionOrNull()?.let {
+                                when (it) {
+                                    is AccountSealedException -> getString(R.string.object_sealed)
+                                    else -> it.safeMessage
+                                }
+                            }
+                        }
+                        .distinct()
+                        .joinToString("; ")
+                    add("${getString(R.string.save_transaction_error)} ($errorMessages)")
+                }
+            }.joinToString(" ").takeIf { it.isNotEmpty() }?.let { showSnackbar(it) }
         }
     }
 
