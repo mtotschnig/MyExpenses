@@ -525,7 +525,7 @@
     <string name="onboarding_restore_from_cloud">Obnoviť z cloudovej synchronizácie</string>
     <string name="onboarding_restore_from_local">Obnoviť miestny súbor zálohy</string>
     <string name="onboarding_welcome_title">Vitajte v %s</string>
-    <string name="onboarding_welcome_subtitle">100% súkromné osobné financie uložené lokálne</string>
+    <string name="onboarding_welcome_subtitle" formatted="false">100% súkromné osobné financie uložené lokálne</string>
     <string name="onboarding_privacy_bullet_no_account">Nevyžaduje sa žiadna registrácia účtu ani e-mailu</string>
     <string name="onboarding_privacy_bullet_local_only">Vaše finančné údaje zostávajú výlučne vo vašom zariadení</string>
     <string name="onboarding_privacy_bullet_byoc">Voliteľná synchronizácia s vlastným cloudovým úložiskom (WebDAV, Nextcloud, Disk, Dropbox)</string>
