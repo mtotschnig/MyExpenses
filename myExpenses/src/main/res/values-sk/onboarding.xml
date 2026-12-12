@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="testData_account1Label">Moja peňaženka</string>
+    <string name="testData_account1Description">Denné výdavky</string>
+    <!-- Account 2 is used as an example for a short term budget used for a travel to a country with
+    a different currency -->
+    <string name="testData_account2Label">Víkend v Londýne</string>
+    <!-- Account 3 is a bank account at an institution well known in the locale region -->
+    <string name="testData_account3Label">Bankový účet</string>
+    <string name="testData_account3Description">Slovenská sporiteľňa</string>
+    <!-- just an example of how one could describe by a comment a specific purchase -->
+    <string name="testData_transaction2Comment">Ovocie a zelenina</string>
+    <!-- should be the name of a typical restaurant -->
+    <string name="testData_transaction4Payee">Slovenská koliba</string>
+    <!-- a name typically used as example name -->
+    <string name="testData_templatePayee">Ján Novák</string>
+    <string name="testData_tag_project">Projekt bez názvu</string>
+</resources>
