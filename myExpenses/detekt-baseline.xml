@@ -884,8 +884,6 @@
     <ID>MaxLineLength:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$/* if (fromVersion &lt; 354 &amp;&amp; GenericAccountService.getAccounts(getApplication()) .isNotEmpty() ) { upgradeInfoList.add(getString(R.string.upgrade_information_cloud_sync_storage_format)) }*/</ID>
     <ID>MaxLineLength:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$/* upgradeInfoList.add( getString( R.string.upgrade_info_557, getString(R.string.pref_category_title_ui), "${getString(R.string.help_MyExpenses_title)} -&gt; ${localizedContext.compactItemRendererTitle()}" ) )*/</ID>
     <ID>MaxLineLength:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$// now unset means do Aggregate, on Distribution Screen true means show income, false means show Expenses</ID>
-    <ID>MaxLineLength:VersionDialogFragment.kt:VersionDialogFragment$colors = CardDefaults.cardColors(containerColor = colorResource(id = R.color.cardBackground))</ID>
-    <ID>MaxLineLength:VersionDialogFragment.kt:VersionDialogFragment$showMoreInfo("https://github.com/mtotschnig/MyExpenses/issues/$ticketNumber")</ID>
     <ID>MaxLineLength:VersionInfo.kt:VersionInfo$"${t(R.string.menu_print)}: ${t(R.string.configuration)} (${t(R.string.paper_format)}, ${t(R.string.header_footer)})"</ID>
     <ID>MaxLineLength:VersionInfo.kt:VersionInfo$"${t(R.string.menu_print)}: ${t(R.string.configuration)} (${t(R.string.paper_format)}, ${t(R.string.orientation)}, ${t(R.string.title_font_size)})"</ID>
     <ID>MaxLineLength:ViewModelModule.kt:ViewModelModule$open</ID>
@@ -1334,8 +1332,6 @@
     <ID>NewLineAtEndOfFile:UiText.kt:org.totschnig.myexpenses.compose.UiText.kt</ID>
     <ID>NewLineAtEndOfFile:UiUtilsDateModeTest.kt:org.totschnig.myexpenses.util.UiUtilsDateModeTest.kt</ID>
     <ID>NewLineAtEndOfFile:UriExt.kt:org.totschnig.myexpenses.provider.UriExt.kt</ID>
-    <ID>NewLineAtEndOfFile:VersionDialogFragment.kt:org.totschnig.myexpenses.dialog.VersionDialogFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:VersionInfoTest.kt:org.totschnig.myexpenses.util.VersionInfoTest.kt</ID>
     <ID>NewLineAtEndOfFile:ViewBinding.ext.kt:org.totschnig.myexpenses.ui.ViewBinding.ext.kt</ID>
     <ID>NewLineAtEndOfFile:ViewIntentProvider.kt:org.totschnig.myexpenses.activity.ViewIntentProvider.kt</ID>
     <ID>NewLineAtEndOfFile:ViewModelModule.kt:org.totschnig.myexpenses.di.ViewModelModule.kt</ID>

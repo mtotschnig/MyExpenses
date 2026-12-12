@@ -16,4 +16,7 @@
     <string name="whats_new_407">Pengurutan alami untuk tag, kategori, akun, dan pihak.</string>
     <string name="whats_new_415">Penomoran minggu untuk pengelompokan transaksi mingguan kini mengikuti standar regional (misalnya, ISO 8601).</string>
     <string name="whats_new_416">Tanggal mulai kustom untuk pengelompokan tahunan (misalnya, untuk tahun fiskal).</string>
+    <string name="whats_new_417">Keamanan enkripsi yang ditingkatkan untuk cadangan yang dilindungi kata sandi dan sinkronisasi cloud.</string>
+    <string name="sync_encryption_notice_title">Pemberitahuan Penting tentang Enkripsi Sinkronisasi Cloud</string>
+    <string name="sync_encryption_notice_summary">Enkripsi untuk sinkronisasi cloud telah ditingkatkan. Jika Anda menyinkronkan di beberapa perangkat, harap perbarui semua perangkat ke versi 4.1.7 atau yang lebih baru.</string>
 </resources>

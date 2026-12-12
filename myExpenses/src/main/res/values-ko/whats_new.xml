@@ -19,4 +19,7 @@
     <string name="whats_new_411_3">집계 계좌의 내역 화면에 외화 가치 변동이 반영됩니다.</string>
     <string name="whats_new_415">주별 거래 그룹화의 주 번호 매기기가 이제 지역 표준(예: ISO 8601)을 따릅니다.</string>
     <string name="whats_new_416">연도별 그룹화를 위한 맞춤 시작일 설정(예: 회계 연도用).</string>
+    <string name="whats_new_417">비밀번호로 보호되는 백업 및 클라우드 동기화의 암호화 보안이 강화되었습니다.</string>
+    <string name="sync_encryption_notice_title">클라우드 동기화 암호화 관련 중요 안내</string>
+    <string name="sync_encryption_notice_summary">클라우드 동기화의 암호화가 업그레이드되었습니다. 여러 기기에서 동기화하는 경우 모든 기기를 버전 4.1.7 이상으로 업데이트해 주세요.</string>
 </resources>

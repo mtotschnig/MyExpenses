@@ -16,4 +16,7 @@
     <string name="whats_new_407">Naturlig sortering af etiketter, kategorier, konti og parter.</string>
     <string name="whats_new_415">Ugenummerering for ugentlig transaktionsgruppering følger nu regionale standarder (f.eks. ISO 8601).</string>
     <string name="whats_new_416">Tilpasset startdato for årlig gruppering (f.eks. for regnskabsår).</string>
+    <string name="whats_new_417">Forbedret krypteringssikkerhed for adgangskodebeskyttede sikkerhedskopier og skysynkronisering.</string>
+    <string name="sync_encryption_notice_title">Vigtig meddelelse om kryptering af skysynkronisering</string>
+    <string name="sync_encryption_notice_summary">Krypteringen til skysynkronisering er blevet opgraderet. Hvis du synkroniserer på tværs af flere enheder, skal du opdatere alle enheder til version 4.1.7 eller nyere.</string>
 </resources>

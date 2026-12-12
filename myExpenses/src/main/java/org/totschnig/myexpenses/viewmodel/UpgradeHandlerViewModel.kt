@@ -9,6 +9,7 @@ import android.content.SharedPreferences
 import android.database.Cursor
 import android.net.Uri
 import android.os.Build
+import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
 import androidx.datastore.preferences.core.booleanPreferencesKey
@@ -109,7 +110,19 @@ class UpgradeHandlerViewModel(application: Application) :
     @Inject
     lateinit var securePreferenceDataStore: SecurePreferenceDataStore
 
-    data class MigrationInfo(val id: Int)
+    enum class MigrationInfo(
+        @param:StringRes val title: Int,
+        @param:StringRes val summary: Int
+    ) {
+        DATABASE_ENCRYPTION_NOTICE(
+            R.string.database_encryption_notice_title,
+            R.string.database_encryption_notice_summary
+        ),
+        SYNC_ENCRYPTION_NOTICE(
+            R.string.sync_encryption_notice_title,
+            R.string.sync_encryption_notice_summary
+        )
+    }
 
     sealed class UpgradeState
 
@@ -767,7 +780,7 @@ class UpgradeHandlerViewModel(application: Application) :
                         -1
                     ) > 176
                 ) {
-                    migrationInfos.add(MigrationInfo(2))
+                    migrationInfos.add(MigrationInfo.DATABASE_ENCRYPTION_NOTICE)
                 }
 
                 if (fromVersion < 900) {
@@ -791,6 +804,17 @@ class UpgradeHandlerViewModel(application: Application) :
                             }
                             prefHandler.remove(PrefKey.WEBUI_PASSWORD)
                         }
+
+                    val app = getApplication<MyApplication>()
+                    val hasEncryptedSyncAccount =
+                        GenericAccountService.getAccountNamesWithEncryption(app)
+                            .any { it.second } ||
+                            GenericAccountService.getAccounts(app).any {
+                                GenericAccountService.loadPassword(app, it) != null
+                            }
+                    if (hasEncryptedSyncAccount) {
+                        migrationInfos.add(MigrationInfo.SYNC_ENCRYPTION_NOTICE)
+                    }
                 }
 
                 prefHandler.putInt(PrefKey.CURRENT_VERSION, toVersion)

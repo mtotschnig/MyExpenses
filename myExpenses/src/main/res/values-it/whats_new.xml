@@ -19,4 +19,7 @@
     <string name="whats_new_411_3">Schermata Storia per i conti aggregati ora riflette la variazione del valore delle valute estere</string>
     <string name="whats_new_415">La numerazione delle settimane per il raggruppamento settimanale delle transazioni ora segue gli standard regionali (ad es. ISO 8601).</string>
     <string name="whats_new_416">Data di inizio personalizzata per il raggruppamento annuale (ad es. per gli esercizi fiscali).</string>
+    <string name="whats_new_417">Sicurezza della crittografia migliorata per i backup protetti da password e la sincronizzazione cloud.</string>
+    <string name="sync_encryption_notice_title">Avviso importante sulla crittografia della sincronizzazione cloud</string>
+    <string name="sync_encryption_notice_summary">La crittografia per la sincronizzazione cloud è stata aggiornata. Se sincronizzi su più dispositivi, aggiorna tutti i dispositivi alla versione 4.1.7 o successiva.</string>
 </resources>

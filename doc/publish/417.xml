@@ -1,0 +1,158 @@
+<root>
+    <en-US>
+        Security hardening: Upgraded key derivation and encryption security for password-protected backups and cloud sync. Legacy backups remain supported.
+    </en-US>
+    <ar>
+        تعزيز الأمان: ترقية اشتقاق المفاتيح وأمان التشفير للنسخ الاحتياطية المحمية بكلمة مرور والمزامنة السحابية. لا تزال النسخ الاحتياطية القديمة مدعومة.
+    </ar>
+    <be>
+        Узмацненне бяспекі: удасканалена генерацыя ключоў і надзейнасць шыфравання для рэзервовых копій, абароненых паролем, і воблачнай сінхранізацыі. Старыя рэзервовыя копіі па-ранейшаму падтрымліваюцца.
+    </be>
+    <bg>
+        Подсилена сигурност: Подобрено извличане на ключове и сигурност на криптирането за защитени с парола резервни копия и облачна синхронизация. Старите резервни копия остават поддържани.
+    </bg>
+    <bn-BD>
+        নিরাপত্তা জোরদারকরণ: পাসওয়ার্ড-সুরক্ষিত ব্যাকআপ এবং ক্লাউড সিঙ্কের জন্য কী ডেরিভেশন এবং এনক্রিপশন নিরাপত্তা উন্নত করা হয়েছে। পুরানো ব্যাকআপগুলি এখনও সমর্থিত রয়েছে।
+    </bn-BD>
+    <ca>
+        Reforç de la seguretat: s'ha millorat la derivació de claus i la seguretat del xifratge per a les còpies de seguretat protegides amb contrasenya i la sincronització al núvol. Les còpies de seguretat antigues continuen essent compatibles.
+    </ca>
+    <cs-CZ>
+        Posílení zabezpečení: Vylepšeno odvozování klíčů a zabezpečení šifrování pro zálohy chráněné heslem a cloudovou synchronizaci. Starší zálohy jsou nadále podporovány.
+    </cs-CZ>
+    <da-DK>
+        Sikkerhedsforbedring: Opgraderet nøgleafledning og krypteringssikkerhed for adgangskodebeskyttede sikkerhedskopier og skysynkronisering. Ældre sikkerhedskopier understøttes fortsat.
+    </da-DK>
+    <de-DE>
+        Sicherheitsverbesserung: Schlüsselableitung und Verschlüsselungssicherheit für passwortgeschützte Backups und Cloud-Synchronisierung verbessert. Ältere Backups werden weiterhin unterstützt.
+    </de-DE>
+    <el-GR>
+        Ενίσχυση ασφάλειας: Αναβαθμίστηκε η παραγωγή κλειδιών και η ασφάλεια κρυπτογράφησης για αντίγραφα ασφαλείας με κωδικό πρόσβασης και συγχρονισμό στο cloud. Τα παλαιότερα αντίγραφα ασφαλείας εξακολουθούν να υποστηρίζονται.
+    </el-GR>
+    <en-AU>
+        Security hardening: Upgraded key derivation and encryption security for password-protected backups and cloud sync. Legacy backups remain supported.
+    </en-AU>
+    <en-CA>
+        Security hardening: Upgraded key derivation and encryption security for password-protected backups and cloud sync. Legacy backups remain supported.
+    </en-CA>
+    <en-GB>
+        Security hardening: Upgraded key derivation and encryption security for password-protected backups and cloud sync. Legacy backups remain supported.
+    </en-GB>
+    <en-IN>
+        Security hardening: Upgraded key derivation and encryption security for password-protected backups and cloud sync. Legacy backups remain supported.
+    </en-IN>
+    <en-SG>
+        Security hardening: Upgraded key derivation and encryption security for password-protected backups and cloud sync. Legacy backups remain supported.
+    </en-SG>
+    <en-ZA>
+        Security hardening: Upgraded key derivation and encryption security for password-protected backups and cloud sync. Legacy backups remain supported.
+    </en-ZA>
+    <es-419>
+        Refuerzo de seguridad: se mejoró la derivación de claves y la seguridad del cifrado para copias de seguridad protegidas con contraseña y sincronización en la nube. Las copias de seguridad anteriores siguen siendo compatibles.
+    </es-419>
+    <es-ES>
+        Refuerzo de seguridad: se ha mejorado la derivación de claves y la seguridad del cifrado para copias de seguridad protegidas con contraseña y sincronización en la nube. Las copias de seguridad anteriores siguen siendo compatibles.
+    </es-ES>
+    <es-US>
+        Refuerzo de seguridad: se mejoró la derivación de claves y la seguridad del cifrado para copias de seguridad protegidas con contraseña y sincronización en la nube. Las copias de seguridad anteriores siguen siendo compatibles.
+    </es-US>
+    <eu-ES>
+        Segurtasun-indartzea: pasahitzaz babestutako babeskopien eta hodeiko sinkronizazioaren gako-deribazioa eta enkriptazio-segurtasuna hobetu dira. Babeskopia zaharrak bateragarriak dira oraindik.
+    </eu-ES>
+    <fa>
+        افزایش امنیت: ارتقای استخراج کلید و امنیت رمزنگاری برای پشتیبان‌های محافظت‌شده با گذرواژه و همگام‌سازی ابری. پشتیبان‌های قدیمی همچنان پشتیبانی می‌شوند.
+    </fa>
+    <fr-CA>
+        Renforcement de la sécurité : amélioration de la dérivation de clé et de la sécurité du chiffrement pour les sauvegardes protégées par mot de passe et la synchronisation infonuagique. Les anciennes sauvegardes restent prises en charge.
+    </fr-CA>
+    <fr-FR>
+        Renforcement de la sécurité : amélioration de la dérivation de clé et de la sécurité du chiffrement pour les sauvegardes protégées par mot de passe et la synchronisation dans le cloud. Les anciennes sauvegardes restent prises en charge.
+    </fr-FR>
+    <hr>
+        Pojačana sigurnost: Unaprijeđeno izvođenje ključeva i sigurnost šifriranja za sigurnosne kopije zaštićene lozinkom i sinkronizaciju u oblaku. Starije sigurnosne kopije i dalje su podržane.
+    </hr>
+    <hu-HU>
+        Biztonsági megerősítés: Fejlesztett kulcsszármaztatás és titkosítási biztonság a jelszóval védett biztonsági mentésekhez és a felhőszinkronizáláshoz. A korábbi biztonsági mentések továbbra is támogatottak.
+    </hu-HU>
+    <id>
+        Peningkatan keamanan: Derivasi kunci dan keamanan enkripsi ditingkatkan untuk cadangan yang dilindungi kata sandi dan sinkronisasi cloud. Cadangan lama tetap didukung.
+    </id>
+    <it-IT>
+        Rafforzamento della sicurezza: migliorata la derivazione delle chiavi e la sicurezza della crittografia per i backup protetti da password e la sincronizzazione cloud. I backup precedenti rimangono supportati.
+    </it-IT>
+    <iw-IL>
+        חיזוק אבטחה: שודרגו גזירת המפתחות ואבטחת ההצפנה עבור גיבויים מוגני סיסמה וסנכרון ענן. גיבויים ישנים ממשיכים להיתמך.
+    </iw-IL>
+    <ja-JP>
+        セキュリティ強化：パスワード保護されたバックアップとクラウド同期の鍵導出および暗号化セキュリティを強化しました。以前のバックアップも引き続きサポートされます。
+    </ja-JP>
+    <km-KH>
+        ការពង្រឹងសុវត្ថិភាព៖ បានដំឡើងកម្រិតការបង្កើតកូនសោ និងសុវត្ថិភាពការអ៊ិនគ្រីបសម្រាប់ការបម្រុងទុកដែលការពារដោយពាក្យសម្ងាត់ និងការធ្វើសមកាលកម្មពពក។ ការបម្រុងទុកចាស់ៗនៅតែត្រូវបានគាំទ្រ។
+    </km-KH>
+    <kn-IN>
+        ಭದ್ರತಾ ಬಲವರ್ಧನೆ: ಪಾಸ್‌ವರ್ಡ್-ಸುರಕ್ಷಿತ ಬ್ಯಾಕಪ್‌ಗಳು ಮತ್ತು ಕ್ಲೌಡ್ ಸಿಂಕ್‌ಗಾಗಿ ಕೀ ವ್ಯುತ್ಪನ್ನ ಮತ್ತು ಎನ್‌ಕ್ರಿಪ್ಶನ್ ಭದ್ರತೆಯನ್ನು ಮೇಲ್ದರ್ಜೆಗೇರಿಸಲಾಗಿದೆ. ಹಳೆಯ ಬ್ಯಾಕಪ್‌ಗಳಿಗೆ ಬೆಂಬಲ ಮುಂದುವರಿಯುತ್ತದೆ.
+    </kn-IN>
+    <ko-KR>
+        보안 강화: 비밀번호로 보호되는 백업 및 클라우드 동기화의 키 파생 및 암호화 보안을 강화했습니다. 기존 백업도 계속 지원됩니다.
+    </ko-KR>
+    <mk-MK>
+        Зајакнување на безбедноста: Унапредено изведување на клучеви и безбедност на шифрирањето за резервни копии заштитени со лозинка и синхронизација во облак. Постарите резервни копии остануваат поддржани.
+    </mk-MK>
+    <ms>
+        Pengukuhan keselamatan: Penjanaan kunci dan keselamatan penyulitan telah dinaik taraf untuk sandaran yang dilindungi kata laluan dan penyegerakan awan. Sandaran lama masih disokong.
+    </ms>
+    <nl-NL>
+        Beveiligingsversterking: Verbeterde sleutelafleiding en versleutelingsbeveiliging voor met een wachtwoord beveiligde back-ups en cloudsynchronisatie. Oudere back-ups blijven ondersteund.
+    </nl-NL>
+    <pl-PL>
+        Wzmocnienie bezpieczeństwa: Ulepszono wyprowadzanie kluczy i bezpieczeństwo szyfrowania dla kopii zapasowych chronionych hasłem oraz synchronizacji w chmurze. Starsze kopie zapasowe pozostają obsługiwane.
+    </pl-PL>
+    <pt-BR>
+        Reforço de segurança: derivação de chaves e segurança de criptografia aprimoradas para backups protegidos por senha e sincronização na nuvem. Backups antigos continuam sendo compatíveis.
+    </pt-BR>
+    <pt-PT>
+        Reforço de segurança: derivação de chaves e segurança de encriptação melhoradas para cópias de segurança protegidas por palavra-passe e sincronização na nuvem. As cópias de segurança antigas continuam a ser suportadas.
+    </pt-PT>
+    <ro>
+        Întărirea securității: derivarea cheilor și securitatea criptării au fost îmbunătățite pentru copiile de rezervă protejate cu parolă și sincronizarea în cloud. Copiile de rezervă mai vechi rămân acceptate.
+    </ro>
+    <ru-RU>
+        Усиление безопасности: улучшены формирование ключей и надёжность шифрования для резервных копий, защищённых паролем, и облачной синхронизации. Старые резервные копии по-прежнему поддерживаются.
+    </ru-RU>
+    <si-LK>
+        ආරක්ෂාව ශක්තිමත් කිරීම: මුරපද-ආරක්ෂිත උපස්ථ සහ වලාකුළු සමමුහුර්තකරණය සඳහා යතුරු ව්‍යුත්පන්නය සහ සංකේතාංකන ආරක්ෂාව උසස් කරන ලදී. පැරණි උපස්ථ සඳහා තවදුරටත් සහාය දක්වයි.
+    </si-LK>
+    <sv-SE>
+        Säkerhetsförbättring: Uppgraderad nyckelhärledning och krypteringssäkerhet för lösenordsskyddade säkerhetskopior och molnsynkronisering. Äldre säkerhetskopior stöds fortfarande.
+    </sv-SE>
+    <ta-IN>
+        பாதுகாப்பு மேம்பாடு: கடவுச்சொல்-பாதுகாக்கப்பட்ட காப்புப்பிரதிகள் மற்றும் கிளவுட் ஒத்திசைவிற்கான விசை உருவாக்கம் மற்றும் குறியாக்கப் பாதுகாப்பு மேம்படுத்தப்பட்டது. பழைய காப்புப்பிரதிகளும் தொடர்ந்து ஆதரிக்கப்படும்.
+    </ta-IN>
+    <te-IN>
+        భద్రతా బలోపేతం: పాస్‌వర్డ్-రక్షిత బ్యాకప్‌లు మరియు క్లౌడ్ సింక్ కోసం కీ ఉత్పన్నం మరియు ఎన్‌క్రిప్షన్ భద్రత మెరుగుపరచబడింది. పాత బ్యాకప్‌లకు మద్దతు కొనసాగుతుంది.
+    </te-IN>
+    <th>
+        เสริมความปลอดภัย: ยกระดับการสร้างคีย์และความปลอดภัยของการเข้ารหัสสำหรับการสำรองข้อมูลที่ป้องกันด้วยรหัสผ่านและการซิงค์บนคลาวด์ ยังคงรองรับข้อมูลสำรองรุ่นเก่าตามปกติ
+    </th>
+    <tr-TR>
+        Güvenlik güçlendirmesi: Parola korumalı yedeklemeler ve bulut senkronizasyonu için anahtar türetme ve şifreleme güvenliği yükseltildi. Eski yedeklemeler desteklenmeye devam ediyor.
+    </tr-TR>
+    <uk>
+        Посилення безпеки: покращено формування ключів і надійність шифрування для захищених паролем резервних копій та хмарної синхронізації. Старі резервні копії й надалі підтримуються.
+    </uk>
+    <ur>
+        سیکیورٹی میں بہتری: پاس ورڈ سے محفوظ بیک اپس اور کلاؤڈ سنک کے لیے کلید اخذ کرنے اور انکرپشن کی سیکیورٹی کو بہتر بنایا گیا ہے۔ پرانے بیک اپس بدستور معاون ہیں۔
+    </ur>
+    <vi>
+        Tăng cường bảo mật: Nâng cấp cơ chế dẫn xuất khóa và bảo mật mã hóa cho bản sao lưu có mật khẩu và đồng bộ đám mây. Các bản sao lưu cũ vẫn được hỗ trợ.
+    </vi>
+    <zh-CN>
+        安全加固：升级了受密码保护的备份和云同步的密钥派生与加密安全性。旧版备份仍继续受支持。
+    </zh-CN>
+    <zh-HK>
+        安全強化：升級了受密碼保護的備份及雲端同步的金鑰衍生與加密安全性。舊版備份仍繼續受支援。
+    </zh-HK>
+    <zh-TW>
+        安全強化：升級了受密碼保護的備份與雲端同步的金鑰衍生及加密安全性。舊版備份仍持續支援。
+    </zh-TW>
+</root>

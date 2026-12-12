@@ -21,6 +21,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -44,20 +45,19 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.fragment.app.activityViewModels
+import javax.inject.Inject
 import org.totschnig.myexpenses.MyApplication
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.activity.BaseActivity
 import org.totschnig.myexpenses.dialog.MessageDialogFragment.MessageDialogListener
 import org.totschnig.myexpenses.util.distrib.DistributionHelper
+import org.totschnig.myexpenses.util.distrib.DistributionHelper.versionNumber
 import org.totschnig.myexpenses.util.licence.LicenceHandler
 import org.totschnig.myexpenses.viewmodel.UpgradeHandlerViewModel
 import org.totschnig.myexpenses.viewmodel.data.VersionInfo
-import javax.inject.Inject
 
 class VersionDialogFragment : ComposeBaseDialogFragment(), DialogInterface.OnClickListener {
 
@@ -87,14 +87,15 @@ class VersionDialogFragment : ComposeBaseDialogFragment(), DialogInterface.OnCli
         if (versions.isEmpty() || upgradeIsPending) {
             Column(Modifier.padding(start = 24.dp, end = 8.dp)) {
                 if (upgradeIsPending) {
-                    CircularProgressIndicator(modifier = Modifier.align(Alignment.CenterHorizontally))
+                    CircularProgressIndicator(
+                        modifier = Modifier.align(Alignment.CenterHorizontally)
+                    )
                 }
                 Text(
                     modifier = Modifier.padding(top = 24.dp),
-                    text = "${DistributionHelper.versionName} ($from -> ${DistributionHelper.versionNumber})"
+                    text = "${DistributionHelper.versionName} ($from -> $versionNumber)"
                 )
             }
-
         } else {
             LazyColumn(Modifier.padding(start = 24.dp, end = 8.dp)) {
                 if (upgradeInfo is UpgradeHandlerViewModel.UpgradeError) {
@@ -111,31 +112,31 @@ class VersionDialogFragment : ComposeBaseDialogFragment(), DialogInterface.OnCli
                 } else {
                     (upgradeInfo as UpgradeHandlerViewModel.UpgradeSuccess).migrationInfos.forEach {
                         item {
-                            if (it.id == 2) {
-                                Card(
+                            Card(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = 4.dp),
+                                shape = RoundedCornerShape(8.dp),
+                                colors = CardDefaults.cardColors(
+                                    containerColor = colorResource(id = R.color.cardBackground)
+                                )
+                            ) {
+                                Row(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .padding(vertical = 4.dp),
-                                    shape = RoundedCornerShape(8.dp),
-                                    colors = CardDefaults.cardColors(containerColor = colorResource(id = R.color.cardBackground))
+                                        .padding(12.dp),
+                                    verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    Row(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .padding(12.dp),
-                                        verticalAlignment = Alignment.CenterVertically
-                                    ) {
-                                        Column(modifier = Modifier.weight(1f)) {
-                                            Text(
-                                                text = stringResource(R.string.database_encryption_notice_title),
-                                                style = MaterialTheme.typography.titleMedium
-                                            )
-                                            Spacer(modifier = Modifier.height(4.dp))
-                                            Text(
-                                                text = stringResource(R.string.database_encryption_notice_summary),
-                                                style = MaterialTheme.typography.bodyMedium
-                                            )
-                                        }
+                                    Column(modifier = Modifier.weight(1f)) {
+                                        Text(
+                                            text = stringResource(it.title),
+                                            style = MaterialTheme.typography.titleMedium
+                                        )
+                                        Spacer(modifier = Modifier.height(4.dp))
+                                        Text(
+                                            text = stringResource(it.summary),
+                                            style = MaterialTheme.typography.bodyMedium
+                                        )
                                     }
                                 }
                             }
@@ -149,7 +150,9 @@ class VersionDialogFragment : ComposeBaseDialogFragment(), DialogInterface.OnCli
                             .fillMaxWidth()
                             .padding(vertical = 4.dp),
                         shape = RoundedCornerShape(8.dp),
-                        colors = CardDefaults.cardColors(containerColor = colorResource(id = R.color.cardBackground))
+                        colors = CardDefaults.cardColors(
+                            containerColor = colorResource(id = R.color.cardBackground)
+                        )
                     ) {
                         Row(Modifier.height(IntrinsicSize.Min)) {
                             Column(
@@ -164,33 +167,7 @@ class VersionDialogFragment : ComposeBaseDialogFragment(), DialogInterface.OnCli
                                     style = MaterialTheme.typography.titleLarge
                                 )
                                 version.getChanges(context)?.let { changes ->
-                                    Column(
-                                        modifier = Modifier.weight(1f),
-                                        verticalArrangement = Arrangement.Center,
-                                    ) {
-                                        changes.forEach { change ->
-                                            val ticketNumber = change.removePrefix("#")
-                                            if (version.tickets != null && ticketNumber != change) {
-                                                Row(
-                                                    modifier = Modifier.clickable {
-                                                        showMoreInfo("https://github.com/mtotschnig/MyExpenses/issues/$ticketNumber")
-                                                    },
-                                                    verticalAlignment = Alignment.CenterVertically
-                                                ) {
-                                                    Text("\u25b6 ")
-                                                    Text(
-                                                        text = change,
-                                                        color = MaterialTheme.colorScheme.primary,
-                                                        style = MaterialTheme.typography.bodyMedium.copy(
-                                                            textDecoration = TextDecoration.Underline
-                                                        )
-                                                    )
-                                                }
-                                            } else {
-                                                Text("\u25b6 $change")
-                                            }
-                                        }
-                                    }
+                                    ChangeCard(version, changes)
                                 }
                             }
                             Column(modifier = Modifier.align(Alignment.CenterVertically)) {
@@ -213,10 +190,43 @@ class VersionDialogFragment : ComposeBaseDialogFragment(), DialogInterface.OnCli
     }
 
     @Composable
+    private fun ColumnScope.ChangeCard(version: VersionInfo, changes: Array<String>) {
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.Center
+        ) {
+            changes.forEach { change ->
+                val ticketNumber = change.removePrefix("#")
+                if (version.tickets != null && ticketNumber != change) {
+                    Row(
+                        modifier = Modifier.clickable {
+                            showMoreInfo(
+                                "https://github.com/mtotschnig/MyExpenses/issues/$ticketNumber"
+                            )
+                        },
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text("\u25b6 ")
+                        Text(
+                            text = change,
+                            color = MaterialTheme.colorScheme.primary,
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                textDecoration = TextDecoration.Underline
+                            )
+                        )
+                    }
+                } else {
+                    Text("\u25b6 $change")
+                }
+            }
+        }
+    }
+
+    @Composable
     private fun VersionInfoButton(
         uri: String?,
         drawableRes: Int,
-        contentDescription: String,
+        contentDescription: String
     ) {
         uri?.let {
             IconButton(
@@ -245,10 +255,14 @@ class VersionDialogFragment : ComposeBaseDialogFragment(), DialogInterface.OnCli
     }
 
     override fun onClick(dialog: DialogInterface, which: Int) {
-        if (which == AlertDialog.BUTTON_POSITIVE) (activity as? MessageDialogListener)?.dispatchCommand(
-            R.id.CONTRIB_INFO_COMMAND,
-            null
-        )
+        if (which ==
+            AlertDialog.BUTTON_POSITIVE
+        ) {
+            (activity as? MessageDialogListener)?.dispatchCommand(
+                R.id.CONTRIB_INFO_COMMAND,
+                null
+            )
+        }
     }
 
     companion object {

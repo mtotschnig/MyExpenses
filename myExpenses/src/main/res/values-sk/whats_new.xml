@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="whats_new_417">Vylepšené zabezpečenie šifrovania pre zálohy chránené heslom a cloudovú synchronizáciu.</string>
+    <string name="sync_encryption_notice_title">Dôležité upozornenie k šifrovaniu cloudovej synchronizácie</string>
+    <string name="sync_encryption_notice_summary">Šifrovanie pre cloudovú synchronizáciu bolo vylepšené. Ak synchronizujete medzi viacerými zariadeniami, aktualizujte prosím všetky zariadenia na verziu 4.1.7 alebo novšiu.</string>
+</resources>

@@ -21,7 +21,7 @@ class VersionInfoTest {
         get() = ApplicationProvider.getApplicationContext()
 
     val currentVersion
-     get()= VersionInfo(context.resources.getStringArray(R.array.versions).first())
+        get() = VersionInfo(context.resources.getStringArray(R.array.versions).first())
 
     val isBugFixVersion
         get() = currentVersion.name.split('.').size == 4
@@ -40,7 +40,7 @@ class VersionInfoTest {
         val mastodonUrl = currentVersion.mastodonUrl(context)
         if (mastodonUrl != null) {
             urlReachable(mastodonUrl)
-        } else  {
+        } else {
             assertThat(isBugFixVersion).isTrue()
         }
     }
@@ -50,11 +50,14 @@ class VersionInfoTest {
         val context = ApplicationProvider.getApplicationContext<Application>()
         val versions = context.resources.getStringArray(R.array.versions)
         versions.forEach {
-            assertWithMessage("No changes for version $it").that(VersionInfo(it).getChanges(context)).isNotNull()
+            assertWithMessage(
+                "No changes for version $it"
+            ).that(VersionInfo(it).getChanges(context))
+                .isNotNull()
         }
     }
 
-    private fun urlReachable(url:String) {
+    private fun urlReachable(url: String) {
         val client = OkHttpClient()
         val request = Request.Builder()
             .url(url)
@@ -65,5 +68,4 @@ class VersionInfoTest {
 
         assertWithMessage("Error retrieving $url").that(response.code).isEqualTo(200)
     }
-
 }

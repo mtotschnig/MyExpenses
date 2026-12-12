@@ -10,4 +10,7 @@
     <string name="whats_new_407">Ordenació natural per a etiquetes, categories, comptes i tercers.</string>
     <string name="whats_new_415">La numeració de setmanes per a l\'agrupament setmanal de transaccions ara segueix els estàndards regionals (p. ex., ISO 8601).</string>
     <string name="whats_new_416">Data d\'inici personalitzada per a l\'agrupació anual (p. ex., per a anys fiscals).</string>
+    <string name="whats_new_417">Seguretat de xifratge millorada per a les còpies de seguretat protegides amb contrasenya i la sincronització al núvol.</string>
+    <string name="sync_encryption_notice_title">Avís important sobre el xifratge de la sincronització al núvol</string>
+    <string name="sync_encryption_notice_summary">S\'ha millorat el xifratge per a la sincronització al núvol. Si sincronitzeu en diversos dispositius, actualitzeu tots els dispositius a la versió 4.1.7 o posterior.</string>
 </resources>

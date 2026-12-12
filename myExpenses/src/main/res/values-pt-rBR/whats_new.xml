@@ -19,4 +19,7 @@
     <string name="whats_new_411_3">A tela de histórico para contas agregadas agora reflete a mudança no valor das moedas estrangeiras</string>
     <string name="whats_new_415">A numeração de semanas para o agrupamento semanal de transações agora segue os padrões regionais (ex.: ISO 8601).</string>
     <string name="whats_new_416">Data de início personalizada para o agrupamento anual (por ex., para anos fiscais).</string>
+    <string name="whats_new_417">Segurança de criptografia aprimorada para backups protegidos por senha e sincronização na nuvem.</string>
+    <string name="sync_encryption_notice_title">Aviso importante sobre a criptografia da sincronização na nuvem</string>
+    <string name="sync_encryption_notice_summary">A criptografia da sincronização na nuvem foi atualizada. Se você sincroniza entre vários dispositivos, atualize todos os dispositivos para a versão 4.1.7 ou posterior.</string>
 </resources>
