@@ -514,6 +514,7 @@ class NativePdfWriter(
     }
 
     private var activeTableHeader: List<MeasuredCell>? = null
+    private var pendingTableHeader: List<MeasuredCell>? = null
 
     init {
         startNewPage()
@@ -648,21 +649,46 @@ class NativePdfWriter(
                 constrainCellHeight(cell, maxHeaderHeightPt)
             }
         }
-        if (measuredHeader != null) {
-            drawMeasuredRow(
-                measuredHeader,
-                strikeThrough = false,
-                allowPageBreak = true,
-                allowSplit = false,
-                insetPt = 0f
-            )
-        }
-        activeTableHeader = measuredHeader
+        pendingTableHeader = measuredHeader
         try {
             TableScope(weights).block()
         } finally {
+            pendingTableHeader = null
             activeTableHeader = null
             cursorY += spacingAfter
+        }
+    }
+
+    private fun placeInitialHeader(
+        header: List<MeasuredCell>,
+        firstRow: List<MeasuredCell>
+    ) {
+        val wasAtFreshPageTop = cursorY <= pageContentStartY
+        val headerHeightPt = header.maxOfOrNull { it.totalHeightPt } ?: 0f
+        val firstRowHeightPt = firstRow.maxOfOrNull { it.totalHeightPt } ?: 0f
+        val spaceAfterHeader = contentBottomPt - cursorY - headerHeightPt
+        val fitsOnCurrentPage = wasAtFreshPageTop ||
+            firstRowHeightPt <= spaceAfterHeader ||
+            splitRow(
+                measured = firstRow,
+                maxHeightPt = spaceAfterHeader,
+                isFirstSlice = true,
+                forceAtLeastOneLine = false
+            ) != null
+
+        activeTableHeader = header
+        if (fitsOnCurrentPage) {
+            renderMeasuredRow(
+                header,
+                strikeThrough = false,
+                insetPt = 0f,
+                centerVertically = true
+            )
+            if (wasAtFreshPageTop) {
+                pageContentStartY = cursorY
+            }
+        } else {
+            startNewPage()
         }
     }
 
@@ -673,6 +699,10 @@ class NativePdfWriter(
 
         fun row(cells: List<PdfCell>, strikeThrough: Boolean = false) {
             val measured = measureRow(weights, cells, contentWidthPt)
+            pendingTableHeader?.let { header ->
+                pendingTableHeader = null
+                placeInitialHeader(header, measured)
+            }
             drawMeasuredRow(
                 measured,
                 strikeThrough,

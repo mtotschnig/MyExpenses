@@ -955,6 +955,103 @@ class NativePdfWriterTest {
             }
         }
 
+    @Test
+    fun tableHeaderDoesNotStrandAtPageBottomWithoutFirstRow() =
+        withOutputDir("pdf_stranded_header_test") { outDir ->
+            val pdfFile = File(outDir, "no_stranded_header.pdf")
+            val config = PdfPageConfig(
+                pageWidthPt = 300,
+                pageHeightPt = 160,
+                marginLeftPt = 20f,
+                marginRightPt = 20f,
+                marginTopPt = 20f,
+                marginBottomPt = 20f,
+                baseFontSizePt = 10f,
+                isRtl = false
+            )
+            val padding = PdfPadding.all(4f)
+            // 7 lines of 10pt text (~84pt) leave ~36pt on page 1: enough for the ~20pt header
+            // alone, but not for the header + 2-line (~32pt) first row.
+            val intro = (1..7).joinToString("\n") { "Intro line $it" }
+            val header = listOf(
+                PdfCell.text(
+                    "Date",
+                    PdfTextStyle.BOLD,
+                    padding = padding,
+                    borders = PdfBorders(bottom = true)
+                ),
+                PdfCell.text(
+                    "Notes",
+                    PdfTextStyle.BOLD,
+                    padding = padding,
+                    borders = PdfBorders(bottom = true)
+                )
+            )
+
+            NativePdfWriter(config).use { writer ->
+                writer.addParagraph(intro, spacingAfter = 4f)
+                writer.table(weights = floatArrayOf(1f, 3f), header = header) {
+                    row(
+                        PdfCell.text("2026-12-13", padding = padding),
+                        PdfCell.text("First row line 1\nFirst row line 2", padding = padding)
+                    )
+                }
+                FileOutputStream(pdfFile).use { out -> writer.writeTo(out) }
+            }
+
+            ParcelFileDescriptor.open(pdfFile, ParcelFileDescriptor.MODE_READ_ONLY).use { pfd ->
+                PdfRenderer(pfd).use { renderer ->
+                    assertThat(renderer.pageCount).isEqualTo(2)
+
+                    renderer.openPage(0).use { page ->
+                        val bitmap = Bitmap.createBitmap(
+                            page.width,
+                            page.height,
+                            Bitmap.Config.ARGB_8888
+                        )
+                        try {
+                            Canvas(bitmap).drawColor(Color.WHITE)
+                            page.render(
+                                bitmap,
+                                null,
+                                null,
+                                PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY
+                            )
+                            // Bottom 30pt of content area (y = 110..140) must remain blank:
+                            // the header moved to page 2 with its first row.
+                            assertWithMessage("Page 1 bottom strip should have no stranded header")
+                                .that(countNonWhitePixelsInBand(bitmap, 110, 140))
+                                .isEqualTo(0)
+                        } finally {
+                            bitmap.recycle()
+                        }
+                    }
+
+                    renderer.openPage(1).use { page ->
+                        val bitmap = Bitmap.createBitmap(
+                            page.width,
+                            page.height,
+                            Bitmap.Config.ARGB_8888
+                        )
+                        try {
+                            Canvas(bitmap).drawColor(Color.WHITE)
+                            page.render(
+                                bitmap,
+                                null,
+                                null,
+                                PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY
+                            )
+                            assertWithMessage("Page 2 should contain header + first row")
+                                .that(countNonWhitePixels(bitmap))
+                                .isGreaterThan(200)
+                        } finally {
+                            bitmap.recycle()
+                        }
+                    }
+                }
+            }
+        }
+
     private fun renderSingleParagraphPixels(
         pdfFile: File,
         text: String,
