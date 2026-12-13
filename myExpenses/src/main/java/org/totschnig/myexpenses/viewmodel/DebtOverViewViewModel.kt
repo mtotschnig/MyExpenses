@@ -5,6 +5,7 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.lifecycle.viewModelScope
+import javax.inject.Inject
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -22,6 +23,9 @@ import org.totschnig.myexpenses.util.enumValueOrDefault
 import org.totschnig.myexpenses.viewmodel.data.DisplayDebt
 
 class DebtOverViewViewModel(application: Application) : DebtViewModel(application) {
+    @Inject
+    lateinit var debtOverviewPdfGenerator: DebtOverviewPdfGenerator
+
     private val showAllPrefKey = booleanPreferencesKey("showAll")
     private val sortOrderPrefKey = stringPreferencesKey("debtOverViewSortOrder")
     private val sortDirectionPrefKey = stringPreferencesKey("debtOverViewSortDirection")
@@ -65,7 +69,8 @@ class DebtOverViewViewModel(application: Application) : DebtViewModel(applicatio
         viewModelScope.launch(coroutineContext()) {
             _pdfResult.update {
                 AppDirHelper.checkAppDir(getApplication()).mapCatching { destDir ->
-                    DebtOverviewPdfGenerator(localizedContext).generatePdf(
+                    debtOverviewPdfGenerator.generatePdf(
+                        context = localizedContext,
                         destDir = destDir,
                         groups = debts.value.second.groupBy { it.payeeId }.values
                     )
@@ -87,10 +92,19 @@ class DebtOverViewViewModel(application: Application) : DebtViewModel(applicatio
                 sortOrder to if (sortOrder == Sort.DEBT_SUM) {
                     when (sortDirection) {
                         SortDirection.ASC -> debts.sortedBy { it.currentEquivalentBalance }
-                        SortDirection.DESC -> debts.sortedByDescending { it.currentEquivalentBalance }
+
+                        SortDirection.DESC -> debts.sortedByDescending {
+                            it.currentEquivalentBalance
+                        }
                     }
-                } else debts
+                } else {
+                    debts
+                }
             }
-        }.stateIn(viewModelScope, SharingStarted.WhileSubscribedWithTimeout, Sort.LABEL to emptyList())
+        }.stateIn(
+            viewModelScope,
+            SharingStarted.WhileSubscribedWithTimeout,
+            Sort.LABEL to emptyList()
+        )
     }
 }

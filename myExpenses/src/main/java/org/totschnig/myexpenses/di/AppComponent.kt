@@ -35,7 +35,6 @@ import org.totschnig.myexpenses.dialog.TransactionDetailFragment
 import org.totschnig.myexpenses.dialog.TransactionListComposeDialogFragment
 import org.totschnig.myexpenses.dialog.VersionDialogFragment
 import org.totschnig.myexpenses.dialog.select.SelectFromTableDialogFragment
-import org.totschnig.myexpenses.export.pdf.PdfPrinter
 import org.totschnig.myexpenses.feature.BankingFeature
 import org.totschnig.myexpenses.feature.FeatureManager
 import org.totschnig.myexpenses.feature.OcrFeature
@@ -74,6 +73,7 @@ import org.totschnig.myexpenses.viewmodel.BudgetViewModel
 import org.totschnig.myexpenses.viewmodel.BudgetViewModel2
 import org.totschnig.myexpenses.viewmodel.ContentResolvingAndroidViewModel
 import org.totschnig.myexpenses.viewmodel.CurrencyViewModel
+import org.totschnig.myexpenses.viewmodel.DebtOverViewViewModel
 import org.totschnig.myexpenses.viewmodel.DebtViewModel
 import org.totschnig.myexpenses.viewmodel.DistributionViewModel
 import org.totschnig.myexpenses.viewmodel.ExportViewModel
@@ -196,8 +196,6 @@ interface AppComponent {
 
     fun inject(staleImagesList: StaleImagesList)
 
-    fun inject(pdfPrinter: PdfPrinter)
-
     fun inject(templatesList: TemplatesList)
 
     fun inject(transactionListComposeDialogFragment: TransactionListComposeDialogFragment)
@@ -267,6 +265,8 @@ interface AppComponent {
     fun inject(csvImportDataFragment: CsvImportDataFragment)
 
     fun inject(debtViewModel: DebtViewModel)
+
+    fun inject(debtOverViewViewModel: DebtOverViewViewModel)
 
     fun inject(debtDetailsDialogFragment: DebtDetailsDialogFragment)
 

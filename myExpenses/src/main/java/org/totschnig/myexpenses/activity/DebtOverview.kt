@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import java.time.LocalDate
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.totschnig.myexpenses.R
@@ -36,6 +37,7 @@ import org.totschnig.myexpenses.compose.DebtCard
 import org.totschnig.myexpenses.compose.scrollbar.LazyColumnWithScrollbarAndBottomPadding
 import org.totschnig.myexpenses.compose.simpleStickyHeader
 import org.totschnig.myexpenses.databinding.ActivityComposeBinding
+import org.totschnig.myexpenses.injector
 import org.totschnig.myexpenses.model.CurrencyUnit
 import org.totschnig.myexpenses.model.Money
 import org.totschnig.myexpenses.model.sort.Sort
@@ -46,10 +48,13 @@ import org.totschnig.myexpenses.viewmodel.DebtOverViewViewModel
 import org.totschnig.myexpenses.viewmodel.DebtViewModel
 import org.totschnig.myexpenses.viewmodel.DebtViewModel.Transaction
 import org.totschnig.myexpenses.viewmodel.data.DisplayDebt
-import java.time.LocalDate
 
 class DebtOverview : DebtActivity() {
     override val debtViewModel: DebtOverViewViewModel by viewModels()
+
+    override fun injectViewModel() {
+        injector.inject(debtViewModel)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -79,9 +84,11 @@ class DebtOverview : DebtActivity() {
                     debts.groupBy { it.payeeId }
                         .takeIf { it.values.any { group -> group.size > 1 } }
                         ?.values
-                } else null
+                } else {
+                    null
+                }
                 val nestedScrollInterop = rememberNestedScrollInteropConnection()
-                if (grouped != null)
+                if (grouped != null) {
                     GroupedDebtList(
                         modifier = Modifier
                             .nestedScroll(nestedScrollInterop),
@@ -105,7 +112,7 @@ class DebtOverview : DebtActivity() {
                             showDetails(it)
                         }
                     )
-                else
+                } else {
                     DebtList(
                         modifier = Modifier
                             .nestedScroll(nestedScrollInterop),
@@ -127,6 +134,7 @@ class DebtOverview : DebtActivity() {
                     ) {
                         showDetails(it)
                     }
+                }
             }
         }
     }
@@ -155,43 +163,43 @@ class DebtOverview : DebtActivity() {
         return true
     }
 
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        return when (item.itemId) {
-            R.id.SHOW_ALL_COMMAND -> {
-                lifecycleScope.launch {
-                    debtViewModel.persistShowAll(!item.isChecked)
-                    invalidateOptionsMenu()
-                }
-                true
+    override fun onOptionsItemSelected(item: MenuItem): Boolean = when (item.itemId) {
+        R.id.SHOW_ALL_COMMAND -> {
+            lifecycleScope.launch {
+                debtViewModel.persistShowAll(!item.isChecked)
+                invalidateOptionsMenu()
             }
+            true
+        }
 
-            R.id.SORT_LABEL_COMMAND, R.id.SORT_DEBT_SUM_COMMAND, R.id.SORT_PAYEE_NAME_COMMAND -> {
-                if (!item.isChecked) {
-                    Sort.fromCommandId(item.itemId)?.let {
-                        lifecycleScope.launch {
-                            debtViewModel.persistSortOrder(it)
-                            invalidateOptionsMenu()
-                        }
-                    }
-                }
-                true
-            }
-            R.id.SORT_ASCENDING_COMMAND, R.id.SORT_DESCENDING_COMMAND -> {
-                if (!item.isChecked) {
+        R.id.SORT_LABEL_COMMAND, R.id.SORT_DEBT_SUM_COMMAND, R.id.SORT_PAYEE_NAME_COMMAND -> {
+            if (!item.isChecked) {
+                Sort.fromCommandId(item.itemId)?.let {
                     lifecycleScope.launch {
-                        debtViewModel.persistSortDirection(SortDirection.fromCommandId(item.itemId))
+                        debtViewModel.persistSortOrder(it)
                         invalidateOptionsMenu()
                     }
                 }
-                true
             }
-            R.id.PRINT_COMMAND -> {
-                debtViewModel.print()
-                true
-            }
-
-            else -> super.onOptionsItemSelected(item)
+            true
         }
+
+        R.id.SORT_ASCENDING_COMMAND, R.id.SORT_DESCENDING_COMMAND -> {
+            if (!item.isChecked) {
+                lifecycleScope.launch {
+                    debtViewModel.persistSortDirection(SortDirection.fromCommandId(item.itemId))
+                    invalidateOptionsMenu()
+                }
+            }
+            true
+        }
+
+        R.id.PRINT_COMMAND -> {
+            debtViewModel.print()
+            true
+        }
+
+        else -> super.onOptionsItemSelected(item)
     }
 }
 
@@ -205,7 +213,7 @@ fun GroupedDebtList(
     onDelete: (DisplayDebt, Int) -> Unit = { _, _ -> },
     onToggle: (DisplayDebt) -> Unit = {},
     onShare: (DisplayDebt, DebtViewModel.ExportFormat) -> Unit = { _, _ -> },
-    onTransactionClick: (Long) -> Unit = {},
+    onTransactionClick: (Long) -> Unit = {}
 ) {
     LazyColumnWithScrollbarAndBottomPadding(
         modifier = modifier,
@@ -263,7 +271,7 @@ fun DebtList(
     onDelete: (DisplayDebt, Int) -> Unit = { _, _ -> },
     onToggle: (DisplayDebt) -> Unit = {},
     onShare: (DisplayDebt, DebtViewModel.ExportFormat) -> Unit = { _, _ -> },
-    onTransactionClick: (Long) -> Unit = {},
+    onTransactionClick: (Long) -> Unit = {}
 ) {
     LazyColumnWithScrollbarAndBottomPadding(
         modifier = modifier,
@@ -322,7 +330,6 @@ private fun GroupedDebtListPreview() {
         )
     }
 }
-
 
 @Preview
 @Composable
