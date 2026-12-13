@@ -29,7 +29,15 @@ import org.totschnig.myexpenses.db2.findAccountType
 import org.totschnig.myexpenses.db2.requireParty
 import org.totschnig.myexpenses.export.pdf.BalanceSheetPdfGenerator
 import org.totschnig.myexpenses.export.pdf.DebtOverviewPdfGenerator
+import org.totschnig.myexpenses.export.pdf.NativePdfWriter
+import org.totschnig.myexpenses.export.pdf.PdfAlign
+import org.totschnig.myexpenses.export.pdf.PdfBorders
+import org.totschnig.myexpenses.export.pdf.PdfCell
+import org.totschnig.myexpenses.export.pdf.PdfPadding
+import org.totschnig.myexpenses.export.pdf.PdfPageConfig
 import org.totschnig.myexpenses.export.pdf.PdfPrinter
+import org.totschnig.myexpenses.export.pdf.PdfTextStyle
+import org.totschnig.myexpenses.export.pdf.buildStyledText
 import org.totschnig.myexpenses.injector
 import org.totschnig.myexpenses.model.AccountType
 import org.totschnig.myexpenses.model.CrStatus
@@ -409,6 +417,212 @@ class NativePdfWriterTest {
             }
         }
 
+    @Test
+    fun tableEagerlySplitsOverflowingAndMultiPageRows() =
+        withOutputDir("pdf_row_split_test") { outDir ->
+            val pdfFile = File(outDir, "eager_split.pdf")
+            val config = PdfPageConfig(
+                pageWidthPt = 400,
+                pageHeightPt = 260,
+                marginLeftPt = 30f,
+                marginRightPt = 30f,
+                marginTopPt = 30f,
+                marginBottomPt = 30f,
+                baseFontSizePt = 10f,
+                isRtl = false
+            )
+            val headerBorders = PdfBorders(left = false, right = true)
+            val rowBorders = PdfBorders(top = true, right = true)
+            val lastRowBorders = PdfBorders(top = true)
+            val padding = PdfPadding.all(5f)
+
+            val header = listOf(
+                PdfCell.text("Date", PdfTextStyle.BOLD, padding = padding, borders = headerBorders),
+                PdfCell.text(
+                    "Notes",
+                    PdfTextStyle.BOLD,
+                    padding = padding,
+                    borders = headerBorders
+                ),
+                PdfCell.text("Amount", PdfTextStyle.BOLD, PdfAlign.END, padding = padding)
+            )
+
+            val mediumNotes = buildStyledText {
+                append("Header line\n", PdfTextStyle.BOLD)
+                append((1..12).joinToString("\n") { "வரி $it — Overflowing comment line $it" })
+            }
+            val giantNotes = (1..40).joinToString("\n") { "Long note line $it — தமிழ் குறிப்பு" }
+
+            NativePdfWriter(config).use { writer ->
+                writer.table(weights = floatArrayOf(1f, 3f, 1f), header = header) {
+                    row(
+                        PdfCell.text("2026-12-01", padding = padding, borders = rowBorders),
+                        PdfCell.text("Short row", padding = padding, borders = rowBorders),
+                        PdfCell.text(
+                            "-10.00",
+                            PdfTextStyle.EXPENSE,
+                            PdfAlign.END,
+                            padding = padding,
+                            borders = lastRowBorders
+                        )
+                    )
+                    row(
+                        PdfCell.text("2026-12-02", padding = padding, borders = rowBorders),
+                        PdfCell.text(mediumNotes, padding = padding, borders = rowBorders),
+                        PdfCell.text(
+                            "-45.00",
+                            PdfTextStyle.EXPENSE,
+                            PdfAlign.END,
+                            padding = padding,
+                            borders = lastRowBorders
+                        )
+                    )
+                    row(
+                        PdfCell.text("2026-12-03", padding = padding, borders = rowBorders),
+                        PdfCell.text(giantNotes, padding = padding, borders = rowBorders),
+                        PdfCell.text(
+                            "-99.00",
+                            PdfTextStyle.EXPENSE,
+                            PdfAlign.END,
+                            padding = padding,
+                            borders = lastRowBorders
+                        )
+                    )
+                }
+                FileOutputStream(pdfFile).use { out -> writer.writeTo(out) }
+            }
+
+            assertThat(pdfFile.exists()).isTrue()
+            ParcelFileDescriptor.open(pdfFile, ParcelFileDescriptor.MODE_READ_ONLY).use { pfd ->
+                PdfRenderer(pfd).use { renderer ->
+                    assertThat(renderer.pageCount).isAtLeast(4)
+                    val scale = if (savePreviews) 2 else 1
+                    for (pageIndex in 0 until renderer.pageCount) {
+                        renderer.openPage(pageIndex).use { page ->
+                            val bitmap = Bitmap.createBitmap(
+                                page.width * scale,
+                                page.height * scale,
+                                Bitmap.Config.ARGB_8888
+                            )
+                            try {
+                                Canvas(bitmap).drawColor(Color.WHITE)
+                                page.render(
+                                    bitmap,
+                                    null,
+                                    null,
+                                    PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY
+                                )
+                                if (savePreviews) {
+                                    val png = File(outDir, "eager_split_page${pageIndex + 1}.png")
+                                    FileOutputStream(png).use { fos ->
+                                        bitmap.compress(Bitmap.CompressFormat.PNG, 100, fos)
+                                    }
+                                }
+                                assertThat(countNonWhitePixels(bitmap)).isGreaterThan(500)
+                                if (pageIndex == 0) {
+                                    // Verify eager split filled the lower portion of page 1
+                                    val lowerBandPixels = countNonWhitePixelsInBand(
+                                        bitmap,
+                                        startY = (bitmap.height * 0.55f).toInt(),
+                                        endY = (bitmap.height * 0.88f).toInt()
+                                    )
+                                    assertThat(lowerBandPixels).isGreaterThan(300)
+                                }
+                            } finally {
+                                bitmap.recycle()
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+    @Test
+    fun tablePushesRowToNextPageWhenFewerThanThreeLinesFit() =
+        withOutputDir("pdf_min_split_lines_test") { outDir ->
+            val pdfFile = File(outDir, "min_split_lines.pdf")
+            val config = PdfPageConfig(
+                pageWidthPt = 400,
+                pageHeightPt = 160,
+                marginLeftPt = 30f,
+                marginRightPt = 30f,
+                marginTopPt = 20f,
+                marginBottomPt = 20f,
+                baseFontSizePt = 10f,
+                isRtl = false
+            )
+            val padding = PdfPadding.all(5f)
+            // Page content height is 120pt; 3 short rows take ~66pt, leaving ~54pt (~3 lines),
+            // 4 short rows take ~88pt, leaving ~32pt (only ~2 lines < MIN_SPLIT_LINES = 3).
+            val overflowingNotes = (1..5).joinToString("\n") { "Note line $it" }
+
+            NativePdfWriter(config).use { writer ->
+                writer.table(weights = floatArrayOf(1f, 3f)) {
+                    repeat(4) { idx ->
+                        row(
+                            PdfCell.text("Row $idx", padding = padding),
+                            PdfCell.text("Short content $idx", padding = padding)
+                        )
+                    }
+                    row(
+                        PdfCell.text("Moved", padding = padding),
+                        PdfCell.text(overflowingNotes, padding = padding)
+                    )
+                }
+                FileOutputStream(pdfFile).use { out -> writer.writeTo(out) }
+            }
+
+            ParcelFileDescriptor.open(pdfFile, ParcelFileDescriptor.MODE_READ_ONLY).use { pfd ->
+                PdfRenderer(pfd).use { renderer ->
+                    assertThat(renderer.pageCount).isEqualTo(2)
+                    renderer.openPage(0).use { page ->
+                        val bitmap = Bitmap.createBitmap(
+                            page.width,
+                            page.height,
+                            Bitmap.Config.ARGB_8888
+                        )
+                        try {
+                            Canvas(bitmap).drawColor(Color.WHITE)
+                            page.render(
+                                bitmap,
+                                null,
+                                null,
+                                PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY
+                            )
+                            // Bottom strip (~110..140pt) stays blank because the 5-line row moved whole to page 2
+                            val bottomPixels = countNonWhitePixelsInBand(
+                                bitmap,
+                                startY = 112,
+                                endY = 140
+                            )
+                            assertThat(bottomPixels).isEqualTo(0)
+                        } finally {
+                            bitmap.recycle()
+                        }
+                    }
+                    renderer.openPage(1).use { page ->
+                        val bitmap = Bitmap.createBitmap(
+                            page.width,
+                            page.height,
+                            Bitmap.Config.ARGB_8888
+                        )
+                        try {
+                            Canvas(bitmap).drawColor(Color.WHITE)
+                            page.render(
+                                bitmap,
+                                null,
+                                null,
+                                PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY
+                            )
+                            assertThat(countNonWhitePixels(bitmap)).isGreaterThan(500)
+                        } finally {
+                            bitmap.recycle()
+                        }
+                    }
+                }
+            }
+        }
+
     private fun verifyPdf(
         pdfFile: File,
         expectedPages: Int? = null,
@@ -451,9 +665,13 @@ class NativePdfWriterTest {
         }
     }
 
-    private fun countNonWhitePixels(bitmap: Bitmap): Int {
-        val pixels = IntArray(bitmap.width * bitmap.height)
-        bitmap.getPixels(pixels, 0, bitmap.width, 0, 0, bitmap.width, bitmap.height)
+    private fun countNonWhitePixels(bitmap: Bitmap): Int =
+        countNonWhitePixelsInBand(bitmap, 0, bitmap.height)
+
+    private fun countNonWhitePixelsInBand(bitmap: Bitmap, startY: Int, endY: Int): Int {
+        val height = (endY - startY).coerceAtLeast(0)
+        val pixels = IntArray(bitmap.width * height)
+        bitmap.getPixels(pixels, 0, bitmap.width, 0, startY, bitmap.width, height)
         return pixels.count { it != Color.WHITE }
     }
 }
