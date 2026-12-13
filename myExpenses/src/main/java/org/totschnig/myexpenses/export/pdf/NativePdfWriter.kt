@@ -6,6 +6,7 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Typeface
 import android.graphics.pdf.PdfDocument
+import android.os.Build
 import android.text.Layout
 import android.text.SpannableStringBuilder
 import android.text.Spanned
@@ -348,6 +349,9 @@ private fun buildStaticLayout(
         .setTextDirection(textDir)
         .setIncludePad(false)
         .apply {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                setUseLineSpacingFromFallbacks(true)
+            }
             if (maxLines != null) {
                 setMaxLines(maxLines)
                 setEllipsize(TextUtils.TruncateAt.END)

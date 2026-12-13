@@ -1052,6 +1052,146 @@ class NativePdfWriterTest {
             }
         }
 
+    @Test
+    fun rtlTablesAndRepeatedHeadersRenderColumnsRightToLeft() =
+        withOutputDir("pdf_rtl_table_test") { outDir ->
+            val widthPt = 300
+            val heightPt = 160
+            val midX = widthPt / 2
+            val config = PdfPageConfig(
+                pageWidthPt = widthPt,
+                pageHeightPt = heightPt,
+                marginLeftPt = 20f,
+                marginRightPt = 20f,
+                marginTopPt = 20f,
+                marginBottomPt = 20f,
+                baseFontSizePt = 10f,
+                isRtl = true
+            )
+            val headerPadding = PdfPadding(top = 4f, bottom = 8f, start = 4f, end = 4f)
+            val rowPadding = PdfPadding.all(4f)
+
+            // 1. Multi-page RTL table: column 0 has text only in the header (must appear on the
+            // right on every page, including repeated headers); column 1 has text only in data rows
+            // (must appear on the left on every page).
+            val tablePdf = File(outDir, "rtl_repeated_headers.pdf")
+            val header = listOf(
+                PdfCell.text("التاريخ", PdfTextStyle.BOLD, padding = headerPadding),
+                PdfCell.text("", PdfTextStyle.BOLD, padding = headerPadding)
+            )
+            NativePdfWriter(config).use { writer ->
+                writer.table(weights = floatArrayOf(1f, 1f), header = header) {
+                    repeat(8) { idx ->
+                        row(
+                            PdfCell.text("", padding = rowPadding),
+                            PdfCell.text("معاملة ${idx + 1}", padding = rowPadding)
+                        )
+                    }
+                }
+                FileOutputStream(tablePdf).use { out -> writer.writeTo(out) }
+            }
+
+            ParcelFileDescriptor.open(tablePdf, ParcelFileDescriptor.MODE_READ_ONLY).use { pfd ->
+                PdfRenderer(pfd).use { renderer ->
+                    assertThat(renderer.pageCount).isAtLeast(2)
+                    for (pageIdx in 0 until renderer.pageCount) {
+                        renderer.openPage(pageIdx).use { page ->
+                            val bitmap = Bitmap.createBitmap(
+                                page.width,
+                                page.height,
+                                Bitmap.Config.ARGB_8888
+                            )
+                            try {
+                                Canvas(bitmap).drawColor(Color.WHITE)
+                                page.render(
+                                    bitmap,
+                                    null,
+                                    null,
+                                    PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY
+                                )
+                                assertWithMessage("Page ${pageIdx + 1} RTL header col 0 (right)")
+                                    .that(countNonWhitePixelsInRect(bitmap, midX, 20, 280, 44))
+                                    .isGreaterThan(30)
+                                assertWithMessage("Page ${pageIdx + 1} RTL header col 1 (left)")
+                                    .that(countNonWhitePixelsInRect(bitmap, 20, 20, midX, 44))
+                                    .isEqualTo(0)
+                                assertWithMessage("Page ${pageIdx + 1} RTL body col 1 (left)")
+                                    .that(countNonWhitePixelsInRect(bitmap, 20, 52, midX, 140))
+                                    .isGreaterThan(30)
+                                assertWithMessage("Page ${pageIdx + 1} RTL body col 0 (right)")
+                                    .that(countNonWhitePixelsInRect(bitmap, midX, 52, 280, 140))
+                                    .isEqualTo(0)
+                            } finally {
+                                bitmap.recycle()
+                            }
+                        }
+                    }
+                }
+            }
+
+            // 2. RTL boxedTable (group summary) followed by a table: column 0 in the summary box
+            // must also render on the right half inside the frame.
+            val groupPdf = File(outDir, "rtl_group_summary.pdf")
+            NativePdfWriter(config).use { writer ->
+                writer.boxedTable(
+                    weights = floatArrayOf(1f, 1f),
+                    rows = listOf(
+                        listOf(
+                            PdfCell.text("البداية", padding = rowPadding),
+                            PdfCell.text("", padding = rowPadding)
+                        )
+                    ),
+                    paddingPt = 4f,
+                    spacingAfter = 8f
+                )
+                writer.table(weights = floatArrayOf(1f, 1f), header = header) {
+                    row(
+                        PdfCell.text("", padding = rowPadding),
+                        PdfCell.text("معاملة", padding = rowPadding)
+                    )
+                }
+                FileOutputStream(groupPdf).use { out -> writer.writeTo(out) }
+            }
+
+            ParcelFileDescriptor.open(groupPdf, ParcelFileDescriptor.MODE_READ_ONLY).use { pfd ->
+                PdfRenderer(pfd).use { renderer ->
+                    assertThat(renderer.pageCount).isEqualTo(1)
+                    renderer.openPage(0).use { page ->
+                        val bitmap = Bitmap.createBitmap(
+                            page.width,
+                            page.height,
+                            Bitmap.Config.ARGB_8888
+                        )
+                        try {
+                            Canvas(bitmap).drawColor(Color.WHITE)
+                            page.render(
+                                bitmap,
+                                null,
+                                null,
+                                PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY
+                            )
+                            // Inside the boxedTable frame (skipping outer border lines at x=20,280 y=20)
+                            assertWithMessage("RTL group box col 0 (right)")
+                                .that(countNonWhitePixelsInRect(bitmap, midX, 24, 276, 48))
+                                .isGreaterThan(30)
+                            assertWithMessage("RTL group box col 1 (left)")
+                                .that(countNonWhitePixelsInRect(bitmap, 24, 24, midX, 48))
+                                .isEqualTo(0)
+                            // Data row below the box and table header renders col 1 on the left
+                            assertWithMessage("RTL group table data col 1 (left)")
+                                .that(countNonWhitePixelsInRect(bitmap, 20, 88, midX, 140))
+                                .isGreaterThan(30)
+                            assertWithMessage("RTL group table data col 0 (right)")
+                                .that(countNonWhitePixelsInRect(bitmap, midX, 88, 280, 140))
+                                .isEqualTo(0)
+                        } finally {
+                            bitmap.recycle()
+                        }
+                    }
+                }
+            }
+        }
+
     private fun renderSingleParagraphPixels(
         pdfFile: File,
         text: String,
@@ -1169,10 +1309,20 @@ class NativePdfWriterTest {
     private fun countNonWhitePixels(bitmap: Bitmap): Int =
         countNonWhitePixelsInBand(bitmap, 0, bitmap.height)
 
-    private fun countNonWhitePixelsInBand(bitmap: Bitmap, startY: Int, endY: Int): Int {
+    private fun countNonWhitePixelsInBand(bitmap: Bitmap, startY: Int, endY: Int): Int =
+        countNonWhitePixelsInRect(bitmap, 0, startY, bitmap.width, endY)
+
+    private fun countNonWhitePixelsInRect(
+        bitmap: Bitmap,
+        startX: Int,
+        startY: Int,
+        endX: Int,
+        endY: Int
+    ): Int {
+        val width = (endX - startX).coerceAtLeast(0)
         val height = (endY - startY).coerceAtLeast(0)
-        val pixels = IntArray(bitmap.width * height)
-        bitmap.getPixels(pixels, 0, bitmap.width, 0, startY, bitmap.width, height)
+        val pixels = IntArray(width * height)
+        bitmap.getPixels(pixels, 0, width, startX, startY, width, height)
         return pixels.count { it != Color.WHITE }
     }
 }
