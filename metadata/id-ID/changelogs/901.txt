@@ -1,0 +1,6 @@
+Peningkatan keamanan: Derivasi kunci dan keamanan enkripsi ditingkatkan untuk cadangan yang dilindungi kata sandi dan sinkronisasi cloud. Cadangan lama tetap didukung.
+
+        Ekspor PDF ditingkatkan: Kini mendukung emoji dan semua aksara (termasuk Tamil, Khmer, dan Thai), sekaligus memperkecil ukuran aplikasi.
+
+https://github.com/users/mtotschnig/projects/203
+https://mastodon.social/@myexpenses/117773254984401837

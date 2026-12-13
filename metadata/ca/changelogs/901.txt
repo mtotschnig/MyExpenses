@@ -1,0 +1,6 @@
+Reforç de la seguretat: s'ha millorat la derivació de claus i la seguretat del xifratge per a les còpies de seguretat protegides amb contrasenya i la sincronització al núvol. Les còpies de seguretat antigues continuen essent compatibles.
+
+        Exportació a PDF millorada: ara admet emojis i tots els sistemes d'escriptura (inclosos el tàmil, el khmer i el tailandès), alhora que redueix la mida de l'app.
+
+https://github.com/users/mtotschnig/projects/203
+https://mastodon.social/@myexpenses/117773254984401837

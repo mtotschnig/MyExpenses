@@ -1,0 +1,6 @@
+Security hardening: Upgraded key derivation and encryption security for password-protected backups and cloud sync. Legacy backups remain supported.
+
+        Improved PDF export: Now supports emojis and all scripts (including Tamil, Khmer, and Thai), while reducing app size.
+
+https://github.com/users/mtotschnig/projects/203
+https://mastodon.social/@myexpenses/117773254984401837

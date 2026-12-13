@@ -1,0 +1,6 @@
+安全強化：升級了受密碼保護的備份與雲端同步的金鑰衍生及加密安全性。舊版備份仍持續支援。
+
+        改進 PDF 匯出：現已支援表情符號及所有文字系統（包括泰米爾文、高棉文與泰文），同時縮減應用程式大小。
+
+https://github.com/users/mtotschnig/projects/203
+https://mastodon.social/@myexpenses/117773254984401837

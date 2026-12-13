@@ -1,0 +1,6 @@
+Reforço de segurança: derivação de chaves e segurança de encriptação melhoradas para cópias de segurança protegidas por palavra-passe e sincronização na nuvem. As cópias de segurança antigas continuam a ser suportadas.
+
+        Exportação em PDF melhorada: suporta agora emojis e todos os sistemas de escrita (incluindo tâmil, khmer e tailandês), reduzindo o tamanho da aplicação.
+
+https://github.com/users/mtotschnig/projects/203
+https://mastodon.social/@myexpenses/117773254984401837

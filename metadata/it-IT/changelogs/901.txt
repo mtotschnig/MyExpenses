@@ -1,0 +1,6 @@
+Rafforzamento della sicurezza: migliorata la derivazione delle chiavi e la sicurezza della crittografia per i backup protetti da password e la sincronizzazione cloud. I backup precedenti rimangono supportati.
+
+        Esportazione PDF migliorata: ora supporta emoji e tutti i sistemi di scrittura (inclusi tamil, khmer e thailandese), riducendo le dimensioni dell'app.
+
+https://github.com/users/mtotschnig/projects/203
+https://mastodon.social/@myexpenses/117773254984401837

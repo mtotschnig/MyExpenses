@@ -1,0 +1,6 @@
+Posílení zabezpečení: Vylepšeno odvozování klíčů a zabezpečení šifrování pro zálohy chráněné heslem a cloudovou synchronizaci. Starší zálohy jsou nadále podporovány.
+
+        Vylepšený export do PDF: Nyní podporuje emodži a všechna písma (včetně tamilského, khmerského a thajského) a zároveň zmenšuje velikost aplikace.
+
+https://github.com/users/mtotschnig/projects/203
+https://mastodon.social/@myexpenses/117773254984401837

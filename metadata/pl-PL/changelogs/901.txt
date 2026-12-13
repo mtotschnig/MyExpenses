@@ -1,0 +1,6 @@
+Wzmocnienie bezpieczeństwa: Ulepszono wyprowadzanie kluczy i bezpieczeństwo szyfrowania dla kopii zapasowych chronionych hasłem oraz synchronizacji w chmurze. Starsze kopie zapasowe pozostają obsługiwane.
+
+        Ulepszony eksport do PDF: Obsługuje teraz emoji i wszystkie systemy pisma (w tym tamilski, khmerski i tajski), zmniejszając jednocześnie rozmiar aplikacji.
+
+https://github.com/users/mtotschnig/projects/203
+https://mastodon.social/@myexpenses/117773254984401837

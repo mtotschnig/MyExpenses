@@ -1,0 +1,6 @@
+Güvenlik güçlendirmesi: Parola korumalı yedeklemeler ve bulut senkronizasyonu için anahtar türetme ve şifreleme güvenliği yükseltildi. Eski yedeklemeler desteklenmeye devam ediyor.
+
+        Geliştirilmiş PDF dışa aktarma: Artık emojileri ve tüm alfabeleri (Tamilce, Kmerce ve Tayca dahil) desteklerken uygulama boyutunu da küçültür.
+
+https://github.com/users/mtotschnig/projects/203
+https://mastodon.social/@myexpenses/117773254984401837

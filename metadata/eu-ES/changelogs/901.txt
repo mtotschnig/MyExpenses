@@ -1,0 +1,6 @@
+Segurtasun-indartzea: pasahitzaz babestutako babeskopien eta hodeiko sinkronizazioaren gako-deribazioa eta enkriptazio-segurtasuna hobetu dira. Babeskopia zaharrak bateragarriak dira oraindik.
+
+        PDF esportazio hobetua: orain emojiak eta idazkera-sistema guztiak onartzen ditu (tamila, khmerra eta thailandiera barne), aplikazioaren tamaina murriztuz.
+
+https://github.com/users/mtotschnig/projects/203
+https://mastodon.social/@myexpenses/117773254984401837

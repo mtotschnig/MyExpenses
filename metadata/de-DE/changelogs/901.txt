@@ -1,0 +1,6 @@
+Sicherheitsverbesserung: Schlüsselableitung und Verschlüsselungssicherheit für passwortgeschützte Backups und Cloud-Synchronisierung verbessert. Ältere Backups werden weiterhin unterstützt.
+
+        Verbesserter PDF-Export: Unterstützt jetzt Emojis und alle Schriftsysteme (einschließlich Tamil, Khmer und Thai) bei gleichzeitig kleinerer App-Größe.
+
+https://github.com/users/mtotschnig/projects/203
+https://mastodon.social/@myexpenses/117773254984401837

@@ -1,0 +1,6 @@
+보안 강화: 비밀번호로 보호되는 백업 및 클라우드 동기화의 키 파생 및 암호화 보안을 강화했습니다. 기존 백업도 계속 지원됩니다.
+
+        PDF 내보내기 개선: 이제 이모지와 모든 문자(타밀어, 크메르어, 태국어 포함)를 지원하며 앱 크기도 줄였습니다.
+
+https://github.com/users/mtotschnig/projects/203
+https://mastodon.social/@myexpenses/117773254984401837

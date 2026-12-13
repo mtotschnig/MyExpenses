@@ -1,0 +1,6 @@
+Renforcement de la sécurité : amélioration de la dérivation de clé et de la sécurité du chiffrement pour les sauvegardes protégées par mot de passe et la synchronisation dans le cloud. Les anciennes sauvegardes restent prises en charge.
+
+        Exportation PDF améliorée : prend désormais en charge les émojis et toutes les écritures (y compris tamoul, khmer et thaï), tout en réduisant la taille de l'application.
+
+https://github.com/users/mtotschnig/projects/203
+https://mastodon.social/@myexpenses/117773254984401837

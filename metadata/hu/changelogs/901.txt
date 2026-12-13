@@ -1,0 +1,6 @@
+Biztonsági megerősítés: Fejlesztett kulcsszármaztatás és titkosítási biztonság a jelszóval védett biztonsági mentésekhez és a felhőszinkronizáláshoz. A korábbi biztonsági mentések továbbra is támogatottak.
+
+        Fejlesztett PDF-exportálás: Mostantól támogatja az emojikat és minden írásrendszert (köztük a tamilt, a khmert és a thait), miközben csökkenti az alkalmazás méretét.
+
+https://github.com/users/mtotschnig/projects/203
+https://mastodon.social/@myexpenses/117773254984401837

@@ -1,0 +1,6 @@
+Refuerzo de seguridad: se ha mejorado la derivación de claves y la seguridad del cifrado para copias de seguridad protegidas con contraseña y sincronización en la nube. Las copias de seguridad anteriores siguen siendo compatibles.
+
+        Exportación a PDF mejorada: ahora admite emojis y todos los sistemas de escritura (incluidos tamil, jemer y tailandés), reduciendo el tamaño de la app.
+
+https://github.com/users/mtotschnig/projects/203
+https://mastodon.social/@myexpenses/117773254984401837

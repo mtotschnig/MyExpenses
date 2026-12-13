@@ -1,0 +1,6 @@
+Întărirea securității: derivarea cheilor și securitatea criptării au fost îmbunătățite pentru copiile de rezervă protejate cu parolă și sincronizarea în cloud. Copiile de rezervă mai vechi rămân acceptate.
+
+        Export PDF îmbunătățit: acceptă acum emojiuri și toate sistemele de scriere (inclusiv tamilă, khmeră și thailandeză), reducând dimensiunea aplicației.
+
+https://github.com/users/mtotschnig/projects/203
+https://mastodon.social/@myexpenses/117773254984401837

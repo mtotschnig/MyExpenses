@@ -1,0 +1,6 @@
+Pojačana sigurnost: Unaprijeđeno izvođenje ključeva i sigurnost šifriranja za sigurnosne kopije zaštićene lozinkom i sinkronizaciju u oblaku. Starije sigurnosne kopije i dalje su podržane.
+
+        Poboljšan PDF izvoz: Sada podržava emojije i sva pisma (uključujući tamilsko, kmersko i tajlandsko), uz smanjenje veličine aplikacije.
+
+https://github.com/users/mtotschnig/projects/203
+https://mastodon.social/@myexpenses/117773254984401837
