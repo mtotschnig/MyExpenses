@@ -28,6 +28,7 @@ import app.cash.copper.flow.mapToList
 import app.cash.copper.flow.mapToOne
 import app.cash.copper.flow.observeQuery
 import java.time.LocalDate
+import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -187,6 +188,12 @@ open class MyExpensesViewModel(
     application: Application,
     val savedStateHandle: SavedStateHandle
 ) : PrintViewModel(application) {
+
+    @Inject
+    lateinit var pdfPrinter: PdfPrinter
+
+    @Inject
+    lateinit var balanceSheetPdfGenerator: BalanceSheetPdfGenerator
 
     @OptIn(SavedStateHandleSaveableApi::class)
     var showFilterDialog: Boolean by savedStateHandle.saveable {
@@ -989,7 +996,7 @@ open class MyExpensesViewModel(
                         ],
                         ColorSource.TYPE
                     )
-                    PdfPrinter.print(localizedContext, account, it, whereFilter, colorSource)
+                    pdfPrinter.print(localizedContext, account, it, whereFilter, colorSource)
                 }
             }
         }
@@ -1000,7 +1007,8 @@ open class MyExpensesViewModel(
             _pdfResult.update {
                 AppDirHelper.checkAppDir(getApplication()).mapCatching {
                     val (date, accounts) = accountsForBalanceSheet.first()
-                    BalanceSheetPdfGenerator(localizedContext).generatePdf(
+                    balanceSheetPdfGenerator.generatePdf(
+                        context = localizedContext,
                         destDir = it,
                         data = accounts.partitionByAccountType(),
                         date = date,

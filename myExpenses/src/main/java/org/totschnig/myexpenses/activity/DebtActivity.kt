@@ -18,23 +18,28 @@ import org.totschnig.myexpenses.viewmodel.DebtViewModel
 import org.totschnig.myexpenses.viewmodel.data.DisplayDebt
 import timber.log.Timber
 
-
 abstract class DebtActivity : ProtectedFragmentActivity() {
-
 
     protected abstract val debtViewModel: DebtViewModel
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
+    protected open fun injectViewModel() {
         injector.inject(debtViewModel)
     }
 
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        injectViewModel()
+    }
+
     fun editDebt(debt: DisplayDebt) {
-        startActivityForResult(Intent(this, DebtEdit::class.java).apply {
-            putExtra(KEY_PAYEEID, debt.payeeId)
-            putExtra(KEY_PAYEE_NAME, debt.payeeName)
-            putExtra(KEY_DEBT_ID, debt.id)
-        }, DEBT_EDIT_REQUEST)
+        startActivityForResult(
+            Intent(this, DebtEdit::class.java).apply {
+                putExtra(KEY_PAYEEID, debt.payeeId)
+                putExtra(KEY_PAYEE_NAME, debt.payeeName)
+                putExtra(KEY_DEBT_ID, debt.id)
+            },
+            DEBT_EDIT_REQUEST
+        )
     }
 
     @Deprecated("Deprecated in Java")
@@ -53,7 +58,11 @@ abstract class DebtActivity : ProtectedFragmentActivity() {
         }
     }
 
-    fun shareDebt(debt: DisplayDebt, exportFormat: DebtViewModel.ExportFormat, snackBarContainer: View?) {
+    fun shareDebt(
+        debt: DisplayDebt,
+        exportFormat: DebtViewModel.ExportFormat,
+        snackBarContainer: View?
+    ) {
         showProgressSnackBar(
             getString(R.string.progress_dialog_printing, exportFormat.name),
             container = snackBarContainer
@@ -62,16 +71,17 @@ abstract class DebtActivity : ProtectedFragmentActivity() {
             DebtViewModel.ExportFormat.HTML -> debtViewModel.exportHtml(this, debt)
                 .observe(this) { uri ->
                     dismissSnackBar()
-/*                startActivity(Intent(Intent.ACTION_VIEW).apply {
-                    setDataAndType(uri, "text/html")
-                    flags = Intent.FLAG_GRANT_READ_URI_PERMISSION
-                })*/
+                    /*                startActivity(Intent(Intent.ACTION_VIEW).apply {
+                                        setDataAndType(uri, "text/html")
+                                        flags = Intent.FLAG_GRANT_READ_URI_PERMISSION
+                                    })*/
                     ShareCompat.IntentBuilder(this)
                         .setType(exportFormat.mimeType)
                         .setSubject(debt.title(this))
                         .setStream(uri)
                         .startChooser()
                 }
+
             DebtViewModel.ExportFormat.TXT -> debtViewModel.exportText(this, debt).observe(this) {
                 dismissSnackBar()
                 Timber.d("Debt Export: %s", it)
@@ -101,7 +111,8 @@ abstract class DebtActivity : ProtectedFragmentActivity() {
                 debt.id
             ),
             null,
-            MessageDialogFragment.noButton(), 0
+            MessageDialogFragment.noButton(),
+            0
         )
             .show(supportFragmentManager, "DELETE_DEBT")
     }
@@ -120,7 +131,11 @@ abstract class DebtActivity : ProtectedFragmentActivity() {
     private fun deleteDebtDo(debtId: Long) {
         debtViewModel.deleteDebt(debtId).observe(this) {
             if (it) {
-                (supportFragmentManager.findFragmentByTag(PartiesList.DIALOG_DEBT_DETAILS) as? DebtDetailsDialogFragment)?.dismiss()
+                (
+                    supportFragmentManager.findFragmentByTag(
+                        PartiesList.DIALOG_DEBT_DETAILS
+                    ) as? DebtDetailsDialogFragment
+                    )?.dismiss()
             } else {
                 lifecycleScope.launchWhenResumed {
                     showSnackBar("ERROR", Snackbar.LENGTH_LONG, null)

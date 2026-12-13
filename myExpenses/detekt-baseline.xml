@@ -69,7 +69,6 @@
     <ID>CyclomaticComplexMethod:HistoryChart.kt:HistoryChart$override fun onLoadFinished</ID>
     <ID>CyclomaticComplexMethod:ImportTradesDialog.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun ImportTradesDialog</ID>
     <ID>CyclomaticComplexMethod:ImportTradesDialog.kt:private suspend fun parseCsv: ImportTradesParseResult</ID>
-    <ID>CyclomaticComplexMethod:LazyFontSelector.kt:LazyFontSelector$@Throws(DocumentException::class, IOException::class) fun processChar: Chunk?</ID>
     <ID>CyclomaticComplexMethod:MainDelegate.kt:MainDelegate$fun setupDebtChangedListener</ID>
     <ID>CyclomaticComplexMethod:MainDelegate.kt:MainDelegate$private fun formatDebtHelp: CharSequence?</ID>
     <ID>CyclomaticComplexMethod:MainScreen.kt:@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3AdaptiveApi::class) @Composable fun MainScreenAdaptive</ID>
@@ -80,9 +79,6 @@
     <ID>CyclomaticComplexMethod:MyExpensesV2ViewModel.kt:MyExpensesV2ViewModel$private fun saveAssetTransfer</ID>
     <ID>CyclomaticComplexMethod:MyExpensesV2ViewModel.kt:MyExpensesV2ViewModel$private fun saveTradeInternal</ID>
     <ID>CyclomaticComplexMethod:PartiesList.kt:PartiesList.PayeeAdapter$override fun onItemClick</ID>
-    <ID>CyclomaticComplexMethod:PdfHelper.kt:PdfHelper$@Throws(DocumentException::class, IOException::class) fun print0: List&lt;Chunk&gt;</ID>
-    <ID>CyclomaticComplexMethod:PdfHelper.kt:PdfHelper$@Throws(DocumentException::class, IOException::class) fun print: Phrase</ID>
-    <ID>CyclomaticComplexMethod:PdfPrinter.kt:PdfPrinter$@Throws(DocumentException::class, IOException::class) private fun addTransactionList</ID>
     <ID>CyclomaticComplexMethod:PlanExecutor.kt:PlanExecutor$@RequiresPermission(allOf = [Manifest.permission.READ_CALENDAR, Manifest.permission.WRITE_CALENDAR]) @SuppressLint("InlinedApi") override suspend fun doWork: Result</ID>
     <ID>CyclomaticComplexMethod:PortfolioSetupDialog.kt:@Composable fun PortfolioSetupDialog</ID>
     <ID>CyclomaticComplexMethod:PreferenceActivity.kt:PreferenceActivity$override fun onSharedPreferenceChanged</ID>
@@ -180,7 +176,6 @@
     <ID>EnumNaming:TransactionChange.kt:TransactionChange.Type$unsplit</ID>
     <ID>EnumNaming:TransactionChange.kt:TransactionChange.Type$updated</ID>
     <ID>ExplicitItLambdaParameter:CSVParser.kt:CSVParser${ it -&gt; saveGetFromRecord(record, it).takeIf { it.isNotEmpty() }?.let { tagList -&gt; val tokenizer = StringTokenizer(tagList) tokenizer.quoteMatcher = StringMatcherFactory.INSTANCE.quoteMatcher() tokenizer.delimiterMatcher = StringMatcherFactory.INSTANCE.commaMatcher() with(tokenizer.tokenList.filterNotNull()) { transaction.addTags(this) tags.addAll(this) } } }</ID>
-    <ID>ExplicitItLambdaParameter:PdfPrinter.kt:PdfPrinter${ it -&gt; val list = it.asSequence.map { Transaction2.fromCursor( currencyContext = currencyContext, cursor = it, tags = tagMap, accountCurrency = account.currencyUnit, grouping = account.grouping ) }.toList() list.forEachIndexed { index, split -&gt; split.print( paddingTop = 0f, paddingBottom = if (index == list.lastIndex) 5f else 0f, isSplitPart = true ) } }</ID>
     <ID>ForbiddenComment:CalculatorInputTest.kt:CalculatorInputTest$// TODO: Add more tests:</ID>
     <ID>ForbiddenComment:CalendarListPreferenceDialogFragmentCompat.kt:CalendarListPreferenceDialogFragmentCompat$//TODO: use Async Task Strict Mode violation</ID>
     <ID>ForbiddenComment:ContextualActionBarFragment.kt:ContextualActionBarFragment.&lt;no name provided&gt;$//TODO:should we convert the flat positions here?</ID>
@@ -197,9 +192,7 @@
     <ID>LargeClass:ManageCategories.kt:ManageCategories : ProtectedFragmentActivityContribIFace</ID>
     <ID>LargeClass:MyExpensesV2ViewModel.kt:MyExpensesV2ViewModel : MyExpensesViewModel</ID>
     <ID>LargeClass:MyExpensesViewModel.kt:MyExpensesViewModel : PrintViewModel</ID>
-    <ID>LargeClass:PdfPrinter.kt:PdfPrinter</ID>
     <ID>LargeClass:QifParserTest.kt:QifParserTest</ID>
-    <ID>LargeClass:RestoreViewModel.kt:RestoreViewModel : ContentResolvingAndroidViewModel</ID>
     <ID>LargeClass:SplitCalculationBugsTest.kt:SplitCalculationBugsTest : BaseTestWithRepository</ID>
     <ID>LargeClass:SyncAdapter.kt:SyncAdapter : AbstractThreadedSyncAdapter</ID>
     <ID>LargeClass:TemplatesList.kt:TemplatesList : SortableListFragmentLoaderCallbacksOnDialogResultListener</ID>
@@ -281,9 +274,6 @@
     <ID>LongMethod:OnboardingActivity.kt:OnboardingActivity$override fun onCreate</ID>
     <ID>LongMethod:PartiesList.kt:PartiesList.PayeeAdapter$override fun onItemClick</ID>
     <ID>LongMethod:PartyListViewModel.kt:PartyListViewModel$fun mergeParties</ID>
-    <ID>LongMethod:PdfPrinter.kt:PdfPrinter$@Throws(DocumentException::class, IOException::class) private fun addTransactionList</ID>
-    <ID>LongMethod:PdfPrinter.kt:PdfPrinter$@Throws(IOException::class, DocumentException::class) fun print: Pair&lt;Uri, String&gt;</ID>
-    <ID>LongMethod:PdfPrinter.kt:PdfPrinter$fun Transaction2.print: List&lt;String&gt;</ID>
     <ID>LongMethod:PlanExecutor.kt:PlanExecutor$@RequiresPermission(allOf = [Manifest.permission.READ_CALENDAR, Manifest.permission.WRITE_CALENDAR]) @SuppressLint("InlinedApi") override suspend fun doWork: Result</ID>
     <ID>LongMethod:PlanMonthFragment.kt:PlanMonthFragment.CaldroidCustomAdapter$override fun getView: View</ID>
     <ID>LongMethod:PlanNotificationClickHandler.kt:PlanNotificationClickHandler$@Deprecated("Deprecated in Java") override fun onHandleIntent</ID>
@@ -334,7 +324,6 @@
     <ID>LongMethod:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$fun upgrade</ID>
     <ID>LongMethod:VersionInfo.kt:VersionInfo$fun getChanges: Array&lt;String&gt;?</ID>
     <ID>LoopWithTooManyJumpStatements:ImportTradesDialog.kt:while</ID>
-    <ID>LoopWithTooManyJumpStatements:LazyFontSelector.kt:LazyFontSelector$for</ID>
     <ID>LoopWithTooManyJumpStatements:QifParser.kt:QifParser$do</ID>
     <ID>LoopWithTooManyJumpStatements:QifParser.kt:QifParser$while</ID>
     <ID>LoopWithTooManyJumpStatements:SyncAdapter.kt:SyncAdapter$do</ID>
@@ -350,9 +339,6 @@
     <ID>MagicNumber:BalanceSheet.kt:0.75f</ID>
     <ID>MagicNumber:BalanceSheet.kt:0.95f</ID>
     <ID>MagicNumber:BalanceSheet.kt:1000</ID>
-    <ID>MagicNumber:BalanceSheetPdfGenerator.kt:BalanceSheetPdfGenerator$100f</ID>
-    <ID>MagicNumber:BalanceSheetPdfGenerator.kt:BalanceSheetPdfGenerator$10f</ID>
-    <ID>MagicNumber:BalanceSheetPdfGenerator.kt:BalanceSheetPdfGenerator$3f</ID>
     <ID>MagicNumber:BaseTransactionDatabase.kt:BaseTransactionDatabase$3</ID>
     <ID>MagicNumber:BaseTransactionDatabase.kt:BaseTransactionDatabase$5</ID>
     <ID>MagicNumber:BaseTransactionProvider.kt:BaseTransactionProvider$3</ID>
@@ -389,9 +375,6 @@
     <ID>MagicNumber:DateInfo.kt:DateInfoExtra.Companion$11</ID>
     <ID>MagicNumber:DateUtils.kt:1000</ID>
     <ID>MagicNumber:DbUtils.kt:DbUtils$7</ID>
-    <ID>MagicNumber:DebtOverviewPdfGenerator.kt:DebtOverviewPdfGenerator$100f</ID>
-    <ID>MagicNumber:DebtOverviewPdfGenerator.kt:DebtOverviewPdfGenerator$10f</ID>
-    <ID>MagicNumber:DebtOverviewPdfGenerator.kt:DebtOverviewPdfGenerator$3f</ID>
     <ID>MagicNumber:DisplayProgress.kt:DisplayProgress.Companion$100</ID>
     <ID>MagicNumber:DisplayProgress.kt:DisplayProgress.Companion$100f</ID>
     <ID>MagicNumber:DisplayProgress.kt:DisplayProgress.Companion$200</ID>
@@ -415,11 +398,6 @@
     <ID>MagicNumber:IconInfo.kt:IconInfo$24</ID>
     <ID>MagicNumber:ImportTradesDialog.kt:10</ID>
     <ID>MagicNumber:LaunchActivity.kt:LaunchActivity$7</ID>
-    <ID>MagicNumber:LazyFontSelector.kt:LazyFontSelector.FontType.BALANCE_CHAPTER$1.2f</ID>
-    <ID>MagicNumber:LazyFontSelector.kt:LazyFontSelector.FontType.HEADER$1.2f</ID>
-    <ID>MagicNumber:LazyFontSelector.kt:LazyFontSelector.FontType.TITLE$1.5f</ID>
-    <ID>MagicNumber:LazyFontSelector.kt:LazyFontSelector.FontType.TRANSFER$16777088</ID>
-    <ID>MagicNumber:LazyFontSelector.kt:LazyFontSelector.FontType.TRANSFER_SMALL$16777088</ID>
     <ID>MagicNumber:LicenceHandler.kt:LicenceHandler$100</ID>
     <ID>MagicNumber:LicenceHandler.kt:LicenceHandler$1000</ID>
     <ID>MagicNumber:LicenceHandler.kt:LicenceHandler$3</ID>
@@ -476,13 +454,6 @@
     <ID>MagicNumber:Package.kt:ProfessionalPackage.Professional_24$24</ID>
     <ID>MagicNumber:Package.kt:ProfessionalPackage.Professional_6$6</ID>
     <ID>MagicNumber:Package.kt:ProfessionalPackage.Professional_6$659</ID>
-    <ID>MagicNumber:PdfHelper.kt:PdfHelper$100f</ID>
-    <ID>MagicNumber:PdfHelper.kt:PdfHelper$32</ID>
-    <ID>MagicNumber:PdfHelper.kt:PdfHelper$5f</ID>
-    <ID>MagicNumber:PdfPrinter.kt:PdfPrinter$100f</ID>
-    <ID>MagicNumber:PdfPrinter.kt:PdfPrinter$3</ID>
-    <ID>MagicNumber:PdfPrinter.kt:PdfPrinter$5f</ID>
-    <ID>MagicNumber:PdfPrinter.kt:PdfPrinter$8f</ID>
     <ID>MagicNumber:PieChart.kt:0.1f</ID>
     <ID>MagicNumber:Plan.kt:Plan$12</ID>
     <ID>MagicNumber:PlanExecutor.kt:PlanExecutor$1000</ID>
@@ -735,7 +706,6 @@
     <ID>MaxLineLength:DbConstants.kt:",count(CASE WHEN $KEY_CATID &gt; 0 AND $WHERE_NOT_VOID AND effective_type != $FLAG_TRANSFER THEN 1 ELSE null END) as $KEY_MAPPED_CATEGORIES"</ID>
     <ID>MaxLineLength:DbConstants.kt:"CASE WHEN $KEY_CURRENCY = '$homeCurrency' THEN $KEY_OPENING_BALANCE ELSE $KEY_OPENING_BALANCE * $KEY_EXCHANGE_RATE END AS $KEY_EQUIVALENT_OPENING_BALANCE"</ID>
     <ID>MaxLineLength:Debt.kt:amount = if (showEquivalentAmount.value) transaction.equivalentAmount else transaction.amount</ID>
-    <ID>MaxLineLength:DebtActivity.kt:DebtActivity$(supportFragmentManager.findFragmentByTag(PartiesList.DIALOG_DEBT_DETAILS) as? DebtDetailsDialogFragment)?.dismiss()</ID>
     <ID>MaxLineLength:DeepLinkActivity.kt:DeepLinkActivity$if</ID>
     <ID>MaxLineLength:DistributionBaseActivity.kt:DistributionBaseActivity$accountId = if (accountInfo.accountId == 0L &amp;&amp; accountInfo.accountGrouping == AccountGrouping.NONE) HOME_AGGREGATE_ID else accountInfo.accountId</ID>
     <ID>MaxLineLength:DistributionTest.kt:DistributionTest$@Ignore("For unknown reason, testing for expense works, while testing for income fails. We run this test connected for the moment.")</ID>
@@ -793,7 +763,6 @@
     <ID>MaxLineLength:ImportTradesDialog.kt:finalQuantity = Money.buildWithMajor(asset, total.divide(price, 10, roundingMode), roundingMode).getOrThrow()</ID>
     <ID>MaxLineLength:ImportTradesDialog.kt:parseResult?.takeIf { it.intents.isEmpty() &amp;&amp; it.parseFailures == 0 &amp;&amp; it.missingAssets.isEmpty() &amp;&amp; it.fatalError == null }</ID>
     <ID>MaxLineLength:JSONExporter.kt:JSONExporter$return """$preamble{"uuid":$uuid,"label":$label,"currency":$currency,"openingBalance":$openingBalance,"transactions": ["""</ID>
-    <ID>MaxLineLength:LazyFontSelector.kt:LazyFontSelector$//Log.d("MyExpenses","Character " + c + " was found in font " + currentFont.getBaseFont().getPostscriptFontName());</ID>
     <ID>MaxLineLength:ManageAccountFlags.kt:bottom = paddingValues.calculateBottomPadding() + dimensionResource(R.dimen.fab_related_bottom_padding)</ID>
     <ID>MaxLineLength:ManageAccountFlags.kt:contentDescription = stringResource(id = androidx.appcompat.R.string.abc_action_bar_up_description)</ID>
     <ID>MaxLineLength:ManageAccountTypes.kt:bottom = paddingValues.calculateBottomPadding() + dimensionResource(R.dimen.fab_related_bottom_padding)</ID>
@@ -816,7 +785,6 @@
     <ID>MaxLineLength:PartiesList.kt:PartiesList.ViewHolder$setImageResource(if (viewModel.expandedItem == party.id) R.drawable.ic_expand_less else R.drawable.ic_expand_more)</ID>
     <ID>MaxLineLength:Party.kt:Party$get() = id != NULL_ITEM_ID &amp;&amp; !mappedTransactions &amp;&amp; !mappedTemplates &amp;&amp; !mappedDebts &amp;&amp; duplicates.all { it.isUnused }</ID>
     <ID>MaxLineLength:PartyListViewModel.kt:PartyListViewModel$)</ID>
-    <ID>MaxLineLength:PdfHelper.kt:PdfHelper.&lt;no name provided&gt;$if (hasAnyRtl(text) || layoutDirectionFromLocaleIsRTL) PdfWriter.RUN_DIRECTION_RTL else PdfWriter.RUN_DIRECTION_LTR</ID>
     <ID>MaxLineLength:PermissionHelper.kt:PermissionHelper$PERMISSIONS_REQUEST_NOTIFICATIONS_AUTO_BACKUP -&gt; context.getString(R.string.notifications_permission_required_auto_backup)</ID>
     <ID>MaxLineLength:PermissionHelper.kt:PermissionHelper$PERMISSIONS_REQUEST_NOTIFICATIONS_PLANNER -&gt; Utils.getTextWithAppName(context, R.string.notifications_permission_required_planner).toString()</ID>
     <ID>MaxLineLength:PermissionHelper.kt:PermissionHelper$PERMISSIONS_REQUEST_NOTIFICATIONS_WEBUI -&gt; context.getString(R.string.notifications_permission_required_webui)</ID>
@@ -934,13 +902,11 @@
     <ID>NestedBlockDepth:HelpDialogHelper.kt:HelpDialogHelper$override fun getDrawable</ID>
     <ID>NestedBlockDepth:HistoryChart.kt:HistoryChart$override fun onLoadFinished</ID>
     <ID>NestedBlockDepth:LaunchActivity.kt:LaunchActivity$override fun onPostCreate</ID>
-    <ID>NestedBlockDepth:LazyFontSelector.kt:LazyFontSelector$@Throws(DocumentException::class, IOException::class) fun processChar: Chunk?</ID>
     <ID>NestedBlockDepth:MoreDbUtils.kt:fun cacheEventData</ID>
     <ID>NestedBlockDepth:MoreDbUtils.kt:fun insertUuidsForDefaultCategories</ID>
     <ID>NestedBlockDepth:MoreDbUtils.kt:private fun setupCategoriesInternal: Pair&lt;Int, Int&gt;</ID>
     <ID>NestedBlockDepth:MoreUiUtils.kt:private fun getAttachmentInfoForFileUri: AttachmentInfo?</ID>
     <ID>NestedBlockDepth:NewDialogUtils.kt:fun ContentResolver.getDisplayName: String</ID>
-    <ID>NestedBlockDepth:PdfPrinter.kt:PdfPrinter$@Throws(DocumentException::class, IOException::class) private fun addTransactionList</ID>
     <ID>NestedBlockDepth:PlanExecutor.kt:PlanExecutor$@RequiresPermission(allOf = [Manifest.permission.READ_CALENDAR, Manifest.permission.WRITE_CALENDAR]) @SuppressLint("InlinedApi") override suspend fun doWork: Result</ID>
     <ID>NestedBlockDepth:PlannerUtils.kt:PlannerUtils$@RequiresPermission(Manifest.permission.READ_CALENDAR) private fun checkPlannerInternal</ID>
     <ID>NestedBlockDepth:PlannerUtils.kt:PlannerUtils$@RequiresPermission(Manifest.permission.READ_CALENDAR, conditional = true) fun onPlannerCalendarIdChanged</ID>
@@ -995,7 +961,6 @@
     <ID>NewLineAtEndOfFile:BackupPurgeReceiver.kt:org.totschnig.myexpenses.service.BackupPurgeReceiver.kt</ID>
     <ID>NewLineAtEndOfFile:BackupSourcesDialogFragment.kt:org.totschnig.myexpenses.dialog.BackupSourcesDialogFragment.kt</ID>
     <ID>NewLineAtEndOfFile:BalanceDialogFragment.kt:org.totschnig.myexpenses.dialog.BalanceDialogFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:BalanceSheetPdfGenerator.kt:org.totschnig.myexpenses.export.pdf.BalanceSheetPdfGenerator.kt</ID>
     <ID>NewLineAtEndOfFile:BalanceType.kt:org.totschnig.myexpenses.model.BalanceType.kt</ID>
     <ID>NewLineAtEndOfFile:Bank.kt:org.totschnig.myexpenses.model2.Bank.kt</ID>
     <ID>NewLineAtEndOfFile:BankingFeature.kt:org.totschnig.myexpenses.feature.BankingFeature.kt</ID>
@@ -1090,10 +1055,7 @@
     <ID>NewLineAtEndOfFile:DateUtils.kt:org.totschnig.myexpenses.util.DateUtils.kt</ID>
     <ID>NewLineAtEndOfFile:Debt.kt:org.totschnig.myexpenses.compose.Debt.kt</ID>
     <ID>NewLineAtEndOfFile:Debt.kt:org.totschnig.myexpenses.viewmodel.data.Debt.kt</ID>
-    <ID>NewLineAtEndOfFile:DebtActivity.kt:org.totschnig.myexpenses.activity.DebtActivity.kt</ID>
     <ID>NewLineAtEndOfFile:DebtEdit.kt:org.totschnig.myexpenses.activity.DebtEdit.kt</ID>
-    <ID>NewLineAtEndOfFile:DebtOverViewViewModel.kt:org.totschnig.myexpenses.viewmodel.DebtOverViewViewModel.kt</ID>
-    <ID>NewLineAtEndOfFile:DebtOverviewPdfGenerator.kt:org.totschnig.myexpenses.export.pdf.DebtOverviewPdfGenerator.kt</ID>
     <ID>NewLineAtEndOfFile:DeepLinkActivity.kt:org.totschnig.myexpenses.activity.DeepLinkActivity.kt</ID>
     <ID>NewLineAtEndOfFile:DefaultAdHandlerFactory.kt:org.totschnig.myexpenses.util.ads.DefaultAdHandlerFactory.kt</ID>
     <ID>NewLineAtEndOfFile:DialogViewBinding.kt:org.totschnig.myexpenses.dialog.DialogViewBinding.kt</ID>
@@ -1479,7 +1441,6 @@
     <ID>ThrowsCount:ImageOptimizer.kt:ImageOptimizer$fun optimize</ID>
     <ID>ThrowsCount:ImportDataViewModel.kt:ImportDataViewModel$fun insertAccounts: Int</ID>
     <ID>ThrowsCount:MoreDbUtils.kt:fun parseCategoriesFromXml: List&lt;CategoryTreeItem&gt;</ID>
-    <ID>ThrowsCount:PdfPrinter.kt:PdfPrinter$@Throws(IOException::class, DocumentException::class) fun print: Pair&lt;Uri, String&gt;</ID>
     <ID>ThrowsCount:StaleImagesViewModel.kt:StaleImagesViewModel$fun saveImages</ID>
     <ID>TooGenericExceptionCaught:AbstractSetupViewModel.kt:AbstractSetupViewModel$e: Exception</ID>
     <ID>TooGenericExceptionCaught:AccountRemovedReceiver.kt:AccountRemovedReceiver$e: Exception</ID>
@@ -1505,7 +1466,6 @@
     <ID>TooGenericExceptionCaught:ImportSourceDialogFragment.kt:ImportSourceDialogFragment$throwable: Exception</ID>
     <ID>TooGenericExceptionCaught:ImportSourceDialogFragment.kt:ImportSourceDialogFragment$throwable: Throwable</ID>
     <ID>TooGenericExceptionCaught:ImportTradesDialog.kt:e: Exception</ID>
-    <ID>TooGenericExceptionCaught:LazyFontSelector.kt:LazyFontSelector$e: Exception</ID>
     <ID>TooGenericExceptionCaught:ManageCategoriesViewModel.kt:ManageCategoriesViewModel$e: Exception</ID>
     <ID>TooGenericExceptionCaught:ManageTemplates.kt:ManageTemplates$e: Exception</ID>
     <ID>TooGenericExceptionCaught:MoreDbUtils.kt:e: Exception</ID>
@@ -1513,7 +1473,6 @@
     <ID>TooGenericExceptionCaught:MyExpensesV2.kt:MyExpensesV2$e: Exception</ID>
     <ID>TooGenericExceptionCaught:OnboardingActivity.kt:OnboardingActivity$e: Exception</ID>
     <ID>TooGenericExceptionCaught:PartyListViewModel.kt:PartyListViewModel$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:PdfHelper.kt:PdfHelper$e: Exception</ID>
     <ID>TooGenericExceptionCaught:PlanExecutor.kt:PlanExecutor$e: Exception</ID>
     <ID>TooGenericExceptionCaught:PriceHistory.kt:PriceHistory$e: Exception</ID>
     <ID>TooGenericExceptionCaught:PriceHistoryViewModel.kt:PriceHistoryViewModel$e: Exception</ID>
@@ -1546,8 +1505,6 @@
     <ID>TooGenericExceptionThrown:DataModule.kt:DataModule$throw Throwable("Database integrity check failed")</ID>
     <ID>TooGenericExceptionThrown:ImportDataViewModel.kt:ImportDataViewModel$throw Exception( "Exception during QIF import. Did not get instance from DB for id " + dbAccountId )</ID>
     <ID>TooGenericExceptionThrown:ImportFileResultHandler.kt:ImportFileResultHandler$throw Throwable(errorMsg)</ID>
-    <ID>TooGenericExceptionThrown:PdfPrinter.kt:PdfPrinter$throw Exception("No data")</ID>
-    <ID>TooGenericExceptionThrown:PdfPrinter.kt:PdfPrinter$throw Exception(context.getString(R.string.print_configuration_empty))</ID>
     <ID>TooGenericExceptionThrown:QifImportViewModel.kt:QifImportViewModel$throw Exception("Exception during QIF import. Did not get instance from DB for id $accountId")</ID>
     <ID>TooGenericExceptionThrown:RoadmapRepository.kt:RoadmapRepository$throw Exception( when (code) { 452 -&gt; context.getString(R.string.roadmap_vote_outdated) 453 -&gt; context.getString(R.string.roadmap_vote_validation_failure) else -&gt; "Received unexpected response: $code" } )</ID>
     <ID>TooGenericExceptionThrown:WebUiViewModel.kt:WebUiViewModel$throw Exception("Unable to bind to service $it")</ID>

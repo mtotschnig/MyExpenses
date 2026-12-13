@@ -3,18 +3,15 @@ package org.totschnig.myexpenses.test.misc
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry.getInstrumentation
 import com.google.common.truth.Truth.assertThat
-import org.junit.Test
-import org.junit.runner.RunWith
-import org.totschnig.myexpenses.injector
-import org.totschnig.myexpenses.model.DatabaseCurrencyContext
-import org.totschnig.myexpenses.util.PdfHelper
-import org.totschnig.myexpenses.util.PdfHelper.Companion.hasAnyRtl
-import org.totschnig.myexpenses.util.Utils
-import org.totschnig.myexpenses.util.Utils.validateNumber
 import java.math.BigDecimal
 import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols
 import java.util.Currency
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.totschnig.myexpenses.injector
+import org.totschnig.myexpenses.model.DatabaseCurrencyContext
+import org.totschnig.myexpenses.util.Utils.validateNumber
 
 @RunWith(AndroidJUnit4::class)
 class UtilsTest {
@@ -43,15 +40,9 @@ class UtilsTest {
     }
 
     @Test
-    fun testPdfHelper() {
-        assertThat(hasAnyRtl("test")).isFalse()
-        assertThat(hasAnyRtl("مصروفاتي")).isTrue()
-        assertThat(hasAnyRtl("הנושאים שלי")).isTrue()
-    }
-
-    @Test
     fun testGetCurrencyForCountryBulgariaReturnsEuro() {
-        val currencyContext = getInstrumentation().targetContext.injector.currencyContext() as DatabaseCurrencyContext
+        val currencyContext =
+            getInstrumentation().targetContext.injector.currencyContext() as DatabaseCurrencyContext
         val currencyUppercase = currencyContext.getCurrencyForCountry("BG")
         assertThat(currencyUppercase).isEqualTo(Currency.getInstance("EUR"))
 
