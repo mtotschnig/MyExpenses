@@ -962,7 +962,7 @@ class NativePdfWriter(
         }
 
         if (strikeThrough) {
-            val midY = ((rowTop + rowBottom) / 2f) * VIRTUAL_DPI_SCALE
+            val midY = (rowTop + rowBottom) / 2f * VIRTUAL_DPI_SCALE
             canvas.drawLine(
                 leftBoundPt * VIRTUAL_DPI_SCALE,
                 midY,
