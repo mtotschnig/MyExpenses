@@ -222,6 +222,11 @@ private data class MeasuredCell(
     )
 }
 
+private data class MeasuredItem(
+    val item: Pair<CharSequence, PdfTextStyle>,
+    val layout: StaticLayout
+)
+
 private data class SplitCellResult(
     val head: MeasuredCell,
     val tail: MeasuredCell?
@@ -451,6 +456,7 @@ private fun buildChromeDrawer(
  * supporting variable fonts, complex scripts (Tamil, Indic, Khmer, Thai, etc.),
  * CJK, Emoji, and RTL/BiDi without bundling or scanning font files.
  */
+@Suppress("TooManyFunctions")
 class NativePdfWriter(
     private val config: PdfPageConfig,
     private val onDrawPageChrome: ((NativePdfWriter, Int) -> Unit)? = null
@@ -695,9 +701,8 @@ class NativePdfWriter(
         insetPt: Float
     ) {
         if (!allowPageBreak || !allowSplit) {
-            val rowHeightPt = measured.maxOfOrNull { it.totalHeightPt } ?: 0f
             if (allowPageBreak) {
-                ensureSpace(rowHeightPt)
+                ensureSpace(measured.maxOfOrNull { it.totalHeightPt } ?: 0f)
             }
             renderMeasuredRow(measured, strikeThrough, insetPt, centerVertically = true)
             return
@@ -706,62 +711,37 @@ class NativePdfWriter(
         var remaining = measured
         var isFirstSlice = true
 
-        while (true) {
-            val rowHeightPt = remaining.maxOfOrNull { it.totalHeightPt } ?: 0f
-            val availablePt = contentBottomPt - cursorY
-
-            if (rowHeightPt <= availablePt) {
-                val finalRow = if (isFirstSlice) {
-                    remaining
-                } else {
-                    remaining.map { it.withoutTopBorder() }
-                }
-                renderMeasuredRow(
-                    finalRow,
-                    strikeThrough = strikeThrough,
-                    insetPt = insetPt,
-                    centerVertically = isFirstSlice
-                )
-                return
-            }
-
+        while ((remaining.maxOfOrNull { it.totalHeightPt } ?: 0f) > contentBottomPt - cursorY) {
             val atFreshPageTop = cursorY <= pageContentStartY
             val splitResult = splitRow(
                 measured = remaining,
-                maxHeightPt = availablePt,
+                maxHeightPt = contentBottomPt - cursorY,
                 isFirstSlice = isFirstSlice,
                 forceAtLeastOneLine = atFreshPageTop
             )
-
             if (splitResult == null) {
-                if (!atFreshPageTop) {
-                    startNewPage()
-                    continue
-                }
-                val finalRow = if (isFirstSlice) {
-                    remaining
-                } else {
-                    remaining.map { it.withoutTopBorder() }
-                }
+                if (atFreshPageTop) break
+                startNewPage()
+            } else {
                 renderMeasuredRow(
-                    finalRow,
+                    splitResult.head,
                     strikeThrough = strikeThrough,
                     insetPt = insetPt,
-                    centerVertically = isFirstSlice
+                    centerVertically = false
                 )
-                return
+                startNewPage()
+                remaining = splitResult.tail
+                isFirstSlice = false
             }
-
-            renderMeasuredRow(
-                splitResult.head,
-                strikeThrough = strikeThrough,
-                insetPt = insetPt,
-                centerVertically = false
-            )
-            startNewPage()
-            remaining = splitResult.tail
-            isFirstSlice = false
         }
+
+        val finalRow = if (isFirstSlice) remaining else remaining.map { it.withoutTopBorder() }
+        renderMeasuredRow(
+            finalRow,
+            strikeThrough = strikeThrough,
+            insetPt = insetPt,
+            centerVertically = isFirstSlice
+        )
     }
 
     private fun splitRow(
@@ -773,18 +753,16 @@ class NativePdfWriter(
         val splits = measured.map { cell ->
             splitCell(cell, maxHeightPt, isFirstSlice, forceAtLeastOneLine) ?: return null
         }
-        if (splits.none { it.tail != null }) return null
-
-        val head = splits.map { it.head }
-        val tail = measured.zip(splits) { original, split ->
-            split.tail ?: MeasuredCell(
-                cell = original.cell.copy(items = emptyList()),
-                widthPt = original.widthPt,
-                totalHeightPt = original.cell.padding.top + original.cell.padding.bottom,
-                layouts = emptyList()
+        return if (splits.none { it.tail != null }) {
+            null
+        } else {
+            SplitRowResult(
+                head = splits.map { it.head },
+                tail = measured.zip(splits) { original, split ->
+                    split.tail ?: buildMeasuredCell(original.cell, original.widthPt, emptyList())
+                }
             )
         }
-        return SplitRowResult(head, tail)
     }
 
     private fun splitCell(
@@ -794,121 +772,131 @@ class NativePdfWriter(
         forceAtLeastOneLine: Boolean
     ): SplitCellResult? {
         val cell = measuredCell.cell
-        val headBorders = cell.borders.copy(
-            top = isFirstSlice && cell.borders.top,
-            bottom = false
+        val headCellTemplate = cell.copy(
+            padding = cell.padding.copy(bottom = 0f),
+            borders = cell.borders.copy(top = isFirstSlice && cell.borders.top, bottom = false)
         )
-        val headPadding = cell.padding.copy(bottom = 0f)
-
         if (measuredCell.layouts.isEmpty()) {
             return SplitCellResult(
-                head = MeasuredCell(
-                    cell = cell.copy(padding = headPadding, borders = headBorders),
-                    widthPt = measuredCell.widthPt,
-                    totalHeightPt = headPadding.top,
-                    layouts = emptyList()
-                ),
+                head = buildMeasuredCell(headCellTemplate, measuredCell.widthPt, emptyList()),
                 tail = null
             )
         }
 
-        val availableContentPt = maxHeightPt - cell.padding.top
-        val innerWidthPt =
-            (measuredCell.widthPt - cell.padding.start - cell.padding.end).coerceAtLeast(1f)
+        val (head, tail) = partitionCellItems(
+            measuredCell = measuredCell,
+            availableContentPt = maxHeightPt - cell.padding.top,
+            forceAtLeastOneLine = forceAtLeastOneLine
+        )
+        val meetsMinLines = forceAtLeastOneLine ||
+            tail.isEmpty() ||
+            head.sumOf { it.layout.lineCount } >= MIN_SPLIT_LINES
+        return if (head.isEmpty() || !meetsMinLines) {
+            null
+        } else {
+            SplitCellResult(
+                head = buildMeasuredCell(headCellTemplate, measuredCell.widthPt, head),
+                tail = tail.takeIf { it.isNotEmpty() }?.let {
+                    buildMeasuredCell(cell, measuredCell.widthPt, it)
+                }
+            )
+        }
+    }
 
-        val headItems = mutableListOf<Pair<CharSequence, PdfTextStyle>>()
-        val headLayouts = mutableListOf<StaticLayout>()
-        val tailItems = mutableListOf<Pair<CharSequence, PdfTextStyle>>()
-        val tailLayouts = mutableListOf<StaticLayout>()
+    private fun partitionCellItems(
+        measuredCell: MeasuredCell,
+        availableContentPt: Float,
+        forceAtLeastOneLine: Boolean
+    ): Pair<List<MeasuredItem>, List<MeasuredItem>> {
+        val cell = measuredCell.cell
+        val head = mutableListOf<MeasuredItem>()
+        val tail = mutableListOf<MeasuredItem>()
 
         var usedContentPt = 0f
         var idx = 0
         while (idx < measuredCell.layouts.size) {
-            val item = cell.items[idx]
-            val layout = measuredCell.layouts[idx]
-            val spacingBefore = if (headLayouts.isEmpty()) 0f else cell.itemSpacing
-            val itemHeightPt = layout.height / VIRTUAL_DPI_SCALE
+            val spacingBefore = if (head.isEmpty()) 0f else cell.itemSpacing
+            val itemHeightPt = measuredCell.layouts[idx].height / VIRTUAL_DPI_SCALE
+            if (usedContentPt + spacingBefore + itemHeightPt > availableContentPt) break
+            head.add(MeasuredItem(cell.items[idx], measuredCell.layouts[idx]))
+            usedContentPt += spacingBefore + itemHeightPt
+            idx++
+        }
 
-            if (usedContentPt + spacingBefore + itemHeightPt <= availableContentPt) {
-                headItems.add(item)
-                headLayouts.add(layout)
-                usedContentPt += spacingBefore + itemHeightPt
-                idx++
-            } else {
-                val remainingForItemPt = availableContentPt - usedContentPt - spacingBefore
-                val fittingLines = countFittingLines(layout, remainingForItemPt)
-                val linesToTake = when {
-                    fittingLines > 0 -> fittingLines
-                    headLayouts.isEmpty() && forceAtLeastOneLine -> 1
-                    else -> 0
-                }
+        if (idx < measuredCell.layouts.size) {
+            val spacingBefore = if (head.isEmpty()) 0f else cell.itemSpacing
+            val innerWidthPt =
+                (measuredCell.widthPt - cell.padding.start - cell.padding.end).coerceAtLeast(1f)
+            val (splitHead, splitTail) = splitLayoutItem(
+                entry = MeasuredItem(cell.items[idx], measuredCell.layouts[idx]),
+                maxHeightPt = availableContentPt - usedContentPt - spacingBefore,
+                innerWidthPt = innerWidthPt,
+                align = cell.align,
+                forceAtLeastOneLine = head.isEmpty() && forceAtLeastOneLine
+            )
+            splitHead?.let(head::add)
+            splitTail?.let(tail::add)
+            for (rest in idx + 1 until measuredCell.layouts.size) {
+                tail.add(MeasuredItem(cell.items[rest], measuredCell.layouts[rest]))
+            }
+        }
+        return head to tail
+    }
 
-                if (linesToTake in 1 until layout.lineCount) {
-                    val splitOffset = layout.getLineStart(linesToTake)
-                    val text = item.first
-                    val style = item.second
-                    if (splitOffset in 1 until text.length) {
-                        val headEnd =
-                            if (text[splitOffset - 1] == '\n') splitOffset - 1 else splitOffset
-                        val headText = text.subSequence(0, headEnd)
-                        val tailText = text.subSequence(splitOffset, text.length)
+    private fun splitLayoutItem(
+        entry: MeasuredItem,
+        maxHeightPt: Float,
+        innerWidthPt: Float,
+        align: PdfAlign,
+        forceAtLeastOneLine: Boolean
+    ): Pair<MeasuredItem?, MeasuredItem?> {
+        val layout = entry.layout
+        val fittingLines = countFittingLines(layout, maxHeightPt)
+        val linesToTake = fittingLines.takeIf { it > 0 } ?: if (forceAtLeastOneLine) 1 else 0
+        val text = entry.item.first
+        val style = entry.item.second
 
-                        val headLayout = buildLayout(headText, style, innerWidthPt, cell.align)
-                        headItems.add(headText to style)
-                        headLayouts.add(headLayout)
+        return when {
+            linesToTake == 0 -> null to entry
 
-                        val tailLayout = buildLayout(tailText, style, innerWidthPt, cell.align)
-                        tailItems.add(tailText to style)
-                        tailLayouts.add(tailLayout)
-                        idx++
-                    } else {
-                        headItems.add(item)
-                        headLayouts.add(layout)
-                        idx++
-                    }
-                } else if (linesToTake >= layout.lineCount) {
-                    headItems.add(item)
-                    headLayouts.add(layout)
-                    idx++
-                }
+            linesToTake >= layout.lineCount -> entry to null
 
-                while (idx < measuredCell.layouts.size) {
-                    tailItems.add(cell.items[idx])
-                    tailLayouts.add(measuredCell.layouts[idx])
-                    idx++
+            else -> {
+                val splitOffset = layout.getLineStart(linesToTake)
+                if (splitOffset in 1 until text.length) {
+                    val headEnd =
+                        if (text[splitOffset - 1] == '\n') splitOffset - 1 else splitOffset
+                    val headText = text.subSequence(0, headEnd)
+                    val tailText = text.subSequence(splitOffset, text.length)
+                    val headEntry = MeasuredItem(
+                        headText to style,
+                        buildLayout(headText, style, innerWidthPt, align)
+                    )
+                    val tailEntry = MeasuredItem(
+                        tailText to style,
+                        buildLayout(tailText, style, innerWidthPt, align)
+                    )
+                    headEntry to tailEntry
+                } else {
+                    entry to null
                 }
             }
         }
+    }
 
-        if (headLayouts.isEmpty()) return null
-        if (
-            !forceAtLeastOneLine &&
-            tailLayouts.isNotEmpty() &&
-            headLayouts.sumOf { it.lineCount } < MIN_SPLIT_LINES
-        ) {
-            return null
-        }
-
-        val headContentPt = computeContentHeightPt(headLayouts, cell.itemSpacing)
-        val headMeasured = MeasuredCell(
-            cell = cell.copy(items = headItems, padding = headPadding, borders = headBorders),
-            widthPt = measuredCell.widthPt,
-            totalHeightPt = headPadding.top + headContentPt,
-            layouts = headLayouts
+    private fun buildMeasuredCell(
+        cell: PdfCell,
+        widthPt: Float,
+        entries: List<MeasuredItem>
+    ): MeasuredCell {
+        val layouts = entries.map { it.layout }
+        val contentPt = computeContentHeightPt(layouts, cell.itemSpacing)
+        return MeasuredCell(
+            cell = cell.copy(items = entries.map { it.item }),
+            widthPt = widthPt,
+            totalHeightPt = cell.padding.top + contentPt + cell.padding.bottom,
+            layouts = layouts
         )
-
-        val tailMeasured = if (tailLayouts.isEmpty()) {
-            null
-        } else {
-            val tailContentPt = computeContentHeightPt(tailLayouts, cell.itemSpacing)
-            MeasuredCell(
-                cell = cell.copy(items = tailItems),
-                widthPt = measuredCell.widthPt,
-                totalHeightPt = cell.padding.top + tailContentPt + cell.padding.bottom,
-                layouts = tailLayouts
-            )
-        }
-        return SplitCellResult(headMeasured, tailMeasured)
     }
 
     private fun countFittingLines(layout: StaticLayout, maxHeightPt: Float): Int {
