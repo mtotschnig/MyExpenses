@@ -755,14 +755,217 @@ class NativePdfWriterTest {
             }
         }
 
+    @Test
+    fun multilineMixedDirectionRespectsRequestedAlignment() =
+        withOutputDir("pdf_mixed_align_test") { outDir ->
+            val widthPt = 300
+            val heightPt = 80
+            val samples = listOf("English\nالعربية", "العربية\nEnglish")
+
+            samples.forEachIndexed { idx, text ->
+                listOf(PdfAlign.LEFT, PdfAlign.RIGHT).forEach { align ->
+                    val pdfFile =
+                        File(outDir, "mixed_${idx}_${align.name.lowercase(Locale.ROOT)}.pdf")
+                    val pixels = renderSingleParagraphPixels(
+                        pdfFile = pdfFile,
+                        text = text,
+                        isRtl = false,
+                        align = align,
+                        pageWidthPt = widthPt,
+                        pageHeightPt = heightPt
+                    )
+                    var leftHalfInk = 0
+                    var rightHalfInk = 0
+                    for (y in 0 until heightPt) {
+                        val rowOffset = y * widthPt
+                        for (x in 0 until widthPt) {
+                            if (pixels[rowOffset + x] != Color.WHITE) {
+                                if (x < widthPt / 2) leftHalfInk++ else rightHalfInk++
+                            }
+                        }
+                    }
+                    if (align == PdfAlign.LEFT) {
+                        assertWithMessage("LEFT sample $idx left half").that(leftHalfInk)
+                            .isGreaterThan(100)
+                        assertWithMessage("LEFT sample $idx right half").that(rightHalfInk)
+                            .isEqualTo(0)
+                    } else {
+                        assertWithMessage("RIGHT sample $idx right half").that(rightHalfInk)
+                            .isGreaterThan(100)
+                        assertWithMessage("RIGHT sample $idx left half").that(leftHalfInk)
+                            .isEqualTo(0)
+                    }
+                }
+            }
+        }
+
+    @Test
+    fun oversizedParagraphSplitsAcrossPages() =
+        withOutputDir("pdf_oversized_paragraph_test") { outDir ->
+            val pdfFile = File(outDir, "oversized_paragraph.pdf")
+            val config = PdfPageConfig(
+                pageWidthPt = 260,
+                pageHeightPt = 140,
+                marginLeftPt = 20f,
+                marginRightPt = 20f,
+                marginTopPt = 20f,
+                marginBottomPt = 20f,
+                baseFontSizePt = 10f,
+                isRtl = false
+            )
+            // Content height is 100pt (~8 lines per page); 25 lines after a title must start on
+            // page 1 and spill cleanly across at least 3 pages without clipping into bottom margin.
+            val longFilterSummary = (1..25).joinToString("\n") {
+                "Filter criterion #$it: Category / Payee / Tag summary"
+            }
+
+            NativePdfWriter(config).use { writer ->
+                writer.addParagraph("Report Title", PdfTextStyle.TITLE, spacingAfter = 4f)
+                writer.addParagraph(longFilterSummary, PdfTextStyle.BOLD, spacingAfter = 6f)
+                FileOutputStream(pdfFile).use { out -> writer.writeTo(out) }
+            }
+
+            ParcelFileDescriptor.open(pdfFile, ParcelFileDescriptor.MODE_READ_ONLY).use { pfd ->
+                PdfRenderer(pfd).use { renderer ->
+                    assertThat(renderer.pageCount).isAtLeast(3)
+                    for (pageIdx in 0 until renderer.pageCount) {
+                        renderer.openPage(pageIdx).use { page ->
+                            val bitmap = Bitmap.createBitmap(
+                                page.width,
+                                page.height,
+                                Bitmap.Config.ARGB_8888
+                            )
+                            try {
+                                Canvas(bitmap).drawColor(Color.WHITE)
+                                page.render(
+                                    bitmap,
+                                    null,
+                                    null,
+                                    PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY
+                                )
+                                assertWithMessage("Page ${pageIdx + 1} content")
+                                    .that(countNonWhitePixels(bitmap)).isGreaterThan(300)
+                                // Bottom 15pt inside the 20pt bottom margin must remain clean white
+                                assertWithMessage("Page ${pageIdx + 1} bottom margin")
+                                    .that(
+                                        countNonWhitePixelsInBand(
+                                            bitmap,
+                                            bitmap.height - 15,
+                                            bitmap.height
+                                        )
+                                    ).isEqualTo(0)
+                            } finally {
+                                bitmap.recycle()
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+    @Test
+    fun oversizedColumnHeaderIsConstrainedToLeaveRoomForRows() =
+        withOutputDir("pdf_oversized_header_test") { outDir ->
+            val pdfFile = File(outDir, "oversized_header.pdf")
+            val config = PdfPageConfig(
+                pageWidthPt = 240,
+                pageHeightPt = 160,
+                marginLeftPt = 20f,
+                marginRightPt = 20f,
+                marginTopPt = 20f,
+                marginBottomPt = 20f,
+                baseFontSizePt = 10f,
+                isRtl = false
+            )
+            val padding = PdfPadding.all(2f)
+            // Narrow 10% column (20pt wide) with long stacked labels would wrap past the entire
+            // 120pt content area unless constrained.
+            val header = listOf(
+                PdfCell(
+                    items = listOf(
+                        "Zahlungsempfänger" to PdfTextStyle.BOLD,
+                        "Referenznummer" to PdfTextStyle.BOLD,
+                        "Kategorie" to PdfTextStyle.BOLD
+                    ),
+                    padding = padding,
+                    borders = PdfBorders(right = true, bottom = true)
+                ),
+                PdfCell.text(
+                    "Description",
+                    PdfTextStyle.BOLD,
+                    padding = padding,
+                    borders = PdfBorders(bottom = true)
+                )
+            )
+
+            NativePdfWriter(config).use { writer ->
+                writer.table(weights = floatArrayOf(1f, 9f), header = header) {
+                    repeat(12) { idx ->
+                        row(
+                            PdfCell.text("${idx + 1}", padding = padding),
+                            PdfCell.text("Transaction row #${idx + 1} visible", padding = padding)
+                        )
+                    }
+                }
+                FileOutputStream(pdfFile).use { out -> writer.writeTo(out) }
+            }
+
+            ParcelFileDescriptor.open(pdfFile, ParcelFileDescriptor.MODE_READ_ONLY).use { pfd ->
+                PdfRenderer(pfd).use { renderer ->
+                    assertThat(renderer.pageCount).isAtLeast(2)
+                    for (pageIdx in 0 until renderer.pageCount) {
+                        renderer.openPage(pageIdx).use { page ->
+                            val bitmap = Bitmap.createBitmap(
+                                page.width,
+                                page.height,
+                                Bitmap.Config.ARGB_8888
+                            )
+                            try {
+                                Canvas(bitmap).drawColor(Color.WHITE)
+                                page.render(
+                                    bitmap,
+                                    null,
+                                    null,
+                                    PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY
+                                )
+                                // Header is capped at <= 35% of 120pt (~42pt -> y <= 62pt);
+                                // verify data rows render in the body region below y = 65pt.
+                                val dataBandPixels = countNonWhitePixelsInBand(
+                                    bitmap,
+                                    startY = 65,
+                                    endY = bitmap.height - 20
+                                )
+                                assertWithMessage("Page ${pageIdx + 1} data rows")
+                                    .that(dataBandPixels).isGreaterThan(50)
+                                // Bottom 15pt inside the 20pt bottom margin must stay clean white.
+                                assertWithMessage("Page ${pageIdx + 1} bottom margin")
+                                    .that(
+                                        countNonWhitePixelsInBand(
+                                            bitmap,
+                                            bitmap.height - 15,
+                                            bitmap.height
+                                        )
+                                    ).isEqualTo(0)
+                            } finally {
+                                bitmap.recycle()
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
     private fun renderSingleParagraphPixels(
         pdfFile: File,
         text: String,
-        isRtl: Boolean
+        isRtl: Boolean,
+        align: PdfAlign = PdfAlign.START,
+        pageWidthPt: Int = 240,
+        pageHeightPt: Int = 80
     ): IntArray {
         val config = PdfPageConfig(
-            pageWidthPt = 240,
-            pageHeightPt = 80,
+            pageWidthPt = pageWidthPt,
+            pageHeightPt = pageHeightPt,
             marginLeftPt = 10f,
             marginRightPt = 10f,
             marginTopPt = 10f,
@@ -771,7 +974,7 @@ class NativePdfWriterTest {
             isRtl = isRtl
         )
         NativePdfWriter(config).use { writer ->
-            writer.addParagraph(text)
+            writer.addParagraph(text, align = align)
             FileOutputStream(pdfFile).use { out -> writer.writeTo(out) }
         }
         return ParcelFileDescriptor.open(pdfFile, ParcelFileDescriptor.MODE_READ_ONLY).use { pfd ->

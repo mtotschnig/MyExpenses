@@ -13,6 +13,7 @@ import android.text.StaticLayout
 import android.text.TextDirectionHeuristics
 import android.text.TextPaint
 import android.text.TextUtils
+import android.text.style.AlignmentSpan
 import android.text.style.ForegroundColorSpan
 import android.text.style.RelativeSizeSpan
 import android.text.style.StyleSpan
@@ -49,6 +50,7 @@ private const val DEFAULT_BOX_PADDING_PT = 8f
 private const val RULE_THICKNESS_PT = 1f
 private const val MIN_SPLIT_LINES = 3
 private const val MAX_CHROME_MARGIN_RATIO = 0.25f
+private const val MAX_TABLE_HEADER_RATIO = 0.35f
 private const val SAMPLE_PAGE_NUMBER = "999"
 
 enum class PdfTextStyle(
@@ -322,7 +324,26 @@ private fun buildStaticLayout(
     }
     val isParagraphRtl = textDir.isRtl(text, 0, text.length)
     val layoutAlign = resolveLayoutAlignment(align, isRtl, isParagraphRtl)
-    return StaticLayout.Builder.obtain(text, 0, text.length, paint, widthPx)
+    val layoutText: CharSequence = if (align != PdfAlign.CENTER && '\n' in text) {
+        val alignedText = SpannableStringBuilder(text)
+        var paragraphStart = 0
+        while (paragraphStart < text.length) {
+            val newline = text.indexOf('\n', paragraphStart)
+            val paragraphEnd = if (newline == -1) text.length else newline + 1
+            val paragraphRtl = textDir.isRtl(text, paragraphStart, paragraphEnd - paragraphStart)
+            alignedText.setSpan(
+                AlignmentSpan.Standard(resolveLayoutAlignment(align, isRtl, paragraphRtl)),
+                paragraphStart,
+                paragraphEnd,
+                Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+            )
+            paragraphStart = paragraphEnd
+        }
+        alignedText
+    } else {
+        text
+    }
+    return StaticLayout.Builder.obtain(layoutText, 0, layoutText.length, paint, widthPx)
         .setAlignment(layoutAlign)
         .setTextDirection(textDir)
         .setIncludePad(false)
@@ -492,8 +513,7 @@ class NativePdfWriter(
         strokeWidth = VOID_STRIKE_STROKE_PT * VIRTUAL_DPI_SCALE
     }
 
-    private var activeTableWeights: FloatArray? = null
-    private var activeTableHeader: List<PdfCell>? = null
+    private var activeTableHeader: List<MeasuredCell>? = null
 
     init {
         startNewPage()
@@ -515,11 +535,9 @@ class NativePdfWriter(
         onDrawPageChrome?.invoke(this, pageNumber)
 
         val header = activeTableHeader
-        val weights = activeTableWeights
-        if (header != null && weights != null) {
-            val measured = measureRow(weights, header, contentWidthPt)
+        if (header != null) {
             drawMeasuredRow(
-                measured,
+                header,
                 strikeThrough = false,
                 allowPageBreak = false,
                 allowSplit = false,
@@ -555,15 +573,24 @@ class NativePdfWriter(
     ) {
         val layout = buildLayout(text, style, contentWidthPt, align)
         val heightPt = layout.height / VIRTUAL_DPI_SCALE
-        ensureSpace(spacingBefore + heightPt)
-        cursorY += spacingBefore
-        currentCanvas.withTranslation(
-            config.marginLeftPt * VIRTUAL_DPI_SCALE,
-            cursorY * VIRTUAL_DPI_SCALE
-        ) {
-            layout.draw(this)
+        if (cursorY > pageContentStartY) {
+            cursorY += spacingBefore
         }
-        cursorY += heightPt + spacingAfter
+        drawMeasuredRow(
+            measured = listOf(
+                MeasuredCell(
+                    cell = PdfCell.text(text, style, align),
+                    widthPt = contentWidthPt,
+                    totalHeightPt = heightPt,
+                    layouts = listOf(layout)
+                )
+            ),
+            strikeThrough = false,
+            allowPageBreak = true,
+            allowSplit = true,
+            insetPt = 0f
+        )
+        cursorY += spacingAfter
     }
 
     fun boxedTable(
@@ -612,24 +639,29 @@ class NativePdfWriter(
         spacingAfter: Float = 0f,
         block: TableScope.() -> Unit
     ) {
-        cursorY += spacingBefore
-        if (header != null) {
-            val measured = measureRow(weights, header, contentWidthPt)
+        if (cursorY > pageContentStartY) {
+            cursorY += spacingBefore
+        }
+        val measuredHeader = header?.let { cells ->
+            val maxHeaderHeightPt = (contentBottomPt - config.marginTopPt) * MAX_TABLE_HEADER_RATIO
+            measureRow(weights, cells, contentWidthPt).map { cell ->
+                constrainCellHeight(cell, maxHeaderHeightPt)
+            }
+        }
+        if (measuredHeader != null) {
             drawMeasuredRow(
-                measured,
+                measuredHeader,
                 strikeThrough = false,
                 allowPageBreak = true,
                 allowSplit = false,
                 insetPt = 0f
             )
         }
-        activeTableWeights = weights
-        activeTableHeader = header
+        activeTableHeader = measuredHeader
         try {
             TableScope(weights).block()
         } finally {
             activeTableHeader = null
-            activeTableWeights = null
             cursorY += spacingAfter
         }
     }
@@ -691,6 +723,45 @@ class NativePdfWriter(
             colIdx += cell.colSpan
             MeasuredCell(cell, spanWidth, totalHeightPt, layouts)
         }
+    }
+
+    private fun constrainCellHeight(
+        measured: MeasuredCell,
+        maxHeightPt: Float
+    ): MeasuredCell {
+        if (measured.totalHeightPt <= maxHeightPt) return measured
+        val cell = measured.cell
+        val innerWidthPt = (measured.widthPt - cell.padding.start - cell.padding.end)
+            .coerceAtLeast(1f)
+        val availableContentPt = (maxHeightPt - cell.padding.top - cell.padding.bottom)
+            .coerceAtLeast(0f)
+        val entries = mutableListOf<MeasuredItem>()
+        var usedPt = 0f
+
+        for ((item, layout) in cell.items.zip(measured.layouts)) {
+            val spacingPt = if (entries.isEmpty()) 0f else cell.itemSpacing
+            val itemHeightPt = layout.height / VIRTUAL_DPI_SCALE
+            if (usedPt + spacingPt + itemHeightPt <= availableContentPt) {
+                entries.add(MeasuredItem(item, layout))
+                usedPt += spacingPt + itemHeightPt
+            } else {
+                val fittingLines =
+                    countFittingLines(layout, availableContentPt - usedPt - spacingPt)
+                val targetLines = fittingLines.takeIf { it > 0 } ?: if (entries.isEmpty()) 1 else 0
+                if (targetLines > 0) {
+                    val truncated = buildLayout(
+                        item.first,
+                        item.second,
+                        innerWidthPt,
+                        cell.align,
+                        maxLines = targetLines
+                    )
+                    entries.add(MeasuredItem(item, truncated))
+                }
+                break
+            }
+        }
+        return buildMeasuredCell(cell, measured.widthPt, entries)
     }
 
     private fun drawMeasuredRow(
