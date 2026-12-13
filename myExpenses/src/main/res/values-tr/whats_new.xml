@@ -19,7 +19,8 @@
     <string name="whats_new_411_3">Toplam hesaplar için Tarih Ekranı artık yabancı para birimlerinin değerindeki değişiklikleri yansıtıyor</string>
     <string name="whats_new_415">Haftalık işlem gruplaması için hafta numaralandırması artık bölgesel standartları (örn. ISO 8601) takip ediyor.</string>
     <string name="whats_new_416">Yıllık gruplandırma için özel başlangıç tarihi (örn. mali yıllar için).</string>
-    <string name="whats_new_417">Parola korumalı yedeklemeler ve bulut senkronizasyonu için geliştirilmiş şifreleme güvenliği.</string>
+    <string name="whats_new_417_1">Parola korumalı yedeklemeler ve bulut senkronizasyonu için geliştirilmiş şifreleme güvenliği.</string>
+    <string name="whats_new_417_2">PDF dışa aktarma, tam yazı tipi, karmaşık alfabe ve emoji desteği için artık Android\'in yerel PDF motorunu kullanıyor.</string>
     <string name="sync_encryption_notice_title">Bulut Senkronizasyonu Şifrelemesi Hakkında Önemli Bilgilendirme</string>
     <string name="sync_encryption_notice_summary">Bulut senkronizasyonu şifrelemesi yükseltildi. Birden fazla cihaz arasında senkronizasyon yapıyorsanız lütfen tüm cihazları 4.1.7 veya daha yeni bir sürüme güncelleyin.</string>
 </resources>

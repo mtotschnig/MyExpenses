@@ -18,7 +18,8 @@
     <string name="whats_new_411_3">Ekran historii dla rachunków agregowanych obecnie odzwierciedla zmiany wartości walut obcych</string>
     <string name="whats_new_415">Numeracja tygodni dla tygodniowego grupowania transakcji jest teraz zgodna z normami regionalnymi (np. ISO 8601).</string>
     <string name="whats_new_416">Niestandardowa data rozpoczęcia grupowania rocznego (np. dla lat obrachunkowych).</string>
-    <string name="whats_new_417">Ulepszone bezpieczeństwo szyfrowania dla kopii zapasowych chronionych hasłem oraz synchronizacji w chmurze.</string>
+    <string name="whats_new_417_1">Ulepszone bezpieczeństwo szyfrowania dla kopii zapasowych chronionych hasłem oraz synchronizacji w chmurze.</string>
+    <string name="whats_new_417_2">Eksport do PDF korzysta teraz z natywnego silnika PDF systemu Android, zapewniając pełną obsługę czcionek, złożonych pism i emoji.</string>
     <string name="sync_encryption_notice_title">Ważna informacja dotycząca szyfrowania synchronizacji w chmurze</string>
     <string name="sync_encryption_notice_summary">Szyfrowanie synchronizacji w chmurze zostało ulepszone. Jeśli synchronizujesz dane na wielu urządzeniach, zaktualizuj wszystkie urządzenia do wersji 4.1.7 lub nowszej.</string>
 </resources>

@@ -14,7 +14,8 @@
     <string name="whats_new_407">对标签、类别、账户、交易对象进行自然排序。</string>
     <string name="whats_new_415">按周按交易分组的周编号现在遵循区域标准（例如 ISO 8601）。</string>
     <string name="whats_new_416">年度分组的自定义起始日期（例如针对财年）。</string>
-    <string name="whats_new_417">增强了受密码保护的备份和云同步的加密安全性。</string>
+    <string name="whats_new_417_1">增强了受密码保护的备份和云同步的加密安全性。</string>
+    <string name="whats_new_417_2">PDF 导出现在使用 Android 原生 PDF 引擎，全面支持各类字体、复杂文字和表情符号。</string>
     <string name="sync_encryption_notice_title">关于云同步加密的重要通知</string>
     <string name="sync_encryption_notice_summary">云同步加密已升级。如果您在多台设备之间同步，请将所有设备更新至 4.1.7 或更高版本。</string>
 </resources>

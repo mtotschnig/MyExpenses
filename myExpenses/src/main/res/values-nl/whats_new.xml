@@ -18,7 +18,8 @@
     <string name="whats_new_411_1">Gesplitste overboekingen</string>
     <string name="whats_new_411_2">Overdrachten van activa tussen portefeuilles</string>
     <string name="whats_new_411_3">Het scherm ‘Geschiedenis’ voor geaggregeerde rekeningen geeft nu de waardeverandering van vreemde valuta weer</string>
-    <string name="whats_new_417">Verbeterde versleutelingsbeveiliging voor met een wachtwoord beveiligde back-ups en cloudsynchronisatie.</string>
+    <string name="whats_new_417_1">Verbeterde versleutelingsbeveiliging voor met een wachtwoord beveiligde back-ups en cloudsynchronisatie.</string>
+    <string name="whats_new_417_2">PDF-export gebruikt nu de ingebouwde PDF-engine van Android voor volledige ondersteuning van lettertypen, complexe schriften en emoji\'s.</string>
     <string name="sync_encryption_notice_title">Belangrijke melding over versleuteling van cloudsynchronisatie</string>
     <string name="sync_encryption_notice_summary">De versleuteling voor cloudsynchronisatie is verbeterd. Als je synchroniseert op meerdere apparaten, werk dan alle apparaten bij naar versie 4.1.7 of nieuwer.</string>
 </resources>

@@ -16,7 +16,8 @@
     <string name="whats_new_407">タグ、分類、勘定、取引先の自然順ソート。</string>
     <string name="whats_new_415">週ごとの取引グループ化における週番号の付け方が、地域標準（例：ISO 8601）に準拠するようになりました。</string>
     <string name="whats_new_416">年別グループ化の開始日をカスタマイズ（会計年度などに対応）。</string>
-    <string name="whats_new_417">パスワード保護されたバックアップとクラウド同期の暗号化セキュリティを強化しました。</string>
+    <string name="whats_new_417_1">パスワード保護されたバックアップとクラウド同期の暗号化セキュリティを強化しました。</string>
+    <string name="whats_new_417_2">PDF出力でAndroidのネイティブPDFエンジンを使用するようになり、フォント、複雑な文字体系、絵文字に完全対応しました。</string>
     <string name="sync_encryption_notice_title">クラウド同期の暗号化に関する重要なお知らせ</string>
     <string name="sync_encryption_notice_summary">クラウド同期の暗号化が強化されました。複数のデバイス間で同期している場合は、すべてのデバイスをバージョン 4.1.7 以降に更新してください。</string>
 </resources>

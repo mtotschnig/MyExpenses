@@ -19,7 +19,8 @@
     <string name="whats_new_411_3">La pantalla de historial para cuentas agregadas ahora refleja el cambio en el valor de las monedas extranjeras</string>
     <string name="whats_new_415">La numeración de semanas para la agrupación semanal de transacciones ahora sigue los estándares regionales (p. ej., ISO 8601).</string>
     <string name="whats_new_416">Fecha de inicio personalizada para la agrupación anual (p. ej., para años fiscales).</string>
-    <string name="whats_new_417">Seguridad de cifrado mejorada para copias de seguridad protegidas con contraseña y sincronización en la nube.</string>
+    <string name="whats_new_417_1">Seguridad de cifrado mejorada para copias de seguridad protegidas con contraseña y sincronización en la nube.</string>
+    <string name="whats_new_417_2">La exportación a PDF ahora utiliza el motor PDF nativo de Android para ofrecer compatibilidad completa con fuentes, escrituras complejas y emojis.</string>
     <string name="sync_encryption_notice_title">Aviso importante sobre el cifrado de la sincronización en la nube</string>
     <string name="sync_encryption_notice_summary">Se ha mejorado el cifrado para la sincronización en la nube. Si sincroniza entre varios dispositivos, actualice todos los dispositivos a la versión 4.1.7 o posterior.</string>
 </resources>

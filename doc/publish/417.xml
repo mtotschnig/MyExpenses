@@ -1,158 +1,262 @@
 <root>
     <en-US>
         Security hardening: Upgraded key derivation and encryption security for password-protected backups and cloud sync. Legacy backups remain supported.
+
+        Improved PDF export: Now supports emojis and all scripts (including Tamil, Khmer, and Thai), while reducing app size.
     </en-US>
     <ar>
         تعزيز الأمان: ترقية اشتقاق المفاتيح وأمان التشفير للنسخ الاحتياطية المحمية بكلمة مرور والمزامنة السحابية. لا تزال النسخ الاحتياطية القديمة مدعومة.
+
+        تحسين تصدير PDF: يدعم الآن الرموز التعبيرية وجميع أنظمة الكتابة (بما في ذلك التاميلية والخميرية والتايلاندية)، مع تقليل حجم التطبيق.
     </ar>
     <be>
         Узмацненне бяспекі: удасканалена генерацыя ключоў і надзейнасць шыфравання для рэзервовых копій, абароненых паролем, і воблачнай сінхранізацыі. Старыя рэзервовыя копіі па-ранейшаму падтрымліваюцца.
+
+        Палепшаны экспарт у PDF: цяпер падтрымліваюцца эмодзі і ўсе сістэмы пісьма (у тым ліку тамільская, кхмерская і тайская), а памер праграмы зменшыўся.
     </be>
     <bg>
         Подсилена сигурност: Подобрено извличане на ключове и сигурност на криптирането за защитени с парола резервни копия и облачна синхронизация. Старите резервни копия остават поддържани.
+
+        Подобрен PDF експорт: Вече поддържа емоджита и всички писмености (включително тамилска, кхмерска и тайландска), като същевременно намалява размера на приложението.
     </bg>
     <bn-BD>
         নিরাপত্তা জোরদারকরণ: পাসওয়ার্ড-সুরক্ষিত ব্যাকআপ এবং ক্লাউড সিঙ্কের জন্য কী ডেরিভেশন এবং এনক্রিপশন নিরাপত্তা উন্নত করা হয়েছে। পুরানো ব্যাকআপগুলি এখনও সমর্থিত রয়েছে।
+
+        উন্নত PDF এক্সপোর্ট: এখন ইমোজি এবং সকল লিপি (তামিল, খমের এবং থাই সহ) সমর্থন করে, পাশাপাশি অ্যাপের আকারও কমেছে।
     </bn-BD>
     <ca>
         Reforç de la seguretat: s'ha millorat la derivació de claus i la seguretat del xifratge per a les còpies de seguretat protegides amb contrasenya i la sincronització al núvol. Les còpies de seguretat antigues continuen essent compatibles.
+
+        Exportació a PDF millorada: ara admet emojis i tots els sistemes d'escriptura (inclosos el tàmil, el khmer i el tailandès), alhora que redueix la mida de l'app.
     </ca>
     <cs-CZ>
         Posílení zabezpečení: Vylepšeno odvozování klíčů a zabezpečení šifrování pro zálohy chráněné heslem a cloudovou synchronizaci. Starší zálohy jsou nadále podporovány.
+
+        Vylepšený export do PDF: Nyní podporuje emodži a všechna písma (včetně tamilského, khmerského a thajského) a zároveň zmenšuje velikost aplikace.
     </cs-CZ>
     <da-DK>
         Sikkerhedsforbedring: Opgraderet nøgleafledning og krypteringssikkerhed for adgangskodebeskyttede sikkerhedskopier og skysynkronisering. Ældre sikkerhedskopier understøttes fortsat.
+
+        Forbedret PDF-eksport: Understøtter nu emojis og alle skriftsystemer (inklusive tamilsk, khmer og thailandsk), samtidig med at appens størrelse reduceres.
     </da-DK>
     <de-DE>
         Sicherheitsverbesserung: Schlüsselableitung und Verschlüsselungssicherheit für passwortgeschützte Backups und Cloud-Synchronisierung verbessert. Ältere Backups werden weiterhin unterstützt.
+
+        Verbesserter PDF-Export: Unterstützt jetzt Emojis und alle Schriftsysteme (einschließlich Tamil, Khmer und Thai) bei gleichzeitig kleinerer App-Größe.
     </de-DE>
     <el-GR>
         Ενίσχυση ασφάλειας: Αναβαθμίστηκε η παραγωγή κλειδιών και η ασφάλεια κρυπτογράφησης για αντίγραφα ασφαλείας με κωδικό πρόσβασης και συγχρονισμό στο cloud. Τα παλαιότερα αντίγραφα ασφαλείας εξακολουθούν να υποστηρίζονται.
+
+        Βελτιωμένη εξαγωγή PDF: Υποστηρίζει πλέον emoji και όλα τα συστήματα γραφής (συμπεριλαμβανομένων Ταμίλ, Χμερ και Ταϊλανδικών), μειώνοντας ταυτόχρονα το μέγεθος της εφαρμογής.
     </el-GR>
     <en-AU>
         Security hardening: Upgraded key derivation and encryption security for password-protected backups and cloud sync. Legacy backups remain supported.
+
+        Improved PDF export: Now supports emojis and all scripts (including Tamil, Khmer, and Thai), while reducing app size.
     </en-AU>
     <en-CA>
         Security hardening: Upgraded key derivation and encryption security for password-protected backups and cloud sync. Legacy backups remain supported.
+
+        Improved PDF export: Now supports emojis and all scripts (including Tamil, Khmer, and Thai), while reducing app size.
     </en-CA>
     <en-GB>
         Security hardening: Upgraded key derivation and encryption security for password-protected backups and cloud sync. Legacy backups remain supported.
+
+        Improved PDF export: Now supports emojis and all scripts (including Tamil, Khmer, and Thai), while reducing app size.
     </en-GB>
     <en-IN>
         Security hardening: Upgraded key derivation and encryption security for password-protected backups and cloud sync. Legacy backups remain supported.
+
+        Improved PDF export: Now supports emojis and all scripts (including Tamil, Khmer, and Thai), while reducing app size.
     </en-IN>
     <en-SG>
         Security hardening: Upgraded key derivation and encryption security for password-protected backups and cloud sync. Legacy backups remain supported.
+
+        Improved PDF export: Now supports emojis and all scripts (including Tamil, Khmer, and Thai), while reducing app size.
     </en-SG>
     <en-ZA>
         Security hardening: Upgraded key derivation and encryption security for password-protected backups and cloud sync. Legacy backups remain supported.
+
+        Improved PDF export: Now supports emojis and all scripts (including Tamil, Khmer, and Thai), while reducing app size.
     </en-ZA>
     <es-419>
         Refuerzo de seguridad: se mejoró la derivación de claves y la seguridad del cifrado para copias de seguridad protegidas con contraseña y sincronización en la nube. Las copias de seguridad anteriores siguen siendo compatibles.
+
+        Exportación a PDF mejorada: ahora admite emojis y todos los sistemas de escritura (incluidos tamil, jemer y tailandés), reduciendo el tamaño de la app.
     </es-419>
     <es-ES>
         Refuerzo de seguridad: se ha mejorado la derivación de claves y la seguridad del cifrado para copias de seguridad protegidas con contraseña y sincronización en la nube. Las copias de seguridad anteriores siguen siendo compatibles.
+
+        Exportación a PDF mejorada: ahora admite emojis y todos los sistemas de escritura (incluidos tamil, jemer y tailandés), reduciendo el tamaño de la app.
     </es-ES>
     <es-US>
         Refuerzo de seguridad: se mejoró la derivación de claves y la seguridad del cifrado para copias de seguridad protegidas con contraseña y sincronización en la nube. Las copias de seguridad anteriores siguen siendo compatibles.
+
+        Exportación a PDF mejorada: ahora admite emojis y todos los sistemas de escritura (incluidos tamil, jemer y tailandés), reduciendo el tamaño de la app.
     </es-US>
     <eu-ES>
         Segurtasun-indartzea: pasahitzaz babestutako babeskopien eta hodeiko sinkronizazioaren gako-deribazioa eta enkriptazio-segurtasuna hobetu dira. Babeskopia zaharrak bateragarriak dira oraindik.
+
+        PDF esportazio hobetua: orain emojiak eta idazkera-sistema guztiak onartzen ditu (tamila, khmerra eta thailandiera barne), aplikazioaren tamaina murriztuz.
     </eu-ES>
     <fa>
         افزایش امنیت: ارتقای استخراج کلید و امنیت رمزنگاری برای پشتیبان‌های محافظت‌شده با گذرواژه و همگام‌سازی ابری. پشتیبان‌های قدیمی همچنان پشتیبانی می‌شوند.
+
+        بهبود خروجی PDF: اکنون از ایموجی‌ها و تمام خطوط نوشتاری (از جمله تامیلی، خمری و تایلندی) پشتیبانی می‌کند و حجم برنامه نیز کمتر شده است.
     </fa>
     <fr-CA>
         Renforcement de la sécurité : amélioration de la dérivation de clé et de la sécurité du chiffrement pour les sauvegardes protégées par mot de passe et la synchronisation infonuagique. Les anciennes sauvegardes restent prises en charge.
+
+        Exportation PDF améliorée : prend désormais en charge les émojis et toutes les écritures (y compris tamoul, khmer et thaï), tout en réduisant la taille de l'appli.
     </fr-CA>
     <fr-FR>
         Renforcement de la sécurité : amélioration de la dérivation de clé et de la sécurité du chiffrement pour les sauvegardes protégées par mot de passe et la synchronisation dans le cloud. Les anciennes sauvegardes restent prises en charge.
+
+        Exportation PDF améliorée : prend désormais en charge les émojis et toutes les écritures (y compris tamoul, khmer et thaï), tout en réduisant la taille de l'application.
     </fr-FR>
     <hr>
         Pojačana sigurnost: Unaprijeđeno izvođenje ključeva i sigurnost šifriranja za sigurnosne kopije zaštićene lozinkom i sinkronizaciju u oblaku. Starije sigurnosne kopije i dalje su podržane.
+
+        Poboljšan PDF izvoz: Sada podržava emojije i sva pisma (uključujući tamilsko, kmersko i tajlandsko), uz smanjenje veličine aplikacije.
     </hr>
     <hu-HU>
         Biztonsági megerősítés: Fejlesztett kulcsszármaztatás és titkosítási biztonság a jelszóval védett biztonsági mentésekhez és a felhőszinkronizáláshoz. A korábbi biztonsági mentések továbbra is támogatottak.
+
+        Fejlesztett PDF-exportálás: Mostantól támogatja az emojikat és minden írásrendszert (köztük a tamilt, a khmert és a thait), miközben csökkenti az alkalmazás méretét.
     </hu-HU>
     <id>
         Peningkatan keamanan: Derivasi kunci dan keamanan enkripsi ditingkatkan untuk cadangan yang dilindungi kata sandi dan sinkronisasi cloud. Cadangan lama tetap didukung.
+
+        Ekspor PDF ditingkatkan: Kini mendukung emoji dan semua aksara (termasuk Tamil, Khmer, dan Thai), sekaligus memperkecil ukuran aplikasi.
     </id>
     <it-IT>
         Rafforzamento della sicurezza: migliorata la derivazione delle chiavi e la sicurezza della crittografia per i backup protetti da password e la sincronizzazione cloud. I backup precedenti rimangono supportati.
+
+        Esportazione PDF migliorata: ora supporta emoji e tutti i sistemi di scrittura (inclusi tamil, khmer e thailandese), riducendo le dimensioni dell'app.
     </it-IT>
     <iw-IL>
         חיזוק אבטחה: שודרגו גזירת המפתחות ואבטחת ההצפנה עבור גיבויים מוגני סיסמה וסנכרון ענן. גיבויים ישנים ממשיכים להיתמך.
+
+        ייצוא PDF משופר: תומך כעת באימוג'ים ובכל מערכות הכתב (כולל טמילית, קמרית ותאילנדית), תוך הקטנת נפח האפליקציה.
     </iw-IL>
     <ja-JP>
         セキュリティ強化：パスワード保護されたバックアップとクラウド同期の鍵導出および暗号化セキュリティを強化しました。以前のバックアップも引き続きサポートされます。
+
+        PDF出力の改善：絵文字およびすべての文字体系（タミル語、クメール語、タイ語など）に対応し、アプリサイズも削減しました。
     </ja-JP>
     <km-KH>
         ការពង្រឹងសុវត្ថិភាព៖ បានដំឡើងកម្រិតការបង្កើតកូនសោ និងសុវត្ថិភាពការអ៊ិនគ្រីបសម្រាប់ការបម្រុងទុកដែលការពារដោយពាក្យសម្ងាត់ និងការធ្វើសមកាលកម្មពពក។ ការបម្រុងទុកចាស់ៗនៅតែត្រូវបានគាំទ្រ។
+
+        ការនាំចេញ PDF ប្រសើរឡើង៖ ឥឡូវនេះគាំទ្រអ៊ីម៉ូជី និងអក្សរគ្រប់ប្រភេទ (រួមទាំងតាមីល ខ្មែរ និងថៃ) ព្រមទាំងកាត់បន្ថយទំហំកម្មវិធី។
     </km-KH>
     <kn-IN>
         ಭದ್ರತಾ ಬಲವರ್ಧನೆ: ಪಾಸ್‌ವರ್ಡ್-ಸುರಕ್ಷಿತ ಬ್ಯಾಕಪ್‌ಗಳು ಮತ್ತು ಕ್ಲೌಡ್ ಸಿಂಕ್‌ಗಾಗಿ ಕೀ ವ್ಯುತ್ಪನ್ನ ಮತ್ತು ಎನ್‌ಕ್ರಿಪ್ಶನ್ ಭದ್ರತೆಯನ್ನು ಮೇಲ್ದರ್ಜೆಗೇರಿಸಲಾಗಿದೆ. ಹಳೆಯ ಬ್ಯಾಕಪ್‌ಗಳಿಗೆ ಬೆಂಬಲ ಮುಂದುವರಿಯುತ್ತದೆ.
+
+        ಸುಧಾರಿತ PDF ರಫ್ತು: ಈಗ ಎಮೋಜಿಗಳು ಮತ್ತು ಎಲ್ಲಾ ಲಿಪಿಗಳನ್ನು (ತಮಿಳು, ಖ್ಮೇರ್ ಮತ್ತು ಥಾಯ್ ಸೇರಿದಂತೆ) ಬೆಂಬಲಿಸುತ್ತದೆ, ಜೊತೆಗೆ ಆ್ಯಪ್ ಗಾತ್ರವೂ ಕಡಿಮೆಯಾಗಿದೆ.
     </kn-IN>
     <ko-KR>
         보안 강화: 비밀번호로 보호되는 백업 및 클라우드 동기화의 키 파생 및 암호화 보안을 강화했습니다. 기존 백업도 계속 지원됩니다.
+
+        PDF 내보내기 개선: 이제 이모지와 모든 문자(타밀어, 크메르어, 태국어 포함)를 지원하며 앱 크기도 줄였습니다.
     </ko-KR>
     <mk-MK>
         Зајакнување на безбедноста: Унапредено изведување на клучеви и безбедност на шифрирањето за резервни копии заштитени со лозинка и синхронизација во облак. Постарите резервни копии остануваат поддржани.
+
+        Подобрен PDF извоз: Сега поддржува емотикони и сите писма (вклучувајќи тамилско, кмерско и тајландско), со намалена големина на апликацијата.
     </mk-MK>
     <ms>
         Pengukuhan keselamatan: Penjanaan kunci dan keselamatan penyulitan telah dinaik taraf untuk sandaran yang dilindungi kata laluan dan penyegerakan awan. Sandaran lama masih disokong.
+
+        Eksport PDF dipertingkat: Kini menyokong emoji dan semua aksara (termasuk Tamil, Khmer dan Thai), sambil mengurangkan saiz aplikasi.
     </ms>
     <nl-NL>
         Beveiligingsversterking: Verbeterde sleutelafleiding en versleutelingsbeveiliging voor met een wachtwoord beveiligde back-ups en cloudsynchronisatie. Oudere back-ups blijven ondersteund.
+
+        Verbeterde PDF-export: Ondersteunt nu emoji's en alle schriften (waaronder Tamil, Khmer en Thais) en verkleint de app-grootte.
     </nl-NL>
     <pl-PL>
         Wzmocnienie bezpieczeństwa: Ulepszono wyprowadzanie kluczy i bezpieczeństwo szyfrowania dla kopii zapasowych chronionych hasłem oraz synchronizacji w chmurze. Starsze kopie zapasowe pozostają obsługiwane.
+
+        Ulepszony eksport do PDF: Obsługuje teraz emoji i wszystkie systemy pisma (w tym tamilski, khmerski i tajski), zmniejszając jednocześnie rozmiar aplikacji.
     </pl-PL>
     <pt-BR>
         Reforço de segurança: derivação de chaves e segurança de criptografia aprimoradas para backups protegidos por senha e sincronização na nuvem. Backups antigos continuam sendo compatíveis.
+
+        Exportação em PDF aprimorada: agora suporta emojis e todos os sistemas de escrita (incluindo tâmil, khmer e tailandês), reduzindo o tamanho do app.
     </pt-BR>
     <pt-PT>
         Reforço de segurança: derivação de chaves e segurança de encriptação melhoradas para cópias de segurança protegidas por palavra-passe e sincronização na nuvem. As cópias de segurança antigas continuam a ser suportadas.
+
+        Exportação em PDF melhorada: suporta agora emojis e todos os sistemas de escrita (incluindo tâmil, khmer e tailandês), reduzindo o tamanho da aplicação.
     </pt-PT>
     <ro>
         Întărirea securității: derivarea cheilor și securitatea criptării au fost îmbunătățite pentru copiile de rezervă protejate cu parolă și sincronizarea în cloud. Copiile de rezervă mai vechi rămân acceptate.
+
+        Export PDF îmbunătățit: acceptă acum emojiuri și toate sistemele de scriere (inclusiv tamilă, khmeră și thailandeză), reducând dimensiunea aplicației.
     </ro>
     <ru-RU>
         Усиление безопасности: улучшены формирование ключей и надёжность шифрования для резервных копий, защищённых паролем, и облачной синхронизации. Старые резервные копии по-прежнему поддерживаются.
+
+        Улучшен экспорт в PDF: теперь поддерживаются эмодзи и все системы письма (включая тамильскую, кхмерскую и тайскую), а размер приложения уменьшился.
     </ru-RU>
     <si-LK>
         ආරක්ෂාව ශක්තිමත් කිරීම: මුරපද-ආරක්ෂිත උපස්ථ සහ වලාකුළු සමමුහුර්තකරණය සඳහා යතුරු ව්‍යුත්පන්නය සහ සංකේතාංකන ආරක්ෂාව උසස් කරන ලදී. පැරණි උපස්ථ සඳහා තවදුරටත් සහාය දක්වයි.
+
+        වැඩිදියුණු කළ PDF නිර්යාතය: දැන් ඉමොජි සහ සියලුම අක්ෂර (දෙමළ, ඛමේර් සහ තායි ඇතුළුව) සඳහා සහාය දක්වන අතර යෙදුමේ ප්‍රමාණයද අඩු කරයි.
     </si-LK>
     <sv-SE>
         Säkerhetsförbättring: Uppgraderad nyckelhärledning och krypteringssäkerhet för lösenordsskyddade säkerhetskopior och molnsynkronisering. Äldre säkerhetskopior stöds fortfarande.
+
+        Förbättrad PDF-export: Stöder nu emojis och alla skriftsystem (inklusive tamil, khmer och thai) samtidigt som appens storlek minskar.
     </sv-SE>
     <ta-IN>
         பாதுகாப்பு மேம்பாடு: கடவுச்சொல்-பாதுகாக்கப்பட்ட காப்புப்பிரதிகள் மற்றும் கிளவுட் ஒத்திசைவிற்கான விசை உருவாக்கம் மற்றும் குறியாக்கப் பாதுகாப்பு மேம்படுத்தப்பட்டது. பழைய காப்புப்பிரதிகளும் தொடர்ந்து ஆதரிக்கப்படும்.
+
+        மேம்படுத்தப்பட்ட PDF ஏற்றுமதி: இப்போது எமோஜிகள் மற்றும் அனைத்து எழுத்துமுறைகளையும் (தமிழ், கெமர், தாய் உட்பட) ஆதரிக்கிறது; செயலியின் அளவும் குறைந்துள்ளது.
     </ta-IN>
     <te-IN>
         భద్రతా బలోపేతం: పాస్‌వర్డ్-రక్షిత బ్యాకప్‌లు మరియు క్లౌడ్ సింక్ కోసం కీ ఉత్పన్నం మరియు ఎన్‌క్రిప్షన్ భద్రత మెరుగుపరచబడింది. పాత బ్యాకప్‌లకు మద్దతు కొనసాగుతుంది.
+
+        మెరుగైన PDF ఎగుమతి: ఇప్పుడు ఎమోజీలు మరియు అన్ని లిపులకు (తమిళం, ఖ్మేర్, థాయ్ సహా) మద్దతు ఇస్తుంది, అలాగే యాప్ పరిమాణం తగ్గింది.
     </te-IN>
     <th>
         เสริมความปลอดภัย: ยกระดับการสร้างคีย์และความปลอดภัยของการเข้ารหัสสำหรับการสำรองข้อมูลที่ป้องกันด้วยรหัสผ่านและการซิงค์บนคลาวด์ ยังคงรองรับข้อมูลสำรองรุ่นเก่าตามปกติ
+
+        ปรับปรุงการส่งออก PDF: รองรับอิโมจิและอักษรทุกภาษาแล้ว (รวมถึงทมิฬ เขมร และไทย) พร้อมลดขนาดแอปลง
     </th>
     <tr-TR>
         Güvenlik güçlendirmesi: Parola korumalı yedeklemeler ve bulut senkronizasyonu için anahtar türetme ve şifreleme güvenliği yükseltildi. Eski yedeklemeler desteklenmeye devam ediyor.
+
+        Geliştirilmiş PDF dışa aktarma: Artık emojileri ve tüm alfabeleri (Tamilce, Kmerce ve Tayca dahil) desteklerken uygulama boyutunu da küçültür.
     </tr-TR>
     <uk>
         Посилення безпеки: покращено формування ключів і надійність шифрування для захищених паролем резервних копій та хмарної синхронізації. Старі резервні копії й надалі підтримуються.
+
+        Покращено експорт у PDF: тепер підтримуються емодзі та всі системи письма (зокрема тамільська, кхмерська й тайська), а розмір додатка зменшився.
     </uk>
     <ur>
         سیکیورٹی میں بہتری: پاس ورڈ سے محفوظ بیک اپس اور کلاؤڈ سنک کے لیے کلید اخذ کرنے اور انکرپشن کی سیکیورٹی کو بہتر بنایا گیا ہے۔ پرانے بیک اپس بدستور معاون ہیں۔
+
+        بہتر PDF ایکسپورٹ: اب ایموجیز اور تمام رسم الخط (بشمول تمل، خمیر اور تھائی) کی معاونت کرتا ہے، اور ایپ کا حجم بھی کم ہوا ہے۔
     </ur>
     <vi>
         Tăng cường bảo mật: Nâng cấp cơ chế dẫn xuất khóa và bảo mật mã hóa cho bản sao lưu có mật khẩu và đồng bộ đám mây. Các bản sao lưu cũ vẫn được hỗ trợ.
+
+        Cải thiện xuất PDF: Giờ đây hỗ trợ biểu tượng cảm xúc và mọi hệ chữ viết (bao gồm Tamil, Khmer và Thái), đồng thời giảm dung lượng ứng dụng.
     </vi>
     <zh-CN>
         安全加固：升级了受密码保护的备份和云同步的密钥派生与加密安全性。旧版备份仍继续受支持。
+
+        改进 PDF 导出：现已支持表情符号及所有文字系统（包括泰米尔文、高棉文和泰文），同时减小了应用体积。
     </zh-CN>
     <zh-HK>
         安全強化：升級了受密碼保護的備份及雲端同步的金鑰衍生與加密安全性。舊版備份仍繼續受支援。
+
+        改進 PDF 匯出：現已支援表情符號及所有文字系統（包括泰米爾文、高棉文及泰文），同時縮減應用程式大小。
     </zh-HK>
     <zh-TW>
         安全強化：升級了受密碼保護的備份與雲端同步的金鑰衍生及加密安全性。舊版備份仍持續支援。
+
+        改進 PDF 匯出：現已支援表情符號及所有文字系統（包括泰米爾文、高棉文與泰文），同時縮減應用程式大小。
     </zh-TW>
 </root>

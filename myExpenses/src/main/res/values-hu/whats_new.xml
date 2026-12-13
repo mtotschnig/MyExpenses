@@ -15,7 +15,8 @@
     <string name="whats_new_407">Természetes sorrend a címkék, kategóriák, számlák és résztvevők számára.</string>
     <string name="whats_new_415">A heti tranzakció-csoportosítás hétszámozása mostantól a regionális szabványokat követi (pl. ISO 8601).</string>
     <string name="whats_new_416">Egyéni kezdődátum az éves csoportosításhoz (pl. pénzügyi évekhez).</string>
-    <string name="whats_new_417">Továbbfejlesztett titkosítási biztonság a jelszóval védett biztonsági mentésekhez és a felhőszinkronizáláshoz.</string>
+    <string name="whats_new_417_1">Továbbfejlesztett titkosítási biztonság a jelszóval védett biztonsági mentésekhez és a felhőszinkronizáláshoz.</string>
+    <string name="whats_new_417_2">A PDF-exportálás mostantól az Android natív PDF-motorját használja a betűtípusok, összetett írásrendszerek és emojik teljes támogatásához.</string>
     <string name="sync_encryption_notice_title">Fontos közlemény a felhőszinkronizálás titkosításáról</string>
     <string name="sync_encryption_notice_summary">A felhőszinkronizálás titkosítása frissült. Ha több eszköz között szinkronizál, kérjük, frissítse az összes eszközt a 4.1.7-es vagy újabb verzióra.</string>
 </resources>

@@ -19,7 +19,8 @@
     <string name="whats_new_411_3">History Screen für aggregierte Konten spiegelt nun die Wertänderung von Fremdwährungen wider</string>
     <string name="whats_new_415">Die Wochennummerierung für die wöchentliche Buchungsgruppierung folgt nun regionalen Standards (z. B. ISO 8601).</string>
     <string name="whats_new_416">Benutzerdefiniertes Startdatum für die jährliche Gruppierung (z. B. für Geschäftsjahre).</string>
-    <string name="whats_new_417">Verbesserte Verschlüsselungssicherheit für passwortgeschützte Backups und Cloud-Synchronisierung.</string>
+    <string name="whats_new_417_1">Verbesserte Verschlüsselungssicherheit für passwortgeschützte Backups und Cloud-Synchronisierung.</string>
+    <string name="whats_new_417_2">Der PDF-Export nutzt jetzt die native PDF-Engine von Android für volle Unterstützung von Schriftarten, komplexen Schriftsystemen und Emojis.</string>
     <string name="sync_encryption_notice_title">Wichtiger Hinweis zur Verschlüsselung der Cloud-Synchronisierung</string>
     <string name="sync_encryption_notice_summary">Die Verschlüsselung für die Cloud-Synchronisierung wurde verbessert. Wenn Sie über mehrere Geräte synchronisieren, aktualisieren Sie bitte alle Geräte auf Version 4.1.7 oder neuer.</string>
 </resources>

@@ -7,7 +7,8 @@
     <string name="whats_new_402">Kontu motak pertsonalizatu egin daitezke</string>
     <string name="whats_new_415">Transakzioen asteko multzokatzearen aste-numerazioak eskualdeko estandarrak jarraitzen ditu orain (adib. ISO 8601).</string>
     <string name="whats_new_416">Urteko taldekatzerako hasiera-data pertsonalizatua (adib., ekitaldi fiskaletarako).</string>
-    <string name="whats_new_417">Enkriptazio-segurtasun hobetua pasahitzaz babestutako babeskopietarako eta hodeiko sinkronizaziorako.</string>
+    <string name="whats_new_417_1">Enkriptazio-segurtasun hobetua pasahitzaz babestutako babeskopietarako eta hodeiko sinkronizaziorako.</string>
+    <string name="whats_new_417_2">PDF esportazioak Android-en jatorrizko PDF motorra erabiltzen du orain, letra-tipo, idazkera konplexu eta emojientzako euskarri osoa emateko.</string>
     <string name="sync_encryption_notice_title">Ohar garrantzitsua hodeiko sinkronizazioaren enkriptazioari buruz</string>
     <string name="sync_encryption_notice_summary">Hodeiko sinkronizazioaren enkriptazioa hobetu da. Hainbat gailutan sinkronizatzen baduzu, eguneratu gailu guztiak 4.1.7 bertsiora edo berriagora.</string>
 </resources>

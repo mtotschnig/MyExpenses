@@ -20,7 +20,8 @@
     <string name="whats_new_411_3">History Screen for aggregate accounts now reflects change in value of foreign currencies</string>
     <string name="whats_new_415">Week numbering for weekly transaction grouping now follows regional standards (e.g., ISO 8601).</string>
     <string name="whats_new_416">Custom start date for yearly grouping (e.g., for fiscal years).</string>
-    <string name="whats_new_417">Enhanced encryption security for password-protected backups and cloud sync.</string>
+    <string name="whats_new_417_1">Enhanced encryption security for password-protected backups and cloud sync.</string>
+    <string name="whats_new_417_2">PDF export now uses Android\'s native PDF engine for full font, complex script, and emoji support.</string>
     <string name="sync_encryption_notice_title">Important Notice on Cloud Sync Encryption</string>
     <string name="sync_encryption_notice_summary">Encryption for cloud sync has been upgraded. If you synchronize across multiple devices, please update all devices to version 4.1.7 or later.</string>
 </resources>

@@ -16,7 +16,8 @@
     <string name="whats_new_411_1">Dela upp överföringar</string>
     <string name="whats_new_415">Veckonumrering för veckovis transaktionsgruppering följer nu regionala standarder (t.ex. ISO 8601).</string>
     <string name="whats_new_416">Anpassat startdatum för årlig gruppering (t.ex. för räkenskapsår).</string>
-    <string name="whats_new_417">Förbättrad krypteringssäkerhet för lösenordsskyddade säkerhetskopior och molnsynkronisering.</string>
+    <string name="whats_new_417_1">Förbättrad krypteringssäkerhet för lösenordsskyddade säkerhetskopior och molnsynkronisering.</string>
+    <string name="whats_new_417_2">PDF-export använder nu Androids inbyggda PDF-motor för fullt stöd för teckensnitt, komplexa skriftsystem och emojis.</string>
     <string name="sync_encryption_notice_title">Viktigt meddelande om kryptering för molnsynkronisering</string>
     <string name="sync_encryption_notice_summary">Krypteringen för molnsynkronisering har uppgraderats. Om du synkroniserar mellan flera enheter bör du uppdatera alla enheter till version 4.1.7 eller senare.</string>
 </resources>
