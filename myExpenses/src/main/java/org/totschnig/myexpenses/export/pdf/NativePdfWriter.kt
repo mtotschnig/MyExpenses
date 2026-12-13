@@ -12,6 +12,7 @@ import android.text.Spanned
 import android.text.StaticLayout
 import android.text.TextDirectionHeuristics
 import android.text.TextPaint
+import android.text.TextUtils
 import android.text.style.ForegroundColorSpan
 import android.text.style.RelativeSizeSpan
 import android.text.style.StyleSpan
@@ -47,6 +48,8 @@ private const val DEFAULT_LINE_SPACING_PT = 2f
 private const val DEFAULT_BOX_PADDING_PT = 8f
 private const val RULE_THICKNESS_PT = 1f
 private const val MIN_SPLIT_LINES = 3
+private const val MAX_CHROME_MARGIN_RATIO = 0.25f
+private const val SAMPLE_PAGE_NUMBER = "999"
 
 enum class PdfTextStyle(
     val factor: Float,
@@ -298,6 +301,59 @@ private fun createTextPaint(style: PdfTextStyle, baseFontSizePt: Float): TextPai
     isUnderlineText = style.isUnderline
 }
 
+private fun buildStaticLayout(
+    text: CharSequence,
+    paint: TextPaint,
+    widthPt: Float,
+    align: PdfAlign,
+    isRtl: Boolean,
+    maxLines: Int? = null
+): StaticLayout {
+    val widthPx = (widthPt * VIRTUAL_DPI_SCALE).toInt().coerceAtLeast(1)
+    val textDir = if (isRtl) {
+        TextDirectionHeuristics.FIRSTSTRONG_RTL
+    } else {
+        TextDirectionHeuristics.FIRSTSTRONG_LTR
+    }
+    val isParagraphRtl = textDir.isRtl(text, 0, text.length)
+    val layoutAlign = resolveLayoutAlignment(align, isRtl, isParagraphRtl)
+    return StaticLayout.Builder.obtain(text, 0, text.length, paint, widthPx)
+        .setAlignment(layoutAlign)
+        .setTextDirection(textDir)
+        .setIncludePad(false)
+        .apply {
+            if (maxLines != null) {
+                setMaxLines(maxLines)
+                setEllipsize(TextUtils.TruncateAt.END)
+            }
+        }
+        .build()
+}
+
+private val HEADER_SLOTS = listOf(
+    PrefKey.PRINT_HEADER_LEFT to PdfAlign.LEFT,
+    PrefKey.PRINT_HEADER_CENTER to PdfAlign.CENTER,
+    PrefKey.PRINT_HEADER_RIGHT to PdfAlign.RIGHT
+)
+
+private val FOOTER_SLOTS = listOf(
+    PrefKey.PRINT_FOOTER_LEFT to PdfAlign.LEFT,
+    PrefKey.PRINT_FOOTER_CENTER to PdfAlign.CENTER,
+    PrefKey.PRINT_FOOTER_RIGHT to PdfAlign.RIGHT
+)
+
+private fun formatChromeText(
+    prefHandler: PrefHandler,
+    key: PrefKey,
+    appName: String,
+    formattedDate: String,
+    pageText: String
+): String? = prefHandler.getString(key)
+    ?.takeIf { it.isNotEmpty() }
+    ?.replace("{generator}", appName)
+    ?.replace("{page}", pageText)
+    ?.replace("{date}", formattedDate)
+
 private fun buildPageConfig(
     context: Context,
     prefHandler: PrefHandler,
@@ -313,19 +369,17 @@ private fun buildPageConfig(
     ) == context.getString(R.string.orientation_landscape)
     val (widthPt, heightPt) = PaperSize.fromName(paperName).dimensions(isLandscape)
 
-    val hasHeader = listOf(
-        PrefKey.PRINT_HEADER_LEFT,
-        PrefKey.PRINT_HEADER_CENTER,
-        PrefKey.PRINT_HEADER_RIGHT
-    ).any { !prefHandler.getString(it).isNullOrEmpty() }
-
-    val hasFooter = listOf(
-        PrefKey.PRINT_FOOTER_LEFT,
-        PrefKey.PRINT_FOOTER_CENTER,
-        PrefKey.PRINT_FOOTER_RIGHT
-    ).any { !prefHandler.getString(it).isNullOrEmpty() }
-
     val baseFontSize = prefHandler.getFloat(PrefKey.PRINT_FONT_SIZE, DEFAULT_FONT_SIZE)
+    val isRtl = locale.layoutDirection == View.LAYOUT_DIRECTION_RTL
+    val marginLeftPt = widthPt * prefHandler.getFloat(
+        PrefKey.PRINT_MARGIN_LEFT,
+        DEFAULT_MARGIN_HORIZONTAL_RATIO
+    )
+    val marginRightPt = widthPt * prefHandler.getFloat(
+        PrefKey.PRINT_MARGIN_RIGHT,
+        DEFAULT_MARGIN_HORIZONTAL_RATIO
+    )
+    val contentWidthPt = (widthPt - marginLeftPt - marginRightPt).coerceAtLeast(1f)
     val rawTop = heightPt * prefHandler.getFloat(
         PrefKey.PRINT_MARGIN_TOP,
         DEFAULT_MARGIN_VERTICAL_RATIO
@@ -334,21 +388,37 @@ private fun buildPageConfig(
         PrefKey.PRINT_MARGIN_BOTTOM,
         DEFAULT_MARGIN_VERTICAL_RATIO
     )
+
+    val dateFormatter = DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT).withLocale(locale)
+    val formattedDate = LocalDate.now().format(dateFormatter)
+    val appName = context.getString(R.string.app_name)
+    val chromePaint = createTextPaint(PdfTextStyle.NORMAL, baseFontSize)
+    val gapPt = minOf(baseFontSize, HEADER_FOOTER_GAP_MAX)
+    val maxChromeMarginPt = heightPt * MAX_CHROME_MARGIN_RATIO
+
+    fun requiredMarginFor(slots: List<Pair<PrefKey, PdfAlign>>): Float {
+        val maxChromeHeightPt = slots.mapNotNull { (key, align) ->
+            formatChromeText(prefHandler, key, appName, formattedDate, SAMPLE_PAGE_NUMBER)?.let {
+                buildStaticLayout(it, chromePaint, contentWidthPt, align, isRtl).height /
+                    VIRTUAL_DPI_SCALE
+            }
+        }.maxOrNull() ?: 0f
+        return if (maxChromeHeightPt > 0f) {
+            (maxChromeHeightPt + gapPt + MIN_EDGE_INSET_PT).coerceAtMost(maxChromeMarginPt)
+        } else {
+            0f
+        }
+    }
+
     return PdfPageConfig(
         pageWidthPt = widthPt,
         pageHeightPt = heightPt,
-        marginLeftPt = widthPt * prefHandler.getFloat(
-            PrefKey.PRINT_MARGIN_LEFT,
-            DEFAULT_MARGIN_HORIZONTAL_RATIO
-        ),
-        marginRightPt = widthPt * prefHandler.getFloat(
-            PrefKey.PRINT_MARGIN_RIGHT,
-            DEFAULT_MARGIN_HORIZONTAL_RATIO
-        ),
-        marginTopPt = rawTop.coerceAtLeast(if (hasHeader) baseFontSize * 2 else 0f),
-        marginBottomPt = rawBottom.coerceAtLeast(if (hasFooter) baseFontSize * 2 else 0f),
+        marginLeftPt = marginLeftPt,
+        marginRightPt = marginRightPt,
+        marginTopPt = rawTop.coerceAtLeast(requiredMarginFor(HEADER_SLOTS)),
+        marginBottomPt = rawBottom.coerceAtLeast(requiredMarginFor(FOOTER_SLOTS)),
         baseFontSizePt = baseFontSize,
-        isRtl = locale.layoutDirection == View.LAYOUT_DIRECTION_RTL
+        isRtl = isRtl
     )
 }
 
@@ -360,29 +430,17 @@ private fun buildChromeDrawer(
     val dateFormatter = DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT).withLocale(locale)
     val appName = context.getString(R.string.app_name)
     return { writer, pageNum ->
-        fun formatChrome(key: PrefKey): String? = prefHandler.getString(key)
-            ?.takeIf { it.isNotEmpty() }
-            ?.replace("{generator}", appName)
-            ?.replace("{page}", pageNum.toString())
-            ?.replace("{date}", LocalDate.now().format(dateFormatter))
-
-        formatChrome(PrefKey.PRINT_HEADER_LEFT)?.let {
-            writer.drawChromeText(it, PdfAlign.LEFT, isHeader = true)
+        val formattedDate = LocalDate.now().format(dateFormatter)
+        val pageText = pageNum.toString()
+        for ((key, align) in HEADER_SLOTS) {
+            formatChromeText(prefHandler, key, appName, formattedDate, pageText)?.let {
+                writer.drawChromeText(it, align, isHeader = true)
+            }
         }
-        formatChrome(PrefKey.PRINT_HEADER_CENTER)?.let {
-            writer.drawChromeText(it, PdfAlign.CENTER, isHeader = true)
-        }
-        formatChrome(PrefKey.PRINT_HEADER_RIGHT)?.let {
-            writer.drawChromeText(it, PdfAlign.RIGHT, isHeader = true)
-        }
-        formatChrome(PrefKey.PRINT_FOOTER_LEFT)?.let {
-            writer.drawChromeText(it, PdfAlign.LEFT, isHeader = false)
-        }
-        formatChrome(PrefKey.PRINT_FOOTER_CENTER)?.let {
-            writer.drawChromeText(it, PdfAlign.CENTER, isHeader = false)
-        }
-        formatChrome(PrefKey.PRINT_FOOTER_RIGHT)?.let {
-            writer.drawChromeText(it, PdfAlign.RIGHT, isHeader = false)
+        for ((key, align) in FOOTER_SLOTS) {
+            formatChromeText(prefHandler, key, appName, formattedDate, pageText)?.let {
+                writer.drawChromeText(it, align, isHeader = false)
+            }
         }
     }
 }
@@ -475,22 +533,11 @@ class NativePdfWriter(
         text: CharSequence,
         style: PdfTextStyle,
         widthPt: Float,
-        align: PdfAlign
+        align: PdfAlign,
+        maxLines: Int? = null
     ): StaticLayout {
-        val widthPx = (widthPt * VIRTUAL_DPI_SCALE).toInt().coerceAtLeast(1)
-        val textDir = if (config.isRtl) {
-            TextDirectionHeuristics.FIRSTSTRONG_RTL
-        } else {
-            TextDirectionHeuristics.FIRSTSTRONG_LTR
-        }
-        val isParagraphRtl = textDir.isRtl(text, 0, text.length)
-        val layoutAlign = resolveLayoutAlignment(align, config.isRtl, isParagraphRtl)
         val paint = paintCache.getOrPut(style) { createTextPaint(style, config.baseFontSizePt) }
-        return StaticLayout.Builder.obtain(text, 0, text.length, paint, widthPx)
-            .setAlignment(layoutAlign)
-            .setTextDirection(textDir)
-            .setIncludePad(false)
-            .build()
+        return buildStaticLayout(text, paint, widthPt, align, config.isRtl, maxLines)
     }
 
     fun addParagraph(
@@ -940,9 +987,17 @@ class NativePdfWriter(
     }
 
     fun drawChromeText(text: String, align: PdfAlign, isHeader: Boolean) {
-        val layout = buildLayout(text, PdfTextStyle.NORMAL, contentWidthPt, align)
-        val heightPt = layout.height / VIRTUAL_DPI_SCALE
         val gapPt = minOf(config.baseFontSizePt, HEADER_FOOTER_GAP_MAX)
+        val reservedMarginPt = if (isHeader) config.marginTopPt else config.marginBottomPt
+        val availableChromePt = (reservedMarginPt - gapPt - MIN_EDGE_INSET_PT).coerceAtLeast(0f)
+
+        var layout = buildLayout(text, PdfTextStyle.NORMAL, contentWidthPt, align)
+        if (availableChromePt > 0f && layout.height / VIRTUAL_DPI_SCALE > availableChromePt) {
+            val maxLines = countFittingLines(layout, availableChromePt).coerceAtLeast(1)
+            layout = buildLayout(text, PdfTextStyle.NORMAL, contentWidthPt, align, maxLines)
+        }
+
+        val heightPt = layout.height / VIRTUAL_DPI_SCALE
         val yPt = if (isHeader) {
             (config.marginTopPt - heightPt - gapPt).coerceAtLeast(MIN_EDGE_INSET_PT)
         } else {

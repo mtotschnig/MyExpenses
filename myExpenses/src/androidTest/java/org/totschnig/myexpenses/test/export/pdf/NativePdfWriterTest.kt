@@ -1,5 +1,6 @@
 package org.totschnig.myexpenses.test.export.pdf
 
+import android.app.Application
 import android.content.Context
 import android.content.res.Configuration
 import android.graphics.Bitmap
@@ -47,6 +48,8 @@ import org.totschnig.myexpenses.model.PREDEFINED_NAME_CASH
 import org.totschnig.myexpenses.model.generateUuid
 import org.totschnig.myexpenses.model2.Account
 import org.totschnig.myexpenses.preference.ColorSource
+import org.totschnig.myexpenses.preference.PrefHandlerImpl
+import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.provider.SPLIT_CATID
 import org.totschnig.myexpenses.viewmodel.data.BalanceData
 import org.totschnig.myexpenses.viewmodel.data.BalanceSection
@@ -622,6 +625,112 @@ class NativePdfWriterTest {
                 }
             }
         }
+
+    @Test
+    fun wrappedHeaderAndFooterDoNotOverlapReportContent() =
+        withOutputDir("pdf_wrapped_chrome_test") { outDir ->
+            val prefs = targetContext.getSharedPreferences("pdf_chrome_test", Context.MODE_PRIVATE)
+            prefs.edit().clear().commit()
+            try {
+                val prefHandler = PrefHandlerImpl(
+                    targetContext.applicationContext as Application,
+                    prefs
+                )
+                prefHandler.putString(PrefKey.PRINT_PAPER_FORMAT, "A5")
+                prefs.edit()
+                    .putFloat(prefHandler.getKey(PrefKey.PRINT_MARGIN_TOP), 0f)
+                    .putFloat(prefHandler.getKey(PrefKey.PRINT_MARGIN_BOTTOM), 0f)
+                    .putFloat(prefHandler.getKey(PrefKey.PRINT_FONT_SIZE), 12f)
+                    .commit()
+                prefHandler.putString(
+                    PrefKey.PRINT_HEADER_LEFT,
+                    "Line 1: Company Name\nLine 2: 123 Example Street\nLine 3: Tax ID 123456\n{date}"
+                )
+                prefHandler.putString(
+                    PrefKey.PRINT_FOOTER_CENTER,
+                    "This is a deliberately long custom footer that wraps across multiple lines " +
+                        "on A5 paper to verify reserved bottom margin spacing — Page {page}"
+                )
+
+                val pdfFile = File(outDir, "wrapped_chrome.pdf")
+                NativePdfWriter.fromPreferences(targetContext, prefHandler).use { writer ->
+                    writer.addParagraph("Report body title", PdfTextStyle.TITLE)
+                    writer.table(weights = floatArrayOf(1f, 1f)) {
+                        repeat(35) { idx ->
+                            row(
+                                PdfCell.text("Item $idx"),
+                                PdfCell.text("Value $idx", align = PdfAlign.END)
+                            )
+                        }
+                    }
+                    FileOutputStream(pdfFile).use { out -> writer.writeTo(out) }
+                }
+
+                ParcelFileDescriptor.open(pdfFile, ParcelFileDescriptor.MODE_READ_ONLY).use { pfd ->
+                    PdfRenderer(pfd).use { renderer ->
+                        assertThat(renderer.pageCount).isAtLeast(2)
+                        renderer.openPage(0).use { page ->
+                            val bitmap = Bitmap.createBitmap(
+                                page.width,
+                                page.height,
+                                Bitmap.Config.ARGB_8888
+                            )
+                            try {
+                                Canvas(bitmap).drawColor(Color.WHITE)
+                                page.render(
+                                    bitmap,
+                                    null,
+                                    null,
+                                    PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY
+                                )
+                                if (savePreviews) {
+                                    val png = File(outDir, "wrapped_chrome_page1.png")
+                                    FileOutputStream(png).use { fos ->
+                                        bitmap.compress(Bitmap.CompressFormat.PNG, 100, fos)
+                                    }
+                                }
+                                // 4-line 12pt header (~56pt + 4pt inset = ~60pt) followed by ~10pt gap
+                                // before body starts (~70pt); verify there is a clear white gap
+                                // strictly below y = 45pt and above y = 100pt (proving margin > 24pt
+                                // and zero overlap with the body).
+                                assertThat(hasBlankHorizontalGap(bitmap, 45, 100)).isTrue()
+                                // Same check above the wrapped footer near the bottom of the 595pt A5 page
+                                assertThat(
+                                    hasBlankHorizontalGap(
+                                        bitmap,
+                                        bitmap.height - 100,
+                                        bitmap.height - 30
+                                    )
+                                ).isTrue()
+                            } finally {
+                                bitmap.recycle()
+                            }
+                        }
+                    }
+                }
+            } finally {
+                prefs.edit().clear().commit()
+            }
+        }
+
+    private fun hasBlankHorizontalGap(
+        bitmap: Bitmap,
+        startY: Int,
+        endY: Int
+    ): Boolean {
+        val rowPixels = IntArray(bitmap.width)
+        var consecutiveBlank = 0
+        for (y in startY.coerceAtLeast(0) until endY.coerceAtMost(bitmap.height)) {
+            bitmap.getPixels(rowPixels, 0, bitmap.width, 0, y, bitmap.width, 1)
+            if (rowPixels.all { it == Color.WHITE }) {
+                consecutiveBlank++
+                if (consecutiveBlank >= 6) return true
+            } else {
+                consecutiveBlank = 0
+            }
+        }
+        return false
+    }
 
     private fun verifyPdf(
         pdfFile: File,
