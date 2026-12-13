@@ -12,6 +12,7 @@ import androidx.documentfile.provider.DocumentFile
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.google.common.truth.Truth.assertThat
+import com.google.common.truth.Truth.assertWithMessage
 import java.io.File
 import java.io.FileOutputStream
 import java.time.LocalDate
@@ -712,6 +713,97 @@ class NativePdfWriterTest {
                 prefs.edit().clear().commit()
             }
         }
+
+    @Test
+    fun nonLatinScriptsRenderDistinctNonEmptyGlyphs() =
+        withOutputDir("pdf_scripts_test") { outDir ->
+            // Each pair contains only characters of the target script (no borders, chrome,
+            // Latin text, or digits) with identical length and cluster structure so that:
+            // 1. Non-white pixels come strictly from rendering that script's glyphs.
+            // 2. Different pixel output between sampleA and sampleB rules out missing-glyph
+            //    tofu boxes (which would render identically for equal-length strings).
+            val scriptPairs = listOf(
+                Triple("Tamil", "கெகோகைகுகிகீ", "மெமோமைமுமிமீ"),
+                Triple("Khmer", "កាគិគីគុគូ", "ចាជិជីជុជូ"),
+                Triple("Thai", "กากิกีกุกู", "จาจิจีจุจู"),
+                Triple("Arabic", "مصاريف", "الحساب"),
+                Triple("Hebrew", "הוצאות", "משכורת")
+            )
+
+            scriptPairs.forEach { (script, sampleA, sampleB) ->
+                assertWithMessage("$script sample lengths").that(sampleA.length)
+                    .isEqualTo(sampleB.length)
+                val isRtl = script == "Arabic" || script == "Hebrew"
+                val pixelsA = renderSingleParagraphPixels(
+                    File(outDir, "${script.lowercase(Locale.ROOT)}_a.pdf"),
+                    sampleA,
+                    isRtl
+                )
+                val pixelsB = renderSingleParagraphPixels(
+                    File(outDir, "${script.lowercase(Locale.ROOT)}_b.pdf"),
+                    sampleB,
+                    isRtl
+                )
+                val nonWhiteA = pixelsA.count { it != Color.WHITE }
+                val nonWhiteB = pixelsB.count { it != Color.WHITE }
+                assertWithMessage("$script sample A rendered pixels")
+                    .that(nonWhiteA).isGreaterThan(100)
+                assertWithMessage("$script sample B rendered pixels")
+                    .that(nonWhiteB).isGreaterThan(100)
+                assertWithMessage("$script samples should render distinct glyphs")
+                    .that(pixelsA.contentEquals(pixelsB)).isFalse()
+            }
+        }
+
+    private fun renderSingleParagraphPixels(
+        pdfFile: File,
+        text: String,
+        isRtl: Boolean
+    ): IntArray {
+        val config = PdfPageConfig(
+            pageWidthPt = 240,
+            pageHeightPt = 80,
+            marginLeftPt = 10f,
+            marginRightPt = 10f,
+            marginTopPt = 10f,
+            marginBottomPt = 10f,
+            baseFontSizePt = 16f,
+            isRtl = isRtl
+        )
+        NativePdfWriter(config).use { writer ->
+            writer.addParagraph(text)
+            FileOutputStream(pdfFile).use { out -> writer.writeTo(out) }
+        }
+        return ParcelFileDescriptor.open(pdfFile, ParcelFileDescriptor.MODE_READ_ONLY).use { pfd ->
+            PdfRenderer(pfd).use { renderer ->
+                assertThat(renderer.pageCount).isEqualTo(1)
+                renderer.openPage(0).use { page ->
+                    val bitmap = Bitmap.createBitmap(
+                        page.width,
+                        page.height,
+                        Bitmap.Config.ARGB_8888
+                    )
+                    try {
+                        Canvas(bitmap).drawColor(Color.WHITE)
+                        page.render(bitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
+                        IntArray(bitmap.width * bitmap.height).also { pixels ->
+                            bitmap.getPixels(
+                                pixels,
+                                0,
+                                bitmap.width,
+                                0,
+                                0,
+                                bitmap.width,
+                                bitmap.height
+                            )
+                        }
+                    } finally {
+                        bitmap.recycle()
+                    }
+                }
+            }
+        }
+    }
 
     private fun hasBlankHorizontalGap(
         bitmap: Bitmap,
