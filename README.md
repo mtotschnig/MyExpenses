@@ -29,7 +29,6 @@ Credits
 *My Expenses* relies on many Open Source libraries and has borrowed code from other Open Source projects :
 
 - [Financisto](https://launchpad.net/financisto) (CalculatorInput, QifParser, WhereFilter)
-- [iText](http://itextpdf.com)
 - [MPAndroidChart](https://github.com/PhilJay/MPAndroidChart)
 - [SimpleDialogFragments](https://github.com/eltos/SimpleDialogFragments)
 - [Grisbi](http://www.grisbi.org) (category definitions)

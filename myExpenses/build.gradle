@@ -184,7 +184,6 @@ dependencies {
     api libs.gson
 
     implementation project(':PlayLicensingOrig')
-    implementation libs.itextpdf
     api libs.acra.core
     implementation libs.acra.mail
     implementation libs.acra.dialog
