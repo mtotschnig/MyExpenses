@@ -135,7 +135,7 @@ class HelpDialogFragment : DialogViewBinding<HelpDialogBinding>() {
         )
 
         @JvmStatic
-        fun newInstance(extras: Bundle?) =
+        fun newInstance(extras: Bundle) =
             HelpDialogFragment().apply { arguments = extras }
     }
 

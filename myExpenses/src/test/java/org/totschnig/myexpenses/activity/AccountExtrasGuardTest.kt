@@ -9,6 +9,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.totschnig.myexpenses.dialog.HelpDialogFragment
 import org.totschnig.myexpenses.model.AccountGrouping
 import org.totschnig.myexpenses.model.KEY_ACCOUNT_GROUPING
 import org.totschnig.myexpenses.model.KEY_ACCOUNT_GROUPING_GROUP
@@ -82,6 +83,26 @@ class AccountExtrasGuardTest {
         ActivityScenario.launch<HistoryActivity>(
             Intent(targetContext, HistoryActivity::class.java).apply {
                 putExtra(KEY_ACCOUNT_GROUPING, AccountGrouping.NONE.name)
+            }
+        ).use { scenario ->
+            assertThat(scenario.state).isEqualTo(Lifecycle.State.DESTROYED)
+        }
+    }
+
+    @Test
+    fun helpActivityFinishesWithoutExtras() {
+        ActivityScenario.launch<Help>(
+            Intent(targetContext, Help::class.java)
+        ).use { scenario ->
+            assertThat(scenario.state).isEqualTo(Lifecycle.State.DESTROYED)
+        }
+    }
+
+    @Test
+    fun helpActivityFinishesWithoutContextExtra() {
+        ActivityScenario.launch<Help>(
+            Intent(targetContext, Help::class.java).apply {
+                putExtra(HelpDialogFragment.KEY_VARIANT, "someVariant")
             }
         ).use { scenario ->
             assertThat(scenario.state).isEqualTo(Lifecycle.State.DESTROYED)

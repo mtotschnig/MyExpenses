@@ -22,9 +22,15 @@ private const val FRAGMENT_TAG = "HELP"
 class Help : ProtectedFragmentActivity() {
     public override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        val extras = intent.extras?.takeIf {
+            !it.getString(HelpDialogFragment.KEY_CONTEXT).isNullOrEmpty()
+        } ?: run {
+            finish()
+            return
+        }
 
         if (supportFragmentManager.findFragmentByTag(FRAGMENT_TAG) == null) {
-            HelpDialogFragment.newInstance(intent.extras).show(supportFragmentManager, FRAGMENT_TAG)
+            HelpDialogFragment.newInstance(extras).show(supportFragmentManager, FRAGMENT_TAG)
         }
     }
 }
