@@ -109,6 +109,13 @@ const val KEY_ROW_IDS = "rowIds"
 
 class AccountSealedException : IllegalStateException()
 
+fun Bundle.hasAccountExtras(): Boolean =
+    containsKey(KEY_ACCOUNTID) ||
+        (
+            !getString(KEY_ACCOUNT_GROUPING).isNullOrEmpty() &&
+                !getString(KEY_ACCOUNT_GROUPING_GROUP).isNullOrEmpty()
+            )
+
 open class ContentResolvingAndroidViewModel(application: Application) :
     BaseViewModel(application) {
 

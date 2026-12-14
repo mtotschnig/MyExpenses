@@ -3,6 +3,7 @@ package org.totschnig.myexpenses.viewmodel
 import android.app.Application
 import android.os.Bundle
 import androidx.annotation.VisibleForTesting
+import androidx.core.os.BundleCompat
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
@@ -13,7 +14,6 @@ import arrow.core.Tuple4
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
@@ -24,7 +24,9 @@ import org.totschnig.myexpenses.model.AccountGrouping
 import org.totschnig.myexpenses.model.Grouping
 import org.totschnig.myexpenses.model2.Account
 import org.totschnig.myexpenses.provider.DataBaseAccount.Companion.HOME_AGGREGATE_ID
+import org.totschnig.myexpenses.provider.KEY_GROUPING
 import org.totschnig.myexpenses.provider.filter.Criterion
+import org.totschnig.myexpenses.provider.filter.KEY_FILTER
 import org.totschnig.myexpenses.util.enumValueOrDefault
 import org.totschnig.myexpenses.viewmodel.data.Category
 
@@ -66,12 +68,11 @@ class DistributionViewModel(application: Application, savedStateHandle: SavedSta
             }
         )
 
-    @OptIn(ExperimentalCoroutinesApi::class)
-    fun initWithAccount(
-        extras: Bundle,
-        defaultGrouping: Grouping,
-        whereFilter: Criterion?
-    ) {
+    fun initWithAccount(extras: Bundle) {
+        val defaultGrouping =
+            BundleCompat.getSerializable(extras, KEY_GROUPING, Grouping::class.java)
+                ?: Grouping.NONE
+        val whereFilter = BundleCompat.getParcelable(extras, KEY_FILTER, Criterion::class.java)
         viewModelScope.launch(coroutineContext()) {
             account(extras).collect {
                 _accountInfo.tryEmit(it)
