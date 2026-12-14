@@ -9,14 +9,14 @@ import android.widget.RemoteViews
 import android.widget.RemoteViewsService
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.appcompat.view.ContextThemeWrapper
+import javax.inject.Inject
+import kotlin.math.sign
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.preference.PrefHandler
 import org.totschnig.myexpenses.preference.isOnboardingCompleted
 import org.totschnig.myexpenses.provider.KEY_ROWID
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import org.totschnig.myexpenses.util.ui.UiUtils
-import javax.inject.Inject
-import kotlin.math.sign
 
 abstract class AbstractRemoteViewsFactory(
     private val context: Context,
@@ -85,7 +85,7 @@ abstract class AbstractRemoteViewsFactory(
     companion object {
 
         val rowLayout: Int
-            get() = when(AppCompatDelegate.getDefaultNightMode()) {
+            get() = when (AppCompatDelegate.getDefaultNightMode()) {
                 AppCompatDelegate.MODE_NIGHT_NO -> R.layout.widget_row_light
                 AppCompatDelegate.MODE_NIGHT_YES -> R.layout.widget_row_dark
                 else -> R.layout.widget_row
@@ -97,16 +97,25 @@ fun RemoteViews.setBackgroundColorSave(viewId: Int, color: Int) {
     setInt(viewId, "setBackgroundColor", color)
 }
 
-fun themedContext(context: Context) = ContextThemeWrapper(context, when (AppCompatDelegate.getDefaultNightMode()) {
-    AppCompatDelegate.MODE_NIGHT_NO -> R.style.WidgetLight
-    AppCompatDelegate.MODE_NIGHT_YES -> R.style.WidgetDark
-    else -> R.style.WidgetDayNight
-})
+fun themedContext(context: Context) = ContextThemeWrapper(
+    context,
+    when (AppCompatDelegate.getDefaultNightMode()) {
+        AppCompatDelegate.MODE_NIGHT_NO -> R.style.WidgetLight
+        AppCompatDelegate.MODE_NIGHT_YES -> R.style.WidgetDark
+        else -> R.style.WidgetDayNight
+    }
+)
 
 fun RemoteViews.setAmountColor(context: Context, viewId: Int, amount: Long) {
-    setTextColor(viewId,  UiUtils.getColor(themedContext(context), when (amount.sign) {
-        1 -> R.attr.colorIncome
-        -1 -> R.attr.colorExpense
-        else -> android.R.attr.textColorPrimary
-    }))
+    setTextColor(
+        viewId,
+        UiUtils.getColor(
+            themedContext(context),
+            when (amount.sign) {
+                1 -> R.attr.colorIncome
+                -1 -> R.attr.colorExpense
+                else -> android.R.attr.textColorPrimary
+            }
+        )
+    )
 }

@@ -11,6 +11,7 @@ import android.widget.RemoteViews
 import android.widget.RemoteViewsService
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
+import javax.inject.Inject
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.fragment.AccountWidgetConfigurationFragment
 import org.totschnig.myexpenses.injector
@@ -30,14 +31,13 @@ import org.totschnig.myexpenses.provider.TransactionProvider.ACCOUNTS_FULL_URI
 import org.totschnig.myexpenses.provider.TransactionProvider.QUERY_PARAMETER_MERGE_CURRENCY_AGGREGATES
 import org.totschnig.myexpenses.util.ICurrencyFormatter
 import org.totschnig.myexpenses.util.formatMoney
-import javax.inject.Inject
-
 
 class AccountWidgetService : RemoteViewsService() {
 
-    override fun onGetViewFactory(intent: Intent): RemoteViewsFactory {
-        return AccountRemoteViewsFactory(this.applicationContext, intent)
-    }
+    override fun onGetViewFactory(intent: Intent): RemoteViewsFactory = AccountRemoteViewsFactory(
+        this.applicationContext,
+        intent
+    )
 }
 
 class AccountRemoteViewsFactory(
@@ -88,8 +88,11 @@ class AccountRemoteViewsFactory(
                     context,
                     appWidgetId
                 ) == "current_balance"
-            )
-                KEY_CURRENT_BALANCE else KEY_TOTAL
+            ) {
+                KEY_CURRENT_BALANCE
+            } else {
+                KEY_TOTAL
+            }
 
         fun buttons(context: Context, appWidgetId: Int) =
             AccountWidgetConfigurationFragment.loadButtons(context, appWidgetId)
@@ -120,11 +123,15 @@ class AccountRemoteViewsFactory(
                 } else {
                     //noinspection InlinedApi
                     setOnClickPendingIntent(
-                        buttonId, PendingIntent.getBroadcast(
-                            context, clickInfo.first, clickInfo.second.apply {
+                        buttonId,
+                        PendingIntent.getBroadcast(
+                            context,
+                            clickInfo.first,
+                            clickInfo.second.apply {
                                 block()
                                 data = toUri(Intent.URI_INTENT_SCHEME).toUri()
-                            }, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE
+                            },
+                            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE
                         )
                     )
                 }
@@ -150,8 +157,11 @@ class AccountRemoteViewsFactory(
                 val account = Account.fromCursor(cursor)
                 setBackgroundColorSave(
                     R.id.divider3,
-                    if (account.isAggregate) ContextCompat.getColor(context, R.color.colorAggregate)
-                    else account.color
+                    if (account.isAggregate) {
+                        ContextCompat.getColor(context, R.color.colorAggregate)
+                    } else {
+                        account.color
+                    }
                 )
                 val sum = cursor.getLong(cursor.getColumnIndexOrThrow(sumColumn))
                 val currentBalance = Money(currencyContext[account.currency], sum)
@@ -170,7 +180,8 @@ class AccountRemoteViewsFactory(
                 } else {
                     //noinspection InlinedApi
                     setOnClickPendingIntent(
-                        R.id.object_info, PendingIntent.getBroadcast(
+                        R.id.object_info,
+                        PendingIntent.getBroadcast(
                             context,
                             clickInfo.first,
                             clickInfo.second.apply(block),
@@ -206,7 +217,8 @@ class AccountRemoteViewsFactory(
                     QUERY_PARAMETER_MERGE_CURRENCY_AGGREGATES,
                     accountId.takeIf { it != Long.MAX_VALUE.toString() } ?: "1"
                 ).build()
-                selection = "$KEY_VISIBLE = 1 AND $KEY_PARENTID IS NULL AND $KEY_IS_PORTFOLIO = $PORTFOLIO_NONE"
+                selection =
+                    "$KEY_VISIBLE = 1 AND $KEY_PARENTID IS NULL AND $KEY_IS_PORTFOLIO = $PORTFOLIO_NONE"
                 selectionArgs = null
             }
             return context.contentResolver.query(uri, null, selection, selectionArgs, null)

@@ -31,17 +31,21 @@ class TemplateWidget : AbstractListWidget(
         val templateId = intent.getLongExtra(KEY_ROWID, 0)
         when (intent.getStringExtra(KEY_CLICK_ACTION)) {
             null -> {
-                context.startActivity(Intent(context, ManageTemplates::class.java).apply {
-                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
-                    putExtra(EXTRA_START_FROM_WIDGET, true)
-                })
+                context.startActivity(
+                    Intent(context, ManageTemplates::class.java).apply {
+                        flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                        putExtra(EXTRA_START_FROM_WIDGET, true)
+                    }
+                )
             }
 
             CLICK_ACTION_SAVE -> {
                 if ((context.myApplication).shouldLock(null)) {
                     Toast.makeText(
                         context,
-                        context.getString(R.string.warning_instantiate_template_from_widget_password_protected),
+                        context.getString(
+                            R.string.warning_instantiate_template_from_widget_password_protected
+                        ),
                         Toast.LENGTH_LONG
                     ).show()
                 } else {
@@ -68,15 +72,15 @@ class TemplateWidget : AbstractListWidget(
                     putExtra(KEY_TEMPLATEID, templateId)
                     putExtra(EXTRA_START_FROM_WIDGET, true)
                     putExtra(EXTRA_START_FROM_WIDGET_DATA_ENTRY, true)
-                })
+                }
+            )
         }
     }
 
     companion object {
         val OBSERVED_URIS = arrayOf(
             TransactionProvider.TEMPLATES_URI,
-            TransactionProvider.ACCOUNTS_URI //if color changes
+            TransactionProvider.ACCOUNTS_URI // if color changes
         )
-
     }
 }

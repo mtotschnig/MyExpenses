@@ -574,9 +574,6 @@
     <ID>MatchingDeclarationName:TradeScreen.kt:CostLegUiState : Parcelable</ID>
     <ID>MatchingDeclarationName:TransactionScreen.kt:FabStyle</ID>
     <ID>MatchingDeclarationName:prefHandler.kt:MyAbstractClass : PrefHandler</ID>
-    <ID>MaxLineLength:AbstractSyncBackendProvider.kt:AbstractSyncBackendProvider$?:</ID>
-    <ID>MaxLineLength:AbstractSyncBackendProvider.kt:AbstractSyncBackendProvider$protected</ID>
-    <ID>MaxLineLength:AbstractSyncBackendProvider.kt:AbstractSyncBackendProvider$val attachment = childrenForCollection(attachmentDir).find { nameForResource(it)?.startsWith(uuid) == true } ?: throw FileNotFoundException()</ID>
     <ID>MaxLineLength:AbstractSyncBackendViewModel.kt:AbstractSyncBackendViewModel$abstract fun accountMetadata: LiveData&lt;Result&lt;List&lt;Result&lt;AccountMetaData&gt;&gt;&gt;&gt;?</ID>
     <ID>MaxLineLength:AccountMetaData.kt:AccountMetaData.Companion$exchangeRate = if (homeCurrency != null &amp;&amp; homeCurrency != accountCurrency) account.exchangeRate else null</ID>
     <ID>MaxLineLength:AccountMetaData.kt:AccountMetaData.Companion$exchangeRateOtherCurrency = if (homeCurrency != null &amp;&amp; homeCurrency != accountCurrency) homeCurrency else null</ID>
@@ -916,9 +913,7 @@
     <ID>NestedBlockDepth:TransactionDelegate.kt:TransactionDelegate$open fun syncStateAndValidate: TransactionEditData?</ID>
     <ID>NestedBlockDepth:TransactionDelegate.kt:TransactionDelegate$override fun onItemSelected</ID>
     <ID>NewLineAtEndOfFile:AbstractExporter.kt:org.totschnig.myexpenses.export.AbstractExporter.kt</ID>
-    <ID>NewLineAtEndOfFile:AbstractListWidget.kt:org.totschnig.myexpenses.widget.AbstractListWidget.kt</ID>
     <ID>NewLineAtEndOfFile:AbstractSetupViewModel.kt:org.totschnig.myexpenses.viewmodel.AbstractSetupViewModel.kt</ID>
-    <ID>NewLineAtEndOfFile:AbstractSyncBackendProvider.kt:org.totschnig.myexpenses.sync.AbstractSyncBackendProvider.kt</ID>
     <ID>NewLineAtEndOfFile:AbstractSyncBackendViewModel.kt:org.totschnig.myexpenses.viewmodel.AbstractSyncBackendViewModel.kt</ID>
     <ID>NewLineAtEndOfFile:Account.ext.kt:org.totschnig.myexpenses.compose.main.Account.ext.kt</ID>
     <ID>NewLineAtEndOfFile:Account.kt:org.totschnig.myexpenses.model2.Account.kt</ID>
@@ -938,7 +933,6 @@
     <ID>NewLineAtEndOfFile:AccountType.kt:org.totschnig.myexpenses.model.AccountType.kt</ID>
     <ID>NewLineAtEndOfFile:AccountWidgetConfigurationFragment.kt:org.totschnig.myexpenses.fragment.AccountWidgetConfigurationFragment.kt</ID>
     <ID>NewLineAtEndOfFile:AccountWidgetConfigure.kt:org.totschnig.myexpenses.activity.AccountWidgetConfigure.kt</ID>
-    <ID>NewLineAtEndOfFile:AccountWidgetService.kt:org.totschnig.myexpenses.widget.AccountWidgetService.kt</ID>
     <ID>NewLineAtEndOfFile:AccountsMinimalTest.kt:org.totschnig.myexpenses.provider.AccountsMinimalTest.kt</ID>
     <ID>NewLineAtEndOfFile:AcraCrashHandler.kt:org.totschnig.myexpenses.util.crashreporting.AcraCrashHandler.kt</ID>
     <ID>NewLineAtEndOfFile:AdditionalHelpTest.kt:org.totschnig.myexpenses.util.AdditionalHelpTest.kt</ID>
@@ -968,7 +962,6 @@
     <ID>NewLineAtEndOfFile:BaseTestWithRepository.kt:org.totschnig.myexpenses.BaseTestWithRepository.kt</ID>
     <ID>NewLineAtEndOfFile:BaseViewModel.kt:org.totschnig.myexpenses.viewmodel.BaseViewModel.kt</ID>
     <ID>NewLineAtEndOfFile:BaseViewModelTest.kt:org.totschnig.myexpenses.viewmodel.BaseViewModelTest.kt</ID>
-    <ID>NewLineAtEndOfFile:BaseWidget.kt:org.totschnig.myexpenses.widget.BaseWidget.kt</ID>
     <ID>NewLineAtEndOfFile:BaseWidgetConfigure.kt:org.totschnig.myexpenses.activity.BaseWidgetConfigure.kt</ID>
     <ID>NewLineAtEndOfFile:BatchPriceDownloadDialogFragment.kt:org.totschnig.myexpenses.dialog.BatchPriceDownloadDialogFragment.kt</ID>
     <ID>NewLineAtEndOfFile:BillingManager.kt:org.totschnig.myexpenses.util.licence.BillingManager.kt</ID>
@@ -1306,8 +1299,6 @@
     <ID>NewLineAtEndOfFile:Template.kt:org.totschnig.myexpenses.viewmodel.data.Template.kt</ID>
     <ID>NewLineAtEndOfFile:TemplateSaver.kt:org.totschnig.myexpenses.activity.TemplateSaver.kt</ID>
     <ID>NewLineAtEndOfFile:TemplateShortcutSelect.kt:org.totschnig.myexpenses.activity.TemplateShortcutSelect.kt</ID>
-    <ID>NewLineAtEndOfFile:TemplateWidget.kt:org.totschnig.myexpenses.widget.TemplateWidget.kt</ID>
-    <ID>NewLineAtEndOfFile:TemplateWidgetService.kt:org.totschnig.myexpenses.widget.TemplateWidgetService.kt</ID>
     <ID>NewLineAtEndOfFile:TestMyApplication.kt:org.totschnig.myexpenses.TestMyApplication.kt</ID>
     <ID>NewLineAtEndOfFile:TextCriterion.kt:org.totschnig.myexpenses.provider.filter.TextCriterion.kt</ID>
     <ID>NewLineAtEndOfFile:TextUtilsTest.kt:org.totschnig.myexpenses.util.TextUtilsTest.kt</ID>
@@ -1402,7 +1393,6 @@
     <ID>SerialVersionUIDInSerializableClass:GroupingNavigator.kt:GroupingInfo : ParcelableSerializable</ID>
     <ID>StringShouldBeRawString:ExportTest.kt:ExportTest$"\"\",\"$date\",\"\",\"0,40\",\"0\",\"Main &gt; Sub\",\"Note for myself with \"\"quote\"\"\",\"\",\"\",\"\",\"\",\"\""</ID>
     <ID>StringShouldBeRawString:ExportTest.kt:ExportTest$"\"\";\"$date\";\"\";\"0.40\";\"0\";\"Main &gt; Sub\";\"Note for myself with \"\"quote\"\"\";\"\";\"\";\"\";\"\";\"\""</ID>
-    <ID>SwallowedException:AbstractSyncBackendProvider.kt:AbstractSyncBackendProvider$e: FileNotFoundException</ID>
     <ID>SwallowedException:CalendarListPreferenceDialogFragmentCompat.kt:CalendarListPreferenceDialogFragmentCompat$e: SecurityException</ID>
     <ID>SwallowedException:ConfigurationModule.kt:ConfigurationModule$e: Exception</ID>
     <ID>ThrowingExceptionsWithoutMessageOrCause:AmountCriterion.kt:AmountCriterion$IllegalArgumentException()</ID>

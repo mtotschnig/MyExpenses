@@ -10,6 +10,17 @@ import android.provider.Settings
 import android.text.TextUtils
 import android.util.Base64
 import androidx.annotation.CallSuper
+import androidx.core.content.edit
+import java.io.BufferedReader
+import java.io.ByteArrayInputStream
+import java.io.FileNotFoundException
+import java.io.IOException
+import java.io.InputStream
+import java.io.InputStreamReader
+import java.io.OutputStream
+import java.security.GeneralSecurityException
+import java.util.Locale
+import javax.crypto.SecretKey
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.decodeFromStream
@@ -45,17 +56,6 @@ import org.totschnig.myexpenses.util.io.FileCopyUtils
 import org.totschnig.myexpenses.util.io.MIME_TYPE_OCTET_STREAM
 import org.totschnig.myexpenses.util.io.getFileExtension
 import org.totschnig.myexpenses.util.io.getNameWithoutExtension
-import java.io.BufferedReader
-import java.io.ByteArrayInputStream
-import java.io.FileNotFoundException
-import java.io.IOException
-import java.io.InputStream
-import java.io.InputStreamReader
-import java.io.OutputStream
-import java.security.GeneralSecurityException
-import javax.crypto.SecretKey
-import java.util.Locale
-import androidx.core.content.edit
 
 abstract class AbstractSyncBackendProvider<Res>(protected val context: Context) :
     SyncBackendProvider, ResourceStorage<Res> {
@@ -93,7 +93,6 @@ abstract class AbstractSyncBackendProvider<Res>(protected val context: Context) 
     @Throws(GeneralSecurityException::class, IOException::class)
     override fun initEncryption() {
         encryptionToken = encrypt(EncryptionHelper.generateRandom(10))
-
     }
 
     @Throws(Exception::class)
@@ -101,7 +100,7 @@ abstract class AbstractSyncBackendProvider<Res>(protected val context: Context) 
         accountManager: AccountManager,
         account: android.accounts.Account,
         encryptionPassword: String?,
-        create: Boolean,
+        create: Boolean
     ) {
         this.encryptionPassword = encryptionPassword
         this.syncSalt = null
@@ -174,31 +173,32 @@ abstract class AbstractSyncBackendProvider<Res>(protected val context: Context) 
     protected abstract val isEmpty: Boolean
 
     @Throws(GeneralSecurityException::class)
-    private fun decrypt(input: String): String {
-        return String(
-            EncryptionHelper.decrypt(
-                Base64.decode(input, Base64.DEFAULT),
-                encryptionPassword,
-                cachedSecretKey,
-                syncSalt
-            )
+    private fun decrypt(input: String): String = String(
+        EncryptionHelper.decrypt(
+            Base64.decode(input, Base64.DEFAULT),
+            encryptionPassword,
+            cachedSecretKey,
+            syncSalt
         )
-    }
+    )
 
     @get:Throws(IOException::class)
     protected var encryptionToken: String?
         get() = readFileContents(false, ENCRYPTION_TOKEN_FILE_NAME)
         set(value) {
             saveFileContents(
-                false, null,
+                false,
+                null,
                 ENCRYPTION_TOKEN_FILE_NAME,
-                value!!, MIME_TYPE_OCTET_STREAM, false
+                value!!,
+                MIME_TYPE_OCTET_STREAM,
+                false
             )
         }
 
-    open fun deleteLockTokenFile() {
-        throw IllegalStateException("Should be handled by implementation")
-    }
+    open fun deleteLockTokenFile(): Unit = throw IllegalStateException(
+        "Should be handled by implementation"
+    )
 
     open fun getLockToken() = readFileContents(true, LOCK_FILE)
     open fun setLockToken(lockToken: String) {
@@ -226,40 +226,48 @@ abstract class AbstractSyncBackendProvider<Res>(protected val context: Context) 
     }
 
     @Throws(IOException::class)
-    protected fun maybeEncrypt(outputStream: OutputStream): OutputStream {
-        return try {
-            if (isEncrypted) {
-                val (key, salt) = requireKeyAndSalt()
-                EncryptionHelper.encrypt(outputStream, key, salt)
-            } else outputStream
-        } catch (e: GeneralSecurityException) {
-            throw IOException(e)
+    protected fun maybeEncrypt(outputStream: OutputStream): OutputStream = try {
+        if (isEncrypted) {
+            val (key, salt) = requireKeyAndSalt()
+            EncryptionHelper.encrypt(outputStream, key, salt)
+        } else {
+            outputStream
         }
+    } catch (e: GeneralSecurityException) {
+        throw IOException(e)
     }
 
     @Throws(IOException::class)
     protected fun maybeEncrypt(
         inputStream: InputStream,
-        maybeEncrypt: Boolean = true,
+        maybeEncrypt: Boolean = true
     ): InputStream =
-        if (maybeEncrypt && isEncrypted) try {
-            val (key, salt) = requireKeyAndSalt()
-            EncryptionHelper.encrypt(inputStream, key, salt)
-        } catch (e: GeneralSecurityException) {
-            throw IOException(e)
-        } else inputStream
+        if (maybeEncrypt && isEncrypted) {
+            try {
+                val (key, salt) = requireKeyAndSalt()
+                EncryptionHelper.encrypt(inputStream, key, salt)
+            } catch (e: GeneralSecurityException) {
+                throw IOException(e)
+            }
+        } else {
+            inputStream
+        }
 
     @Throws(IOException::class)
     protected fun maybeDecrypt(
         inputStream: InputStream,
-        maybeDecrypt: Boolean = true,
+        maybeDecrypt: Boolean = true
     ): InputStream = try {
-        if (maybeDecrypt && isEncrypted) EncryptionHelper.decrypt(
-            inputStream,
-            encryptionPassword,
-            cachedSecretKey,
-            syncSalt
-        ) else inputStream
+        if (maybeDecrypt && isEncrypted) {
+            EncryptionHelper.decrypt(
+                inputStream,
+                encryptionPassword,
+                cachedSecretKey,
+                syncSalt
+            )
+        } else {
+            inputStream
+        }
     } catch (e: GeneralSecurityException) {
         throw IOException(e)
     }
@@ -271,10 +279,10 @@ abstract class AbstractSyncBackendProvider<Res>(protected val context: Context) 
     @Throws(IOException::class)
     protected fun getChangeSetFromInputStream(
         sequenceNumber: SequenceNumber,
-        inputStream: InputStream,
+        inputStream: InputStream
     ): ChangeSet {
         log().i("getChangeSetFromInputStream for $sequenceNumber")
-        val changes  = getChanges(maybeDecrypt(inputStream)).toMutableList()
+        val changes = getChanges(maybeDecrypt(inputStream)).toMutableList()
         if (changes.isEmpty()) {
             return ChangeSet.empty(sequenceNumber)
         }
@@ -288,11 +296,17 @@ abstract class AbstractSyncBackendProvider<Res>(protected val context: Context) 
             } else {
                 transactionChange.pictureUri?.let {
                     if (transactionChange.attachments?.isNotEmpty() == true) {
-                        CrashHandler.report(IllegalStateException("found attachments and legacy pictureUri together"))
+                        CrashHandler.report(
+                            IllegalStateException(
+                                "found attachments and legacy pictureUri together"
+                            )
+                        )
                     } else {
-                        iterator.set(transactionChange.copy(
-                            attachments =  setOf(mapLegacyPictureDuringRead(it))
-                        ))
+                        iterator.set(
+                            transactionChange.copy(
+                                attachments = setOf(mapLegacyPictureDuringRead(it))
+                            )
+                        )
                     }
                 }
             }
@@ -310,7 +324,11 @@ abstract class AbstractSyncBackendProvider<Res>(protected val context: Context) 
         storeAttachmentToDatabase(uri, it, getInputStreamForLegacyPicture(uri))
     }
 
-    private fun storeAttachmentToDatabase(fileName: String, uuid:String, inputStream: InputStream) {
+    private fun storeAttachmentToDatabase(
+        fileName: String,
+        uuid: String,
+        inputStream: InputStream
+    ) {
         val homeUri = PictureDirHelper.getOutputMediaUri(
             false,
             context.myApplication,
@@ -347,13 +365,12 @@ abstract class AbstractSyncBackendProvider<Res>(protected val context: Context) 
         (attachments - existing.toSet()).forEach { uuid ->
             try {
                 getAttachment(uuid)
-            } catch (e: FileNotFoundException) {
+            } catch (_: FileNotFoundException) {
                 null
-            }?.let {
-                (fileName, inputStream) -> storeAttachmentToDatabase(fileName, uuid, inputStream)
+            }?.let { (fileName, inputStream) ->
+                storeAttachmentToDatabase(fileName, uuid, inputStream)
             }
         }
-
     }
 
     @Throws(IOException::class)
@@ -363,37 +380,48 @@ abstract class AbstractSyncBackendProvider<Res>(protected val context: Context) 
     @Throws(IOException::class)
     fun getAttachment(uuid: String): Pair<String, InputStream> {
         val attachmentDir = requireCollection(ATTACHMENT_FOLDER_NAME)
-        val attachment = childrenForCollection(attachmentDir).find { nameForResource(it)?.startsWith(uuid) == true } ?: throw FileNotFoundException()
-        return nameForResource(attachment)!!.substringAfter("${uuid}_") to getInputStream(attachment)
+        val attachment =
+            childrenForCollection(attachmentDir).find {
+                nameForResource(it)?.startsWith(uuid) ==
+                    true
+            }
+                ?: throw FileNotFoundException()
+        return nameForResource(attachment)!!.substringAfter("${uuid}_") to
+            getInputStream(attachment)
     }
 
     private fun storeAttachmentToBackendIfNeeded(uuid: String, uri: Uri, fileName: String) {
         val attachmentDir = requireCollection(ATTACHMENT_FOLDER_NAME)
-        if (childrenForCollection(attachmentDir).none { nameForResource(it)?.startsWith(uuid) == true }) {
+        if (childrenForCollection(attachmentDir).none {
+                nameForResource(it)?.startsWith(uuid) ==
+                    true
+            }
+        ) {
             saveUriToCollection("${uuid}_$fileName", uri, attachmentDir)
         }
     }
 
-    protected fun getAccountMetaDataFromInputStream(inputStream: InputStream): Result<AccountMetaData> =
+    protected fun getAccountMetaDataFromInputStream(inputStream: InputStream) =
         runCatching {
             maybeDecrypt(inputStream).bufferedReader().use {
                 Json.decodeFromString<AccountMetaData>(it.readText())
             }
-
         }.onFailure {
             log().e(it)
         }
 
-    protected fun merge(changeSetList: List<ChangeSet>): ChangeSet? {
-        return changeSetList.reduceOrNull { changeSet1: ChangeSet?, changeSet2: ChangeSet? ->
-            ChangeSet.merge(changeSet1, changeSet2)
-        }
+    protected fun merge(changeSetList: List<ChangeSet>): ChangeSet? = changeSetList.reduceOrNull {
+            changeSet1: ChangeSet?,
+            changeSet2: ChangeSet?
+        ->
+        ChangeSet.merge(changeSet1, changeSet2)
     }
 
-    private fun getChangeSetFromResource(shardNumber: Int, resource: Res): ChangeSet = getChangeSetFromInputStream(
-        SequenceNumber(shardNumber, getSequenceFromFileName(nameForResource(resource))),
-        getInputStream(resource)
-    )
+    private fun getChangeSetFromResource(shardNumber: Int, resource: Res): ChangeSet =
+        getChangeSetFromInputStream(
+            SequenceNumber(shardNumber, getSequenceFromFileName(nameForResource(resource))),
+            getInputStream(resource)
+        )
 
     final override fun getChangeSetSince(sequenceNumber: SequenceNumber): ChangeSet? =
         merge(
@@ -416,7 +444,11 @@ abstract class AbstractSyncBackendProvider<Res>(protected val context: Context) 
                 cursor.asSequence.forEach {
                     val uuid = it.getString(0)
                     val attachmentUri = Uri.parse(it.getString(1))
-                    storeAttachmentToBackendIfNeeded(uuid, attachmentUri, attachmentUri.fileName(context))
+                    storeAttachmentToBackendIfNeeded(
+                        uuid,
+                        attachmentUri,
+                        attachmentUri.fileName(context)
+                    )
                 }
             }
         }
@@ -426,15 +458,17 @@ abstract class AbstractSyncBackendProvider<Res>(protected val context: Context) 
     override fun writeChangeSet(
         lastSequenceNumber: SequenceNumber,
         changeSet: List<TransactionChange>,
-        context: Context,
+        context: Context
     ): SequenceNumber {
         val nextSequence = getLastSequence(lastSequenceNumber).next()
         val finalChangeSet = if (appInstance != null) {
             changeSet.map { it.copy(appInstance = appInstance) }
-        } else changeSet
+        } else {
+            changeSet
+        }
 
         val fileName = "_${nextSequence.number}.$extensionForData"
-        val fileContents =  Json.encodeToString(finalChangeSet)
+        val fileContents = Json.encodeToString(finalChangeSet)
         ensureAttachmentsOnWrite(finalChangeSet)
         log().i("Writing to %s", fileName)
         log().i(fileContents)
@@ -449,27 +483,31 @@ abstract class AbstractSyncBackendProvider<Res>(protected val context: Context) 
         return nextSequence
     }
 
-
     /**
      * should encrypt if backend is configured with encryption
      */
     @Throws(IOException::class)
-    protected abstract fun saveUriToCollection(fileName: String, uri: Uri, collection: Res, maybeEncrypt: Boolean = true)
+    protected abstract fun saveUriToCollection(
+        fileName: String,
+        uri: Uri,
+        collection: Res,
+        maybeEncrypt: Boolean = true
+    )
 
-    protected fun buildMetadata(account: Account): String {
-        return Json.encodeToString(
-            AccountMetaData.from(
-                account,
-                context.injector.currencyContext().homeCurrencyString
-            )
+    protected fun buildMetadata(account: Account): String = Json.encodeToString(
+        AccountMetaData.from(
+            account,
+            context.injector.currencyContext().homeCurrencyString
         )
-    }
+    )
 
-    protected fun getLastFileNamePart(fileName: String): String {
-        return if (fileName.contains("/")) StringUtils.substringAfterLast(
+    protected fun getLastFileNamePart(fileName: String): String = if (fileName.contains("/")) {
+        StringUtils.substringAfterLast(
             fileName,
             "/"
-        ) else fileName
+        )
+    } else {
+        fileName
     }
 
     @Throws(IOException::class)
@@ -479,22 +517,25 @@ abstract class AbstractSyncBackendProvider<Res>(protected val context: Context) 
         fileName: String,
         fileContents: String,
         mimeType: String,
-        maybeEncrypt: Boolean,
+        maybeEncrypt: Boolean
     )
 
     protected abstract fun readFileContents(
         fromAccountDir: Boolean,
         fileName: String,
-        maybeDecrypt: Boolean = false,
+        maybeDecrypt: Boolean = false
     ): String?
 
     protected fun createWarningFile() {
         try {
             saveFileContents(
-                true, null,
+                true,
+                null,
                 "IMPORTANT_INFORMATION.txt",
                 Utils.getTextWithAppName(context, R.string.warning_synchronization_folder_usage)
-                    .toString(), "text/plain", false
+                    .toString(),
+                "text/plain",
+                false
             )
         } catch (e: IOException) {
             log().w(e)
@@ -516,8 +557,8 @@ abstract class AbstractSyncBackendProvider<Res>(protected val context: Context) 
         } ?: emptyList()
 
     final override fun getInputStreamForBackup(backupFile: String) = getInputStream(
-    childrenForCollection(requireCollection(BACKUP_FOLDER_NAME))
-        .find { nameForResource(it) == backupFile } ?: throw FileNotFoundException()
+        childrenForCollection(requireCollection(BACKUP_FOLDER_NAME))
+            .find { nameForResource(it) == backupFile } ?: throw FileNotFoundException()
     )
 
     override fun writeCategories(categories: List<CategoryExport>): String {
@@ -551,7 +592,9 @@ abstract class AbstractSyncBackendProvider<Res>(protected val context: Context) 
             readFileContents(false, categoriesFilename, true)?.let {
                 Json.decodeFromString<List<CategoryExport>>(it)
             }
-                ?: throw FileNotFoundException(context.getString(R.string.not_exist_file_desc) + ": " + categoriesFilename)
+                ?: throw FileNotFoundException(
+                    context.getString(R.string.not_exist_file_desc) + ": " + categoriesFilename
+                )
         }
 
     @OptIn(ExperimentalSerializationApi::class)
@@ -570,7 +613,8 @@ abstract class AbstractSyncBackendProvider<Res>(protected val context: Context) 
     final override fun getBudget(uuid: String): BudgetExport {
         val inputStream = getInputStream(
             childrenForCollection(requireCollection(BUDGETS_FOLDER_NAME))
-                .find { nameForResource(it) == "$uuid.$extensionForData" } ?: throw FileNotFoundException()
+                .find { nameForResource(it) == "$uuid.$extensionForData" }
+                ?: throw FileNotFoundException()
         )
 
         return BufferedReader(InputStreamReader(maybeDecrypt(inputStream))).use { bufferedReader ->
@@ -625,7 +669,7 @@ abstract class AbstractSyncBackendProvider<Res>(protected val context: Context) 
     private fun saveLockTokenToPreferences(
         lockToken: String?,
         timestamp: Long,
-        ownedByUs: Boolean,
+        ownedByUs: Boolean
     ) {
         sharedPreferences.edit(commit = true) {
             putString(accountPrefKey(KEY_LOCK_TOKEN), lockToken)
@@ -634,9 +678,12 @@ abstract class AbstractSyncBackendProvider<Res>(protected val context: Context) 
         }
     }
 
-    private fun accountPrefKey(key: String): String {
-        return String.format(Locale.ROOT, "%s-%s", accountUuid, key)
-    }
+    private fun accountPrefKey(key: String): String = String.format(
+        Locale.ROOT,
+        "%s-%s",
+        accountUuid,
+        key
+    )
 
     protected fun verifyRemoteAccountFolderName(folderName: String?) =
         folderName != null && folderName !in specialFolders
@@ -646,9 +693,11 @@ abstract class AbstractSyncBackendProvider<Res>(protected val context: Context) 
         const val KEY_LOCK_TOKEN = "lockToken"
         const val BACKUP_FOLDER_NAME = "BACKUPS"
         const val ATTACHMENT_FOLDER_NAME = "ATTACHMENTS"
-        const val BUDGETS_FOLDER_NAME ="BUDGETS_V2"
-        //BUDGETS was used for first broken version of Budget sync
-        val specialFolders = listOf(BACKUP_FOLDER_NAME, ATTACHMENT_FOLDER_NAME, "BUDGETS", BUDGETS_FOLDER_NAME)
+        const val BUDGETS_FOLDER_NAME = "BUDGETS_V2"
+
+        // BUDGETS was used for first broken version of Budget sync
+        val specialFolders =
+            listOf(BACKUP_FOLDER_NAME, ATTACHMENT_FOLDER_NAME, "BUDGETS", BUDGETS_FOLDER_NAME)
         const val MIME_TYPE_JSON = "application/json"
         private const val ACCOUNT_METADATA_FILENAME = "metadata"
         private const val CATEGORIES_FILENAME = "categories"

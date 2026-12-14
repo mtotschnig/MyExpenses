@@ -9,6 +9,7 @@ import android.content.res.Configuration
 import android.os.Bundle
 import android.widget.RemoteViews
 import androidx.appcompat.app.AppCompatDelegate
+import javax.inject.Inject
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.activity.PreferenceActivity
 import org.totschnig.myexpenses.db2.Repository
@@ -21,7 +22,6 @@ import org.totschnig.myexpenses.util.ICurrencyFormatter
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import org.totschnig.myexpenses.util.doAsync
 import org.totschnig.myexpenses.util.safeMessage
-import javax.inject.Inject
 
 class NoDataException(message: String) : Exception(message)
 
@@ -46,7 +46,7 @@ abstract class BaseWidget(private val protectionKey: PrefKey) : AppWidgetProvide
     lateinit var repository: Repository
 
     fun isProtected() = prefHandler.isProtected &&
-            !prefHandler.getBoolean(protectionKey, false)
+        !prefHandler.getBoolean(protectionKey, false)
 
     abstract fun handleWidgetClick(context: Context, intent: Intent)
 
@@ -55,7 +55,10 @@ abstract class BaseWidget(private val protectionKey: PrefKey) : AppWidgetProvide
     override fun onReceive(context: Context, intent: Intent) {
         when (intent.action) {
             WIDGET_CLICK -> handleWidgetClick(context, intent)
-            WIDGET_CONTEXT_CHANGED -> intent.extras?.getIntArray(AppWidgetManager.EXTRA_APPWIDGET_IDS)
+
+            WIDGET_CONTEXT_CHANGED -> intent.extras?.getIntArray(
+                AppWidgetManager.EXTRA_APPWIDGET_IDS
+            )
                 ?.let { onUpdate(context, AppWidgetManager.getInstance(context), it) }
 
             else -> super.onReceive(context, intent)
@@ -96,7 +99,6 @@ abstract class BaseWidget(private val protectionKey: PrefKey) : AppWidgetProvide
         appWidgetManager: AppWidgetManager,
         appWidgetId: Int
     ) {
-
         when {
             !prefHandler.isOnboardingCompleted -> appWidgetManager.updateAppWidget(
                 appWidgetId,
@@ -114,9 +116,11 @@ abstract class BaseWidget(private val protectionKey: PrefKey) : AppWidgetProvide
                         )
                     )
                     setTextViewText(
-                        R.id.text, context.getString(R.string.onboarding_get_started)
+                        R.id.text,
+                        context.getString(R.string.onboarding_get_started)
                     )
-                })
+                }
+            )
 
             isProtected() -> appWidgetManager.updateAppWidget(
                 appWidgetId,
@@ -127,7 +131,8 @@ abstract class BaseWidget(private val protectionKey: PrefKey) : AppWidgetProvide
                             context,
                             appWidgetId,
                             PreferenceActivity.getIntent(
-                                context, prefHandler.getKey(PrefKey.CATEGORY_SECURITY)
+                                context,
+                                prefHandler.getKey(PrefKey.CATEGORY_SECURITY)
                             ),
                             PendingIntent.FLAG_IMMUTABLE
                         )
@@ -135,9 +140,10 @@ abstract class BaseWidget(private val protectionKey: PrefKey) : AppWidgetProvide
                     setTextViewText(
                         R.id.text,
                         context.getString(R.string.warning_password_protected) + " " +
-                                context.getString(R.string.warning_widget_disabled)
+                            context.getString(R.string.warning_widget_disabled)
                     )
-                })
+                }
+            )
 
             else -> updateWidgetDo(context, appWidgetManager, appWidgetId)
         }
@@ -151,7 +157,8 @@ abstract class BaseWidget(private val protectionKey: PrefKey) : AppWidgetProvide
         when (context.resources.configuration.orientation) {
             Configuration.ORIENTATION_LANDSCAPE -> AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH
             else -> AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH
-        }, Int.MAX_VALUE
+        },
+        Int.MAX_VALUE
     )
 
     fun availableHeight(
@@ -162,7 +169,8 @@ abstract class BaseWidget(private val protectionKey: PrefKey) : AppWidgetProvide
         when (context.resources.configuration.orientation) {
             Configuration.ORIENTATION_LANDSCAPE -> AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT
             else -> AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT
-        }, Int.MAX_VALUE
+        },
+        Int.MAX_VALUE
     )
 
     val listLayout: Int

@@ -12,6 +12,7 @@ import android.text.style.UnderlineSpan
 import android.view.View
 import android.widget.RemoteViews
 import android.widget.RemoteViewsService
+import java.util.Locale
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.injector
 import org.totschnig.myexpenses.model.Money
@@ -37,13 +38,13 @@ import org.totschnig.myexpenses.provider.getStringOrNull
 import org.totschnig.myexpenses.provider.requireLong
 import org.totschnig.myexpenses.util.formatMoney
 import org.totschnig.myexpenses.viewmodel.data.RIGHT_ARROW
-import java.util.Locale
 
 class TemplateWidgetService : RemoteViewsService() {
 
-    override fun onGetViewFactory(intent: Intent): RemoteViewsFactory {
-        return TemplateRemoteViewsFactory(this.applicationContext, intent)
-    }
+    override fun onGetViewFactory(intent: Intent): RemoteViewsFactory = TemplateRemoteViewsFactory(
+        this.applicationContext,
+        intent
+    )
 }
 
 class TemplateRemoteViewsFactory(
@@ -55,15 +56,19 @@ class TemplateRemoteViewsFactory(
         context.injector.inject(this)
     }
 
-    override fun buildCursor(): Cursor? {
-        return context.contentResolver.query(
-            TransactionProvider.TEMPLATES_URI, null, String.format(
-                Locale.ROOT, "%s is null AND %s is null AND %s = 0",
-                KEY_PLANID, KEY_PARENTID, KEY_SEALED
-            ),
-            null, preferredOrderByForTemplates(prefHandler, Sort.TITLE, prefHandler.collate)
-        )
-    }
+    override fun buildCursor(): Cursor? = context.contentResolver.query(
+        TransactionProvider.TEMPLATES_URI,
+        null,
+        String.format(
+            Locale.ROOT,
+            "%s is null AND %s is null AND %s = 0",
+            KEY_PLANID,
+            KEY_PARENTID,
+            KEY_SEALED
+        ),
+        null,
+        preferredOrderByForTemplates(prefHandler, Sort.TITLE, prefHandler.collate)
+    )
 
     override fun RemoteViews.populate(cursor: Cursor) {
         setBackgroundColorSave(
@@ -87,9 +92,14 @@ class TemplateRemoteViewsFactory(
             if (isTransfer) {
                 val accountLabel = cursor.getStringOrNull(KEY_ACCOUNT_LABEL)
                 val transferAccountLabel = cursor.getStringOrNull(KEY_TRANSFER_ACCOUNT_LABEL)
-                if (amount.amountMinor < 0) "$accountLabel $RIGHT_ARROW $transferAccountLabel"
-                else "$transferAccountLabel $RIGHT_ARROW $accountLabel"
-            } else cursor.getString(KEY_PATH)
+                if (amount.amountMinor < 0) {
+                    "$accountLabel $RIGHT_ARROW $transferAccountLabel"
+                } else {
+                    "$transferAccountLabel $RIGHT_ARROW $accountLabel"
+                }
+            } else {
+                cursor.getString(KEY_PATH)
+            }
         )
         if (!TextUtils.isEmpty(comment)) {
             if (description.isNotEmpty()) {
@@ -98,7 +108,9 @@ class TemplateRemoteViewsFactory(
             description.append(comment)
             val before = description.length
             description.setSpan(
-                StyleSpan(Typeface.ITALIC), before, description.length,
+                StyleSpan(Typeface.ITALIC),
+                before,
+                description.length,
                 Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
             )
         }
@@ -109,7 +121,9 @@ class TemplateRemoteViewsFactory(
             description.append(payee)
             val before = description.length
             description.setSpan(
-                UnderlineSpan(), before, description.length,
+                UnderlineSpan(),
+                before,
+                description.length,
                 Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
             )
         }
@@ -149,10 +163,13 @@ class TemplateRemoteViewsFactory(
             setViewVisibility(buttonId, View.VISIBLE)
             setImageViewResource(buttonId, drawableResId)
             setContentDescription(buttonId, context.getString(contentDescriptionResId))
-            setOnClickFillInIntent(buttonId, Intent().apply {
-                putExtra(KEY_ROWID, templateId)
-                putExtra(KEY_CLICK_ACTION, action)
-            })
+            setOnClickFillInIntent(
+                buttonId,
+                Intent().apply {
+                    putExtra(KEY_ROWID, templateId)
+                    putExtra(KEY_CLICK_ACTION, action)
+                }
+            )
         }
     }
 }

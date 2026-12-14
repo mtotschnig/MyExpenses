@@ -30,7 +30,11 @@ class WidgetObserver(
             register(context, BudgetWidget::class.java, BudgetWidget.OBSERVED_URIS)
         }
 
-        private fun register(context: Context, mProvider: Class<out BaseWidget>, observedUris: Array<Uri>) {
+        private fun register(
+            context: Context,
+            mProvider: Class<out BaseWidget>,
+            observedUris: Array<Uri>
+        ) {
             WidgetObserver(context, mProvider).apply {
                 for (uri in observedUris) {
                     context.contentResolver.registerContentObserver(uri, true, this)
