@@ -166,6 +166,7 @@ class OnboardingViewModel(
     }
 
     fun setSqlEncrypt(enabled: Boolean) {
+        if (isExecuting) return
         prefHandler.putBoolean(PrefKey.ENCRYPT_DATABASE, enabled)
         if (!enabled) {
             setPendingAction(null)

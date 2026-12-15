@@ -104,7 +104,9 @@ abstract class RestoreActivity : ProtectedFragmentActivity() {
 
     override fun onFeatureAvailable(feature: Feature) {
         super.onFeatureAvailable(feature)
-        if (feature == Feature.SQLCRYPT) {
+        if (feature == Feature.SQLCRYPT &&
+            lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+        ) {
             dispatchSqlCryptReadyIfLoaded()
         }
     }
