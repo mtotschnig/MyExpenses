@@ -123,11 +123,6 @@ class AccountWidget :
             TransactionProvider.TRANSACTIONS_URI
         )
 
-        private const val REQUEST_CODE_SLOT_BITS = 3
-
-        fun requestCode(appWidgetId: Int, slot: Int) =
-            (appWidgetId shl REQUEST_CODE_SLOT_BITS) or slot
-
         fun buildClickIntent(
             context: Context,
             accountId: Long,

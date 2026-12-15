@@ -159,7 +159,7 @@ class WidgetClickActivityTest {
     @Test
     fun requestCodesAreUniquePerWidgetAndSlot() {
         val codes = (1..20).flatMap { widgetId ->
-            (0..4).map { slot -> AccountWidget.requestCode(widgetId, slot) }
+            (0..4).map { slot -> AbstractListWidget.requestCode(widgetId, slot) }
         }
         assertThat(codes).containsNoDuplicates()
     }

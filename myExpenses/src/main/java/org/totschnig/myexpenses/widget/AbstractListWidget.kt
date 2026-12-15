@@ -85,7 +85,7 @@ abstract class AbstractListWidget(
         )
         val emptyClickPI = PendingIntent.getActivity(
             context,
-            appWidgetId,
+            requestCode(appWidgetId, 0),
             emptyClickIntent(context),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
@@ -126,4 +126,11 @@ abstract class AbstractListWidget(
         appWidgetManager,
         appWidgetId
     ) - (WIDGET_ROW_RESERVED_SPACE_FOR_INFO * context.resources.configuration.fontScale).toInt()
+
+    companion object {
+        private const val REQUEST_CODE_SLOT_BITS = 3
+
+        fun requestCode(appWidgetId: Int, slot: Int) =
+            (appWidgetId shl REQUEST_CODE_SLOT_BITS) or slot
+    }
 }

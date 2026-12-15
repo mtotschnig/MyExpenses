@@ -126,7 +126,7 @@ class AccountRemoteViewsFactory(
                         buttonId,
                         PendingIntent.getActivity(
                             context,
-                            AccountWidget.requestCode(appWidgetId, position),
+                            AbstractListWidget.requestCode(appWidgetId, position),
                             AccountWidget.buildClickIntent(
                                 context = context,
                                 accountId = account.id,
@@ -188,7 +188,7 @@ class AccountRemoteViewsFactory(
                         R.id.object_info,
                         PendingIntent.getActivity(
                             context,
-                            AccountWidget.requestCode(appWidgetId, 0),
+                            AbstractListWidget.requestCode(appWidgetId, 0),
                             AccountWidget.buildClickIntent(
                                 context = context,
                                 accountId = account.id,
