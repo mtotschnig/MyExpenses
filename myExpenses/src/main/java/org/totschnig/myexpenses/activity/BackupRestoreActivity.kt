@@ -384,6 +384,21 @@ class BackupRestoreActivity :
         abort()
     }
 
+    override fun onFeatureError(throwable: Throwable) {
+        val hadPendingRestore = restoreViewModel.pendingRestoreArgs != null
+        super.onFeatureError(throwable)
+        if (hadPendingRestore) {
+            showDismissibleSnackBar(
+                throwable.safeMessage,
+                object : Snackbar.Callback() {
+                    override fun onDismissed(transientBottomBar: Snackbar?, event: Int) {
+                        abort()
+                    }
+                }
+            )
+        }
+    }
+
     companion object {
         const val FRAGMENT_TAG_CONFIRM_BACKUP = "CONFIRM_BACKUP"
         const val FRAGMENT_TAG_CONFIRM_PURGE = "CONFIRM_PURGE"

@@ -50,6 +50,7 @@ import org.totschnig.myexpenses.compose.transactions.TL_TAG
 import org.totschnig.myexpenses.di.AppComponent
 import org.totschnig.myexpenses.di.DaggerAppComponent
 import org.totschnig.myexpenses.feature.BankingFeature
+import org.totschnig.myexpenses.feature.Feature
 import org.totschnig.myexpenses.feature.FeatureManager
 import org.totschnig.myexpenses.feature.IWebInputService
 import org.totschnig.myexpenses.feature.IWebInputService.Companion.log
@@ -61,6 +62,7 @@ import org.totschnig.myexpenses.model.CurrencyContext
 import org.totschnig.myexpenses.model.Grouping
 import org.totschnig.myexpenses.preference.PrefHandler
 import org.totschnig.myexpenses.preference.PrefKey
+import org.totschnig.myexpenses.preference.isOnboardingCompleted
 import org.totschnig.myexpenses.preference.isWebUiActive
 import org.totschnig.myexpenses.preference.setWebUiActive
 import org.totschnig.myexpenses.provider.BaseTransactionProvider
@@ -184,6 +186,14 @@ open class MyApplication :
         }
         licenceHandler.init()
         appComponent.ocrFeature()?.init(this)
+        if (prefHandler.getBoolean(PrefKey.ONBOARDING_COMPLETED, false) &&
+            prefHandler.getInt(PrefKey.CURRENT_VERSION, -1) == -1 &&
+            prefHandler.encryptDatabase &&
+            !featureManager.isFeatureInstalled(Feature.SQLCRYPT, this)
+        ) {
+            prefHandler.isOnboardingCompleted = false
+            prefHandler.putBoolean(PrefKey.ENCRYPT_DATABASE, false)
+        }
         currencyContext.preload()
         NotificationBuilderWrapper.createChannels(this)
         if (BuildConfig.DEBUG) {

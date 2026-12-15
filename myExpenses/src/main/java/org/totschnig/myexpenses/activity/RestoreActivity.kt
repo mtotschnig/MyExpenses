@@ -7,7 +7,6 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.launch
 import org.totschnig.myexpenses.R
-import org.totschnig.myexpenses.dialog.MessageDialogFragment
 import org.totschnig.myexpenses.dialog.ProgressDialogFragment
 import org.totschnig.myexpenses.feature.Feature
 import org.totschnig.myexpenses.injector
@@ -16,7 +15,7 @@ import org.totschnig.myexpenses.util.safeMessage
 import org.totschnig.myexpenses.viewmodel.RestoreViewModel
 
 abstract class RestoreActivity : ProtectedFragmentActivity() {
-    private val restoreViewModel: RestoreViewModel by viewModels()
+    protected val restoreViewModel: RestoreViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -59,44 +58,68 @@ abstract class RestoreActivity : ProtectedFragmentActivity() {
         }
     }
 
-    fun doWithEncryptionCheck(block: () -> Unit) {
-        if (prefHandler.encryptDatabase && !isSqlCryptLoaded) {
-            showMessage(
-                message = "The module required for database encryption has not yet been downloaded from Play Store. Please try again!",
-                positive = null,
-                negative = MessageDialogFragment.Button(
-                    R.string.button_label_close,
-                    R.id.QUIT_COMMAND,
-                    null
-                ),
-                cancellable = false
-            )
-        } else {
-            block()
-        }
-    }
-
-    fun requireSqlCrypt() {
+    protected fun requireSqlCrypt() {
         if (!isSqlCryptLoaded) {
             featureManager.requestFeature(Feature.SQLCRYPT, this)
         }
     }
 
-    private val isSqlCryptLoaded
+    protected val isSqlCryptLoaded
         get() = featureManager.isFeatureInstalled(Feature.SQLCRYPT, this)
 
     protected fun doRestore(args: Bundle) {
-        doWithEncryptionCheck {
-            supportFragmentManager
-                .beginTransaction()
-                .add(
-                    ProgressDialogFragment.newInstance(
-                        getString(R.string.pref_restore_title),
-                        true
-                    ),
-                    PROGRESS_TAG
-                ).commitNow()
-            restoreViewModel.startRestore(args)
+        val requiresEncryption = args.getBoolean(
+            RestoreViewModel.KEY_ENCRYPT,
+            prefHandler.encryptDatabase
+        )
+        if (requiresEncryption && !isSqlCryptLoaded) {
+            restoreViewModel.pendingRestoreArgs = args
+            requireSqlCrypt()
+        } else {
+            startRestore(args)
+        }
+    }
+
+    private fun startRestore(args: Bundle) {
+        onBeforeStartRestore(args)
+        supportFragmentManager
+            .beginTransaction()
+            .add(
+                ProgressDialogFragment.newInstance(
+                    getString(R.string.pref_restore_title),
+                    true
+                ),
+                PROGRESS_TAG
+            ).commitNow()
+        restoreViewModel.startRestore(args)
+    }
+
+    protected open fun onBeforeStartRestore(args: Bundle) {}
+
+    override fun onResume() {
+        super.onResume()
+        resumePendingRestoreIfReady()
+    }
+
+    override fun onFeatureAvailable(feature: Feature) {
+        super.onFeatureAvailable(feature)
+        if (feature == Feature.SQLCRYPT) {
+            resumePendingRestoreIfReady()
+        }
+    }
+
+    override fun onFeatureError(throwable: Throwable) {
+        super.onFeatureError(throwable)
+        restoreViewModel.pendingRestoreArgs = null
+    }
+
+    private fun resumePendingRestoreIfReady() {
+        if (isSqlCryptLoaded) {
+            restoreViewModel.pendingRestoreArgs?.let { args ->
+                restoreViewModel.pendingRestoreArgs = null
+                featureManager.initActivity(this)
+                startRestore(args)
+            }
         }
     }
 

@@ -19,6 +19,7 @@ import org.totschnig.myexpenses.compose.AppTheme
 import org.totschnig.myexpenses.compose.onboarding.OnboardingScreen
 import org.totschnig.myexpenses.dialog.ConfirmationDialogFragment
 import org.totschnig.myexpenses.dialog.RestoreFromCloudDialogFragment
+import org.totschnig.myexpenses.feature.Feature
 import org.totschnig.myexpenses.model.AccountType
 import org.totschnig.myexpenses.model.ContribFeature
 import org.totschnig.myexpenses.preference.PrefKey
@@ -32,8 +33,8 @@ import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import org.totschnig.myexpenses.util.distrib.DistributionHelper.versionNumber
 import org.totschnig.myexpenses.util.safeMessage
 import org.totschnig.myexpenses.viewmodel.CurrencyViewModel
-import org.totschnig.myexpenses.viewmodel.OnboardingUiState
 import org.totschnig.myexpenses.viewmodel.OnboardingViewModel
+import org.totschnig.myexpenses.viewmodel.PendingOnboardingAction
 import org.totschnig.myexpenses.viewmodel.RestoreViewModel.Companion.KEY_BACKUP_FROM_SYNC
 import org.totschnig.myexpenses.viewmodel.RestoreViewModel.Companion.KEY_PASSWORD
 import org.totschnig.myexpenses.viewmodel.SyncViewModel.SyncAccountData
@@ -168,6 +169,10 @@ class OnboardingActivity : SyncBackendSetupActivity() {
                                 )
                             }
                         ).show(supportFragmentManager, "ENCRYPT")
+                    },
+                    onGetStartedClick = {
+                        viewModel.applyPrivacySettings()
+                        executeOrDeferForEncryption(PendingOnboardingAction.GetStarted)
                     }
                 )
             }
@@ -210,15 +215,69 @@ class OnboardingActivity : SyncBackendSetupActivity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        resumePendingActionIfReady()
+    }
+
+    override fun onFeatureAvailable(feature: Feature) {
+        super.onFeatureAvailable(feature)
+        if (feature == Feature.SQLCRYPT) {
+            resumePendingActionIfReady()
+        }
+    }
+
+    override fun onFeatureError(throwable: Throwable) {
+        super.onFeatureError(throwable)
+        viewModel.setPendingAction(null)
+    }
+
+    private fun executeOrDeferForEncryption(action: PendingOnboardingAction) {
+        if (prefHandler.encryptDatabase && !isSqlCryptLoaded) {
+            viewModel.setPendingAction(action)
+            requireSqlCrypt()
+        } else {
+            executeAction(action)
+        }
+    }
+
+    private fun resumePendingActionIfReady() {
+        if (isSqlCryptLoaded) {
+            viewModel.pendingAction.value?.let { action ->
+                viewModel.setPendingAction(null)
+                featureManager.initActivity(this)
+                executeAction(action)
+            }
+        }
+    }
+
+    private fun executeAction(action: PendingOnboardingAction) {
+        when (action) {
+            PendingOnboardingAction.GetStarted -> viewModel.saveAccountAndComplete()
+
+            PendingOnboardingAction.Banking -> launchBanking()
+
+            is PendingOnboardingAction.SyncAccounts -> launchSyncAccounts(
+                action.uuids,
+                action.accountName
+            )
+        }
+    }
+
+    override fun onBeforeStartRestore(args: Bundle) {
+        prefHandler.isOnboardingCompleted = true
+    }
+
     override fun onPostRestoreTask(result: Result<Unit>) {
         super.onPostRestoreTask(result)
         result.onSuccess {
             restartAfterRestore()
+        }.onFailure {
+            prefHandler.isOnboardingCompleted = false
         }
     }
 
     fun setupFromBackup(backup: String?, password: String?) {
-        prefHandler.isOnboardingCompleted = true
         doRestore(
             Bundle(4).apply {
                 putString(KEY_SYNC_ACCOUNT_NAME, accountName)
@@ -229,33 +288,44 @@ class OnboardingActivity : SyncBackendSetupActivity() {
     }
 
     fun setupFromSyncAccounts(syncAccounts: List<AccountMetaData>) {
+        executeOrDeferForEncryption(
+            PendingOnboardingAction.SyncAccounts(
+                uuids = syncAccounts.map { it.uuid },
+                accountName = accountName!!
+            )
+        )
+    }
+
+    private fun launchSyncAccounts(uuids: List<String>, syncAccountName: String) {
         prefHandler.isOnboardingCompleted = true
-        doWithEncryptionCheck {
-            showSnackBarIndefinite(R.string.progress_dialog_fetching_data_from_sync_backend)
-            syncViewModel.setupFromSyncAccounts(syncAccounts.map { it.uuid }, accountName!!)
-                .observe(this) { result ->
-                    dismissSnackBar()
-                    result.onSuccess {
-                        start()
-                    }.onFailure {
-                        showDismissibleSnackBar(it.safeMessage)
-                    }
+        showSnackBarIndefinite(R.string.progress_dialog_fetching_data_from_sync_backend)
+        syncViewModel.setupFromSyncAccounts(uuids, syncAccountName)
+            .observe(this) { result ->
+                dismissSnackBar()
+                result.onSuccess {
+                    start()
+                }.onFailure {
+                    prefHandler.isOnboardingCompleted = false
+                    showDismissibleSnackBar(it.safeMessage)
                 }
-        }
+            }
     }
 
     override fun onNegative(args: Bundle) {
         if (args.getInt(ConfirmationDialogFragment.KEY_COMMAND_NEGATIVE) ==
             R.id.ENCRYPT_CANCEL_COMMAND
         ) {
-            prefHandler.putBoolean(PrefKey.ENCRYPT_DATABASE, false)
             viewModel.setSqlEncrypt(false)
         }
     }
 
     override fun startBanking() {
+        executeOrDeferForEncryption(PendingOnboardingAction.Banking)
+    }
+
+    private fun launchBanking() {
         bankingFeature.bankingActivityClass?.let {
-            startBanking.launch(Intent(this, bankingFeature.bankingActivityClass))
+            startBanking.launch(Intent(this, it))
         } ?: run {
             showSnackBar("BankingFeature not installed")
         }

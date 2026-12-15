@@ -1,8 +1,10 @@
 package org.totschnig.myexpenses.viewmodel
 
 import android.app.Application
+import android.os.Parcelable
 import androidx.annotation.StringRes
 import androidx.compose.foundation.text.input.TextFieldState
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import java.math.BigDecimal
 import javax.inject.Inject
@@ -14,6 +16,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.parcelize.Parcelize
 import org.totschnig.myexpenses.MyApplication
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.db2.findAccountType
@@ -57,8 +60,24 @@ data class OnboardingUiState(
     val accountColor: Int = Account.DEFAULT_COLOR
 )
 
-class OnboardingViewModel(application: Application) :
-    ContentResolvingAndroidViewModel(application) {
+sealed interface PendingOnboardingAction : Parcelable {
+    @Parcelize
+    data object GetStarted : PendingOnboardingAction
+
+    @Parcelize
+    data object Banking : PendingOnboardingAction
+
+    @Parcelize
+    data class SyncAccounts(
+        val uuids: List<String>,
+        val accountName: String
+    ) : PendingOnboardingAction
+}
+
+class OnboardingViewModel(
+    application: Application,
+    private val savedStateHandle: SavedStateHandle
+) : ContentResolvingAndroidViewModel(application) {
 
     @Inject
     lateinit var tracker: Tracker
@@ -77,6 +96,13 @@ class OnboardingViewModel(application: Application) :
 
     private val accountSaveChannel = Channel<Result<Unit>>(Channel.BUFFERED)
     val accountSave: Flow<Result<Unit>> = accountSaveChannel.receiveAsFlow()
+
+    val pendingAction: StateFlow<PendingOnboardingAction?> =
+        savedStateHandle.getStateFlow(KEY_PENDING_ACTION, null)
+
+    fun setPendingAction(action: PendingOnboardingAction?) {
+        savedStateHandle[KEY_PENDING_ACTION] = action
+    }
 
     private val securePrefs by lazy {
         getApplication<MyApplication>().appComponent.securePreferenceDataStore()
@@ -132,6 +158,9 @@ class OnboardingViewModel(application: Application) :
 
     fun setSqlEncrypt(enabled: Boolean) {
         prefHandler.putBoolean(PrefKey.ENCRYPT_DATABASE, enabled)
+        if (!enabled) {
+            setPendingAction(null)
+        }
         _uiState.update { it.copy(sqlEncrypt = enabled) }
     }
 
@@ -187,9 +216,15 @@ class OnboardingViewModel(application: Application) :
                     account.type?.name?.let { repository.findAccountType(it) } ?: account.type
                 account.copy(type = accountType).createIn(repository)
                 Unit
+            }.onFailure {
+                prefHandler.isOnboardingCompleted = false
             }
 
             accountSaveChannel.send(result)
         }
+    }
+
+    companion object {
+        private const val KEY_PENDING_ACTION = "pendingAction"
     }
 }

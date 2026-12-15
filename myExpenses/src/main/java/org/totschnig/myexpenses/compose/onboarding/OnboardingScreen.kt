@@ -38,6 +38,7 @@ import androidx.compose.material.icons.filled.Security
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -98,10 +99,13 @@ fun OnboardingScreen(
     onStartSyncBackendClick: (Int) -> Unit,
     onStartBankingClick: () -> Unit,
     onLearnMoreEncrypt: () -> Unit,
+    onGetStartedClick: () -> Unit,
     modifier: Modifier = Modifier,
     isBankingAvailable: Boolean = LocalResources.current.getBoolean(R.bool.fints)
 ) {
     val uiState by viewModel.uiState.collectAsState()
+    val pendingAction by viewModel.pendingAction.collectAsState()
+    val isBusy = pendingAction != null
     val context = LocalContext.current
     val defaultLabel = stringResource(R.string.default_account_name)
 
@@ -123,13 +127,12 @@ fun OnboardingScreen(
         bottomBar = {
             OnboardingBottomBar(
                 maxChapterReached = uiState.maxChapterReached,
+                isBusy = isBusy,
                 onRestoreClick = {
                     viewModel.applyPrivacySettings()
                     viewModel.setShowRestoreBottomSheet(true)
                 },
-                onGetStartedClick = {
-                    viewModel.saveAccountAndComplete()
-                }
+                onGetStartedClick = onGetStartedClick
             )
         }
     ) { innerPadding ->
@@ -600,6 +603,7 @@ private fun OnboardingNavItem(
 @Composable
 private fun OnboardingBottomBar(
     maxChapterReached: OnboardingChapter,
+    isBusy: Boolean,
     onRestoreClick: () -> Unit,
     onGetStartedClick: () -> Unit
 ) {
@@ -619,7 +623,10 @@ private fun OnboardingBottomBar(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                IconButton(onClick = onRestoreClick) {
+                IconButton(
+                    enabled = !isBusy,
+                    onClick = onRestoreClick
+                ) {
                     Icon(
                         imageVector = Icons.Default.CloudDownload,
                         contentDescription = stringResource(R.string.menu_restore),
@@ -628,9 +635,16 @@ private fun OnboardingBottomBar(
                 }
 
                 Button(
-                    enabled = maxChapterReached >= INITIAL_SETUP,
+                    enabled = maxChapterReached >= INITIAL_SETUP && !isBusy,
                     onClick = onGetStartedClick
                 ) {
+                    if (isBusy) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(18.dp),
+                            strokeWidth = 2.dp
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                    }
                     Text(
                         text = stringResource(R.string.onboarding_get_started),
                         style = MaterialTheme.typography.titleMedium
