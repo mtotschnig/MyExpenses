@@ -116,12 +116,14 @@ abstract class RestoreActivity : ProtectedFragmentActivity() {
 
     private fun dispatchSqlCryptReadyIfLoaded() {
         if (isSqlCryptLoaded) {
-            restoreViewModel.pendingRestoreArgs?.let { args ->
+            val pendingArgs = restoreViewModel.pendingRestoreArgs
+            if (pendingArgs != null) {
                 restoreViewModel.pendingRestoreArgs = null
                 featureManager.initActivity(this)
-                startRestore(args)
+                startRestore(pendingArgs)
+            } else {
+                onSqlCryptReady()
             }
-            onSqlCryptReady()
         }
     }
 

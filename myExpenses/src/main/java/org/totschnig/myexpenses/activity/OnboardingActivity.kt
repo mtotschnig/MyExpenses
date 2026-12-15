@@ -171,7 +171,7 @@ class OnboardingActivity : SyncBackendSetupActivity() {
                     },
                     onGetStartedClick = {
                         viewModel.applyPrivacySettings()
-                        executeOrDeferForEncryption(PendingOnboardingAction.GetStarted)
+                        executeOrDeferForEncryption(viewModel.currentGetStartedAction)
                     }
                 )
             }
@@ -238,13 +238,21 @@ class OnboardingActivity : SyncBackendSetupActivity() {
 
     private fun executeAction(action: PendingOnboardingAction) {
         when (action) {
-            PendingOnboardingAction.GetStarted -> viewModel.saveAccountAndComplete()
+            is PendingOnboardingAction.GetStarted -> viewModel.saveAccountAndComplete(action)
 
             PendingOnboardingAction.Banking -> launchBanking()
 
             is PendingOnboardingAction.SyncAccounts -> launchSyncAccounts(
                 action.uuids,
                 action.accountName
+            )
+
+            is PendingOnboardingAction.BackupRestore -> doRestore(
+                Bundle(4).apply {
+                    putString(KEY_SYNC_ACCOUNT_NAME, action.accountName)
+                    putString(KEY_BACKUP_FROM_SYNC, action.backup)
+                    putString(KEY_PASSWORD, action.password)
+                }
             )
         }
     }
@@ -263,12 +271,12 @@ class OnboardingActivity : SyncBackendSetupActivity() {
     }
 
     fun setupFromBackup(backup: String?, password: String?) {
-        doRestore(
-            Bundle(4).apply {
-                putString(KEY_SYNC_ACCOUNT_NAME, accountName)
-                putString(KEY_BACKUP_FROM_SYNC, backup)
-                putString(KEY_PASSWORD, password)
-            }
+        executeOrDeferForEncryption(
+            PendingOnboardingAction.BackupRestore(
+                accountName = accountName,
+                backup = backup,
+                password = password
+            )
         )
     }
 

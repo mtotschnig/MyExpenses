@@ -62,7 +62,14 @@ data class OnboardingUiState(
 
 sealed interface PendingOnboardingAction : Parcelable {
     @Parcelize
-    data object GetStarted : PendingOnboardingAction
+    data class GetStarted(
+        val label: String,
+        val currencyCode: String,
+        val openingBalance: Long,
+        val description: String,
+        val accountType: AccountType,
+        val color: Int
+    ) : PendingOnboardingAction
 
     @Parcelize
     data object Banking : PendingOnboardingAction
@@ -71,6 +78,13 @@ sealed interface PendingOnboardingAction : Parcelable {
     data class SyncAccounts(
         val uuids: List<String>,
         val accountName: String
+    ) : PendingOnboardingAction
+
+    @Parcelize
+    data class BackupRestore(
+        val accountName: String?,
+        val backup: String?,
+        val password: String?
     ) : PendingOnboardingAction
 }
 
@@ -192,23 +206,33 @@ class OnboardingViewModel(
         }
     }
 
-    fun saveAccountAndComplete() {
-        val currentState = _uiState.value
-        val parsedAmount = amountState.text.toString().toBigDecimalOrNull() ?: BigDecimal.ZERO
-        val rawLabel = labelState.text.toString()
-        val finalLabel = rawLabel.ifBlank { "Cash" }
+    val currentGetStartedAction: PendingOnboardingAction.GetStarted
+        get() {
+            val currentState = _uiState.value
+            val parsedAmount =
+                amountState.text.toString().toBigDecimalOrNull() ?: BigDecimal.ZERO
+            val rawLabel = labelState.text.toString()
+            return PendingOnboardingAction.GetStarted(
+                label = rawLabel.ifBlank { "Cash" },
+                currencyCode = currentState.selectedCurrencyCode,
+                openingBalance = parsedAmount.movePointRight(2).longValueExact(),
+                description = descriptionState.text.toString(),
+                accountType = currentState.selectedAccountType,
+                color = currentState.accountColor
+            )
+        }
+
+    fun saveAccountAndComplete(action: PendingOnboardingAction.GetStarted) {
         val account = Account(
-            label = finalLabel,
-            currency = currentState.selectedCurrencyCode,
-            openingBalance = parsedAmount.movePointRight(2).longValueExact(),
-            description = descriptionState.text.toString(),
-            type = currentState.selectedAccountType,
-            color = currentState.accountColor
+            label = action.label,
+            currency = action.currencyCode,
+            openingBalance = action.openingBalance,
+            description = action.description,
+            type = action.accountType,
+            color = action.color
         )
 
         viewModelScope.launch(context = coroutineContext()) {
-            applyPrivacySettings()
-
             val result = runCatching {
                 prefHandler.isOnboardingCompleted = true
                 prefHandler.putString(PrefKey.HOME_CURRENCY, account.currency)
