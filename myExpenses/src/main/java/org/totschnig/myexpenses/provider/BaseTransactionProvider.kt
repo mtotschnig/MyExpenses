@@ -140,8 +140,9 @@ abstract class BaseTransactionProvider : ContentProvider() {
         get() = _helper
             ?: synchronized(this) {
                 if (_helper == null) {
-                    _helper = openHelperProvider.get()
+                    val newHelper = openHelperProvider.get()
                     currencyContext.onDatabaseOpened()
+                    _helper = newHelper
                 }
                 return _helper!!
             }
