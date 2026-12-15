@@ -98,13 +98,13 @@ abstract class RestoreActivity : ProtectedFragmentActivity() {
 
     override fun onResume() {
         super.onResume()
-        resumePendingRestoreIfReady()
+        dispatchSqlCryptReadyIfLoaded()
     }
 
     override fun onFeatureAvailable(feature: Feature) {
         super.onFeatureAvailable(feature)
         if (feature == Feature.SQLCRYPT) {
-            resumePendingRestoreIfReady()
+            dispatchSqlCryptReadyIfLoaded()
         }
     }
 
@@ -113,15 +113,18 @@ abstract class RestoreActivity : ProtectedFragmentActivity() {
         restoreViewModel.pendingRestoreArgs = null
     }
 
-    private fun resumePendingRestoreIfReady() {
+    private fun dispatchSqlCryptReadyIfLoaded() {
         if (isSqlCryptLoaded) {
             restoreViewModel.pendingRestoreArgs?.let { args ->
                 restoreViewModel.pendingRestoreArgs = null
                 featureManager.initActivity(this)
                 startRestore(args)
             }
+            onSqlCryptReady()
         }
     }
+
+    protected open fun onSqlCryptReady() {}
 
     protected open fun onPostRestoreTask(result: Result<Unit>) {
         if (result.isSuccess) {

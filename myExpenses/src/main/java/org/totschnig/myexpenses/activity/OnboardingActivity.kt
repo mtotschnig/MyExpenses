@@ -19,7 +19,6 @@ import org.totschnig.myexpenses.compose.AppTheme
 import org.totschnig.myexpenses.compose.onboarding.OnboardingScreen
 import org.totschnig.myexpenses.dialog.ConfirmationDialogFragment
 import org.totschnig.myexpenses.dialog.RestoreFromCloudDialogFragment
-import org.totschnig.myexpenses.feature.Feature
 import org.totschnig.myexpenses.model.AccountType
 import org.totschnig.myexpenses.model.ContribFeature
 import org.totschnig.myexpenses.preference.PrefKey
@@ -215,15 +214,11 @@ class OnboardingActivity : SyncBackendSetupActivity() {
         }
     }
 
-    override fun onResume() {
-        super.onResume()
-        resumePendingActionIfReady()
-    }
-
-    override fun onFeatureAvailable(feature: Feature) {
-        super.onFeatureAvailable(feature)
-        if (feature == Feature.SQLCRYPT) {
-            resumePendingActionIfReady()
+    override fun onSqlCryptReady() {
+        viewModel.pendingAction.value?.let { action ->
+            viewModel.setPendingAction(null)
+            featureManager.initActivity(this)
+            executeAction(action)
         }
     }
 
@@ -238,16 +233,6 @@ class OnboardingActivity : SyncBackendSetupActivity() {
             requireSqlCrypt()
         } else {
             executeAction(action)
-        }
-    }
-
-    private fun resumePendingActionIfReady() {
-        if (isSqlCryptLoaded) {
-            viewModel.pendingAction.value?.let { action ->
-                viewModel.setPendingAction(null)
-                featureManager.initActivity(this)
-                executeAction(action)
-            }
         }
     }
 

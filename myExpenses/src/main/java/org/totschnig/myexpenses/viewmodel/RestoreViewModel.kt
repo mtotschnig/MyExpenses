@@ -2,7 +2,6 @@ package org.totschnig.myexpenses.viewmodel
 
 import android.accounts.AccountManager
 import android.app.Application
-import android.content.ContentUris
 import android.content.ContentValues
 import android.database.sqlite.SQLiteException
 import android.net.Uri
@@ -38,22 +37,17 @@ import org.totschnig.myexpenses.provider.CALENDAR_FULL_PATH_PROJECTION
 import org.totschnig.myexpenses.provider.DatabaseVersionPeekHelper
 import org.totschnig.myexpenses.provider.DbUtils
 import org.totschnig.myexpenses.provider.INVALID_CALENDAR_ID
-import org.totschnig.myexpenses.provider.KEY_PLANID
 import org.totschnig.myexpenses.provider.KEY_ROWID
 import org.totschnig.myexpenses.provider.KEY_SYNC_ACCOUNT_NAME
 import org.totschnig.myexpenses.provider.KEY_URI
-import org.totschnig.myexpenses.provider.KEY_UUID
 import org.totschnig.myexpenses.provider.PlannerUtils
-import org.totschnig.myexpenses.provider.PlannerUtils.Companion.copyEventData
 import org.totschnig.myexpenses.provider.TransactionProvider
-import org.totschnig.myexpenses.provider.TransactionProvider.TEMPLATES_URI
 import org.totschnig.myexpenses.provider.asSequence
 import org.totschnig.myexpenses.provider.checkSyncAccounts
 import org.totschnig.myexpenses.provider.getBackupDataStoreFile
 import org.totschnig.myexpenses.provider.getBackupDbFile
 import org.totschnig.myexpenses.provider.getBackupPrefFile
 import org.totschnig.myexpenses.provider.getCalendarPath
-import org.totschnig.myexpenses.provider.insertEventAndUpdatePlan
 import org.totschnig.myexpenses.sync.GenericAccountService
 import org.totschnig.myexpenses.sync.SyncAdapter
 import org.totschnig.myexpenses.sync.SyncBackendProviderFactory
@@ -396,7 +390,7 @@ class RestoreViewModel(
                     )
                     publishProgress(
                         R.string.restore_calendar_success,
-                        restorePlanner()
+                        plannerUtils.restorePlanner()
                     )
                     application.settings
                         .registerOnSharedPreferenceChangeListener(application)
@@ -568,7 +562,7 @@ class RestoreViewModel(
     }
 
     private fun registerAsStale(secure: Boolean) {
-        val dir = PictureDirHelper.getPictureDir(getApplication(), secure) ?: return
+        val dir = PictureDirHelper.getPictureDir(getApplication(), secure)
         val files = dir.listFiles() ?: return
         val values = ContentValues(1)
         for (file: File in files) {
@@ -578,162 +572,6 @@ class RestoreViewModel(
             )
             contentResolver.insert(TransactionProvider.ATTACHMENTS_URI, values)
         }
-    }
-
-    /**
-     * 1.check if a planner is configured. If no, nothing to do 2.check if the
-     * configured planner exists on the device 2.1 if yes go through all events
-     * and look for them based on UUID added to description recreate events that
-     * we did not find (2.2 if no, user should have been asked to select a target
-     * calendar where we will store the recreated events)
-     *
-     * @return number of restored plans
-     */
-    private fun restorePlanner(): Int {
-        val calendarIdFromBackup = prefHandler.getString(
-            PrefKey.PLANNER_CALENDAR_ID,
-            INVALID_CALENDAR_ID
-        )
-        val calendarPath = prefHandler.getString(PrefKey.PLANNER_CALENDAR_PATH, "")
-        Timber.d(
-            "restore plans to calendar with id %s and path %s",
-            calendarIdFromBackup,
-            calendarPath
-        )
-        var restoredPlansCount = 0
-        if (!(calendarIdFromBackup == INVALID_CALENDAR_ID || calendarPath == "")) {
-            contentResolver.query(
-                CalendarContract.Calendars.CONTENT_URI,
-                arrayOf(CalendarContract.Calendars._ID),
-                CALENDAR_FULL_PATH_PROJECTION +
-                    " = ?",
-                arrayOf(calendarPath),
-                null
-            )?.use {
-                if (it.moveToFirst()) {
-                    val calendarId = it.getLong(0)
-                    Timber.d("restorePlaner: found calendar with id %d", calendarId)
-                    prefHandler.putString(PrefKey.PLANNER_CALENDAR_ID, calendarId.toString())
-                    val planValues = ContentValues()
-                    val eventValues = ContentValues()
-                    eventValues.put(
-                        CalendarContract.Events.CALENDAR_ID,
-                        calendarId
-                    )
-                    contentResolver.query(
-                        TEMPLATES_URI,
-                        arrayOf(
-                            KEY_ROWID,
-                            KEY_PLANID,
-                            KEY_UUID
-                        ),
-                        "$KEY_PLANID IS NOT null",
-                        null,
-                        null
-                    )?.use { plan ->
-                        if (plan.moveToFirst()) {
-                            do {
-                                val templateId = plan.getLong(0)
-                                val oldPlanId = plan.getLong(1)
-                                val uuid = plan.getString(2)
-                                if (contentResolver.query(
-                                        CalendarContract.Events.CONTENT_URI,
-                                        arrayOf(CalendarContract.Events._ID),
-                                        CalendarContract.Events.CALENDAR_ID + " = ? AND " +
-                                            CalendarContract.Events.DESCRIPTION +
-                                            " LIKE ?",
-                                        arrayOf(calendarId.toString(), "%$uuid%"),
-                                        null
-                                    )?.use { event ->
-                                        if (event.moveToFirst()) {
-                                            val newPlanId = event.getLong(0)
-                                            Timber.d(
-                                                "Looking for event with uuid %s: found id %d. Original event had id %d",
-                                                uuid,
-                                                newPlanId,
-                                                oldPlanId
-                                            )
-                                            if (newPlanId != oldPlanId) {
-                                                planValues.put(
-                                                    KEY_PLANID,
-                                                    newPlanId
-                                                )
-                                                val updated = contentResolver.update(
-                                                    ContentUris.withAppendedId(
-                                                        TEMPLATES_URI,
-                                                        templateId
-                                                    ),
-                                                    planValues,
-                                                    null,
-                                                    null
-                                                )
-                                                if (updated > 0) {
-                                                    Timber.i(
-                                                        "updated plan id in template: %d",
-                                                        templateId
-                                                    )
-                                                    restoredPlansCount++
-                                                }
-                                            } else {
-                                                restoredPlansCount++
-                                            }
-                                            true
-                                        } else {
-                                            false
-                                        }
-                                    } == false
-                                ) {
-                                    Timber.d(
-                                        "Looking for event with uuid %s did not find, now reconstructing from cache",
-                                        uuid
-                                    )
-                                    if (contentResolver.query(
-                                            TransactionProvider.EVENT_CACHE_URI,
-                                            PlannerUtils.eventProjection,
-                                            CalendarContract.Events.DESCRIPTION + " LIKE ?",
-                                            arrayOf("%$uuid%"),
-                                            null
-                                        )?.use { event ->
-                                            if (event.moveToFirst()) {
-                                                eventValues.copyEventData(event)
-                                                if (insertEventAndUpdatePlan(
-                                                        contentResolver,
-                                                        eventValues,
-                                                        templateId
-                                                    )
-                                                ) {
-                                                    Timber.i(
-                                                        "updated plan id in template %d",
-                                                        templateId
-                                                    )
-                                                    restoredPlansCount++
-                                                }
-                                                true
-                                            } else {
-                                                false
-                                            }
-                                        } == false
-                                    ) {
-                                        // need to set eventId to null
-                                        planValues.putNull(KEY_PLANID)
-                                        contentResolver.update(
-                                            ContentUris.withAppendedId(
-                                                TEMPLATES_URI,
-                                                templateId
-                                            ),
-                                            planValues,
-                                            null,
-                                            null
-                                        )
-                                    }
-                                }
-                            } while (plan.moveToNext())
-                        }
-                    }
-                }
-            }
-        }
-        return restoredPlansCount
     }
 
     companion object {
