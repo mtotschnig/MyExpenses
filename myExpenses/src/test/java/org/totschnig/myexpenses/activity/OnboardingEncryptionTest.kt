@@ -1,5 +1,6 @@
 package org.totschnig.myexpenses.activity
 
+import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import androidx.compose.ui.test.assertIsEnabled
@@ -9,26 +10,23 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
-import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModelProvider
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.google.common.truth.Truth.assertThat
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.runBlocking
+import org.junit.After
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.totschnig.myexpenses.MyApplication
 import org.totschnig.myexpenses.R
+import org.totschnig.myexpenses.TestMyApplication
 import org.totschnig.myexpenses.compose.TestTags
 import org.totschnig.myexpenses.feature.Feature
 import org.totschnig.myexpenses.feature.FeatureManager
 import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.preference.isOnboardingCompleted
 import org.totschnig.myexpenses.viewmodel.OnboardingViewModel
-import org.totschnig.myexpenses.viewmodel.PendingOnboardingAction
 
 @RunWith(AndroidJUnit4::class)
 class OnboardingEncryptionTest {
@@ -39,12 +37,26 @@ class OnboardingEncryptionTest {
     private val targetContext: Context
         get() = InstrumentationRegistry.getInstrumentation().targetContext
 
+    private val testApp: TestMyApplication
+        get() = targetContext.applicationContext as TestMyApplication
+
+    @After
+    fun tearDown() {
+        testApp.featureManagerDelegate = null
+    }
+
     @Test
-    fun togglingEncryptionDefersSqlCryptRequestUntilGetStartedAndRecoversOnError() {
+    fun togglingEncryptionDefersSqlCryptRequestUntilGetStartedAndResumesOnce() {
+        var sqlCryptInstalled = false
+        var initActivityCalls = 0
         val requestedFeatures = mutableListOf<Feature>()
-        val fakeFeatureManager = object : FeatureManager() {
+        testApp.featureManagerDelegate = object : FeatureManager() {
+            override fun initActivity(activity: Activity) {
+                initActivityCalls++
+            }
+
             override fun isFeatureInstalled(feature: Feature, context: Context) =
-                feature != Feature.SQLCRYPT
+                feature != Feature.SQLCRYPT || sqlCryptInstalled
 
             override fun requestFeature(feature: Feature, context: Context) {
                 requestedFeatures.add(feature)
@@ -54,10 +66,6 @@ class OnboardingEncryptionTest {
         ActivityScenario.launch<OnboardingActivity>(
             Intent(targetContext, OnboardingActivity::class.java)
         ).use { scenario ->
-            scenario.onActivity { activity ->
-                activity.featureManager = fakeFeatureManager
-            }
-
             composeTestRule.onNodeWithTag(TestTags.Onboarding.STEP_1_NEXT)
                 .performScrollTo()
                 .performClick()
@@ -74,6 +82,12 @@ class OnboardingEncryptionTest {
                 .performClick()
             composeTestRule.waitForIdle()
 
+            scenario.onActivity { activity ->
+                ViewModelProvider(activity)[OnboardingViewModel::class.java]
+                    .setSelectedCurrencyCode("USD")
+            }
+            composeTestRule.waitForIdle()
+
             val getStartedButton =
                 composeTestRule.onNodeWithText(
                     targetContext.getString(R.string.onboarding_get_started)
@@ -85,30 +99,74 @@ class OnboardingEncryptionTest {
             getStartedButton.assertIsNotEnabled()
             scenario.onActivity { activity ->
                 assertThat(activity.prefHandler.isOnboardingCompleted).isFalse()
+                assertThat(activity.prefHandler.getString(PrefKey.HOME_CURRENCY, null)).isNull()
             }
 
-            // Error clears pending action so user can retry or disable encryption
+            // Error for an unrelated feature does not clear pending SQLCRYPT action
             scenario.onActivity { activity ->
-                activity.onFeatureError(RuntimeException("Download failed"))
+                activity.onFeatureError(RuntimeException("Dropbox failed"), Feature.DROPBOX)
+            }
+            composeTestRule.waitForIdle()
+            getStartedButton.assertIsNotEnabled()
+
+            // SQLCRYPT error clears pending action so user can retry or disable encryption
+            scenario.onActivity { activity ->
+                activity.onFeatureError(RuntimeException("Download failed"), Feature.SQLCRYPT)
             }
             composeTestRule.waitForIdle()
             getStartedButton.assertIsEnabled()
 
-            // Re-clicking queues pending action again; recreating with SQLCRYPT installed resumes it
+            // Re-clicking queues pending action again; recreating while SQLCRYPT is still missing keeps it queued
             getStartedButton.performClick()
             composeTestRule.waitForIdle()
             getStartedButton.assertIsNotEnabled()
 
+            initActivityCalls = 0
             scenario.recreate()
             composeTestRule.waitForIdle()
-            getStartedButton.assertIsEnabled()
+            assertThat(initActivityCalls).isEqualTo(1) // attachBaseContext only
+            getStartedButton.assertIsNotEnabled()
+            scenario.onActivity { activity ->
+                assertThat(activity.prefHandler.getString(PrefKey.HOME_CURRENCY, null)).isNull()
+            }
+
+            // Once SQLCRYPT is installed, recreating resumes the queued GetStarted action exactly once
+            sqlCryptInstalled = true
+            initActivityCalls = 0
+            scenario.recreate()
+            composeTestRule.waitForIdle()
+
+            // 1 from attachBaseContext + 1 from onSqlCryptReady()
+            assertThat(initActivityCalls).isEqualTo(2)
+            scenario.onActivity { activity ->
+                assertThat(activity.prefHandler.getString(PrefKey.HOME_CURRENCY, null))
+                    .isEqualTo("USD")
+
+                // Reset sentinel and trigger feature callback again; action must not replay
+                activity.prefHandler.putString(PrefKey.HOME_CURRENCY, "SENTINEL")
+                initActivityCalls = 0
+                activity.onFeatureAvailable(Feature.SQLCRYPT)
+                assertThat(initActivityCalls).isEqualTo(1) // BaseActivity.onFeatureAvailable only
+                assertThat(activity.prefHandler.getString(PrefKey.HOME_CURRENCY, null))
+                    .isEqualTo("SENTINEL")
+            }
+
+            // Recreating again must also not replay the already-consumed action
+            initActivityCalls = 0
+            scenario.recreate()
+            composeTestRule.waitForIdle()
+            assertThat(initActivityCalls).isEqualTo(1) // attachBaseContext only
+            scenario.onActivity { activity ->
+                assertThat(activity.prefHandler.getString(PrefKey.HOME_CURRENCY, null))
+                    .isEqualTo("SENTINEL")
+            }
         }
     }
 
     @Test
     fun setupFromBackupAndSyncAccountsRequestSqlCryptAndDeferExecution() {
         val requestedFeatures = mutableListOf<Feature>()
-        val fakeFeatureManager = object : FeatureManager() {
+        testApp.featureManagerDelegate = object : FeatureManager() {
             override fun isFeatureInstalled(feature: Feature, context: Context) =
                 feature != Feature.SQLCRYPT
 
@@ -121,7 +179,6 @@ class OnboardingEncryptionTest {
             Intent(targetContext, OnboardingActivity::class.java)
         ).use { scenario ->
             scenario.onActivity { activity ->
-                activity.featureManager = fakeFeatureManager
                 activity.accountName = "test-sync-account"
             }
 
@@ -154,7 +211,7 @@ class OnboardingEncryptionTest {
             getStartedButton.assertIsNotEnabled()
 
             scenario.onActivity { activity ->
-                activity.onFeatureError(RuntimeException("Download failed"))
+                activity.onFeatureError(RuntimeException("Download failed"), Feature.SQLCRYPT)
             }
             composeTestRule.waitForIdle()
             getStartedButton.assertIsEnabled()
@@ -167,71 +224,6 @@ class OnboardingEncryptionTest {
             }
             composeTestRule.waitForIdle()
             getStartedButton.assertIsNotEnabled()
-        }
-    }
-
-    @Test
-    fun replayingGetStartedAfterStateResetPreservesSnapshotAndEncryptionSetting() {
-        val fakeFeatureManager = object : FeatureManager() {
-            override fun isFeatureInstalled(feature: Feature, context: Context) =
-                feature != Feature.SQLCRYPT
-
-            override fun requestFeature(feature: Feature, context: Context) = Unit
-        }
-
-        ActivityScenario.launch<OnboardingActivity>(
-            Intent(targetContext, OnboardingActivity::class.java)
-        ).use { scenario ->
-            scenario.onActivity { activity ->
-                activity.featureManager = fakeFeatureManager
-            }
-
-            composeTestRule.onNodeWithTag(TestTags.Onboarding.STEP_1_NEXT)
-                .performScrollTo()
-                .performClick()
-            composeTestRule.waitForIdle()
-
-            composeTestRule.onNodeWithText(targetContext.getString(R.string.encrypt_database))
-                .performClick()
-            composeTestRule.waitForIdle()
-
-            composeTestRule.onNodeWithTag(TestTags.Onboarding.STEP_2_NEXT)
-                .performScrollTo()
-                .performClick()
-            composeTestRule.waitForIdle()
-
-            scenario.onActivity { activity ->
-                val vm = ViewModelProvider(activity)[OnboardingViewModel::class.java]
-                vm.labelState.edit { replace(0, length, "My Savings") }
-                vm.amountState.edit { replace(0, length, "42.50") }
-                vm.setSelectedCurrencyCode("USD")
-            }
-            composeTestRule.waitForIdle()
-
-            composeTestRule.onNodeWithText(
-                targetContext.getString(R.string.onboarding_get_started)
-            ).performClick()
-            composeTestRule.waitForIdle()
-
-            scenario.onActivity { activity ->
-                val vm = ViewModelProvider(activity)[OnboardingViewModel::class.java]
-                val savedAction = vm.pendingAction.value as PendingOnboardingAction.GetStarted
-                assertThat(savedAction.label).isEqualTo("My Savings")
-                assertThat(savedAction.currencyCode).isEqualTo("USD")
-                assertThat(savedAction.openingBalance).isEqualTo(4250L)
-                assertThat(activity.prefHandler.encryptDatabase).isTrue()
-
-                // Simulate process-death reset of ViewModel state before replaying savedAction
-                val freshVm = OnboardingViewModel(activity.application, SavedStateHandle())
-                (activity.application as MyApplication).appComponent.inject(freshVm)
-                assertThat(freshVm.uiState.value.sqlEncrypt).isFalse()
-
-                freshVm.saveAccountAndComplete(savedAction)
-                runBlocking { freshVm.accountSave.first() }
-                assertThat(activity.prefHandler.encryptDatabase).isTrue()
-                assertThat(activity.prefHandler.getString(PrefKey.HOME_CURRENCY, null))
-                    .isEqualTo("USD")
-            }
         }
     }
 }

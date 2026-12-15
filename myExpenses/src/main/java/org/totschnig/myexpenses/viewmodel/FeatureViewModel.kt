@@ -34,8 +34,8 @@ class FeatureViewModel(application: Application) : AndroidViewModel(application)
                 postAsEvent(FeatureState.LanguageLoading(displayLanguage))
             }
 
-            override fun onError(throwable: Throwable) {
-                postAsEvent(FeatureState.Error(throwable))
+            override fun onError(throwable: Throwable, feature: Feature?) {
+                postAsEvent(FeatureState.Error(throwable, feature))
             }
 
             override fun onLanguageAvailable(language: String) {
@@ -49,7 +49,7 @@ class FeatureViewModel(application: Application) : AndroidViewModel(application)
     }
 
     sealed class FeatureState {
-        class Error(val throwable: Throwable) : FeatureState()
+        class Error(val throwable: Throwable, val feature: Feature? = null) : FeatureState()
         class FeatureLoading(val feature: Feature) : FeatureState()
         class LanguageLoading(val language: String) : FeatureState()
         class FeatureAvailable(val feature: Feature) : FeatureState()

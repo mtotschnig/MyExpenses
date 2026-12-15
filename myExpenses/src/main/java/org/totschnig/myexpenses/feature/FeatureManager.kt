@@ -299,5 +299,5 @@ interface Callback {
     fun onFeatureAvailable(feature: Feature) {}
     fun onAsyncStartedFeature(feature: Feature) {}
     fun onAsyncStartedLanguage(displayLanguage: String) {}
-    fun onError(throwable: Throwable) {}
+    fun onError(throwable: Throwable, feature: Feature? = null) {}
 }

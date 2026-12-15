@@ -418,7 +418,7 @@ abstract class BaseActivity :
     }
 
     @CallSuper
-    open fun onFeatureError(throwable: Throwable) {}
+    open fun onFeatureError(throwable: Throwable, feature: Feature? = null) {}
 
     fun harmonizeColors() {
         HarmonizedColors.applyToContextIfAvailable(
@@ -502,7 +502,7 @@ abstract class BaseActivity :
                             report(this)
                             message?.let { showSnackBar(it) }
                         }
-                        onFeatureError(featureState.throwable)
+                        onFeatureError(featureState.throwable, featureState.feature)
                     }
 
                     is FeatureViewModel.FeatureState.LanguageLoading -> showSnackBar(

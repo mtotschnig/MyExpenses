@@ -34,6 +34,7 @@ import org.totschnig.myexpenses.dialog.ConfirmationDialogFragment.Companion.KEY_
 import org.totschnig.myexpenses.dialog.ConfirmationDialogFragment.Companion.KEY_POSITIVE_BUTTON_LABEL
 import org.totschnig.myexpenses.dialog.ConfirmationDialogFragment.ConfirmationDialogListener
 import org.totschnig.myexpenses.dialog.getDisplayName
+import org.totschnig.myexpenses.feature.Feature
 import org.totschnig.myexpenses.injector
 import org.totschnig.myexpenses.preference.DecryptionException
 import org.totschnig.myexpenses.preference.PrefKey
@@ -214,6 +215,14 @@ class BackupRestoreActivity :
             }
         }
         if (savedInstanceState != null) {
+            val isRestoreAction =
+                intent.action == ACTION_RESTORE || intent.action == Intent.ACTION_VIEW
+            if (isRestoreAction &&
+                supportFragmentManager.fragments.isEmpty() &&
+                restoreViewModel.pendingRestoreArgs == null
+            ) {
+                abort()
+            }
             return
         }
         when (intent.action ?: "") {
@@ -384,10 +393,10 @@ class BackupRestoreActivity :
         abort()
     }
 
-    override fun onFeatureError(throwable: Throwable) {
+    override fun onFeatureError(throwable: Throwable, feature: Feature?) {
         val hadPendingRestore = restoreViewModel.pendingRestoreArgs != null
-        super.onFeatureError(throwable)
-        if (hadPendingRestore) {
+        super.onFeatureError(throwable, feature)
+        if (hadPendingRestore && (feature == null || feature == Feature.SQLCRYPT)) {
             showDismissibleSnackBar(
                 throwable.safeMessage,
                 object : Snackbar.Callback() {

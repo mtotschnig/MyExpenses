@@ -109,9 +109,11 @@ abstract class RestoreActivity : ProtectedFragmentActivity() {
         }
     }
 
-    override fun onFeatureError(throwable: Throwable) {
-        super.onFeatureError(throwable)
-        restoreViewModel.pendingRestoreArgs = null
+    override fun onFeatureError(throwable: Throwable, feature: Feature?) {
+        super.onFeatureError(throwable, feature)
+        if (feature == null || feature == Feature.SQLCRYPT) {
+            restoreViewModel.pendingRestoreArgs = null
+        }
     }
 
     private fun dispatchSqlCryptReadyIfLoaded() {

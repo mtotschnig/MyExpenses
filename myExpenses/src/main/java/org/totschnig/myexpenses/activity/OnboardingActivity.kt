@@ -19,6 +19,7 @@ import org.totschnig.myexpenses.compose.AppTheme
 import org.totschnig.myexpenses.compose.onboarding.OnboardingScreen
 import org.totschnig.myexpenses.dialog.ConfirmationDialogFragment
 import org.totschnig.myexpenses.dialog.RestoreFromCloudDialogFragment
+import org.totschnig.myexpenses.feature.Feature
 import org.totschnig.myexpenses.model.AccountType
 import org.totschnig.myexpenses.model.ContribFeature
 import org.totschnig.myexpenses.preference.PrefKey
@@ -171,7 +172,7 @@ class OnboardingActivity : SyncBackendSetupActivity() {
                     },
                     onGetStartedClick = {
                         viewModel.applyPrivacySettings()
-                        executeOrDeferForEncryption(viewModel.currentGetStartedAction)
+                        executeOrDeferForEncryption(PendingOnboardingAction.GetStarted)
                     }
                 )
             }
@@ -222,9 +223,11 @@ class OnboardingActivity : SyncBackendSetupActivity() {
         }
     }
 
-    override fun onFeatureError(throwable: Throwable) {
-        super.onFeatureError(throwable)
-        viewModel.setPendingAction(null)
+    override fun onFeatureError(throwable: Throwable, feature: Feature?) {
+        super.onFeatureError(throwable, feature)
+        if (feature == null || feature == Feature.SQLCRYPT) {
+            viewModel.setPendingAction(null)
+        }
     }
 
     private fun executeOrDeferForEncryption(action: PendingOnboardingAction) {
@@ -240,7 +243,7 @@ class OnboardingActivity : SyncBackendSetupActivity() {
 
     private fun executeAction(action: PendingOnboardingAction) {
         when (action) {
-            is PendingOnboardingAction.GetStarted -> viewModel.saveAccountAndComplete(action)
+            PendingOnboardingAction.GetStarted -> viewModel.saveAccountAndComplete()
 
             PendingOnboardingAction.Banking -> launchBanking()
 

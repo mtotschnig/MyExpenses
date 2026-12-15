@@ -13,7 +13,6 @@ import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.edit
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import java.io.File
 import java.io.IOException
@@ -61,16 +60,9 @@ import org.totschnig.myexpenses.util.crypt.EncryptionHelper
 import org.totschnig.myexpenses.util.io.FileCopyUtils
 import timber.log.Timber
 
-class RestoreViewModel(
-    application: Application,
-    private val savedStateHandle: SavedStateHandle
-) : ContentResolvingAndroidViewModel(application) {
+class RestoreViewModel(application: Application) : ContentResolvingAndroidViewModel(application) {
 
-    var pendingRestoreArgs: Bundle?
-        get() = savedStateHandle[KEY_PENDING_RESTORE_ARGS]
-        set(value) {
-            savedStateHandle[KEY_PENDING_RESTORE_ARGS] = value
-        }
+    var pendingRestoreArgs: Bundle? = null
 
     private val _publishProgress: MutableSharedFlow<String?> = MutableSharedFlow()
     private val _result: MutableStateFlow<Result<Unit>?> = MutableStateFlow(null)
@@ -579,6 +571,5 @@ class RestoreViewModel(
         const val KEY_PASSWORD = "passwordEncryption"
         const val KEY_FILE_PATH = "filePath"
         const val KEY_ENCRYPT = "encrypt"
-        private const val KEY_PENDING_RESTORE_ARGS = "pendingRestoreArgs"
     }
 }
