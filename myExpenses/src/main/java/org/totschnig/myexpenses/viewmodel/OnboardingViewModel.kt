@@ -54,7 +54,8 @@ data class OnboardingUiState(
     val autoBackupEnabled: Boolean = false,
     val selectedCurrencyCode: String = "EUR",
     val selectedAccountType: AccountType = AccountType.CASH,
-    val accountColor: Int = Account.DEFAULT_COLOR
+    val accountColor: Int = Account.DEFAULT_COLOR,
+    val isExecuting: Boolean = false
 )
 
 sealed interface PendingOnboardingAction {
@@ -98,6 +99,15 @@ class OnboardingViewModel(
 
     private val _pendingAction = MutableStateFlow<PendingOnboardingAction?>(null)
     val pendingAction: StateFlow<PendingOnboardingAction?> = _pendingAction.asStateFlow()
+
+    var isExecuting: Boolean
+        get() = _uiState.value.isExecuting
+        set(value) {
+            _uiState.update { it.copy(isExecuting = value) }
+        }
+
+    val isBusy: Boolean
+        get() = _pendingAction.value != null || _uiState.value.isExecuting
 
     fun setPendingAction(action: PendingOnboardingAction?) {
         _pendingAction.value = action
@@ -192,6 +202,7 @@ class OnboardingViewModel(
     }
 
     fun saveAccountAndComplete() {
+        if (isExecuting) return
         val currentState = _uiState.value
         val parsedAmount = amountState.text.toString().toBigDecimalOrNull() ?: BigDecimal.ZERO
         val rawLabel = labelState.text.toString()
@@ -205,6 +216,7 @@ class OnboardingViewModel(
             color = currentState.accountColor
         )
 
+        isExecuting = true
         viewModelScope.launch(context = coroutineContext()) {
             val result = runCatching {
                 prefHandler.isOnboardingCompleted = true
@@ -215,6 +227,7 @@ class OnboardingViewModel(
                 Unit
             }.onFailure {
                 prefHandler.isOnboardingCompleted = false
+                isExecuting = false
             }
 
             accountSaveChannel.send(result)

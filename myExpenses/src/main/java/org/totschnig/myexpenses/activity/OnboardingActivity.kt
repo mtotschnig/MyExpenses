@@ -231,7 +231,7 @@ class OnboardingActivity : SyncBackendSetupActivity() {
     }
 
     private fun executeOrDeferForEncryption(action: PendingOnboardingAction) {
-        if (viewModel.pendingAction.value != null) return
+        if (viewModel.isBusy) return
 
         if (prefHandler.encryptDatabase && !isSqlCryptLoaded) {
             viewModel.setPendingAction(action)
@@ -263,6 +263,7 @@ class OnboardingActivity : SyncBackendSetupActivity() {
     }
 
     override fun onBeforeStartRestore(args: Bundle) {
+        viewModel.isExecuting = true
         prefHandler.isOnboardingCompleted = true
     }
 
@@ -272,6 +273,7 @@ class OnboardingActivity : SyncBackendSetupActivity() {
             restartAfterRestore()
         }.onFailure {
             prefHandler.isOnboardingCompleted = false
+            viewModel.isExecuting = false
         }
     }
 
@@ -295,6 +297,7 @@ class OnboardingActivity : SyncBackendSetupActivity() {
     }
 
     private fun launchSyncAccounts(uuids: List<String>, syncAccountName: String) {
+        viewModel.isExecuting = true
         prefHandler.isOnboardingCompleted = true
         showSnackBarIndefinite(R.string.progress_dialog_fetching_data_from_sync_backend)
         syncViewModel.setupFromSyncAccounts(uuids, syncAccountName)
@@ -304,6 +307,7 @@ class OnboardingActivity : SyncBackendSetupActivity() {
                     start()
                 }.onFailure {
                     prefHandler.isOnboardingCompleted = false
+                    viewModel.isExecuting = false
                     showDismissibleSnackBar(it.safeMessage)
                 }
             }

@@ -137,7 +137,10 @@ class OnboardingEncryptionTest {
             scenario.recreate()
             composeTestRule.waitForIdle()
 
-            // 1 from attachBaseContext + 1 from onSqlCryptReady()
+            // 1 from attachBaseContext + 1 from onSqlCryptReady().
+            // :sqlcrypt is absent from the unit-test classpath, so saveAccountAndComplete() writes
+            // HOME_CURRENCY before failing on DB open and leaves the activity open for the
+            // non-replay checks below.
             assertThat(initActivityCalls).isEqualTo(2)
             scenario.onActivity { activity ->
                 assertThat(activity.prefHandler.getString(PrefKey.HOME_CURRENCY, null))

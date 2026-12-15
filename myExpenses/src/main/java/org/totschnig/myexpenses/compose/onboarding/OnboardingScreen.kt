@@ -105,7 +105,7 @@ fun OnboardingScreen(
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val pendingAction by viewModel.pendingAction.collectAsState()
-    val isBusy = pendingAction != null
+    val isBusy = pendingAction != null || uiState.isExecuting
     val context = LocalContext.current
     val defaultLabel = stringResource(R.string.default_account_name)
 

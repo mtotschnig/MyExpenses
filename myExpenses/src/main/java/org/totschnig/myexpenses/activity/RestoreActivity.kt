@@ -116,8 +116,13 @@ abstract class RestoreActivity : ProtectedFragmentActivity() {
         }
     }
 
+    override fun showWindow() {
+        super.showWindow()
+        dispatchSqlCryptReadyIfLoaded()
+    }
+
     private fun dispatchSqlCryptReadyIfLoaded() {
-        if (isSqlCryptLoaded) {
+        if (isSqlCryptLoaded && !requireApplication().isLocked) {
             val pendingArgs = restoreViewModel.pendingRestoreArgs
             if (pendingArgs != null) {
                 restoreViewModel.pendingRestoreArgs = null
