@@ -62,7 +62,7 @@ class OnboardingActivity : SyncBackendSetupActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        if (prefHandler.isOnboardingCompleted) {
+        if (prefHandler.isOnboardingCompleted && !viewModel.isExecuting) {
             startActivity(Intent(this, MyExpensesV2::class.java))
             finish()
             return
@@ -85,12 +85,26 @@ class OnboardingActivity : SyncBackendSetupActivity() {
 
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.accountSave.collect { result ->
-                    result.onSuccess {
-                        start()
-                    }.onFailure {
-                        CrashHandler.report(it)
-                        showSnackBar(it.safeMessage)
+                launch {
+                    viewModel.accountSave.collect { result ->
+                        result.onSuccess {
+                            start()
+                        }.onFailure {
+                            CrashHandler.report(it)
+                            showSnackBar(it.safeMessage)
+                        }
+                    }
+                }
+                launch {
+                    syncViewModel.syncSetupResult.collect { result ->
+                        dismissSnackBar()
+                        result.onSuccess {
+                            prefHandler.isOnboardingCompleted = true
+                            start()
+                        }.onFailure {
+                            viewModel.isExecuting = false
+                            showDismissibleSnackBar(it.safeMessage)
+                        }
                     }
                 }
             }
@@ -265,15 +279,14 @@ class OnboardingActivity : SyncBackendSetupActivity() {
 
     override fun onBeforeStartRestore(args: Bundle) {
         viewModel.isExecuting = true
-        prefHandler.isOnboardingCompleted = true
     }
 
     override fun onPostRestoreTask(result: Result<Unit>) {
         super.onPostRestoreTask(result)
         result.onSuccess {
+            prefHandler.isOnboardingCompleted = true
             restartAfterRestore()
         }.onFailure {
-            prefHandler.isOnboardingCompleted = false
             viewModel.isExecuting = false
         }
     }
@@ -299,19 +312,8 @@ class OnboardingActivity : SyncBackendSetupActivity() {
 
     private fun launchSyncAccounts(uuids: List<String>, syncAccountName: String) {
         viewModel.isExecuting = true
-        prefHandler.isOnboardingCompleted = true
         showSnackBarIndefinite(R.string.progress_dialog_fetching_data_from_sync_backend)
         syncViewModel.setupFromSyncAccounts(uuids, syncAccountName)
-            .observe(this) { result ->
-                dismissSnackBar()
-                result.onSuccess {
-                    start()
-                }.onFailure {
-                    prefHandler.isOnboardingCompleted = false
-                    viewModel.isExecuting = false
-                    showDismissibleSnackBar(it.safeMessage)
-                }
-            }
     }
 
     override fun onNegative(args: Bundle) {
