@@ -107,7 +107,7 @@ fun OnboardingScreen(
     val pendingAction by viewModel.pendingAction.collectAsState()
     val isDatabaseOpened by viewModel.isDatabaseOpened.collectAsState()
     val isBusy = pendingAction != null || uiState.isExecuting
-    val isEncryptionEditable = !isBusy && !isDatabaseOpened && !viewModel.isEncryptionModeLocked
+    val isEncryptionEditable = !isBusy && !isDatabaseOpened && !uiState.isEncryptionModeLocked
     val context = LocalContext.current
     val defaultLabel = stringResource(R.string.default_account_name)
 

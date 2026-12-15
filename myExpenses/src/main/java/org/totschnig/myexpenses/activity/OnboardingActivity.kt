@@ -81,7 +81,7 @@ class OnboardingActivity : SyncBackendSetupActivity() {
                 CrashHandler.report(e)
             }
         }
-        viewModel.initSqlEncrypt()
+        viewModel.refreshEncryptionState()
 
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -107,6 +107,7 @@ class OnboardingActivity : SyncBackendSetupActivity() {
                                 start()
                             }.onFailure { throwable ->
                                 viewModel.isExecuting = false
+                                viewModel.refreshEncryptionState()
                                 showDismissibleSnackBar(throwable.safeMessage)
                             }
                             syncViewModel.syncSetupResultProcessed()
@@ -200,6 +201,11 @@ class OnboardingActivity : SyncBackendSetupActivity() {
                 )
             }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        viewModel.refreshEncryptionState()
     }
 
     override fun onCreateOptionsMenu(menu: Menu) = false
@@ -297,6 +303,7 @@ class OnboardingActivity : SyncBackendSetupActivity() {
             restartAfterRestore()
         }.onFailure {
             viewModel.isExecuting = false
+            viewModel.refreshEncryptionState()
         }
     }
 

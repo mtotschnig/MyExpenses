@@ -368,29 +368,43 @@ open class SyncViewModel(application: Application) : ContentResolvingAndroidView
         accountName: String
     ) {
         val selectedUuids = accounts.mapNotNull { it.uuid }.toSet()
-        accounts.forEach {
-            doSave(it, resumeExisting = true)
+        val trackedUuids = prefHandler.getStringSet(KEY_PENDING_SYNC_SETUP_UUIDS)
+            .orEmpty()
+            .toMutableSet()
+
+        accounts.forEach { account ->
+            val uuid = account.uuid
+            if (uuid != null && repository.findAccountByUuid(uuid) == null) {
+                trackedUuids.add(uuid)
+                prefHandler.putStringSet(KEY_PENDING_SYNC_SETUP_UUIDS, trackedUuids.toSet())
+            }
+            doSave(account, resumeExisting = true)
         }
-        val staleAccountIds = contentResolver.query(
-            TransactionProvider.ACCOUNTS_URI,
-            arrayOf(KEY_ROWID, KEY_UUID),
-            "$KEY_SYNC_ACCOUNT_NAME = ?",
-            arrayOf(accountName),
-            null
-        )?.use { cursor ->
-            buildList {
-                while (cursor.moveToNext()) {
-                    if (cursor.getString(1) !in selectedUuids) {
-                        add(cursor.getLong(0))
+
+        val deselectedTrackedUuids = trackedUuids - selectedUuids
+        if (deselectedTrackedUuids.isNotEmpty()) {
+            val staleAccountIds = contentResolver.query(
+                TransactionProvider.ACCOUNTS_URI,
+                arrayOf(KEY_ROWID, KEY_UUID),
+                "$KEY_SYNC_ACCOUNT_NAME = ?",
+                arrayOf(accountName),
+                null
+            )?.use { cursor ->
+                buildList {
+                    while (cursor.moveToNext()) {
+                        if (cursor.getString(1) in deselectedTrackedUuids) {
+                            add(cursor.getLong(0))
+                        }
                     }
                 }
+            }.orEmpty()
+            if (staleAccountIds.isNotEmpty()) {
+                staleAccountIds.forEach { repository.deleteAccount(it) }
+                licenceHandler.updateNewAccountEnabled()
+                updateTransferShortcut()
             }
-        }.orEmpty()
-        if (staleAccountIds.isNotEmpty()) {
-            staleAccountIds.forEach { repository.deleteAccount(it) }
-            licenceHandler.updateNewAccountEnabled()
-            updateTransferShortcut()
         }
+        prefHandler.remove(KEY_PENDING_SYNC_SETUP_UUIDS)
     }
 
     fun setupFromSyncAccounts(
@@ -413,6 +427,12 @@ open class SyncViewModel(application: Application) : ContentResolvingAndroidView
                         )
                     }
                     .toList()
+                val fetchedUuids = accounts.mapNotNull { it.uuid }.toSet()
+                if (!fetchedUuids.containsAll(accountUuids)) {
+                    throw IOException(
+                        "Could not load all selected sync accounts. Please try again."
+                    )
+                }
                 saveSyncAccountsForSetup(accounts, accountName)
                 GenericAccountService.activateSync(accountName, prefHandler)
             }
@@ -442,6 +462,7 @@ open class SyncViewModel(application: Application) : ContentResolvingAndroidView
 
     companion object {
         const val KEY_ORIGINAL_ACCOUNT_NAME = "originalAccountName"
+        private const val KEY_PENDING_SYNC_SETUP_UUIDS = "pending_sync_setup_uuids"
     }
 
     @Parcelize

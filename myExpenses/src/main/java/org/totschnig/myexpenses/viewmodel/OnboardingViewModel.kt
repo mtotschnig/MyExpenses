@@ -54,7 +54,8 @@ data class OnboardingUiState(
     val selectedCurrencyCode: String = "EUR",
     val selectedAccountType: AccountType = AccountType.CASH,
     val accountColor: Int = Account.DEFAULT_COLOR,
-    val isExecuting: Boolean = false
+    val isExecuting: Boolean = false,
+    val isEncryptionModeLocked: Boolean = false
 )
 
 sealed interface PendingOnboardingAction {
@@ -185,8 +186,13 @@ class OnboardingViewModel(
         _uiState.update { it.copy(accountColor = color) }
     }
 
-    fun initSqlEncrypt() {
-        _uiState.update { it.copy(sqlEncrypt = prefHandler.encryptDatabase) }
+    fun refreshEncryptionState() {
+        _uiState.update {
+            it.copy(
+                sqlEncrypt = prefHandler.encryptDatabase,
+                isEncryptionModeLocked = isEncryptionModeLocked
+            )
+        }
     }
 
     fun setSqlEncrypt(enabled: Boolean) {
