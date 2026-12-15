@@ -3,6 +3,7 @@ package org.totschnig.myexpenses.widget
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
@@ -60,6 +61,16 @@ abstract class BaseWidget(private val protectionKey: PrefKey) : AppWidgetProvide
                 AppWidgetManager.EXTRA_APPWIDGET_IDS
             )
                 ?.let { onUpdate(context, AppWidgetManager.getInstance(context), it) }
+
+            Intent.ACTION_MY_PACKAGE_REPLACED -> {
+                val appWidgetManager = AppWidgetManager.getInstance(context)
+                val appWidgetIds = appWidgetManager.getAppWidgetIds(
+                    ComponentName(context, javaClass)
+                )
+                if (appWidgetIds.isNotEmpty()) {
+                    onUpdate(context, appWidgetManager, appWidgetIds)
+                }
+            }
 
             else -> super.onReceive(context, intent)
         }
