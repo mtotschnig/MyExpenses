@@ -230,4 +230,52 @@ class OnboardingEncryptionTest {
             getStartedButton.assertIsNotEnabled()
         }
     }
+
+    @Test
+    fun persistedEncryptionPreferenceInitializesToggleAndDefersGetStarted() {
+        val requestedFeatures = mutableListOf<Feature>()
+        testApp.featureManagerDelegate = object : FeatureManager() {
+            override fun isFeatureInstalled(feature: Feature, context: Context) =
+                feature != Feature.SQLCRYPT
+
+            override fun requestFeature(feature: Feature, context: Context) {
+                requestedFeatures.add(feature)
+            }
+        }
+
+        testApp.appComponent.prefHandler().putBoolean(PrefKey.ENCRYPT_DATABASE, true)
+
+        ActivityScenario.launch<OnboardingActivity>(
+            Intent(targetContext, OnboardingActivity::class.java)
+        ).use { scenario ->
+            scenario.onActivity { activity ->
+                val vm = ViewModelProvider(activity)[OnboardingViewModel::class.java]
+                assertThat(vm.uiState.value.sqlEncrypt).isTrue()
+            }
+
+            composeTestRule.onNodeWithTag(TestTags.Onboarding.STEP_1_NEXT)
+                .performScrollTo()
+                .performClick()
+            composeTestRule.waitForIdle()
+
+            composeTestRule.onNodeWithTag(TestTags.Onboarding.STEP_2_NEXT)
+                .performScrollTo()
+                .performClick()
+            composeTestRule.waitForIdle()
+
+            val getStartedButton =
+                composeTestRule.onNodeWithText(
+                    targetContext.getString(R.string.onboarding_get_started)
+                )
+            getStartedButton.performClick()
+            composeTestRule.waitForIdle()
+
+            assertThat(requestedFeatures).containsExactly(Feature.SQLCRYPT)
+            getStartedButton.assertIsNotEnabled()
+            scenario.onActivity { activity ->
+                assertThat(activity.prefHandler.encryptDatabase).isTrue()
+                assertThat(activity.prefHandler.isOnboardingCompleted).isFalse()
+            }
+        }
+    }
 }

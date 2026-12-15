@@ -194,7 +194,6 @@ open class MyApplication :
                 !featureManager.isFeatureInstalled(Feature.SQLCRYPT, this)
         if (hasIncompleteOnboarding && isMissingSqlCrypt) {
             prefHandler.isOnboardingCompleted = false
-            prefHandler.putBoolean(PrefKey.ENCRYPT_DATABASE, false)
         }
         currencyContext.preload()
         NotificationBuilderWrapper.createChannels(this)
