@@ -42,7 +42,9 @@ open class DatabaseCurrencyContext(
     dispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : CurrencyContext {
     private val contentResolver: ContentResolver = application.contentResolver
-    private val instances = ConcurrentHashMap<String, CurrencyUnit>()
+
+    @Volatile
+    private var instances = ConcurrentHashMap<String, CurrencyUnit>()
     private val scope = CoroutineScope(dispatcher + SupervisorJob())
 
     @Volatile
@@ -57,7 +59,7 @@ open class DatabaseCurrencyContext(
 
     override fun onDatabaseClosed() {
         databaseReady = false
-        instances.clear()
+        instances = ConcurrentHashMap()
     }
 
     private fun Cursor.toCurrencyUnit(): CurrencyUnit {
@@ -98,6 +100,7 @@ open class DatabaseCurrencyContext(
     }
 
     private fun preloadCurrencies() {
+        val cache = instances
         val usedCurrencies = mutableSetOf<String>()
         // Ensure home currency is preloaded even if no accounts exist yet
         usedCurrencies.add(homeCurrencyString)
@@ -129,7 +132,7 @@ open class DatabaseCurrencyContext(
         )?.use { cursor ->
             while (cursor.moveToNext()) {
                 cursor.toCurrencyUnit().let { unit ->
-                    instances[unit.code] = unit
+                    cache[unit.code] = unit
                 }
             }
         }
@@ -145,7 +148,8 @@ open class DatabaseCurrencyContext(
             return fallbackCurrencyUnit(currencyCode)
         }
 
-        return instances.getOrPut(currencyCode) {
+        val cache = instances
+        return cache.getOrPut(currencyCode) {
             fetchCurrency(currencyCode)
         }
     }
