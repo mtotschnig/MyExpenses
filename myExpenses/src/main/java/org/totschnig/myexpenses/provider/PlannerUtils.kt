@@ -485,13 +485,14 @@ class PlannerUtils @Inject constructor(
             "Looking for event with uuid %s did not find, now reconstructing from cache",
             uuid
         )
-        val restored = contentResolver.query(
+        val cachedEvents = contentResolver.query(
             TransactionProvider.EVENT_CACHE_URI,
             eventProjection,
             "${CalendarContract.Events.DESCRIPTION} LIKE ?",
             arrayOf("%$uuid%"),
             null
-        )?.use { event ->
+        ) ?: return 0
+        val restored = cachedEvents.use { event ->
             if (!event.moveToFirst()) return@use null
             val eventValues = ContentValues().apply {
                 put(CalendarContract.Events.CALENDAR_ID, calendarId)
