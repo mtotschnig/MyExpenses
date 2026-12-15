@@ -5471,19 +5471,19 @@
         <error line="1137" column="101" source="standard:max-line-length" />
     </file>
     <file name="src/main/java/org/totschnig/myexpenses/provider/BaseTransactionProvider.kt">
-        <error line="303" column="101" source="standard:max-line-length" />
         <error line="304" column="101" source="standard:max-line-length" />
-        <error line="309" column="101" source="standard:max-line-length" />
-        <error line="312" column="101" source="standard:max-line-length" />
-        <error line="331" column="101" source="standard:max-line-length" />
-        <error line="333" column="100" source="standard:max-line-length" />
-        <error line="335" column="100" source="standard:max-line-length" />
-        <error line="337" column="100" source="standard:max-line-length" />
-        <error line="339" column="100" source="standard:max-line-length" />
-        <error line="1240" column="101" source="standard:max-line-length" />
-        <error line="1373" column="101" source="standard:max-line-length" />
-        <error line="1392" column="101" source="standard:max-line-length" />
-        <error line="1411" column="101" source="standard:max-line-length" />
+        <error line="305" column="101" source="standard:max-line-length" />
+        <error line="310" column="101" source="standard:max-line-length" />
+        <error line="313" column="101" source="standard:max-line-length" />
+        <error line="332" column="101" source="standard:max-line-length" />
+        <error line="334" column="100" source="standard:max-line-length" />
+        <error line="336" column="100" source="standard:max-line-length" />
+        <error line="338" column="100" source="standard:max-line-length" />
+        <error line="340" column="100" source="standard:max-line-length" />
+        <error line="1241" column="101" source="standard:max-line-length" />
+        <error line="1374" column="101" source="standard:max-line-length" />
+        <error line="1393" column="101" source="standard:max-line-length" />
+        <error line="1412" column="101" source="standard:max-line-length" />
     </file>
     <file name="src/main/java/org/totschnig/myexpenses/provider/ChangeLogTriggers.kt">
         <error line="126" column="5" source="standard:comment-spacing" />
