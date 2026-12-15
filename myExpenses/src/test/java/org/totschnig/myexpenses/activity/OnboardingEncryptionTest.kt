@@ -344,6 +344,10 @@ class OnboardingEncryptionTest {
             fun saveForTest(account: Account, resumeExisting: Boolean) {
                 doSave(account, resumeExisting)
             }
+
+            fun saveSetupForTest(accounts: List<Account>, accountName: String) {
+                saveSyncAccountsForSetup(accounts, accountName)
+            }
         }
         testApp.appComponent.inject(syncViewModel)
 
@@ -356,18 +360,31 @@ class OnboardingEncryptionTest {
             syncAccountName = "backend-a",
             exchangeRate = 1.5
         )
+        val deselectedAccount = Account(
+            label = "Deselected Sync",
+            currency = "USD",
+            type = accountType,
+            uuid = "sync-uuid-2",
+            syncAccountName = "backend-a"
+        )
 
-        // Simulate partial import: raw row inserted before fraction digits / exchange rate setup
+        // Simulate partial import: raw rows inserted before fraction digits / exchange rate setup
         testApp.contentResolver.insert(
             TransactionProvider.ACCOUNTS_URI,
             account.toContentValues().apply { put(KEY_UUID, account.uuid) }
         )
+        testApp.contentResolver.insert(
+            TransactionProvider.ACCOUNTS_URI,
+            deselectedAccount.toContentValues().apply { put(KEY_UUID, deselectedAccount.uuid) }
+        )
         val existingId = repository.findAccountByUuid("sync-uuid-1")
         assertThat(existingId).isNotNull()
+        assertThat(repository.findAccountByUuid("sync-uuid-2")).isNotNull()
 
-        // Retrying for the same backend and UUID succeeds and finishes setup without duplicate insert
-        syncViewModel.saveForTest(account.copy(type = AccountType.CASH), resumeExisting = true)
+        // Retrying with only sync-uuid-1 resumes it, finishes setup, and removes deselected sync-uuid-2
+        syncViewModel.saveSetupForTest(listOf(account.copy(type = AccountType.CASH)), "backend-a")
         assertThat(repository.findAccountByUuid("sync-uuid-1")).isEqualTo(existingId)
+        assertThat(repository.findAccountByUuid("sync-uuid-2")).isNull()
 
         testApp.contentResolver.query(
             TransactionProvider.CURRENCIES_URI,
@@ -386,6 +403,51 @@ class OnboardingEncryptionTest {
                 account.copy(type = AccountType.CASH, syncAccountName = "backend-b"),
                 resumeExisting = true
             )
+        }
+    }
+
+    @Test
+    fun encryptionToggleLocksAfterDatabaseOpens() {
+        ActivityScenario.launch<OnboardingActivity>(
+            Intent(targetContext, OnboardingActivity::class.java)
+        ).use { scenario ->
+            composeTestRule.onNodeWithTag(TestTags.Onboarding.STEP_1_NEXT)
+                .performScrollTo()
+                .performClick()
+            composeTestRule.waitForIdle()
+
+            val encryptNode = composeTestRule.onNodeWithText(
+                targetContext.getString(R.string.encrypt_database)
+            )
+            encryptNode.assertIsEnabled()
+
+            // Simulate canceled banking or partial sync import opening the plaintext database
+            scenario.onActivity { activity ->
+                testApp.appComponent.repository().requireAccountTypeForSync(PREDEFINED_NAME_CASH)
+                val vm = ViewModelProvider(activity)[OnboardingViewModel::class.java]
+                assertThat(vm.isEncryptionModeLocked).isTrue()
+            }
+            composeTestRule.waitForIdle()
+
+            encryptNode.assertIsNotEnabled()
+            scenario.onActivity { activity ->
+                val vm = ViewModelProvider(activity)[OnboardingViewModel::class.java]
+                vm.setSqlEncrypt(true)
+                assertThat(vm.uiState.value.sqlEncrypt).isFalse()
+                assertThat(activity.prefHandler.encryptDatabase).isFalse()
+            }
+
+            // Even if in-memory DB state resets (e.g. after process death), existing DB file keeps it locked
+            testApp.appComponent.currencyContext().onDatabaseClosed()
+            scenario.recreate()
+            composeTestRule.waitForIdle()
+            scenario.onActivity { activity ->
+                val vm = ViewModelProvider(activity)[OnboardingViewModel::class.java]
+                assertThat(vm.isEncryptionModeLocked).isTrue()
+                vm.setSqlEncrypt(true)
+                assertThat(vm.uiState.value.sqlEncrypt).isFalse()
+                assertThat(activity.prefHandler.encryptDatabase).isFalse()
+            }
         }
     }
 }

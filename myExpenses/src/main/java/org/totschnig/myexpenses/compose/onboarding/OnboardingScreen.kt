@@ -105,7 +105,9 @@ fun OnboardingScreen(
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val pendingAction by viewModel.pendingAction.collectAsState()
+    val isDatabaseOpened by viewModel.isDatabaseOpened.collectAsState()
     val isBusy = pendingAction != null || uiState.isExecuting
+    val isEncryptionEditable = !isBusy && !isDatabaseOpened && !viewModel.isEncryptionModeLocked
     val context = LocalContext.current
     val defaultLabel = stringResource(R.string.default_account_name)
 
@@ -208,6 +210,7 @@ fun OnboardingScreen(
                                             )
                                             SafeguardsStep(
                                                 sqlEncrypt = uiState.sqlEncrypt,
+                                                sqlEncryptEnabled = isEncryptionEditable,
                                                 onSqlEncryptChanged = {
                                                     viewModel.setSqlEncrypt(it)
                                                 },
@@ -288,6 +291,7 @@ fun OnboardingScreen(
                     SecurityPrivacyCard(
                         uiState = uiState,
                         viewModel = viewModel,
+                        sqlEncryptEnabled = isEncryptionEditable,
                         onLearnMoreEncrypt = onLearnMoreEncrypt
                     )
 
@@ -425,6 +429,7 @@ private fun HowItWorksCard(
 private fun SecurityPrivacyCard(
     uiState: OnboardingUiState,
     viewModel: OnboardingViewModel,
+    sqlEncryptEnabled: Boolean,
     onLearnMoreEncrypt: () -> Unit
 ) {
     val isCurrentActive = uiState.activeChapter == SECURITY_PRIVACY
@@ -444,6 +449,7 @@ private fun SecurityPrivacyCard(
     ) {
         SafeguardsStep(
             sqlEncrypt = uiState.sqlEncrypt,
+            sqlEncryptEnabled = sqlEncryptEnabled,
             onSqlEncryptChanged = { viewModel.setSqlEncrypt(it) },
             trackingEnabled = uiState.trackingEnabled,
             onTrackingChanged = { viewModel.setTrackingEnabled(it) },

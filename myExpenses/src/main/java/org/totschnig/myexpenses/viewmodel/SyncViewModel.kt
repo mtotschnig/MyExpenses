@@ -24,6 +24,7 @@ import kotlinx.coroutines.launch
 import kotlinx.parcelize.Parcelize
 import org.totschnig.myexpenses.MyApplication
 import org.totschnig.myexpenses.db2.createAccount
+import org.totschnig.myexpenses.db2.deleteAccount
 import org.totschnig.myexpenses.db2.findAccountByUuid
 import org.totschnig.myexpenses.db2.findAccountByUuidWithExtraColumn
 import org.totschnig.myexpenses.db2.loadAccount
@@ -362,6 +363,36 @@ open class SyncViewModel(application: Application) : ContentResolvingAndroidView
         )
     }
 
+    protected fun saveSyncAccountsForSetup(
+        accounts: List<Account>,
+        accountName: String
+    ) {
+        val selectedUuids = accounts.mapNotNull { it.uuid }.toSet()
+        accounts.forEach {
+            doSave(it, resumeExisting = true)
+        }
+        val staleAccountIds = contentResolver.query(
+            TransactionProvider.ACCOUNTS_URI,
+            arrayOf(KEY_ROWID, KEY_UUID),
+            "$KEY_SYNC_ACCOUNT_NAME = ?",
+            arrayOf(accountName),
+            null
+        )?.use { cursor ->
+            buildList {
+                while (cursor.moveToNext()) {
+                    if (cursor.getString(1) !in selectedUuids) {
+                        add(cursor.getLong(0))
+                    }
+                }
+            }
+        }.orEmpty()
+        if (staleAccountIds.isNotEmpty()) {
+            staleAccountIds.forEach { repository.deleteAccount(it) }
+            licenceHandler.updateNewAccountEnabled()
+            updateTransferShortcut()
+        }
+    }
+
     fun setupFromSyncAccounts(
         accountUuids: List<String>,
         accountName: String
@@ -371,7 +402,7 @@ open class SyncViewModel(application: Application) : ContentResolvingAndroidView
                 getApplication<MyApplication>(),
                 accountName
             ).mapCatching { syncBackendProvider ->
-                syncBackendProvider.remoteAccountList
+                val accounts = syncBackendProvider.remoteAccountList
                     .asSequence()
                     .mapNotNull { it.getOrNull() }
                     .filter { accountMetaData -> accountUuids.contains(accountMetaData.uuid) }
@@ -381,9 +412,8 @@ open class SyncViewModel(application: Application) : ContentResolvingAndroidView
                             accountName
                         )
                     }
-                    .forEach {
-                        doSave(it, resumeExisting = true)
-                    }
+                    .toList()
+                saveSyncAccountsForSetup(accounts, accountName)
                 GenericAccountService.activateSync(accountName, prefHandler)
             }
             _syncSetupResult.value = result

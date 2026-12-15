@@ -6,6 +6,7 @@ import androidx.compose.foundation.text.input.TextFieldState
 import androidx.lifecycle.viewModelScope
 import java.math.BigDecimal
 import javax.inject.Inject
+import javax.inject.Named
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -14,6 +15,7 @@ import kotlinx.coroutines.launch
 import org.totschnig.myexpenses.MyApplication
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.db2.findAccountType
+import org.totschnig.myexpenses.di.AppComponent
 import org.totschnig.myexpenses.model.AccountType
 import org.totschnig.myexpenses.model2.Account
 import org.totschnig.myexpenses.preference.PrefKey
@@ -82,6 +84,11 @@ class OnboardingViewModel(
     @Inject
     lateinit var crashHandler: CrashHandler
 
+    @Inject
+    @Named(AppComponent.DATABASE_NAME)
+    @JvmSuppressWildcards
+    lateinit var provideDatabaseName: (Boolean) -> String
+
     // Form Text Fields (retained by ViewModel across rotation)
     val labelState = TextFieldState()
     val amountState = TextFieldState("0")
@@ -109,6 +116,18 @@ class OnboardingViewModel(
 
     val isBusy: Boolean
         get() = _pendingAction.value != null || _uiState.value.isExecuting
+
+    val isDatabaseOpened: StateFlow<Boolean>
+        get() = currencyContext.isDatabaseOpened
+
+    val isEncryptionModeLocked: Boolean
+        get() = isDatabaseOpened.value || hasExistingDatabaseFile
+
+    private val hasExistingDatabaseFile: Boolean
+        get() = repository.context.let { context ->
+            context.getDatabasePath(provideDatabaseName(false)).exists() ||
+                context.getDatabasePath(provideDatabaseName(true)).exists()
+        }
 
     fun setPendingAction(action: PendingOnboardingAction?) {
         _pendingAction.value = action
@@ -166,8 +185,12 @@ class OnboardingViewModel(
         _uiState.update { it.copy(accountColor = color) }
     }
 
+    fun initSqlEncrypt() {
+        _uiState.update { it.copy(sqlEncrypt = prefHandler.encryptDatabase) }
+    }
+
     fun setSqlEncrypt(enabled: Boolean) {
-        if (isExecuting) return
+        if (isExecuting || isEncryptionModeLocked) return
         prefHandler.putBoolean(PrefKey.ENCRYPT_DATABASE, enabled)
         if (!enabled) {
             setPendingAction(null)
@@ -190,7 +213,9 @@ class OnboardingViewModel(
     fun applyPrivacySettings() {
         val currentState = _uiState.value
         val passphrase = backupPassphraseState.text.toString()
-        prefHandler.putBoolean(PrefKey.ENCRYPT_DATABASE, currentState.sqlEncrypt)
+        if (!isEncryptionModeLocked) {
+            prefHandler.putBoolean(PrefKey.ENCRYPT_DATABASE, currentState.sqlEncrypt)
+        }
         prefHandler.putBoolean(PrefKey.TRACKING, currentState.trackingEnabled)
         tracker.setEnabled(currentState.trackingEnabled)
         prefHandler.putBoolean(PrefKey.CRASHREPORT_ENABLED, currentState.crashReportsEnabled)

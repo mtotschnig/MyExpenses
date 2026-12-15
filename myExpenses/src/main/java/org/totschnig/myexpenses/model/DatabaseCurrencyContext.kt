@@ -12,6 +12,9 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import org.totschnig.myexpenses.MyApplication
 import org.totschnig.myexpenses.preference.PrefHandler
@@ -47,18 +50,18 @@ open class DatabaseCurrencyContext(
     private var instances = ConcurrentHashMap<String, CurrencyUnit>()
     private val scope = CoroutineScope(dispatcher + SupervisorJob())
 
-    @Volatile
-    private var databaseReady = false
+    private val _isDatabaseOpened = MutableStateFlow(false)
+    override val isDatabaseOpened: StateFlow<Boolean> = _isDatabaseOpened.asStateFlow()
 
     private val canQueryDatabase: Boolean
-        get() = prefHandler.isOnboardingCompleted || databaseReady
+        get() = prefHandler.isOnboardingCompleted || _isDatabaseOpened.value
 
     override fun onDatabaseOpened() {
-        databaseReady = true
+        _isDatabaseOpened.value = true
     }
 
     override fun onDatabaseClosed() {
-        databaseReady = false
+        _isDatabaseOpened.value = false
         instances = ConcurrentHashMap()
     }
 

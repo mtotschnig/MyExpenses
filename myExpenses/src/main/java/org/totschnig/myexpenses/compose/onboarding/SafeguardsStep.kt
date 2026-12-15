@@ -57,6 +57,7 @@ fun SafeguardsStep(
     onLearnMoreEncrypt: () -> Unit,
     onNextClick: () -> Unit,
     modifier: Modifier = Modifier,
+    sqlEncryptEnabled: Boolean = true,
     supportsTrackingAndCrashReporting: Boolean = distribution.supportsTrackingAndCrashReporting
 ) {
     val context = LocalContext.current
@@ -77,6 +78,7 @@ fun SafeguardsStep(
                 .fillMaxWidth()
                 .toggleable(
                     value = sqlEncrypt,
+                    enabled = sqlEncryptEnabled,
                     onValueChange = onSqlEncryptChanged,
                     role = Role.Switch
                 ),
@@ -97,6 +99,7 @@ fun SafeguardsStep(
             }
             Switch(
                 checked = sqlEncrypt,
+                enabled = sqlEncryptEnabled,
                 onCheckedChange = null
             )
         }

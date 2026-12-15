@@ -81,7 +81,7 @@ class OnboardingActivity : SyncBackendSetupActivity() {
                 CrashHandler.report(e)
             }
         }
-        viewModel.setSqlEncrypt(prefHandler.encryptDatabase)
+        viewModel.initSqlEncrypt()
 
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
