@@ -47,6 +47,7 @@ import org.totschnig.myexpenses.viewmodel.OnboardingViewModel
 import org.totschnig.myexpenses.viewmodel.SyncViewModel
 
 @RunWith(AndroidJUnit4::class)
+@Suppress("LongMethod")
 class OnboardingEncryptionTest {
 
     @get:Rule
@@ -64,7 +65,6 @@ class OnboardingEncryptionTest {
     }
 
     @Test
-    @Suppress("LongMethod")
     fun togglingEncryptionDefersSqlCryptRequestUntilGetStartedAndResumesOnce() {
         var sqlCryptInstalled = false
         var initActivityCalls = 0
