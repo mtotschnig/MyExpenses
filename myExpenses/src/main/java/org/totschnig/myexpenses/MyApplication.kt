@@ -186,11 +186,13 @@ open class MyApplication :
         }
         licenceHandler.init()
         appComponent.ocrFeature()?.init(this)
-        if (prefHandler.getBoolean(PrefKey.ONBOARDING_COMPLETED, false) &&
-            prefHandler.getInt(PrefKey.CURRENT_VERSION, -1) == -1 &&
+        val hasIncompleteOnboarding =
+            prefHandler.getBoolean(PrefKey.ONBOARDING_COMPLETED, false) &&
+                prefHandler.getInt(PrefKey.CURRENT_VERSION, -1) == -1
+        val isMissingSqlCrypt =
             prefHandler.encryptDatabase &&
-            !featureManager.isFeatureInstalled(Feature.SQLCRYPT, this)
-        ) {
+                !featureManager.isFeatureInstalled(Feature.SQLCRYPT, this)
+        if (hasIncompleteOnboarding && isMissingSqlCrypt) {
             prefHandler.isOnboardingCompleted = false
             prefHandler.putBoolean(PrefKey.ENCRYPT_DATABASE, false)
         }
