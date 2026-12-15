@@ -1,75 +1,261 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="help_menu_commands">Meniu Comenzi</string>
-    <string name="help_contextual_actions">Acţiuni contextuale</string>
-    <string name="help_contextual_actions_help">Meniul contextual apare ţinând apăsat pe o tranzacție.</string>
-    <string name="help_form_fields">Campuri Formular</string>
-    <string name="cab_delete_help_text">Şterge elementele selectate</string>
-    <string name="cab_edit_help_text">Editează elementul selectat</string>
-    <string name="help_MyExpenses_title">Lista tranzacţii</string>
-    <string name="menu_status_handle_help_text">Statutul tranzacției este indicată printr-un dreptunghi de culoare: gri pentru nedecontat, albastru pentru procesat, verde pentru decontat. Faceţi clic pe dreptunghi, pentru a modifica statutul.</string>
-    <string name="menu_reset_help_text">Comanda aceasta va exporta toate tranzacțiile contului curent într-un fișier pe cardul SD în format QIF sau CSV. Puteți alege să ștergeți tranzacțiile exportate, în acest caz soldul de deschidere va fi ajustat automat. Alternativ, dacă tranzacțiile nu sunt șterse, acestea vor fi marcate ca fiind exportate. Aplicația pote partaja fișierul imediat după export prin FTP, e-mail sau orice altă aplicație de partajare a fișierelor, aplicația poate fi configurată pentru a face acest lucru în Setări. Dacă un filtru de căutare este activ, vor fi luate în considerare numai tranzacțiile filtrate.</string>
-    <string name="menu_grouping_help_text">Puteţi grupa operaţiunile de zi, săptămână, lună sau an. Pentru fiecare grupare, suma veniturilor, cheltuielilor şi a transferurilor este calculată şi afişată. Când faceţi clic pe un antet de grup, grupul  tranzacţiiloreste restrâns şi numai antetul este afişat. Faceţi clic din nou pentru a extinde.</string>
-    <string name="menu_sort_direction_help_text">Transacțiile pot fi sortate în ordine crescătoare (cea mai vechie sus) sau descendentă (cea mai nouă sus).</string>
-    <string name="menu_distribution_help_text">Afişează distribuţia cheltuielilor pe categorii. De asemenea, clic  lung pe un antet de grup pentru a inspecta distribuţia pe o anumită perioadă de timp.</string>
-    <string name="menu_budget_help_text">Gestionează bugetele zilnice, săptămânale, lunare sau anuale pentru contul afișat.</string>
-    <string name="menu_history_help_text">Afișați o diagramă a fluxurilor de bani: Cum au evoluat cheltuielile și veniturile peste zile, săptămâni, luni sau ani?</string>
-    <string name="menu_manage_plans_help_text">Deschide lista de şabloane şi scadenţe, de unde le puteţi aplica, edita sau şterge, sau defini scadenţe  pentru tranzacţii viitoare şi periodice.</string>
-    <string name="menu_balance_help_text">Această comandă deschide o fereastra de dialog care afişează ultimul sold decontat şi soldul procesat. Puteţi compara aceasta cu extrasul dvs bancar, şi marca toate  tranzacţiile procesate ca decontate. Opţional puteţi decide să ştergeţi tranzacţii decontate.</string>
-    <string name="menu_print_help_text">Generează o vedere imprimabilă  a tranzacţiilor afişate în momentul respectiv.</string>
-    <string name="menu_search_help_text">Această intrare deschide un submeniu care vă permite să definiţi criterii de căutare bazat pe categoria, valoarea, comentariu, statutul,  terţ si metoda de plata.</string>
-    <string name="cab_create_template_from_transaction_help_text">Definiţi un şablon nou bazat pe tranzacţia selectată. Vă va solicita titlul pentru şablon.</string>
+<!--
+  This file is part of My Expenses.
+  My Expenses is free software: you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation, either version 3 of the License, or
+  (at your option) any later version.
+
+  My Expenses is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License
+  along with My Expenses.  If not, see <http://www.gnu.org/licenses/>.
+ -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="UnusedResources">
+    <string name="help_menu_commands">Comenzi de meniu</string>
+    <string name="help_contextual_actions">Acțiuni contextuale</string>
+    <string name="help_contextual_actions_help">Meniul de acțiuni contextuale este afișat printr-o atingere lungă pe o intrare din listă.</string>
+    <string name="help_form_fields">Câmpuri formular</string>
+    <string name="cab_delete_help_text">Șterge elementele selectate.</string>
+    <string name="cab_edit_help_text">Editează elementul selectat.</string>
+    <string name="help_MyExpenses_title">Listă de tranzacții</string>
+    <string name="help_MyExpensesV2_accounts_info"><![CDATA[Gestionați-vă conturile și urmăriți-vă valoarea netă. Comutați între lista de conturi și bilanț folosind meniul derulant din bara de instrumente. Utilizați meniul <img src="tune"> <b>%1$s</b> pentru a grupa și sorta conturile și meniul <img src="data"> <b>%2$s</b> pentru a configura tipurile, marcajele și monedele. Atingeți un cont pentru a vedea rezumatul acestuia sau pictograma <img src="ic_chevron_end"> pentru a vedea tranzacțiile sale. Pictograma <img src="more"> oferă acțiuni suplimentare pentru fiecare cont.]]></string>
+    <string name="help_MyExpensesV2_transactions_info">Vizualizați și gestionați tranzacțiile pentru contul selectat. Utilizați butonul de acțiune plutitor pentru a adăuga tranzacții noi.</string>
+    <string name="help_MyExpensesV2_portfolio_info">Urmăriți-vă investițiile în acest portofoliu. Puteți importa tranzacții bursiere și puteți vizualiza distribuția activelor. Rezumatul contului face legătura către ecranul de prețuri, unde poate fi setat prețul curent al unui activ.</string>
+    <string name="menu_import_trades_help_text">Importați tranzacții de investiții dintr-un fișier CSV în portofoliul dvs.</string>
+    <string name="menu_sync_help_text">Declanșați sincronizarea imediată cu serviciul cloud configurat pentru contul curent.</string>
+    <string name="popup_MyExpenses_toolbar_intro">Atingerea barei de instrumente (eticheta contului sau soldul curent) afișează un rezumat detaliat al contului și un meniu cu următoarele intrări:</string>
+    <string name="popup_MyExpenses_toolbar_copy_text">Copiați soldul curent în clipboard.</string>
+    <string name="popup_MyExpenses_toolbar_new_balance">Calculați diferența dintre soldul curent și o valoare nouă.</string>
+    <string name="menu_status_handle_help_text">Starea tranzacției este indicată printr-un dreptunghi colorat: gri pentru nedecontată, albastru pentru procesată, verde pentru decontată. Atingerea dreptunghiului modifică starea.</string>
+    <string name="menu_reset_help_text">Această comandă va exporta toate tranzacțiile contului curent într-un fișier pe cardul SD în format QIF sau CSV. Puteți alege să ștergeți tranzacțiile exportate; în acest caz, soldul de deschidere este ajustat automat. Alternativ, dacă tranzacțiile nu sunt șterse, acestea vor fi marcate ca exportate. Cheltuielile Mele poate partaja fișierul imediat după export prin FTP, e-mail sau orice altă aplicație de partajare a fișierelor, dacă configurați acest lucru în Setări. Dacă este activ un filtru de căutare, vor fi luate în considerare numai tranzacțiile care corespund acestui filtru.</string>
+    <string name="menu_grouping_help_text">Puteți grupa tranzacțiile pe zi, săptămână, lună sau an. Pentru fiecare grup, suma veniturilor, a cheltuielilor și a transferurilor este calculată și afișată. Când atingeți un antet de grup, grupul de tranzacții este restrâns și este afișat doar antetul. Atingeți din nou pentru a-l extinde.</string>
+    <string name="menu_sort_direction_help_text">Tranzacțiile pot fi sortate în ordine crescătoare (cele mai vechi sus) sau descrescătoare (cele mai noi sus).</string>
+    <string name="menu_distribution_help_text">Afișează distribuția cheltuielilor pe categorii. De asemenea, puteți apăsa lung pe un antet de grup pentru a inspecta distribuția pentru o anumită perioadă de timp.</string>
+    <string name="menu_budget_help_text">Gestionați bugetele zilnice, săptămânale, lunare sau anuale pentru contul afișat în prezent.</string>
+    <string name="menu_history_help_text">Afișează o diagramă a fluxului de numerar: cum au evoluat cheltuielile și veniturile dvs. în ultimele zile, săptămâni, luni sau ani?</string>
+    <string name="menu_manage_plans_help_text">Deschide lista de șabloane și planuri, unde le puteți aplica, edita sau șterge și unde puteți defini planuri pentru tranzacții viitoare și recurente.</string>
+    <string name="menu_balance_help_text">Această comandă deschide o fereastră de dialog care afișează ultimul sold decontat și soldul procesat. Îl puteți compara pe acesta din urmă cu extrasul dvs. bancar și puteți marca toate tranzacțiile procesate ca decontate. Opțional, puteți alege să ștergeți tranzacțiile decontate.</string>
+    <string name="menu_print_help_text">Generează o vizualizare imprimabilă a tranzacțiilor afișate în prezent.</string>
+    <string name="menu_search_help_text">Această intrare deschide un submeniu care vă permite să definiți criterii de căutare pe baza categoriei, sumei, comentariului, stării, plătitorului/beneficiarului și metodei de plată.</string>
+    <string name="cab_create_template_from_transaction_help_text">Definește un șablon nou pe baza tranzacției selectate. Vi se va solicita titlul șablonului.</string>
     <string name="cab_clone_transaction_help_text">Tranzacțiile selectate vor fi clonate cu data și ora curente. Puteți face modificări înainte de a salva copia.</string>
-    <string name="cab_split_help_text">Puteți, mai tărziu, edita tranzacția pentru o a împârți după nevoi.</string>
-    <string name="help_ManageMethods_info">Acest ecran listează metodele de plată predefinite (Cec, Card de credit, Depozit, Debit direct) și vă permite și să definiți altele noi. Folosiți butonul de acțiune flotant pentru a deschide formularul creări unei noi metode de plată.</string>
-    <string name="help_ManageParties_manage_info">Acest ecran listează persoanele utilizate pentru completarea automată a câmpului Plătitor / Beneficiar.</string>
-    <string name="help_ManageParties_select_mapping_info">Selectați o persoana apăsând pe ea.</string>
-    <string name="help_ManageParties_select_filter_info">Selectați toate părțile pe care doriți să le utilizați pentru filtrarea listei de tranzacții.</string>
-    <string name="help_ManageParties_floating_action_button">Utilizați butonul de acțiune flotant pentru a adăuga o nouă transacție.</string>
-    <string name="cab_ManageTemplates_templates_create_instance_save_help_text">Instanţiaţi şabloanele selectate şi salvaţi-le imediat.</string>
-    <string name="cab_ManageTemplates_templates_create_instance_edit_help_text">Instanţiaţi  şablonul selectat şi introduceţi formularul de editare unde se pot modifica înainte de salvare.</string>
-    <string name="cab_ManageTemplates_delete_help_text">Ştergeţi şabloanele selectate şi orice scadenţe  asociate.</string>
-    <string name="cab_ManageTemplates_edit_help_text">Editaţi şablonul selectat şi creaţi sau editaţi o scadenţă asociată.</string>
-    <string name="cab_ManageTemplates_plans_create_instance_save_help_text">Crează tranzacţii la momentul instanţei de eveniment selectat şi le salvează imediat.</string>
-    <string name="cab_ManageTemplates_plans_create_instance_edit_help_text">Creaţi o tranzacţie la momentul instanţei de eveniment selectat şi introduceţi formularul de editare  de unde se poate modifica înainte de salvare.</string>
-    <string name="cab_ManageTemplates_plans_cancel_plan_instance_help_text">Indică faptul că la   instanţele evenimentului selectat, tranzacţiile nu ar trebui să fie create. Dacă tranzacţiile au fost create pentru evenimentele selectate , acestea vor fi şterse.</string>
-    <string name="cab_ManageTemplates_plans_reset_plan_instance_help_text">Dacă tranzacţiile au fost create pentru evenimentele selectate , acestea vor fi şterse, dacă acestea au fost marcate ca anulate, steagurile sunt eliminate.</string>
-    <string name="cab_ManageTemplates_plans_edit_plan_instance_help_text">Editarea tranzacţiei care a fost creată pentru scadenţa selectată.</string>
-    <string name="help_ManageCategories_distribution_info">Acest ecran afișează distribuția cheltuielilor și veniturilor dvs. pentru ori ce categorie, pentru toate tranzacțiile dintr-un cont sau pentru un anumit grup. Dacă extindeți o categorie principală din listă, graficul va afișa distribuția subcategoriilor sale. Dacă selectați o categorie din listă, aceasta va fi evidențiată în grafic și invers. Apăsați lung pe o categorie pentru a afișa o listă agregată a tranzacțiilor mapate pe acea categorie.</string>
-    <string name="help_ManageCategories_select_mapping_info">Pe lângă acţiunile pe care puteţi efectua gestionarea categoriilor din ecranul  Preferinţe (creare, editare, ştergere) de pe acest ecran mapaţi o tranzacţie la o categorie selectată pur şi simplu făcând clic pe ea.</string>
-    <string name="help_ManageCategories_manage_info">Acest ecran vă permite să creaţi, editaţi şi şterge categorii. În mod implicit, criteriu de sortare primar în lista  categoriilor este frecvenţa lor de utilizare (criteriul secundar este ordine alfabetică). Acest lucru vă oferă acces rapid la categoriile pe care le utilizaţi cel mai frecvent.</string>
-    <string name="menu_ManageCategories_distribution_grouping_help_text">Setaţi tipul de grupare şi afişare a distribuției pe zi, lună, săptămână sau an.</string>
-    <string name="menu_back_help_text">Navigaţi la grupul anterior. Se poate face şi printr-un gest de deplasare al degetului de la stânga la dreapta.</string>
-    <string name="menu_forward_help_text">Navigaţi la grupul următor. Se poate face şi printr-un gest de deplasare al degetului de la dreapta la stânga.</string>
-    <string name="menu_categories_setup_default_help_text">Un set de categorii implicite va fi importat.</string>
-    <string name="menu_categories_export_help_text">Categoriile vor fi exportate într-un fisier QIF.</string>
-    <string name="menu_chart_help_text">Comutați vizibilitatea graficului.</string>
-    <string name="cab_ManageCategories_select_filter_select_help_text">Categoriile selectate vor fi folosite pentru filtrarea listei de tranzacții.</string>
-    <string name="menu_ManageCategories_search_help_text">Vor fi afișate doar categoriile principale și sub-categorii care se potrivesc interogării dvs.</string>
-    <string name="menu_ManageCategories_sort_help_text">Lista de categorii poate fi sortată după titlu (alfabetic), în funcție de frecvența de utilizare sau de ultima dată când a fost mapată o tranzacție.</string>
-    <string name="help_ExpenseEdit_transaction_title">Formular pentru tranzacţii</string>
-    <string name="help_ExpenseEdit_transfer_title">Formular pentru transferuri</string>
-    <string name="help_ExpenseEdit_split_title">Formular pentru repartizări</string>
-    <string name="help_ExpenseEdit_splitPartCategory_title">Formular repartizări categorie </string>
-    <string name="help_ExpenseEdit_splitPartTransfer_title">Formular repartizări transfer terţi</string>
-    <string name="form_account_help_text">Selectați contul din care aparține tranzacția.</string>
-    <string name="form_date_time_help_text">Introduceți data și ora la care a avut loc tranzacția.</string>
-    <string name="form_calculator_help_text"><![CDATA[butonul deschide calculatorul.]]></string>
-    <string name="form_comment_help_text">Introduceți orice adnotare despre obiect.</string>
-    <string name="form_exchange_rate_help_text">Puteți specifica rata de conversie în ambele direcții ale transferului. Rata inversă și suma corespunzătoare a cursului de schimb valutar sunt calculate automat.</string>
-    <string name="form_title_help_text">Introduceţi un titlu care identifică unic şablonul.</string>
-    <string name="form_plan_help_text_mode">O scadenţă poate fi setată ca automată sau manuală. Atunci când apare o instanţă a unei scadenţe automate, tranzacţia va fi creată, şi veţi primi o notificare. Atunci când scadenţa este manuală, de asemenea, primiţi o notificare, care vă dă posibilitatea anulării, modificării sau aplicării unui şablon.</string>
-    <string name="menu_save_help_text">Salvaţi datele şi închideţi  formularul.</string>
-    <string name="menu_invert_transfer_help_text">Inversează direcţia transferului schimbând contul \'De la\' şi \'Către\'.</string>
-    <string name="help_AccountEdit_title">Formular pentru conturi</string>
-    <string name="form_AccountEdit_label_help_text">Eticheta identifică contul din lista de conturi.</string>
-    <string name="form_AccountEdit_amount_switch_help_text">Folosiți comutatorul pentru a începe cu un sold de deschidere negativ.</string>
-    <string name="menu_exclude_from_totals_help_text">Dacă bifaţi această opţiune, acest cont nu va fi inclus în agregatele pe moneda.</string>
-    <string name="help_MethodEdit_title">Formular pentru metode de plată</string>
-    <string name="help_ManageCurrencies_info">Pentru fiecare valută, aveţi posibilitatea să modificaţi numărul de zecimale utilizate. De exemplu, dacă pentru Euro, trebuie să mânuiti  1/10 din un  ¢, adică 1/1000 din Euro, ar trebui setat numărul la trei. Conturile existente care utilizează moneda, vor folosi noua setare.</string>
-    <string name="menu_create_account_help_text">Creaza un cont nou. Versiunea gratuită este limitată la cinci conturi.</string>
-    <string name="cab_ManageCategories_select_help_text">Mapează categoria selectată la tranzacţie şi a revine la formularul de tranzacţie.</string>
-    <string name="help_WebUI_info_2">În prezent, interfața de utilizator web nu acceptă transferuri sau tranzacții divizate.</string>
+    <string name="cab_split_help_text">Puteți edita ulterior tranzacția pentru a crea părți suplimentare, după cum este necesar.</string>
+    <string name="menu_scan_mode_help_text">Activați modul de scanare pentru a scana rapid chitanțe.</string>
+    <string name="cab_link_help_text">O cheltuială dintr-un cont poate fi conectată cu un venit dintr-un alt cont. Dacă conturile au aceeași monedă, cele două tranzacții trebuie să aibă sume identice.</string>
+    <string name="help_ManageMethods_info">Acest ecran listează metodele de plată predefinite (Cec, Card de credit, Depozit, Debit direct) și vă permite să definiți altele noi. Utilizați butonul de acțiune plutitor pentru a deschide formularul de creare a unei metode noi.</string>
+    <string name="help_ManageParties_manage_info">Acest ecran listează terții utilizați pentru completarea automată a câmpului Plătitor/Beneficiar.</string>
+    <string name="help_ManageParties_select_mapping_info">Selectați un terț atingând pe el.</string>
+    <string name="help_ManageParties_select_filter_info">Selectați toți terții pe care doriți să îi utilizați pentru filtrarea listei de tranzacții.</string>
+    <string name="help_ManageParties_floating_action_button">Utilizați butonul de acțiune plutitor pentru a adăuga o intrare nouă.</string>
+    <string name="help_fab_confirm_selection">Utilizați butonul de acțiune plutitor pentru a confirma selecția.</string>
+    <string name="help_ManageParties_mergeMode_info_1">Selectați terții duplicați pe care doriți să îi îmbinați.</string>
+    <string name="help_ManageParties_mergeMode_info_2">Vi se va solicita să selectați varianta pe care doriți să o păstrați.</string>
+    <string name="menu_merge_help_text">Dacă același terț apare de mai multe ori în listă cu variante de scriere diferite, îi puteți îmbina într-unul singur.</string>
     <string name="help_ManageTemplates_plans_title">Vizualizarea calendarului planului</string>
+    <string name="help_ManageTemplates_planner_title">Recurențe viitoare</string>
+    <string name="help_ManageTemplates_templates_info"><![CDATA[<img src="ic_menu_template">Deși șabloanele pot fi derivate din tranzacții prin meniul lor contextual, aici puteți crea șabloane noi de la zero (pentru tranzacții sau transferuri) atingând butonul de acțiune plutitor. Atingerea unui șablon va crea o instanță pentru acesta.<br><img src="ic_event">Un plan este un șablon pentru care ați creat un eveniment (unic sau recurent) în calendarul de planificare. Atingerea unui plan va deschide o vizualizare de calendar, care afișează instanțele trecute și viitoare ale planului.]]></string>
+    <string name="help_ManageTemplates_planner_intro">Atingerea lungă pe o instanță deschisă pornește selecția multiplă. Atingerea începutului sau sfârșitului intervalului de date permite extinderea intervalului în trecut sau în viitor.</string>
+    <string name="help_ManageTemplates_plans_intro">Fiecare dată evidențiată reprezintă o instanță a planului.</string>
+    <string name="help_ManageTemplates_plans_info_header">Starea unei instanțe este indicată de următoarele pictograme:</string>
+    <string name="help_ManageTemplates_plans_info_open">Instanța nu a fost încă aplicată.</string>
+    <string name="help_ManageTemplates_plans_info_applied">Instanța a fost aplicată.</string>
+    <string name="help_ManageTemplates_plans_info_cancelled">Instanța a fost anulată, adică ați marcat-o pentru a fi omisă. Nu va fi creată nicio tranzacție pentru această instanță.</string>
+    <string name="cab_ManageTemplates_templates_create_instance_save_help_text">Instanțiați șabloanele selectate și salvați-le imediat.</string>
+    <string name="cab_ManageTemplates_templates_create_instance_edit_help_text">Instanțiați șablonul selectat și deschideți formularul de editare, unde îl puteți modifica înainte de salvare.</string>
+    <string name="cab_ManageTemplates_delete_help_text">Ștergeți șabloanele selectate și toate planurile asociate.</string>
+    <string name="cab_ManageTemplates_edit_help_text">Editați șablonul selectat și creați sau editați un plan asociat.</string>
+    <string name="cab_ManageTemplates_plans_create_instance_save_help_text">Creează tranzacții la momentul instanțelor de eveniment selectate și le salvează imediat.</string>
+    <string name="cab_ManageTemplates_plans_create_instance_edit_help_text">Creează o tranzacție la momentul instanței de eveniment selectate și deschide formularul de editare, unde o puteți modifica înainte de salvare.</string>
+    <string name="cab_ManageTemplates_plans_cancel_plan_instance_help_text">Indică faptul că pentru instanțele de eveniment selectate nu trebuie create tranzacții. Dacă au fost create tranzacții pentru instanțele de eveniment selectate, acestea vor fi șterse.</string>
+    <string name="cab_ManageTemplates_plans_reset_plan_instance_help_text">Dacă au fost create tranzacții pentru instanțele de eveniment selectate, acestea vor fi șterse; dacă au fost marcate ca anulate, marcajele sunt eliminate.</string>
+    <string name="cab_ManageTemplates_plans_edit_plan_instance_help_text">Editați tranzacția care a fost creată pentru instanța de plan selectată.</string>
+    <string name="menu_ManageTemplates_templates_sort_help_text">Lista de șabloane poate fi sortată după titlu (alfabetic), după sumă, după frecvența de utilizare sau după ultima dată când a fost instanțiată o tranzacție din ea.</string>
+    <string name="help_ManageCategories_distribution_info">Acest ecran afișează distribuția cheltuielilor și veniturilor dvs. pe categorii, pentru toate tranzacțiile dintr-un cont sau pentru un anumit grup. Dacă extindeți o categorie principală din listă, diagrama circulară va afișa distribuția subcategoriilor sale. Dacă selectați o categorie din listă, aceasta va fi evidențiată în diagrama circulară și invers. Apăsați lung pe o categorie pentru a afișa o listă agregată a tranzacțiilor asociate acesteia.</string>
+    <string name="help_ManageCategories_select_mapping_info">Pe lângă acțiunile pe care le puteți efectua la gestionarea categoriilor din ecranul Setări (creare, editare, ștergere), pe acest ecran asociați o tranzacție cu o categorie selectată atingând pur și simplu pe ea.</string>
+    <string name="help_ManageCategories_select_filter_info">Atingeți o intrare pentru a porni selecția multiplă.</string>
+    <string name="help_ManageCategories_manage_info">Acest ecran vă permite să creați, să editați și să ștergeți categorii. În mod implicit, criteriul principal de sortare în lista de categorii este numărul de utilizări ale unei categorii (criteriul secundar este ordinea alfabetică). Acest lucru vă oferă acces rapid la categoriile pe care le utilizați cel mai des.</string>
+    <string name="help_ManageCategories_expand_collapse"><![CDATA[Atingeți pictograma <img src="ic_expand_more">/<img src="ic_expand_less"> pentru a extinde sau restrânge o categorie.]]></string>
+    <string name="help_ManageCategories_manage_context">Atingeți o intrare pentru a-i afișa meniul contextual. Apăsați lung pentru a porni selecția multiplă.</string>
+    <string name="menu_ManageCategories_distribution_grouping_help_text">Setați tipul de grupare și afișați distribuția pe zi, săptămână, lună sau an.</string>
+    <string name="menu_back_help_text">Navigați la grupul anterior. Se poate face și printr-un gest de glisare de la stânga la dreapta.</string>
+    <string name="menu_forward_help_text">Navigați la grupul următor. Se poate face și printr-un gest de glisare de la dreapta la stânga.</string>
+    <string name="cab_ManageCategories_create_sub_cat_help_text">Deschide fereastra de dialog pentru crearea unei subcategorii noi sub categoria selectată. Subcategoriile pot fi imbricate pe o adâncime arbitrară.</string>
+    <string name="cab_ManageCategories_move_help_text">Orice categorie (împreună cu subcategoriile sale) poate fi mutată sub o nouă categorie părinte. Subcategoriile pot fi transformate în categorii principale.</string>
+    <string name="cab_ManageCategories_merge_help_text">Categoriile de același tip pot fi îmbinate.</string>
+    <string name="menu_categories_setup_default_help_text">Un set de categorii implicite va fi importat.</string>
+    <string name="menu_categories_export_help_text">Categoriile vor fi exportate într-un fișier QIF.</string>
+    <string name="menu_chart_help_text">Comutați vizibilitatea diagramei.</string>
+    <string name="cab_ManageCategories_select_filter_select_help_text">Categoriile selectate vor fi utilizate pentru filtrarea listei de tranzacții.</string>
+    <string name="menu_ManageCategories_search_help_text">Vor fi afișate doar categoriile principale și subcategoriile care corespund căutării dvs.</string>
+    <string name="menu_ManageCategories_sort_help_text">Lista de categorii poate fi sortată după titlu (alfabetic), după frecvența de utilizare sau după ultima dată când i-a fost asociată o tranzacție.</string>
+    <string name="cab_ManageCategories_color_help_text">Puteți atribui o culoare categoriilor principale. Această culoare va fi folosită pentru a reprezenta categoria în diagrame. Subcategoriile vor utiliza nuanțe ale culorii categoriei lor principale.</string>
+    <string name="help_ExpenseEdit_transaction_title">Formular pentru tranzacții</string>
+    <string name="help_ExpenseEdit_transfer_title">Formular pentru transferuri</string>
+    <string name="help_ExpenseEdit_split_title">Formular pentru tranzacții divizate</string>
+    <string name="help_ExpenseEdit_splitPartCategory_title">Formular pentru părți de divizare pe categorii</string>
+    <string name="help_ExpenseEdit_splitPartTransfer_title">Formular pentru părți de divizare de tip transfer</string>
+    <string name="help_ExpenseEdit_templateCategory_title">Formular pentru șabloane de tranzacții</string>
+    <string name="help_ExpenseEdit_templateTransfer_title">Formular pentru șabloane de transferuri</string>
+    <string name="help_ExpenseEdit_templateSplit_title">Formular pentru șabloane de tranzacții divizate</string>
+    <string name="help_ExpenseEdit_transaction_info">Utilizați acest formular pentru a introduce o tranzacție nouă sau pentru a edita una existentă. Folosiți meniul derulant din bara de acțiuni pentru a comuta la formularul de adăugare a unui transfer nou sau a unei tranzacții divizate.</string>
+    <string name="help_ExpenseEdit_templateCategory_info">Utilizați acest formular pentru a introduce un șablon nou sau pentru a edita unul existent. Folosiți meniul derulant din bara de acțiuni pentru a comuta între șabloanele pentru tranzacții, transferuri și tranzacții divizate.</string>
+    <string name="help_ExpenseEdit_split_info">O tranzacție divizată este o singură tranzacție împărțită în mai multe părți, unde fiecare parte poate fi atribuită unei categorii diferite sau transferată către un alt cont.</string>
+    <string name="form_account_help_text">Selectați contul căruia îi aparține tranzacția.</string>
+    <string name="form_date_time_help_text">Introduceți data și ora la care a avut loc tranzacția.</string>
+    <string name="form_date_time_help_text_configuration">În setări puteți dezactiva introducerea orei și puteți activa diferențierea între data rezervării și data valutei.</string>
+    <string name="form_date_time_help_text_link"><![CDATA[Dacă comutatorul <img src="ic_hchain">/<img src="ic_hchain_broken"> este în starea conectată, setarea datei valutei sau a datei rezervării va actualiza automat și cealaltă dată.]]></string>
+    <string name="form_amount_switch_help_text">Utilizați comutatorul pentru a alterna între cheltuială și venit.</string>
+    <string name="form_calculator_help_text"><![CDATA[Butonul <img src="?calcIcon"> deschide calculatorul.]]></string>
+    <string name="form_crstatus_help_text">Pentru tranzacțiile care aparțin conturilor bancare, puteți schimba starea tranzacției în procesată. Pentru a o seta ca decontată, trebuie să utilizați comanda „Sold acont” din lista de tranzacții. Dacă starea este setată ca nulă, tranzacția nu va fi luată în calcul.</string>
+    <string name="form_comment_help_text">Introduceți orice notă despre obiect.</string>
+    <string name="form_method_help_text">Acest câmp este disponibil numai dacă contul curent este de un tip asociat cu cel puțin o metodă de plată. În mod implicit, doar conturile bancare sunt asociate cu metode de plată (cec, card de credit, depozit, debit direct). Accesați Setări -&gt; Gestionează -&gt; Metode de plată pentru a configura asocierea dintre tipurile de cont și metodele de plată. Când selectați o metodă definită ca numerotată, devine disponibil un câmp suplimentar pentru introducerea unui număr de referință.</string>
+    <string name="form_attach_image_help_text"><![CDATA[Butonul <img src="android:ic_menu_camera"> vă permite să atașați o imagine (de ex. din galerie sau de la cameră) la obiect.]]></string>
+    <string name="form_default_action_help_text">Pentru fiecare șablon, puteți configura dacă o atingere scurtă pe el în lista de șabloane va salva instanța imediat sau va deschide formularul de editare unde o puteți modifica înainte de salvare. Puteți accesa întotdeauna ambele acțiuni printr-o atingere lungă.</string>
+    <string name="form_category_help_text">Acest buton deschide lista de categorii, de unde puteți selecta categoria pe care doriți să o asociați tranzacției.</string>
+    <string name="form_split_parts_heading_help_text_1">Utilizați pictograma + pentru a introduce câte părți de divizare sunt necesare.</string>
+    <string name="form_split_parts_heading_help_text_2">Câmpul de sumă va fi actualizat automat cu suma părților, cu excepția cazului în care introduceți manual o sumă, caz în care va fi afișată diferența dintre suma părților și sumă (valoare nerepartizată).</string>
+    <string name="form_split_parts_heading_help_text_3">Puteți salva tranzacția divizată numai dacă suma tranzacției a fost repartizată exact.</string>
+    <string name="form_ExpenseEdit_splitPartCategory_category_help_text">Selectați o categorie pentru această parte de divizare.</string>
+    <string name="form_transfer_from_account_transfer_to_account_help_text">Atribuiți conturile din care și către care este transferat acest obiect.</string>
+    <string name="form_exchange_rate_help_text">Puteți specifica cursul de schimb în oricare dintre cele două direcții ale transferului. Cursul invers și suma corespunzătoare părții dependente a cursului de schimb sunt calculate automat.</string>
+    <string name="form_title_help_text">Introduceți un titlu care identifică unic șablonul.</string>
+    <string name="form_plan_help_text">Când creați un plan pentru un șablon, acesta este adăugat într-un calendar privat gestionat de aplicația dvs. Calendar. Puteți defini planul ca un eveniment unic sau recurent zilnic, săptămânal, lunar sau anual.</string>
+    <string name="form_plan_help_text_advanced">După ce ați salvat șablonul, puteți configura tipuri mai avansate de recurență folosind aplicația dvs. de calendar.</string>
+    <string name="form_plan_help_text_mode">Un plan poate fi setat ca automat sau manual. Când apare o instanță a unui plan automat, tranzacția va fi creată și veți primi o notificare. Când planul este manual, primiți de asemenea o notificare, care vă lasă alegerea de a anula, modifica sau aplica șablonul.</string>
+    <string name="menu_save_help_text">Salvați datele și închideți formularul.</string>
+    <string name="menu_save_and_new_help_text">Dacă această opțiune este bifată, după salvarea datelor formularul rămâne deschis pentru crearea unei noi tranzacții cu aceleași date.</string>
+    <string name="menu_original_amount_help_text">Afișează un câmp care permite definirea unei sume suplimentare. De exemplu, dacă plătiți cu cardul de credit într-o valută străină, puteți reține prețul original pe lângă suma debitată de pe card. Suma inițială este ignorată la calculul totalurilor.</string>
+    <string name="menu_equivalent_amount_help_text">Pentru calcularea totalului general pe toate conturile, tranzacțiile din conturile în valută străină sunt înmulțite cu un curs de schimb pe care îl setați pentru cont.</string>
+    <string name="menu_invert_transfer_help_text">Inversează direcția transferului schimbând între ele conturile „De la” și „La”.</string>
+    <string name="form_ExpenseEdit_templateTransfer_foreign_currency_help_text">Dacă monedele conturilor „De la” și „La” sunt diferite, specificați suma doar pentru unul dintre ele. Cealaltă sumă va fi calculată când creați instanțe din șablon.</string>
+    <string name="form_goal_or_limit_help_text">Acest câmp permite specificarea fie a unui obiectiv pozitiv de economisire, fie a unei limite negative de credit. În ambele cazuri, în lista de conturi un indicator de progres vizualizează distanța dintre soldul curent și obiectiv sau limită.</string>
+    <string name="menu_templates_help_text">Deschide un meniu care listează toate șabloanele, permițând încărcarea lor rapidă în formular.</string>
+    <string name="menu_create_template_from_transaction_help_text">Dacă această opțiune este bifată, tranzacția va fi salvată și ca șablon. Îi puteți defini titlul și, opțional, puteți seta un plan pentru recurență automată.</string>
+    <string name="help_AccountEdit_title">Formular pentru conturi</string>
+    <string name="form_AccountEdit_label_help_text">Eticheta identifică contul în lista de conturi.</string>
+    <string name="form_description_help_text">Descrierea are doar un scop informativ.</string>
+    <string name="form_AccountEdit_amount_switch_help_text">Utilizați comutatorul pentru a începe cu un sold de deschidere negativ.</string>
+    <string name="form_currency_help_text">Selectați o monedă din lista furnizată cu toate monedele curente.</string>
+    <string name="form_AccountEdit_type_help_text">Puteți defini tipul unui cont ca Numerar, Bancar, Activ, Pasiv sau Card de credit. Tipul determină metodele de plată disponibile, pe care le puteți configura în Setări -&gt; Gestionează -&gt; Metode de plată.</string>
+    <string name="form_AccountEdit_type_help_text_reconciliation">Funcția de reconciliere este disponibilă pentru toate conturile, cu excepția celor de numerar: aceasta permite setarea stării unei tranzacții ca procesată odată ce este confirmată și reconcilierea întregului cont cu extrasul dvs. bancar prin comanda „Sold acont”.</string>
+    <string name="form_color_help_text">În lista de tranzacții a unui cont, culoarea acestuia va fi folosită ca culoare principală a interfeței cu utilizatorul.</string>
+    <string name="form_synchronization_help_text_select">Selectați un backend pentru sincronizarea în cloud.</string>
+    <string name="form_synchronization_help_text_add">Backendurile pot fi adăugate din ecranul Setări.</string>
+    <string name="form_AccountEdit_active_tags_help_text">Puteți asocia una sau mai multe etichete active fiecărui cont. Când creați o tranzacție nouă, aceasta este etichetată automat cu acestea, în funcție de contul selectat.</string>
+    <string name="menu_exclude_from_totals_help_text">Dacă bifați această opțiune, acest cont nu va fi inclus în totalurile pe monedă.</string>
+    <string name="help_MethodEdit_title">Formular pentru metode de plată</string>
+    <string name="form_MethodEdit_label_help_text">Eticheta identifică metoda atunci când îi asociați o tranzacție.</string>
+    <string name="form_MethodEdit_type_help_text">Prin tipul metodei determinați dacă aceasta este aplicabilă pentru cheltuieli (debit), venituri (credit) sau ambele (neutru).</string>
+    <string name="form_MethodEdit_numbered_help_text">Când o metodă este numerotată, tranzacțiile asociate acesteia vor avea un câmp suplimentar pentru introducerea unui număr de referință.</string>
+    <string name="form_MethodEdit_account_types_help_text">Selectați tipurile de cont pentru care este aplicabilă această metodă.</string>
+    <string name="help_ManageCurrencies_info">Pentru fiecare monedă, puteți modifica numărul de zecimale utilizate. De exemplu, dacă pentru Euro trebuie să lucrați cu 1/10 dintr-un ¢, adică 1/1000 dintr-un Euro, ar trebui să setați numărul la trei. Conturile existente care utilizează moneda vor trece la noua setare.</string>
+    <string name="help_ManageCurrencies_symbol">De asemenea, puteți configura simbolul valutar, care este utilizat la formatarea sumelor într-o anumită monedă.</string>
+    <string name="help_ManageCurrencies_new">Pentru monedele personalizate, definiți în plus o etichetă, care este afișată în meniurile de selectare a unei monede, și un cod alfabetic, care prin convenție constă din trei caractere.</string>
+    <string name="help_ManageStaleImages_info">Acest ecran vă permite să gestionați fișierele imagine rămase de la tranzacțiile șterse. Apăsați lung pe intrări fie pentru a le șterge, fie pentru a le muta din folderul de stocare (posibil intern) într-un folder de rezervă (%s) din stocarea externă.</string>
+    <string name="help_CsvImportActivity_info"><![CDATA[După ce selectați fișierul pe care doriți să îl importați, trebuie să configurați codificarea fișierului (UTF-8 sau ISO-8859-1), caracterul care separă câmpurile (virgulă, punct și virgulă sau tabulator) și formatul datelor calendaristice. Datele pot fi importate fie într-un cont existent, fie într-unul nou, unde puteți configura moneda și tipul contului.<br><br>După ce atingeți butonul Analiza din bara de acțiuni, datele vă vor fi prezentate într-un tabel. Înainte de a declanșa importul prin butonul din bara de acțiuni, puteți selecta rândurile pe care doriți să le eliminați și trebuie să asociați coloanele cu câmpurile de date corespunzătoare.<br><br>Când eliminați primul rând, sunteți întrebat dacă doriți să fie tratat ca rând de antet, caz în care <i>Cheltuielile Mele</i> va încerca să asocieze automat coloanele pe baza conținutului celulelor de antet. De asemenea, va reține asocierea dvs. pe baza rândului de antet și o va restabili data viitoare când importați un fișier cu același format de antet.]]></string>
+    <string name="help_ExportDialog_date_format"><![CDATA[Textul poate fi încadrat în ghilimele simple (\') pentru a evita interpretarea. \'\' (două ghilimele simple) reprezintă o singură ghilimea simplă. Consultați <a href="%s">specificația</a> completă pentru mai multe detalii sau contactați support@myexpenses.mobi pentru ajutor.]]></string>
+    <string name="menu_create_account_help_text">Creează un cont nou. Versiunea gratuită este limitată la cinci conturi.</string>
+    <string name="cab_close_reopen_help_text">Prin închiderea unui cont, puteți preveni orice modificări (adăugări, ștergeri, editări) asupra datelor sale, permițând totuși ca acesta să fie luat în considerare pentru toate calculele statistice.</string>
+    <string name="help_ManageSyncBackends_intro">Cheltuielile Mele permite configurarea unor backenduri de sincronizare diferite pentru fiecare cont. De exemplu, puteți sincroniza un cont cu un folder partajat, în timp ce sincronizați alt cont cu un folder privat. Pe acest ecran adăugați sau eliminați backenduri de sincronizare și porniți sau opriți sincronizarea cu conturile disponibile la distanță. Deși sincronizarea are loc automat periodic, aici o puteți declanșa și manual pentru un backend. Rețineți că Cheltuielile Mele are nevoie de control deplin asupra folderului la distanță. Nu ar trebui să utilizați alte instrumente sau interfețe pentru a-i modifica conținutul, deoarece acest lucru va duce cel mai probabil la erori în timpul sincronizării.</string>
+    <string name="help_ManageSyncBackends_webdav">Dacă furnizorul dvs. de stocare în cloud acceptă acest protocol, Cheltuielile Mele va putea sincroniza datele cu acesta. Furnizați pur și simplu adresa URL către un folder împreună cu numele de utilizator și parola dvs. Dacă utilizați https și serverul dvs. web folosește un certificat autosemnat, veți putea să îi acordați încredere în mod explicit.</string>
+    <string name="help_ManageSyncBackends_drive">Alegeți orice folder pe care îl dețineți sau care este partajat cu dvs.</string>
+    <string name="help_ManageSyncBackends_encryption">Pentru fiecare backend, puteți seta o frază de acces diferită pentru criptarea datelor de sincronizare. Nu puteți comuta un backend existent de la necriptat la criptat; în acest caz, trebuie să recreați un backend nou. Dacă utilizați funcția de stocare a copiilor de rezervă automate pe backendul de sincronizare, aceste fișiere nu sunt criptate cu parola specifică backendului. În schimb, puteți seta o parolă care se aplică tuturor fișierelor de rezervă, în secțiunea Securitate din ecranul Setări.</string>
+    <string name="help_ManageSyncBackends_saf">Această opțiune permite selectarea unui folder prin dialogul de selectare a fișierelor din Android. Este utilă în principal dacă aveți instalată o aplicație de stocare în cloud care acceptă selectarea unui folder pentru stocarea conținutului, așa cum face Nextcloud.</string>
+    <string name="menu_create_sync_backend_help_text">Din submeniu, selectați tipul de backend de sincronizare pe care doriți să îl adăugați și furnizați detaliile specifice fiecăruia.</string>
+    <string name="cab_sync_now_help_text">Declanșați sincronizarea imediată cu backendul selectat.</string>
+    <string name="cab_remove_help_text">Eliminați backendul selectat.</string>
+    <string name="cab_sync_download_help_text">Descărcați un cont disponibil pe backend. Un cont va fi creat local și configurat pentru sincronizare cu backendul.</string>
+    <string name="cab_sync_link_help_text">Porniți sincronizarea pentru un cont care există atât local, cât și la distanță. Trebuie să decideți dacă datele locale sau cele de la distanță trebuie păstrate la prima sincronizare.</string>
+    <string name="cab_sync_unlink_help_text">Contul selectat nu va mai fi sincronizat cu backendul.</string>
+    <string name="help_HistoryActivity_info">Acest ecran afișează fluxul dvs. de numerar, arătând cum evoluează cheltuielile și veniturile dvs. de-a lungul anilor, lunilor, săptămânilor sau zilelor.</string>
+    <string name="menu_HistoryActivity_grouping_help_text">Comutați între gruparea zilnică, săptămânală, lunară sau anuală a datelor fluxului de numerar.</string>
+    <string name="menu_HistoryActivity_history_show_balance_help_text">Comutați vizibilitatea soldului.</string>
+    <string name="menu_HistoryActivity_history_transfers_help_text">Comutați dacă transferurile trebuie tratate ca un venit sau o cheltuială obișnuită.</string>
+    <string name="help_BudgetActivity_info" tools:ignore="UnusedResources">Prin definirea unui buget, stabiliți o sumă totală pe care doriți să o cheltuiți într-o anumită perioadă. De asemenea, puteți aloca sume pentru categorii și subcategorii. Apoi monitorizați cât ați cheltuit și cât a mai rămas de cheltuit.</string>
+    <string name="help_Budget_amount_click">Atingerea sumelor bugetate vă permite să le modificați.</string>
+    <string name="help_Budget_amount_click_1">Modificarea unei sume nu va afecta niciodată perioadele trecute. Cu excepția cazului în care decideți să o setați doar pentru perioada curentă, aceasta va afecta perioadele viitoare.</string>
+    <string name="help_Budget_spent_click">Atingerea sumelor cheltuite listează toate tranzacțiile relevante pentru bugetul curent și categoria corespunzătoare.</string>
+    <string name="cab_show_transactions_help_text">Deschide o fereastră de dialog cu lista tuturor tranzacțiilor asociate categoriei selectate în contul curent.</string>
+    <string name="menu_BudgetActivity_back_forward_help_text">Comparați bugetul cu cheltuielile din perioadele trecute și viitoare.</string>
+    <string name="menu_BudgetActivity_edit_help_text">Modificați definiția bugetului.</string>
+    <string name="menu_budget_allocated_only_help_text">Prin activarea acestei opțiuni, sunt afișate numai categoriile pentru care a fost alocată o sumă.</string>
+    <string name="menu_BudgetActivity_delete_help_text">Bugetul afișat în prezent va fi șters.</string>
+    <string name="menu_BudgetActivity_rollover_help_text">Dacă cheltuiți mai puțin sau mai mult decât bugetul stabilit, puteți reporta diferența în perioada următoare, astfel încât suma pe care o puteți aloca acolo să fie mărită sau micșorată. Există trei opțiuni:</string>
+    <string name="menu_BudgetActivity_rollover_total">Este reportat doar restul bugetului total, astfel încât doar bugetul total al perioadei următoare este mărit sau micșorat.</string>
+    <string name="menu_BudgetActivity_rollover_categories">Restul fiecărei categorii este reportat, iar alocarea corespunzătoare din perioada următoare va fi afectată.</string>
+    <string name="menu_BudgetActivity_rollover_edit">Această opțiune vă permite să configurați cu precizie reportarea. De exemplu, puteți seta reportări parțiale doar pentru anumite categorii sau subcategorii și puteți reporta partea rămasă în bugetul total.</string>
+    <string name="help_ManageBudgets_title">Lista tuturor bugetelor</string>
+    <string name="help_ManageBudgets_info">Acest ecran afișează un rezumat al tuturor bugetelor pe care le-ați creat. Utilizați butonul de acțiune plutitor pentru a crea un buget nou. Atingerea unei intrări din listă afișează bugetul respectiv.</string>
+    <string name="help_BudgetEdit_title">Formular pentru bugete</string>
+    <string name="help_BudgetEdit_info">Utilizați acest formular pentru a crea un buget nou sau pentru a edita unul existent.</string>
+    <string name="form_BudgetEdit_title_help_text">Titlul unui buget ajută la identificarea acestuia în lista de bugete.</string>
+    <string name="form_BudgetEdit_amount_help_text">Câți bani sunt disponibili în cadrul acestui buget.</string>
+    <string name="form_BudgetEdit_accounts_help_text">Un buget este fie limitat la un singur cont, fie acoperă toate conturile cu aceeași monedă, fie se referă la totalul agregat al tuturor monedelor.</string>
+    <string name="form_BudgetEdit_filter_help_text">Bugetele pot fi filtrate în funcție de categorii, terți, metode sau stări. Sunt luate în considerare numai tranzacțiile care corespund acestor filtre.</string>
+    <string name="form_BudgetEdit_type_help_text">Un buget este definit fie ca periodic (zilnic, săptămânal, lunar, anual), fie ca unic. Pentru bugetele unice, specificați începutul și sfârșitul duratei acestora. Un buget periodic (care nu este filtrat) poate fi setat ca implicit: aceasta înseamnă că lista de tranzacții (dacă este configurată să grupeze datele pe zi, săptămână, lună sau an) va afișa progresul acestui buget pentru fiecare perioadă.</string>
+    <string name="cab_remap_help_text">Utilizați comenzile din acest submeniu dacă doriți să modificați proprietatea dată (cont, categorie, plătitor/beneficiar sau metodă de plată) pentru toate tranzacțiile selectate.</string>
+    <string name="form_tags_help_text">Pictograma + permite selectarea etichetelor existente și crearea de etichete noi. Pictograma x de pe fiecare etichetă permite eliminarea asocierii dintre tranzacție și etichetă.</string>
+    <string name="help_ManageTags_select_filter_info">Selectați sau deselectați etichetele pentru filtrarea listei de tranzacții atingând pe ele.</string>
+    <string name="help_ManageTags_manage_info">Creați etichete noi introducându-le în câmpul de text.</string>
+    <string name="help_ManageTags_select_mapping_info">Asociați sau eliminați etichetele atingând pe ele. Utilizați butonul de acțiune plutitor pentru a confirma asocierea.</string>
+    <string name="help_ManageTags_context_menu_info">Atingeți pictograma &lt;img src=more&gt; pentru a edita, a atribui o culoare sau a șterge o etichetă.</string>
+    <string name="help_debt_managment">Asociați datorii cu terți, inspectați lista tranzacțiilor și calculați soldul rămas.</string>
+    <string name="cab_debts_help_text">Acest submeniu permite definirea de datorii noi asociate cu terțul selectat și gestionarea datoriilor existente: inspectarea istoricului tranzacțiilor și a soldului rămas, precum și editarea, închiderea sau ștergerea acestora.</string>
+    <string name="form_DebtEdit_label_help_text">Eticheta permite selectarea datoriei în formularul de tranzacții, pentru a marca o tranzacție ca rată sau avans.</string>
+    <string name="form_DebtEdit_amount_help_text">Introduceți suma inițială a datoriei. Tranzacțiile asociate datoriei vor micșora sau mări soldul. Utilizați comutatorul pentru a face distincția între datoriile pe care le aveți și datoriile pe care alții le au față de dvs. Dacă selectați o altă monedă decât moneda dvs. națională, datoria va fi vizibilă doar în conturile cu aceeași monedă.</string>
+    <string name="form_DebtEdit_date_help_text">Introduceți data la care a fost contractată datoria.</string>
+    <string name="help_SetupSync_info">Acest ecran vă permite să selectați datele pe care doriți să le sincronizați între dispozitiv și backend. Afișează toate conturile de pe dispozitivul dvs. care nu sunt încă sincronizate cu alte backenduri și toate conturile stocate pe backend. Atingerea &lt;img src=ic_hchain_broken&gt; / &lt;img src=ic_hchain&gt; va selecta sau deselecta un cont pentru sincronizare. Dacă selectați un cont care există deja atât local, cât și la distanță, trebuie să decideți dacă inițial datele de pe dispozitivul dvs. trebuie să suprascrie datele existente pe backend sau invers.</string>
+    <string name="menu_parent_category_selection_help_text">Cu această opțiune personalizați atingerea unei categorii care are subcategorii: dacă este bifată, o atingere scurtă va selecta categoria; dacă nu este bifată, o atingere scurtă va extinde/restrânge categoria. În cel din urmă caz, selecția este disponibilă din meniul contextual.</string>
+    <string name="cab_ManageCategories_select_help_text">Asociază categoria selectată tranzacției și revine la formularul de tranzacție.</string>
+    <string name="help_WebUI_info_1">Accesați adresa URL afișată în subtitlu dintr-un browser web de pe computerul dvs.</string>
+    <string name="help_WebUI_info_2">În prezent, interfața web cu utilizatorul nu acceptă transferuri sau tranzacții divizate.</string>
+    <string name="help_WebUI_info_3">Puteți seta o parolă pentru a proteja accesul. În fereastra de dialog afișată de browserul web, este luată în considerare numai parola; numele de utilizator este ignorat.</string>
+    <string name="help_WebUI_info_4">La afișarea tranzacțiilor pentru contul selectat, interfața web cu utilizatorul va utiliza aceleași filtre pe care le-ați setat în aplicația de pe dispozitivul Android.</string>
+    <string name="cab_MyExpenses_select_help_text">Selecția multiplă poate fi pornită selectând această comandă sau printr-o atingere lungă pe o intrare din listă.</string>
+    <string name="help_DebtOverview_info">Atingeți o intrare pentru a o extinde sau restrânge.</string>
+    <string name="debt_help_overflow">Pentru fiecare datorie, utilizați meniul din colțul din dreapta sus pentru a o edita, închide, șterge sau partaja. Datoriile în valută străină pot fi listate opțional cu sume echivalente în moneda națională.</string>
+    <string name="menu_show_all_help_text">Datoriile care au fost închise sau achitate (soldul lor este 0) vor fi afișate numai dacă această opțiune este bifată.</string>
+    <string name="menu_type_filter_help_text">Când această opțiune este activată, puteți alege să afișați numai categoriile de cheltuieli, de venituri sau de transfer.</string>
+    <string name="menu_aggregate_neutral_categories_help_text">Tranzacțiile asociate categoriilor de venituri sunt întotdeauna contabilizate ca venituri, iar tranzacțiile asociate categoriilor de cheltuieli sunt întotdeauna contabilizate ca cheltuieli. Această opțiune vă permite să configurați modul în care sunt contabilizate tranzacțiile asociate categoriilor neutre: în mod implicit, dacă sunt pozitive reprezintă un venit, iar dacă sunt negative o cheltuială. Însă dacă această opțiune este activată, ele sunt incluse întotdeauna atât în totalul veniturilor, cât și în cel al cheltuielilor.</string>
     <string name="cab_MyExpenses_filter_help_text">Căutați tranzacții cu aceleași proprietăți.</string>
+    <string name="menu_archive_help_text">După selectarea unui interval de date, toate tranzacțiile din această perioadă vor fi grupate într-un singur element rezumativ Arhivă în lista dvs. de tranzacții. Atingeți elementul Arhivă pentru a inspecta tranzacțiile conținute sau folosiți meniul acestuia pentru a-l despacheta ori șterge.</string>
+    <string name="fab_create_portfolio_help_text">Creați un portofoliu pentru a urmări investiții, acțiuni sau alte active nemonetare. Versiunea gratuită este limitată la un singur portofoliu.</string>
+    <string name="fab_expense_help_text">Creează o tranzacție nouă de cheltuială.</string>
+    <string name="fab_income_help_text">Creează o tranzacție nouă de venit.</string>
+    <string name="fab_transfer_help_text">Creează un transfer între două conturi.</string>
+    <string name="fab_split_help_text">Creează o tranzacție divizată pentru a clasifica separat părțile unei singure cheltuieli sau ale unui singur venit.</string>
+    <string name="fab_scan_help_text">Scanează o chitanță pentru a extrage automat datele folosind OCR.</string>
+    <string name="fab_trade_buy_help_text">Înregistrează cumpărarea unui activ în portofoliul dvs.</string>
+    <string name="fab_trade_sell_help_text">Înregistrează vânzarea unui activ din portofoliul dvs.</string>
+    <string name="fab_trade_deposit_help_text">Adaugă numerar la soldul portofoliului dvs.</string>
+    <string name="fab_trade_withdraw_help_text">Retrage numerar din soldul portofoliului dvs.</string>
+    <string name="fab_trade_transfer_help_text">Transferă active între portofolii.</string>
+    <string name="menu_ManageBudgets_grouping_help_text">Lista de bugete poate fi grupată fie după cont, fie după tipul bugetului.</string>
+    <string name="help_PriceHistory_info">Conturile în valută străină pot fi configurate să utilizeze cursuri de schimb dinamice. Pentru fiecare zi puteți fie să descărcați, fie să introduceți un curs specific față de moneda dvs. națională. Acest ecran listează cursurile salvate pentru o anumită monedă pentru fiecare zi, înapoi până la data celei mai vechi tranzacții. Sursa cursului este indicată astfel:</string>
+    <string name="cab_PriceHistory_download_help_text">Descarcă cursul pentru data specificată de la furnizorul configurat. Unii furnizori nu oferă cursuri pentru fiecare dată, de ex. pentru weekenduri sau sărbători legale, și returnează în schimb un curs anterior.</string>
+    <string name="cab_PriceHistory_add_help_text">Introduceți manual cursul pentru data specificată. Cursul introdus de utilizator are prioritate față de cursurile descărcate.</string>
+    <string name="dynamic_exchange_rate_help_text_1">Dacă un cont în valută străină este configurat să utilizeze cursuri de schimb dinamice, puteți seta o sumă echivalentă specifică pentru fiecare tranzacție.</string>
+    <string name="dynamic_exchange_rate_help_text_2">Valoarea curentă a unui cont în valută străină cu cursuri de schimb dinamice este calculată pe baza celui mai recent curs de schimb.</string>
+    <string name="dynamic_exchange_rate_help_text_3">Opțiunea %s vă permite să urmăriți valoarea netă actualizată a tuturor conturilor dvs.</string>
+    <string name="help_user_exchange_rate">Acest curs a fost furnizat de utilizator la editarea sumei echivalente a unei tranzacții.</string>
+    <string name="help_calculated_exchange_rate">Acest curs a fost calculat automat din cursurile existente atunci când a fost reconfigurată moneda națională.</string>
+    <string name="help_PrintLayoutConfiguration_info">Coloanele pot fi redimensionate trăgând dreptunghiul negru dintre coloane. Pictogramele &lt;img src=add_column_start&gt; și &lt;img src=add_column_end&gt; permit adăugarea de coloane noi. Câmpurile pot fi trase și plasate fie într-o poziție nouă, fie în zona de reciclare. Dacă plasați un câmp peste un alt câmp, creați un câmp combinat, adică cele două câmpuri vor fi imprimate împreună pe o singură linie.</string>
+    <string name="account_types_help_v2">Tipurile de cont clasifică conturile ca
+        \n\u2022 <b>Active</b> (ceea ce dețineți, cum ar fi numerar, conturi bancare sau investiții) sau ca
+        \n\u2022 <b>Datorii</b> (ceea ce datorați, cum ar fi carduri de credit sau împrumuturi).
+        \nPuteți adăuga tipuri personalizate și puteți stabili ordinea acestora, ceea ce afectează în principal modul în care apar în bilanț.</string>
+    <string name="account_flags_help_v2">Marcajele vă permit să configurați vizibilitatea și prioritatea unui cont:
+        \n\u2022 Ascundeți conturile utilizate rar, alegând totodată dacă conturile ascunse sunt incluse în conturile agregate și în bilanț.
+        \n\u2022 Prioritizați conturile favorite la selectarea contului în formularul de tranzacție.
+        \nDe asemenea, puteți utiliza marcaje pentru a indica conturile aferente unui anumit scop, cum ar fi conturile gospodăriei față de cele personale, apoi să afișați alternativ doar una sau alta dintre aceste categorii.</string>
+    <string name="menu_balance_sheet_help_text">Bilanțul arată valoarea netă a tuturor conturilor dvs. ca diferența dintre Activele dvs. (ceea ce dețineți) și Datoriile dvs. (ceea ce datorați). Acesta reflectă situația dvs. financiară la un moment ales — fie în trecut, în prezent, fie chiar în viitor. Prezentarea bilanțului este influențată și de marcaje (care pot modifica includerea conturilor în totaluri).</string>
+    <string name="menu_balance_sheet_help_text_date">Atingeți data pentru a selecta o altă dată.</string>
+    <string name="cab_flag_help_text">Atribuiți un marcaj contului selectat, de ex. Favorit sau Inactiv.</string>
+    <string name="form_payer_or_payee_help_text"><![CDATA[Acest câmp vă permite să selectați sau să creați un Plătitor/Beneficiar. Începeți să tastați numele și vor apărea sugestii. Dacă nu este selectată nicio sugestie, se creează un terț nou. Dacă este selectată o sugestie, aceasta este afișată sub formă de etichetă (chip).
+        <br><img src="ic_menu_edit"> Modificați detaliile terțului selectat.
+        <br><img src="ic_menu_close_clear_cancel"> Eliminați selecția curentă. Câmpul de text va reapărea apoi.]]></string>
 </resources>

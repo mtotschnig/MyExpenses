@@ -1,38 +1,261 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="help_menu_commands">Menu dòng lệnh</string>
-    <string name="help_contextual_actions">Hành động ngữ cảnh</string>
-    <string name="help_form_fields">Trường điền</string>
-    <string name="cab_delete_help_text">Xoá mục được chọn.</string>
-    <string name="cab_edit_help_text">Sửa mục được chọn.</string>
+<!--
+  This file is part of My Expenses.
+  My Expenses is free software: you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation, either version 3 of the License, or
+  (at your option) any later version.
+
+  My Expenses is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License
+  along with My Expenses.  If not, see <http://www.gnu.org/licenses/>.
+ -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="UnusedResources">
+    <string name="help_menu_commands">Các lệnh trong menu</string>
+    <string name="help_contextual_actions">Hành động theo ngữ cảnh</string>
+    <string name="help_contextual_actions_help">Menu hành động theo ngữ cảnh sẽ hiển thị khi bạn nhấn giữ vào một mục trong danh sách.</string>
+    <string name="help_form_fields">Các trường biểu mẫu</string>
+    <string name="cab_delete_help_text">Xóa các mục đã chọn.</string>
+    <string name="cab_edit_help_text">Chỉnh sửa mục đã chọn.</string>
     <string name="help_MyExpenses_title">Danh sách giao dịch</string>
-    <string name="menu_status_handle_help_text">Trạng thái của giao dịch được chỉ định bởi hình chữ nhật có màu: màu xám là chưa đối chiếu, màu xanh là đã bù trừ, màu xanh lá cây là đã đối chiếu. Nhấn vào hình chữ nhật để làm thay đổi trạng thái.</string>
-    <string name="menu_reset_help_text">Phần lệnh này sẽ xuất tất cả các giao dịch của tài khoản hiện tại vào một tập tin trên thẻ nhớ dưới định dạng QIF hoặc CSV. Bạn có thể quyết định xem có xoá các giao dịch đã xuất hay không, trong trường hợp đó, số dư ban đầu sẽ được điều chỉnh. Mặt khác, nếu không xóa các giao dịch đó, chúng sẽ được đánh dấu là đã được xuất. Chi Tiêu Của Tôi có thể chia sẻ tập tin đó ngay lập tức sau khi xuất thông qua FTP, email hoặc các trình chia sẻ tập tin khác, nếu bạn cho phép trong cài đặt. Nếu một bộ lọc tìm kiếm hoạt động, chỉ những giao dịch được hiển thị mới có thể xử lý được.</string>
-    <string name="menu_grouping_help_text">Bạn có thể nhóm các giao dịch theo ngày, tuần, tháng hoặc năm. Với mỗi nhóm, tổng thu nhập, chi tiêu và các khoản chuyển khoản sẽ được tính và hiển thị. Khi bạn nhấn vào một tiêu đề nhóm, nhóm giao dịch đó sẽ thu lại và chỉ cái đầu đề sẽ được hiển thị. Nhấn lại để mở rộng.</string>
-    <string name="menu_sort_direction_help_text">Các giao dịch có thể được sắp xếp theo chiều tăng dần (cũ nhất ở trên cùng) hoặc giảm dần (mới nhất ở trên cùng).</string>
-    <string name="menu_distribution_help_text">Hiển thị phân phối các chi tiêu theo danh mục. Bạn cũng có thể nhấn vào tiêu đề một nhóm để kiểm tra sự phân phối trong một khoảng thời gian nhất định.</string>
-    <string name="menu_history_help_text">Hiển thị biểu đồ dòng tiền: Chi phí và thu nhập của bạn phát triển như thế nào qua các ngày, tuần, tháng hoặc năm?</string>
-    <string name="menu_manage_plans_help_text">Mở danh sách các mẫu và kế hoạch, nơi bạn có thể áp dụng, chỉnh sửa hoặc xóa chúng và cũng xác định kế hoạch cho các giao dịch trong tương lai và lặp lại.</string>
-    <string name="menu_balance_help_text">Lệnh này mở một hộp thoại hiển thị các số dư  được điều chỉnh và số dư đã xoá gần nhất. Bạn có thể so sánh chúng với bản sao kê ngân hàng cảu bạn, và đánh dấu tất cả các giao dịch đã bị xoá là các giao dịch được điều chỉnh. Bạn cũng có thể tự quyết định xoá các giao dịch được điều chỉnh. </string>
-    <string name="menu_print_help_text">Tạo một chế độ xem có thể in của một giao dịch đang hiển thị</string>
-    <string name="cab_create_template_from_transaction_help_text">Định nghĩa một bản mẩu mới dựa trên giao dịch được chọn. Sẽ nhắc bạn cho tiêu đề của mẫu.</string>
-    <string name="cab_clone_transaction_help_text">Các giao dịch được chọn sẽ được nhân bản với ngày và giờ hiện tại. Bạn có thể thay đổi trước khi lưu bản sao đó.</string>
-    <string name="cab_split_help_text">Bạn có thể chỉnh sửa các giao dịch để tạo các phần bổ sung như mong muốn</string>
-    <string name="cab_ManageTemplates_templates_create_instance_save_help_text">Khởi tạo các bản mẫu được chọn và lưu chúng ngay lập tức.</string>
-    <string name="cab_ManageTemplates_templates_create_instance_edit_help_text">Khởi tạo bản mẫu được chọn và nhập biểu mẫu chỉnh sửa của nó nơi bạn có thể chỉnh sửa nó trước khi lưu.</string>
-    <string name="help_ManageCategories_select_mapping_info">Để có thể tác động thêm các thao tác khi quản lý các phần phân loại từ màn hình Tùy Biến (tạo, chỉnh sửa, xóa), trên màn hình này bạn có thể gán các giao dịch vào các phần phân loại đã được chọn bằng cách click vào đối tượng này.</string>
-    <string name="help_ManageCategories_manage_info">Màn hình này cho phép bạn tạo, chỉnh sửa và xóa các phân loại. Theo mặc định, phần sắp xếp chính trong danh sách phân loại là sớ lần bạn sử dụng một phân loại (điều kiện sắp xếp thứ hai dựa vào trình tự chữ cái abc). Phần này sẽ giúp bạn truy cập nhanh hơn đến các phân loại mà bạn thường hay sử dụng.</string>
-    <string name="menu_ManageCategories_distribution_grouping_help_text">Chỉnh loại của nhóm và hiển thị việc phân phối theo ngày, tháng, tuần hoặc năm.</string>
-    <string name="menu_back_help_text">Định hướng tới nhóm trước đó.</string>
-    <string name="menu_forward_help_text">Định hướng đến nhóm tiếp theo.</string>
-    <string name="help_ExpenseEdit_transaction_title">Mẫu đơn cho các giao dịch</string>
-    <string name="help_ExpenseEdit_transfer_title">Mẫu đơn cho các truyền đổi</string>
-    <string name="help_ExpenseEdit_split_title">Mẫu đơn cho phần tách biệt</string>
-    <string name="help_ExpenseEdit_splitPartCategory_title">Mẫu đơn cho phần tách biệt phân loại</string>
-    <string name="help_ExpenseEdit_splitPartTransfer_title">Mẫu đơn cho phần chuyển đổi phân tách</string>
-    <string name="menu_save_help_text">Lưu dữ liệu và đóng lại mẫu đơn.</string>
-    <string name="help_AccountEdit_title">Mẫu đơn cho các tài khoản</string>
-    <string name="help_MethodEdit_title">Mẫu đơn cho phương thức thanh toán</string>
-    <string name="help_ManageTemplates_plans_title">Kế hoạch xem lịch</string>
+    <string name="help_MyExpensesV2_accounts_info"><![CDATA[Quản lý tài khoản và theo dõi giá trị ròng của bạn. Chuyển đổi giữa danh sách tài khoản và bảng tổng kết tài sản bằng menu thả xuống trên thanh công cụ. Sử dụng menu <img src="tune"> <b>%1$s</b> để gộp nhóm và sắp xếp tài khoản, và menu <img src="data"> <b>%2$s</b> để cấu hình loại tài khoản, cờ và tiền tệ. Nhấn vào một tài khoản để xem tóm tắt, hoặc nhấn vào biểu tượng <img src="ic_chevron_end"> để xem các giao dịch của tài khoản đó. Biểu tượng <img src="more"> cung cấp thêm các hành động khác cho từng tài khoản.]]></string>
+    <string name="help_MyExpensesV2_transactions_info">Xem và quản lý các giao dịch cho tài khoản đã chọn. Sử dụng nút hành động nổi để thêm giao dịch mới.</string>
+    <string name="help_MyExpensesV2_portfolio_info">Theo dõi các khoản đầu tư của bạn trong danh mục đầu tư này. Bạn có thể nhập các giao dịch đầu tư và xem phân bổ tài sản của mình. Phần tóm tắt tài khoản có liên kết đến màn hình giá, nơi bạn có thể đặt giá hiện tại của một tài sản.</string>
+    <string name="menu_import_trades_help_text">Nhập các giao dịch đầu tư từ tệp CSV vào danh mục đầu tư của bạn.</string>
+    <string name="menu_sync_help_text">Kích hoạt đồng bộ hóa ngay lập tức với dịch vụ đám mây đã cấu hình cho tài khoản hiện tại.</string>
+    <string name="popup_MyExpenses_toolbar_intro">Nhấn vào thanh công cụ (nhãn tài khoản hoặc số dư hiện tại) sẽ mở bảng tóm tắt chi tiết về tài khoản cùng menu gồm các mục sau:</string>
+    <string name="popup_MyExpenses_toolbar_copy_text">Sao chép số dư hiện tại vào khay nhớ tạm.</string>
+    <string name="popup_MyExpenses_toolbar_new_balance">Tính chênh lệch giữa số dư hiện tại và một giá trị mới.</string>
+    <string name="menu_status_handle_help_text">Trạng thái của giao dịch được biểu thị bằng một hình chữ nhật màu: màu xám là chưa đối chiếu, màu xanh dương là đã thanh toán, màu xanh lá cây là đã đối chiếu. Nhấn vào hình chữ nhật để thay đổi trạng thái.</string>
+    <string name="menu_reset_help_text">Lệnh này sẽ xuất tất cả các giao dịch của tài khoản hiện tại ra một tệp trên thẻ SD ở định dạng QIF hoặc CSV. Bạn có thể chọn xóa các giao dịch đã xuất; trong trường hợp đó, số dư ban đầu sẽ được điều chỉnh tự động. Ngược lại, nếu các giao dịch không bị xóa, chúng sẽ được đánh dấu là đã xuất. Quản lý chi tiêu có thể chia sẻ tệp ngay sau khi xuất qua FTP, email hoặc bất kỳ ứng dụng chia sẻ tệp nào khác nếu bạn cấu hình như vậy trong Cài đặt. Nếu bộ lọc tìm kiếm đang bật, chỉ những giao dịch khớp với bộ lọc này mới được tính đến.</string>
+    <string name="menu_grouping_help_text">Bạn có thể gộp nhóm các giao dịch theo ngày, tuần, tháng hoặc năm. Với mỗi nhóm, tổng thu nhập, chi tiêu và các khoản chuyển khoản sẽ được tính toán và hiển thị. Khi bạn nhấn vào tiêu đề nhóm, nhóm giao dịch sẽ được thu gọn và chỉ hiển thị tiêu đề. Nhấn lại để mở rộng.</string>
+    <string name="menu_sort_direction_help_text">Các giao dịch có thể được sắp xếp theo thứ tự tăng dần (cũ nhất ở trên cùng) hoặc giảm dần (mới nhất ở trên cùng).</string>
+    <string name="menu_distribution_help_text">Hiển thị phân bổ chi tiêu của bạn theo danh mục. Bạn cũng có thể nhấn giữ vào tiêu đề nhóm để xem phân bổ trong một khoảng thời gian cụ thể.</string>
+    <string name="menu_budget_help_text">Quản lý ngân sách hàng ngày, hàng tuần, hàng tháng hoặc hàng năm cho tài khoản đang hiển thị.</string>
+    <string name="menu_history_help_text">Hiển thị biểu đồ dòng tiền: Chi tiêu và thu nhập của bạn đã thay đổi như thế nào trong những ngày, tuần, tháng hoặc năm gần đây?</string>
+    <string name="menu_manage_plans_help_text">Mở danh sách các mẫu và kế hoạch, nơi bạn có thể áp dụng, chỉnh sửa hoặc xóa chúng, cũng như tạo kế hoạch cho các giao dịch trong tương lai và định kỳ.</string>
+    <string name="menu_balance_help_text">Lệnh này mở hộp thoại hiển thị số dư đã đối chiếu gần nhất và số dư đã thanh toán. Bạn có thể so sánh số dư đã thanh toán với sao kê ngân hàng của mình và đánh dấu tất cả các giao dịch đã thanh toán là đã đối chiếu. Tùy chọn, bạn có thể quyết định xóa các giao dịch đã đối chiếu.</string>
+    <string name="menu_print_help_text">Tạo chế độ xem có thể in của các giao dịch đang hiển thị.</string>
+    <string name="menu_search_help_text">Mục này mở một menu phụ cho phép bạn đặt tiêu chí tìm kiếm theo danh mục, số tiền, ghi chú, trạng thái, người trả/người nhận và phương thức thanh toán.</string>
+    <string name="cab_create_template_from_transaction_help_text">Tạo một mẫu mới dựa trên giao dịch đã chọn. Ứng dụng sẽ yêu cầu bạn nhập tiêu đề cho mẫu.</string>
+    <string name="cab_clone_transaction_help_text">Các giao dịch đã chọn sẽ được nhân bản với ngày và giờ hiện tại. Bạn có thể chỉnh sửa trước khi lưu bản sao.</string>
+    <string name="cab_split_help_text">Sau đó bạn có thể chỉnh sửa giao dịch để tạo thêm các phần bổ sung khi cần.</string>
+    <string name="menu_scan_mode_help_text">Kích hoạt chế độ quét để quét nhanh biên lai.</string>
+    <string name="cab_link_help_text">Một khoản chi trong tài khoản này có thể được liên kết với một khoản thu trong tài khoản khác. Nếu hai tài khoản sử dụng cùng đơn vị tiền tệ, hai giao dịch phải có số tiền giống hệt nhau.</string>
+    <string name="help_ManageMethods_info">Màn hình này liệt kê các phương thức thanh toán được xác định trước (Séc, Thẻ tín dụng, Tiền gửi, Ghi nợ trực tiếp) và cho phép bạn tạo thêm phương thức mới. Sử dụng nút hành động nổi để mở biểu mẫu tạo phương thức mới.</string>
+    <string name="help_ManageParties_manage_info">Màn hình này liệt kê các đối tác được dùng để tự động điền vào trường Người trả/Người nhận.</string>
+    <string name="help_ManageParties_select_mapping_info">Chọn một đối tác bằng cách nhấn vào đối tác đó.</string>
+    <string name="help_ManageParties_select_filter_info">Chọn tất cả các đối tác bạn muốn dùng để lọc danh sách giao dịch.</string>
+    <string name="help_ManageParties_floating_action_button">Sử dụng nút hành động nổi để thêm một mục mới.</string>
+    <string name="help_fab_confirm_selection">Sử dụng nút hành động nổi để xác nhận lựa chọn.</string>
+    <string name="help_ManageParties_mergeMode_info_1">Chọn các đối tác trùng lặp mà bạn muốn hợp nhất.</string>
+    <string name="help_ManageParties_mergeMode_info_2">Bạn sẽ được yêu cầu chọn tên biến thể muốn giữ lại.</string>
+    <string name="menu_merge_help_text">Nếu cùng một đối tác xuất hiện nhiều lần trong danh sách với các cách viết khác nhau, bạn có thể hợp nhất chúng lại với nhau.</string>
+    <string name="help_ManageTemplates_plans_title">Chế độ xem lịch kế hoạch</string>
+    <string name="help_ManageTemplates_planner_title">Các lần lặp lại sắp tới</string>
+    <string name="help_ManageTemplates_templates_info"><![CDATA[<img src="ic_menu_template">Bên cạnh việc tạo mẫu từ các giao dịch thông qua menu ngữ cảnh, tại đây bạn có thể tạo mẫu hoàn toàn mới (cho giao dịch hoặc chuyển khoản) bằng cách nhấn vào nút hành động nổi. Nhấn vào một mẫu sẽ tạo một phiên bản từ mẫu đó.<br><img src="ic_event">Kế hoạch là một mẫu mà bạn đã tạo sự kiện (một lần hoặc định kỳ) trong lịch lập kế hoạch. Nhấn vào một kế hoạch sẽ mở chế độ xem lịch, hiển thị các phiên bản đã qua và sắp tới của kế hoạch đó.]]></string>
+    <string name="help_ManageTemplates_planner_intro">Nhấn giữ vào một phiên bản đang mở để bắt đầu chọn nhiều mục. Nhấn vào ngày bắt đầu hoặc ngày kết thúc của khoảng thời gian để mở rộng khoảng thời gian về quá khứ hoặc tương lai.</string>
+    <string name="help_ManageTemplates_plans_intro">Mỗi ngày được đánh dấu đại diện cho một phiên bản của kế hoạch.</string>
+    <string name="help_ManageTemplates_plans_info_header">Trạng thái của một phiên bản được biểu thị bằng các biểu tượng sau:</string>
+    <string name="help_ManageTemplates_plans_info_open">Phiên bản chưa được áp dụng.</string>
+    <string name="help_ManageTemplates_plans_info_applied">Phiên bản đã được áp dụng.</string>
+    <string name="help_ManageTemplates_plans_info_cancelled">Phiên bản đã bị hủy, nghĩa là bạn đã đánh dấu để bỏ qua. Sẽ không có giao dịch nào được tạo cho phiên bản này.</string>
+    <string name="cab_ManageTemplates_templates_create_instance_save_help_text">Khởi tạo các mẫu đã chọn và lưu ngay lập tức.</string>
+    <string name="cab_ManageTemplates_templates_create_instance_edit_help_text">Khởi tạo mẫu đã chọn và mở biểu mẫu chỉnh sửa để bạn có thể thay đổi trước khi lưu.</string>
+    <string name="cab_ManageTemplates_delete_help_text">Xóa các mẫu đã chọn và mọi kế hoạch liên quan.</string>
+    <string name="cab_ManageTemplates_edit_help_text">Chỉnh sửa mẫu đã chọn và tạo hoặc chỉnh sửa kế hoạch liên quan.</string>
+    <string name="cab_ManageTemplates_plans_create_instance_save_help_text">Tạo giao dịch tại thời điểm của các phiên bản sự kiện đã chọn và lưu ngay lập tức.</string>
+    <string name="cab_ManageTemplates_plans_create_instance_edit_help_text">Tạo giao dịch tại thời điểm của phiên bản sự kiện đã chọn và mở biểu mẫu chỉnh sửa để bạn có thể thay đổi trước khi lưu.</string>
+    <string name="cab_ManageTemplates_plans_cancel_plan_instance_help_text">Đánh dấu rằng không tạo giao dịch cho các phiên bản sự kiện đã chọn. Nếu giao dịch đã được tạo cho các phiên bản sự kiện đã chọn, chúng sẽ bị xóa.</string>
+    <string name="cab_ManageTemplates_plans_reset_plan_instance_help_text">Nếu giao dịch đã được tạo cho các phiên bản sự kiện đã chọn, chúng sẽ bị xóa; nếu chúng đã được đánh dấu là bị hủy, các dấu hủy sẽ được gỡ bỏ.</string>
+    <string name="cab_ManageTemplates_plans_edit_plan_instance_help_text">Chỉnh sửa giao dịch đã được tạo cho phiên bản kế hoạch đã chọn.</string>
+    <string name="menu_ManageTemplates_templates_sort_help_text">Danh sách mẫu có thể được sắp xếp theo tiêu đề (thứ tự bảng chữ cái), theo số tiền, theo tần suất sử dụng hoặc theo thời điểm gần nhất một giao dịch được tạo từ mẫu đó.</string>
+    <string name="help_ManageCategories_distribution_info">Màn hình này hiển thị phân bổ chi tiêu và thu nhập của bạn theo danh mục cho tất cả giao dịch trong một tài khoản hoặc cho một nhóm cụ thể. Nếu bạn mở rộng một danh mục chính trong danh sách, biểu đồ tròn sẽ hiển thị phân bổ của các danh mục con thuộc danh mục đó. Nếu bạn chọn một danh mục trong danh sách, danh mục đó sẽ được làm nổi bật trên biểu đồ tròn và ngược lại. Nhấn giữ vào một danh mục để hiển thị danh sách tổng hợp các giao dịch thuộc danh mục đó.</string>
+    <string name="help_ManageCategories_select_mapping_info">Ngoài các hành động bạn có thể thực hiện khi quản lý danh mục từ màn hình Cài đặt (tạo, chỉnh sửa, xóa), trên màn hình này bạn có thể gán giao dịch vào một danh mục đã chọn chỉ bằng cách nhấn vào danh mục đó.</string>
+    <string name="help_ManageCategories_select_filter_info">Nhấn vào một mục để bắt đầu chọn nhiều mục.</string>
+    <string name="help_ManageCategories_manage_info">Màn hình này cho phép bạn tạo, chỉnh sửa và xóa danh mục. Theo mặc định, tiêu chí sắp xếp chính trong danh sách danh mục là số lần bạn sử dụng danh mục đó (tiêu chí phụ là thứ tự bảng chữ cái). Điều này giúp bạn truy cập nhanh vào các danh mục bạn sử dụng thường xuyên nhất.</string>
+    <string name="help_ManageCategories_expand_collapse"><![CDATA[Nhấn vào biểu tượng <img src="ic_expand_more">/<img src="ic_expand_less"> để mở rộng hoặc thu gọn một danh mục.]]></string>
+    <string name="help_ManageCategories_manage_context">Nhấn vào một mục để hiển thị menu ngữ cảnh của mục đó. Nhấn giữ để bắt đầu chọn nhiều mục.</string>
+    <string name="menu_ManageCategories_distribution_grouping_help_text">Đặt kiểu gộp nhóm và hiển thị phân bổ theo ngày, tuần, tháng hoặc năm.</string>
+    <string name="menu_back_help_text">Chuyển đến nhóm trước đó. Cũng có thể thực hiện bằng thao tác vuốt từ trái sang phải.</string>
+    <string name="menu_forward_help_text">Chuyển đến nhóm tiếp theo. Cũng có thể thực hiện bằng thao tác vuốt từ phải sang trái.</string>
+    <string name="cab_ManageCategories_create_sub_cat_help_text">Mở hộp thoại để tạo danh mục con mới bên dưới danh mục đã chọn. Các danh mục con có thể lồng nhau với độ sâu tùy ý.</string>
+    <string name="cab_ManageCategories_move_help_text">Bất kỳ danh mục nào (cùng với các danh mục con của nó) đều có thể được chuyển sang một danh mục mẹ mới. Các danh mục con có thể được chuyển thành danh mục chính.</string>
+    <string name="cab_ManageCategories_merge_help_text">Các danh mục cùng loại có thể được hợp nhất với nhau.</string>
+    <string name="menu_categories_setup_default_help_text">Một bộ danh mục mặc định sẽ được nhập vào.</string>
+    <string name="menu_categories_export_help_text">Các danh mục sẽ được xuất ra tệp QIF.</string>
+    <string name="menu_chart_help_text">Bật/tắt hiển thị biểu đồ.</string>
+    <string name="cab_ManageCategories_select_filter_select_help_text">Các danh mục đã chọn sẽ được dùng để lọc danh sách giao dịch.</string>
+    <string name="menu_ManageCategories_search_help_text">Chỉ các danh mục chính và danh mục con khớp với từ khóa tìm kiếm của bạn mới được hiển thị.</string>
+    <string name="menu_ManageCategories_sort_help_text">Danh sách danh mục có thể được sắp xếp theo tiêu đề (thứ tự bảng chữ cái), theo tần suất sử dụng hoặc theo thời điểm gần nhất một giao dịch được gán vào danh mục đó.</string>
+    <string name="cab_ManageCategories_color_help_text">Bạn có thể gán màu cho các danh mục chính. Màu này sẽ được dùng để biểu diễn danh mục trong biểu đồ. Các danh mục con sẽ sử dụng các sắc thái từ màu của danh mục chính.</string>
+    <string name="help_ExpenseEdit_transaction_title">Biểu mẫu giao dịch</string>
+    <string name="help_ExpenseEdit_transfer_title">Biểu mẫu chuyển khoản</string>
+    <string name="help_ExpenseEdit_split_title">Biểu mẫu giao dịch chia nhỏ</string>
+    <string name="help_ExpenseEdit_splitPartCategory_title">Biểu mẫu phần danh mục của giao dịch chia nhỏ</string>
+    <string name="help_ExpenseEdit_splitPartTransfer_title">Biểu mẫu phần chuyển khoản của giao dịch chia nhỏ</string>
+    <string name="help_ExpenseEdit_templateCategory_title">Biểu mẫu cho mẫu giao dịch</string>
+    <string name="help_ExpenseEdit_templateTransfer_title">Biểu mẫu cho mẫu chuyển khoản</string>
+    <string name="help_ExpenseEdit_templateSplit_title">Biểu mẫu cho mẫu giao dịch chia nhỏ</string>
+    <string name="help_ExpenseEdit_transaction_info">Sử dụng biểu mẫu này để nhập giao dịch mới hoặc chỉnh sửa giao dịch hiện có. Dùng menu thả xuống trên thanh hành động để chuyển sang biểu mẫu thêm chuyển khoản mới hoặc giao dịch chia nhỏ.</string>
+    <string name="help_ExpenseEdit_templateCategory_info">Sử dụng biểu mẫu này để nhập mẫu mới hoặc chỉnh sửa mẫu hiện có. Dùng menu thả xuống trên thanh hành động để chuyển đổi giữa các mẫu cho giao dịch, chuyển khoản và giao dịch chia nhỏ.</string>
+    <string name="help_ExpenseEdit_split_info">Giao dịch chia nhỏ là một giao dịch duy nhất được tách thành nhiều phần, trong đó mỗi phần có thể được gán vào một danh mục khác nhau hoặc chuyển sang một tài khoản khác.</string>
+    <string name="form_account_help_text">Chọn tài khoản mà giao dịch này thuộc về.</string>
+    <string name="form_date_time_help_text">Nhập ngày và giờ diễn ra giao dịch.</string>
+    <string name="form_date_time_help_text_configuration">Trong cài đặt, bạn có thể tắt việc nhập giờ và bật tính năng phân biệt giữa ngày ghi sổ và ngày hiệu lực.</string>
+    <string name="form_date_time_help_text_link"><![CDATA[Nếu nút chuyển <img src="ic_hchain">/<img src="ic_hchain_broken"> đang ở trạng thái liên kết, việc thay đổi ngày hiệu lực hoặc ngày ghi sổ cũng sẽ tự động cập nhật ngày còn lại.]]></string>
+    <string name="form_amount_switch_help_text">Sử dụng nút chuyển để chuyển đổi giữa chi tiêu và thu nhập.</string>
+    <string name="form_calculator_help_text"><![CDATA[Nút <img src="?calcIcon"> mở máy tính.]]></string>
+    <string name="form_crstatus_help_text">Đối với các giao dịch thuộc tài khoản ngân hàng, bạn có thể đổi trạng thái giao dịch sang đã thanh toán. Để đặt sang đã đối chiếu, bạn phải dùng lệnh “Đối chiếu số dư” từ danh sách giao dịch. Nếu trạng thái được đặt là trống (vô hiệu), giao dịch sẽ không được tính vào tổng.</string>
+    <string name="form_comment_help_text">Nhập bất kỳ ghi chú nào về mục này.</string>
+    <string name="form_method_help_text">Trường này chỉ khả dụng nếu tài khoản hiện tại thuộc loại có liên kết với ít nhất một phương thức thanh toán. Theo mặc định, chỉ tài khoản ngân hàng mới được liên kết với các phương thức thanh toán (séc, thẻ tín dụng, tiền gửi, ghi nợ trực tiếp). Vào Cài đặt -&gt; Quản lý -&gt; Phương thức thanh toán để cấu hình liên kết giữa các loại tài khoản và phương thức thanh toán. Khi bạn chọn phương thức được đánh dấu là có đánh số, một trường bổ sung để nhập số tham chiếu sẽ xuất hiện.</string>
+    <string name="form_attach_image_help_text"><![CDATA[Nút <img src="android:ic_menu_camera"> cho phép bạn đính kèm hình ảnh (ví dụ: từ thư viện ảnh hoặc máy ảnh) vào mục này.]]></string>
+    <string name="form_default_action_help_text">Với mỗi mẫu, bạn có thể cấu hình để khi nhấn ngắn vào mẫu trong danh sách mẫu sẽ lưu phiên bản ngay lập tức hoặc mở biểu mẫu chỉnh sửa để bạn có thể thay đổi trước khi lưu. Bạn luôn có thể truy cập cả hai hành động bằng cách nhấn giữ.</string>
+    <string name="form_category_help_text">Nút này mở danh sách danh mục, nơi bạn có thể chọn danh mục muốn gán cho giao dịch.</string>
+    <string name="form_split_parts_heading_help_text_1">Sử dụng biểu tượng + để thêm bao nhiêu phần chia nhỏ tùy nhu cầu.</string>
+    <string name="form_split_parts_heading_help_text_2">Trường số tiền sẽ tự động cập nhật theo tổng của các phần, trừ khi bạn tự nhập số tiền thủ công; trong trường hợp đó, phần chênh lệch giữa tổng các phần và số tiền (số lượng chưa tách) sẽ được hiển thị.</string>
+    <string name="form_split_parts_heading_help_text_3">Bạn chỉ có thể lưu giao dịch chia nhỏ khi số tiền của giao dịch đã được phân bổ chính xác hoàn toàn.</string>
+    <string name="form_ExpenseEdit_splitPartCategory_category_help_text">Chọn một danh mục cho phần chia nhỏ này.</string>
+    <string name="form_transfer_from_account_transfer_to_account_help_text">Chọn tài khoản nguồn và tài khoản đích cho khoản chuyển này.</string>
+    <string name="form_exchange_rate_help_text">Bạn có thể nhập tỷ giá theo một trong hai chiều của giao dịch chuyển khoản. Tỷ giá nghịch đảo và số tiền tương ứng với phía phụ thuộc của tỷ giá sẽ được tính tự động.</string>
+    <string name="form_title_help_text">Nhập tiêu đề giúp nhận diện duy nhất mẫu này.</string>
+    <string name="form_plan_help_text">Khi bạn tạo kế hoạch cho một mẫu, kế hoạch sẽ được thêm vào một lịch riêng do ứng dụng Lịch của bạn quản lý. Bạn có thể đặt kế hoạch là sự kiện một lần hoặc lặp lại hàng ngày, hàng tuần, hàng tháng hoặc hàng năm.</string>
+    <string name="form_plan_help_text_advanced">Sau khi đã lưu mẫu, bạn có thể cấu hình các kiểu lặp lại nâng cao hơn bằng ứng dụng lịch của mình.</string>
+    <string name="form_plan_help_text_mode">Một kế hoạch có thể được đặt ở chế độ tự động hoặc thủ công. Khi đến hạn một phiên bản của kế hoạch tự động, giao dịch sẽ được tạo và bạn sẽ nhận được thông báo. Khi kế hoạch ở chế độ thủ công, bạn cũng nhận được thông báo cho phép bạn chọn hủy, chỉnh sửa hoặc áp dụng mẫu.</string>
+    <string name="menu_save_help_text">Lưu dữ liệu và đóng biểu mẫu.</string>
+    <string name="menu_save_and_new_help_text">Nếu tùy chọn này được chọn, sau khi lưu dữ liệu, biểu mẫu sẽ vẫn mở để tạo một giao dịch mới với cùng dữ liệu đó.</string>
+    <string name="menu_original_amount_help_text">Hiển thị thêm một trường cho phép nhập số tiền bổ sung. Ví dụ: nếu bạn thanh toán bằng thẻ tín dụng bằng ngoại tệ, bạn có thể ghi nhớ giá gốc bên cạnh số tiền bị trừ khỏi thẻ. Số tiền gốc này không được tính vào tổng.</string>
+    <string name="menu_equivalent_amount_help_text">Để tính tổng cộng trên tất cả các tài khoản, các giao dịch của tài khoản ngoại tệ sẽ được nhân với tỷ giá hối đoái mà bạn đã đặt cho tài khoản đó.</string>
+    <string name="menu_invert_transfer_help_text">Đảo ngược chiều chuyển khoản bằng cách hoán đổi tài khoản “Từ” và “Đến”.</string>
+    <string name="form_ExpenseEdit_templateTransfer_foreign_currency_help_text">Nếu đơn vị tiền tệ của tài khoản “Từ” và “Đến” khác nhau, bạn chỉ cần nhập số tiền cho một trong hai tài khoản. Số tiền còn lại sẽ được tính khi bạn tạo phiên bản từ mẫu.</string>
+    <string name="form_goal_or_limit_help_text">Trường này cho phép nhập mục tiêu tiết kiệm (số dương) hoặc hạn mức tín dụng (số âm). Trong cả hai trường hợp, trên danh sách tài khoản, thanh tiến trình sẽ hiển thị khoảng cách giữa số dư hiện tại và mục tiêu hoặc hạn mức đó.</string>
+    <string name="menu_templates_help_text">Mở menu liệt kê tất cả các mẫu để nhanh chóng tải vào biểu mẫu.</string>
+    <string name="menu_create_template_from_transaction_help_text">Nếu tùy chọn này được chọn, giao dịch cũng sẽ được lưu thành một mẫu. Bạn có thể đặt tiêu đề cho mẫu và tùy chọn thiết lập kế hoạch lặp lại tự động.</string>
+    <string name="help_AccountEdit_title">Biểu mẫu tài khoản</string>
+    <string name="form_AccountEdit_label_help_text">Nhãn giúp nhận diện tài khoản trong danh sách tài khoản.</string>
+    <string name="form_description_help_text">Mô tả chỉ dùng với mục đích cung cấp thông tin.</string>
+    <string name="form_AccountEdit_amount_switch_help_text">Sử dụng nút chuyển để bắt đầu với số dư ban đầu là số âm.</string>
+    <string name="form_currency_help_text">Chọn một đơn vị tiền tệ từ danh sách tất cả các loại tiền tệ hiện hành.</string>
+    <string name="form_AccountEdit_type_help_text">Bạn có thể chọn loại tài khoản là Tiền mặt, Ngân hàng, Tài sản, Nợ phải trả hoặc Thẻ tín dụng. Loại tài khoản sẽ quyết định các phương thức thanh toán khả dụng, bạn có thể cấu hình tại Cài đặt -&gt; Quản lý -&gt; Phương thức thanh toán.</string>
+    <string name="form_AccountEdit_type_help_text_reconciliation">Tính năng đối chiếu khả dụng cho tất cả các tài khoản trừ tài khoản tiền mặt: tính năng này cho phép đặt trạng thái giao dịch thành đã thanh toán sau khi được xác nhận, và đối chiếu toàn bộ tài khoản với sao kê ngân hàng bằng lệnh “Đối chiếu số dư”.</string>
+    <string name="form_color_help_text">Trong danh sách giao dịch của một tài khoản, màu của tài khoản đó sẽ được dùng làm màu giao diện chính.</string>
+    <string name="form_synchronization_help_text_select">Chọn một phụ trợ để đồng bộ hóa đám mây.</string>
+    <string name="form_synchronization_help_text_add">Bạn có thể thêm các phụ trợ từ màn hình Cài đặt.</string>
+    <string name="form_AccountEdit_active_tags_help_text">Bạn có thể gắn một hoặc nhiều thẻ hoạt động cho mỗi tài khoản. Khi tạo giao dịch mới, giao dịch sẽ tự động được gắn các thẻ này dựa theo tài khoản đã chọn.</string>
+    <string name="menu_exclude_from_totals_help_text">Nếu bạn chọn tùy chọn này, tài khoản này sẽ không được tính vào các tổng theo từng đơn vị tiền tệ.</string>
+    <string name="help_MethodEdit_title">Biểu mẫu phương thức thanh toán</string>
+    <string name="form_MethodEdit_label_help_text">Nhãn giúp nhận diện phương thức khi bạn gán phương thức đó cho giao dịch.</string>
+    <string name="form_MethodEdit_type_help_text">Thông qua loại của phương thức, bạn xác định phương thức đó áp dụng cho chi tiêu (ghi nợ), thu nhập (tín dụng) hoặc cả hai (trung lập).</string>
+    <string name="form_MethodEdit_numbered_help_text">Khi một phương thức có đánh số, các giao dịch được gán phương thức đó sẽ có thêm một trường để nhập số tham chiếu.</string>
+    <string name="form_MethodEdit_account_types_help_text">Chọn các loại tài khoản mà phương thức này có thể áp dụng.</string>
+    <string name="help_ManageCurrencies_info">Với mỗi loại tiền tệ, bạn có thể thay đổi số chữ số thập phân được sử dụng. Ví dụ: nếu với đồng Euro bạn cần xử lý đến 1/10 xu (tức 1/1000 Euro), bạn sẽ đặt số này là 3. Các tài khoản hiện có sử dụng loại tiền tệ đó sẽ chuyển sang cài đặt mới.</string>
+    <string name="help_ManageCurrencies_symbol">Bạn cũng có thể cấu hình ký hiệu tiền tệ được dùng khi định dạng số tiền của một loại tiền tệ cụ thể.</string>
+    <string name="help_ManageCurrencies_new">Đối với tiền tệ tùy chỉnh, bạn cần đặt thêm nhãn (hiển thị trong các menu chọn tiền tệ) và mã chữ cái (theo quy ước gồm ba ký tự).</string>
+    <string name="help_ManageStaleImages_info">Màn hình này cho phép bạn xử lý các tệp hình ảnh còn sót lại từ các giao dịch đã xóa. Nhấn giữ vào các mục để xóa chúng hoặc chuyển chúng ra khỏi thư mục lưu trữ (có thể là bộ nhớ trong) sang một thư mục sao lưu (%s) trên bộ nhớ ngoài.</string>
+    <string name="help_CsvImportActivity_info"><![CDATA[Sau khi chọn tệp muốn nhập, bạn cần cấu hình bảng mã của tệp (UTF-8 hoặc ISO-8859-1), ký tự phân tách các trường (dấu phẩy, dấu chấm phẩy hoặc khoảng Tab) và định dạng ngày tháng. Dữ liệu có thể được nhập vào một tài khoản hiện có hoặc tạo tài khoản mới để bạn cấu hình đơn vị tiền tệ và loại tài khoản.<br><br>Sau khi nhấn nút Phân tích trên thanh hành động, dữ liệu sẽ được hiển thị dưới dạng bảng. Trước khi bắt đầu nhập bằng nút trên thanh hành động, bạn có thể chọn các dòng muốn bỏ qua và phải ánh xạ các cột sang các trường dữ liệu tương ứng.<br><br>Khi bạn bỏ qua dòng đầu tiên, ứng dụng sẽ hỏi liệu có coi dòng đó là dòng tiêu đề hay không; nếu có, <i>Quản lý chi tiêu</i> sẽ cố gắng tự động ánh xạ các cột dựa trên nội dung của các ô tiêu đề. Ứng dụng cũng sẽ ghi nhớ cách ánh xạ theo dòng tiêu đề và khôi phục lại ở lần sau khi bạn nhập tệp có cùng định dạng tiêu đề.]]></string>
+    <string name="help_ExportDialog_date_format"><![CDATA[Văn bản có thể được đặt trong dấu nháy đơn (\') để tránh bị diễn giải. \'\' (hai dấu nháy đơn) biểu thị một dấu nháy đơn. Tham khảo toàn bộ <a href="%s">tài liệu đặc tả</a> để biết thêm chi tiết hoặc liên hệ support@myexpenses.mobi để được trợ giúp.]]></string>
+    <string name="menu_create_account_help_text">Tạo tài khoản mới. Phiên bản miễn phí giới hạn tối đa năm tài khoản.</string>
+    <string name="cab_close_reopen_help_text">Bằng cách đóng tài khoản, bạn ngăn mọi thay đổi (thêm, xóa, chỉnh sửa) đối với dữ liệu của tài khoản đó, nhưng tài khoản vẫn được tính đến trong mọi phép tính thống kê.</string>
+    <string name="help_ManageSyncBackends_intro">Quản lý chi tiêu cho phép cấu hình các phụ trợ đồng bộ khác nhau cho từng tài khoản. Ví dụ: bạn có thể đồng bộ một tài khoản với thư mục dùng chung, đồng thời đồng bộ tài khoản khác với thư mục riêng tư. Trên màn hình này, bạn thêm hoặc xóa các phụ trợ đồng bộ, bắt đầu hoặc dừng đồng bộ với các tài khoản có sẵn từ xa. Mặc dù quá trình đồng bộ diễn ra tự động định kỳ, bạn cũng có thể kích hoạt đồng bộ thủ công với một phụ trợ tại đây. Xin lưu ý rằng Quản lý chi tiêu cần toàn quyền kiểm soát thư mục từ xa. Bạn không nên dùng công cụ hay giao diện khác để chỉnh sửa nội dung trong đó vì rất có thể sẽ gây lỗi khi đồng bộ.</string>
+    <string name="help_ManageSyncBackends_webdav">Nếu nhà cung cấp lưu trữ đám mây của bạn hỗ trợ giao thức này, Quản lý chi tiêu sẽ có thể đồng bộ dữ liệu với dịch vụ đó. Chỉ cần cung cấp URL tới một thư mục kèm tên người dùng và mật khẩu của bạn. Nếu bạn dùng https và máy chủ web sử dụng chứng chỉ tự ký, bạn sẽ có thể chọn tin cậy chứng chỉ đó.</string>
+    <string name="help_ManageSyncBackends_drive">Chọn bất kỳ thư mục nào thuộc sở hữu của bạn hoặc được chia sẻ với bạn.</string>
+    <string name="help_ManageSyncBackends_encryption">Với mỗi phụ trợ, bạn có thể đặt một cụm mật khẩu khác nhau để mã hóa dữ liệu đồng bộ. Bạn không thể chuyển một phụ trợ hiện có từ không mã hóa sang mã hóa; trong trường hợp đó, bạn cần tạo lại một phụ trợ mới. Nếu bạn dùng tính năng lưu bản sao lưu tự động lên phụ trợ đồng bộ, các tệp này không được mã hóa bằng mật khẩu riêng của phụ trợ. Thay vào đó, bạn có thể đặt một mật khẩu áp dụng cho tất cả tệp sao lưu trong mục Bảo mật của màn hình Cài đặt.</string>
+    <string name="help_ManageSyncBackends_saf">Tùy chọn này cho phép chọn thư mục thông qua Hộp thoại chọn tệp của Android. Tính năng này đặc biệt hữu ích nếu bạn đã cài ứng dụng lưu trữ đám mây hỗ trợ chọn thư mục để lưu nội dung, chẳng hạn như Nextcloud.</string>
+    <string name="menu_create_sync_backend_help_text">Từ menu phụ, hãy chọn loại phụ trợ đồng bộ bạn muốn thêm và cung cấp các thông tin chi tiết tương ứng.</string>
+    <string name="cab_sync_now_help_text">Kích hoạt đồng bộ hóa ngay lập tức với phụ trợ đã chọn.</string>
+    <string name="cab_remove_help_text">Xóa phụ trợ đã chọn.</string>
+    <string name="cab_sync_download_help_text">Tải xuống một tài khoản có sẵn trên phụ trợ. Một tài khoản sẽ được tạo trên máy và cấu hình để đồng bộ với phụ trợ đó.</string>
+    <string name="cab_sync_link_help_text">Bắt đầu đồng bộ cho một tài khoản đã tồn tại cả trên máy và từ xa. Bạn cần quyết định giữ lại dữ liệu trên máy hay dữ liệu từ xa trong lần đồng bộ đầu tiên.</string>
+    <string name="cab_sync_unlink_help_text">Tài khoản đã chọn sẽ không còn được đồng bộ với phụ trợ nữa.</string>
+    <string name="help_HistoryActivity_info">Màn hình này hiển thị dòng tiền của bạn, cho thấy chi tiêu và thu nhập của bạn thay đổi như thế nào qua các năm, tháng, tuần hoặc ngày.</string>
+    <string name="menu_HistoryActivity_grouping_help_text">Chuyển đổi giữa việc gộp nhóm dữ liệu dòng tiền theo ngày, tuần, tháng hoặc năm.</string>
+    <string name="menu_HistoryActivity_history_show_balance_help_text">Bật/tắt hiển thị số dư.</string>
+    <string name="menu_HistoryActivity_history_transfers_help_text">Bật/tắt việc tính các khoản chuyển khoản như thu nhập hoặc chi tiêu thông thường.</string>
+    <string name="help_BudgetActivity_info" tools:ignore="UnusedResources">Khi tạo ngân sách, bạn xác định tổng số tiền muốn chi trong một khoảng thời gian nhất định. Bạn cũng có thể phân bổ số tiền cho từng danh mục và danh mục con, sau đó theo dõi mình đã chi bao nhiêu và còn lại bao nhiêu để chi.</string>
+    <string name="help_Budget_amount_click">Nhấn vào số tiền ngân sách để thay đổi số tiền đó.</string>
+    <string name="help_Budget_amount_click_1">Việc thay đổi số tiền sẽ không bao giờ ảnh hưởng đến các kỳ trước đó. Trừ khi bạn chọn chỉ áp dụng cho kỳ hiện tại, thay đổi này sẽ áp dụng cho các kỳ tương lai.</string>
+    <string name="help_Budget_spent_click">Nhấn vào số tiền đã chi để liệt kê tất cả các giao dịch liên quan đến ngân sách hiện tại và danh mục tương ứng.</string>
+    <string name="cab_show_transactions_help_text">Mở hộp thoại liệt kê tất cả các giao dịch thuộc danh mục đã chọn trong tài khoản hiện tại.</string>
+    <string name="menu_BudgetActivity_back_forward_help_text">So sánh ngân sách với chi tiêu của các kỳ trước và kỳ sau.</string>
+    <string name="menu_BudgetActivity_edit_help_text">Chỉnh sửa thiết lập của ngân sách.</string>
+    <string name="menu_budget_allocated_only_help_text">Khi bật tùy chọn này, chỉ những danh mục đã được phân bổ số tiền mới được hiển thị.</string>
+    <string name="menu_BudgetActivity_delete_help_text">Ngân sách đang hiển thị sẽ bị xóa.</string>
+    <string name="menu_BudgetActivity_rollover_help_text">Nếu bạn chi ít hơn hoặc vượt quá ngân sách, bạn có thể chuyển tiếp phần chênh lệch sang kỳ sau để tăng hoặc giảm số tiền có thể phân bổ trong kỳ đó. Có ba tùy chọn:</string>
+    <string name="menu_BudgetActivity_rollover_total">Chỉ chuyển tiếp phần dư của tổng ngân sách, nên chỉ tổng ngân sách của kỳ sau được tăng hoặc giảm.</string>
+    <string name="menu_BudgetActivity_rollover_categories">Phần dư của từng danh mục được chuyển tiếp và sẽ ảnh hưởng đến phần phân bổ tương ứng ở kỳ sau.</string>
+    <string name="menu_BudgetActivity_rollover_edit">Tùy chọn này cho phép bạn cấu hình chính xác việc chuyển tiếp. Ví dụ: bạn có thể chuyển tiếp một phần cho một số danh mục hoặc danh mục con, và chuyển tiếp phần còn lại vào tổng ngân sách.</string>
+    <string name="help_ManageBudgets_title">Danh sách tất cả ngân sách</string>
+    <string name="help_ManageBudgets_info">Màn hình này hiển thị tóm tắt tất cả ngân sách bạn đã tạo. Sử dụng nút hành động nổi để tạo ngân sách mới. Nhấn vào một mục trong danh sách để xem chi tiết ngân sách đó.</string>
+    <string name="help_BudgetEdit_title">Biểu mẫu ngân sách</string>
+    <string name="help_BudgetEdit_info">Sử dụng biểu mẫu này để tạo ngân sách mới hoặc chỉnh sửa ngân sách hiện có.</string>
+    <string name="form_BudgetEdit_title_help_text">Tiêu đề giúp nhận diện ngân sách trong danh sách ngân sách.</string>
+    <string name="form_BudgetEdit_amount_help_text">Số tiền khả dụng trong phạm vi ngân sách này.</string>
+    <string name="form_BudgetEdit_accounts_help_text">Một ngân sách có thể chỉ giới hạn cho một tài khoản, bao gồm tất cả tài khoản cùng đơn vị tiền tệ, hoặc áp dụng cho tổng hợp trên tất cả các loại tiền tệ.</string>
+    <string name="form_BudgetEdit_filter_help_text">Ngân sách có thể được lọc theo danh mục, đối tác, phương thức hoặc trạng thái. Chỉ các giao dịch khớp với những bộ lọc này mới được tính đến.</string>
+    <string name="form_BudgetEdit_type_help_text">Ngân sách được xác định là định kỳ (hàng ngày, hàng tuần, hàng tháng, hàng năm) hoặc một lần. Với ngân sách một lần, bạn cần nhập ngày bắt đầu và ngày kết thúc. Một ngân sách định kỳ (không có bộ lọc) có thể được đặt làm mặc định: khi đó danh sách giao dịch (nếu được cấu hình gộp nhóm theo ngày, tuần, tháng hoặc năm) sẽ hiển thị tiến độ của ngân sách này cho từng kỳ.</string>
+    <string name="cab_remap_help_text">Sử dụng các lệnh trong menu phụ này nếu bạn muốn thay đổi một thuộc tính (tài khoản, danh mục, người trả/người nhận hoặc phương thức thanh toán) cho tất cả các giao dịch đã chọn.</string>
+    <string name="form_tags_help_text">Biểu tượng + cho phép chọn các thẻ hiện có và tạo thẻ mới. Biểu tượng x trên mỗi thẻ cho phép gỡ bỏ liên kết giữa giao dịch và thẻ đó.</string>
+    <string name="help_ManageTags_select_filter_info">Chọn hoặc bỏ chọn các thẻ để lọc danh sách giao dịch bằng cách nhấn vào chúng.</string>
+    <string name="help_ManageTags_manage_info">Tạo thẻ mới bằng cách nhập tên thẻ vào ô văn bản.</string>
+    <string name="help_ManageTags_select_mapping_info">Gắn hoặc gỡ thẻ bằng cách nhấn vào chúng. Sử dụng nút hành động nổi để xác nhận.</string>
+    <string name="help_ManageTags_context_menu_info">Nhấn vào biểu tượng &lt;img src=more&gt; để chỉnh sửa, gán màu hoặc xóa một thẻ.</string>
+    <string name="help_debt_managment">Liên kết các khoản nợ với đối tác, xem danh sách giao dịch và tính số dư còn lại.</string>
+    <string name="cab_debts_help_text">Menu phụ này cho phép tạo khoản nợ mới gắn với đối tác đã chọn và quản lý các khoản nợ hiện có: xem lịch sử giao dịch và số dư còn lại, cũng như chỉnh sửa, đóng hoặc xóa chúng.</string>
+    <string name="form_DebtEdit_label_help_text">Nhãn giúp bạn chọn khoản nợ trên biểu mẫu giao dịch để đánh dấu một giao dịch là khoản trả góp hoặc thanh toán một phần.</string>
+    <string name="form_DebtEdit_amount_help_text">Nhập số tiền gốc của khoản nợ. Các giao dịch liên kết với khoản nợ sẽ làm giảm hoặc tăng số dư. Sử dụng nút chuyển để phân biệt giữa khoản bạn nợ người khác và khoản người khác nợ bạn. Nếu bạn chọn loại tiền tệ khác với đơn vị tiền tệ chính của mình, khoản nợ sẽ chỉ hiển thị trong các tài khoản có cùng loại tiền tệ đó.</string>
+    <string name="form_DebtEdit_date_help_text">Nhập ngày phát sinh khoản nợ.</string>
+    <string name="help_SetupSync_info">Màn hình này cho phép bạn chọn dữ liệu muốn đồng bộ giữa thiết bị và phụ trợ. Danh sách bao gồm tất cả các tài khoản trên thiết bị chưa được đồng bộ với phụ trợ khác và tất cả các tài khoản lưu trên phụ trợ. Nhấn vào &lt;img src=ic_hchain_broken&gt; / &lt;img src=ic_hchain&gt; để chọn hoặc bỏ chọn một tài khoản cho việc đồng bộ. Nếu bạn chọn một tài khoản đã tồn tại cả trên máy và từ xa, bạn cần quyết định xem ban đầu dữ liệu trên thiết bị sẽ ghi đè dữ liệu hiện có trên phụ trợ hay ngược lại.</string>
+    <string name="menu_parent_category_selection_help_text">Tùy chọn này cho phép bạn tùy chỉnh hành vi khi nhấn vào một danh mục có danh mục con: nếu được chọn, nhấn ngắn sẽ chọn danh mục đó; nếu bỏ chọn, nhấn ngắn sẽ mở rộng/thu gọn danh mục. Trong trường hợp sau, bạn có thể chọn danh mục từ menu ngữ cảnh.</string>
+    <string name="cab_ManageCategories_select_help_text">Gán danh mục đã chọn cho giao dịch và quay lại biểu mẫu giao dịch.</string>
+    <string name="help_WebUI_info_1">Mở địa chỉ URL hiển thị ở dòng phụ đề bằng trình duyệt web trên máy tính của bạn.</string>
+    <string name="help_WebUI_info_2">Hiện tại, giao diện người dùng web chưa hỗ trợ giao dịch chuyển khoản hoặc giao dịch chia nhỏ.</string>
+    <string name="help_WebUI_info_3">Bạn có thể đặt mật khẩu để bảo vệ quyền truy cập. Trong hộp thoại đăng nhập do trình duyệt web hiển thị, chỉ mật khẩu được sử dụng; tên người dùng sẽ bị bỏ qua.</string>
+    <string name="help_WebUI_info_4">Khi hiển thị các giao dịch cho tài khoản đã chọn, giao diện người dùng web sẽ sử dụng cùng các bộ lọc mà bạn đã đặt trong ứng dụng trên thiết bị Android.</string>
+    <string name="cab_MyExpenses_select_help_text">Có thể bắt đầu chọn nhiều mục bằng lệnh này hoặc bằng cách nhấn giữ vào một mục trong danh sách.</string>
+    <string name="help_DebtOverview_info">Nhấn vào một mục để mở rộng hoặc thu gọn.</string>
+    <string name="debt_help_overflow">Với mỗi khoản nợ, sử dụng menu ở góc trên bên phải để chỉnh sửa, đóng, xóa hoặc chia sẻ khoản nợ đó. Các khoản nợ bằng ngoại tệ có thể tùy chọn hiển thị kèm số tiền tương đương theo đơn vị tiền tệ chính.</string>
+    <string name="menu_show_all_help_text">Các khoản nợ đã đóng hoặc đã trả hết (số dư bằng 0) chỉ được hiển thị nếu tùy chọn này được chọn.</string>
+    <string name="menu_type_filter_help_text">Khi tùy chọn này được bật, bạn có thể chọn chỉ hiển thị danh mục chi tiêu, thu nhập hoặc chuyển khoản.</string>
+    <string name="menu_aggregate_neutral_categories_help_text">Các giao dịch thuộc danh mục thu nhập luôn được tính là thu nhập, còn các giao dịch thuộc danh mục chi tiêu luôn được tính là chi tiêu. Tùy chọn này cho phép bạn cấu hình cách tính các giao dịch thuộc danh mục trung tính: theo mặc định, nếu là số dương chúng được tính là thu nhập, nếu là số âm được tính là chi tiêu. Nhưng nếu bật tùy chọn này, chúng sẽ luôn được tính vào cả tổng thu nhập lẫn tổng chi tiêu.</string>
     <string name="cab_MyExpenses_filter_help_text">Tìm kiếm các giao dịch có cùng thuộc tính.</string>
+    <string name="menu_archive_help_text">Sau khi chọn khoảng thời gian, tất cả giao dịch trong giai đoạn này sẽ được gộp thành một mục tóm tắt Lưu trữ duy nhất trong danh sách giao dịch của bạn. Nhấn vào mục Lưu trữ để xem các giao dịch bên trong, hoặc dùng menu của mục đó để giải nén hay xóa.</string>
+    <string name="fab_create_portfolio_help_text">Tạo danh mục đầu tư để theo dõi các khoản đầu tư, cổ phiếu hoặc các tài sản phi tiền mặt khác. Phiên bản miễn phí giới hạn tối đa một danh mục đầu tư.</string>
+    <string name="fab_expense_help_text">Tạo giao dịch chi tiêu mới.</string>
+    <string name="fab_income_help_text">Tạo giao dịch thu nhập mới.</string>
+    <string name="fab_transfer_help_text">Tạo giao dịch chuyển khoản giữa hai tài khoản.</string>
+    <string name="fab_split_help_text">Tạo giao dịch chia nhỏ để phân loại riêng từng phần của một khoản chi hoặc khoản thu.</string>
+    <string name="fab_scan_help_text">Quét biên lai để tự động trích xuất dữ liệu bằng OCR.</string>
+    <string name="fab_trade_buy_help_text">Ghi lại giao dịch mua tài sản trong danh mục đầu tư của bạn.</string>
+    <string name="fab_trade_sell_help_text">Ghi lại giao dịch bán tài sản trong danh mục đầu tư của bạn.</string>
+    <string name="fab_trade_deposit_help_text">Thêm tiền mặt vào số dư danh mục đầu tư của bạn.</string>
+    <string name="fab_trade_withdraw_help_text">Rút tiền mặt khỏi số dư danh mục đầu tư của bạn.</string>
+    <string name="fab_trade_transfer_help_text">Chuyển tài sản giữa các danh mục đầu tư.</string>
+    <string name="menu_ManageBudgets_grouping_help_text">Danh sách ngân sách có thể được gộp nhóm theo tài khoản hoặc theo loại ngân sách.</string>
+    <string name="help_PriceHistory_info">Các tài khoản ngoại tệ có thể được cấu hình để sử dụng tỷ giá hối đoái động. Với mỗi ngày, bạn có thể tải xuống hoặc tự nhập một tỷ giá cụ thể so với đơn vị tiền tệ chính của mình. Màn hình này liệt kê các tỷ giá đã lưu cho một loại tiền tệ cho từng ngày, ngược về đến ngày của giao dịch cũ nhất. Nguồn của tỷ giá được ký hiệu như sau:</string>
+    <string name="cab_PriceHistory_download_help_text">Tải xuống tỷ giá cho ngày đã chọn từ nhà cung cấp đã cấu hình. Một số nhà cung cấp không có tỷ giá cho mọi ngày (ví dụ: cuối tuần hoặc ngày lễ) và sẽ trả về tỷ giá của ngày trước đó.</string>
+    <string name="cab_PriceHistory_add_help_text">Nhập thủ công tỷ giá cho ngày đã chọn. Tỷ giá do người dùng nhập sẽ được ưu tiên hơn tỷ giá tải xuống.</string>
+    <string name="dynamic_exchange_rate_help_text_1">Nếu một tài khoản ngoại tệ được cấu hình dùng tỷ giá hối đoái động, bạn có thể đặt số tiền tương đương cụ thể cho từng giao dịch.</string>
+    <string name="dynamic_exchange_rate_help_text_2">Giá trị hiện tại của một tài khoản ngoại tệ dùng tỷ giá hối đoái động được tính dựa trên tỷ giá mới nhất.</string>
+    <string name="dynamic_exchange_rate_help_text_3">Tùy chọn %s cho phép bạn theo dõi giá trị ròng cập nhật mới nhất của tất cả các tài khoản.</string>
+    <string name="help_user_exchange_rate">Tỷ giá này do người dùng cung cấp khi chỉnh sửa số tiền tương đương của một giao dịch.</string>
+    <string name="help_calculated_exchange_rate">Tỷ giá này được tính tự động từ các tỷ giá hiện có khi đơn vị tiền tệ chính được cấu hình lại.</string>
+    <string name="help_PrintLayoutConfiguration_info">Bạn có thể thay đổi kích thước cột bằng cách kéo hình chữ nhật màu đen giữa các cột. Các biểu tượng &lt;img src=add_column_start&gt; và &lt;img src=add_column_end&gt; cho phép thêm cột mới. Bạn có thể kéo các trường và thả sang vị trí mới hoặc thả vào vùng thùng rác. Nếu bạn thả một trường lên trên trường khác, bạn sẽ tạo thành trường kết hợp, tức là hai trường đó sẽ được in chung trên một dòng.</string>
+    <string name="account_types_help_v2">Loại tài khoản phân loại các tài khoản thành
+        \n\u2022 <b>Tài sản</b> (những gì bạn sở hữu, chẳng hạn như tiền mặt, tài khoản ngân hàng hoặc các khoản đầu tư) hoặc
+        \n\u2022 <b>Nợ phải trả</b> (những gì bạn đang nợ, chẳng hạn như thẻ tín dụng hoặc các khoản vay).
+        \nBạn có thể thêm loại tài khoản tùy chỉnh và đặt thứ tự cho chúng; điều này chủ yếu ảnh hưởng đến cách chúng hiển thị trên bảng tổng kết tài sản.</string>
+    <string name="account_flags_help_v2">Cờ cho phép bạn cấu hình khả năng hiển thị và mức độ ưu tiên của tài khoản:
+        \n\u2022 Ẩn các tài khoản ít sử dụng, đồng thời vẫn có thể chọn có tính các tài khoản ẩn vào tài khoản tổng hợp và bảng tổng kết tài sản hay không.
+        \n\u2022 Ưu tiên các tài khoản yêu thích khi chọn tài khoản trong biểu mẫu giao dịch.
+        \nBạn cũng có thể dùng cờ để đánh dấu các tài khoản theo mục đích cụ thể, chẳng hạn như tài khoản gia đình so với tài khoản cá nhân, rồi tùy chọn chỉ hiển thị một trong hai nhóm.</string>
+    <string name="menu_balance_sheet_help_text">Bảng tổng kết tài sản hiển thị giá trị ròng của tất cả tài khoản của bạn dưới dạng hiệu giữa Tài sản (những gì bạn sở hữu) và Nợ phải trả (những gì bạn đang nợ). Bảng này phản ánh tình hình tài chính của bạn tại một thời điểm đã chọn — dù trong quá khứ, hiện tại hay thậm chí tương lai. Cách hiển thị bảng tổng kết tài sản cũng chịu ảnh hưởng bởi cờ (có thể thay đổi việc tính các tài khoản vào tổng số).</string>
+    <string name="menu_balance_sheet_help_text_date">Nhấn vào ngày để chọn một ngày khác.</string>
+    <string name="cab_flag_help_text">Gán một cờ cho tài khoản đã chọn, ví dụ: Yêu thích hoặc Không hoạt động.</string>
+    <string name="form_payer_or_payee_help_text"><![CDATA[Trường này cho phép bạn chọn hoặc tạo Người trả/Người nhận. Bắt đầu nhập tên và các gợi ý sẽ xuất hiện. Nếu không chọn gợi ý nào, một đối tác mới sẽ được tạo. Nếu chọn một gợi ý, đối tác đó sẽ hiển thị dưới dạng thẻ (chip).
+        <br><img src="ic_menu_edit"> Chỉnh sửa thông tin chi tiết của đối tác đã chọn.
+        <br><img src="ic_menu_close_clear_cancel"> Gỡ bỏ lựa chọn hiện tại. Ô nhập văn bản sau đó sẽ xuất hiện trở lại.]]></string>
 </resources>
