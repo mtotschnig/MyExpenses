@@ -446,7 +446,8 @@ class PlannerUtils @Inject constructor(
         "${CalendarContract.Events.CALENDAR_ID} = ? AND ${CalendarContract.Events.DESCRIPTION} LIKE ?",
         arrayOf(calendarId.toString(), "%$uuid%"),
         null
-    )?.use { event ->
+    ).use { event ->
+        if (event == null) return@use 0
         if (!event.moveToFirst()) return@use null
         val newPlanId = event.getLong(0)
         Timber.d(
