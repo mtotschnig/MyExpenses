@@ -415,7 +415,7 @@ class PlannerUtils @Inject constructor(
             while (plan.moveToNext()) {
                 val templateId = plan.getLong(0)
                 val oldPlanId = plan.getLong(1)
-                val uuid = plan.getString(2)
+                val uuid = plan.getString(2) ?: continue
                 val fromCalendar = restorePlanFromCalendar(
                     contentResolver,
                     calendarId,
