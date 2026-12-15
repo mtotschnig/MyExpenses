@@ -10,7 +10,6 @@ import android.view.View
 import android.widget.RemoteViews
 import android.widget.RemoteViewsService
 import androidx.core.content.ContextCompat
-import androidx.core.net.toUri
 import javax.inject.Inject
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.fragment.AccountWidgetConfigurationFragment
@@ -104,7 +103,7 @@ class AccountRemoteViewsFactory(
             account: Account,
             availableWidth: Int,
             position: Int,
-            clickInfo: Pair<Int, Intent>?
+            appWidgetId: Int?
         ) {
             if (account.isSealed || availableWidth < 48 * position) {
                 setViewVisibility(buttonId, View.GONE)
@@ -112,26 +111,30 @@ class AccountRemoteViewsFactory(
                 setViewVisibility(buttonId, View.VISIBLE)
                 setImageViewResource(buttonId, button.icon)
                 setContentDescription(buttonId, context.getString(button.label))
-                val block: Intent.() -> Unit = {
-                    putExtra(KEY_ROWID, account.id)
-                    putExtra(KEY_CURRENCY, account.currency)
-                    putExtra(KEY_COLOR, account.color)
-                    putExtra(KEY_CLICK_ACTION, button.name)
-                }
-                if (clickInfo == null) {
-                    setOnClickFillInIntent(buttonId, Intent().apply(block))
+                if (appWidgetId == null) {
+                    setOnClickFillInIntent(
+                        buttonId,
+                        Intent().apply {
+                            putExtra(KEY_ROWID, account.id)
+                            putExtra(KEY_CURRENCY, account.currency)
+                            putExtra(KEY_COLOR, account.color)
+                            putExtra(KEY_CLICK_ACTION, button.name)
+                        }
+                    )
                 } else {
-                    //noinspection InlinedApi
                     setOnClickPendingIntent(
                         buttonId,
-                        PendingIntent.getBroadcast(
+                        PendingIntent.getActivity(
                             context,
-                            clickInfo.first,
-                            clickInfo.second.apply {
-                                block()
-                                data = toUri(Intent.URI_INTENT_SCHEME).toUri()
-                            },
-                            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE
+                            AccountWidget.requestCode(appWidgetId, position),
+                            AccountWidget.buildClickIntent(
+                                context = context,
+                                accountId = account.id,
+                                currency = account.currency,
+                                color = account.color,
+                                clickAction = button.name
+                            ),
+                            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
                         )
                     )
                 }
@@ -139,8 +142,9 @@ class AccountRemoteViewsFactory(
         }
 
         /**
-         * @param clickInfo If null, we are called from collection, and just need to call setOnClickFillInIntent,
-         * otherwise this is the base intent for handling clicks
+         * @param appWidgetId If null, we are called from collection, and just need to call
+         * setOnClickFillInIntent; otherwise this is the widget ID used to build direct
+         * [PendingIntent.getActivity] click intents for single-account mode.
          */
         fun populate(
             context: Context,
@@ -150,7 +154,7 @@ class AccountRemoteViewsFactory(
             cursor: Cursor,
             sumColumn: String,
             availableWidth: Int,
-            clickInfo: Pair<Int, Intent>?,
+            appWidgetId: Int?,
             buttons: List<AccountWidgetConfigurationFragment.Button>
         ) {
             with(remoteViews) {
@@ -171,20 +175,27 @@ class AccountRemoteViewsFactory(
                     currencyFormatter.formatMoney(currentBalance)
                 )
                 setAmountColor(context, R.id.note, sum)
-                val block: Intent.() -> Unit = {
-                    putExtra(KEY_CURRENCY, account.currency)
-                    putExtra(KEY_ROWID, account.id)
-                }
-                if (clickInfo == null) {
-                    setOnClickFillInIntent(R.id.object_info, Intent().apply(block))
+                if (appWidgetId == null) {
+                    setOnClickFillInIntent(
+                        R.id.object_info,
+                        Intent().apply {
+                            putExtra(KEY_CURRENCY, account.currency)
+                            putExtra(KEY_ROWID, account.id)
+                        }
+                    )
                 } else {
-                    //noinspection InlinedApi
                     setOnClickPendingIntent(
                         R.id.object_info,
-                        PendingIntent.getBroadcast(
+                        PendingIntent.getActivity(
                             context,
-                            clickInfo.first,
-                            clickInfo.second.apply(block),
+                            AccountWidget.requestCode(appWidgetId, 0),
+                            AccountWidget.buildClickIntent(
+                                context = context,
+                                accountId = account.id,
+                                currency = account.currency,
+                                color = account.color,
+                                clickAction = null
+                            ),
                             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
                         )
                     )
@@ -198,7 +209,7 @@ class AccountRemoteViewsFactory(
                             account,
                             availableWidth,
                             index + 1,
-                            clickInfo
+                            appWidgetId
                         )
                     }
             }

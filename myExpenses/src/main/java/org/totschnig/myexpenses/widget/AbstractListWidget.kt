@@ -55,6 +55,8 @@ abstract class AbstractListWidget(
 ) : BaseWidget(protectionKey) {
     abstract val emptyTextResourceId: Int
 
+    abstract fun emptyClickIntent(context: Context): Intent
+
     override fun onReceive(context: Context, intent: Intent) {
         context.injector.inject(this)
         val instance = AppWidgetManager.getInstance(context)
@@ -72,17 +74,26 @@ abstract class AbstractListWidget(
         appWidgetManager: AppWidgetManager,
         appWidgetId: Int
     ) {
-        val clickPI = PendingIntent.getBroadcast(
+        val clickPI = PendingIntent.getActivity(
             context,
             appWidgetId,
-            clickBaseIntent(context),
+            Intent(context, WidgetClickActivity::class.java).apply {
+                action = this@AbstractListWidget.javaClass.name
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK
+            },
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE
+        )
+        val emptyClickPI = PendingIntent.getActivity(
+            context,
+            appWidgetId,
+            emptyClickIntent(context),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
         appWidgetManager.updateAppWidget(
             appWidgetId,
             RemoteViews(context.packageName, listLayout).apply {
                 setEmptyView(R.id.list, R.id.emptyView)
-                setOnClickPendingIntent(R.id.emptyView, clickPI)
+                setOnClickPendingIntent(R.id.emptyView, emptyClickPI)
 
                 setRemoteAdapter(
                     R.id.list,
