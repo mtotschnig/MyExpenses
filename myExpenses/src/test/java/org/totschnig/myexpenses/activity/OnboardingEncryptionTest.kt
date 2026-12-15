@@ -46,6 +46,7 @@ class OnboardingEncryptionTest {
     }
 
     @Test
+    @Suppress("LongMethod")
     fun togglingEncryptionDefersSqlCryptRequestUntilGetStartedAndResumesOnce() {
         var sqlCryptInstalled = false
         var initActivityCalls = 0
