@@ -72,6 +72,7 @@ abstract class RestoreActivity : ProtectedFragmentActivity() {
             RestoreViewModel.KEY_ENCRYPT,
             prefHandler.encryptDatabase
         )
+        args.putBoolean(RestoreViewModel.KEY_ENCRYPT, requiresEncryption)
         if (requiresEncryption && !isSqlCryptLoaded) {
             restoreViewModel.pendingRestoreArgs = args
             requireSqlCrypt()
