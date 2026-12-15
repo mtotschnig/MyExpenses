@@ -1293,7 +1293,6 @@
     <ID>NewLineAtEndOfFile:Template.kt:org.totschnig.myexpenses.viewmodel.data.Template.kt</ID>
     <ID>NewLineAtEndOfFile:TemplateSaver.kt:org.totschnig.myexpenses.activity.TemplateSaver.kt</ID>
     <ID>NewLineAtEndOfFile:TemplateShortcutSelect.kt:org.totschnig.myexpenses.activity.TemplateShortcutSelect.kt</ID>
-    <ID>NewLineAtEndOfFile:TestMyApplication.kt:org.totschnig.myexpenses.TestMyApplication.kt</ID>
     <ID>NewLineAtEndOfFile:TextCriterion.kt:org.totschnig.myexpenses.provider.filter.TextCriterion.kt</ID>
     <ID>NewLineAtEndOfFile:TextUtilsTest.kt:org.totschnig.myexpenses.util.TextUtilsTest.kt</ID>
     <ID>NewLineAtEndOfFile:Theme.kt:org.totschnig.myexpenses.compose.Theme.kt</ID>
@@ -1367,6 +1366,7 @@
     <ID>ReturnCount:PermissionHelper.kt:PermissionHelper$@JvmStatic fun canReadUri: Boolean</ID>
     <ID>ReturnCount:PlanExecutor.kt:PlanExecutor$@RequiresPermission(allOf = [Manifest.permission.READ_CALENDAR, Manifest.permission.WRITE_CALENDAR]) @SuppressLint("InlinedApi") override suspend fun doWork: Result</ID>
     <ID>ReturnCount:PlanNotificationClickHandler.kt:PlanNotificationClickHandler$@Deprecated("Deprecated in Java") override fun onHandleIntent</ID>
+    <ID>ReturnCount:PlannerUtils.kt:PlannerUtils$private fun restorePlanFromCache: Int</ID>
     <ID>ReturnCount:QifUtils.kt:QifUtils$@JvmStatic fun parseDate: Date</ID>
     <ID>ReturnCount:RepositoryTransaction.kt:RepositoryTransaction$fun isDualSplitCandidate: Long?</ID>
     <ID>ReturnCount:RoadmapVoteActivity.kt:RoadmapVoteActivity$override fun onContextItemSelected: Boolean</ID>
@@ -1569,7 +1569,6 @@
     <ID>WildcardImport:MainPreferenceFragment.kt:import androidx.preference.*</ID>
     <ID>WildcardImport:PackageTest.kt:import org.junit.Assert.*</ID>
     <ID>WildcardImport:StorageAccessFrameworkBackendProvider.kt:import java.io.*</ID>
-    <ID>WildcardImport:TestMyApplication.kt:import org.totschnig.myexpenses.di.*</ID>
     <ID>WildcardImport:TwoPanePreference.kt:import androidx.preference.*</ID>
   </CurrentIssues>
 </SmellBaseline>
