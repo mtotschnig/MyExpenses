@@ -228,6 +228,8 @@ class OnboardingActivity : SyncBackendSetupActivity() {
     }
 
     private fun executeOrDeferForEncryption(action: PendingOnboardingAction) {
+        if (viewModel.pendingAction.value != null) return
+
         if (prefHandler.encryptDatabase && !isSqlCryptLoaded) {
             viewModel.setPendingAction(action)
             requireSqlCrypt()
