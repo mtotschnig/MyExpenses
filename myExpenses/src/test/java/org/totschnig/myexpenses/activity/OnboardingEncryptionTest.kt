@@ -3,6 +3,7 @@ package org.totschnig.myexpenses.activity
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.database.sqlite.SQLiteConstraintException
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
@@ -16,17 +17,33 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.google.common.truth.Truth.assertThat
 import org.junit.After
+import org.junit.Assert.assertThrows
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.TestMyApplication
 import org.totschnig.myexpenses.compose.TestTags
+import org.totschnig.myexpenses.db2.createAccount
+import org.totschnig.myexpenses.db2.findAccountByUuid
+import org.totschnig.myexpenses.db2.requireAccountTypeForSync
+import org.totschnig.myexpenses.db2.toContentValues
 import org.totschnig.myexpenses.feature.Feature
 import org.totschnig.myexpenses.feature.FeatureManager
+import org.totschnig.myexpenses.model.AccountType
+import org.totschnig.myexpenses.model.CommodityType
+import org.totschnig.myexpenses.model.DEFAULT_FRACTION_DIGITS
+import org.totschnig.myexpenses.model.PREDEFINED_NAME_CASH
+import org.totschnig.myexpenses.model2.Account
 import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.preference.isOnboardingCompleted
+import org.totschnig.myexpenses.provider.KEY_CODE
+import org.totschnig.myexpenses.provider.KEY_FRACTION_DIGITS
+import org.totschnig.myexpenses.provider.KEY_UUID
+import org.totschnig.myexpenses.provider.TransactionProvider
+import org.totschnig.myexpenses.provider.getIntOrNull
 import org.totschnig.myexpenses.viewmodel.OnboardingViewModel
+import org.totschnig.myexpenses.viewmodel.SyncViewModel
 
 @RunWith(AndroidJUnit4::class)
 class OnboardingEncryptionTest {
@@ -129,6 +146,9 @@ class OnboardingEncryptionTest {
             getStartedButton.assertIsNotEnabled()
             scenario.onActivity { activity ->
                 assertThat(activity.prefHandler.getString(PrefKey.HOME_CURRENCY, null)).isNull()
+                // Editing form fields while SQLCRYPT is installing must not affect the queued submission
+                ViewModelProvider(activity)[OnboardingViewModel::class.java]
+                    .setSelectedCurrencyCode("JPY")
             }
 
             // Once SQLCRYPT is installed, recreating resumes the queued GetStarted action exactly once
@@ -276,6 +296,96 @@ class OnboardingEncryptionTest {
                 assertThat(activity.prefHandler.encryptDatabase).isTrue()
                 assertThat(activity.prefHandler.isOnboardingCompleted).isFalse()
             }
+        }
+    }
+
+    @Test
+    fun creatingCommodityAccountBeforeOnboardingCompletesPreservesFractionDigits() {
+        val prefHandler = testApp.appComponent.prefHandler()
+        val currencyContext = testApp.appComponent.currencyContext()
+        val repository = testApp.appComponent.repository()
+
+        assertThat(prefHandler.isOnboardingCompleted).isFalse()
+
+        // Lookup before DB is opened returns an uncached fallback
+        assertThat(currencyContext["XAU"].databaseId).isEqualTo(-1L)
+
+        // Creating an account opens the DB while onboarding is still incomplete (as in sync import)
+        val accountType = repository.requireAccountTypeForSync(PREDEFINED_NAME_CASH)
+        repository.createAccount(
+            Account(
+                label = "Gold",
+                currency = "XAU",
+                type = accountType
+            )
+        )
+
+        assertThat(prefHandler.isOnboardingCompleted).isFalse()
+        val xau = currencyContext["XAU"]
+        assertThat(xau.fractionDigits).isEqualTo(DEFAULT_FRACTION_DIGITS)
+        assertThat(xau.commodityType).isEqualTo(CommodityType.COMMODITY)
+
+        testApp.contentResolver.query(
+            TransactionProvider.CURRENCIES_URI,
+            arrayOf(KEY_FRACTION_DIGITS),
+            "$KEY_CODE = ?",
+            arrayOf("XAU"),
+            null
+        )!!.use { cursor ->
+            assertThat(cursor.moveToFirst()).isTrue()
+            assertThat(cursor.getIntOrNull(KEY_FRACTION_DIGITS)).isEqualTo(DEFAULT_FRACTION_DIGITS)
+        }
+    }
+
+    @Test
+    fun retryingSyncAccountSaveResumesExistingAccountForSameBackend() {
+        val repository = testApp.appComponent.repository()
+        val syncViewModel = object : SyncViewModel(testApp) {
+            fun saveForTest(account: Account, resumeExisting: Boolean) {
+                doSave(account, resumeExisting)
+            }
+        }
+        testApp.appComponent.inject(syncViewModel)
+
+        val accountType = repository.requireAccountTypeForSync(PREDEFINED_NAME_CASH)
+        val account = Account(
+            label = "Gold Sync",
+            currency = "XAU",
+            type = accountType,
+            uuid = "sync-uuid-1",
+            syncAccountName = "backend-a",
+            exchangeRate = 1.5
+        )
+
+        // Simulate partial import: raw row inserted before fraction digits / exchange rate setup
+        testApp.contentResolver.insert(
+            TransactionProvider.ACCOUNTS_URI,
+            account.toContentValues().apply { put(KEY_UUID, account.uuid) }
+        )
+        val existingId = repository.findAccountByUuid("sync-uuid-1")
+        assertThat(existingId).isNotNull()
+
+        // Retrying for the same backend and UUID succeeds and finishes setup without duplicate insert
+        syncViewModel.saveForTest(account.copy(type = AccountType.CASH), resumeExisting = true)
+        assertThat(repository.findAccountByUuid("sync-uuid-1")).isEqualTo(existingId)
+
+        testApp.contentResolver.query(
+            TransactionProvider.CURRENCIES_URI,
+            arrayOf(KEY_FRACTION_DIGITS),
+            "$KEY_CODE = ?",
+            arrayOf("XAU"),
+            null
+        )!!.use { cursor ->
+            assertThat(cursor.moveToFirst()).isTrue()
+            assertThat(cursor.getIntOrNull(KEY_FRACTION_DIGITS)).isEqualTo(DEFAULT_FRACTION_DIGITS)
+        }
+
+        // Different backend with the same UUID must still fail instead of silently reusing
+        assertThrows(SQLiteConstraintException::class.java) {
+            syncViewModel.saveForTest(
+                account.copy(type = AccountType.CASH, syncAccountName = "backend-b"),
+                resumeExisting = true
+            )
         }
     }
 }

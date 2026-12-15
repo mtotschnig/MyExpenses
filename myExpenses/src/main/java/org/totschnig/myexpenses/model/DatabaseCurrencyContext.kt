@@ -4,6 +4,9 @@ import android.content.ContentResolver
 import android.database.Cursor
 import app.cash.copper.flow.mapToList
 import app.cash.copper.flow.observeQuery
+import java.util.Currency
+import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -30,20 +33,32 @@ import org.totschnig.myexpenses.provider.getLong
 import org.totschnig.myexpenses.provider.getString
 import org.totschnig.myexpenses.provider.getStringOrNull
 import org.totschnig.myexpenses.util.Utils
-import java.util.Currency
-import java.util.Locale
-import java.util.concurrent.ConcurrentHashMap
 
 const val DEFAULT_FRACTION_DIGITS = 8
 
 open class DatabaseCurrencyContext(
     private val prefHandler: PrefHandler,
     private val application: MyApplication,
-    dispatcher: CoroutineDispatcher = Dispatchers.IO,
+    dispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : CurrencyContext {
     private val contentResolver: ContentResolver = application.contentResolver
     private val instances = ConcurrentHashMap<String, CurrencyUnit>()
     private val scope = CoroutineScope(dispatcher + SupervisorJob())
+
+    @Volatile
+    private var databaseReady = false
+
+    private val canQueryDatabase: Boolean
+        get() = prefHandler.isOnboardingCompleted || databaseReady
+
+    override fun onDatabaseOpened() {
+        databaseReady = true
+    }
+
+    override fun onDatabaseClosed() {
+        databaseReady = false
+        instances.clear()
+    }
 
     private fun Cursor.toCurrencyUnit(): CurrencyUnit {
         val databaseId = getLong(KEY_ROWID)
@@ -53,7 +68,9 @@ open class DatabaseCurrencyContext(
         val dbLabel = getStringOrNull(KEY_LABEL)
         val commodityType = getEnum(KEY_COMMODITY_TYPE, CommodityType.FIAT)
 
-        val (symbol, fractionDigits, label) = if (dbSymbol == null || dbFractionDigits == null || dbLabel == null) {
+        val (symbol, fractionDigits, label) = if (dbSymbol == null || dbFractionDigits == null ||
+            dbLabel == null
+        ) {
             val javaCurrency = try {
                 Currency.getInstance(code)
             } catch (_: Exception) {
@@ -62,11 +79,13 @@ open class DatabaseCurrencyContext(
             Triple(
                 dbSymbol ?: javaCurrency?.getSymbol(application.userPreferredLocale) ?: "¤",
                 dbFractionDigits ?: javaCurrency?.defaultFractionDigits?.takeIf { it != -1 }
-                ?: DEFAULT_FRACTION_DIGITS,
+                    ?: DEFAULT_FRACTION_DIGITS,
                 dbLabel ?: javaCurrency?.getDisplayName(application.userPreferredLocale)
-                ?: runCatching { CurrencyEnum.valueOf(code).description }.getOrDefault(code)
+                    ?: runCatching { CurrencyEnum.valueOf(code).description }.getOrDefault(code)
             )
-        } else Triple(dbSymbol, dbFractionDigits, dbLabel)
+        } else {
+            Triple(dbSymbol, dbFractionDigits, dbLabel)
+        }
 
         return CurrencyUnit(
             code = code,
@@ -122,6 +141,10 @@ open class DatabaseCurrencyContext(
     override fun get(currencyCode: String): CurrencyUnit {
         if (currencyCode == DataBaseAccount.AGGREGATE_HOME_CURRENCY_CODE) return homeCurrencyUnit
 
+        if (!canQueryDatabase) {
+            return fallbackCurrencyUnit(currencyCode)
+        }
+
         return instances.getOrPut(currencyCode) {
             fetchCurrency(currencyCode)
         }
@@ -138,12 +161,12 @@ open class DatabaseCurrencyContext(
         cursor.toCurrencyUnit()
     })
 
-    private fun fetchCurrency(currencyCode: String): CurrencyUnit {
-        if (!prefHandler.isOnboardingCompleted) {
-            return runCatching { CurrencyUnit(Currency.getInstance(currencyCode)) }
-                .getOrElse { CurrencyUnit(currencyCode, currencyCode, 2) }
-        }
-        return contentResolver.query(
+    private fun fallbackCurrencyUnit(currencyCode: String): CurrencyUnit =
+        runCatching { CurrencyUnit(Currency.getInstance(currencyCode)) }
+            .getOrElse { CurrencyUnit(currencyCode, currencyCode, 2) }
+
+    private fun fetchCurrency(currencyCode: String): CurrencyUnit =
+        contentResolver.query(
             TransactionProvider.CURRENCIES_URI,
             null,
             "$KEY_CODE = ?",
@@ -151,9 +174,7 @@ open class DatabaseCurrencyContext(
             null
         )?.use { cursor ->
             if (cursor.moveToFirst()) cursor.toCurrencyUnit() else null
-        } ?: runCatching { CurrencyUnit(Currency.getInstance(currencyCode)) }
-            .getOrElse { CurrencyUnit(currencyCode, currencyCode, 2) }
-    }
+        } ?: fallbackCurrencyUnit(currencyCode)
 
     override fun invalidate(currencyCode: String) {
         instances.remove(currencyCode)
@@ -161,7 +182,7 @@ open class DatabaseCurrencyContext(
 
     override fun invalidateHomeCurrency() {
         instances.remove(homeCurrencyString)
-        //TODO remove when V1 is sunset
+        // TODO remove when V1 is sunset
         instances.remove(DataBaseAccount.AGGREGATE_HOME_CURRENCY_CODE)
     }
 

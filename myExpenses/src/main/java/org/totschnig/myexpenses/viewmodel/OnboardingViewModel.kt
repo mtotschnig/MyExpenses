@@ -6,12 +6,9 @@ import androidx.compose.foundation.text.input.TextFieldState
 import androidx.lifecycle.viewModelScope
 import java.math.BigDecimal
 import javax.inject.Inject
-import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.totschnig.myexpenses.MyApplication
@@ -59,7 +56,7 @@ data class OnboardingUiState(
 )
 
 sealed interface PendingOnboardingAction {
-    data object GetStarted : PendingOnboardingAction
+    data class GetStarted(val account: Account) : PendingOnboardingAction
 
     data object Banking : PendingOnboardingAction
 
@@ -94,8 +91,12 @@ class OnboardingViewModel(
     private val _uiState = MutableStateFlow(OnboardingUiState())
     val uiState: StateFlow<OnboardingUiState> = _uiState.asStateFlow()
 
-    private val accountSaveChannel = Channel<Result<Unit>>(Channel.BUFFERED)
-    val accountSave: Flow<Result<Unit>> = accountSaveChannel.receiveAsFlow()
+    private val _accountSave = MutableStateFlow<Result<Unit>?>(null)
+    val accountSave: StateFlow<Result<Unit>?> = _accountSave.asStateFlow()
+
+    fun accountSaveProcessed() {
+        _accountSave.value = null
+    }
 
     private val _pendingAction = MutableStateFlow<PendingOnboardingAction?>(null)
     val pendingAction: StateFlow<PendingOnboardingAction?> = _pendingAction.asStateFlow()
@@ -202,36 +203,38 @@ class OnboardingViewModel(
         }
     }
 
-    fun saveAccountAndComplete() {
+    val currentAccount: Account
+        get() {
+            val currentState = _uiState.value
+            val parsedAmount = amountState.text.toString().toBigDecimalOrNull() ?: BigDecimal.ZERO
+            val rawLabel = labelState.text.toString()
+            val finalLabel = rawLabel.ifBlank { "Cash" }
+            return Account(
+                label = finalLabel,
+                currency = currentState.selectedCurrencyCode,
+                openingBalance = parsedAmount.movePointRight(2).longValueExact(),
+                description = descriptionState.text.toString(),
+                type = currentState.selectedAccountType,
+                color = currentState.accountColor
+            )
+        }
+
+    fun saveAccountAndComplete(account: Account) {
         if (isExecuting) return
-        val currentState = _uiState.value
-        val parsedAmount = amountState.text.toString().toBigDecimalOrNull() ?: BigDecimal.ZERO
-        val rawLabel = labelState.text.toString()
-        val finalLabel = rawLabel.ifBlank { "Cash" }
-        val account = Account(
-            label = finalLabel,
-            currency = currentState.selectedCurrencyCode,
-            openingBalance = parsedAmount.movePointRight(2).longValueExact(),
-            description = descriptionState.text.toString(),
-            type = currentState.selectedAccountType,
-            color = currentState.accountColor
-        )
 
         isExecuting = true
         viewModelScope.launch(context = coroutineContext()) {
             val result = runCatching {
-                prefHandler.isOnboardingCompleted = true
                 prefHandler.putString(PrefKey.HOME_CURRENCY, account.currency)
                 val accountType =
                     account.type?.name?.let { repository.findAccountType(it) } ?: account.type
                 account.copy(type = accountType).createIn(repository)
-                Unit
+                prefHandler.isOnboardingCompleted = true
             }.onFailure {
-                prefHandler.isOnboardingCompleted = false
                 isExecuting = false
             }
 
-            accountSaveChannel.send(result)
+            _accountSave.value = result
         }
     }
 }

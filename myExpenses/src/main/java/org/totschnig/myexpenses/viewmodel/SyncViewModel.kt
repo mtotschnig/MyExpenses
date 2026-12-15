@@ -17,16 +17,18 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.liveData
 import androidx.lifecycle.viewModelScope
 import java.io.IOException
-import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.parcelize.Parcelize
 import org.totschnig.myexpenses.MyApplication
 import org.totschnig.myexpenses.db2.createAccount
 import org.totschnig.myexpenses.db2.findAccountByUuid
+import org.totschnig.myexpenses.db2.findAccountByUuidWithExtraColumn
 import org.totschnig.myexpenses.db2.loadAccount
 import org.totschnig.myexpenses.db2.requireAccountTypeForSync
+import org.totschnig.myexpenses.db2.storeCustomFractionDigitsSync
 import org.totschnig.myexpenses.db2.storeExchangeRate
 import org.totschnig.myexpenses.model2.Account
 import org.totschnig.myexpenses.provider.KEY_LABEL
@@ -51,8 +53,12 @@ import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 
 open class SyncViewModel(application: Application) : ContentResolvingAndroidViewModel(application) {
 
-    private val syncSetupResultChannel = Channel<Result<Unit>>(Channel.BUFFERED)
-    val syncSetupResult: Flow<Result<Unit>> = syncSetupResultChannel.receiveAsFlow()
+    private val _syncSetupResult = MutableStateFlow<Result<Unit>?>(null)
+    val syncSetupResult: StateFlow<Result<Unit>?> = _syncSetupResult.asStateFlow()
+
+    fun syncSetupResultProcessed() {
+        _syncSetupResult.value = null
+    }
 
     fun syncLinkRemote(uuid: String, syncAccountName: String): LiveData<Result<Unit>> =
         liveData(context = coroutineContext()) {
@@ -96,12 +102,29 @@ open class SyncViewModel(application: Application) : ContentResolvingAndroidView
         )
     }
 
-    protected fun doSave(accountIn: Account) {
-        val accountType = repository.requireAccountTypeForSync(accountIn.type!!.name)
+    protected fun doSave(
+        accountIn: Account,
+        resumeExisting: Boolean = false
+    ) {
+        val existingId = if (resumeExisting && accountIn.syncAccountName != null) {
+            accountIn.uuid?.let { uuid ->
+                repository.findAccountByUuidWithExtraColumn(uuid, KEY_SYNC_ACCOUNT_NAME)
+                    ?.takeIf { it.second == accountIn.syncAccountName }
+                    ?.first
+            }
+        } else {
+            null
+        }
 
-        val account = repository.createAccount(
-            accountIn.copy(type = accountType)
-        )
+        val account = if (existingId != null) {
+            repository.storeCustomFractionDigitsSync(currencyContext[accountIn.currency])
+            accountIn.copy(id = existingId)
+        } else {
+            val accountType = repository.requireAccountTypeForSync(accountIn.type!!.name)
+            repository.createAccount(
+                accountIn.copy(type = accountType)
+            )
+        }
         val homeCurrency = currencyContext.homeCurrencyUnit
         repository.storeExchangeRate(
             account.id,
@@ -359,11 +382,11 @@ open class SyncViewModel(application: Application) : ContentResolvingAndroidView
                         )
                     }
                     .forEach {
-                        doSave(it)
+                        doSave(it, resumeExisting = true)
                     }
                 GenericAccountService.activateSync(accountName, prefHandler)
             }
-            syncSetupResultChannel.send(result)
+            _syncSetupResult.value = result
         }
     }
 

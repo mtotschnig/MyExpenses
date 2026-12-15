@@ -87,23 +87,29 @@ class OnboardingActivity : SyncBackendSetupActivity() {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch {
                     viewModel.accountSave.collect { result ->
-                        result.onSuccess {
-                            start()
-                        }.onFailure {
-                            CrashHandler.report(it)
-                            showSnackBar(it.safeMessage)
+                        result?.let {
+                            it.onSuccess {
+                                start()
+                            }.onFailure { throwable ->
+                                CrashHandler.report(throwable)
+                                showSnackBar(throwable.safeMessage)
+                            }
+                            viewModel.accountSaveProcessed()
                         }
                     }
                 }
                 launch {
                     syncViewModel.syncSetupResult.collect { result ->
-                        dismissSnackBar()
-                        result.onSuccess {
-                            prefHandler.isOnboardingCompleted = true
-                            start()
-                        }.onFailure {
-                            viewModel.isExecuting = false
-                            showDismissibleSnackBar(it.safeMessage)
+                        result?.let {
+                            dismissSnackBar()
+                            it.onSuccess {
+                                prefHandler.isOnboardingCompleted = true
+                                start()
+                            }.onFailure { throwable ->
+                                viewModel.isExecuting = false
+                                showDismissibleSnackBar(throwable.safeMessage)
+                            }
+                            syncViewModel.syncSetupResultProcessed()
                         }
                     }
                 }
@@ -187,7 +193,9 @@ class OnboardingActivity : SyncBackendSetupActivity() {
                     },
                     onGetStartedClick = {
                         viewModel.applyPrivacySettings()
-                        executeOrDeferForEncryption(PendingOnboardingAction.GetStarted)
+                        executeOrDeferForEncryption(
+                            PendingOnboardingAction.GetStarted(viewModel.currentAccount)
+                        )
                     }
                 )
             }
@@ -258,7 +266,8 @@ class OnboardingActivity : SyncBackendSetupActivity() {
 
     private fun executeAction(action: PendingOnboardingAction) {
         when (action) {
-            PendingOnboardingAction.GetStarted -> viewModel.saveAccountAndComplete()
+            is PendingOnboardingAction.GetStarted ->
+                viewModel.saveAccountAndComplete(action.account)
 
             PendingOnboardingAction.Banking -> launchBanking()
 

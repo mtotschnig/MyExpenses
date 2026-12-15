@@ -1035,7 +1035,6 @@
     <ID>NewLineAtEndOfFile:DataBaseAccount.kt:org.totschnig.myexpenses.provider.DataBaseAccount.kt</ID>
     <ID>NewLineAtEndOfFile:DataHolder.kt:org.totschnig.myexpenses.dialog.select.DataHolder.kt</ID>
     <ID>NewLineAtEndOfFile:DataStoreExpansionHandler.kt:org.totschnig.myexpenses.compose.DataStoreExpansionHandler.kt</ID>
-    <ID>NewLineAtEndOfFile:DatabaseCurrencyContext.kt:org.totschnig.myexpenses.model.DatabaseCurrencyContext.kt</ID>
     <ID>NewLineAtEndOfFile:DatabaseVersionPeekHelper.kt:org.totschnig.myexpenses.provider.DatabaseVersionPeekHelper.kt</ID>
     <ID>NewLineAtEndOfFile:DateCriterion.kt:org.totschnig.myexpenses.provider.filter.DateCriterion.kt</ID>
     <ID>NewLineAtEndOfFile:DateFormatPreference.kt:org.totschnig.myexpenses.preference.DateFormatPreference.kt</ID>
@@ -1349,6 +1348,7 @@
     <ID>ReturnCount:ContextualActionBarFragment.kt:ContextualActionBarFragment.&lt;no name provided&gt;$override fun onActionItemClicked: Boolean</ID>
     <ID>ReturnCount:CsvImportDataFragment.kt:CsvImportDataFragment$private fun validateMapping: Boolean</ID>
     <ID>ReturnCount:CsvImportParseFragment.kt:CsvImportParseFragment$override fun checkTypeParts: Boolean</ID>
+    <ID>ReturnCount:DatabaseCurrencyContext.kt:DatabaseCurrencyContext$override fun get: CurrencyUnit</ID>
     <ID>ReturnCount:DebtActivity.kt:DebtActivity$override fun dispatchCommand: Boolean</ID>
     <ID>ReturnCount:DistributionActivity.kt:DistributionActivity.&lt;no name provided&gt;$override fun onFling: Boolean</ID>
     <ID>ReturnCount:DistributionBaseActivity.kt:DistributionBaseActivity$override fun dispatchCommand: Boolean</ID>

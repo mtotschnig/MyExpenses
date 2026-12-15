@@ -10,6 +10,8 @@ interface CurrencyContext {
     fun invalidateHomeCurrency()
     fun invalidate(currencyCode: String)
     fun preload()
+    fun onDatabaseOpened() {}
+    fun onDatabaseClosed() {}
 
     val homeCurrencyString: String
     val homeCurrencyUnit: CurrencyUnit

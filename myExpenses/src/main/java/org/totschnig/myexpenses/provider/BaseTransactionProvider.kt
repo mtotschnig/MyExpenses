@@ -141,6 +141,7 @@ abstract class BaseTransactionProvider : ContentProvider() {
             ?: synchronized(this) {
                 if (_helper == null) {
                     _helper = openHelperProvider.get()
+                    currencyContext.onDatabaseOpened()
                 }
                 return _helper!!
             }
@@ -1118,6 +1119,7 @@ abstract class BaseTransactionProvider : ContentProvider() {
         val currentDb = File(dataDir, provideDatabaseName(encrypt))
         _helper?.close()
         _helper = null
+        currencyContext.onDatabaseClosed()
         val result: Boolean = try {
             if (encrypt) {
                 DataModule.cryptProvider.encrypt(context!!, backupFile, currentDb)
