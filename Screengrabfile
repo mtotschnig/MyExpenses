@@ -37,6 +37,8 @@ locales([
     'ro-RO',
     'ru-RU',
     'si-LK',
+    'sr-RS',
+    'sr-Latn-RS',
     'ta-IN',
     'te-IN',
     'tr-TR',

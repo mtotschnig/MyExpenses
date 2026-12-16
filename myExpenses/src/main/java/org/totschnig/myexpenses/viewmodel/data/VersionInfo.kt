@@ -204,6 +204,10 @@ class VersionInfo(val code: Int, val name: String, val tickets: String? = null) 
                 "${t(R.string.pref_translation_title)} : ${Locale("sk").displayLanguage}"
             )
 
+            "418" -> arrayOf(
+                "${t(R.string.pref_translation_title)} : ${Locale("sr").displayLanguage}"
+            )
+
             else -> {
                 //noinspection DiscouragedApi
                 val resId = res.getIdentifier(

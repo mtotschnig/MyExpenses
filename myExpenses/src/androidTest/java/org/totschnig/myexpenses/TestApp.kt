@@ -23,6 +23,7 @@ import org.totschnig.myexpenses.testutils.TestFeatureModule
 import org.totschnig.myexpenses.testutils.TestViewModelModule
 import org.totschnig.myexpenses.testutils.withEncryption
 import org.totschnig.myexpenses.ui.IDiscoveryHelper
+import org.totschnig.myexpenses.util.Utils
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 
 class TestApp : MyApplication() {
@@ -76,8 +77,11 @@ class TestApp : MyApplication() {
 
                             "BG" -> Currency.getInstance("EUR")
 
-                            else
-                            -> Currency.getInstance(locale)
+                            else -> try {
+                                Currency.getInstance(locale)
+                            } catch (_: IllegalArgumentException) {
+                                Utils.getSaveDefault()
+                            }
                         }
                     }
             }

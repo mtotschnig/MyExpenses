@@ -199,6 +199,8 @@ class Fixture(inst: Instrumentation) {
 
             "MKD" -> 73.74
 
+            "RSD" -> 140.34
+
             else -> throw IllegalArgumentException(
                 "Exchange rate missing for: ${defaultCurrency.code}"
             )

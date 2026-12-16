@@ -34,7 +34,6 @@ import org.totschnig.myexpenses.test.espresso.SettingsTest
 import org.totschnig.myexpenses.util.distrib.DistributionHelper.versionNumber
 import tools.fastlane.screengrab.Screengrab
 import tools.fastlane.screengrab.cleanstatusbar.CleanStatusBar
-import tools.fastlane.screengrab.locale.LocaleTestRule
 
 abstract class TestMain(locale: String?) : BaseMyExpensesTest() {
 
@@ -42,9 +41,7 @@ abstract class TestMain(locale: String?) : BaseMyExpensesTest() {
     @JvmField
     val chain: TestRule = RuleChain
         .outerRule(buildGrantPermissionRule())
-        .around(
-            locale?.let { LocaleTestRule(it) } ?: LocaleTestRule()
-        )
+        .around(Bcp47LocaleTestRule(locale))
 
     open val shouldTakeScreenShot = false
 
