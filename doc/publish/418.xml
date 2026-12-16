@@ -1,0 +1,267 @@
+<root>
+    <en-US>
+        • Serbian is now supported in both Cyrillic and Latin scripts.
+        • Fixed unresponsive Account and Template widgets on Android 17 (QPR2) with third-party launchers.
+        • Fixed an issue where enabling database encryption during initial setup failed.
+    </en-US>
+    <ar>
+        • تتوفر الآن اللغة الصربية بالخطين السيريلي واللاتيني.
+        • إصلاح عدم استجابة أدوات الحسابات والنماذج على Android 17 (QPR2) مع مشغّلات التطبيقات التابعة لجهات خارجية.
+        • إصلاح مشكلة كانت تمنع تفعيل تشفير قاعدة البيانات أثناء الإعداد الأولي.
+    </ar>
+    <be>
+        • Цяпер падтрымліваецца сербская мова — як кірыліцай, так і лацінкай.
+        • Выпраўлена праблема, калі віджэты рахункаў і шаблонаў не рэагавалі на Android 17 (QPR2) са староннімі лаўнчарамі.
+        • Выпраўлена памылка, праз якую не ўдавалася ўключыць шыфраванне базы даных падчас пачатковай налады.
+    </be>
+    <bg>
+        • Вече се поддържа сръбски език както на кирилица, така и на латиница.
+        • Поправен е проблем, при който уиджетите за сметки и шаблони не реагираха на Android 17 (QPR2) с външни стартери.
+        • Поправен е проблем, при който активирането на криптирането на базата данни при първоначална настройка беше неуспешно.
+    </bg>
+    <bn-BD>
+        • এখন সিরিলিক এবং লাতিন উভয় লিপিতেই সার্বিয়ান ভাষা সমর্থিত।
+        • থার্ড-পার্টি লঞ্চারসহ Android 17 (QPR2)-এ অ্যাকাউন্ট এবং টেমপ্লেট উইজেট সাড়া না দেওয়ার সমস্যা সমাধান করা হয়েছে।
+        • প্রাথমিক সেটআপের সময় ডাটাবেস এনক্রিপশন চালু করতে ব্যর্থ হওয়ার সমস্যা সমাধান করা হয়েছে।
+    </bn-BD>
+    <ca>
+        • Ara el serbi és compatible tant en alfabet ciríl·lic com en llatí.
+        • S'ha corregit un problema que feia que els ginys de comptes i plantilles no responguessin a Android 17 (QPR2) amb llançadors de tercers.
+        • S'ha corregit un error que impedia activar el xifratge de la base de dades durant la configuració inicial.
+    </ca>
+    <cs-CZ>
+        • Srbština je nyní podporována v cyrilici i latince.
+        • Opraven problém s nereagujícími widgety účtů a šablon v systému Android 17 (QPR2) se spouštěči třetích stran.
+        • Opravena chyba, kvůli které selhalo zapnutí šifrování databáze při počátečním nastavení.
+    </cs-CZ>
+    <da-DK>
+        • Serbisk understøttes nu både med kyrillisk og latinsk skrift.
+        • Rettet et problem, hvor konto- og skabelon-widgets ikke reagerede på Android 17 (QPR2) med tredjeparts-launchere.
+        • Rettet en fejl, hvor aktivering af databasekryptering under den første opsætning mislykkedes.
+    </da-DK>
+    <de-DE>
+        • Serbisch wird jetzt sowohl in kyrillischer als auch in lateinischer Schrift unterstützt.
+        • Problem behoben, bei dem Konto- und Vorlagen-Widgets unter Android 17 (QPR2) mit Drittanbieter-Launchern nicht reagierten.
+        • Fehler behoben, bei dem das Aktivieren der Datenbankverschlüsselung bei der Ersteinrichtung fehlschlug.
+    </de-DE>
+    <el-GR>
+        • Υποστηρίζονται πλέον τα σερβικά τόσο σε κυριλλική όσο και σε λατινική γραφή.
+        • Διορθώθηκε το πρόβλημα όπου τα γραφικά στοιχεία λογαριασμών και προτύπων δεν ανταποκρίνονταν στο Android 17 (QPR2) με εκκινητές τρίτων.
+        • Διορθώθηκε ένα σφάλμα όπου η ενεργοποίηση της κρυπτογράφησης βάσης δεδομένων κατά την αρχική ρύθμιση αποτύγχανε.
+    </el-GR>
+    <en-AU>
+        • Serbian is now supported in both Cyrillic and Latin scripts.
+        • Fixed unresponsive Account and Template widgets on Android 17 (QPR2) with third-party launchers.
+        • Fixed an issue where enabling database encryption during initial setup failed.
+    </en-AU>
+    <en-CA>
+        • Serbian is now supported in both Cyrillic and Latin scripts.
+        • Fixed unresponsive Account and Template widgets on Android 17 (QPR2) with third-party launchers.
+        • Fixed an issue where enabling database encryption during initial setup failed.
+    </en-CA>
+    <en-GB>
+        • Serbian is now supported in both Cyrillic and Latin scripts.
+        • Fixed unresponsive Account and Template widgets on Android 17 (QPR2) with third-party launchers.
+        • Fixed an issue where enabling database encryption during initial setup failed.
+    </en-GB>
+    <en-IN>
+        • Serbian is now supported in both Cyrillic and Latin scripts.
+        • Fixed unresponsive Account and Template widgets on Android 17 (QPR2) with third-party launchers.
+        • Fixed an issue where enabling database encryption during initial setup failed.
+    </en-IN>
+    <en-SG>
+        • Serbian is now supported in both Cyrillic and Latin scripts.
+        • Fixed unresponsive Account and Template widgets on Android 17 (QPR2) with third-party launchers.
+        • Fixed an issue where enabling database encryption during initial setup failed.
+    </en-SG>
+    <en-ZA>
+        • Serbian is now supported in both Cyrillic and Latin scripts.
+        • Fixed unresponsive Account and Template widgets on Android 17 (QPR2) with third-party launchers.
+        • Fixed an issue where enabling database encryption during initial setup failed.
+    </en-ZA>
+    <es-419>
+        • Ahora el serbio es compatible tanto en alfabeto cirílico como latino.
+        • Se corrigió un problema por el que los widgets de cuentas y plantillas no respondían en Android 17 (QPR2) con lanzadores de terceros.
+        • Se corrigió un error que impedía activar el cifrado de la base de datos durante la configuración inicial.
+    </es-419>
+    <es-ES>
+        • Ahora el serbio es compatible tanto en alfabeto cirílico como latino.
+        • Se ha corregido un problema por el que los widgets de cuentas y plantillas no respondían en Android 17 (QPR2) con lanzadores de terceros.
+        • Se ha corregido un error que impedía activar el cifrado de la base de datos durante la configuración inicial.
+    </es-ES>
+    <es-US>
+        • Ahora el serbio es compatible tanto en alfabeto cirílico como latino.
+        • Se corrigió un problema por el que los widgets de cuentas y plantillas no respondían en Android 17 (QPR2) con lanzadores de terceros.
+        • Se corrigió un error que impedía activar el cifrado de la base de datos durante la configuración inicial.
+    </es-US>
+    <eu-ES>
+        • Serbiera orain alfabeto zirilikoan zein latinoan onartzen da.
+        • Hirugarrenen abiarazleekin Android 17 (QPR2) sisteman kontuen eta txantiloien widgetek ez erantzuteko arazoa konpondu da.
+        • Hasierako konfigurazioan datu-basearen enkriptazioa gaitzean gertatzen zen akatsa konpondu da.
+    </eu-ES>
+    <fa>
+        • زبان صربی اکنون با هر دو خط سیریلیک و لاتین پشتیبانی می‌شود.
+        • مشکل پاسخ ندادن ویجت‌های حساب‌ها و قالب‌ها در Android 17 (QPR2) با لانچرهای شخص ثالث برطرف شد.
+        • مشکل ناموفق بودن فعال‌سازی رمزنگاری پایگاه داده هنگام راه‌اندازی اولیه برطرف شد.
+    </fa>
+    <fr-CA>
+        • Le serbe est maintenant pris en charge en écritures cyrillique et latine.
+        • Correction des widgets de comptes et de modèles qui ne répondaient plus sous Android 17 (QPR2) avec des lanceurs tiers.
+        • Correction d'un problème empêchant l'activation du chiffrement de la base de données lors de la configuration initiale.
+    </fr-CA>
+    <fr-FR>
+        • Le serbe est désormais pris en charge en écritures cyrillique et latine.
+        • Correction des widgets de comptes et de modèles qui ne répondaient plus sous Android 17 (QPR2) avec des lanceurs tiers.
+        • Correction d'un problème empêchant l'activation du chiffrement de la base de données lors de la configuration initiale.
+    </fr-FR>
+    <hr>
+        • Srpski jezik sada je podržan na ćirilici i latinici.
+        • Ispravljen problem zbog kojeg widgeti za račune i predloške nisu reagirali na Androidu 17 (QPR2) s pokretačima trećih strana.
+        • Ispravljen problem zbog kojeg uključivanje šifriranja baze podataka tijekom početnog postavljanja nije uspijevalo.
+    </hr>
+    <hu-HU>
+        • A szerb nyelv mostantól cirill és latin írással is támogatott.
+        • Javítva a fiók- és sablonwidgetek nem válaszoló viselkedése Android 17 (QPR2) rendszeren, harmadik féltől származó indítókkal.
+        • Javítva a hiba, amely miatt a kezdeti beállítás során meghiúsult az adatbázis-titkosítás engedélyezése.
+    </hu-HU>
+    <id>
+        • Bahasa Serbia kini didukung dalam aksara Kiril dan Latin.
+        • Memperbaiki widget Akun dan Templat yang tidak merespons di Android 17 (QPR2) dengan peluncur pihak ketiga.
+        • Memperbaiki masalah kegagalan saat mengaktifkan enkripsi basis data selama pengaturan awal.
+    </id>
+    <it-IT>
+        • Il serbo è ora supportato sia in alfabeto cirillico che latino.
+        • Risolto il problema per cui i widget di conti e modelli non rispondevano su Android 17 (QPR2) con launcher di terze parti.
+        • Risolto un problema che impediva di attivare la crittografia del database durante la configurazione iniziale.
+    </it-IT>
+    <iw-IL>
+        • סרבית נתמכת כעת הן בכתב קירילי והן בכתב לטיני.
+        • תוקנה בעיה שבה ווידג'טים של חשבונות ותבניות לא הגיבו ב-Android 17 (QPR2) עם משגרים של צד שלישי.
+        • תוקנה בעיה שבה הפעלת הצפנת מסד הנתונים במהלך ההגדרה הראשונית נכשלה.
+    </iw-IL>
+    <ja-JP>
+        • セルビア語（キリル文字およびラテン文字）に対応しました。
+        • Android 17 (QPR2) でサードパーティ製ランチャーを使用している場合に、勘定およびテンプレートのウィジェットが反応しない問題を修正しました。
+        • 初期設定時にデータベースの暗号化を有効にできない問題を修正しました。
+    </ja-JP>
+    <km-KH>
+        • ឥឡូវនេះគាំទ្រភាសាស៊ែប៊ីទាំងអក្សរស៊ីរីលីក និងអក្សរឡាតាំង។
+        • បានជួសជុលបញ្ហាវីដជិតគណនី និងពុម្ពមិនឆ្លើយតបលើ Android 17 (QPR2) ជាមួយកម្មវិធីបើកដំណើរការភាគីទីបី។
+        • បានជួសជុលបញ្ហាដែលការបើកការអ៊ិនគ្រីបមូលដ្ឋានទិន្នន័យអំឡុងពេលដំឡើងដំបូងបរាជ័យ។
+    </km-KH>
+    <kn-IN>
+        • ಈಗ ಸಿರಿಲಿಕ್ ಮತ್ತು ಲ್ಯಾಟಿನ್ ಎರಡೂ ಲಿಪಿಗಳಲ್ಲಿ ಸರ್ಬಿಯನ್ ಭಾಷೆಗೆ ಬೆಂಬಲ ಲಭ್ಯವಿದೆ.
+        • ಥರ್ಡ್-ಪಾರ್ಟಿ ಲಾಂಚರ್‌ಗಳೊಂದಿಗೆ Android 17 (QPR2) ನಲ್ಲಿ ಖಾತೆ ಮತ್ತು ಟೆಂಪ್ಲೇಟ್ ವಿಜೆಟ್‌ಗಳು ಪ್ರತಿಕ್ರಿಯಿಸದ ಸಮಸ್ಯೆಯನ್ನು ಸರಿಪಡಿಸಲಾಗಿದೆ.
+        • ಆರಂಭಿಕ ಸೆಟಪ್ ಸಮಯದಲ್ಲಿ ಡೇಟಾಬೇಸ್ ಎನ್‌ಕ್ರಿಪ್ಶನ್ ಸಕ್ರಿಯಗೊಳಿಸಲು ವಿಫಲವಾಗುತ್ತಿದ್ದ ಸಮಸ್ಯೆಯನ್ನು ಸರಿಪಡಿಸಲಾಗಿದೆ.
+    </kn-IN>
+    <ko-KR>
+        • 이제 키릴 문자와 라틴 문자로 된 세르비아어를 모두 지원합니다.
+        • 서드파티 런처를 사용하는 Android 17 (QPR2)에서 계좌 및 템플릿 위젯이 응답하지 않던 문제를 수정했습니다.
+        • 초기 설정 중 데이터베이스 암호화 활성화가 실패하던 문제를 수정했습니다.
+    </ko-KR>
+    <mk-MK>
+        • Српскиот јазик сега е поддржан и на кирилица и на латиница.
+        • Поправен е проблемот каде виџетите за сметки и шаблони не реагираа на Android 17 (QPR2) со лансери од трети страни.
+        • Поправен е проблемот при кој вклучувањето на шифрирањето на базата на податоци за време на почетното поставување не успеваше.
+    </mk-MK>
+    <ms>
+        • Bahasa Serbia kini disokong dalam tulisan Cyrillic dan Latin.
+        • Membaiki widget Akaun dan Templat yang tidak bertindak balas pada Android 17 (QPR2) dengan pelancar pihak ketiga.
+        • Membaiki isu di mana pengaktifan penyulitan pangkalan data semasa persediaan awal gagal.
+    </ms>
+    <nl-NL>
+        • Servisch wordt nu ondersteund in zowel het Cyrillische als het Latijnse schrift.
+        • Probleem opgelost waarbij rekening- en sjabloonwidgets niet reageerden op Android 17 (QPR2) met launchers van derden.
+        • Probleem opgelost waarbij het inschakelen van databaseversleuteling tijdens de eerste configuratie mislukte.
+    </nl-NL>
+    <pl-PL>
+        • Język serbski jest teraz obsługiwany zarówno w cyrylicy, jak i w alfabecie łacińskim.
+        • Naprawiono brak reakcji widżetów kont i szablonów w systemie Android 17 (QPR2) w launcherach innych firm.
+        • Naprawiono problem powodujący niepowodzenie włączenia szyfrowania bazy danych podczas początkowej konfiguracji.
+    </pl-PL>
+    <pt-BR>
+        • O sérvio agora é suportado nos alfabetos cirílico e latino.
+        • Corrigido o problema em que os widgets de contas e modelos não respondiam no Android 17 (QPR2) com launchers de terceiros.
+        • Corrigido um problema que fazia falhar a ativação da criptografia do banco de dados durante a configuração inicial.
+    </pt-BR>
+    <pt-PT>
+        • O sérvio é agora suportado nos alfabetos cirílico e latino.
+        • Corrigido o problema em que os widgets de contas e modelos não respondiam no Android 17 (QPR2) com launchers de terceiros.
+        • Corrigido um problema que fazia falhar a ativação da encriptação da base de dados durante a configuração inicial.
+    </pt-PT>
+    <ro>
+        • Limba sârbă este acum acceptată atât în alfabetul chirilic, cât și în cel latin.
+        • S-a remediat problema în care widgeturile pentru conturi și șabloane nu răspundeau pe Android 17 (QPR2) cu lansatoare terțe.
+        • S-a remediat o problemă care făcea ca activarea criptării bazei de date în timpul configurării inițiale să eșueze.
+    </ro>
+    <ru-RU>
+        • Добавлена поддержка сербского языка как на кириллице, так и на латинице.
+        • Исправлена проблема, из-за которой виджеты счетов и шаблонов не реагировали на Android 17 (QPR2) со сторонними лаунчерами.
+        • Исправлена ошибка, из-за которой не удавалось включить шифрование базы данных при первоначальной настройке.
+    </ru-RU>
+    <si-LK>
+        • සිරිලික් සහ ලතින් යන අක්ෂර දෙකෙන්ම සර්බියානු භාෂාව දැන් සහාය දක්වයි.
+        • තෙවන පාර්ශවීය ලෝන්චර් සමඟ Android 17 (QPR2) හි ගිණුම් සහ අච්චු විජට් ප්‍රතිචාර නොදැක්වීමේ ගැටලුව විසඳන ලදී.
+        • මූලික සැකසුම අතරතුර දත්ත සමුදා සංකේතාංකනය සක්‍රීය කිරීමට අසමත් වීමේ ගැටලුව විසඳන ලදී.
+    </si-LK>
+    <sr>
+        • Српски језик је сада подржан и на ћириличном и на латиничном писму.
+        • Исправљен је проблем са виџетима за рачуне и шаблоне који нису реаговали на Android-у 17 (QPR2) са покретачима трећих страна.
+        • Исправљен је проблем због ког укључивање шифровања базе података током почетног подешавања није успевало.
+    </sr>
+    <sv-SE>
+        • Serbiska stöds nu med både kyrillisk och latinsk skrift.
+        • Åtgärdade ett problem där konto- och mallwidgetar inte svarade på Android 17 (QPR2) med tredjepartsstartare.
+        • Åtgärdade ett fel där aktivering av databaskryptering under den första konfigurationen misslyckades.
+    </sv-SE>
+    <ta-IN>
+        • செர்பியன் மொழி இப்போது சிரிலிக் மற்றும் லத்தீன் ஆகிய இரு எழுத்துமுறைகளிலும் ஆதரிக்கப்படுகிறது.
+        • மூன்றாம் தரப்பு லாஞ்சர்களுடன் Android 17 (QPR2)-இல் கணக்கு மற்றும் வார்ப்புரு விட்ஜெட்கள் பதிலளிக்காத சிக்கல் சரிசெய்யப்பட்டது.
+        • ஆரம்ப அமைப்பின்போது தரவுத்தள குறியாக்கத்தை இயக்குவது தோல்வியடைந்த சிக்கல் சரிசெய்யப்பட்டது.
+    </ta-IN>
+    <te-IN>
+        • సెర్బియన్ భాషకు ఇప్పుడు సిరిలిక్ మరియు లాటిన్ లిపులు రెండింటిలోనూ మద్దతు ఉంది.
+        • థర్డ్-పార్టీ లాంచర్లతో Android 17 (QPR2)లో ఖాతాలు మరియు టెంప్లేట్ విడ్జెట్‌లు స్పందించని సమస్య పరిష్కరించబడింది.
+        • ప్రారంభ సెటప్ సమయంలో డేటాబేస్ ఎన్‌క్రిప్షన్‌ను ప్రారంభించడం విఫలమయ్యే సమస్య పరిష్కరించబడింది.
+    </te-IN>
+    <th>
+        • รองรับภาษาเซอร์เบียแล้วทั้งอักษรซีริลลิกและอักษรละติน
+        • แก้ไขปัญหาวิดเจ็ตบัญชีและแม่แบบไม่ตอบสนองบน Android 17 (QPR2) เมื่อใช้ลอนเชอร์ของบุคคลที่สาม
+        • แก้ไขปัญหาที่การเปิดใช้งานการเข้ารหัสฐานข้อมูลระหว่างการตั้งค่าเริ่มต้นล้มเหลว
+    </th>
+    <tr-TR>
+        • Sırpça artık hem Kiril hem de Latin alfabesiyle destekleniyor.
+        • Üçüncü taraf başlatıcılarla Android 17 (QPR2) üzerinde yanıt vermeyen Hesap ve Şablon widget'ları düzeltildi.
+        • İlk kurulum sırasında veritabanı şifrelemesini etkinleştirmenin başarısız olmasına yol açan sorun giderildi.
+    </tr-TR>
+    <uk>
+        • Додано підтримку сербської мови як кирилицею, так і латиницею.
+        • Виправлено проблему, через яку віджети рахунків і шаблонів не реагували на Android 17 (QPR2) зі сторонніми лаунчерами.
+        • Виправлено помилку, через яку не вдавалося ввімкнути шифрування бази даних під час початкового налаштування.
+    </uk>
+    <ur>
+        • سربیائی زبان اب سیریلک اور لاطینی دونوں رسم الخط میں دستیاب ہے۔
+        • تھرڈ پارٹی لانچرز کے ساتھ Android 17 (QPR2) پر اکاؤنٹس اور ٹیمپلیٹس کے وجٹس کے جواب نہ دینے کا مسئلہ حل کر دیا گیا۔
+        • ابتدائی سیٹ اپ کے دوران ڈیٹابیس انکرپشن فعال کرنے میں ناکامی کا مسئلہ حل کر دیا گیا۔
+    </ur>
+    <vi>
+        • Đã hỗ trợ tiếng Serbia với cả chữ viết Cyrillic và Latinh.
+        • Khắc phục lỗi tiện ích Tài khoản và Bản mẫu không phản hồi trên Android 17 (QPR2) khi dùng trình khởi chạy của bên thứ ba.
+        • Khắc phục lỗi không thể bật mã hóa cơ sở dữ liệu trong quá trình thiết lập ban đầu.
+    </vi>
+    <zh-CN>
+        • 现已支持塞尔维亚语（西里尔字母和拉丁字母）。
+        • 修复了在 Android 17 (QPR2) 上使用第三方启动器时，账户和模板微件无响应的问题。
+        • 修复了在初始设置期间启用数据库加密失败的问题。
+    </zh-CN>
+    <zh-HK>
+        • 現已支援塞爾維亞文（西里爾字母及拉丁字母）。
+        • 修復了在 Android 17 (QPR2) 上使用第三方啟動器時，帳戶及模板小工具無回應的問題。
+        • 修復了在初始設定期間啟用資料庫加密失敗的問題。
+    </zh-HK>
+    <zh-TW>
+        • 現已支援塞爾維亞文（西里爾字母與拉丁字母）。
+        • 修正了在 Android 17 (QPR2) 上使用第三方啟動器時，帳戶與範本小工具無回應的問題。
+        • 修正了在初始設定期間啟用資料庫加密失敗的問題。
+    </zh-TW>
+</root>

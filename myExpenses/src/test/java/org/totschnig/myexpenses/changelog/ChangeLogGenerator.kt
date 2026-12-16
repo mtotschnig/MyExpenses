@@ -46,7 +46,7 @@ class ChangeLogGenerator {
         for (i in 0 until nodeList.length) {
             val node = nodeList.item(i)
             if (node.nodeType == Node.ELEMENT_NODE) {
-                publishMap[node.nodeName] = node.textContent.trim()
+                publishMap[node.nodeName] = node.textContent.trimIndent().trim()
             }
         }
         return publishMap
@@ -124,9 +124,16 @@ class ChangeLogGenerator {
 
     @Test
     fun generateChangeLogFdroid() {
-        val publishXmlPath = rootDir.resolve(
-            Path.of("doc", "publish", "${versionInfo.nameCondensed}.xml")
+        val fdroidXmlPath = rootDir.resolve(
+            Path.of("doc", "publish", "${versionInfo.nameCondensed}_fdroid.xml")
         )
+        val publishXmlPath = if (fdroidXmlPath.exists()) {
+            fdroidXmlPath
+        } else {
+            rootDir.resolve(
+                Path.of("doc", "publish", "${versionInfo.nameCondensed}.xml")
+            )
+        }
         assertWithMessage("Publish XML file $publishXmlPath exists")
             .that(publishXmlPath.exists()).isTrue()
 
