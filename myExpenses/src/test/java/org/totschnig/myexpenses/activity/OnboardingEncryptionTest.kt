@@ -685,6 +685,9 @@ class OnboardingEncryptionTest {
             composeTestRule.waitForIdle()
 
             assertThat(testApp.appComponent.prefHandler().isOnboardingCompleted).isFalse()
+            assertThat(
+                OnboardingViewModel.loadPendingManualAccountUuid(testApp.contentResolver)
+            ).isNull()
             testApp.contentResolver.query(
                 TransactionProvider.ACCOUNTS_URI,
                 arrayOf(KEY_UUID),
@@ -735,7 +738,11 @@ class OnboardingEncryptionTest {
 
         // Simulate process death after manual account insert committed, before isOnboardingCompleted = true
         val pendingUuid = "pending-manual-uuid-1"
-        prefHandler.putString(OnboardingViewModel.KEY_PENDING_MANUAL_ACCOUNT_UUID, pendingUuid)
+        DbUtils.storeSetting(
+            testApp.contentResolver,
+            OnboardingViewModel.KEY_PENDING_MANUAL_ACCOUNT_UUID,
+            pendingUuid
+        )
         repository.createAccount(
             Account(
                 label = "Interrupted Cash",
@@ -765,7 +772,9 @@ class OnboardingEncryptionTest {
         }
 
         assertThat(prefHandler.isOnboardingCompleted).isTrue()
-        assertThat(OnboardingViewModel.loadPendingManualAccountUuid(prefHandler)).isNull()
+        assertThat(
+            OnboardingViewModel.loadPendingManualAccountUuid(testApp.contentResolver)
+        ).isNull()
 
         val savedId = repository.findAccountByUuid(pendingUuid)
         assertThat(savedId).isNotNull()
@@ -785,7 +794,8 @@ class OnboardingEncryptionTest {
 
         // Also verify switching from an interrupted manual commit to sync setup prunes the manual account
         val abandonedManualUuid = "pending-manual-uuid-2"
-        prefHandler.putString(
+        DbUtils.storeSetting(
+            testApp.contentResolver,
             OnboardingViewModel.KEY_PENDING_MANUAL_ACCOUNT_UUID,
             abandonedManualUuid
         )
@@ -818,6 +828,8 @@ class OnboardingEncryptionTest {
         )
         assertThat(repository.findAccountByUuid(abandonedManualUuid)).isNull()
         assertThat(repository.findAccountByUuid("synced-after-manual")).isNotNull()
-        assertThat(OnboardingViewModel.loadPendingManualAccountUuid(prefHandler)).isNull()
+        assertThat(
+            OnboardingViewModel.loadPendingManualAccountUuid(testApp.contentResolver)
+        ).isNull()
     }
 }

@@ -2,9 +2,11 @@ package org.totschnig.myexpenses.viewmodel
 
 import android.app.Application
 import android.content.ContentProviderOperation
+import android.content.ContentResolver
 import androidx.annotation.StringRes
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.lifecycle.viewModelScope
+import java.io.IOException
 import java.math.BigDecimal
 import javax.inject.Inject
 import javax.inject.Named
@@ -23,11 +25,12 @@ import org.totschnig.myexpenses.di.AppComponent
 import org.totschnig.myexpenses.model.AccountType
 import org.totschnig.myexpenses.model.generateUuid
 import org.totschnig.myexpenses.model2.Account
-import org.totschnig.myexpenses.preference.PrefHandler
 import org.totschnig.myexpenses.preference.PrefKey
-import org.totschnig.myexpenses.preference.isOnboardingCompleted
+import org.totschnig.myexpenses.provider.DbUtils
+import org.totschnig.myexpenses.provider.KEY_KEY
 import org.totschnig.myexpenses.provider.KEY_SYNC_ACCOUNT_NAME
 import org.totschnig.myexpenses.provider.KEY_UUID
+import org.totschnig.myexpenses.provider.KEY_VALUE
 import org.totschnig.myexpenses.provider.TransactionProvider
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import org.totschnig.myexpenses.util.tracking.Tracker
@@ -269,49 +272,53 @@ class OnboardingViewModel(
                 val accountType =
                     account.type?.name?.let { repository.findAccountType(it) } ?: account.type
                 val manualUuid = account.uuid
-                    ?: loadPendingManualAccountUuid(prefHandler)
-                    ?: generateUuid().also {
-                        prefHandler.putString(KEY_PENDING_MANUAL_ACCOUNT_UUID, it)
-                    }
+                    ?: loadPendingManualAccountUuid(contentResolver)
+                    ?: generateUuid()
                 val existingManualId = repository.findAccountByUuidWithExtraColumn(
                     manualUuid,
                     KEY_SYNC_ACCOUNT_NAME
                 )
                     ?.takeIf { it.second == null }
                     ?.first
-                val abandonedSyncAccounts = SyncViewModel.loadPendingSyncAccounts(prefHandler)
-                if (existingManualId == null && abandonedSyncAccounts.isEmpty()) {
-                    account.copy(type = accountType, uuid = manualUuid).createIn(repository)
-                } else {
-                    val ops = ArrayList<ContentProviderOperation>()
-                    if (existingManualId != null) {
-                        addDeleteAccountOperations(ops, existingManualId)
-                    }
-                    abandonedSyncAccounts.forEach { (backend, uuid) ->
-                        val staleId = repository.findAccountByUuidWithExtraColumn(
-                            uuid,
-                            KEY_SYNC_ACCOUNT_NAME
-                        )
-                            ?.takeIf { it.second == backend }
-                            ?.first
-                        if (staleId != null) {
-                            addDeleteAccountOperations(ops, staleId)
-                        }
-                    }
-                    ops.add(
-                        ContentProviderOperation.newInsert(TransactionProvider.ACCOUNTS_URI)
-                            .withValues(
-                                account.copy(type = accountType).toContentValues().apply {
-                                    put(KEY_UUID, manualUuid)
-                                }
-                            )
-                            .build()
-                    )
-                    contentResolver.applyBatch(TransactionProvider.AUTHORITY, ops)
-                    SyncViewModel.clearPendingSyncSetup(prefHandler)
+                val abandonedSyncAccounts = SyncViewModel.loadPendingSyncAccounts(contentResolver)
+                val ops = ArrayList<ContentProviderOperation>()
+                if (existingManualId != null) {
+                    addDeleteAccountOperations(ops, existingManualId)
                 }
-                prefHandler.isOnboardingCompleted = true
-                clearPendingManualAccountUuid(prefHandler)
+                abandonedSyncAccounts.forEach { (backend, uuid) ->
+                    val staleId = repository.findAccountByUuidWithExtraColumn(
+                        uuid,
+                        KEY_SYNC_ACCOUNT_NAME
+                    )
+                        ?.takeIf { it.second == backend }
+                        ?.first
+                    if (staleId != null) {
+                        addDeleteAccountOperations(ops, staleId)
+                    }
+                }
+                ops.add(
+                    ContentProviderOperation.newInsert(TransactionProvider.ACCOUNTS_URI)
+                        .withValues(
+                            account.copy(type = accountType).toContentValues().apply {
+                                put(KEY_UUID, manualUuid)
+                            }
+                        )
+                        .build()
+                )
+                ops.add(
+                    ContentProviderOperation.newInsert(TransactionProvider.SETTINGS_URI)
+                        .withValue(KEY_KEY, KEY_PENDING_MANUAL_ACCOUNT_UUID)
+                        .withValue(KEY_VALUE, manualUuid)
+                        .build()
+                )
+                if (abandonedSyncAccounts.isNotEmpty()) {
+                    ops.add(SyncViewModel.deletePendingSyncAccountsOperation())
+                }
+                contentResolver.applyBatch(TransactionProvider.AUTHORITY, ops)
+                if (!prefHandler.commitBoolean(PrefKey.ONBOARDING_COMPLETED, true)) {
+                    throw IOException("Failed to persist onboarding completion")
+                }
+                clearPendingManualAccountUuid(contentResolver)
             }.onFailure {
                 isExecuting = false
             }
@@ -323,11 +330,20 @@ class OnboardingViewModel(
     companion object {
         internal const val KEY_PENDING_MANUAL_ACCOUNT_UUID = "pending_manual_account_uuid"
 
-        fun loadPendingManualAccountUuid(prefHandler: PrefHandler): String? =
-            prefHandler.getString(KEY_PENDING_MANUAL_ACCOUNT_UUID, null)
+        fun loadPendingManualAccountUuid(contentResolver: ContentResolver): String? =
+            DbUtils.loadSetting(contentResolver, KEY_PENDING_MANUAL_ACCOUNT_UUID)
 
-        fun clearPendingManualAccountUuid(prefHandler: PrefHandler) {
-            prefHandler.remove(KEY_PENDING_MANUAL_ACCOUNT_UUID)
+        fun deletePendingManualAccountUuidOperation(): ContentProviderOperation =
+            ContentProviderOperation.newDelete(TransactionProvider.SETTINGS_URI)
+                .withSelection("$KEY_KEY = ?", arrayOf(KEY_PENDING_MANUAL_ACCOUNT_UUID))
+                .build()
+
+        fun clearPendingManualAccountUuid(contentResolver: ContentResolver) {
+            contentResolver.delete(
+                TransactionProvider.SETTINGS_URI,
+                "$KEY_KEY = ?",
+                arrayOf(KEY_PENDING_MANUAL_ACCOUNT_UUID)
+            )
         }
     }
 }

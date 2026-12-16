@@ -103,8 +103,6 @@ class OnboardingActivity : SyncBackendSetupActivity() {
                         result?.let {
                             dismissSnackBar()
                             it.onSuccess {
-                                syncViewModel.clearPendingSyncSetup()
-                                prefHandler.isOnboardingCompleted = true
                                 start()
                             }.onFailure { throwable ->
                                 viewModel.isExecuting = false

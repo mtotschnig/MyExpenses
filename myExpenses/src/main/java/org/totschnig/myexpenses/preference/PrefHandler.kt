@@ -54,6 +54,11 @@ interface PrefHandler {
         putBoolean(getKey(key), value)
     }
 
+    fun commitBoolean(key: PrefKey, value: Boolean): Boolean {
+        putBoolean(key, value)
+        return true
+    }
+
     fun getInt(key: String, defValue: Int): Int
     fun putInt(key: String, value: Int)
     fun getInt(key: PrefKey, defValue: Int): Int = getInt(getKey(key), defValue)

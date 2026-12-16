@@ -3,29 +3,34 @@ package org.totschnig.myexpenses.preference
 import android.app.Application
 import android.content.Context
 import android.content.SharedPreferences
+import androidx.core.content.edit
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.PreferenceManager
 import org.totschnig.myexpenses.R
-import androidx.core.content.edit
 
 open class PrefHandlerImpl(
     private val context: Application,
-    private val sharedPreferences: SharedPreferences,
+    private val sharedPreferences: SharedPreferences
 ) : PrefHandler {
     override fun getKey(key: PrefKey) =
         if (key.resId == 0) key._key!! else context.getString(key.resId)
 
     override fun getString(key: String, defValue: String?) =
         sharedPreferences.getString(key, defValue)
+
     override fun putString(key: String, value: String?) {
         sharedPreferences.edit { putString(key, value) }
     }
 
     override fun getBoolean(key: String, defValue: Boolean) =
         sharedPreferences.getBoolean(key, defValue)
+
     override fun putBoolean(key: String, value: Boolean) {
         sharedPreferences.edit { putBoolean(key, value) }
     }
+
+    override fun commitBoolean(key: PrefKey, value: Boolean): Boolean =
+        sharedPreferences.edit().putBoolean(getKey(key), value).commit()
 
     override fun getInt(key: String, defValue: Int) = sharedPreferences.getInt(key, defValue)
     override fun putInt(key: String, value: Int) {
@@ -34,6 +39,7 @@ open class PrefHandlerImpl(
 
     override fun getLong(key: String, defValue: Long) =
         sharedPreferences.getLong(key, defValue)
+
     override fun putLong(key: String, value: Long) {
         sharedPreferences.edit { putLong(key, value) }
     }
@@ -47,11 +53,15 @@ open class PrefHandlerImpl(
         }
 
     override fun putOrderedStringSet(key: String, value: Set<String>, separator: Char) {
-        require(value.none { it.contains(separator) }) { "Cannot marshall set if any value contains '$separator'" }
+        require(
+            value.none {
+                it.contains(separator)
+            }
+        ) { "Cannot marshall set if any value contains '$separator'" }
         sharedPreferences.edit { putString(key, value.joinToString(separator.toString())) }
     }
 
-    override fun getStringSet(key: String): Set<String>? =  sharedPreferences.getStringSet(key, null)
+    override fun getStringSet(key: String): Set<String>? = sharedPreferences.getStringSet(key, null)
     override fun putStringSet(key: String, value: Set<String>) {
         sharedPreferences.edit { putStringSet(key, value) }
     }
@@ -86,6 +96,6 @@ open class PrefHandlerImpl(
     }
 
     override fun preparePreferenceFragment(preferenceFragmentCompat: PreferenceFragmentCompat) {
-        //NOOP overridden in test
+        // NOOP overridden in test
     }
 }

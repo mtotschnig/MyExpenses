@@ -9,6 +9,7 @@ import android.accounts.AuthenticatorException
 import android.accounts.OperationCanceledException
 import android.app.Application
 import android.content.ContentProviderOperation
+import android.content.ContentResolver
 import android.content.ContentUris
 import android.content.ContentValues
 import android.database.sqlite.SQLiteConstraintException
@@ -37,13 +38,16 @@ import org.totschnig.myexpenses.db2.storeExchangeRate
 import org.totschnig.myexpenses.db2.toContentValues
 import org.totschnig.myexpenses.model.generateUuid
 import org.totschnig.myexpenses.model2.Account
-import org.totschnig.myexpenses.preference.PrefHandler
+import org.totschnig.myexpenses.preference.PrefKey
+import org.totschnig.myexpenses.provider.DbUtils
 import org.totschnig.myexpenses.provider.KEY_EXCHANGE_RATE
+import org.totschnig.myexpenses.provider.KEY_KEY
 import org.totschnig.myexpenses.provider.KEY_LABEL
 import org.totschnig.myexpenses.provider.KEY_ROWID
 import org.totschnig.myexpenses.provider.KEY_SEALED
 import org.totschnig.myexpenses.provider.KEY_SYNC_ACCOUNT_NAME
 import org.totschnig.myexpenses.provider.KEY_UUID
+import org.totschnig.myexpenses.provider.KEY_VALUE
 import org.totschnig.myexpenses.provider.TransactionProvider
 import org.totschnig.myexpenses.provider.filter.Operation
 import org.totschnig.myexpenses.provider.useAndMapToList
@@ -380,7 +384,7 @@ open class SyncViewModel(application: Application) : ContentResolvingAndroidView
         val selectedKeys = accounts.mapNotNull { account ->
             account.uuid?.let { PendingSyncAccount(accountName, it) }
         }.toSet()
-        val previouslyTracked = loadPendingSyncAccounts(prefHandler)
+        val previouslyTracked = loadPendingSyncAccounts(contentResolver)
         val newlyTracked = mutableSetOf<PendingSyncAccount>()
         val resumedCurrencies = mutableSetOf<String>()
         val ops = ArrayList<ContentProviderOperation>()
@@ -444,7 +448,7 @@ open class SyncViewModel(application: Application) : ContentResolvingAndroidView
             }
         }
 
-        val abandonedManualUuid = OnboardingViewModel.loadPendingManualAccountUuid(prefHandler)
+        val abandonedManualUuid = OnboardingViewModel.loadPendingManualAccountUuid(contentResolver)
         if (abandonedManualUuid != null) {
             val staleManualId = repository.findAccountByUuidWithExtraColumn(
                 abandonedManualUuid,
@@ -455,6 +459,18 @@ open class SyncViewModel(application: Application) : ContentResolvingAndroidView
             if (staleManualId != null) {
                 addDeleteAccountOperations(ops, staleManualId)
             }
+            ops.add(OnboardingViewModel.deletePendingManualAccountUuidOperation())
+        }
+
+        val activeTracked = (previouslyTracked - abandoned) + newlyTracked
+        if (activeTracked != previouslyTracked) {
+            ops.add(
+                if (activeTracked.isEmpty()) {
+                    deletePendingSyncAccountsOperation()
+                } else {
+                    savePendingSyncAccountsOperation(activeTracked)
+                }
+            )
         }
 
         resumedCurrencies.forEach { currency ->
@@ -462,26 +478,10 @@ open class SyncViewModel(application: Application) : ContentResolvingAndroidView
         }
 
         if (ops.isNotEmpty()) {
-            // Keep union tracked before applyBatch so a process kill right before or after commit
-            // cannot lose track of any created account; restore prior set if the batch rolls back.
-            savePendingSyncAccounts(prefHandler, previouslyTracked + newlyTracked)
-            try {
-                contentResolver.applyBatch(TransactionProvider.AUTHORITY, ops)
-            } catch (e: Exception) {
-                savePendingSyncAccounts(prefHandler, previouslyTracked)
-                throw e
-            }
-        }
-        savePendingSyncAccounts(prefHandler, (previouslyTracked - abandoned) + newlyTracked)
-        if (abandonedManualUuid != null) {
-            OnboardingViewModel.clearPendingManualAccountUuid(prefHandler)
+            contentResolver.applyBatch(TransactionProvider.AUTHORITY, ops)
         }
         licenceHandler.updateNewAccountEnabled()
         updateTransferShortcut()
-    }
-
-    fun clearPendingSyncSetup() {
-        clearPendingSyncSetup(prefHandler)
     }
 
     fun setupFromSyncAccounts(
@@ -512,6 +512,10 @@ open class SyncViewModel(application: Application) : ContentResolvingAndroidView
                 }
                 saveSyncAccountsForSetup(accounts, accountName)
                 GenericAccountService.activateSync(accountName, prefHandler)
+                if (!prefHandler.commitBoolean(PrefKey.ONBOARDING_COMPLETED, true)) {
+                    throw IOException("Failed to persist onboarding completion")
+                }
+                clearPendingSyncSetup(contentResolver)
             }
             _syncSetupResult.value = result
         }
@@ -543,37 +547,46 @@ open class SyncViewModel(application: Application) : ContentResolvingAndroidView
         const val KEY_ORIGINAL_ACCOUNT_NAME = "originalAccountName"
         private const val KEY_PENDING_SYNC_SETUP_ACCOUNTS = "pending_sync_setup_accounts"
 
-        fun loadPendingSyncAccounts(prefHandler: PrefHandler): Set<PendingSyncAccount> =
-            prefHandler.getStringSet(KEY_PENDING_SYNC_SETUP_ACCOUNTS)
-                .orEmpty()
-                .mapNotNull { encoded ->
+        fun loadPendingSyncAccounts(contentResolver: ContentResolver): Set<PendingSyncAccount> =
+            DbUtils.loadSetting(contentResolver, KEY_PENDING_SYNC_SETUP_ACCOUNTS)
+                ?.let { encoded ->
                     runCatching {
                         val array = JSONArray(encoded)
-                        if (array.length() == 2) {
-                            PendingSyncAccount(array.getString(0), array.getString(1))
-                        } else {
-                            null
+                        buildSet {
+                            for (i in 0 until array.length()) {
+                                val entry = array.getJSONArray(i)
+                                if (entry.length() == 2) {
+                                    add(PendingSyncAccount(entry.getString(0), entry.getString(1)))
+                                }
+                            }
                         }
                     }.getOrNull()
                 }
-                .toSet()
+                .orEmpty()
 
-        fun savePendingSyncAccounts(
-            prefHandler: PrefHandler,
+        private fun savePendingSyncAccountsOperation(
             accounts: Set<PendingSyncAccount>
-        ) {
-            if (accounts.isEmpty()) {
-                prefHandler.remove(KEY_PENDING_SYNC_SETUP_ACCOUNTS)
-            } else {
-                prefHandler.putStringSet(
-                    KEY_PENDING_SYNC_SETUP_ACCOUNTS,
-                    accounts.map { JSONArray(listOf(it.backend, it.uuid)).toString() }.toSet()
-                )
-            }
+        ): ContentProviderOperation {
+            val encoded = JSONArray().apply {
+                accounts.forEach { put(JSONArray(listOf(it.backend, it.uuid))) }
+            }.toString()
+            return ContentProviderOperation.newInsert(TransactionProvider.SETTINGS_URI)
+                .withValue(KEY_KEY, KEY_PENDING_SYNC_SETUP_ACCOUNTS)
+                .withValue(KEY_VALUE, encoded)
+                .build()
         }
 
-        fun clearPendingSyncSetup(prefHandler: PrefHandler) {
-            prefHandler.remove(KEY_PENDING_SYNC_SETUP_ACCOUNTS)
+        fun deletePendingSyncAccountsOperation(): ContentProviderOperation =
+            ContentProviderOperation.newDelete(TransactionProvider.SETTINGS_URI)
+                .withSelection("$KEY_KEY = ?", arrayOf(KEY_PENDING_SYNC_SETUP_ACCOUNTS))
+                .build()
+
+        fun clearPendingSyncSetup(contentResolver: ContentResolver) {
+            contentResolver.delete(
+                TransactionProvider.SETTINGS_URI,
+                "$KEY_KEY = ?",
+                arrayOf(KEY_PENDING_SYNC_SETUP_ACCOUNTS)
+            )
         }
     }
 
