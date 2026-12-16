@@ -1100,7 +1100,30 @@ public class TransactionProvider extends BaseTransactionProvider {
       }
       case ACCOUNTS -> {
         Preconditions.checkArgument(!values.containsKey(KEY_GROUPING));
-        id = MoreDbUtilsKt.insert(db, TABLE_ACCOUNTS, values);
+        Double exchangeRate = values.getAsDouble(KEY_EXCHANGE_RATE);
+        values.remove(KEY_EXCHANGE_RATE);
+        String currency = values.getAsString(KEY_CURRENCY);
+        Integer fractionDigits = currency != null
+            ? currencyContext.get(currency).getFractionDigits()
+            : null;
+        db.beginTransaction();
+        try {
+          id = MoreDbUtilsKt.insert(db, TABLE_ACCOUNTS, values);
+          if (currency != null) {
+            BaseTransactionProvider.Companion.storeFractionDigits(db, currency, fractionDigits);
+            if (exchangeRate != null) {
+              ContentValues exchangeRateValues = new ContentValues(4);
+              exchangeRateValues.put(KEY_ACCOUNTID, id);
+              exchangeRateValues.put(KEY_CURRENCY_SELF, currency);
+              exchangeRateValues.put(KEY_CURRENCY_OTHER, getHomeCurrency());
+              exchangeRateValues.put(KEY_EXCHANGE_RATE, exchangeRate);
+              db.insert(TABLE_ACCOUNT_EXCHANGE_RATES, CONFLICT_REPLACE, exchangeRateValues);
+            }
+          }
+          db.setTransactionSuccessful();
+        } finally {
+          db.endTransaction();
+        }
         newUri = ContentUris.withAppendedId(ACCOUNTS_URI, id);
       }
       case METHODS -> {
@@ -1284,6 +1307,7 @@ public class TransactionProvider extends BaseTransactionProvider {
     } else if (uriMatch == ACCOUNTS) {
       notifyAccountChange();
       notifyChange(BANKS_URI, false);
+      notifyChange(CURRENCIES_URI, false);
     } else if (uriMatch == DEBTS) {
       notifyChange(PAYEES_URI, false);
     } else if (uriMatch == TRANSACTION_ATTACHMENTS) {

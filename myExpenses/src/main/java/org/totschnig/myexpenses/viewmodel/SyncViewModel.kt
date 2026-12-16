@@ -8,6 +8,8 @@ import android.accounts.AccountManager.get
 import android.accounts.AuthenticatorException
 import android.accounts.OperationCanceledException
 import android.app.Application
+import android.content.ContentProviderOperation
+import android.content.ContentUris
 import android.content.ContentValues
 import android.database.sqlite.SQLiteConstraintException
 import android.os.Bundle
@@ -22,16 +24,20 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.parcelize.Parcelize
+import org.json.JSONArray
 import org.totschnig.myexpenses.MyApplication
 import org.totschnig.myexpenses.db2.createAccount
-import org.totschnig.myexpenses.db2.deleteAccount
 import org.totschnig.myexpenses.db2.findAccountByUuid
 import org.totschnig.myexpenses.db2.findAccountByUuidWithExtraColumn
 import org.totschnig.myexpenses.db2.loadAccount
 import org.totschnig.myexpenses.db2.requireAccountTypeForSync
 import org.totschnig.myexpenses.db2.storeCustomFractionDigitsSync
 import org.totschnig.myexpenses.db2.storeExchangeRate
+import org.totschnig.myexpenses.db2.toContentValues
+import org.totschnig.myexpenses.model.generateUuid
 import org.totschnig.myexpenses.model2.Account
+import org.totschnig.myexpenses.preference.PrefHandler
+import org.totschnig.myexpenses.provider.KEY_EXCHANGE_RATE
 import org.totschnig.myexpenses.provider.KEY_LABEL
 import org.totschnig.myexpenses.provider.KEY_ROWID
 import org.totschnig.myexpenses.provider.KEY_SEALED
@@ -118,6 +124,9 @@ open class SyncViewModel(application: Application) : ContentResolvingAndroidView
         }
 
         val account = if (existingId != null) {
+            check(repository.loadAccount(existingId)?.currency == accountIn.currency) {
+                "The selected sync account uses a different currency than the local account."
+            }
             repository.storeCustomFractionDigitsSync(currencyContext[accountIn.currency])
             accountIn.copy(id = existingId)
         } else {
@@ -367,44 +376,99 @@ open class SyncViewModel(application: Application) : ContentResolvingAndroidView
         accounts: List<Account>,
         accountName: String
     ) {
-        val selectedUuids = accounts.mapNotNull { it.uuid }.toSet()
-        val trackedUuids = prefHandler.getStringSet(KEY_PENDING_SYNC_SETUP_UUIDS)
-            .orEmpty()
-            .toMutableSet()
+        val selectedKeys = accounts.mapNotNull { account ->
+            account.uuid?.let { PendingSyncAccount(accountName, it) }
+        }.toSet()
+        val previouslyTracked = loadPendingSyncAccounts(prefHandler)
+        val newlyTracked = mutableSetOf<PendingSyncAccount>()
+        val resumedCurrencies = mutableSetOf<String>()
+        val ops = ArrayList<ContentProviderOperation>()
+        val homeCurrency = currencyContext.homeCurrencyString
 
-        accounts.forEach { account ->
-            val uuid = account.uuid
-            if (uuid != null && repository.findAccountByUuid(uuid) == null) {
-                trackedUuids.add(uuid)
-                prefHandler.putStringSet(KEY_PENDING_SYNC_SETUP_UUIDS, trackedUuids.toSet())
-            }
-            doSave(account, resumeExisting = true)
-        }
-
-        val deselectedTrackedUuids = trackedUuids - selectedUuids
-        if (deselectedTrackedUuids.isNotEmpty()) {
-            val staleAccountIds = contentResolver.query(
-                TransactionProvider.ACCOUNTS_URI,
-                arrayOf(KEY_ROWID, KEY_UUID),
-                "$KEY_SYNC_ACCOUNT_NAME = ?",
-                arrayOf(accountName),
-                null
-            )?.use { cursor ->
-                buildList {
-                    while (cursor.moveToNext()) {
-                        if (cursor.getString(1) in deselectedTrackedUuids) {
-                            add(cursor.getLong(0))
-                        }
-                    }
+        accounts.forEach { accountIn ->
+            val existingId = if (accountIn.syncAccountName != null) {
+                accountIn.uuid?.let { uuid ->
+                    repository.findAccountByUuidWithExtraColumn(uuid, KEY_SYNC_ACCOUNT_NAME)
+                        ?.takeIf { it.second == accountIn.syncAccountName }
+                        ?.first
                 }
-            }.orEmpty()
-            if (staleAccountIds.isNotEmpty()) {
-                staleAccountIds.forEach { repository.deleteAccount(it) }
-                licenceHandler.updateNewAccountEnabled()
-                updateTransferShortcut()
+            } else {
+                null
+            }
+
+            if (existingId != null) {
+                check(repository.loadAccount(existingId)?.currency == accountIn.currency) {
+                    "The selected sync account uses a different currency than the local account."
+                }
+                resumedCurrencies.add(accountIn.currency)
+                ops.add(
+                    ContentProviderOperation.newInsert(
+                        ContentUris.appendId(
+                            TransactionProvider.ACCOUNT_EXCHANGE_RATE_URI.buildUpon(),
+                            existingId
+                        )
+                            .appendEncodedPath(accountIn.currency)
+                            .appendEncodedPath(homeCurrency)
+                            .build()
+                    )
+                        .withValue(KEY_EXCHANGE_RATE, accountIn.exchangeRate)
+                        .build()
+                )
+            } else {
+                val accountType = repository.requireAccountTypeForSync(accountIn.type!!.name)
+                val uuid = accountIn.uuid ?: generateUuid()
+                val values = accountIn.copy(type = accountType).toContentValues().apply {
+                    put(KEY_UUID, uuid)
+                    put(KEY_EXCHANGE_RATE, accountIn.exchangeRate)
+                }
+                ops.add(
+                    ContentProviderOperation.newInsert(TransactionProvider.ACCOUNTS_URI)
+                        .withValues(values)
+                        .build()
+                )
+                newlyTracked.add(PendingSyncAccount(accountName, uuid))
             }
         }
-        prefHandler.remove(KEY_PENDING_SYNC_SETUP_UUIDS)
+
+        val abandoned = previouslyTracked - selectedKeys
+        abandoned.forEach { (backend, uuid) ->
+            val staleId = repository.findAccountByUuidWithExtraColumn(
+                uuid,
+                KEY_SYNC_ACCOUNT_NAME
+            )
+                ?.takeIf { it.second == backend }
+                ?.first
+            if (staleId != null) {
+                ops.add(
+                    ContentProviderOperation.newDelete(
+                        ContentUris.withAppendedId(TransactionProvider.ACCOUNTS_URI, staleId)
+                    ).build()
+                )
+            }
+        }
+
+        resumedCurrencies.forEach { currency ->
+            repository.storeCustomFractionDigitsSync(currencyContext[currency])
+        }
+
+        if (ops.isNotEmpty()) {
+            // Keep union tracked before applyBatch so a process kill right before or after commit
+            // cannot lose track of any created account; restore prior set if the batch rolls back.
+            savePendingSyncAccounts(prefHandler, previouslyTracked + newlyTracked)
+            try {
+                contentResolver.applyBatch(TransactionProvider.AUTHORITY, ops)
+            } catch (e: Exception) {
+                savePendingSyncAccounts(prefHandler, previouslyTracked)
+                throw e
+            }
+        }
+        savePendingSyncAccounts(prefHandler, (previouslyTracked - abandoned) + newlyTracked)
+        licenceHandler.updateNewAccountEnabled()
+        updateTransferShortcut()
+    }
+
+    fun clearPendingSyncSetup() {
+        clearPendingSyncSetup(prefHandler)
     }
 
     fun setupFromSyncAccounts(
@@ -460,9 +524,44 @@ open class SyncViewModel(application: Application) : ContentResolvingAndroidView
             emit(kotlin.runCatching { doSave(account) })
         }
 
+    data class PendingSyncAccount(val backend: String, val uuid: String)
+
     companion object {
         const val KEY_ORIGINAL_ACCOUNT_NAME = "originalAccountName"
-        private const val KEY_PENDING_SYNC_SETUP_UUIDS = "pending_sync_setup_uuids"
+        private const val KEY_PENDING_SYNC_SETUP_ACCOUNTS = "pending_sync_setup_accounts"
+
+        fun loadPendingSyncAccounts(prefHandler: PrefHandler): Set<PendingSyncAccount> =
+            prefHandler.getStringSet(KEY_PENDING_SYNC_SETUP_ACCOUNTS)
+                .orEmpty()
+                .mapNotNull { encoded ->
+                    runCatching {
+                        val array = JSONArray(encoded)
+                        if (array.length() == 2) {
+                            PendingSyncAccount(array.getString(0), array.getString(1))
+                        } else {
+                            null
+                        }
+                    }.getOrNull()
+                }
+                .toSet()
+
+        fun savePendingSyncAccounts(
+            prefHandler: PrefHandler,
+            accounts: Set<PendingSyncAccount>
+        ) {
+            if (accounts.isEmpty()) {
+                prefHandler.remove(KEY_PENDING_SYNC_SETUP_ACCOUNTS)
+            } else {
+                prefHandler.putStringSet(
+                    KEY_PENDING_SYNC_SETUP_ACCOUNTS,
+                    accounts.map { JSONArray(listOf(it.backend, it.uuid)).toString() }.toSet()
+                )
+            }
+        }
+
+        fun clearPendingSyncSetup(prefHandler: PrefHandler) {
+            prefHandler.remove(KEY_PENDING_SYNC_SETUP_ACCOUNTS)
+        }
     }
 
     @Parcelize

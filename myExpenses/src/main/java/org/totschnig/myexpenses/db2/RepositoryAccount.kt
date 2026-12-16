@@ -307,7 +307,6 @@ fun Repository.createAccount(account: Account): Account {
             initialValues
         )!!
     )
-    storeCustomFractionDigitsSync(currencyContext[account.currency])
     return account.copy(id = id, uuid = uuid)
 }
 

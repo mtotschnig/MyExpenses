@@ -26,6 +26,7 @@ import org.totschnig.myexpenses.db2.FLAG_NEUTRAL
 import org.totschnig.myexpenses.db2.FLAG_TRANSFER
 import org.totschnig.myexpenses.preference.PrefHandler
 import org.totschnig.myexpenses.preference.PrefKey
+import org.totschnig.myexpenses.preference.isOnboardingCompleted
 import org.totschnig.myexpenses.service.AutoBackupWorker
 import org.totschnig.myexpenses.service.DailyExchangeRateDownloadService
 import org.totschnig.myexpenses.service.PlanExecutor
@@ -42,10 +43,12 @@ object DbUtils {
                     app.contentResolver.acquireContentProviderClient(
                         TransactionProvider.AUTHORITY
                     )!!
-                val provider = client.localContentProvider as TransactionProvider
-                provider.restore(backupFile, encrypt)
-                client.release()
-                true
+                try {
+                    val provider = client.localContentProvider as TransactionProvider
+                    provider.restore(backupFile, encrypt)
+                } finally {
+                    client.release()
+                }
             } else {
                 false
             }
@@ -54,9 +57,11 @@ object DbUtils {
             false
         }
         val prefHandler = app.appComponent.prefHandler()
-        PlanExecutor.enqueueSelf(app, prefHandler, true)
-        AutoBackupWorker.enqueueOrCancel(app, prefHandler)
-        DailyExchangeRateDownloadService.enqueueOrCancel(app, prefHandler)
+        if (result || prefHandler.isOnboardingCompleted) {
+            PlanExecutor.enqueueSelf(app, prefHandler, true)
+            AutoBackupWorker.enqueueOrCancel(app, prefHandler)
+            DailyExchangeRateDownloadService.enqueueOrCancel(app, prefHandler)
+        }
         return result
     }
 

@@ -1,6 +1,8 @@
 package org.totschnig.myexpenses.viewmodel
 
 import android.app.Application
+import android.content.ContentProviderOperation
+import android.content.ContentUris
 import androidx.annotation.StringRes
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.lifecycle.viewModelScope
@@ -14,12 +16,18 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.totschnig.myexpenses.MyApplication
 import org.totschnig.myexpenses.R
+import org.totschnig.myexpenses.db2.findAccountByUuidWithExtraColumn
 import org.totschnig.myexpenses.db2.findAccountType
+import org.totschnig.myexpenses.db2.toContentValues
 import org.totschnig.myexpenses.di.AppComponent
 import org.totschnig.myexpenses.model.AccountType
+import org.totschnig.myexpenses.model.generateUuid
 import org.totschnig.myexpenses.model2.Account
 import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.preference.isOnboardingCompleted
+import org.totschnig.myexpenses.provider.KEY_SYNC_ACCOUNT_NAME
+import org.totschnig.myexpenses.provider.KEY_UUID
+import org.totschnig.myexpenses.provider.TransactionProvider
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import org.totschnig.myexpenses.util.tracking.Tracker
 
@@ -259,7 +267,42 @@ class OnboardingViewModel(
                 prefHandler.putString(PrefKey.HOME_CURRENCY, account.currency)
                 val accountType =
                     account.type?.name?.let { repository.findAccountType(it) } ?: account.type
-                account.copy(type = accountType).createIn(repository)
+                val abandonedSyncAccounts = SyncViewModel.loadPendingSyncAccounts(prefHandler)
+                if (abandonedSyncAccounts.isEmpty()) {
+                    account.copy(type = accountType).createIn(repository)
+                } else {
+                    val ops = ArrayList<ContentProviderOperation>()
+                    abandonedSyncAccounts.forEach { (backend, uuid) ->
+                        val staleId = repository.findAccountByUuidWithExtraColumn(
+                            uuid,
+                            KEY_SYNC_ACCOUNT_NAME
+                        )
+                            ?.takeIf { it.second == backend }
+                            ?.first
+                        if (staleId != null) {
+                            ops.add(
+                                ContentProviderOperation.newDelete(
+                                    ContentUris.withAppendedId(
+                                        TransactionProvider.ACCOUNTS_URI,
+                                        staleId
+                                    )
+                                ).build()
+                            )
+                        }
+                    }
+                    val uuid = account.uuid ?: generateUuid()
+                    ops.add(
+                        ContentProviderOperation.newInsert(TransactionProvider.ACCOUNTS_URI)
+                            .withValues(
+                                account.copy(type = accountType).toContentValues().apply {
+                                    put(KEY_UUID, uuid)
+                                }
+                            )
+                            .build()
+                    )
+                    contentResolver.applyBatch(TransactionProvider.AUTHORITY, ops)
+                    SyncViewModel.clearPendingSyncSetup(prefHandler)
+                }
                 prefHandler.isOnboardingCompleted = true
             }.onFailure {
                 isExecuting = false

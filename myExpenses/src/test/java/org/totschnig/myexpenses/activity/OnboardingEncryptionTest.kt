@@ -16,7 +16,9 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import androidx.work.testing.WorkManagerTestInitHelper
 import com.google.common.truth.Truth.assertThat
+import java.io.File
 import org.junit.After
 import org.junit.Assert.assertThrows
 import org.junit.Rule
@@ -28,6 +30,7 @@ import org.totschnig.myexpenses.compose.TestTags
 import org.totschnig.myexpenses.db2.createAccount
 import org.totschnig.myexpenses.db2.findAccountByUuid
 import org.totschnig.myexpenses.db2.requireAccountTypeForSync
+import org.totschnig.myexpenses.db2.storeCustomFractionDigitsSync
 import org.totschnig.myexpenses.db2.toContentValues
 import org.totschnig.myexpenses.feature.Feature
 import org.totschnig.myexpenses.feature.FeatureManager
@@ -38,9 +41,11 @@ import org.totschnig.myexpenses.model.PREDEFINED_NAME_CASH
 import org.totschnig.myexpenses.model2.Account
 import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.preference.isOnboardingCompleted
+import org.totschnig.myexpenses.provider.DbUtils
 import org.totschnig.myexpenses.provider.KEY_CODE
 import org.totschnig.myexpenses.provider.KEY_FRACTION_DIGITS
 import org.totschnig.myexpenses.provider.KEY_UUID
+import org.totschnig.myexpenses.provider.TABLE_CURRENCIES
 import org.totschnig.myexpenses.provider.TransactionProvider
 import org.totschnig.myexpenses.provider.getIntOrNull
 import org.totschnig.myexpenses.viewmodel.OnboardingViewModel
@@ -382,7 +387,8 @@ class OnboardingEncryptionTest {
             restoredAccount.toContentValues().apply { put(KEY_UUID, restoredAccount.uuid) }
         )
 
-        // First attempt creates deselectedAccount, then fails on a bad account (duplicate UUID for another backend)
+        // First attempt fails on a conflicting account (duplicate UUID for another backend):
+        // the atomic batch rolls back deselectedAccount as well so no partial import remains.
         val conflictingAccount = Account(
             label = "Conflict",
             currency = "EUR",
@@ -396,17 +402,22 @@ class OnboardingEncryptionTest {
                 "backend-a"
             )
         }
-        assertThat(repository.findAccountByUuid("sync-uuid-2")).isNotNull()
+        assertThat(repository.findAccountByUuid("sync-uuid-2")).isNull()
 
-        // Simulate partial insert for sync-uuid-1 (raw row before fraction digits / exchange rate setup)
-        testApp.contentResolver.insert(
-            TransactionProvider.ACCOUNTS_URI,
-            account.toContentValues().apply { put(KEY_UUID, account.uuid) }
+        // Succeeding batch for backend-a (simulating commit before activateSync failure / process kill)
+        syncViewModel.saveSetupForTest(
+            listOf(
+                account.copy(type = AccountType.CASH),
+                deselectedAccount.copy(type = AccountType.CASH)
+            ),
+            "backend-a"
         )
         val existingId = repository.findAccountByUuid("sync-uuid-1")
         assertThat(existingId).isNotNull()
+        assertThat(repository.findAccountByUuid("sync-uuid-2")).isNotNull()
+        repository.storeCustomFractionDigitsSync("XAU", null)
 
-        // Retrying with only sync-uuid-1 resumes it, prunes tracked deselected sync-uuid-2,
+        // Retrying backend-a with only sync-uuid-1 resumes it, prunes deselected sync-uuid-2,
         // and preserves the pre-existing restored-uuid account
         syncViewModel.saveSetupForTest(listOf(account.copy(type = AccountType.CASH)), "backend-a")
         assertThat(repository.findAccountByUuid("sync-uuid-1")).isEqualTo(existingId)
@@ -424,12 +435,57 @@ class OnboardingEncryptionTest {
             assertThat(cursor.getIntOrNull(KEY_FRACTION_DIGITS)).isEqualTo(DEFAULT_FRACTION_DIGITS)
         }
 
+        // Switching to backend-b and failing keeps backend-a's tracked account intact and rolls back backend-b
+        val backendBAccount = Account(
+            label = "Backend B Sync",
+            currency = "USD",
+            type = AccountType.CASH,
+            uuid = "sync-uuid-b1",
+            syncAccountName = "backend-b"
+        )
+        assertThrows(SQLiteConstraintException::class.java) {
+            syncViewModel.saveSetupForTest(
+                listOf(backendBAccount, conflictingAccount),
+                "backend-b"
+            )
+        }
+        assertThat(repository.findAccountByUuid("sync-uuid-b1")).isNull()
+        assertThat(repository.findAccountByUuid("sync-uuid-1")).isEqualTo(existingId)
+
+        // Succeeding retry on backend-b saves backend-b's account, prunes abandoned backend-a account,
+        // and preserves pre-existing restored-uuid
+        syncViewModel.saveSetupForTest(listOf(backendBAccount), "backend-b")
+        assertThat(repository.findAccountByUuid("sync-uuid-b1")).isNotNull()
+        assertThat(repository.findAccountByUuid("sync-uuid-1")).isNull()
+        assertThat(repository.findAccountByUuid("restored-uuid")).isNotNull()
+
         // Different backend with the same UUID must still fail instead of silently reusing
         assertThrows(SQLiteConstraintException::class.java) {
             syncViewModel.saveForTest(
-                account.copy(type = AccountType.CASH, syncAccountName = "backend-b"),
+                backendBAccount.copy(syncAccountName = "backend-c"),
                 resumeExisting = true
             )
+        }
+
+        // Switching from abandoned backend-b import to manual Get Started prunes backend-b's
+        // tracked account while preserving pre-existing restored-uuid
+        ActivityScenario.launch<OnboardingActivity>(
+            Intent(targetContext, OnboardingActivity::class.java)
+        ).use { scenario ->
+            scenario.onActivity { activity ->
+                ViewModelProvider(activity)[OnboardingViewModel::class.java]
+                    .saveAccountAndComplete(
+                        Account(
+                            label = "Manual Cash",
+                            currency = "EUR",
+                            type = AccountType.CASH
+                        )
+                    )
+            }
+            composeTestRule.waitForIdle()
+            assertThat(testApp.appComponent.prefHandler().isOnboardingCompleted).isTrue()
+            assertThat(repository.findAccountByUuid("sync-uuid-b1")).isNull()
+            assertThat(repository.findAccountByUuid("restored-uuid")).isNotNull()
         }
     }
 
@@ -487,6 +543,155 @@ class OnboardingEncryptionTest {
                 val vm = ViewModelProvider(activity)[OnboardingViewModel::class.java]
                 assertThat(vm.uiState.value.sqlEncrypt).isTrue()
                 assertThat(vm.uiState.value.isEncryptionModeLocked).isTrue()
+            }
+        }
+    }
+
+    @Test
+    fun failedRestorePreservesEncryptionPreferenceAndPropagatesFailure() {
+        WorkManagerTestInitHelper.initializeTestWorkManager(testApp)
+        val prefHandler = testApp.appComponent.prefHandler()
+        val dataDir = File(testApp.filesDir.parentFile!!, "databases").apply { mkdirs() }
+        val plaintextDb = File(dataDir, "data")
+        val encryptedDb = File(dataDir, "data.enc")
+        val tempPlaintextDb = File(dataDir, "data.restore.tmp")
+
+        // Create a real SQLite backup file, then reset to an encrypted-only state
+        testApp.appComponent.repository().requireAccountTypeForSync(PREDEFINED_NAME_CASH)
+        val validBackup = File(testApp.cacheDir, "valid-backup.db")
+        plaintextDb.copyTo(validBackup, overwrite = true)
+        testApp.contentResolver.acquireContentProviderClient(
+            TransactionProvider.AUTHORITY
+        )!!.let { client ->
+            try {
+                // Close helper via a no-op failed restore before removing plaintextDb
+                val unreadableDir = File(testApp.cacheDir, "unreadable-dir").apply { mkdirs() }
+                assertThat(
+                    (client.localContentProvider as TransactionProvider).restore(
+                        unreadableDir,
+                        encrypt = false
+                    )
+                ).isFalse()
+            } finally {
+                client.release()
+            }
+        }
+        plaintextDb.delete()
+        encryptedDb.writeText("encrypted-db")
+        prefHandler.putBoolean(PrefKey.ENCRYPT_DATABASE, true)
+
+        // Pass an existing directory so backupFile.exists() is true while FileCopyUtils.copy() fails
+        val unreadableBackup = File(testApp.cacheDir, "unreadable-backup-dir").apply { mkdirs() }
+
+        assertThat(DbUtils.restore(testApp, unreadableBackup, encrypt = false)).isFalse()
+        assertThat(prefHandler.encryptDatabase).isTrue()
+        assertThat(encryptedDb.exists()).isTrue()
+        assertThat(plaintextDb.exists()).isFalse()
+        assertThat(tempPlaintextDb.exists()).isFalse()
+
+        // Returning to onboarding keeps encryption checked and locked to the existing encrypted DB
+        ActivityScenario.launch<OnboardingActivity>(
+            Intent(targetContext, OnboardingActivity::class.java)
+        ).use { scenario ->
+            scenario.onActivity { activity ->
+                val vm = ViewModelProvider(activity)[OnboardingViewModel::class.java]
+                assertThat(vm.uiState.value.sqlEncrypt).isTrue()
+                assertThat(vm.uiState.value.isEncryptionModeLocked).isTrue()
+            }
+        }
+
+        // A succeeding plaintext restore replaces the DB and updates ENCRYPT_DATABASE
+        assertThat(DbUtils.restore(testApp, validBackup, encrypt = false)).isTrue()
+        assertThat(prefHandler.encryptDatabase).isFalse()
+        assertThat(plaintextDb.exists()).isTrue()
+        assertThat(tempPlaintextDb.exists()).isFalse()
+
+        // A failed encrypted restore (:sqlcrypt absent in unit tests) leaves ENCRYPT_DATABASE unchanged
+        assertThat(DbUtils.restore(testApp, validBackup, encrypt = true)).isFalse()
+        assertThat(prefHandler.encryptDatabase).isFalse()
+    }
+
+    @Test
+    fun failingFractionDigitsStoreRollsBackAccountCreationAtomically() {
+        val repository = testApp.appComponent.repository()
+        val accountType = repository.requireAccountTypeForSync(PREDEFINED_NAME_CASH)
+
+        val client = testApp.contentResolver.acquireContentProviderClient(
+            TransactionProvider.AUTHORITY
+        )!!
+        val db = try {
+            (client.localContentProvider as TransactionProvider).helper.writableDatabase
+        } finally {
+            client.release()
+        }
+
+        // Force storeFractionDigits() inside TransactionProvider.insert(ACCOUNTS) to fail
+        db.execSQL(
+            """
+            CREATE TEMP TRIGGER fail_currency_fraction_digits_update
+            BEFORE UPDATE ON $TABLE_CURRENCIES
+            BEGIN
+                SELECT RAISE(ABORT, 'simulated fraction digits failure');
+            END
+            """.trimIndent()
+        )
+
+        val account = Account(
+            label = "First Account",
+            currency = "XAU",
+            openingBalance = 5000L,
+            type = accountType
+        )
+
+        ActivityScenario.launch<OnboardingActivity>(
+            Intent(targetContext, OnboardingActivity::class.java)
+        ).use { scenario ->
+            lateinit var vm: OnboardingViewModel
+            scenario.onActivity { activity ->
+                vm = ViewModelProvider(activity)[OnboardingViewModel::class.java]
+                vm.saveAccountAndComplete(account)
+            }
+            composeTestRule.waitForIdle()
+
+            assertThat(testApp.appComponent.prefHandler().isOnboardingCompleted).isFalse()
+            testApp.contentResolver.query(
+                TransactionProvider.ACCOUNTS_URI,
+                arrayOf(KEY_UUID),
+                null,
+                null,
+                null
+            )!!.use { cursor ->
+                assertThat(cursor.count).isEqualTo(0)
+            }
+
+            // Drop the trigger and retry Get Started: exactly one account is created with precision stored
+            db.execSQL("DROP TRIGGER fail_currency_fraction_digits_update")
+            scenario.onActivity {
+                vm.saveAccountAndComplete(account)
+            }
+            composeTestRule.waitForIdle()
+
+            assertThat(testApp.appComponent.prefHandler().isOnboardingCompleted).isTrue()
+            testApp.contentResolver.query(
+                TransactionProvider.ACCOUNTS_URI,
+                arrayOf(KEY_UUID),
+                null,
+                null,
+                null
+            )!!.use { cursor ->
+                assertThat(cursor.count).isEqualTo(1)
+            }
+            testApp.contentResolver.query(
+                TransactionProvider.CURRENCIES_URI,
+                arrayOf(KEY_FRACTION_DIGITS),
+                "$KEY_CODE = ?",
+                arrayOf("XAU"),
+                null
+            )!!.use { cursor ->
+                assertThat(cursor.moveToFirst()).isTrue()
+                assertThat(cursor.getIntOrNull(KEY_FRACTION_DIGITS)).isEqualTo(
+                    DEFAULT_FRACTION_DIGITS
+                )
             }
         }
     }

@@ -5102,9 +5102,6 @@
         <error line="37" column="17" source="standard:keyword-spacing" />
         <error line="46" column="1" source="standard:final-newline" />
     </file>
-    <file name="src/main/java/org/totschnig/myexpenses/model/CurrencyContext.kt">
-        <error line="3" column="1" source="standard:import-ordering" />
-    </file>
     <file name="src/main/java/org/totschnig/myexpenses/model/CurrencyUnit.kt">
         <error line="3" column="1" source="standard:import-ordering" />
         <error line="16" column="42" source="standard:trailing-comma-on-declaration-site" />
@@ -5480,10 +5477,10 @@
         <error line="336" column="100" source="standard:max-line-length" />
         <error line="338" column="100" source="standard:max-line-length" />
         <error line="340" column="100" source="standard:max-line-length" />
-        <error line="1241" column="101" source="standard:max-line-length" />
-        <error line="1374" column="101" source="standard:max-line-length" />
-        <error line="1393" column="101" source="standard:max-line-length" />
-        <error line="1412" column="101" source="standard:max-line-length" />
+        <error line="1248" column="101" source="standard:max-line-length" />
+        <error line="1381" column="101" source="standard:max-line-length" />
+        <error line="1400" column="101" source="standard:max-line-length" />
+        <error line="1419" column="101" source="standard:max-line-length" />
     </file>
     <file name="src/main/java/org/totschnig/myexpenses/provider/ChangeLogTriggers.kt">
         <error line="126" column="5" source="standard:comment-spacing" />
