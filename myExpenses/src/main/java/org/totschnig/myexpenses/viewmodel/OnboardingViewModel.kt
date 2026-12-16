@@ -2,7 +2,6 @@ package org.totschnig.myexpenses.viewmodel
 
 import android.app.Application
 import android.content.ContentProviderOperation
-import android.content.ContentUris
 import androidx.annotation.StringRes
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.lifecycle.viewModelScope
@@ -16,6 +15,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.totschnig.myexpenses.MyApplication
 import org.totschnig.myexpenses.R
+import org.totschnig.myexpenses.db2.addDeleteAccountOperations
 import org.totschnig.myexpenses.db2.findAccountByUuidWithExtraColumn
 import org.totschnig.myexpenses.db2.findAccountType
 import org.totschnig.myexpenses.db2.toContentValues
@@ -280,14 +280,7 @@ class OnboardingViewModel(
                             ?.takeIf { it.second == backend }
                             ?.first
                         if (staleId != null) {
-                            ops.add(
-                                ContentProviderOperation.newDelete(
-                                    ContentUris.withAppendedId(
-                                        TransactionProvider.ACCOUNTS_URI,
-                                        staleId
-                                    )
-                                ).build()
-                            )
+                            addDeleteAccountOperations(ops, staleId)
                         }
                     }
                     val uuid = account.uuid ?: generateUuid()

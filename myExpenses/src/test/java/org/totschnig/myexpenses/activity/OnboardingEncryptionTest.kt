@@ -1,6 +1,7 @@
 package org.totschnig.myexpenses.activity
 
 import android.app.Activity
+import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
 import android.database.sqlite.SQLiteConstraintException
@@ -42,9 +43,14 @@ import org.totschnig.myexpenses.model2.Account
 import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.preference.isOnboardingCompleted
 import org.totschnig.myexpenses.provider.DbUtils
+import org.totschnig.myexpenses.provider.KEY_ACCOUNTID
+import org.totschnig.myexpenses.provider.KEY_AMOUNT
 import org.totschnig.myexpenses.provider.KEY_CODE
+import org.totschnig.myexpenses.provider.KEY_DATE
 import org.totschnig.myexpenses.provider.KEY_FRACTION_DIGITS
+import org.totschnig.myexpenses.provider.KEY_TRANSFER_ACCOUNT
 import org.totschnig.myexpenses.provider.KEY_UUID
+import org.totschnig.myexpenses.provider.KEY_VALUE_DATE
 import org.totschnig.myexpenses.provider.TABLE_CURRENCIES
 import org.totschnig.myexpenses.provider.TransactionProvider
 import org.totschnig.myexpenses.provider.getIntOrNull
@@ -452,10 +458,23 @@ class OnboardingEncryptionTest {
         assertThat(repository.findAccountByUuid("sync-uuid-b1")).isNull()
         assertThat(repository.findAccountByUuid("sync-uuid-1")).isEqualTo(existingId)
 
-        // Succeeding retry on backend-b saves backend-b's account, prunes abandoned backend-a account,
-        // and preserves pre-existing restored-uuid
+        // Succeeding retry on backend-b saves backend-b's account, prunes abandoned backend-a account
+        // even when a surviving account has a transfer pointing to it, and preserves restored-uuid
+        val restoredId = repository.findAccountByUuid("restored-uuid")!!
+        testApp.contentResolver.insert(
+            TransactionProvider.TRANSACTIONS_URI,
+            ContentValues().apply {
+                put(KEY_ACCOUNTID, restoredId)
+                put(KEY_AMOUNT, -100L)
+                put(KEY_DATE, 1_700_000_000L)
+                put(KEY_VALUE_DATE, 1_700_000_000L)
+                put(KEY_TRANSFER_ACCOUNT, existingId)
+                put(KEY_UUID, "transfer-to-backend-a")
+            }
+        )
         syncViewModel.saveSetupForTest(listOf(backendBAccount), "backend-b")
-        assertThat(repository.findAccountByUuid("sync-uuid-b1")).isNotNull()
+        val backendBId = repository.findAccountByUuid("sync-uuid-b1")
+        assertThat(backendBId).isNotNull()
         assertThat(repository.findAccountByUuid("sync-uuid-1")).isNull()
         assertThat(repository.findAccountByUuid("restored-uuid")).isNotNull()
 
@@ -468,7 +487,18 @@ class OnboardingEncryptionTest {
         }
 
         // Switching from abandoned backend-b import to manual Get Started prunes backend-b's
-        // tracked account while preserving pre-existing restored-uuid
+        // tracked account even when a surviving account has a transfer pointing to it
+        testApp.contentResolver.insert(
+            TransactionProvider.TRANSACTIONS_URI,
+            ContentValues().apply {
+                put(KEY_ACCOUNTID, restoredId)
+                put(KEY_AMOUNT, -200L)
+                put(KEY_DATE, 1_700_000_000L)
+                put(KEY_VALUE_DATE, 1_700_000_000L)
+                put(KEY_TRANSFER_ACCOUNT, backendBId)
+                put(KEY_UUID, "transfer-to-backend-b")
+            }
+        )
         ActivityScenario.launch<OnboardingActivity>(
             Intent(targetContext, OnboardingActivity::class.java)
         ).use { scenario ->

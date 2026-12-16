@@ -26,6 +26,7 @@ import kotlinx.coroutines.launch
 import kotlinx.parcelize.Parcelize
 import org.json.JSONArray
 import org.totschnig.myexpenses.MyApplication
+import org.totschnig.myexpenses.db2.addDeleteAccountOperations
 import org.totschnig.myexpenses.db2.createAccount
 import org.totschnig.myexpenses.db2.findAccountByUuid
 import org.totschnig.myexpenses.db2.findAccountByUuidWithExtraColumn
@@ -439,11 +440,7 @@ open class SyncViewModel(application: Application) : ContentResolvingAndroidView
                 ?.takeIf { it.second == backend }
                 ?.first
             if (staleId != null) {
-                ops.add(
-                    ContentProviderOperation.newDelete(
-                        ContentUris.withAppendedId(TransactionProvider.ACCOUNTS_URI, staleId)
-                    ).build()
-                )
+                addDeleteAccountOperations(ops, staleId)
             }
         }
 
