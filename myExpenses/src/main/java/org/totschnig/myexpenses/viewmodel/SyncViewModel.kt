@@ -444,6 +444,19 @@ open class SyncViewModel(application: Application) : ContentResolvingAndroidView
             }
         }
 
+        val abandonedManualUuid = OnboardingViewModel.loadPendingManualAccountUuid(prefHandler)
+        if (abandonedManualUuid != null) {
+            val staleManualId = repository.findAccountByUuidWithExtraColumn(
+                abandonedManualUuid,
+                KEY_SYNC_ACCOUNT_NAME
+            )
+                ?.takeIf { it.second == null }
+                ?.first
+            if (staleManualId != null) {
+                addDeleteAccountOperations(ops, staleManualId)
+            }
+        }
+
         resumedCurrencies.forEach { currency ->
             repository.storeCustomFractionDigitsSync(currencyContext[currency])
         }
@@ -460,6 +473,9 @@ open class SyncViewModel(application: Application) : ContentResolvingAndroidView
             }
         }
         savePendingSyncAccounts(prefHandler, (previouslyTracked - abandoned) + newlyTracked)
+        if (abandonedManualUuid != null) {
+            OnboardingViewModel.clearPendingManualAccountUuid(prefHandler)
+        }
         licenceHandler.updateNewAccountEnabled()
         updateTransferShortcut()
     }

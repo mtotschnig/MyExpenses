@@ -23,6 +23,7 @@ import org.totschnig.myexpenses.di.AppComponent
 import org.totschnig.myexpenses.model.AccountType
 import org.totschnig.myexpenses.model.generateUuid
 import org.totschnig.myexpenses.model2.Account
+import org.totschnig.myexpenses.preference.PrefHandler
 import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.preference.isOnboardingCompleted
 import org.totschnig.myexpenses.provider.KEY_SYNC_ACCOUNT_NAME
@@ -267,11 +268,25 @@ class OnboardingViewModel(
                 prefHandler.putString(PrefKey.HOME_CURRENCY, account.currency)
                 val accountType =
                     account.type?.name?.let { repository.findAccountType(it) } ?: account.type
+                val manualUuid = account.uuid
+                    ?: loadPendingManualAccountUuid(prefHandler)
+                    ?: generateUuid().also {
+                        prefHandler.putString(KEY_PENDING_MANUAL_ACCOUNT_UUID, it)
+                    }
+                val existingManualId = repository.findAccountByUuidWithExtraColumn(
+                    manualUuid,
+                    KEY_SYNC_ACCOUNT_NAME
+                )
+                    ?.takeIf { it.second == null }
+                    ?.first
                 val abandonedSyncAccounts = SyncViewModel.loadPendingSyncAccounts(prefHandler)
-                if (abandonedSyncAccounts.isEmpty()) {
-                    account.copy(type = accountType).createIn(repository)
+                if (existingManualId == null && abandonedSyncAccounts.isEmpty()) {
+                    account.copy(type = accountType, uuid = manualUuid).createIn(repository)
                 } else {
                     val ops = ArrayList<ContentProviderOperation>()
+                    if (existingManualId != null) {
+                        addDeleteAccountOperations(ops, existingManualId)
+                    }
                     abandonedSyncAccounts.forEach { (backend, uuid) ->
                         val staleId = repository.findAccountByUuidWithExtraColumn(
                             uuid,
@@ -283,12 +298,11 @@ class OnboardingViewModel(
                             addDeleteAccountOperations(ops, staleId)
                         }
                     }
-                    val uuid = account.uuid ?: generateUuid()
                     ops.add(
                         ContentProviderOperation.newInsert(TransactionProvider.ACCOUNTS_URI)
                             .withValues(
                                 account.copy(type = accountType).toContentValues().apply {
-                                    put(KEY_UUID, uuid)
+                                    put(KEY_UUID, manualUuid)
                                 }
                             )
                             .build()
@@ -297,11 +311,23 @@ class OnboardingViewModel(
                     SyncViewModel.clearPendingSyncSetup(prefHandler)
                 }
                 prefHandler.isOnboardingCompleted = true
+                clearPendingManualAccountUuid(prefHandler)
             }.onFailure {
                 isExecuting = false
             }
 
             _accountSave.value = result
+        }
+    }
+
+    companion object {
+        internal const val KEY_PENDING_MANUAL_ACCOUNT_UUID = "pending_manual_account_uuid"
+
+        fun loadPendingManualAccountUuid(prefHandler: PrefHandler): String? =
+            prefHandler.getString(KEY_PENDING_MANUAL_ACCOUNT_UUID, null)
+
+        fun clearPendingManualAccountUuid(prefHandler: PrefHandler) {
+            prefHandler.remove(KEY_PENDING_MANUAL_ACCOUNT_UUID)
         }
     }
 }

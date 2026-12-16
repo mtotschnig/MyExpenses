@@ -30,6 +30,7 @@ import org.totschnig.myexpenses.TestMyApplication
 import org.totschnig.myexpenses.compose.TestTags
 import org.totschnig.myexpenses.db2.createAccount
 import org.totschnig.myexpenses.db2.findAccountByUuid
+import org.totschnig.myexpenses.db2.loadAccount
 import org.totschnig.myexpenses.db2.requireAccountTypeForSync
 import org.totschnig.myexpenses.db2.storeCustomFractionDigitsSync
 import org.totschnig.myexpenses.db2.toContentValues
@@ -724,5 +725,99 @@ class OnboardingEncryptionTest {
                 )
             }
         }
+    }
+
+    @Test
+    fun retryingGetStartedAfterInterruptedCommitReusesManualAccount() {
+        val prefHandler = testApp.appComponent.prefHandler()
+        val repository = testApp.appComponent.repository()
+        val accountType = repository.requireAccountTypeForSync(PREDEFINED_NAME_CASH)
+
+        // Simulate process death after manual account insert committed, before isOnboardingCompleted = true
+        val pendingUuid = "pending-manual-uuid-1"
+        prefHandler.putString(OnboardingViewModel.KEY_PENDING_MANUAL_ACCOUNT_UUID, pendingUuid)
+        repository.createAccount(
+            Account(
+                label = "Interrupted Cash",
+                currency = "EUR",
+                openingBalance = 1000L,
+                type = accountType,
+                uuid = pendingUuid
+            )
+        )
+        assertThat(prefHandler.isOnboardingCompleted).isFalse()
+
+        ActivityScenario.launch<OnboardingActivity>(
+            Intent(targetContext, OnboardingActivity::class.java)
+        ).use { scenario ->
+            scenario.onActivity { activity ->
+                ViewModelProvider(activity)[OnboardingViewModel::class.java]
+                    .saveAccountAndComplete(
+                        Account(
+                            label = "Retried Gold",
+                            currency = "XAU",
+                            openingBalance = 2500L,
+                            type = AccountType.CASH
+                        )
+                    )
+            }
+            composeTestRule.waitForIdle()
+        }
+
+        assertThat(prefHandler.isOnboardingCompleted).isTrue()
+        assertThat(OnboardingViewModel.loadPendingManualAccountUuid(prefHandler)).isNull()
+
+        val savedId = repository.findAccountByUuid(pendingUuid)
+        assertThat(savedId).isNotNull()
+        testApp.contentResolver.query(
+            TransactionProvider.ACCOUNTS_URI,
+            arrayOf(KEY_UUID),
+            null,
+            null,
+            null
+        )!!.use { cursor ->
+            assertThat(cursor.count).isEqualTo(1)
+        }
+        val savedAccount = repository.loadAccount(savedId!!)!!
+        assertThat(savedAccount.label).isEqualTo("Retried Gold")
+        assertThat(savedAccount.currency).isEqualTo("XAU")
+        assertThat(savedAccount.openingBalance).isEqualTo(2500L)
+
+        // Also verify switching from an interrupted manual commit to sync setup prunes the manual account
+        val abandonedManualUuid = "pending-manual-uuid-2"
+        prefHandler.putString(
+            OnboardingViewModel.KEY_PENDING_MANUAL_ACCOUNT_UUID,
+            abandonedManualUuid
+        )
+        repository.createAccount(
+            Account(
+                label = "Abandoned Manual",
+                currency = "EUR",
+                openingBalance = 500L,
+                type = accountType,
+                uuid = abandonedManualUuid
+            )
+        )
+        val syncViewModel = object : SyncViewModel(testApp) {
+            fun saveSetupForTest(accounts: List<Account>, accountName: String) {
+                saveSyncAccountsForSetup(accounts, accountName)
+            }
+        }
+        testApp.appComponent.inject(syncViewModel)
+        syncViewModel.saveSetupForTest(
+            listOf(
+                Account(
+                    label = "Synced Account",
+                    currency = "USD",
+                    type = AccountType.CASH,
+                    uuid = "synced-after-manual",
+                    syncAccountName = "backend-a"
+                )
+            ),
+            "backend-a"
+        )
+        assertThat(repository.findAccountByUuid(abandonedManualUuid)).isNull()
+        assertThat(repository.findAccountByUuid("synced-after-manual")).isNotNull()
+        assertThat(OnboardingViewModel.loadPendingManualAccountUuid(prefHandler)).isNull()
     }
 }
