@@ -175,7 +175,14 @@ open class DatabaseCurrencyContext(
     private fun fetchCurrency(currencyCode: String): CurrencyUnit =
         contentResolver.query(
             TransactionProvider.CURRENCIES_URI,
-            null,
+            arrayOf(
+                KEY_ROWID,
+                KEY_CODE,
+                KEY_SYMBOL,
+                KEY_FRACTION_DIGITS,
+                KEY_LABEL,
+                KEY_COMMODITY_TYPE
+            ),
             "$KEY_CODE = ?",
             arrayOf(currencyCode),
             null
