@@ -307,7 +307,6 @@ fun Repository.createAccount(account: Account): Account {
             initialValues
         )!!
     )
-    storeCustomFractionDigitsSync(currencyContext[account.currency])
     return account.copy(id = id, uuid = uuid)
 }
 
@@ -378,13 +377,10 @@ private fun buildExchangeRateUri(accountId: Long, currency: String, homeCurrency
         .appendEncodedPath(currency)
         .appendEncodedPath(homeCurrency).build()
 
-/**
- * @return syncAccountName in case account was set up for synchronization in order to allow caller
- * to update AccountManager
- */
-fun Repository.deleteAccount(accountId: Long): String? {
-    val syncAccountName = getStringValue(accountId, KEY_SYNC_ACCOUNT_NAME)
-    val ops = java.util.ArrayList<ContentProviderOperation>()
+fun addDeleteAccountOperations(
+    ops: java.util.ArrayList<ContentProviderOperation>,
+    accountId: Long
+) {
     val accountIdString = accountId.toString()
     updateTransferPeersForTransactionDelete(
         ops,
@@ -405,6 +401,16 @@ fun Repository.deleteAccount(accountId: Long): String? {
             ACCOUNTS_URI.buildUpon().appendPath(accountIdString).build()
         ).build()
     )
+}
+
+/**
+ * @return syncAccountName in case account was set up for synchronization in order to allow caller
+ * to update AccountManager
+ */
+fun Repository.deleteAccount(accountId: Long): String? {
+    val syncAccountName = getStringValue(accountId, KEY_SYNC_ACCOUNT_NAME)
+    val ops = java.util.ArrayList<ContentProviderOperation>()
+    addDeleteAccountOperations(ops, accountId)
     contentResolver.applyBatch(TransactionProvider.AUTHORITY, ops)
     return syncAccountName
 }

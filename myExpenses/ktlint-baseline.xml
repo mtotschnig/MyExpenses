@@ -1512,9 +1512,6 @@
         <error line="43" column="69" source="standard:argument-list-wrapping" />
         <error line="46" column="1" source="standard:final-newline" />
     </file>
-    <file name="src/main/java/org/totschnig/myexpenses/activity/HistoryActivity.kt">
-        <error line="16" column="1" source="standard:final-newline" />
-    </file>
     <file name="src/main/java/org/totschnig/myexpenses/activity/IapActivity.kt">
         <error line="3" column="1" source="standard:import-ordering" />
         <error line="12" column="27" source="standard:colon-spacing" />
@@ -1992,9 +1989,6 @@
         <error line="98" column="52" source="standard:argument-list-wrapping" />
         <error line="105" column="1" source="standard:no-blank-line-before-rbrace" />
         <error line="115" column="1" source="standard:final-newline" />
-    </file>
-    <file name="src/main/java/org/totschnig/myexpenses/activity/RestoreActivity.kt">
-        <error line="65" column="101" source="standard:max-line-length" />
     </file>
     <file name="src/main/java/org/totschnig/myexpenses/activity/RoadmapVoteActivity.kt">
         <error line="3" column="1" source="standard:import-ordering" />
@@ -5108,9 +5102,6 @@
         <error line="37" column="17" source="standard:keyword-spacing" />
         <error line="46" column="1" source="standard:final-newline" />
     </file>
-    <file name="src/main/java/org/totschnig/myexpenses/model/CurrencyContext.kt">
-        <error line="3" column="1" source="standard:import-ordering" />
-    </file>
     <file name="src/main/java/org/totschnig/myexpenses/model/CurrencyUnit.kt">
         <error line="3" column="1" source="standard:import-ordering" />
         <error line="16" column="42" source="standard:trailing-comma-on-declaration-site" />
@@ -5128,18 +5119,6 @@
         <error line="39" column="32" source="standard:argument-list-wrapping" />
         <error line="39" column="49" source="standard:argument-list-wrapping" />
         <error line="58" column="1" source="standard:final-newline" />
-    </file>
-    <file name="src/main/java/org/totschnig/myexpenses/model/DatabaseCurrencyContext.kt">
-        <error line="3" column="1" source="standard:import-ordering" />
-        <error line="42" column="53" source="standard:trailing-comma-on-declaration-site" />
-        <error line="56" column="98" source="standard:binary-expression-wrapping" />
-        <error line="56" column="100" source="standard:max-line-length" />
-        <error line="56" column="109" source="standard:binary-expression-wrapping" />
-        <error line="65" column="1" source="standard:indent" />
-        <error line="67" column="1" source="standard:indent" />
-        <error line="69" column="16" source="standard:multiline-if-else" />
-        <error line="164" column="9" source="standard:comment-spacing" />
-        <error line="196" column="1" source="standard:final-newline" />
     </file>
     <file name="src/main/java/org/totschnig/myexpenses/model/ExportFormat.kt">
         <error line="3" column="1" source="standard:import-ordering" />
@@ -5489,19 +5468,19 @@
         <error line="1137" column="101" source="standard:max-line-length" />
     </file>
     <file name="src/main/java/org/totschnig/myexpenses/provider/BaseTransactionProvider.kt">
-        <error line="302" column="101" source="standard:max-line-length" />
-        <error line="303" column="101" source="standard:max-line-length" />
-        <error line="308" column="101" source="standard:max-line-length" />
-        <error line="311" column="101" source="standard:max-line-length" />
-        <error line="330" column="101" source="standard:max-line-length" />
-        <error line="332" column="100" source="standard:max-line-length" />
+        <error line="304" column="101" source="standard:max-line-length" />
+        <error line="305" column="101" source="standard:max-line-length" />
+        <error line="310" column="101" source="standard:max-line-length" />
+        <error line="313" column="101" source="standard:max-line-length" />
+        <error line="332" column="101" source="standard:max-line-length" />
         <error line="334" column="100" source="standard:max-line-length" />
         <error line="336" column="100" source="standard:max-line-length" />
         <error line="338" column="100" source="standard:max-line-length" />
-        <error line="1238" column="101" source="standard:max-line-length" />
-        <error line="1371" column="101" source="standard:max-line-length" />
-        <error line="1390" column="101" source="standard:max-line-length" />
-        <error line="1409" column="101" source="standard:max-line-length" />
+        <error line="340" column="100" source="standard:max-line-length" />
+        <error line="1248" column="101" source="standard:max-line-length" />
+        <error line="1381" column="101" source="standard:max-line-length" />
+        <error line="1400" column="101" source="standard:max-line-length" />
+        <error line="1419" column="101" source="standard:max-line-length" />
     </file>
     <file name="src/main/java/org/totschnig/myexpenses/provider/ChangeLogTriggers.kt">
         <error line="126" column="5" source="standard:comment-spacing" />
@@ -5553,51 +5532,6 @@
     </file>
     <file name="src/main/java/org/totschnig/myexpenses/provider/DatabaseVersionPeekHelper.kt">
         <error line="10" column="1" source="standard:final-newline" />
-    </file>
-    <file name="src/main/java/org/totschnig/myexpenses/provider/PlannerUtils.kt">
-        <error line="3" column="1" source="standard:import-ordering" />
-        <error line="36" column="32" source="standard:wrapping" />
-        <error line="36" column="33" source="standard:parameter-list-wrapping" />
-        <error line="45" column="1" source="standard:indent" />
-        <error line="45" column="32" source="standard:binary-expression-wrapping" />
-        <error line="45" column="59" source="standard:argument-list-wrapping" />
-        <error line="45" column="88" source="standard:argument-list-wrapping" />
-        <error line="45" column="101" source="standard:max-line-length" />
-        <error line="45" column="107" source="standard:argument-list-wrapping" />
-        <error line="62" column="49" source="standard:argument-list-wrapping" />
-        <error line="65" column="37" source="standard:argument-list-wrapping" />
-        <error line="65" column="47" source="standard:argument-list-wrapping" />
-        <error line="65" column="101" source="standard:max-line-length" />
-        <error line="65" column="115" source="standard:argument-list-wrapping" />
-        <error line="65" column="116" source="standard:argument-list-wrapping" />
-        <error line="67" column="20" source="standard:multiline-if-else" />
-        <error line="72" column="24" source="standard:multiline-if-else" />
-        <error line="76" column="29" source="standard:argument-list-wrapping" />
-        <error line="76" column="100" source="standard:max-line-length" />
-        <error line="76" column="108" source="standard:argument-list-wrapping" />
-        <error line="77" column="56" source="standard:function-expression-body" />
-        <error line="102" column="13" source="standard:comment-spacing" />
-        <error line="103" column="13" source="standard:comment-spacing" />
-        <error line="131" column="25" source="standard:argument-list-wrapping" />
-        <error line="131" column="101" source="standard:max-line-length" />
-        <error line="131" column="104" source="standard:argument-list-wrapping" />
-        <error line="170" column="31" source="standard:argument-list-wrapping" />
-        <error line="170" column="101" source="standard:max-line-length" />
-        <error line="170" column="105" source="standard:argument-list-wrapping" />
-        <error line="200" column="1" source="standard:no-consecutive-blank-lines" />
-        <error line="261" column="1" source="standard:no-consecutive-blank-lines" />
-        <error line="281" column="17" source="standard:multiline-if-else" />
-        <error line="307" column="35" source="standard:wrapping" />
-        <error line="307" column="36" source="standard:argument-list-wrapping" />
-        <error line="308" column="36" source="standard:argument-list-wrapping" />
-        <error line="310" column="48" source="standard:argument-list-wrapping" />
-        <error line="310" column="54" source="standard:argument-list-wrapping" />
-        <error line="329" column="66" source="standard:argument-list-wrapping" />
-        <error line="329" column="83" source="standard:argument-list-wrapping" />
-        <error line="329" column="96" source="standard:argument-list-wrapping" />
-        <error line="329" column="101" source="standard:max-line-length" />
-        <error line="329" column="106" source="standard:argument-list-wrapping" />
-        <error line="345" column="1" source="standard:final-newline" />
     </file>
     <file name="src/main/java/org/totschnig/myexpenses/provider/ProtectedCursorLoader.kt">
         <error line="18" column="46" source="standard:function-expression-body" />
@@ -7651,50 +7585,6 @@
         <error line="30" column="62" source="standard:argument-list-wrapping" />
         <error line="31" column="20" source="standard:multiline-if-else" />
         <error line="32" column="1" source="standard:final-newline" />
-    </file>
-    <file name="src/main/java/org/totschnig/myexpenses/viewmodel/SyncViewModel.kt">
-        <error line="3" column="1" source="standard:import-ordering" />
-        <error line="56" column="22" source="standard:wrapping" />
-        <error line="58" column="32" source="standard:wrapping" />
-        <error line="60" column="25" source="standard:wrapping" />
-        <error line="62" column="17" source="standard:wrapping" />
-        <error line="77" column="1" source="standard:no-consecutive-blank-lines" />
-        <error line="79" column="43" source="standard:wrapping" />
-        <error line="79" column="68" source="standard:wrapping" />
-        <error line="81" column="9" source="standard:wrapping" />
-        <error line="174" column="43" source="standard:trailing-comma-on-declaration-site" />
-        <error line="184" column="18" source="standard:wrapping" />
-        <error line="211" column="21" source="standard:comment-spacing" />
-        <error line="212" column="21" source="standard:comment-spacing" />
-        <error line="213" column="45" source="standard:annotation" />
-        <error line="227" column="13" source="standard:wrapping" />
-        <error line="236" column="30" source="standard:trailing-comma-on-declaration-site" />
-        <error line="244" column="50" source="standard:trailing-comma-on-declaration-site" />
-        <error line="247" column="59" source="standard:multiline-if-else" />
-        <error line="250" column="19" source="standard:argument-list-wrapping" />
-        <error line="250" column="25" source="standard:argument-list-wrapping" />
-        <error line="265" column="48" source="standard:multiline-if-else" />
-        <error line="271" column="21" source="standard:multiline-if-else" />
-        <error line="273" column="50" source="standard:function-literal" />
-        <error line="273" column="71" source="standard:function-literal" />
-        <error line="273" column="72" source="standard:wrapping" />
-        <error line="273" column="87" source="standard:binary-expression-wrapping" />
-        <error line="273" column="98" source="standard:binary-expression-wrapping" />
-        <error line="273" column="101" source="standard:max-line-length" />
-        <error line="273" column="118" source="standard:function-literal" />
-        <error line="273" column="120" source="standard:function-literal" />
-        <error line="273" column="127" source="standard:multiline-if-else" />
-        <error line="283" column="1" source="standard:indent" />
-        <error line="283" column="101" source="standard:max-line-length" />
-        <error line="284" column="1" source="standard:indent" />
-        <error line="285" column="1" source="standard:indent" />
-        <error line="286" column="1" source="standard:indent" />
-        <error line="302" column="28" source="standard:trailing-comma-on-declaration-site" />
-        <error line="309" column="22" source="standard:wrapping" />
-        <error line="324" column="17" source="standard:wrapping" />
-        <error line="330" column="1" source="standard:no-consecutive-blank-lines" />
-        <error line="360" column="55" source="standard:trailing-comma-on-declaration-site" />
-        <error line="362" column="1" source="standard:final-newline" />
     </file>
     <file name="src/main/java/org/totschnig/myexpenses/viewmodel/TagBaseViewModel.kt">
         <error line="24" column="1" source="standard:final-newline" />
@@ -10447,15 +10337,6 @@
         <error line="25" column="67" source="standard:function-expression-body" />
         <error line="33" column="1" source="standard:final-newline" />
     </file>
-    <file name="src/test/java/org/totschnig/myexpenses/TestMyApplication.kt">
-        <error line="3" column="1" source="standard:import-ordering" />
-        <error line="4" column="1" source="standard:no-wildcard-imports" />
-        <error line="15" column="1" source="standard:comment-spacing" />
-        <error line="17" column="52" source="standard:function-expression-body" />
-        <error line="34" column="39" source="standard:colon-spacing" />
-        <error line="40" column="36" source="standard:colon-spacing" />
-        <error line="48" column="1" source="standard:final-newline" />
-    </file>
     <file name="src/test/java/org/totschnig/myexpenses/activity/CalculatorInputTest.kt">
         <error line="3" column="1" source="standard:import-ordering" />
         <error line="108" column="21" source="standard:property-wrapping" />
@@ -10585,9 +10466,6 @@
     <file name="src/test/java/org/totschnig/myexpenses/fragment/LicenceKeyDialogFragmentTest.kt">
         <error line="10" column="1" source="standard:no-consecutive-blank-lines" />
         <error line="19" column="1" source="standard:final-newline" />
-    </file>
-    <file name="src/test/java/org/totschnig/myexpenses/model/DatabaseCurrencyContextTest.kt">
-        <error line="17" column="1" source="standard:import-ordering" />
     </file>
     <file name="src/test/java/org/totschnig/myexpenses/model/MoneyTest.kt">
         <error line="17" column="1" source="standard:import-ordering" />

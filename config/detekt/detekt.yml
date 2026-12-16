@@ -16,3 +16,6 @@ complexity:
     # Composables take state and callbacks as parameters.
     ignoreAnnotated:
       - Composable
+  TooManyFunctions:
+    # Android lifecycle and base-class callbacks are unavoidable overrides.
+    ignoreOverridden: true

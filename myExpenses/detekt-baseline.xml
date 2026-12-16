@@ -93,7 +93,6 @@
     <ID>CyclomaticComplexMethod:RepositoryTransaction.kt:fun Repository.loadTrades: List&lt;Trade&gt;</ID>
     <ID>CyclomaticComplexMethod:RepositoryTransaction.kt:fun Repository.updateDualSplitTransaction: Array&lt;ContentProviderResult&gt;</ID>
     <ID>CyclomaticComplexMethod:RestoreViewModel.kt:RestoreViewModel$fun startRestore</ID>
-    <ID>CyclomaticComplexMethod:RestoreViewModel.kt:RestoreViewModel$private fun restorePlanner: Int</ID>
     <ID>CyclomaticComplexMethod:RoadmapVoteActivity.kt:RoadmapVoteActivity$override fun dispatchCommand: Boolean</ID>
     <ID>CyclomaticComplexMethod:Scrollbar.kt:@Composable fun Scrollbar</ID>
     <ID>CyclomaticComplexMethod:SetupSyncDialogFragment.kt:@Composable private fun Account</ID>
@@ -104,6 +103,7 @@
     <ID>CyclomaticComplexMethod:SyncDelegate.kt:SyncDelegate$private fun mergeUpdate: TransactionChange</ID>
     <ID>CyclomaticComplexMethod:SyncHandler.kt:SyncHandler$fun collectOperations: ArrayList&lt;ContentProviderOperation&gt;</ID>
     <ID>CyclomaticComplexMethod:SyncHandler.kt:SyncHandler$private fun TransactionChange.toContentValues: ContentValues</ID>
+    <ID>CyclomaticComplexMethod:SyncViewModel.kt:SyncViewModel$protected fun saveSyncAccountsForSetup</ID>
     <ID>CyclomaticComplexMethod:TemplatesList.kt:TemplatesList$override fun onLoadFinished</ID>
     <ID>CyclomaticComplexMethod:TemplatesList.kt:TemplatesList.MyAdapter$@SuppressLint("SetTextI18n") override fun bindView</ID>
     <ID>CyclomaticComplexMethod:TradeList.kt:@Composable fun TradeRow</ID>
@@ -192,6 +192,7 @@
     <ID>LargeClass:ManageCategories.kt:ManageCategories : ProtectedFragmentActivityContribIFace</ID>
     <ID>LargeClass:MyExpensesV2ViewModel.kt:MyExpensesV2ViewModel : MyExpensesViewModel</ID>
     <ID>LargeClass:MyExpensesViewModel.kt:MyExpensesViewModel : PrintViewModel</ID>
+    <ID>LargeClass:OnboardingEncryptionTest.kt:OnboardingEncryptionTest</ID>
     <ID>LargeClass:QifParserTest.kt:QifParserTest</ID>
     <ID>LargeClass:SplitCalculationBugsTest.kt:SplitCalculationBugsTest : BaseTestWithRepository</ID>
     <ID>LargeClass:SyncAdapter.kt:SyncAdapter : AbstractThreadedSyncAdapter</ID>
@@ -272,6 +273,7 @@
     <ID>LongMethod:MyExpensesV2ViewModel.kt:MyExpensesV2ViewModel$private fun saveAssetTransfer</ID>
     <ID>LongMethod:MyExpensesV2ViewModel.kt:MyExpensesV2ViewModel$private fun saveTradeInternal</ID>
     <ID>LongMethod:OnboardingActivity.kt:OnboardingActivity$override fun onCreate</ID>
+    <ID>LongMethod:OnboardingViewModel.kt:OnboardingViewModel$fun saveAccountAndComplete</ID>
     <ID>LongMethod:PartiesList.kt:PartiesList.PayeeAdapter$override fun onItemClick</ID>
     <ID>LongMethod:PartyListViewModel.kt:PartyListViewModel$fun mergeParties</ID>
     <ID>LongMethod:PlanExecutor.kt:PlanExecutor$@RequiresPermission(allOf = [Manifest.permission.READ_CALENDAR, Manifest.permission.WRITE_CALENDAR]) @SuppressLint("InlinedApi") override suspend fun doWork: Result</ID>
@@ -279,6 +281,7 @@
     <ID>LongMethod:PlanNotificationClickHandler.kt:PlanNotificationClickHandler$@Deprecated("Deprecated in Java") override fun onHandleIntent</ID>
     <ID>LongMethod:PlannerFragment.kt:PlannerFragment.PlanInstanceViewHolder$fun bind</ID>
     <ID>LongMethod:PlannerUtils.kt:PlannerUtils$@RequiresPermission(Manifest.permission.READ_CALENDAR, conditional = true) fun onPlannerCalendarIdChanged</ID>
+    <ID>LongMethod:PlannerUtils.kt:PlannerUtils$fun restorePlanner: Int</ID>
     <ID>LongMethod:PreferenceActivity.kt:PreferenceActivity$override fun dispatchCommand</ID>
     <ID>LongMethod:PreferenceActivity.kt:PreferenceActivity$override fun onSharedPreferenceChanged</ID>
     <ID>LongMethod:PreferenceDataFragment.kt:PreferenceDataFragment$override fun onCreatePreferences</ID>
@@ -298,7 +301,6 @@
     <ID>LongMethod:RepositoryTransaction.kt:fun Repository.updateSplitTransaction: Array&lt;ContentProviderResult&gt;</ID>
     <ID>LongMethod:RepositoryTransaction.kt:fun addOps</ID>
     <ID>LongMethod:RestoreViewModel.kt:RestoreViewModel$fun startRestore</ID>
-    <ID>LongMethod:RestoreViewModel.kt:RestoreViewModel$private fun restorePlanner: Int</ID>
     <ID>LongMethod:RestoreViewModel.kt:RestoreViewModel$private fun restoreSyncState: String</ID>
     <ID>LongMethod:RoadmapVoteActivity.kt:RoadmapVoteActivity$override fun dispatchCommand: Boolean</ID>
     <ID>LongMethod:SplitCalculationBugsTest.kt:SplitCalculationBugsTest$@Before fun setup</ID>
@@ -310,6 +312,8 @@
     <ID>LongMethod:SyncBackendList.kt:SyncBackendList$override fun onContextItemSelected: Boolean</ID>
     <ID>LongMethod:SyncHandler.kt:SyncHandler$fun collectOperations: ArrayList&lt;ContentProviderOperation&gt;</ID>
     <ID>LongMethod:SyncHandler.kt:SyncHandler$private fun TransactionChange.toContentValues: ContentValues</ID>
+    <ID>LongMethod:SyncViewModel.kt:SyncViewModel$private suspend fun buildResult: Result&lt;SyncAccountData&gt;</ID>
+    <ID>LongMethod:SyncViewModel.kt:SyncViewModel$protected fun saveSyncAccountsForSetup</ID>
     <ID>LongMethod:TemplateWidgetService.kt:TemplateRemoteViewsFactory$override fun RemoteViews.populate</ID>
     <ID>LongMethod:TemplatesList.kt:TemplatesList$override fun onLoadFinished</ID>
     <ID>LongMethod:TemplatesList.kt:TemplatesList.MyAdapter$@SuppressLint("SetTextI18n") override fun bindView</ID>
@@ -816,7 +820,6 @@
     <ID>MaxLineLength:RepositoryAttributes.kt:private</ID>
     <ID>MaxLineLength:RepositoryPaymentMethod.kt:"(select count(*) from $TABLE_TRANSACTIONS WHERE $KEY_METHODID=$TABLE_METHODS.$KEY_ROWID) AS $KEY_MAPPED_TRANSACTIONS"</ID>
     <ID>MaxLineLength:RepositoryTransaction.kt:*</ID>
-    <ID>MaxLineLength:RestoreActivity.kt:RestoreActivity$message = "The module required for database encryption has not yet been downloaded from Play Store. Please try again!"</ID>
     <ID>MaxLineLength:RestoreFromCloudDialogFragment.kt:RestoreFromCloudDialogFragment$if (binding.passwordLayout.passwordLayout.visibility == View.VISIBLE) binding.passwordLayout.passwordEdit.text.toString() else null</ID>
     <ID>MaxLineLength:RoadmapViewModel.kt:RoadmapViewModel$it?.compareTo(VOTE_REMINDER_DAYS) == 1 &amp;&amp; TimeUnit.MILLISECONDS.toDays(System.currentTimeMillis() - prefHandler.getLong(PrefKey.VOTE_REMINDER_LAST_CHECK, 0)) &gt; VOTE_REMINDER_DAYS</ID>
     <ID>MaxLineLength:SelectSingleMethodDialogFragment.kt:SelectSingleMethodDialogFragment.Companion$fun</ID>
@@ -851,7 +854,6 @@
     <ID>MaxLineLength:SyncDelegate.kt:SyncDelegate$valueDate = if (valueDate != null &amp;&amp; merged.valueDate != null &amp;&amp; merged.valueDate != valueDate) null else valueDate</ID>
     <ID>MaxLineLength:SyncHandler.kt:SyncHandler$"Uuid found in changes already exists locally, likely a transfer implicitly created from its peer"</ID>
     <ID>MaxLineLength:SyncHandler.kt:SyncHandler$// if we find a split part that already exists, we need to assume that it has already been synced</ID>
-    <ID>MaxLineLength:SyncViewModel.kt:SyncViewModel$.</ID>
     <ID>MaxLineLength:TabbedActivity.kt:TabbedActivity$leftMargin = insets.getInsets(WindowInsetsCompat.Type.systemBars() + WindowInsetsCompat.Type.displayCutout()).left</ID>
     <ID>MaxLineLength:TabbedActivity.kt:TabbedActivity$rightMargin = insets.getInsets(WindowInsetsCompat.Type.systemBars() + WindowInsetsCompat.Type.displayCutout()).right</ID>
     <ID>MaxLineLength:TagStylePreference.kt:color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)</ID>
@@ -907,7 +909,6 @@
     <ID>NestedBlockDepth:PlannerUtils.kt:PlannerUtils$@RequiresPermission(Manifest.permission.READ_CALENDAR, conditional = true) fun onPlannerCalendarIdChanged</ID>
     <ID>NestedBlockDepth:QifParser.kt:QifParser$@Throws(IOException::class) fun parse</ID>
     <ID>NestedBlockDepth:RepositoryTemplate.kt:fun Repository.loadTemplate</ID>
-    <ID>NestedBlockDepth:RestoreViewModel.kt:RestoreViewModel$private fun restorePlanner: Int</ID>
     <ID>NestedBlockDepth:SyncAdapter.kt:SyncAdapter$@Throws(RemoteException::class) private fun getLocalChanges: List&lt;TransactionChange&gt;</ID>
     <ID>NestedBlockDepth:TemplatesList.kt:TemplatesList$override fun onLoadFinished</ID>
     <ID>NestedBlockDepth:TransactionDelegate.kt:TransactionDelegate$open fun syncStateAndValidate: TransactionEditData?</ID>
@@ -1038,7 +1039,6 @@
     <ID>NewLineAtEndOfFile:DataBaseAccount.kt:org.totschnig.myexpenses.provider.DataBaseAccount.kt</ID>
     <ID>NewLineAtEndOfFile:DataHolder.kt:org.totschnig.myexpenses.dialog.select.DataHolder.kt</ID>
     <ID>NewLineAtEndOfFile:DataStoreExpansionHandler.kt:org.totschnig.myexpenses.compose.DataStoreExpansionHandler.kt</ID>
-    <ID>NewLineAtEndOfFile:DatabaseCurrencyContext.kt:org.totschnig.myexpenses.model.DatabaseCurrencyContext.kt</ID>
     <ID>NewLineAtEndOfFile:DatabaseVersionPeekHelper.kt:org.totschnig.myexpenses.provider.DatabaseVersionPeekHelper.kt</ID>
     <ID>NewLineAtEndOfFile:DateCriterion.kt:org.totschnig.myexpenses.provider.filter.DateCriterion.kt</ID>
     <ID>NewLineAtEndOfFile:DateFormatPreference.kt:org.totschnig.myexpenses.preference.DateFormatPreference.kt</ID>
@@ -1095,7 +1095,6 @@
     <ID>NewLineAtEndOfFile:HeaderPreference.kt:org.totschnig.myexpenses.preference.HeaderPreference.kt</ID>
     <ID>NewLineAtEndOfFile:HelpDialogHelperTest.kt:org.totschnig.myexpenses.util.HelpDialogHelperTest.kt</ID>
     <ID>NewLineAtEndOfFile:HistoryAccountInfo.kt:org.totschnig.myexpenses.viewmodel.data.HistoryAccountInfo.kt</ID>
-    <ID>NewLineAtEndOfFile:HistoryActivity.kt:org.totschnig.myexpenses.activity.HistoryActivity.kt</ID>
     <ID>NewLineAtEndOfFile:IAccount.kt:org.totschnig.myexpenses.model2.IAccount.kt</ID>
     <ID>NewLineAtEndOfFile:IDiscoveryHelper.kt:org.totschnig.myexpenses.ui.IDiscoveryHelper.kt</ID>
     <ID>NewLineAtEndOfFile:IapActivity.kt:org.totschnig.myexpenses.activity.IapActivity.kt</ID>
@@ -1171,10 +1170,8 @@
     <ID>NewLineAtEndOfFile:PlanExecutor.kt:org.totschnig.myexpenses.service.PlanExecutor.kt</ID>
     <ID>NewLineAtEndOfFile:PlanInfoCursorWrapperTest.kt:org.totschnig.myexpenses.provider.PlanInfoCursorWrapperTest.kt</ID>
     <ID>NewLineAtEndOfFile:PlanMonthFragment.kt:org.totschnig.myexpenses.fragment.PlanMonthFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:PlannerUtils.kt:org.totschnig.myexpenses.provider.PlannerUtils.kt</ID>
     <ID>NewLineAtEndOfFile:PopupMenuPreference.kt:org.totschnig.myexpenses.preference.PopupMenuPreference.kt</ID>
     <ID>NewLineAtEndOfFile:PreDefinedPaymentMethod.kt:org.totschnig.myexpenses.model.PreDefinedPaymentMethod.kt</ID>
-    <ID>NewLineAtEndOfFile:PrefHandlerImpl.kt:org.totschnig.myexpenses.preference.PrefHandlerImpl.kt</ID>
     <ID>NewLineAtEndOfFile:PreferenceDataFragment.kt:org.totschnig.myexpenses.fragment.preferences.PreferenceDataFragment.kt</ID>
     <ID>NewLineAtEndOfFile:PreferenceDataStore.kt:org.totschnig.myexpenses.preference.PreferenceDataStore.kt</ID>
     <ID>NewLineAtEndOfFile:PreferencesAdvancedFragment.kt:org.totschnig.myexpenses.fragment.preferences.PreferencesAdvancedFragment.kt</ID>
@@ -1286,7 +1283,6 @@
     <ID>NewLineAtEndOfFile:SyncModule.kt:org.totschnig.myexpenses.di.SyncModule.kt</ID>
     <ID>NewLineAtEndOfFile:SyncNotificationDismissHandler.kt:org.totschnig.myexpenses.service.SyncNotificationDismissHandler.kt</ID>
     <ID>NewLineAtEndOfFile:SyncService.kt:org.totschnig.myexpenses.sync.SyncService.kt</ID>
-    <ID>NewLineAtEndOfFile:SyncViewModel.kt:org.totschnig.myexpenses.viewmodel.SyncViewModel.kt</ID>
     <ID>NewLineAtEndOfFile:SystemViewIntentProvider.kt:org.totschnig.myexpenses.activity.SystemViewIntentProvider.kt</ID>
     <ID>NewLineAtEndOfFile:Tag.kt:org.totschnig.myexpenses.viewmodel.data.Tag.kt</ID>
     <ID>NewLineAtEndOfFile:TagBaseViewModel.kt:org.totschnig.myexpenses.viewmodel.TagBaseViewModel.kt</ID>
@@ -1299,7 +1295,6 @@
     <ID>NewLineAtEndOfFile:Template.kt:org.totschnig.myexpenses.viewmodel.data.Template.kt</ID>
     <ID>NewLineAtEndOfFile:TemplateSaver.kt:org.totschnig.myexpenses.activity.TemplateSaver.kt</ID>
     <ID>NewLineAtEndOfFile:TemplateShortcutSelect.kt:org.totschnig.myexpenses.activity.TemplateShortcutSelect.kt</ID>
-    <ID>NewLineAtEndOfFile:TestMyApplication.kt:org.totschnig.myexpenses.TestMyApplication.kt</ID>
     <ID>NewLineAtEndOfFile:TextCriterion.kt:org.totschnig.myexpenses.provider.filter.TextCriterion.kt</ID>
     <ID>NewLineAtEndOfFile:TextUtilsTest.kt:org.totschnig.myexpenses.util.TextUtilsTest.kt</ID>
     <ID>NewLineAtEndOfFile:Theme.kt:org.totschnig.myexpenses.compose.Theme.kt</ID>
@@ -1356,6 +1351,7 @@
     <ID>ReturnCount:ContextualActionBarFragment.kt:ContextualActionBarFragment.&lt;no name provided&gt;$override fun onActionItemClicked: Boolean</ID>
     <ID>ReturnCount:CsvImportDataFragment.kt:CsvImportDataFragment$private fun validateMapping: Boolean</ID>
     <ID>ReturnCount:CsvImportParseFragment.kt:CsvImportParseFragment$override fun checkTypeParts: Boolean</ID>
+    <ID>ReturnCount:DatabaseCurrencyContext.kt:DatabaseCurrencyContext$override fun get: CurrencyUnit</ID>
     <ID>ReturnCount:DebtActivity.kt:DebtActivity$override fun dispatchCommand: Boolean</ID>
     <ID>ReturnCount:DistributionActivity.kt:DistributionActivity.&lt;no name provided&gt;$override fun onFling: Boolean</ID>
     <ID>ReturnCount:DistributionBaseActivity.kt:DistributionBaseActivity$override fun dispatchCommand: Boolean</ID>
@@ -1373,7 +1369,7 @@
     <ID>ReturnCount:PermissionHelper.kt:PermissionHelper$@JvmStatic fun canReadUri: Boolean</ID>
     <ID>ReturnCount:PlanExecutor.kt:PlanExecutor$@RequiresPermission(allOf = [Manifest.permission.READ_CALENDAR, Manifest.permission.WRITE_CALENDAR]) @SuppressLint("InlinedApi") override suspend fun doWork: Result</ID>
     <ID>ReturnCount:PlanNotificationClickHandler.kt:PlanNotificationClickHandler$@Deprecated("Deprecated in Java") override fun onHandleIntent</ID>
-    <ID>ReturnCount:PlannerUtils.kt:PlannerUtils$@RequiresPermission(allOf = [Manifest.permission.READ_CALENDAR, Manifest.permission.WRITE_CALENDAR]) fun createPlanner: String</ID>
+    <ID>ReturnCount:PlannerUtils.kt:PlannerUtils$private fun restorePlanFromCache: Int</ID>
     <ID>ReturnCount:QifUtils.kt:QifUtils$@JvmStatic fun parseDate: Date</ID>
     <ID>ReturnCount:RepositoryTransaction.kt:RepositoryTransaction$fun isDualSplitCandidate: Long?</ID>
     <ID>ReturnCount:RoadmapVoteActivity.kt:RoadmapVoteActivity$override fun onContextItemSelected: Boolean</ID>
@@ -1495,21 +1491,16 @@
     <ID>TooGenericExceptionThrown:RoadmapRepository.kt:RoadmapRepository$throw Exception( when (code) { 452 -&gt; context.getString(R.string.roadmap_vote_outdated) 453 -&gt; context.getString(R.string.roadmap_vote_validation_failure) else -&gt; "Received unexpected response: $code" } )</ID>
     <ID>TooGenericExceptionThrown:WebUiViewModel.kt:WebUiViewModel$throw Exception("Unable to bind to service $it")</ID>
     <ID>TooManyFunctions:AbstractSyncBackendProvider.kt:AbstractSyncBackendProvider&lt;Res&gt; : SyncBackendProviderResourceStorage</ID>
-    <ID>TooManyFunctions:AccountEdit.kt:AccountEdit : AmountActivityHostOnItemSelectedListenerContribIFaceOnDialogResultListener</ID>
     <ID>TooManyFunctions:AccountList.kt:org.totschnig.myexpenses.compose.accounts.AccountList.kt</ID>
     <ID>TooManyFunctions:AmountInput.kt:AmountInput : ConstraintLayout</ID>
     <ID>TooManyFunctions:AppComponent.kt:AppComponent</ID>
     <ID>TooManyFunctions:AppComponent.kt:AppComponent$Builder</ID>
     <ID>TooManyFunctions:AppDirHelper.kt:AppDirHelper</ID>
-    <ID>TooManyFunctions:BackupRestoreActivity.kt:BackupRestoreActivity : RestoreActivityConfirmationDialogListenerConfirmBackupDialogListenerOnDialogResultListener</ID>
     <ID>TooManyFunctions:BaseActivity.kt:BaseActivity : AppCompatActivityMessageDialogListenerConfirmationDialogListenerPermissionCallbacksHostContribIFaceOnDialogResultListenerOnSharedPreferenceChangeListenerOcrHost</ID>
-    <ID>TooManyFunctions:BaseDialogFragment.kt:BaseDialogFragment : DialogFragment</ID>
     <ID>TooManyFunctions:BaseMyExpenses.kt:BaseMyExpenses&lt;T : MyExpensesViewModel&gt; : LaunchActivityHost</ID>
-    <ID>TooManyFunctions:BasePreferenceFragment.kt:BasePreferenceFragment : PreferenceFragmentCompatOnSharedPreferenceChangeListener</ID>
     <ID>TooManyFunctions:BaseTransactionDatabase.kt:BaseTransactionDatabase : Callback</ID>
     <ID>TooManyFunctions:BaseTransactionDatabase.kt:org.totschnig.myexpenses.provider.BaseTransactionDatabase.kt</ID>
     <ID>TooManyFunctions:BaseTransactionProvider.kt:BaseTransactionProvider : ContentProvider</ID>
-    <ID>TooManyFunctions:BudgetActivity.kt:BudgetActivity : DistributionBaseActivityOnDialogResultListener</ID>
     <ID>TooManyFunctions:BudgetEdit.kt:BudgetEdit : EditActivityOnItemSelectedListenerOnDateChangedListener</ID>
     <ID>TooManyFunctions:BudgetViewModel2.kt:BudgetViewModel2 : DistributionViewModelBase</ID>
     <ID>TooManyFunctions:BudgetWidgetConfigure.kt:BudgetWidgetConfigure$Companion</ID>
@@ -1517,27 +1508,18 @@
     <ID>TooManyFunctions:Category.kt:Category : ParcelableSerializable</ID>
     <ID>TooManyFunctions:ContentResolvingAndroidViewModel.kt:ContentResolvingAndroidViewModel : BaseViewModel</ID>
     <ID>TooManyFunctions:ContextualActionBarFragment.kt:ContextualActionBarFragment : FragmentOnGroupClickListenerOnChildClickListener</ID>
-    <ID>TooManyFunctions:ContribDialogFragment.kt:ContribDialogFragment : BaseDialogFragmentOnClickListenerOnDialogResultListener</ID>
-    <ID>TooManyFunctions:ContribInfoDialogActivity.kt:ContribInfoDialogActivity : IapActivity</ID>
-    <ID>TooManyFunctions:CsvImportActivity.kt:CsvImportActivity : TabbedActivityConfirmationDialogListener</ID>
-    <ID>TooManyFunctions:CsvImportParseFragment.kt:CsvImportParseFragment : FragmentOnClickListenerOnItemSelectedListenerFileNameHostFragment</ID>
     <ID>TooManyFunctions:CursorExt.kt:org.totschnig.myexpenses.provider.CursorExt.kt</ID>
     <ID>TooManyFunctions:DatabaseConstants.kt:DatabaseConstants</ID>
     <ID>TooManyFunctions:DateUtils.kt:org.totschnig.myexpenses.util.DateUtils.kt</ID>
     <ID>TooManyFunctions:DbConstants.kt:org.totschnig.myexpenses.provider.DbConstants.kt</ID>
     <ID>TooManyFunctions:DebtViewModel.kt:DebtViewModel : PrintViewModel</ID>
     <ID>TooManyFunctions:DistributionActivity.kt:DistributionActivity : DistributionBaseActivityOnDialogResultListener</ID>
-    <ID>TooManyFunctions:EditActivity.kt:EditActivity : ProtectedFragmentActivityTextWatcherHostHost</ID>
-    <ID>TooManyFunctions:ExchangeRateEdit.kt:ExchangeRateEdit : ConstraintLayout</ID>
     <ID>TooManyFunctions:ExpenseEdit.kt:ExpenseEdit : AmountActivityContribIFaceConfirmationDialogListenerHostOnCriterionDialogDismissedListener</ID>
     <ID>TooManyFunctions:FeatureManager.kt:FeatureManager</ID>
     <ID>TooManyFunctions:FilterHandler.kt:FilterHandlerScope</ID>
     <ID>TooManyFunctions:GenericAccountService.kt:GenericAccountService$Companion</ID>
-    <ID>TooManyFunctions:GroupedSpinnerAdapter.kt:GroupedSpinnerAdapter&lt;H, T : IdHolder&gt; : BaseAdapter</ID>
     <ID>TooManyFunctions:HelpDialogHelper.kt:HelpDialogHelper : ImageGetter</ID>
-    <ID>TooManyFunctions:HistoryChart.kt:HistoryChart : FragmentLoaderCallbacks</ID>
     <ID>TooManyFunctions:ImportAccount.kt:ImportTransaction$Builder</ID>
-    <ID>TooManyFunctions:ImportSourceDialogFragment.kt:ImportSourceDialogFragment : BaseDialogFragmentOnClickListenerFileNameHostFragment</ID>
     <ID>TooManyFunctions:LicenceHandler.kt:LicenceHandler</ID>
     <ID>TooManyFunctions:MainDelegate.kt:MainDelegate : TransactionDelegate</ID>
     <ID>TooManyFunctions:ManageCategories.kt:ManageCategories : ProtectedFragmentActivityContribIFace</ID>
@@ -1545,15 +1527,10 @@
     <ID>TooManyFunctions:MoreDbUtils.kt:org.totschnig.myexpenses.provider.MoreDbUtils.kt</ID>
     <ID>TooManyFunctions:MoreUiUtils.kt:org.totschnig.myexpenses.util.ui.MoreUiUtils.kt</ID>
     <ID>TooManyFunctions:MyApplication.kt:MyApplication : ApplicationOnSharedPreferenceChangeListenerDefaultLifecycleObserver</ID>
-    <ID>TooManyFunctions:MyExpensesV2.kt:MyExpensesV2 : BaseMyExpensesOnConfirmListener</ID>
     <ID>TooManyFunctions:MyExpensesV2ViewModel.kt:MyExpensesV2ViewModel : MyExpensesViewModel</ID>
     <ID>TooManyFunctions:MyExpensesViewModel.kt:MyExpensesViewModel : PrintViewModel</ID>
     <ID>TooManyFunctions:OnboardingViewModel.kt:OnboardingViewModel : ContentResolvingAndroidViewModel</ID>
-    <ID>TooManyFunctions:PartiesList.kt:PartiesList : FragmentOnDialogResultListener</ID>
-    <ID>TooManyFunctions:PartiesList.kt:PartiesList$PayeeAdapter : ListAdapterItemCallback</ID>
     <ID>TooManyFunctions:PrefHandler.kt:PrefHandler</ID>
-    <ID>TooManyFunctions:PrefHandlerImpl.kt:PrefHandlerImpl : PrefHandler</ID>
-    <ID>TooManyFunctions:PreferenceActivity.kt:PreferenceActivity : SyncBackendSetupActivityContribIFaceOnConfirmListener</ID>
     <ID>TooManyFunctions:PrintLayoutConfigurationViewModel.kt:PrintLayoutConfigurationViewModel : AndroidViewModel</ID>
     <ID>TooManyFunctions:QifUtils.kt:QifUtils</ID>
     <ID>TooManyFunctions:RemapHandler.kt:RemapHandler : FragmentResultListener</ID>
@@ -1567,23 +1544,16 @@
     <ID>TooManyFunctions:RepositoryTransaction.kt:org.totschnig.myexpenses.db2.RepositoryTransaction.kt</ID>
     <ID>TooManyFunctions:ResourceStorage.kt:ResourceStorage&lt;Res&gt;</ID>
     <ID>TooManyFunctions:RoadmapRepository.kt:RoadmapRepository</ID>
-    <ID>TooManyFunctions:RoadmapVoteActivity.kt:RoadmapVoteActivity : ProtectedFragmentActivityOnDialogResultListener</ID>
     <ID>TooManyFunctions:SettingsViewModel.kt:SettingsViewModel : ContentResolvingAndroidViewModel</ID>
-    <ID>TooManyFunctions:SplitDelegate.kt:SplitDelegate : MainDelegate</ID>
-    <ID>TooManyFunctions:StaleImagesList.kt:StaleImagesList : ContextualActionBarFragmentLoaderCallbacks</ID>
-    <ID>TooManyFunctions:StorageAccessFrameworkBackendProvider.kt:StorageAccessFrameworkBackendProvider : AbstractSyncBackendProvider</ID>
     <ID>TooManyFunctions:SyncAdapter.kt:SyncAdapter : AbstractThreadedSyncAdapter</ID>
     <ID>TooManyFunctions:SyncBackendAdapter.kt:SyncBackendAdapter : BaseExpandableListAdapter</ID>
-    <ID>TooManyFunctions:SyncBackendList.kt:SyncBackendList : FragmentOnGroupExpandListenerOnChildClickListener</ID>
     <ID>TooManyFunctions:SyncBackendProvider.kt:SyncBackendProvider</ID>
     <ID>TooManyFunctions:SyncBackendSetupActivity.kt:SyncBackendSetupActivity : RestoreActivityOnDialogResultListener</ID>
     <ID>TooManyFunctions:SyncDelegate.kt:SyncDelegate</ID>
     <ID>TooManyFunctions:SyncViewModel.kt:SyncViewModel : ContentResolvingAndroidViewModel</ID>
-    <ID>TooManyFunctions:TagList.kt:TagList : FragmentOnDialogResultListener</ID>
     <ID>TooManyFunctions:TemplatesList.kt:TemplatesList : SortableListFragmentLoaderCallbacksOnDialogResultListener</ID>
     <ID>TooManyFunctions:TransactionDelegate.kt:TransactionDelegate : OnItemSelectedListener</ID>
     <ID>TooManyFunctions:TransactionEditViewModel.kt:TransactionEditViewModel : TagHandlingViewModel</ID>
-    <ID>TooManyFunctions:TransferDelegate.kt:TransferDelegate : TransactionDelegate</ID>
     <ID>TopLevelPropertyNaming:Budget.kt:const val labelFraction = 0.35f</ID>
     <ID>TopLevelPropertyNaming:Budget.kt:const val numberFraction = 0.2f</ID>
     <ID>TopLevelPropertyNaming:QifReduceTransfersTest.kt:const val account1 = "Konto 1"</ID>
@@ -1602,7 +1572,6 @@
     <ID>WildcardImport:MainPreferenceFragment.kt:import androidx.preference.*</ID>
     <ID>WildcardImport:PackageTest.kt:import org.junit.Assert.*</ID>
     <ID>WildcardImport:StorageAccessFrameworkBackendProvider.kt:import java.io.*</ID>
-    <ID>WildcardImport:TestMyApplication.kt:import org.totschnig.myexpenses.di.*</ID>
     <ID>WildcardImport:TwoPanePreference.kt:import androidx.preference.*</ID>
   </CurrentIssues>
 </SmellBaseline>

@@ -140,7 +140,9 @@ abstract class BaseTransactionProvider : ContentProvider() {
         get() = _helper
             ?: synchronized(this) {
                 if (_helper == null) {
-                    _helper = openHelperProvider.get()
+                    val newHelper = openHelperProvider.get()
+                    currencyContext.onDatabaseOpened()
+                    _helper = newHelper
                 }
                 return _helper!!
             }
@@ -1116,16 +1118,24 @@ abstract class BaseTransactionProvider : ContentProvider() {
         val dataDir = File(getInternalAppDir(), "databases")
         dataDir.mkdir()
         val currentDb = File(dataDir, provideDatabaseName(encrypt))
+        val tempDb = File(dataDir, "${currentDb.name}.restore.tmp")
         _helper?.close()
         _helper = null
+        currencyContext.onDatabaseClosed()
         val result: Boolean = try {
-            if (encrypt) {
-                DataModule.cryptProvider.encrypt(context!!, backupFile, currentDb)
+            val staged = if (encrypt) {
+                DataModule.cryptProvider.encrypt(context!!, backupFile, tempDb)
                 true
             } else {
-                FileCopyUtils.copy(backupFile, currentDb)
+                FileCopyUtils.copy(backupFile, tempDb)
             }
+            staged && tempDb.renameTo(currentDb)
         } finally {
+            if (tempDb.exists()) {
+                tempDb.delete()
+            }
+        }
+        if (result) {
             prefHandler.putBoolean(PrefKey.ENCRYPT_DATABASE, encrypt)
         }
         return result
