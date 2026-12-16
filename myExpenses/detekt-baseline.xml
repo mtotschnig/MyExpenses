@@ -103,6 +103,7 @@
     <ID>CyclomaticComplexMethod:SyncDelegate.kt:SyncDelegate$private fun mergeUpdate: TransactionChange</ID>
     <ID>CyclomaticComplexMethod:SyncHandler.kt:SyncHandler$fun collectOperations: ArrayList&lt;ContentProviderOperation&gt;</ID>
     <ID>CyclomaticComplexMethod:SyncHandler.kt:SyncHandler$private fun TransactionChange.toContentValues: ContentValues</ID>
+    <ID>CyclomaticComplexMethod:SyncViewModel.kt:SyncViewModel$protected fun saveSyncAccountsForSetup</ID>
     <ID>CyclomaticComplexMethod:TemplatesList.kt:TemplatesList$override fun onLoadFinished</ID>
     <ID>CyclomaticComplexMethod:TemplatesList.kt:TemplatesList.MyAdapter$@SuppressLint("SetTextI18n") override fun bindView</ID>
     <ID>CyclomaticComplexMethod:TradeList.kt:@Composable fun TradeRow</ID>
@@ -191,6 +192,7 @@
     <ID>LargeClass:ManageCategories.kt:ManageCategories : ProtectedFragmentActivityContribIFace</ID>
     <ID>LargeClass:MyExpensesV2ViewModel.kt:MyExpensesV2ViewModel : MyExpensesViewModel</ID>
     <ID>LargeClass:MyExpensesViewModel.kt:MyExpensesViewModel : PrintViewModel</ID>
+    <ID>LargeClass:OnboardingEncryptionTest.kt:OnboardingEncryptionTest</ID>
     <ID>LargeClass:QifParserTest.kt:QifParserTest</ID>
     <ID>LargeClass:SplitCalculationBugsTest.kt:SplitCalculationBugsTest : BaseTestWithRepository</ID>
     <ID>LargeClass:SyncAdapter.kt:SyncAdapter : AbstractThreadedSyncAdapter</ID>
