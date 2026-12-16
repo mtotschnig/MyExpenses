@@ -273,6 +273,7 @@
     <ID>LongMethod:MyExpensesV2ViewModel.kt:MyExpensesV2ViewModel$private fun saveAssetTransfer</ID>
     <ID>LongMethod:MyExpensesV2ViewModel.kt:MyExpensesV2ViewModel$private fun saveTradeInternal</ID>
     <ID>LongMethod:OnboardingActivity.kt:OnboardingActivity$override fun onCreate</ID>
+    <ID>LongMethod:OnboardingViewModel.kt:OnboardingViewModel$fun saveAccountAndComplete</ID>
     <ID>LongMethod:PartiesList.kt:PartiesList.PayeeAdapter$override fun onItemClick</ID>
     <ID>LongMethod:PartyListViewModel.kt:PartyListViewModel$fun mergeParties</ID>
     <ID>LongMethod:PlanExecutor.kt:PlanExecutor$@RequiresPermission(allOf = [Manifest.permission.READ_CALENDAR, Manifest.permission.WRITE_CALENDAR]) @SuppressLint("InlinedApi") override suspend fun doWork: Result</ID>
@@ -1171,7 +1172,6 @@
     <ID>NewLineAtEndOfFile:PlanMonthFragment.kt:org.totschnig.myexpenses.fragment.PlanMonthFragment.kt</ID>
     <ID>NewLineAtEndOfFile:PopupMenuPreference.kt:org.totschnig.myexpenses.preference.PopupMenuPreference.kt</ID>
     <ID>NewLineAtEndOfFile:PreDefinedPaymentMethod.kt:org.totschnig.myexpenses.model.PreDefinedPaymentMethod.kt</ID>
-    <ID>NewLineAtEndOfFile:PrefHandlerImpl.kt:org.totschnig.myexpenses.preference.PrefHandlerImpl.kt</ID>
     <ID>NewLineAtEndOfFile:PreferenceDataFragment.kt:org.totschnig.myexpenses.fragment.preferences.PreferenceDataFragment.kt</ID>
     <ID>NewLineAtEndOfFile:PreferenceDataStore.kt:org.totschnig.myexpenses.preference.PreferenceDataStore.kt</ID>
     <ID>NewLineAtEndOfFile:PreferencesAdvancedFragment.kt:org.totschnig.myexpenses.fragment.preferences.PreferencesAdvancedFragment.kt</ID>
@@ -1469,7 +1469,6 @@
     <ID>TooGenericExceptionCaught:StaleImagesViewModel.kt:StaleImagesViewModel$e: Exception</ID>
     <ID>TooGenericExceptionCaught:StorageAccessFrameworkBackendProvider.kt:StorageAccessFrameworkBackendProvider$e: Exception</ID>
     <ID>TooGenericExceptionCaught:SyncAdapter.kt:SyncAdapter$e: Exception</ID>
-    <ID>TooGenericExceptionCaught:SyncViewModel.kt:SyncViewModel$e: Exception</ID>
     <ID>TooGenericExceptionCaught:TradePagingSource.kt:TradePagingSource$e: Exception</ID>
     <ID>TooGenericExceptionCaught:TransactionDelegate.kt:TransactionDelegate$e: Exception</ID>
     <ID>TooGenericExceptionCaught:TransactionPagingSource.kt:TransactionPagingSource$e: Throwable</ID>
