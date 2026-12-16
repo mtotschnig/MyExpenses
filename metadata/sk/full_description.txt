@@ -1,0 +1,25 @@
+<b>Moje výdavky</b> je váš dokonalý správca osobných financií zameraný na súkromie — dáva vám plnú kontrolu nad každodenným sledovaním výdavkov, rozpočtami a investičnými portfóliami s transparentnosťou open source softvéru.
+
+<b>Kľúčové funkcie:</b>
+
+• <b>Každodenné sledovanie výdavkov a rozpočtov</b>: Jednoducho sledujte svoje príjmy a výdavky v telefóne alebo tablete. Vytvárajte rozpočty, delené transakcie a nastavujte plány opakujúcich sa transakcií.
+• <b>Správa investícií a portfólia</b>: Sledujte portfóliá akcií, kryptomien alebo vlastných aktív, monitorujte históriu cien a spravujte viacmenové investície v reálnom čase.
+• <b>Banková integrácia a odsúhlasenie</b>: Pripojte sa priamo k podporovaným bankám cez FinTS alebo ručne odsúhlasujte transakcie podľa bankových výpisov pre dokonale presné sledovanie zostatku.
+• <b>Inteligentné skenovanie dokladov (OCR)</b>: Automaticky získavajte údaje o transakciách z fotografií pokladničných dokladov pomocou pokročilého optického rozpoznávania textu.
+• <b>Webové rozhranie pre počítač</b>: Pristupujte k svojim transakciám a spravujte ich z ľubovoľného webového prehliadača v miestnej sieti.
+• <b>Výkonná analytika</b>: Vizualizujte trendy výdavkov, koláčové grafy rozdelenia a historické prehľady pomocou prispôsobiteľných dynamických grafov.
+• <b>Flexibilná synchronizácia a kontrola údajov</b>: Jednoducho exportujte a importujte údaje vo formátoch QIF a CSV. Plynule synchronizujte medzi zariadeniami cez WebDAV, Nextcloud, Google Drive, Dropbox alebo OneDrive s podporou klientskych certifikátov.
+• <b>Súkromie a bezpečnosť na prvom mieste</b>: Transparentnosť open source, ochrana heslom alebo biometrickým zámkom a šifrovaná databáza.
+
+<b>Odomknite prémiové funkcie:</b>
+
+• <i>Kľúč Contrib</i>: Okrem iného odomyká neobmedzený počet účtov, neobmedzený počet opakujúcich sa plánov, export zoznamov do PDF, grafy rozdelenia podľa kategórií a ďalšie funkcie.
+• <i>Rozšírený kľúč</i>: Zahŕňa všetky funkcie Kľúča Contrib, navyše automatickú cloudovú synchronizáciu a pokročilé pravidlá pre import CSV.
+• <i>Profesionálny kľúč</i>: Zahŕňa všetky funkcie Rozšíreného kľúča, navyše sledovanie investícií a portfólia, grafy histórie, sledovanie rozpočtov, OCR skenovanie dokladov, miestne webové rozhranie pre počítač, priamu bankovú synchronizáciu (Nemecko) a ďalšie funkcie.
+
+<b>Transparentnosť povolení:</b>
+
+• <i>Kalendár</i>: Opakujúce sa plány sa ukladajú do vyhradeného miestneho kalendára alebo do ľubovoľného kalendára, ktorý vyberiete.
+• <i>Internet</i>: Anonymné štatistiky používania (voliteľné), cloudová synchronizácia a správy o zlyhaní aplikácie (voliteľné).
+
+Prevezmite kontrolu nad svojimi peniazmi a čistým majetkom ešte dnes s aplikáciou <i>Moje výdavky</i>!

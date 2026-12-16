@@ -204,6 +204,11 @@
         • තෙවන පාර්ශවීය ලෝන්චර් සමඟ Android 17 (QPR2) හි ගිණුම් සහ අච්චු විජට් ප්‍රතිචාර නොදැක්වීමේ ගැටලුව විසඳන ලදී.
         • මූලික සැකසුම අතරතුර දත්ත සමුදා සංකේතාංකනය සක්‍රීය කිරීමට අසමත් වීමේ ගැටලුව විසඳන ලදී.
     </si-LK>
+    <sk>
+        • Srbčina je teraz podporovaná v cyrilike aj latinke.
+        • Opravený problém s nereagujúcimi widgetmi účtov a šablón v systéme Android 17 (QPR2) so spúšťačmi tretích strán.
+        • Opravená chyba, pre ktorú zlyhalo zapnutie šifrovania databázy pri úvodnom nastavení.
+    </sk>
     <sr>
         • Српски језик је сада подржан и на ћириличном и на латиничном писму.
         • Исправљен је проблем са виџетима за рачуне и шаблоне који нису реаговали на Android-у 17 (QPR2) са покретачима трећих страна.

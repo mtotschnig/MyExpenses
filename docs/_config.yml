@@ -136,6 +136,163 @@ amazon:
   en: "www.amazon.com"
   pt: "www.amazon.com.br"
 versions:
+  -   - 4.1.8
+      - '2026-12-16'
+      - ar: 'الترجمة : الصربية'
+        bg: 'Превод : сръбски'
+        ca: 'Traducció : serbi'
+        cs: 'Překlad : srbština'
+        da: 'Oversættelse : serbisk'
+        de: 'Übersetzung : Serbisch'
+        el: 'Μετάφραση : Σερβικά'
+        es: 'Traducción : serbio'
+        eu: 'Itzulpena : serbiera'
+        fr: 'Traduction : serbe'
+        hr: 'Prijevod : srpski'
+        hu: 'Fordítás : szerb'
+        it: 'Traduzione : serbo'
+        iw: 'תרגום : סרבית'
+        ja: '翻訳 : セルビア語'
+        km: 'ការបកប្រែ : ស៊ែប'
+        kn: 'ಅನುವಾದ : ಸೆರ್ಬಿಯನ್'
+        ko: '번역 : 세르비아어'
+        ms: 'Terjemahan : Serbia'
+        nl: 'Vertaling : Servisch'
+        pl: 'Tłumaczenie : serbski'
+        pt: 'Tradução : sérvio'
+        ro: 'Traducere : sârbă'
+        ru: 'Перевод : сербский'
+        si: 'පරිවර්තනය : සර්බියානු'
+        ta: 'மொழிபெயர்ப்பு : செர்பியன்'
+        te: 'అనువాదం : సెర్బియన్'
+        tr: 'Çeviri : Sırpça'
+        uk: 'Переклад : сербська'
+        vi: 'Dịch thuật : Tiếng Serbia'
+        zh-CN: '翻译 : 塞尔维亚语'
+        zh-TW: '翻譯 : 塞爾維亞文'
+        en: 'Translation : Serbian'
+      - github2: '204'
+        mastodon: '117795309270694728'
+  -   - 4.1.7
+      - '2026-12-16'
+      - ar: 'أمان تشفير محسّن للنسخ الاحتياطية المحمية بكلمة مرور والمزامنة السحابية.
+          يستخدم تصدير PDF الآن محرك PDF الأصلي لنظام Android لدعم كامل للخطوط وأنظمة
+          الكتابة المعقدة والرموز التعبيرية. الترجمة : السلوفاكية'
+        bg: 'Подобрена сигурност на криптирането за защитени с парола резервни копия
+          и облачна синхронизация. PDF експортът вече използва вградения PDF механизъм
+          на Android за пълна поддръжка на шрифтове, сложни писмености и емоджита.
+          Превод : словашки'
+        ca: 'Seguretat de xifratge millorada per a les còpies de seguretat protegides
+          amb contrasenya i la sincronització al núvol. L''exportació a PDF ara utilitza
+          el motor PDF natiu d''Android per a una compatibilitat completa amb tipus
+          de lletra, escriptures complexes i emojis. Traducció : eslovac'
+        cs: 'Vylepšené zabezpečení šifrování pro zálohy chráněné heslem a cloudovou
+          synchronizaci. Export do PDF nyní využívá nativní PDF engine systému Android
+          pro plnou podporu fontů, složitých písem a emodži. Překlad : slovenština'
+        da: 'Forbedret krypteringssikkerhed for adgangskodebeskyttede sikkerhedskopier
+          og skysynkronisering. PDF-eksport bruger nu Androids indbyggede PDF-motor
+          til fuld understøttelse af skrifttyper, komplekse skriftsystemer og emojis.
+          Oversættelse : slovakisk'
+        de: 'Verbesserte Verschlüsselungssicherheit für passwortgeschützte Backups
+          und Cloud-Synchronisierung. Der PDF-Export nutzt jetzt die native PDF-Engine
+          von Android für volle Unterstützung von Schriftarten, komplexen Schriftsystemen
+          und Emojis. Übersetzung : Slowakisch'
+        el: 'Ενισχυμένη ασφάλεια κρυπτογράφησης για αντίγραφα ασφαλείας με κωδικό
+          πρόσβασης και συγχρονισμό στο cloud. Η εξαγωγή PDF χρησιμοποιεί πλέον την
+          εγγενή μηχανή PDF του Android για πλήρη υποστήριξη γραμματοσειρών, σύνθετων
+          συστημάτων γραφής και emoji. Μετάφραση : Σλοβακικά'
+        es: 'Seguridad de cifrado mejorada para copias de seguridad protegidas con
+          contraseña y sincronización en la nube. La exportación a PDF ahora utiliza
+          el motor PDF nativo de Android para ofrecer compatibilidad completa con
+          fuentes, escrituras complejas y emojis. Traducción : eslovaco'
+        eu: 'Enkriptazio-segurtasun hobetua pasahitzaz babestutako babeskopietarako
+          eta hodeiko sinkronizaziorako. PDF esportazioak Android-en jatorrizko PDF
+          motorra erabiltzen du orain, letra-tipo, idazkera konplexu eta emojientzako
+          euskarri osoa emateko. Itzulpena : eslovakiera'
+        fr: 'Sécurité de chiffrement renforcée pour les sauvegardes protégées par
+          mot de passe et la synchronisation dans le cloud. L''exportation PDF utilise
+          désormais le moteur PDF natif d''Android pour une prise en charge complète
+          des polices, des écritures complexes et des émojis. Traduction : slovaque'
+        hr: 'Poboljšana sigurnost šifriranja za sigurnosne kopije zaštićene lozinkom
+          i sinkronizaciju u oblaku. PDF izvoz sada koristi ugrađeni PDF sustav sustava
+          Android za potpunu podršku za fontove, složena pisma i emojije. Prijevod
+          : slovački'
+        hu: 'Továbbfejlesztett titkosítási biztonság a jelszóval védett biztonsági
+          mentésekhez és a felhőszinkronizáláshoz. A PDF-exportálás mostantól az Android
+          natív PDF-motorját használja a betűtípusok, összetett írásrendszerek és
+          emojik teljes támogatásához. Fordítás : szlovák'
+        it: 'Sicurezza della crittografia migliorata per i backup protetti da password
+          e la sincronizzazione cloud. L''esportazione PDF ora utilizza il motore
+          PDF nativo di Android per il supporto completo di font, scritture complesse
+          ed emoji. Traduzione : slovacco'
+        iw: 'אבטחת הצפנה משופרת עבור גיבויים מוגני סיסמה וסנכרון ענן. ייצוא PDF משתמש
+          כעת במנוע ה-PDF המובנה של Android לתמיכה מלאה בגופנים, במערכות כתב מורכבות
+          ובאימוג''ים. תרגום : סלובקית'
+        ja: 'パスワード保護されたバックアップとクラウド同期の暗号化セキュリティを強化しました。 PDF出力でAndroidのネイティブPDFエンジンを使用するようになり、フォント、複雑な文字体系、絵文字に完全対応しました。
+          翻訳 : スロバキア語'
+        km: 'បានពង្រឹងសុវត្ថិភាពការអ៊ិនគ្រីបសម្រាប់ការបម្រុងទុកដែលការពារដោយពាក្យសម្ងាត់
+          និងការធ្វើសមកាលកម្មពពក។ ការនាំចេញ PDF ឥឡូវនេះប្រើម៉ាស៊ីន PDF ដើមរបស់ Android
+          សម្រាប់ការគាំទ្រពេញលេញនូវពុម្ពអក្សរ អក្សរស្មុគស្មាញ និងអ៊ីម៉ូជី។ ការបកប្រែ
+          : ស្លូវ៉ាគី'
+        kn: 'ಪಾಸ್‌ವರ್ಡ್-ಸುರಕ್ಷಿತ ಬ್ಯಾಕಪ್‌ಗಳು ಮತ್ತು ಕ್ಲೌಡ್ ಸಿಂಕ್‌ಗಾಗಿ ಸುಧಾರಿತ ಎನ್‌ಕ್ರಿಪ್ಶನ್
+          ಭದ್ರತೆ. ಸಂಪೂರ್ಣ ಫಾಂಟ್, ಸಂಕೀರ್ಣ ಲಿಪಿ ಮತ್ತು ಎಮೋಜಿ ಬೆಂಬಲಕ್ಕಾಗಿ PDF ರಫ್ತು ಈಗ
+          Android ನ ಸ್ಥಳೀಯ PDF ಎಂಜಿನ್ ಅನ್ನು ಬಳಸುತ್ತದೆ. ಅನುವಾದ : ಸ್ಲೋವಾಕ್'
+        ko: '비밀번호로 보호되는 백업 및 클라우드 동기화의 암호화 보안이 강화되었습니다. PDF 내보내기가 이제 Android 기본 PDF
+          엔진을 사용하여 글꼴, 복합 문자 및 이모지를 완벽하게 지원합니다. 번역 : 슬로바키아어'
+        ms: 'Keselamatan penyulitan yang dipertingkatkan untuk sandaran yang dilindungi
+          kata laluan dan penyegerakan awan. Eksport PDF kini menggunakan enjin PDF
+          natif Android untuk sokongan penuh fon, aksara kompleks dan emoji. Terjemahan
+          : Slovak'
+        nl: 'Verbeterde versleutelingsbeveiliging voor met een wachtwoord beveiligde
+          back-ups en cloudsynchronisatie. PDF-export gebruikt nu de ingebouwde PDF-engine
+          van Android voor volledige ondersteuning van lettertypen, complexe schriften
+          en emoji''s. Vertaling : Slowaaks'
+        pl: 'Ulepszone bezpieczeństwo szyfrowania dla kopii zapasowych chronionych
+          hasłem oraz synchronizacji w chmurze. Eksport do PDF korzysta teraz z natywnego
+          silnika PDF systemu Android, zapewniając pełną obsługę czcionek, złożonych
+          pism i emoji. Tłumaczenie : słowacki'
+        pt: 'Segurança de criptografia aprimorada para backups protegidos por senha
+          e sincronização na nuvem. A exportação em PDF agora usa o mecanismo PDF
+          nativo do Android para suporte completo a fontes, escritas complexas e emojis.
+          Tradução : eslovaco'
+        ro: 'Securitate îmbunătățită a criptării pentru copiile de rezervă protejate
+          cu parolă și sincronizarea în cloud. Exportul PDF utilizează acum motorul
+          PDF nativ al Android pentru suport complet pentru fonturi, scrieri complexe
+          și emojiuri. Traducere : slovacă'
+        ru: 'Повышена надёжность шифрования для резервных копий, защищённых паролем,
+          и облачной синхронизации. Экспорт в PDF теперь использует встроенный PDF-движок
+          Android для полной поддержки шрифтов, сложных систем письма и эмодзи. Перевод
+          : словацкий'
+        si: 'මුරපද-ආරක්ෂිත උපස්ථ සහ වලාකුළු සමමුහුර්තකරණය සඳහා සංකේතාංකන ආරක්ෂාව වැඩිදියුණු
+          කරන ලදී. සම්පූර්ණ අකුරු, සංකීර්ණ අක්ෂර සහ ඉමොජි සහාය සඳහා PDF නිර්යාතය දැන්
+          Android හි ස්වදේශීය PDF එන්ජිම භාවිතා කරයි. පරිවර්තනය : ස්ලෝවැක්'
+        ta: 'கடவுச்சொல்-பாதுகாக்கப்பட்ட காப்புப்பிரதிகள் மற்றும் கிளவுட் ஒத்திசைவிற்கான
+          மேம்படுத்தப்பட்ட குறியாக்கப் பாதுகாப்பு. முழு எழுத்துரு, சிக்கலான எழுத்துமுறைகள்
+          மற்றும் எமோஜி ஆதரவிற்காக PDF ஏற்றுமதி இப்போது Android-இன் உள்ளமைந்த PDF
+          இயந்திரத்தைப் பயன்படுத்துகிறது. மொழிபெயர்ப்பு : ஸ்லோவாக்'
+        te: 'పాస్‌వర్డ్-రక్షిత బ్యాకప్‌లు మరియు క్లౌడ్ సింక్ కోసం మెరుగుపరచబడిన ఎన్‌క్రిప్షన్
+          భద్రత. పూర్తి ఫాంట్, సంక్లిష్ట లిపులు మరియు ఎమోజీ మద్దతు కోసం PDF ఎగుమతి
+          ఇప్పుడు Android స్థానిక PDF ఇంజిన్‌ను ఉపయోగిస్తుంది. అనువాదం : స్లోవక్'
+        tr: 'Parola korumalı yedeklemeler ve bulut senkronizasyonu için geliştirilmiş
+          şifreleme güvenliği. PDF dışa aktarma, tam yazı tipi, karmaşık alfabe ve
+          emoji desteği için artık Android''in yerel PDF motorunu kullanıyor. Çeviri
+          : Slovakça'
+        uk: 'Посилена безпека шифрування для захищених паролем резервних копій та
+          хмарної синхронізації. Експорт у PDF тепер використовує вбудований рушій
+          PDF в Android для повної підтримки шрифтів, складних систем письма та емодзі.
+          Переклад : словацька'
+        vi: 'Nâng cao bảo mật mã hóa cho bản sao lưu có mật khẩu và đồng bộ đám mây.
+          Xuất PDF hiện sử dụng công cụ PDF gốc của Android để hỗ trợ đầy đủ phông
+          chữ, chữ viết phức tạp và biểu tượng cảm xúc. Dịch thuật : Tiếng Slovak'
+        zh-CN: '增强了受密码保护的备份和云同步的加密安全性。 PDF 导出现在使用 Android 原生 PDF 引擎，全面支持各类字体、复杂文字和表情符号。
+          翻译 : 斯洛伐克语'
+        zh-TW: '強化了受密碼保護的備份與雲端同步的加密安全性。 PDF 匯出現在採用 Android 原生 PDF 引擎，完整支援各類字型、複雜文字與表情符號。
+          翻譯 : 斯洛伐克文'
+        en: 'Enhanced encryption security for password-protected backups and cloud
+          sync. PDF export now uses Android''s native PDF engine for full font, complex
+          script, and emoji support. Translation : Slovak'
+      - github2: '203'
+        mastodon: '117773254984401837'
   -   - 4.1.6
       - '2026-12-06'
       - ar: 'تاريخ بدء مخصص للتجميع السنوي (مثل السنوات المالية). الترجمة : المقدونية
@@ -490,7 +647,7 @@ versions:
       - github2: '192'
         mastodon: '117118348237320813'
   -   - 4.1.0
-      - '2026-08-28'
+      - '2026-07-18'
       - ar: تتبع المحفظة
         bg: Проследяване на портфейла
         ca: Portfolio tracking
