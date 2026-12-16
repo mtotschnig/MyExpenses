@@ -33,6 +33,8 @@
     <locale android:name="ru" />
     <locale android:name="si" />
     <locale android:name="sk" />
+    <locale android:name="sr" />
+    <locale android:name="sr-Latn" />
     <locale android:name="sv" />
     <locale android:name="ta" />
     <locale android:name="te" />

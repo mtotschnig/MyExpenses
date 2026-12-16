@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources tools:ignore="UnusedResources" xmlns:tools="http://schemas.android.com/tools">
+    <string name="testData_account1Label">Мој новчаник</string>
+    <string name="testData_account1Description">Дневни трошкови</string>
+    <string name="testData_account2Label">Викенд у Лондону</string>
+    <string name="testData_account3Label">Банковни рачун</string>
+    <string name="testData_account3Description">Банка Поштанска штедионица</string>
+    <string name="testData_transaction2Comment">Воће и поврће</string>
+    <string name="testData_transaction4Payee">Ресторан Три шешира</string>
+    <string name="testData_templatePayee">Петар Петровић</string>
+    <string name="testData_tag_project">Неименовани пројекат</string>
+</resources>

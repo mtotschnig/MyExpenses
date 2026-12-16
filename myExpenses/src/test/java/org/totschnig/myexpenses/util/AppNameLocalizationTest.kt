@@ -64,10 +64,10 @@ class AppNameLocalizationTest {
 
     private fun mapToQualifier(locale: String): String {
         val parts = locale.split("-").toTypedArray()
-        return if (parts.size == 2) {
-            parts[0] + "-r" + parts[1]
-        } else {
-            locale
+        return when {
+            parts.size == 2 && parts[1].length == 2 -> parts[0] + "-r" + parts[1]
+            parts.size > 1 -> "b+" + parts.joinToString("+")
+            else -> locale
         }
     }
 }
