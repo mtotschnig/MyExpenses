@@ -1158,9 +1158,13 @@ abstract class BaseTransactionProvider : ContentProvider() {
         currencyContext.onDatabaseClosed()
         val dataDir = File(getInternalAppDir(), "databases")
         listOf(false, true).forEach { encrypted ->
-            val dbFile = File(dataDir, provideDatabaseName(encrypted))
-            dbFile.delete()
-            deleteDatabaseSidecars(dbFile)
+            val databaseName = provideDatabaseName(encrypted)
+            for (suffix in listOf("", "-journal", "-wal", "-shm")) {
+                val file = File(dataDir, "$databaseName$suffix")
+                if (file.exists() && !file.delete()) {
+                    throw IOException("Could not remove incomplete database file ${file.name}")
+                }
+            }
         }
     }
 
