@@ -5405,10 +5405,10 @@
         <error line="337" column="100" source="standard:max-line-length" />
         <error line="339" column="100" source="standard:max-line-length" />
         <error line="341" column="100" source="standard:max-line-length" />
-        <error line="1277" column="101" source="standard:max-line-length" />
-        <error line="1410" column="101" source="standard:max-line-length" />
-        <error line="1429" column="101" source="standard:max-line-length" />
-        <error line="1448" column="101" source="standard:max-line-length" />
+        <error line="1281" column="101" source="standard:max-line-length" />
+        <error line="1414" column="101" source="standard:max-line-length" />
+        <error line="1433" column="101" source="standard:max-line-length" />
+        <error line="1452" column="101" source="standard:max-line-length" />
     </file>
     <file name="src/main/java/org/totschnig/myexpenses/provider/ChangeLogTriggers.kt">
         <error line="126" column="5" source="standard:comment-spacing" />
