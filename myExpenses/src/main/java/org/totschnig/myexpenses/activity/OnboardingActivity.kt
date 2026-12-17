@@ -78,6 +78,11 @@ class OnboardingActivity : SyncBackendSetupActivity() {
             } catch (e: Exception) {
                 CrashHandler.report(e)
             }
+        } else if (viewModel.uiState.value.currentStep == OnboardingStep.Welcome) {
+            (
+                supportFragmentManager.findFragmentByTag(FRAGMENT_TAG_RESTORE)
+                    as? RestoreFromCloudDialogFragment
+                )?.dismiss()
         }
 
         lifecycleScope.launch {

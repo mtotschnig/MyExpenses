@@ -6,6 +6,7 @@ import android.content.ContentProviderOperation
 import android.content.Context
 import android.content.Intent
 import android.database.sqlite.SQLiteConstraintException
+import android.os.Bundle
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.ui.test.assertIsEnabled
@@ -29,6 +30,7 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Robolectric
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.TestMyApplication
 import org.totschnig.myexpenses.compose.TestTags
@@ -37,6 +39,7 @@ import org.totschnig.myexpenses.db2.findAccountByUuid
 import org.totschnig.myexpenses.db2.loadAccount
 import org.totschnig.myexpenses.db2.requireAccountTypeForSync
 import org.totschnig.myexpenses.db2.toContentValues
+import org.totschnig.myexpenses.dialog.RestoreFromCloudDialogFragment
 import org.totschnig.myexpenses.feature.BankingFeature
 import org.totschnig.myexpenses.feature.Feature
 import org.totschnig.myexpenses.feature.FeatureManager
@@ -803,5 +806,74 @@ class OnboardingEncryptionTest {
                     .isEqualTo("active-backend")
             }
         }
+    }
+
+    @Test
+    fun restoredCloudDialogIsDismissedAfterProcessDeathButKeptOnRotation() {
+        // 1. Rotation preserves ViewModel state (RestoreBackup + encryptDatabase = true) and dialog
+        ActivityScenario.launch<OnboardingActivity>(
+            Intent(targetContext, OnboardingActivity::class.java)
+        ).use { scenario ->
+            scenario.onActivity { activity ->
+                val vm = ViewModelProvider(activity)[OnboardingViewModel::class.java]
+                vm.selectPath(OnboardingPath.RESTORE)
+                vm.setRestoreEncryptDatabase(true)
+                RestoreFromCloudDialogFragment.newInstance(
+                    "test-backend",
+                    listOf("backup.zip"),
+                    emptyList()
+                ).show(activity.supportFragmentManager, RestoreActivity.FRAGMENT_TAG_RESTORE)
+            }
+            composeTestRule.waitForIdle()
+
+            scenario.recreate()
+            composeTestRule.waitForIdle()
+
+            scenario.onActivity { activity ->
+                val vm = ViewModelProvider(activity)[OnboardingViewModel::class.java]
+                assertThat(vm.uiState.value.currentStep).isEqualTo(OnboardingStep.RestoreBackup)
+                assertThat(vm.uiState.value.restore.encryptDatabase).isTrue()
+                assertThat(
+                    activity.supportFragmentManager.findFragmentByTag(
+                        RestoreActivity.FRAGMENT_TAG_RESTORE
+                    )
+                ).isNotNull()
+            }
+        }
+
+        // 2. Process death resets ViewModel to Welcome, so the restored dialog must be dismissed
+        val controller1 = Robolectric.buildActivity(OnboardingActivity::class.java)
+            .create()
+            .start()
+            .resume()
+        val firstActivity = controller1.get()
+        val firstVm = ViewModelProvider(firstActivity)[OnboardingViewModel::class.java]
+        firstVm.selectPath(OnboardingPath.RESTORE)
+        firstVm.setRestoreEncryptDatabase(true)
+        RestoreFromCloudDialogFragment.newInstance(
+            "test-backend",
+            listOf("backup.zip"),
+            emptyList()
+        ).show(firstActivity.supportFragmentManager, RestoreActivity.FRAGMENT_TAG_RESTORE)
+        firstActivity.supportFragmentManager.executePendingTransactions()
+
+        val savedState = Bundle()
+        controller1.pause().saveInstanceState(savedState).stop().destroy()
+
+        val controller2 = Robolectric.buildActivity(OnboardingActivity::class.java)
+            .create(savedState)
+            .start()
+            .resume()
+        val restoredActivity = controller2.get()
+        restoredActivity.supportFragmentManager.executePendingTransactions()
+        val restoredVm = ViewModelProvider(restoredActivity)[OnboardingViewModel::class.java]
+        assertThat(restoredVm.uiState.value.currentStep).isEqualTo(OnboardingStep.Welcome)
+        assertThat(restoredVm.uiState.value.restore.encryptDatabase).isFalse()
+        assertThat(
+            restoredActivity.supportFragmentManager.findFragmentByTag(
+                RestoreActivity.FRAGMENT_TAG_RESTORE
+            )
+        ).isNull()
+        controller2.pause().stop().destroy()
     }
 }
