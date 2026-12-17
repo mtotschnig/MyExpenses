@@ -683,7 +683,7 @@ class BankingViewModel(application: Application) : ContentResolvingAndroidViewMo
         clearError()
         var successCount = 0
         viewModelScope.launch(context = coroutineContext()) {
-            accounts.forEach { (konto, targetAccountConfig) ->
+            for ((konto, targetAccountConfig) in accounts) {
                 doHBCI(
                     bankingCredentials
                 ) { _, _, handle ->
@@ -728,7 +728,6 @@ class BankingViewModel(application: Application) : ContentResolvingAndroidViewMo
                     val result = umsatzJob.jobResult as GVRKUms
 
                     if (!result.isOK) {
-                        _workState.value = WorkState.Abort
                         error(result.toString())
                         return@doHBCI
                     }
@@ -791,7 +790,7 @@ class BankingViewModel(application: Application) : ContentResolvingAndroidViewMo
                     successCount++
                 }.onFailure {
                     error(it, bankingCredentials)
-                    _workState.value = WorkState.Abort
+                    break
                 }
             }
             if (successCount > 0) {
