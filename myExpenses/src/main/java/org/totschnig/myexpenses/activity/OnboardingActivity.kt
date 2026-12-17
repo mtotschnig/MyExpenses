@@ -480,6 +480,12 @@ class OnboardingActivity : SyncBackendSetupActivity() {
     }
 
     override fun startBanking() {
+        val state = viewModel.uiState.value
+        if (state.currentStep != OnboardingStep.Safeguards(OnboardingPath.BANKING) ||
+            state.isBusy
+        ) {
+            return
+        }
         if (bankingFeature.onboardingStepRenderer != null) {
             viewModel.navigateToStep(OnboardingStep.BankingSetup)
         } else {
