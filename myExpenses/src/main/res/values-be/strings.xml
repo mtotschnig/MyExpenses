@@ -366,6 +366,16 @@
     <string name="onboarding_privacy_bullet_no_account">Рэгістрацыя ўліковага запісу або электроннай пошты не патрабуецца</string>
     <string name="onboarding_privacy_bullet_local_only">Вашы фінансавыя дадзеныя застаюцца выключна на вашай прыладзе</string>
     <string name="onboarding_privacy_bullet_byoc">Неабавязковая сінхранізацыя з уласным воблачным сховішчам (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_path_restore_backup">Аднавіць рэзервовую копію</string>
+    <string name="onboarding_path_sync_cloud">Сінхранізаваць з воблака</string>
+    <string name="onboarding_step_restore_title">Выбраць рэзервовую копію</string>
+    <string name="onboarding_step_sync_title">Выбраць воблачнае сховішча</string>
+    <string name="onboarding_sqlcrypt_download_title">Спампаваць модуль шыфравання</string>
+    <string name="onboarding_sqlcrypt_download_message">Для шыфравання базы дадзеных неабходна спампаваць модуль шыфравання. Спампаваць яго зараз?</string>
+    <string name="onboarding_no_backups_found">Рэзервовыя копіі не знойдзены.</string>
+    <string name="onboarding_sync_accounts_available">Даступныя ўліковыя запісы сінхранізацыі.</string>
+    <string name="onboarding_no_sync_accounts_found">Уліковыя запісы сінхранізацыі не знойдзены.</string>
+    <string name="onboarding_backups_available">Даступныя рэзервовыя копіі.</string>
     <string name="dialog_contrib_reminder_remove_limitation">Выдаліце гэтае абмежаванне і атрымайце доступ да дадатковых функцый, абнавіўшы <i>{app_name}</i>.</string>
     <string name="dialog_command_disabled_insert_transfer">Для аперацый перадачы патрабуецца другі акаўнт.</string>
     <string name="dialog_remind_rate_how_many_stars">Колькі зорачак вы б паставілі {app_name}?</string>

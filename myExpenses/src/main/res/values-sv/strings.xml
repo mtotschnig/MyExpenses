@@ -455,6 +455,16 @@
     <string name="onboarding_privacy_bullet_no_account">Inget konto eller e-postregistrering krävs</string>
     <string name="onboarding_privacy_bullet_local_only">Dina finansiella uppgifter stannar uteslutande på din enhet</string>
     <string name="onboarding_privacy_bullet_byoc">Valfri synkronisering med din egen molnlagring (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_path_restore_backup">Återställ en säkerhetskopia</string>
+    <string name="onboarding_path_sync_cloud">Synkronisera från molnet</string>
+    <string name="onboarding_step_restore_title">Välj säkerhetskopia</string>
+    <string name="onboarding_step_sync_title">Välj molntjänst</string>
+    <string name="onboarding_sqlcrypt_download_title">Ladda ner krypteringsmodul</string>
+    <string name="onboarding_sqlcrypt_download_message">Kryptering av databasen kräver att krypteringsmodulen laddas ner. Vill du ladda ner den nu?</string>
+    <string name="onboarding_no_backups_found">Inga säkerhetskopior hittades.</string>
+    <string name="onboarding_sync_accounts_available">Synkroniseringskonton är tillgängliga.</string>
+    <string name="onboarding_no_sync_accounts_found">Inga synkroniseringskonton hittades.</string>
+    <string name="onboarding_backups_available">Säkerhetskopior är tillgängliga.</string>
     <string name="account_type_investment">Investeringar</string>
     <string name="contrib_feature_roadmap_voting_label">Rösträtt på <b>färdplan för utveckling</b></string>
     <string name="dialog_command_disabled_balance">Inga clearade transaktioner att stämma av.</string>

@@ -507,6 +507,16 @@
     <string name="onboarding_privacy_bullet_no_account">Không cần đăng ký tài khoản hay email</string>
     <string name="onboarding_privacy_bullet_local_only">Dữ liệu tài chính của bạn chỉ nằm duy nhất trên thiết bị của bạn</string>
     <string name="onboarding_privacy_bullet_byoc">Tùy chọn đồng bộ hóa với bộ nhớ đám mây của riêng bạn (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_path_restore_backup">Khôi phục bản sao lưu</string>
+    <string name="onboarding_path_sync_cloud">Đồng bộ hóa từ đám mây</string>
+    <string name="onboarding_step_restore_title">Chọn bản sao lưu</string>
+    <string name="onboarding_step_sync_title">Chọn dịch vụ đám mây</string>
+    <string name="onboarding_sqlcrypt_download_title">Tải xuống mô-đun mã hóa</string>
+    <string name="onboarding_sqlcrypt_download_message">Mã hóa cơ sở dữ liệu yêu cầu tải xuống mô-đun mã hóa. Bạn có muốn tải xuống ngay bây giờ không?</string>
+    <string name="onboarding_no_backups_found">Không tìm thấy bản sao lưu nào.</string>
+    <string name="onboarding_sync_accounts_available">Có sẵn tài khoản đồng bộ hóa.</string>
+    <string name="onboarding_no_sync_accounts_found">Không tìm thấy tài khoản đồng bộ hóa nào.</string>
+    <string name="onboarding_backups_available">Có sẵn bản sao lưu.</string>
     <string name="contributed_by">Đóng góp bởi %s</string>
     <string name="pref_sync_notification_summary">Thông báo về quá trình đồng bộ hoá</string>
     <string name="pref_debug_logging_summary">Ghi thông tin gỡ lỗi vào nhật ký hệ thống</string>

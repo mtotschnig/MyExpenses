@@ -537,6 +537,16 @@
     <string name="onboarding_privacy_bullet_no_account">אין צורך ברישום חשבון או כתובת דוא״ל</string>
     <string name="onboarding_privacy_bullet_local_only">הנתונים הכספיים שלך נשארים אך ורק במכשיר שלך</string>
     <string name="onboarding_privacy_bullet_byoc">סנכרון אופציונלי עם אחסון הענן שלך (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_path_restore_backup">שחזור גיבוי</string>
+    <string name="onboarding_path_sync_cloud">סנכרון מהענן</string>
+    <string name="onboarding_step_restore_title">בחר גיבוי</string>
+    <string name="onboarding_step_sync_title">בחר שירות ענן</string>
+    <string name="onboarding_sqlcrypt_download_title">הורדת מודול הצפנה</string>
+    <string name="onboarding_sqlcrypt_download_message">הצפנת מסד הנתונים מחייבת הורדת מודול ההצפנה. האם ברצונך להוריד אותו כעת?</string>
+    <string name="onboarding_no_backups_found">לא נמצאו גיבויים.</string>
+    <string name="onboarding_sync_accounts_available">חשבונות סנכרון זמינים.</string>
+    <string name="onboarding_no_sync_accounts_found">לא נמצאו חשבונות סנכרון.</string>
+    <string name="onboarding_backups_available">גיבויים זמינים.</string>
     <string name="contributed_by">נתרם על ידי %s</string>
     <string name="pref_sync_notification_summary">הודע על התקדמות הסנכרון</string>
     <string name="pref_debug_logging_summary">כתוב מידע לצורך פתרון באגים ביומן המערכת</string>

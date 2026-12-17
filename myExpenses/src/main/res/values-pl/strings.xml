@@ -540,6 +540,16 @@
     <string name="onboarding_privacy_bullet_no_account">Nie wymaga zakładania konta ani rejestracji e-mail</string>
     <string name="onboarding_privacy_bullet_local_only">Twoje dane finansowe pozostają wyłącznie na Twoim urządzeniu</string>
     <string name="onboarding_privacy_bullet_byoc">Opcjonalna synchronizacja z własną chmurą (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_path_restore_backup">Przywróć kopię zapasową</string>
+    <string name="onboarding_path_sync_cloud">Synchronizuj z chmury</string>
+    <string name="onboarding_step_restore_title">Wybierz kopię zapasową</string>
+    <string name="onboarding_step_sync_title">Wybierz usługę w chmurze</string>
+    <string name="onboarding_sqlcrypt_download_title">Pobierz moduł szyfrowania</string>
+    <string name="onboarding_sqlcrypt_download_message">Szyfrowanie bazy danych wymaga pobrania modułu szyfrowania. Czy chcesz go teraz pobrać?</string>
+    <string name="onboarding_no_backups_found">Nie znaleziono kopii zapasowych.</string>
+    <string name="onboarding_sync_accounts_available">Dostępne są konta synchronizacji.</string>
+    <string name="onboarding_no_sync_accounts_found">Nie znaleziono kont synchronizacji.</string>
+    <string name="onboarding_backups_available">Dostępne są kopie zapasowe.</string>
     <string name="contributed_by">Wniesione przez %s</string>
     <string name="pref_sync_notification_summary">Powiadamiaj o postępie synchronizacji</string>
     <string name="pref_debug_logging_summary">Zapisuj informacje debugowania w dzienniku systemowym</string>

@@ -529,6 +529,16 @@
     <string name="onboarding_privacy_bullet_no_account">கணக்கு அல்லது மின்னஞ்சல் பதிவு தேவையில்லை</string>
     <string name="onboarding_privacy_bullet_local_only">உங்கள் நிதித் தரவு உங்கள் சாதனத்தில் மட்டுமே இருக்கும்</string>
     <string name="onboarding_privacy_bullet_byoc">உங்கள் சொந்த மேகக்கணினி சேமிப்பகத்துடன் விருப்ப ஒத்திசைவு (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_path_restore_backup">காப்புப்பிரதியை மீட்டமை</string>
+    <string name="onboarding_path_sync_cloud">மேகக்கணினியிலிருந்து ஒத்திசை</string>
+    <string name="onboarding_step_restore_title">காப்புப்பிரதியைத் தேர்ந்தெடு</string>
+    <string name="onboarding_step_sync_title">மேகக்கணினி பின்தளத்தைத் தேர்ந்தெடு</string>
+    <string name="onboarding_sqlcrypt_download_title">குறியாக்க தொகுதியைப் பதிவிறக்கவும்</string>
+    <string name="onboarding_sqlcrypt_download_message">தரவுத்தளத்தை குறியாக்கம் செய்ய குறியாக்க தொகுதியைப் பதிவிறக்க வேண்டும். இப்போது பதிவிறக்க விரும்புகிறீர்களா?</string>
+    <string name="onboarding_no_backups_found">காப்புப்பிரதிகள் எதுவும் கிடைக்கவில்லை.</string>
+    <string name="onboarding_sync_accounts_available">ஒத்திசைவு கணக்குகள் உள்ளன.</string>
+    <string name="onboarding_no_sync_accounts_found">ஒத்திசைவு கணக்குகள் எதுவும் கிடைக்கவில்லை.</string>
+    <string name="onboarding_backups_available">காப்புப்பிரதிகள் உள்ளன.</string>
     <string name="contributed_by">%s-ஆல் பங்களிக்கப்பட்டது</string>
     <string name="pref_sync_notification_summary">ஒத்திசைவின் முன்னேற்றம் பற்றி தெரிவிக்கவும்</string>
     <string name="pref_debug_logging_summary">கணினி குறிப்பில் பிழைத்திருத்த உதவும் தகவல்களை எழுதவும்</string>

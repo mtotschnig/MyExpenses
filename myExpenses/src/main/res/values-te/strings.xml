@@ -115,6 +115,16 @@
     <string name="onboarding_privacy_bullet_no_account">ఖాతా లేదా ఇమెయిల్ నమోదు అవసరం లేదు</string>
     <string name="onboarding_privacy_bullet_local_only">మీ ఆర్థిక డేటా మీ పరికరంలో మాత్రమే ఉంటుంది</string>
     <string name="onboarding_privacy_bullet_byoc">మీ స్వంత క్లౌడ్ నిల్వతో ఐచ్ఛిక సమకాలీకరణ (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_path_restore_backup">బ్యాకప్‌ను పునరుద్ధరించండి</string>
+    <string name="onboarding_path_sync_cloud">క్లౌడ్ నుండి సమకాలీకరించండి</string>
+    <string name="onboarding_step_restore_title">బ్యాకప్ ఎంచుకోండి</string>
+    <string name="onboarding_step_sync_title">క్లౌడ్ బ్యాకెండ్ ఎంచుకోండి</string>
+    <string name="onboarding_sqlcrypt_download_title">ఎన్‌క్రిప్షన్ మాడ్యూల్‌ను డౌన్‌లోడ్ చేయండి</string>
+    <string name="onboarding_sqlcrypt_download_message">డేటాబేస్‌ను ఎన్‌క్రిప్ట్ చేయడానికి ఎన్‌క్రిప్షన్ మాడ్యూల్‌ను డౌన్‌లోడ్ చేయడం అవసరం. మీరు దీన్ని ఇప్పుడే డౌన్‌లోడ్ చేయాలనుకుంటున్నారా?</string>
+    <string name="onboarding_no_backups_found">బ్యాకప్‌లు ఏవీ కనుగొనబడలేదు.</string>
+    <string name="onboarding_sync_accounts_available">సమకాలీకరణ ఖాతాలు అందుబాటులో ఉన్నాయి.</string>
+    <string name="onboarding_no_sync_accounts_found">సమకాలీకరణ ఖాతాలు ఏవీ కనుగొనబడలేదు.</string>
+    <string name="onboarding_backups_available">బ్యాకప్‌లు అందుబాటులో ఉన్నాయి.</string>
     <string name="sync_state_could_not_be_restored">%d ఖాతాల కోసం సమకాలీకరణ స్థితిని పునరుద్ధరించడం సాధ్యం కాలేదు.</string>
     <string name="sync_state_restored">%d ఖాతాల కోసం సమకాలీకరణ స్థితి పునరుద్ధరించబడింది.</string>
     <string name="pref_webdav_timeout_title">వెబ్‌డావ్ సమయం ముగిసింది (సెకన్లలో)</string>

@@ -499,6 +499,16 @@
     <string name="onboarding_privacy_bullet_no_account">មិនចាំបាច់ចុះឈ្មោះគណនី ឬអ៊ីមែលទេ</string>
     <string name="onboarding_privacy_bullet_local_only">ទិន្នន័យហិរញ្ញវត្ថុរបស់អ្នកស្ថិតនៅលើឧបករណ៍របស់អ្នកតែប៉ុណ្ណោះ</string>
     <string name="onboarding_privacy_bullet_byoc">ការធ្វើសមកាលកម្មជាជម្រើសជាមួយឧបករណ៍ផ្ទុកពពកផ្ទាល់ខ្លួនរបស់អ្នក (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_path_restore_backup">ស្ដារឯកសារបម្រុងទុក</string>
+    <string name="onboarding_path_sync_cloud">ធ្វើសមកាលកម្មពីពពក</string>
+    <string name="onboarding_step_restore_title">ជ្រើសរើសឯកសារបម្រុងទុក</string>
+    <string name="onboarding_step_sync_title">ជ្រើសរើសសេវាកម្មពពក</string>
+    <string name="onboarding_sqlcrypt_download_title">ទាញយកម៉ូឌុលអ៊ិនគ្រីប</string>
+    <string name="onboarding_sqlcrypt_download_message">ការអ៊ិនគ្រីបមូលដ្ឋានទិន្នន័យតម្រូវឱ្យទាញយកម៉ូឌុលអ៊ិនគ្រីប។ តើអ្នកចង់ទាញយកវាឥឡូវនេះទេ?</string>
+    <string name="onboarding_no_backups_found">រកមិនឃើញឯកសារបម្រុងទុកទេ។</string>
+    <string name="onboarding_sync_accounts_available">មានគណនីសមកាលកម្ម។</string>
+    <string name="onboarding_no_sync_accounts_found">រកមិនឃើញគណនីសមកាលកម្មទេ។</string>
+    <string name="onboarding_backups_available">មានឯកសារបម្រុងទុក។</string>
     <string name="contributed_by">រួមចំណែកដោយ %s</string>
     <string name="pref_sync_notification_summary">ជូនដំណឹងអំពីដំណើរកើនឡើងនៃការធ្វើសមកាលកម្ម</string>
     <string name="pref_debug_logging_summary">សរសេរព័ត៌មានបំបាត់កំហុសទៅក្នុងកំណត់ហេតុប្រព័ន្ធ</string>

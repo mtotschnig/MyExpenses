@@ -457,6 +457,16 @@
     <string name="onboarding_privacy_bullet_no_account">Nije potrebna registracija računa ni e-pošte</string>
     <string name="onboarding_privacy_bullet_local_only">Tvoji financijski podaci ostaju isključivo na tvom uređaju</string>
     <string name="onboarding_privacy_bullet_byoc">Neobavezna sinkronizacija s vlastitom pohranom u oblaku (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_path_restore_backup">Obnovi sigurnosnu kopiju</string>
+    <string name="onboarding_path_sync_cloud">Sinkroniziraj iz oblaka</string>
+    <string name="onboarding_step_restore_title">Odaberi sigurnosnu kopiju</string>
+    <string name="onboarding_step_sync_title">Odaberi pozadinu u oblaku</string>
+    <string name="onboarding_sqlcrypt_download_title">Preuzmi modul za šifriranje</string>
+    <string name="onboarding_sqlcrypt_download_message">Šifriranje baze podataka zahtijeva preuzimanje modula za šifriranje. Želiš li ga sada preuzeti?</string>
+    <string name="onboarding_no_backups_found">Nisu pronađene sigurnosne kopije.</string>
+    <string name="onboarding_sync_accounts_available">Dostupni su računi za sinkronizaciju.</string>
+    <string name="onboarding_no_sync_accounts_found">Nisu pronađeni računi za sinkronizaciju.</string>
+    <string name="onboarding_backups_available">Dostupne su sigurnosne kopije.</string>
     <string name="sync_state_could_not_be_restored">Nije moguće obnoviti stanje sinkronizacije za %d računa.</string>
     <string name="sync_state_restored">Stanje sinkronizacije je obnovljeno za %d računa.</string>
     <string name="pref_webdav_timeout_title">Vrijeme rada WebDAV-a (u sekundama)</string>

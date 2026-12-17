@@ -514,6 +514,16 @@
     <string name="onboarding_privacy_bullet_no_account">アカウント登録やメールアドレスの登録は不要</string>
     <string name="onboarding_privacy_bullet_local_only">あなたの財務データはお使いの端末内にのみ保存されます</string>
     <string name="onboarding_privacy_bullet_byoc">ご自身のクラウドストレージとの任意同期 (WebDAV、Nextcloud、Drive、Dropbox)</string>
+    <string name="onboarding_path_restore_backup">バックアップを復元</string>
+    <string name="onboarding_path_sync_cloud">クラウドから同期</string>
+    <string name="onboarding_step_restore_title">バックアップを選択</string>
+    <string name="onboarding_step_sync_title">クラウドバックエンドを選択</string>
+    <string name="onboarding_sqlcrypt_download_title">暗号化モジュールをダウンロード</string>
+    <string name="onboarding_sqlcrypt_download_message">データベースを暗号化するには暗号化モジュールをダウンロードする必要があります。今すぐダウンロードしますか？</string>
+    <string name="onboarding_no_backups_found">バックアップが見つかりませんでした。</string>
+    <string name="onboarding_sync_accounts_available">同期アカウントが利用可能です。</string>
+    <string name="onboarding_no_sync_accounts_found">同期アカウントが見つかりませんでした。</string>
+    <string name="onboarding_backups_available">バックアップが利用可能です。</string>
     <string name="contributed_by">貢献者 %s</string>
     <string name="pref_sync_notification_summary">同期の進行状況を通知する</string>
     <string name="pref_debug_logging_summary">システムログにデバッグ情報を書き込む</string>

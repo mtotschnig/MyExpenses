@@ -488,6 +488,16 @@
     <string name="onboarding_privacy_bullet_no_account">無需註冊帳戶或電郵</string>
     <string name="onboarding_privacy_bullet_local_only">您的財務資料只保留在您的裝置上</string>
     <string name="onboarding_privacy_bullet_byoc">可選與您自己的雲端儲存空間同步 (WebDAV、Nextcloud、Drive、Dropbox)</string>
+    <string name="onboarding_path_restore_backup">還原備份</string>
+    <string name="onboarding_path_sync_cloud">從雲端同步</string>
+    <string name="onboarding_step_restore_title">選擇備份</string>
+    <string name="onboarding_step_sync_title">選擇雲端後端</string>
+    <string name="onboarding_sqlcrypt_download_title">下載加密模組</string>
+    <string name="onboarding_sqlcrypt_download_message">加密資料庫需要下載加密模組。您現在要下載嗎？</string>
+    <string name="onboarding_no_backups_found">找不到備份。</string>
+    <string name="onboarding_sync_accounts_available">有可用的同步帳戶。</string>
+    <string name="onboarding_no_sync_accounts_found">找不到同步帳戶。</string>
+    <string name="onboarding_backups_available">有可用的備份。</string>
     <string name="contributed_by">由%s贡献</string>
     <string name="pref_sync_notification_summary">通知同步进度</string>
     <string name="pref_debug_logging_summary">将调试信息写入系统日志</string>

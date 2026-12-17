@@ -772,6 +772,16 @@
     <string name="onboarding_privacy_bullet_no_account">نیازی به ثبت حساب کاربری یا ایمیل نیست</string>
     <string name="onboarding_privacy_bullet_local_only">داده‌های مالی شما منحصراً در دستگاه شما باقی می‌مانند</string>
     <string name="onboarding_privacy_bullet_byoc">همگام‌سازی اختیاری با فضای ابری خودتان (WebDAV، Nextcloud، Drive، Dropbox)</string>
+    <string name="onboarding_path_restore_backup">بازیابی نسخه پشتیبان</string>
+    <string name="onboarding_path_sync_cloud">همگام‌سازی از فضای ابری</string>
+    <string name="onboarding_step_restore_title">انتخاب نسخه پشتیبان</string>
+    <string name="onboarding_step_sync_title">انتخاب سرویس ابری</string>
+    <string name="onboarding_sqlcrypt_download_title">دانلود ماژول رمزگذاری</string>
+    <string name="onboarding_sqlcrypt_download_message">رمزگذاری پایگاه داده نیازمند دانلود ماژول رمزگذاری است. آیا می‌خواهید اکنون آن را دانلود کنید؟</string>
+    <string name="onboarding_no_backups_found">نسخه پشتیبانی یافت نشد.</string>
+    <string name="onboarding_sync_accounts_available">حساب‌های همگام‌سازی در دسترس هستند.</string>
+    <string name="onboarding_no_sync_accounts_found">حساب همگام‌سازی یافت نشد.</string>
+    <string name="onboarding_backups_available">نسخه‌های پشتیبان در دسترس هستند.</string>
     <string name="synchronization_end_success">%1$d تغییر در سرور در پایگاه داده محلی نوشته شد. %2$d تغییرات محلی در سرور نوشته شد.</string>
     <string name="button_validate">صحت سنجی</string>
     <string name="feature_deprecated">منسوخ شده</string>

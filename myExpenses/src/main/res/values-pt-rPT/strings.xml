@@ -506,6 +506,16 @@
     <string name="onboarding_privacy_bullet_no_account">Não requer conta nem registo de e-mail</string>
     <string name="onboarding_privacy_bullet_local_only">Os seus dados financeiros permanecem exclusivamente no seu dispositivo</string>
     <string name="onboarding_privacy_bullet_byoc">Sincronização opcional com o seu próprio armazenamento na nuvem (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_path_restore_backup">Restaurar um backup</string>
+    <string name="onboarding_path_sync_cloud">Sincronizar a partir da nuvem</string>
+    <string name="onboarding_step_restore_title">Escolher backup</string>
+    <string name="onboarding_step_sync_title">Escolher serviço na nuvem</string>
+    <string name="onboarding_sqlcrypt_download_title">Transferir módulo de encriptação</string>
+    <string name="onboarding_sqlcrypt_download_message">Encriptar a base de dados requer transferir o módulo de encriptação. Pretende transferi-lo agora?</string>
+    <string name="onboarding_no_backups_found">Nenhum backup encontrado.</string>
+    <string name="onboarding_sync_accounts_available">Existem contas de sincronização disponíveis.</string>
+    <string name="onboarding_no_sync_accounts_found">Nenhuma conta de sincronização encontrada.</string>
+    <string name="onboarding_backups_available">Existem backups disponíveis.</string>
     <string name="pref_category_exchange_rates">Taxas de câmbio</string>
     <!-- Title of a section on the Settings screen where each entry corresponds to a subsection dedicated to one feature (functionality)  -->
     <string name="pref_category_title_features">Características</string>

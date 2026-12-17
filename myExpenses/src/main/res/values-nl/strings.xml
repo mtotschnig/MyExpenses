@@ -417,6 +417,16 @@
     <string name="onboarding_privacy_bullet_no_account">Geen account of e-mailregistratie vereist</string>
     <string name="onboarding_privacy_bullet_local_only">Je financiële gegevens blijven uitsluitend op je apparaat</string>
     <string name="onboarding_privacy_bullet_byoc">Optionele synchronisatie met je eigen cloudopslag (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_path_restore_backup">Back-up herstellen</string>
+    <string name="onboarding_path_sync_cloud">Synchroniseren vanuit de cloud</string>
+    <string name="onboarding_step_restore_title">Kies back-up</string>
+    <string name="onboarding_step_sync_title">Kies cloudbackend</string>
+    <string name="onboarding_sqlcrypt_download_title">Versleutelingsmodule downloaden</string>
+    <string name="onboarding_sqlcrypt_download_message">Voor het versleutelen van de database moet de versleutelingsmodule worden gedownload. Wil je deze nu downloaden?</string>
+    <string name="onboarding_no_backups_found">Geen back-ups gevonden.</string>
+    <string name="onboarding_sync_accounts_available">Synchronisatieaccounts zijn beschikbaar.</string>
+    <string name="onboarding_no_sync_accounts_found">Geen synchronisatieaccounts gevonden.</string>
+    <string name="onboarding_backups_available">Back-ups zijn beschikbaar.</string>
     <string name="plan_custom_recurrence_info">Sla eerst het sjabloon op. Het plan wordt vervolgens geopend in de kalender-app, waar je een aangepast herhalingspatroon kunt instellen.</string>
     <string name="progress_validating_licence">Licentie valideren</string>
     <string name="button_validate">Valideren</string>

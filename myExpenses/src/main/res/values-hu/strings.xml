@@ -527,6 +527,16 @@
     <string name="onboarding_privacy_bullet_no_account">Nincs szükség fiók- vagy e-mail-regisztrációra</string>
     <string name="onboarding_privacy_bullet_local_only">Pénzügyi adatai kizárólag az Ön eszközén maradnak</string>
     <string name="onboarding_privacy_bullet_byoc">Opcionális szinkronizálás saját felhőtárhellyel (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_path_restore_backup">Biztonsági mentés visszaállítása</string>
+    <string name="onboarding_path_sync_cloud">Szinkronizálás a felhőből</string>
+    <string name="onboarding_step_restore_title">Biztonsági mentés kiválasztása</string>
+    <string name="onboarding_step_sync_title">Felhőszolgáltatás kiválasztása</string>
+    <string name="onboarding_sqlcrypt_download_title">Titkosítási modul letöltése</string>
+    <string name="onboarding_sqlcrypt_download_message">Az adatbázis titkosításához le kell tölteni a titkosítási modult. Szeretné most letölteni?</string>
+    <string name="onboarding_no_backups_found">Nem találhatók biztonsági mentések.</string>
+    <string name="onboarding_sync_accounts_available">Szinkronizálási fiókok érhetők el.</string>
+    <string name="onboarding_no_sync_accounts_found">Nem találhatók szinkronizálási fiókok.</string>
+    <string name="onboarding_backups_available">Biztonsági mentések érhetők el.</string>
     <string name="contributed_by">%s közreműködésével</string>
     <string name="pref_sync_notification_summary">Értesítés a szinkronizálás állapotáról</string>
     <string name="pref_debug_logging_summary">Írjon hibakeresési információt a rendszernaplóba</string>

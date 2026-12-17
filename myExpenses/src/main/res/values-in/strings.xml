@@ -54,6 +54,16 @@
     <string name="onboarding_privacy_bullet_no_account">Tidak memerlukan pendaftaran akun atau email</string>
     <string name="onboarding_privacy_bullet_local_only">Data keuangan Anda tetap tersimpan eksklusif di perangkat Anda</string>
     <string name="onboarding_privacy_bullet_byoc">Sinkronisasi opsional dengan penyimpanan cloud Anda sendiri (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_path_restore_backup">Pulihkan cadangan</string>
+    <string name="onboarding_path_sync_cloud">Sinkronisasi dari cloud</string>
+    <string name="onboarding_step_restore_title">Pilih cadangan</string>
+    <string name="onboarding_step_sync_title">Pilih backend cloud</string>
+    <string name="onboarding_sqlcrypt_download_title">Unduh modul enkripsi</string>
+    <string name="onboarding_sqlcrypt_download_message">Mengenkripsi database memerlukan pengunduhan modul enkripsi. Apakah Anda ingin mengunduhnya sekarang?</string>
+    <string name="onboarding_no_backups_found">Tidak ada cadangan yang ditemukan.</string>
+    <string name="onboarding_sync_accounts_available">Akun sinkronisasi tersedia.</string>
+    <string name="onboarding_no_sync_accounts_found">Tidak ada akun sinkronisasi yang ditemukan.</string>
+    <string name="onboarding_backups_available">Cadangan tersedia.</string>
     <string name="dialog_confirm_discard_changes">Buang perubahan\?</string>
     <string name="contrib_key_requires">Memerlukan %1$s.</string>
     <string name="licence_status_free">Gratis</string>

@@ -511,6 +511,16 @@
     <string name="onboarding_privacy_bullet_no_account">Tiada pendaftaran akaun atau e-mel diperlukan</string>
     <string name="onboarding_privacy_bullet_local_only">Data kewangan anda kekal secara eksklusif pada peranti anda</string>
     <string name="onboarding_privacy_bullet_byoc">Penyegerakan pilihan dengan storan awan anda sendiri (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_path_restore_backup">Pulihkan sandaran</string>
+    <string name="onboarding_path_sync_cloud">Segerakkan daripada awan</string>
+    <string name="onboarding_step_restore_title">Pilih sandaran</string>
+    <string name="onboarding_step_sync_title">Pilih bahagian belakang awan</string>
+    <string name="onboarding_sqlcrypt_download_title">Muat turun modul penyulitan</string>
+    <string name="onboarding_sqlcrypt_download_message">Menyulitkan pangkalan data memerlukan muat turun modul penyulitan. Adakah anda ingin memuat turunnya sekarang?</string>
+    <string name="onboarding_no_backups_found">Tiada sandaran ditemui.</string>
+    <string name="onboarding_sync_accounts_available">Akaun penyegerakan tersedia.</string>
+    <string name="onboarding_no_sync_accounts_found">Tiada akaun penyegerakan ditemui.</string>
+    <string name="onboarding_backups_available">Sandaran tersedia.</string>
     <string name="contributed_by">%sDisumbang oleh </string>
     <string name="pref_sync_notification_summary">Makluman berkenaan kemajuan penyegerakan</string>
     <string name="pref_debug_logging_summary">Tuli maklumat penyahpepijatan ke dalam log sistem</string>

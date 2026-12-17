@@ -529,6 +529,16 @@
     <string name="onboarding_privacy_bullet_no_account">Nevyžaduje sa žiadna registrácia účtu ani e-mailu</string>
     <string name="onboarding_privacy_bullet_local_only">Vaše finančné údaje zostávajú výlučne vo vašom zariadení</string>
     <string name="onboarding_privacy_bullet_byoc">Voliteľná synchronizácia s vlastným cloudovým úložiskom (WebDAV, Nextcloud, Disk, Dropbox)</string>
+    <string name="onboarding_path_restore_backup">Obnoviť zálohu</string>
+    <string name="onboarding_path_sync_cloud">Synchronizovať z cloudu</string>
+    <string name="onboarding_step_restore_title">Vybrať zálohu</string>
+    <string name="onboarding_step_sync_title">Vybrať cloudový backend</string>
+    <string name="onboarding_sqlcrypt_download_title">Stiahnuť šifrovací modul</string>
+    <string name="onboarding_sqlcrypt_download_message">Zašifrovanie databázy vyžaduje stiahnutie šifrovacieho modulu. Chcete ho teraz stiahnuť?</string>
+    <string name="onboarding_no_backups_found">Nenašli sa žiadne zálohy.</string>
+    <string name="onboarding_sync_accounts_available">K dispozícii sú účty na synchronizáciu.</string>
+    <string name="onboarding_no_sync_accounts_found">Nenašli sa žiadne účty na synchronizáciu.</string>
+    <string name="onboarding_backups_available">K dispozícii sú zálohy.</string>
     <string name="contributed_by">Prispel %s</string>
     <string name="pref_sync_notification_summary">Upozorňovať na priebeh synchronizácie</string>
     <string name="pref_debug_logging_summary">Zapisovať ladiace informácie do systémového protokolu</string>

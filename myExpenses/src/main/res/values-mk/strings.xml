@@ -495,6 +495,16 @@
     <string name="onboarding_privacy_bullet_no_account">Не е потребна регистрација на корисничка сметка или е-пошта</string>
     <string name="onboarding_privacy_bullet_local_only">Вашите финансиски податоци остануваат исклучиво на вашиот уред</string>
     <string name="onboarding_privacy_bullet_byoc">Изборна синхронизација со ваше сопствено облачно складиште (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_path_restore_backup">Врати резервна копија</string>
+    <string name="onboarding_path_sync_cloud">Синхронизирај од облак</string>
+    <string name="onboarding_step_restore_title">Избери резервна копија</string>
+    <string name="onboarding_step_sync_title">Избери облачно складиште</string>
+    <string name="onboarding_sqlcrypt_download_title">Преземи модул за шифрирање</string>
+    <string name="onboarding_sqlcrypt_download_message">Шифрирањето на базата на податоци бара преземање на модулот за шифрирање. Дали сакате да го преземете сега?</string>
+    <string name="onboarding_no_backups_found">Не се пронајдени резервни копии.</string>
+    <string name="onboarding_sync_accounts_available">Достапни се сметки за синхронизација.</string>
+    <string name="onboarding_no_sync_accounts_found">Не се пронајдени сметки за синхронизација.</string>
+    <string name="onboarding_backups_available">Достапни се резервни копии.</string>
     <string name="contributed_by">Придонес од %s</string>
     <string name="pref_sync_notification_summary">Известувања за напредокот на синхронизацијата</string>
     <string name="pref_debug_logging_summary">Запишувај информации за отстранување грешки во системскиот дневник</string>

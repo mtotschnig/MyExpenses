@@ -531,6 +531,16 @@
     <string name="onboarding_privacy_bullet_no_account">Nessun account o registrazione via e-mail richiesta</string>
     <string name="onboarding_privacy_bullet_local_only">I tuoi dati finanziari rimangono esclusivamente sul tuo dispositivo</string>
     <string name="onboarding_privacy_bullet_byoc">Sincronizzazione opzionale con il tuo spazio cloud (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_path_restore_backup">Ripristina un backup</string>
+    <string name="onboarding_path_sync_cloud">Sincronizza dal cloud</string>
+    <string name="onboarding_step_restore_title">Scegli il backup</string>
+    <string name="onboarding_step_sync_title">Scegli il servizio cloud</string>
+    <string name="onboarding_sqlcrypt_download_title">Scarica modulo di crittografia</string>
+    <string name="onboarding_sqlcrypt_download_message">Per crittografare il database è necessario scaricare il modulo di crittografia. Vuoi scaricarlo ora?</string>
+    <string name="onboarding_no_backups_found">Nessun backup trovato.</string>
+    <string name="onboarding_sync_accounts_available">Sono disponibili conti di sincronizzazione.</string>
+    <string name="onboarding_no_sync_accounts_found">Nessun conto di sincronizzazione trovato.</string>
+    <string name="onboarding_backups_available">Sono disponibili dei backup.</string>
     <string name="contributed_by">Contribuito da %s</string>
     <string name="pref_sync_notification_summary">Notifica sull\'avanzamento della sincronizzazione</string>
     <string name="pref_debug_logging_summary">Scrivi le informazioni di debug nel registro di sistema</string>

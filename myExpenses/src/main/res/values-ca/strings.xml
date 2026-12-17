@@ -393,6 +393,16 @@
     <string name="onboarding_privacy_bullet_no_account">No cal registrar cap compte ni correu electrònic</string>
     <string name="onboarding_privacy_bullet_local_only">Les vostres dades financeres romanen exclusivament al vostre dispositiu</string>
     <string name="onboarding_privacy_bullet_byoc">Sincronització opcional amb el vostre propi emmagatzematge al núvol (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_path_restore_backup">Restaura una còpia de seguretat</string>
+    <string name="onboarding_path_sync_cloud">Sincronitza des del núvol</string>
+    <string name="onboarding_step_restore_title">Tria la còpia de seguretat</string>
+    <string name="onboarding_step_sync_title">Tria el servidor al núvol</string>
+    <string name="onboarding_sqlcrypt_download_title">Baixa el mòdul d\'encriptació</string>
+    <string name="onboarding_sqlcrypt_download_message">Encriptar la base de dades requereix baixar el mòdul d\'encriptació. Voleu baixar-lo ara?</string>
+    <string name="onboarding_no_backups_found">No s\'ha trobat cap còpia de seguretat.</string>
+    <string name="onboarding_sync_accounts_available">Hi ha comptes de sincronització disponibles.</string>
+    <string name="onboarding_no_sync_accounts_found">No s\'ha trobat cap compte de sincronització.</string>
+    <string name="onboarding_backups_available">Hi ha còpies de seguretat disponibles.</string>
     <string name="contributed_by">Contribució de %s</string>
     <string name="plan_custom_recurrence_info">Siuplau desi la plantilla. abans. S\'obrirà el projecte a l\'aplicació de calendari on podrà configurar una reaparició personalitzada.</string>
     <string name="button_validate">Valida</string>

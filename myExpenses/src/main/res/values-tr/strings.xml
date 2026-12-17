@@ -527,6 +527,16 @@
     <string name="onboarding_privacy_bullet_no_account">Hesap veya e-posta kaydı gerekmez</string>
     <string name="onboarding_privacy_bullet_local_only">Finansal verileriniz yalnızca cihazınızda kalır</string>
     <string name="onboarding_privacy_bullet_byoc">Kendi bulut depolama alanınızla isteğe bağlı eşzamanlama (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_path_restore_backup">Bir yedeklemeyi geri yükle</string>
+    <string name="onboarding_path_sync_cloud">Buluttan eşzamanla</string>
+    <string name="onboarding_step_restore_title">Yedekleme seçin</string>
+    <string name="onboarding_step_sync_title">Bulut arka ucu seçin</string>
+    <string name="onboarding_sqlcrypt_download_title">Şifreleme modülünü indir</string>
+    <string name="onboarding_sqlcrypt_download_message">Veri tabanını şifrelemek için şifreleme modülünün indirilmesi gerekir. Şimdi indirmek istiyor musunuz?</string>
+    <string name="onboarding_no_backups_found">Yedekleme bulunamadı.</string>
+    <string name="onboarding_sync_accounts_available">Eşzamanlama hesapları mevcut.</string>
+    <string name="onboarding_no_sync_accounts_found">Eşzamanlama hesabı bulunamadı.</string>
+    <string name="onboarding_backups_available">Yedeklemeler mevcut.</string>
     <string name="contributed_by">Katkıda bulunan: %s</string>
     <string name="pref_sync_notification_summary">Eşzamanlama ilerlemesi hakkında bildirim göster</string>
     <string name="pref_debug_logging_summary">Hata ayıklama verilerini sistem günlüğüne yaz</string>

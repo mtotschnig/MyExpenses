@@ -527,6 +527,16 @@
     <string name="onboarding_privacy_bullet_no_account">Не се изисква регистрация на профил или имейл</string>
     <string name="onboarding_privacy_bullet_local_only">Вашите финансови данни остават изключително на вашето устройство</string>
     <string name="onboarding_privacy_bullet_byoc">Синхронизация по избор със собствено облачно хранилище (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_path_restore_backup">Възстановяване на архив</string>
+    <string name="onboarding_path_sync_cloud">Синхронизиране от облака</string>
+    <string name="onboarding_step_restore_title">Избор на архив</string>
+    <string name="onboarding_step_sync_title">Избор на облачно хранилище</string>
+    <string name="onboarding_sqlcrypt_download_title">Изтегляне на модула за криптиране</string>
+    <string name="onboarding_sqlcrypt_download_message">Криптирането на базата данни изисква изтегляне на модула за криптиране. Искате ли да го изтеглите сега?</string>
+    <string name="onboarding_no_backups_found">Не са намерени архиви.</string>
+    <string name="onboarding_sync_accounts_available">Налични са профили за синхронизация.</string>
+    <string name="onboarding_no_sync_accounts_found">Не са намерени профили за синхронизация.</string>
+    <string name="onboarding_backups_available">Налични са архиви.</string>
     <string name="contributed_by">Принос чрез %s</string>
     <string name="pref_sync_notification_summary">Уведомяване за хода на синхронизацията</string>
     <string name="pref_debug_logging_summary">Запис на информация за отстраняване на грешки в системния дневник</string>

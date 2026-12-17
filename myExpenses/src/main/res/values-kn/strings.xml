@@ -525,6 +525,16 @@
     <string name="onboarding_privacy_bullet_no_account">ಯಾವುದೇ ಖಾತೆ ಅಥವಾ ಇಮೇಲ್ ನೋಂದಣಿ ಅಗತ್ಯವಿಲ್ಲ</string>
     <string name="onboarding_privacy_bullet_local_only">ನಿಮ್ಮ ಹಣಕಾಸಿನ ಡೇಟಾ ನಿಮ್ಮ ಸಾಧನದಲ್ಲಿ ಮಾತ್ರ ಉಳಿಯುತ್ತದೆ</string>
     <string name="onboarding_privacy_bullet_byoc">ನಿಮ್ಮ ಸ್ವಂತ ಕ್ಲೌಡ್ ಸ್ಟೋರೇಜ್‌ನೊಂದಿಗೆ ಐಚ್ಛಿಕ ಸಿಂಕ್ (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_path_restore_backup">ಬ್ಯಾಕಪ್ ಮರುಸ್ಥಾಪಿಸಿ</string>
+    <string name="onboarding_path_sync_cloud">ಕ್ಲೌಡ್‌ನಿಂದ ಸಿಂಕ್ ಮಾಡಿ</string>
+    <string name="onboarding_step_restore_title">ಬ್ಯಾಕಪ್ ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="onboarding_step_sync_title">ಕ್ಲೌಡ್ ಬ್ಯಾಕೆಂಡ್ ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="onboarding_sqlcrypt_download_title">ಎನ್‌ಕ್ರಿಪ್ಶನ್ ಮಾಡ್ಯೂಲ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ</string>
+    <string name="onboarding_sqlcrypt_download_message">ಡೇಟಾಬೇಸ್ ಅನ್ನು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಲು ಎನ್‌ಕ್ರಿಪ್ಶನ್ ಮಾಡ್ಯೂಲ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡುವ ಅಗತ್ಯವಿದೆ. ನೀವು ಅದನ್ನು ಈಗಲೇ ಡೌನ್‌ಲೋಡ್ ಮಾಡಲು ಬಯಸುವಿರಾ?</string>
+    <string name="onboarding_no_backups_found">ಯಾವುದೇ ಬ್ಯಾಕಪ್‌ಗಳು ಕಂಡುಬಂದಿಲ್ಲ.</string>
+    <string name="onboarding_sync_accounts_available">ಸಿಂಕ್ ಖಾತೆಗಳು ಲಭ್ಯವಿವೆ.</string>
+    <string name="onboarding_no_sync_accounts_found">ಯಾವುದೇ ಸಿಂಕ್ ಖಾತೆಗಳು ಕಂಡುಬಂದಿಲ್ಲ.</string>
+    <string name="onboarding_backups_available">ಬ್ಯಾಕಪ್‌ಗಳು ಲಭ್ಯವಿವೆ.</string>
     <string name="contributed_by">%s ಕೊಡುಗೆ ನೀಡಿದೆ</string>
     <string name="pref_sync_notification_summary">ಸಿಂಕ್ರೊನೈಸೇಶನ್ ಪ್ರಗತಿಯ ಬಗ್ಗೆ ತಿಳಿಸಿ</string>
     <string name="pref_debug_logging_summary">ಡೀಬಗ್ ಮಾಡುವ ಮಾಹಿತಿಯನ್ನು ಸಿಸ್ಟಮ್ ಲಾಗ್‌ಗೆ ಬರೆಯಿರಿ</string>

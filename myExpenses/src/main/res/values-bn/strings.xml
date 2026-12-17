@@ -544,6 +544,16 @@
     <string name="onboarding_privacy_bullet_no_account">কোনো অ্যাকাউন্ট বা ইমেল নিবন্ধনের প্রয়োজন নেই</string>
     <string name="onboarding_privacy_bullet_local_only">আপনার আর্থিক ডেটা শুধুমাত্র আপনার ডিভাইসেই থাকে</string>
     <string name="onboarding_privacy_bullet_byoc">আপনার নিজস্ব ক্লাউড স্টোরেজের সাথে ঐচ্ছিক সিঙ্ক (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_path_restore_backup">ব্যাকআপ পুনরুদ্ধার করুন</string>
+    <string name="onboarding_path_sync_cloud">ক্লাউড থেকে সিঙ্ক করুন</string>
+    <string name="onboarding_step_restore_title">ব্যাকআপ নির্বাচন করুন</string>
+    <string name="onboarding_step_sync_title">ক্লাউড ব্যাকএন্ড নির্বাচন করুন</string>
+    <string name="onboarding_sqlcrypt_download_title">এনক্রিপশন মডিউল ডাউনলোড করুন</string>
+    <string name="onboarding_sqlcrypt_download_message">ডাটাবেস এনক্রিপ্ট করার জন্য এনক্রিপশন মডিউল ডাউনলোড করা প্রয়োজন। আপনি কি এখনই এটি ডাউনলোড করতে চান?</string>
+    <string name="onboarding_no_backups_found">কোনো ব্যাকআপ পাওয়া যায়নি।</string>
+    <string name="onboarding_sync_accounts_available">সিঙ্ক অ্যাকাউন্ট উপলব্ধ রয়েছে।</string>
+    <string name="onboarding_no_sync_accounts_found">কোনো সিঙ্ক অ্যাকাউন্ট পাওয়া যায়নি।</string>
+    <string name="onboarding_backups_available">ব্যাকআপ উপলব্ধ রয়েছে।</string>
     <string name="contributed_by">অবদান রেখেছেন %s</string>
     <string name="pref_sync_notification_summary">সিঙ্ক্রোনাইজেশন অগ্রগতি সম্পর্কে অবহিত করুন</string>
     <string name="pref_debug_logging_summary">ডিবাগিং তথ্য সিস্টেম লগে লিখুন</string>

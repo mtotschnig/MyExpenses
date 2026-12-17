@@ -578,6 +578,16 @@
     <string name="onboarding_privacy_bullet_no_account">Nu necesită înregistrare de cont sau e-mail</string>
     <string name="onboarding_privacy_bullet_local_only">Datele dvs. financiare rămân exclusiv pe dispozitivul dvs.</string>
     <string name="onboarding_privacy_bullet_byoc">Sincronizare opțională cu propriul spațiu de stocare în cloud (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_path_restore_backup">Restaurați o copie de rezervă</string>
+    <string name="onboarding_path_sync_cloud">Sincronizați din cloud</string>
+    <string name="onboarding_step_restore_title">Alegeți copia de rezervă</string>
+    <string name="onboarding_step_sync_title">Alegeți serviciul cloud</string>
+    <string name="onboarding_sqlcrypt_download_title">Descărcați modulul de criptare</string>
+    <string name="onboarding_sqlcrypt_download_message">Criptarea bazei de date necesită descărcarea modulului de criptare. Doriți să îl descărcați acum?</string>
+    <string name="onboarding_no_backups_found">Nu s-au găsit copii de rezervă.</string>
+    <string name="onboarding_sync_accounts_available">Sunt disponibile conturi de sincronizare.</string>
+    <string name="onboarding_no_sync_accounts_found">Nu s-au găsit conturi de sincronizare.</string>
+    <string name="onboarding_backups_available">Sunt disponibile copii de rezervă.</string>
     <string name="licence_validation_error_device_limit_exceeded">Limita dispozitivului a fost depășită. Vă rugăm să eliminați licența de pe un alt dispozitiv.</string>
     <string name="licence_removal_information" tools:ignore="PluralsCandidate">Dacă nu mai aveți nevoie de funcționalitate premium pe acest dispozitiv, puteți elimina cheia de licență. Acest lucru eliberează cheia pentru activare pe încă un alt dispozitiv. Cheia poate fi activată pe până la %d dispozitive.</string>
     <string name="feature_deprecated">Învechit</string>

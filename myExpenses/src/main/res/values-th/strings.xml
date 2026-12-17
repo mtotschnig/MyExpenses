@@ -325,6 +325,16 @@
     <string name="onboarding_privacy_bullet_no_account">ไม่จำเป็นต้องลงทะเบียนบัญชีหรืออีเมล</string>
     <string name="onboarding_privacy_bullet_local_only">ข้อมูลทางการเงินของคุณจะอยู่บนอุปกรณ์ของคุณเท่านั้น</string>
     <string name="onboarding_privacy_bullet_byoc">ซิงค์กับพื้นที่จัดเก็บข้อมูลบนคลาวด์ของคุณเองได้ตามต้องการ (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_path_restore_backup">กู้คืนข้อมูลสำรอง</string>
+    <string name="onboarding_path_sync_cloud">ซิงค์จากคลาวด์</string>
+    <string name="onboarding_step_restore_title">เลือกข้อมูลสำรอง</string>
+    <string name="onboarding_step_sync_title">เลือกบริการคลาวด์</string>
+    <string name="onboarding_sqlcrypt_download_title">ดาวน์โหลดโมดูลการเข้ารหัส</string>
+    <string name="onboarding_sqlcrypt_download_message">การเข้ารหัสฐานข้อมูลจำเป็นต้องดาวน์โหลดโมดูลการเข้ารหัส คุณต้องการดาวน์โหลดตอนนี้หรือไม่?</string>
+    <string name="onboarding_no_backups_found">ไม่พบข้อมูลสำรอง</string>
+    <string name="onboarding_sync_accounts_available">พบบัญชีสำหรับการซิงค์</string>
+    <string name="onboarding_no_sync_accounts_found">ไม่พบบัญชีสำหรับการซิงค์</string>
+    <string name="onboarding_backups_available">พบข้อมูลสำรอง</string>
     <string name="pref_protection_device_lock_screen_title">หน้าจอล็อกอุปกรณ์</string>
     <string name="gdpr_consent_button_no">ชำระเงินสำหรับเวอร์ชันไม่มีโฆษณา</string>
     <string name="budget_table_header_budgeted">งบประมาณที่กำหนดไว้</string>

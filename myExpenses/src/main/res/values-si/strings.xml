@@ -373,6 +373,16 @@
     <string name="onboarding_privacy_bullet_no_account">ගිණුමක් හෝ විද්‍යුත් තැපැල් ලියාපදිංචියක් අවශ්‍ය නොවේ</string>
     <string name="onboarding_privacy_bullet_local_only">ඔබේ මූල්‍ය දත්ත ඔබේ උපාංගයේ පමණක් පවතී</string>
     <string name="onboarding_privacy_bullet_byoc">ඔබේම වලාකුළු ආචයනය සමඟ විකල්ප සමමුහුර්තකරණය (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_path_restore_backup">උපස්ථයක් ප්‍රතිසාධනය කරන්න</string>
+    <string name="onboarding_path_sync_cloud">වලාකුළෙන් සමමුහුර්ත කරන්න</string>
+    <string name="onboarding_step_restore_title">උපස්ථය තෝරන්න</string>
+    <string name="onboarding_step_sync_title">වලාකුළු සේවාව තෝරන්න</string>
+    <string name="onboarding_sqlcrypt_download_title">සංකේතන මොඩියුලය බාගන්න</string>
+    <string name="onboarding_sqlcrypt_download_message">දත්ත ගබඩාව සංකේතනය කිරීම සඳහා සංකේතන මොඩියුලය බාගැනීම අවශ්‍ය වේ. ඔබට එය දැන් බාගැනීමට අවශ්‍යද?</string>
+    <string name="onboarding_no_backups_found">උපස්ථ කිසිවක් හමු නොවීය.</string>
+    <string name="onboarding_sync_accounts_available">සමමුහුර්ත ගිණුම් තිබේ.</string>
+    <string name="onboarding_no_sync_accounts_found">සමමුහුර්ත ගිණුම් කිසිවක් හමු නොවීය.</string>
+    <string name="onboarding_backups_available">උපස්ථ තිබේ.</string>
     <string name="backup_error_passphrase_decryption">සුරැකි උපස්ථ මුරවැකිය විකේතනය කළ නොහැක. කරුණාකර සැකසීම් තුළ ඔබේ මුරවැකිය යළි සකසන්න.</string>
     <string name="account_type_investment">ආයෝජන</string>
     <string name="contrib_feature_ad_free_label">දැන්වීම් නොමැත</string>

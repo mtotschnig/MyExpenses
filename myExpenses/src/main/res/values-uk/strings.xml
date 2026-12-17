@@ -539,6 +539,16 @@
     <string name="onboarding_privacy_bullet_no_account">Реєстрація облікового запису або електронної пошти не потрібна</string>
     <string name="onboarding_privacy_bullet_local_only">Ваші фінансові дані залишаються виключно на вашому пристрої</string>
     <string name="onboarding_privacy_bullet_byoc">Необов\'язкова синхронізація з вашим власним хмарним сховищем (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_path_restore_backup">Відновити резервну копію</string>
+    <string name="onboarding_path_sync_cloud">Синхронізувати з хмари</string>
+    <string name="onboarding_step_restore_title">Вибрати резервну копію</string>
+    <string name="onboarding_step_sync_title">Вибрати хмарне сховище</string>
+    <string name="onboarding_sqlcrypt_download_title">Завантажити модуль шифрування</string>
+    <string name="onboarding_sqlcrypt_download_message">Для шифрування бази даних потрібно завантажити модуль шифрування. Завантажити його зараз?</string>
+    <string name="onboarding_no_backups_found">Резервних копій не знайдено.</string>
+    <string name="onboarding_sync_accounts_available">Доступні рахунки для синхронізації.</string>
+    <string name="onboarding_no_sync_accounts_found">Рахунків для синхронізації не знайдено.</string>
+    <string name="onboarding_backups_available">Доступні резервні копії.</string>
     <string name="contributed_by">Внесок зроблено %s</string>
     <string name="pref_sync_notification_summary">Повідомляти про хід синхронізації</string>
     <string name="pref_debug_logging_summary">Записувати інформацію налагоджування в системний журнал</string>

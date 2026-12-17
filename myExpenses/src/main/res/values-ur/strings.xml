@@ -438,6 +438,16 @@
     <string name="onboarding_privacy_bullet_no_account">کسی اکاؤنٹ یا ای میل رجسٹریشن کی ضرورت نہیں</string>
     <string name="onboarding_privacy_bullet_local_only">آپ کا مالیاتی ڈیٹا صرف آپ کے آلے پر رہتا ہے</string>
     <string name="onboarding_privacy_bullet_byoc">آپ کے اپنے کلاؤڈ اسٹوریج کے ساتھ اختیاری مطابقت پذیری (WebDAV، Nextcloud، Drive، Dropbox)</string>
+    <string name="onboarding_path_restore_backup">بیک اپ بحال کریں</string>
+    <string name="onboarding_path_sync_cloud">کلاؤڈ سے مطابقت پذیر کریں</string>
+    <string name="onboarding_step_restore_title">بیک اپ منتخب کریں</string>
+    <string name="onboarding_step_sync_title">کلاؤڈ بیک اینڈ منتخب کریں</string>
+    <string name="onboarding_sqlcrypt_download_title">انکرپشن ماڈیول ڈاؤن لوڈ کریں</string>
+    <string name="onboarding_sqlcrypt_download_message">ڈیٹا بیس کو انکرپٹ کرنے کے لیے انکرپشن ماڈیول ڈاؤن لوڈ کرنا ضروری ہے۔ کیا آپ اسے ابھی ڈاؤن لوڈ کرنا چاہتے ہیں؟</string>
+    <string name="onboarding_no_backups_found">کوئی بیک اپ نہیں ملا۔</string>
+    <string name="onboarding_sync_accounts_available">مطابقت پذیری کے اکاؤنٹس دستیاب ہیں۔</string>
+    <string name="onboarding_no_sync_accounts_found">مطابقت پذیری کا کوئی اکاؤنٹ نہیں ملا۔</string>
+    <string name="onboarding_backups_available">بیک اپس دستیاب ہیں۔</string>
     <string name="contributed_by">%s کے ذریعے تعاون کیا گیا</string>
     <string name="pref_sync_notification_summary">مطابقت پذیری کی پیشرفت کے بارے میں مطلع کریں</string>
     <string name="feature_deprecated">فرسودہ</string>

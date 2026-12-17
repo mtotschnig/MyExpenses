@@ -485,6 +485,16 @@
     <string name="onboarding_privacy_bullet_no_account">계정이나 이메일 등록이 필요하지 않습니다</string>
     <string name="onboarding_privacy_bullet_local_only">재무 데이터는 오직 사용자 기기에만 저장됩니다</string>
     <string name="onboarding_privacy_bullet_byoc">자신의 클라우드 저장소와 선택적 동기화 (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_path_restore_backup">백업 복원</string>
+    <string name="onboarding_path_sync_cloud">클라우드에서 동기화</string>
+    <string name="onboarding_step_restore_title">백업 선택</string>
+    <string name="onboarding_step_sync_title">클라우드 백엔드 선택</string>
+    <string name="onboarding_sqlcrypt_download_title">암호화 모듈 다운로드</string>
+    <string name="onboarding_sqlcrypt_download_message">데이터베이스를 암호화하려면 암호화 모듈을 다운로드해야 합니다. 지금 다운로드하시겠습니까?</string>
+    <string name="onboarding_no_backups_found">백업을 찾을 수 없습니다.</string>
+    <string name="onboarding_sync_accounts_available">동기화 계정을 사용할 수 있습니다.</string>
+    <string name="onboarding_no_sync_accounts_found">동기화 계정을 찾을 수 없습니다.</string>
+    <string name="onboarding_backups_available">백업을 사용할 수 있습니다.</string>
     <string name="contributed_by">기여자: %s</string>
     <string name="pref_sync_notification_summary">동기화 진행 상황에 대해 알림</string>
     <string name="pref_debug_logging_summary">디버깅 정보를 시스템 로그에 기록</string>

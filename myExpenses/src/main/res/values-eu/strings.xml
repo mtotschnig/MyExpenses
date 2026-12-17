@@ -520,6 +520,16 @@
     <string name="onboarding_privacy_bullet_no_account">Ez da konturik edo posta elektroniko bidezko erregistrorik behar</string>
     <string name="onboarding_privacy_bullet_local_only">Zure finantza-datuak zure gailuan bakarrik gordetzen dira</string>
     <string name="onboarding_privacy_bullet_byoc">Aukerako sinkronizazioa zure hodeiko biltegiratzearekin (WebDAV, Nextcloud, Drive, Dropbox)</string>
+    <string name="onboarding_path_restore_backup">Leheneratu babeskopia bat</string>
+    <string name="onboarding_path_sync_cloud">Sinkronizatu hodeitik</string>
+    <string name="onboarding_step_restore_title">Aukeratu babeskopia</string>
+    <string name="onboarding_step_sync_title">Aukeratu hodeiko zerbitzua</string>
+    <string name="onboarding_sqlcrypt_download_title">Deskargatu zifratze-modulua</string>
+    <string name="onboarding_sqlcrypt_download_message">Datu-basea zifratzeko zifratze-modulua deskargatu behar da. Orain deskargatu nahi duzu?</string>
+    <string name="onboarding_no_backups_found">Ez da babeskopiarik aurkitu.</string>
+    <string name="onboarding_sync_accounts_available">Sinkronizazio-kontuak eskuragarri daude.</string>
+    <string name="onboarding_no_sync_accounts_found">Ez da sinkronizazio-konturik aurkitu.</string>
+    <string name="onboarding_backups_available">Babeskopiak eskuragarri daude.</string>
     <string name="contributed_by">%s-(r)en laguntzaz</string>
     <string name="pref_sync_notification_summary">Jakinarazi sinkronizazioaren aurreratzeari buruz</string>
     <string name="pref_debug_logging_summary">Idatzi arazketa informazioa sistemaren egunkarian</string>
