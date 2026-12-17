@@ -15,6 +15,7 @@ import android.widget.LinearLayout
 import android.widget.ListView
 import androidx.appcompat.app.AlertDialog
 import androidx.core.os.BundleCompat
+import androidx.core.view.isVisible
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayout.OnTabSelectedListener
 import org.totschnig.myexpenses.R
@@ -22,7 +23,8 @@ import org.totschnig.myexpenses.activity.OnboardingActivity
 import org.totschnig.myexpenses.databinding.RestoreFromCloudBinding
 import org.totschnig.myexpenses.sync.json.AccountMetaData
 
-class RestoreFromCloudDialogFragment : DialogViewBinding<RestoreFromCloudBinding>(),
+class RestoreFromCloudDialogFragment :
+    DialogViewBinding<RestoreFromCloudBinding>(),
     DialogInterface.OnClickListener,
     OnItemClickListener {
     private var backupAdapter: ArrayAdapter<String>? = null
@@ -43,7 +45,8 @@ class RestoreFromCloudDialogFragment : DialogViewBinding<RestoreFromCloudBinding
         if (backups.isNotEmpty()) {
             backupAdapter = ArrayAdapter(
                 requireActivity(),
-                android.R.layout.simple_list_item_single_choice, backups
+                android.R.layout.simple_list_item_single_choice,
+                backups
             )
             binding.backupList.adapter = backupAdapter
             binding.backupList.choiceMode = AbsListView.CHOICE_MODE_SINGLE
@@ -58,7 +61,8 @@ class RestoreFromCloudDialogFragment : DialogViewBinding<RestoreFromCloudBinding
         if (syncAccounts.isNotEmpty()) {
             binding.syncAccountList.adapter = ArrayAdapter(
                 requireActivity(),
-                android.R.layout.simple_list_item_multiple_choice, syncAccounts
+                android.R.layout.simple_list_item_multiple_choice,
+                syncAccounts
             )
             binding.syncAccountList.choiceMode = AbsListView.CHOICE_MODE_MULTIPLE
             binding.syncAccountList.onItemClickListener = this
@@ -81,8 +85,19 @@ class RestoreFromCloudDialogFragment : DialogViewBinding<RestoreFromCloudBinding
 
             override fun onTabReselected(tab: TabLayout.Tab) {}
         })
+        if (binding.tabs.tabCount == 1) {
+            binding.tabs.visibility = View.GONE
+        }
         setTabVisibility(binding.tabs.getTabAt(0)!!, View.VISIBLE)
-        val dialog = builder.setTitle(R.string.onboarding_restore_from_cloud)
+        val titleRes = when {
+            backups.isNotEmpty() && syncAccounts.isEmpty() ->
+                R.string.onboarding_path_restore_backup
+
+            syncAccounts.isNotEmpty() && backups.isEmpty() -> R.string.onboarding_path_sync_cloud
+
+            else -> R.string.onboarding_restore_from_cloud
+        }
+        val dialog = builder.setTitle(titleRes)
             .setPositiveButton(android.R.string.ok, this)
             .setNegativeButton(android.R.string.cancel, null)
             .create()
@@ -94,9 +109,7 @@ class RestoreFromCloudDialogFragment : DialogViewBinding<RestoreFromCloudBinding
         getContentForTab(tab).visibility = visibility
     }
 
-    private fun getContentForTab(tab: TabLayout.Tab): LinearLayout {
-        return tab.tag as LinearLayout
-    }
+    private fun getContentForTab(tab: TabLayout.Tab): LinearLayout = tab.tag as LinearLayout
 
     private fun findListView(parent: LinearLayout): ListView? {
         for (i in 0 until parent.childCount) {
@@ -120,7 +133,8 @@ class RestoreFromCloudDialogFragment : DialogViewBinding<RestoreFromCloudBinding
             val activeContent = activeContent
             val activeList = findListView(activeContent)
             if (activeContent.id == R.id.backup_list_container) {
-                if (binding.passwordLayout.passwordLayout.visibility == View.VISIBLE && TextUtils.isEmpty(
+                if (binding.passwordLayout.passwordLayout.isVisible &&
+                    TextUtils.isEmpty(
                         binding.passwordLayout.passwordEdit.text.toString()
                     )
                 ) {
@@ -141,24 +155,31 @@ class RestoreFromCloudDialogFragment : DialogViewBinding<RestoreFromCloudBinding
             val id = contentForTab.id
             if (id == R.id.backup_list_container) {
                 val password =
-                    if (binding.passwordLayout.passwordLayout.visibility == View.VISIBLE) binding.passwordLayout.passwordEdit.text.toString() else null
+                    if (binding.passwordLayout.passwordLayout.isVisible) {
+                        binding.passwordLayout.passwordEdit.text.toString()
+                    } else {
+                        null
+                    }
                 activity.setupFromBackup(
                     backups[findListView(contentForTab)!!.checkedItemPosition],
                     password
                 )
             } else if (id == R.id.sync_account_list_container) {
-                activity.setupFromSyncAccounts(syncAccounts.filterIndexed { index, _ ->
-                    findListView(
-                        contentForTab
-                    )!!.isItemChecked(index)
-                })
+                activity.setupFromSyncAccounts(
+                    syncAccounts.filterIndexed { index, _ ->
+                        findListView(
+                            contentForTab
+                        )!!.isItemChecked(index)
+                    }
+                )
             }
         }
     }
 
     private val syncAccounts: ArrayList<AccountMetaData>
         get() = BundleCompat.getParcelableArrayList(
-            requireArguments(), KEY_SYNC_ACCOUNT_LIST,
+            requireArguments(),
+            KEY_SYNC_ACCOUNT_LIST,
             AccountMetaData::class.java
         )!!
     private val backups: ArrayList<String>
@@ -178,7 +199,7 @@ class RestoreFromCloudDialogFragment : DialogViewBinding<RestoreFromCloudBinding
         private const val KEY_SYNC_ACCOUNT_LIST = "syncAccountList"
         fun newInstance(
             backupList: List<String>,
-            syncAccountList: List<AccountMetaData>,
+            syncAccountList: List<AccountMetaData>
         ): RestoreFromCloudDialogFragment {
             val arguments = Bundle(2)
             arguments.putStringArrayList(KEY_BACKUP_LIST, ArrayList(backupList))

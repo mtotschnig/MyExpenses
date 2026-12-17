@@ -485,7 +485,6 @@
     <string name="onboarding_privacy_bullet_no_account">계정이나 이메일 등록이 필요하지 않습니다</string>
     <string name="onboarding_privacy_bullet_local_only">재무 데이터는 오직 사용자 기기에만 저장됩니다</string>
     <string name="onboarding_privacy_bullet_byoc">자신의 클라우드 저장소와 선택적 동기화 (WebDAV, Nextcloud, Drive, Dropbox)</string>
-    <string name="onboarding_restore_dialog_title">기존 데이터 복원</string>
     <string name="contributed_by">기여자: %s</string>
     <string name="pref_sync_notification_summary">동기화 진행 상황에 대해 알림</string>
     <string name="pref_debug_logging_summary">디버깅 정보를 시스템 로그에 기록</string>

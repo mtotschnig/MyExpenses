@@ -11,7 +11,7 @@ import org.totschnig.myexpenses.feature.BankingFeature
 import org.totschnig.myexpenses.model2.Bank
 
 @Keep
-class BankingFeatureImpl: BankingFeature {
+class BankingFeatureImpl : BankingFeature {
 
     override val bankingActivityClass: Class<out Activity>
         get() = Banking::class.java
@@ -22,20 +22,41 @@ class BankingFeatureImpl: BankingFeature {
         accountTypeId: Long,
         fragmentManager: FragmentManager
     ) {
-        BankingSyncFragment.newInstance(bankId, accountId, accountTypeId).show(fragmentManager, "BANKING_SYNC")
-
+        BankingSyncFragment.newInstance(bankId, accountId, accountTypeId)
+            .show(fragmentManager, "BANKING_SYNC")
     }
 
-    override val bankIconRenderer: @Composable() (Modifier, Bank) -> Unit = { modifier, bank -> BankIconImpl(modifier, bank) }
+    override val bankIconRenderer:
+        @Composable()
+        (Modifier, Bank) -> Unit =
+        { modifier, bank -> BankIconImpl(modifier, bank) }
+
+    override val onboardingStepRenderer: (
+    @Composable (
+        onBeforeDbWrite: (() -> Unit) -> Unit,
+        onComplete: () -> Unit,
+        onBusyChanged: (Boolean) -> Unit,
+        onShowMessage: (String, () -> Unit) -> Unit
+    ) -> Unit
+    ) = { onBeforeDbWrite, onComplete, onBusyChanged, onShowMessage ->
+        BankingOnboardingStep(
+            onBeforeDbWrite = onBeforeDbWrite,
+            onComplete = onComplete,
+            onBusyChanged = onBusyChanged,
+            onShowMessage = onShowMessage
+        )
+    }
 
     override fun bankIcon(bank: Bank) = bank.asWellKnown?.icon
 
     override fun syncMenuTitle(context: Context) = try {
         context.getString(R.string.menu_sync_account) + " (FinTS)"
-    } catch (_: Exception) { super.syncMenuTitle(context) }
+    } catch (_: Exception) {
+        super.syncMenuTitle(context)
+    }
 
-    override fun resolveAttributeLabel(context: Context, finTsAttribute: FinTsAttribute): String {
-        return when(finTsAttribute) {
+    override fun resolveAttributeLabel(context: Context, finTsAttribute: FinTsAttribute): String =
+        when (finTsAttribute) {
             FinTsAttribute.EREF -> R.string.eref_label
             FinTsAttribute.KREF -> R.string.kref_label
             FinTsAttribute.MREF -> R.string.mref_label
@@ -44,6 +65,4 @@ class BankingFeatureImpl: BankingFeature {
             FinTsAttribute.SALDO -> R.string.saldo
             else -> null
         }?.let { context.getString(it) } ?: finTsAttribute.name
-    }
-
 }

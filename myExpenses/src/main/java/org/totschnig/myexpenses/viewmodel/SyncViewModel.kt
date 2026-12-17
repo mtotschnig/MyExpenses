@@ -9,8 +9,6 @@ import android.accounts.AuthenticatorException
 import android.accounts.OperationCanceledException
 import android.app.Application
 import android.content.ContentProviderOperation
-import android.content.ContentResolver
-import android.content.ContentUris
 import android.content.ContentValues
 import android.database.sqlite.SQLiteConstraintException
 import android.os.Bundle
@@ -25,15 +23,11 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.parcelize.Parcelize
-import org.json.JSONArray
 import org.totschnig.myexpenses.MyApplication
-import org.totschnig.myexpenses.db2.addDeleteAccountOperations
 import org.totschnig.myexpenses.db2.createAccount
 import org.totschnig.myexpenses.db2.findAccountByUuid
-import org.totschnig.myexpenses.db2.findAccountByUuidWithExtraColumn
 import org.totschnig.myexpenses.db2.loadAccount
 import org.totschnig.myexpenses.db2.requireAccountTypeForSync
-import org.totschnig.myexpenses.db2.storeCustomFractionDigitsSync
 import org.totschnig.myexpenses.db2.storeExchangeRate
 import org.totschnig.myexpenses.db2.toContentValues
 import org.totschnig.myexpenses.model.generateUuid
@@ -41,13 +35,11 @@ import org.totschnig.myexpenses.model2.Account
 import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.provider.DbUtils
 import org.totschnig.myexpenses.provider.KEY_EXCHANGE_RATE
-import org.totschnig.myexpenses.provider.KEY_KEY
 import org.totschnig.myexpenses.provider.KEY_LABEL
 import org.totschnig.myexpenses.provider.KEY_ROWID
 import org.totschnig.myexpenses.provider.KEY_SEALED
 import org.totschnig.myexpenses.provider.KEY_SYNC_ACCOUNT_NAME
 import org.totschnig.myexpenses.provider.KEY_UUID
-import org.totschnig.myexpenses.provider.KEY_VALUE
 import org.totschnig.myexpenses.provider.TransactionProvider
 import org.totschnig.myexpenses.provider.filter.Operation
 import org.totschnig.myexpenses.provider.useAndMapToList
@@ -114,32 +106,11 @@ open class SyncViewModel(application: Application) : ContentResolvingAndroidView
         )
     }
 
-    protected fun doSave(
-        accountIn: Account,
-        resumeExisting: Boolean = false
-    ) {
-        val existingId = if (resumeExisting && accountIn.syncAccountName != null) {
-            accountIn.uuid?.let { uuid ->
-                repository.findAccountByUuidWithExtraColumn(uuid, KEY_SYNC_ACCOUNT_NAME)
-                    ?.takeIf { it.second == accountIn.syncAccountName }
-                    ?.first
-            }
-        } else {
-            null
-        }
-
-        val account = if (existingId != null) {
-            check(repository.loadAccount(existingId)?.currency == accountIn.currency) {
-                "The selected sync account uses a different currency than the local account."
-            }
-            repository.storeCustomFractionDigitsSync(currencyContext[accountIn.currency])
-            accountIn.copy(id = existingId)
-        } else {
-            val accountType = repository.requireAccountTypeForSync(accountIn.type!!.name)
-            repository.createAccount(
-                accountIn.copy(type = accountType)
-            )
-        }
+    protected fun doSave(accountIn: Account) {
+        val accountType = repository.requireAccountTypeForSync(accountIn.type!!.name)
+        val account = repository.createAccount(
+            accountIn.copy(type = accountType)
+        )
         val homeCurrency = currencyContext.homeCurrencyUnit
         repository.storeExchangeRate(
             account.id,
@@ -377,104 +348,22 @@ open class SyncViewModel(application: Application) : ContentResolvingAndroidView
         )
     }
 
-    protected fun saveSyncAccountsForSetup(
-        accounts: List<Account>,
-        accountName: String
-    ) {
-        val selectedKeys = accounts.mapNotNull { account ->
-            account.uuid?.let { PendingSyncAccount(accountName, it) }
-        }.toSet()
-        val previouslyTracked = loadPendingSyncAccounts(contentResolver)
-        val newlyTracked = mutableSetOf<PendingSyncAccount>()
-        val resumedCurrencies = mutableSetOf<String>()
-        val ops = ArrayList<ContentProviderOperation>()
-        val homeCurrency = currencyContext.homeCurrencyString
+    protected fun saveSyncAccountsForSetup(accounts: List<Account>) {
+        DbUtils.resetUncompletedDatabase(getApplication())
+        val ops = ArrayList<ContentProviderOperation>(accounts.size)
 
         accounts.forEach { accountIn ->
-            val existingId = if (accountIn.syncAccountName != null) {
-                accountIn.uuid?.let { uuid ->
-                    repository.findAccountByUuidWithExtraColumn(uuid, KEY_SYNC_ACCOUNT_NAME)
-                        ?.takeIf { it.second == accountIn.syncAccountName }
-                        ?.first
-                }
-            } else {
-                null
+            val accountType = repository.requireAccountTypeForSync(accountIn.type!!.name)
+            val uuid = accountIn.uuid ?: generateUuid()
+            val values = accountIn.copy(type = accountType).toContentValues().apply {
+                put(KEY_UUID, uuid)
+                put(KEY_EXCHANGE_RATE, accountIn.exchangeRate)
             }
-
-            if (existingId != null) {
-                check(repository.loadAccount(existingId)?.currency == accountIn.currency) {
-                    "The selected sync account uses a different currency than the local account."
-                }
-                resumedCurrencies.add(accountIn.currency)
-                ops.add(
-                    ContentProviderOperation.newInsert(
-                        ContentUris.appendId(
-                            TransactionProvider.ACCOUNT_EXCHANGE_RATE_URI.buildUpon(),
-                            existingId
-                        )
-                            .appendEncodedPath(accountIn.currency)
-                            .appendEncodedPath(homeCurrency)
-                            .build()
-                    )
-                        .withValue(KEY_EXCHANGE_RATE, accountIn.exchangeRate)
-                        .build()
-                )
-            } else {
-                val accountType = repository.requireAccountTypeForSync(accountIn.type!!.name)
-                val uuid = accountIn.uuid ?: generateUuid()
-                val values = accountIn.copy(type = accountType).toContentValues().apply {
-                    put(KEY_UUID, uuid)
-                    put(KEY_EXCHANGE_RATE, accountIn.exchangeRate)
-                }
-                ops.add(
-                    ContentProviderOperation.newInsert(TransactionProvider.ACCOUNTS_URI)
-                        .withValues(values)
-                        .build()
-                )
-                newlyTracked.add(PendingSyncAccount(accountName, uuid))
-            }
-        }
-
-        val abandoned = previouslyTracked - selectedKeys
-        abandoned.forEach { (backend, uuid) ->
-            val staleId = repository.findAccountByUuidWithExtraColumn(
-                uuid,
-                KEY_SYNC_ACCOUNT_NAME
-            )
-                ?.takeIf { it.second == backend }
-                ?.first
-            if (staleId != null) {
-                addDeleteAccountOperations(ops, staleId)
-            }
-        }
-
-        val abandonedManualUuid = OnboardingViewModel.loadPendingManualAccountUuid(contentResolver)
-        if (abandonedManualUuid != null) {
-            val staleManualId = repository.findAccountByUuidWithExtraColumn(
-                abandonedManualUuid,
-                KEY_SYNC_ACCOUNT_NAME
-            )
-                ?.takeIf { it.second == null }
-                ?.first
-            if (staleManualId != null) {
-                addDeleteAccountOperations(ops, staleManualId)
-            }
-            ops.add(OnboardingViewModel.deletePendingManualAccountUuidOperation())
-        }
-
-        val activeTracked = (previouslyTracked - abandoned) + newlyTracked
-        if (activeTracked != previouslyTracked) {
             ops.add(
-                if (activeTracked.isEmpty()) {
-                    deletePendingSyncAccountsOperation()
-                } else {
-                    savePendingSyncAccountsOperation(activeTracked)
-                }
+                ContentProviderOperation.newInsert(TransactionProvider.ACCOUNTS_URI)
+                    .withValues(values)
+                    .build()
             )
-        }
-
-        resumedCurrencies.forEach { currency ->
-            repository.storeCustomFractionDigitsSync(currencyContext[currency])
         }
 
         if (ops.isNotEmpty()) {
@@ -486,7 +375,8 @@ open class SyncViewModel(application: Application) : ContentResolvingAndroidView
 
     fun setupFromSyncAccounts(
         accountUuids: List<String>,
-        accountName: String
+        accountName: String,
+        onBeforeDbWrite: () -> Unit = {}
     ) {
         viewModelScope.launch(context = coroutineContext()) {
             val result = getSyncBackendProvider(
@@ -510,12 +400,12 @@ open class SyncViewModel(application: Application) : ContentResolvingAndroidView
                         "Could not load all selected sync accounts. Please try again."
                     )
                 }
-                saveSyncAccountsForSetup(accounts, accountName)
-                GenericAccountService.activateSync(accountName, prefHandler)
+                onBeforeDbWrite()
+                saveSyncAccountsForSetup(accounts)
                 if (!prefHandler.commitBoolean(PrefKey.ONBOARDING_COMPLETED, true)) {
                     throw IOException("Failed to persist onboarding completion")
                 }
-                clearPendingSyncSetup(contentResolver)
+                GenericAccountService.activateSync(accountName, prefHandler)
             }
             _syncSetupResult.value = result
         }
@@ -541,53 +431,8 @@ open class SyncViewModel(application: Application) : ContentResolvingAndroidView
             emit(kotlin.runCatching { doSave(account) })
         }
 
-    data class PendingSyncAccount(val backend: String, val uuid: String)
-
     companion object {
         const val KEY_ORIGINAL_ACCOUNT_NAME = "originalAccountName"
-        private const val KEY_PENDING_SYNC_SETUP_ACCOUNTS = "pending_sync_setup_accounts"
-
-        fun loadPendingSyncAccounts(contentResolver: ContentResolver): Set<PendingSyncAccount> =
-            DbUtils.loadSetting(contentResolver, KEY_PENDING_SYNC_SETUP_ACCOUNTS)
-                ?.let { encoded ->
-                    runCatching {
-                        val array = JSONArray(encoded)
-                        buildSet {
-                            for (i in 0 until array.length()) {
-                                val entry = array.getJSONArray(i)
-                                if (entry.length() == 2) {
-                                    add(PendingSyncAccount(entry.getString(0), entry.getString(1)))
-                                }
-                            }
-                        }
-                    }.getOrNull()
-                }
-                .orEmpty()
-
-        private fun savePendingSyncAccountsOperation(
-            accounts: Set<PendingSyncAccount>
-        ): ContentProviderOperation {
-            val encoded = JSONArray().apply {
-                accounts.forEach { put(JSONArray(listOf(it.backend, it.uuid))) }
-            }.toString()
-            return ContentProviderOperation.newInsert(TransactionProvider.SETTINGS_URI)
-                .withValue(KEY_KEY, KEY_PENDING_SYNC_SETUP_ACCOUNTS)
-                .withValue(KEY_VALUE, encoded)
-                .build()
-        }
-
-        fun deletePendingSyncAccountsOperation(): ContentProviderOperation =
-            ContentProviderOperation.newDelete(TransactionProvider.SETTINGS_URI)
-                .withSelection("$KEY_KEY = ?", arrayOf(KEY_PENDING_SYNC_SETUP_ACCOUNTS))
-                .build()
-
-        fun clearPendingSyncSetup(contentResolver: ContentResolver) {
-            contentResolver.delete(
-                TransactionProvider.SETTINGS_URI,
-                "$KEY_KEY = ?",
-                arrayOf(KEY_PENDING_SYNC_SETUP_ACCOUNTS)
-            )
-        }
     }
 
     @Parcelize

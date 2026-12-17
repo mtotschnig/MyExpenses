@@ -4,9 +4,12 @@
   <CurrentIssues>
     <ID>ComplexCondition:Banking.kt:Banking$tanRequested.value == null &amp;&amp; tanMediumRequested.value == null &amp;&amp; pushTanRequested.value == null &amp;&amp; secMechRequested.value == null</ID>
     <ID>ComplexCondition:Banking.kt:isSupported &amp;&amp; supportedGvs.size &gt; 1 &amp;&amp; config != null &amp;&amp; (config.alreadyImported || config.isSelected)</ID>
+    <ID>ComplexCondition:BankingViewModel.kt:BankingViewModel$!skipDuplicateCheck &amp;&amp; bankingCredentials.isNew &amp;&amp; banks.value.any { it.blz == bankingCredentials.blz &amp;&amp; it.userId == bankingCredentials.user }</ID>
     <ID>CyclomaticComplexMethod:Banking.kt:@Composable fun AccountRow</ID>
+    <ID>CyclomaticComplexMethod:Banking.kt:@Composable internal fun AccountSelectionContent</ID>
     <ID>CyclomaticComplexMethod:Banking.kt:Banking$@Composable private fun SetupDialog</ID>
     <ID>CyclomaticComplexMethod:Banking.kt:Banking$@OptIn(ExperimentalMaterial3Api::class) override fun onCreate</ID>
+    <ID>CyclomaticComplexMethod:BankingViewModel.kt:BankingViewModel$fun addBank</ID>
     <ID>CyclomaticComplexMethod:BankingViewModel.kt:BankingViewModel$fun importAccounts</ID>
     <ID>CyclomaticComplexMethod:BankingViewModel.kt:BankingViewModel$fun syncAccount</ID>
     <ID>CyclomaticComplexMethod:BankingViewModel.kt:BankingViewModel.MyHBCICallback$override fun callback</ID>
@@ -18,6 +21,7 @@
     <ID>LongMethod:BankingViewModel.kt:BankingViewModel$fun importAccounts</ID>
     <ID>LongMethod:BankingViewModel.kt:BankingViewModel$fun syncAccount</ID>
     <ID>LongMethod:BankingViewModel.kt:BankingViewModel.MyHBCICallback$override fun callback</ID>
+    <ID>MagicNumber:Banking.kt:365</ID>
     <ID>MagicNumber:BankingViewModel.kt:BankingViewModel$20</ID>
     <ID>MagicNumber:BankingViewModel.kt:BankingViewModel$3</ID>
     <ID>MagicNumber:BankingViewModel.kt:BankingViewModel$443</ID>
@@ -83,27 +87,12 @@
     <ID>MagicNumber:WellKnownBank.kt:WellKnownBank.TARGO$192</ID>
     <ID>MagicNumber:WellKnownBank.kt:WellKnownBank.VOLKSBANK$101</ID>
     <ID>MagicNumber:WellKnownBank.kt:WellKnownBank.VOLKSBANK$178</ID>
-    <ID>MaxLineLength:Banking.kt:Banking$CrashHandler.report(IllegalStateException("Expected non-null AccountInformation"))</ID>
-    <ID>MaxLineLength:Banking.kt:Banking$contentDescription = stringResource(id = androidx.appcompat.R.string.abc_action_bar_up_description)</ID>
-    <ID>MaxLineLength:Banking.kt:Banking$id == 0L || selectedAccounts.none { it.key != index &amp;&amp; it.value.targetAccountId == id }</ID>
-    <ID>MaxLineLength:Banking.kt:Banking$if</ID>
-    <ID>MaxLineLength:Banking.kt:Banking$text = stringResource(id = if (bankingCredentials.value.isNew) RF.string.add_new_bank else RF.string.enter_pin)</ID>
-    <ID>MaxLineLength:Banking.kt:Banking$val</ID>
-    <ID>MaxLineLength:Banking.kt:if</ID>
     <ID>MaxLineLength:BankingCredentials.kt:BankingCredentials$get() = bankLeitZahl.all { it.isDigit() } &amp;&amp; bankLeitZahl.length == 8 &amp;&amp; user.isNotEmpty() &amp;&amp; !password.isNullOrEmpty()</ID>
-    <ID>MaxLineLength:BankingFeatureImpl.kt:BankingFeatureImpl$override val bankIconRenderer: @Composable() (Modifier, Bank) -&gt; Unit = { modifier, bank -&gt; BankIconImpl(modifier, bank) }</ID>
     <ID>MaxLineLength:BankingSyncFragment.kt:BankingSyncFragment$BankingCredentials.fromBank((workState.value as BankingViewModel.WorkState.BankLoaded).bank)</ID>
     <ID>MaxLineLength:BankingViewModel.kt:BankingViewModel$"(select $KEY_VALUE from $TABLE_TRANSACTION_ATTRIBUTES left join $TABLE_ATTRIBUTES on $KEY_ATTRIBUTE_ID = $TABLE_ATTRIBUTES.$KEY_ROWID WHERE $KEY_ATTRIBUTE_NAME = ? and $KEY_TRANSACTIONID = $VIEW_EXTENDED.$KEY_ROWID) = ? "</ID>
-    <ID>MaxLineLength:BankingViewModel.kt:BankingViewModel$?.</ID>
-    <ID>MaxLineLength:BankingViewModel.kt:BankingViewModel$if</ID>
-    <ID>MaxLineLength:BankingViewModel.kt:BankingViewModel$it.iban == konto.iban || (it.number == konto.number &amp;&amp; it.subnumber == konto.subnumber)</ID>
-    <ID>MaxLineLength:BankingViewModel.kt:BankingViewModel$val</ID>
-    <ID>MaxLineLength:BankingViewModel.kt:BankingViewModel.MyHBCICallback$throwAndReport(HBCI_Exception("Flicker not yet implemented for ${bankingCredentials.blz} Please contact support@myexpenses.mobi !"))</ID>
-    <ID>NewLineAtEndOfFile:Banking.kt:org.totschnig.fints.Banking.kt</ID>
+    <ID>MaxLineLength:BankingViewModel.kt:BankingViewModel.MyHBCICallback$"Flicker not yet implemented for ${bankingCredentials.blz} Please contact support@myexpenses.mobi !"</ID>
     <ID>NewLineAtEndOfFile:BankingCredentials.kt:org.totschnig.fints.BankingCredentials.kt</ID>
-    <ID>NewLineAtEndOfFile:BankingFeatureImpl.kt:org.totschnig.fints.BankingFeatureImpl.kt</ID>
     <ID>NewLineAtEndOfFile:BankingSyncFragment.kt:org.totschnig.fints.BankingSyncFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:BankingViewModel.kt:org.totschnig.fints.BankingViewModel.kt</ID>
     <ID>NewLineAtEndOfFile:FinTSComponent.kt:org.totschnig.fints.FinTSComponent.kt</ID>
     <ID>NewLineAtEndOfFile:HbciConverter.kt:org.totschnig.fints.HbciConverter.kt</ID>
     <ID>NewLineAtEndOfFile:KontoExt.kt:org.totschnig.fints.KontoExt.kt</ID>
@@ -113,6 +102,5 @@
     <ID>TooGenericExceptionCaught:BankingViewModel.kt:BankingViewModel.MyHBCICallback$e: Exception</ID>
     <ID>TooManyFunctions:BankingViewModel.kt:BankingViewModel : ContentResolvingAndroidViewModel</ID>
     <ID>TooManyFunctions:Composables.kt:org.totschnig.fints.Composables.kt</ID>
-    <ID>WildcardImport:Banking.kt:import org.totschnig.fints.BankingViewModel.WorkState.*</ID>
   </CurrentIssues>
 </SmellBaseline>

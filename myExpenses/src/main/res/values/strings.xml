@@ -548,7 +548,18 @@
     <string name="onboarding_privacy_bullet_no_account">No account or email registration required</string>
     <string name="onboarding_privacy_bullet_local_only">Your financial data stays exclusively on your device</string>
     <string name="onboarding_privacy_bullet_byoc">Optional sync with your own cloud storage (WebDAV, Nextcloud, Drive, Dropbox)</string>
-    <string name="onboarding_restore_dialog_title">Restore Existing Data</string>
+    <string name="onboarding_path_restore_backup">Restore a backup</string>
+    <string name="onboarding_path_sync_cloud">Sync from cloud</string>
+    <string name="onboarding_step_restore_title">Choose backup</string>
+    <string name="onboarding_step_sync_title">Choose cloud backend</string>
+    <string name="onboarding_sqlcrypt_download_title">Download encryption module</string>
+    <string name="onboarding_sqlcrypt_download_message">Encrypting the database requires downloading the encryption module. Do you want to download it now?</string>
+    <string name="onboarding_no_backups_found">No backups found.</string>
+    <!-- Appended after onboarding_no_backups_found when the selected cloud backend contains sync accounts instead of backups. -->
+    <string name="onboarding_sync_accounts_available">Sync accounts are available.</string>
+    <string name="onboarding_no_sync_accounts_found">No sync accounts found.</string>
+    <!-- Appended after onboarding_no_sync_accounts_found when the selected cloud backend contains backups instead of sync accounts. -->
+    <string name="onboarding_backups_available">Backups are available.</string>
     <string name="contributed_by">Contributed by %s</string>
     <string name="pref_sync_notification_summary">Notify about synchronization progress</string>
     <string name="pref_debug_logging_summary">Write debugging information into system log</string>

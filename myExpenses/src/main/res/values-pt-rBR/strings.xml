@@ -537,7 +537,6 @@
     <string name="onboarding_privacy_bullet_no_account">Não requer conta nem cadastro de e-mail</string>
     <string name="onboarding_privacy_bullet_local_only">Seus dados financeiros permanecem exclusivamente no seu dispositivo</string>
     <string name="onboarding_privacy_bullet_byoc">Sincronização opcional com seu próprio armazenamento em nuvem (WebDAV, Nextcloud, Drive, Dropbox)</string>
-    <string name="onboarding_restore_dialog_title">Restaurar dados existentes</string>
     <string name="contributed_by">Contribuído por %s</string>
     <string name="pref_sync_notification_summary">Notificar sobre o progresso da sincronização</string>
     <string name="pref_debug_logging_summary">Escreva informações de depuração no registro do sistema</string>

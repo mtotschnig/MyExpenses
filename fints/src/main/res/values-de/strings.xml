@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="add_new_bank">Bank hinzufügen</string>
     <string name="select_accounts">Konten auswählen</string>
     <string name="enter_pin">Passwort eingegeben</string>
     <string name="login_name">Anmeldename</string>
@@ -36,10 +35,10 @@
     <string name="saldo">Saldo</string>
     <string name="load">Laden</string>
     <string name="import_into">Importieren nach</string>
-    <string name="select_accounts_help_1">Wählen Sie die Konten aus, die Sie mit <i>Meine Ausgaben</i> verwalten möchten.</string>
+    <string name="select_accounts_help_1"><![CDATA[Wählen Sie die Konten aus, die Sie mit <i>Meine Ausgaben</i> verwalten möchten.]]></string>
     <string name="select_accounts_help_2">Sie können diese entweder in ein neues Konto importieren, oder ein bestehendes Konto (mit der Ausnahme von Bargeldkonten) als Ziel auswählen. In letzterem Fall, müssen Sie den Eröffnungssaldo manuell anpassen.</string>
-    <string name="select_accounts_help_3">Nicht alle Banken erlauben den Zugriff auf alle Konten über eine Schnittstelle, die <i>Meine Ausgaben</i> versteht (Zum Beispiel funktionieren bei den Sparkassen Kreditkarten nicht). Am Startbildschirm, wenn ein mit der Bank verknüpftes Konto dargestellt wird, wählen Sie zur Aktualisierung im Menü <i>{update}</i>.</string>
-    <string name="fints_intro_1"><i>Meine Ausgaben</i> erlaubt das Laden von Konto-Informationen (Buchungsverlauf) von ihrer Bank in Deutschland, sofern diese FinTS unterstützt. Das Auslösen von Zahlungen wird nicht unterstützt.</string>
+    <string name="select_accounts_help_3"><![CDATA[Nicht alle Banken erlauben den Zugriff auf alle Konten über eine Schnittstelle, die <i>Meine Ausgaben</i> versteht (Zum Beispiel funktionieren bei den Sparkassen Kreditkarten nicht). Am Startbildschirm, wenn ein mit der Bank verknüpftes Konto dargestellt wird, wählen Sie zur Aktualisierung im Menü <i>%s</i>.]]></string>
+    <string name="fints_intro_1"><![CDATA[<i>Meine Ausgaben</i> erlaubt das Laden von Konto-Informationen (Buchungsverlauf) von ihrer Bank in Deutschland, sofern diese FinTS unterstützt. Das Auslösen von Zahlungen wird nicht unterstützt.]]></string>
     <string name="fints_intro_2">Von den Einstellungen aus können weitere Bankzugänge konfiguriert werden.</string>
     <string name="tan_medium_selection_prompt">Bitte wählen Sie die Bezeichnung des gewünschten TAN-Mediums aus:</string>
     <string name="checkbox_should_save_selection_label">Auswahl speichern</string>

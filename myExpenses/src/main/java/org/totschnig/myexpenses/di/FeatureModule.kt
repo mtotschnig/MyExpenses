@@ -41,7 +41,7 @@ open class FeatureModule {
     }
 
     @Provides
-    fun provideBankingFeature(): BankingFeature? = bankingFeature ?: try {
+    open fun provideBankingFeature(): BankingFeature? = bankingFeature ?: try {
         (
             Class.forName("org.totschnig.fints.BankingFeatureImpl").getConstructor()
                 .newInstance() as BankingFeature

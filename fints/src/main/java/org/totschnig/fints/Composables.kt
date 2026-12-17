@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
@@ -59,6 +60,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentType
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.fromHtml
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -92,12 +95,14 @@ fun ColumnScope.BankingCredentials(
         }
 
         ExposedDropdownMenuBox(
-            modifier = Modifier.align(Alignment.CenterHorizontally),
+            modifier = Modifier.fillMaxWidth(),
             expanded = expanded && searchResults.isNotEmpty(),
             onExpandedChange = { expanded = it }
         ) {
             OutlinedTextField(
-                modifier = Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryEditable),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryEditable),
                 enabled = credentials.isNew,
                 keyboardOptions = KeyboardOptions(
                     keyboardType = KeyboardType.Text,
@@ -165,7 +170,7 @@ fun ColumnScope.BankingCredentials(
     }
     OutlinedTextField(
         modifier = Modifier
-            .align(Alignment.CenterHorizontally)
+            .fillMaxWidth()
             .semantics { this.contentType = ContentType.Username },
         enabled = credentials.isNew,
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
@@ -191,7 +196,7 @@ fun ColumnScope.BankingCredentials(
     var showPassword by remember { mutableStateOf(false) }
     OutlinedTextField(
         modifier = Modifier
-            .align(Alignment.CenterHorizontally)
+            .fillMaxWidth()
             .semantics { this.contentType = ContentType.Password }
             .optional(focusRequester) { this.focusRequester(it) },
         visualTransformation = if (showPassword) {
@@ -530,6 +535,20 @@ fun Error(errorMessage: String?) {
             text = it
         )
     }
+}
+
+@Composable
+fun Help(parts: List<String>) {
+    val html = parts.joinToString(" ")
+    val text = remember(html) { AnnotatedString.fromHtml(html) }
+    Text(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(bottom = 8.dp),
+        text = text,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        style = MaterialTheme.typography.bodyMedium
+    )
 }
 
 @Preview

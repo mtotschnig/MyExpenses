@@ -64,6 +64,7 @@ import org.totschnig.myexpenses.model2.ICategoryInfo
 import org.totschnig.myexpenses.preference.PrefHandler
 import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.preference.dynamicExchangeRates
+import org.totschnig.myexpenses.preference.isOnboardingCompleted
 import org.totschnig.myexpenses.provider.DataBaseAccount.Companion.AGGREGATE_HOME_CURRENCY_CODE
 import org.totschnig.myexpenses.provider.DataBaseAccount.Companion.GROUPING_AGGREGATE
 import org.totschnig.myexpenses.provider.DataBaseAccount.Companion.HOME_AGGREGATE_ID
@@ -1145,6 +1146,22 @@ abstract class BaseTransactionProvider : ContentProvider() {
             prefHandler.putBoolean(PrefKey.ENCRYPT_DATABASE, encrypt)
         }
         return result
+    }
+
+    @Synchronized
+    open fun resetUncompletedDatabase() {
+        check(!prefHandler.isOnboardingCompleted) {
+            "Refusing to reset database after onboarding is completed"
+        }
+        _helper?.close()
+        _helper = null
+        currencyContext.onDatabaseClosed()
+        val dataDir = File(getInternalAppDir(), "databases")
+        listOf(false, true).forEach { encrypted ->
+            val dbFile = File(dataDir, provideDatabaseName(encrypted))
+            dbFile.delete()
+            deleteDatabaseSidecars(dbFile)
+        }
     }
 
     private fun deleteDatabaseSidecars(dbFile: File) {

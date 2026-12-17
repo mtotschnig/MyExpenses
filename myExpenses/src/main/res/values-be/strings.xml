@@ -366,7 +366,6 @@
     <string name="onboarding_privacy_bullet_no_account">Рэгістрацыя ўліковага запісу або электроннай пошты не патрабуецца</string>
     <string name="onboarding_privacy_bullet_local_only">Вашы фінансавыя дадзеныя застаюцца выключна на вашай прыладзе</string>
     <string name="onboarding_privacy_bullet_byoc">Неабавязковая сінхранізацыя з уласным воблачным сховішчам (WebDAV, Nextcloud, Drive, Dropbox)</string>
-    <string name="onboarding_restore_dialog_title">Аднавіць існуючыя дадзеныя</string>
     <string name="dialog_contrib_reminder_remove_limitation">Выдаліце гэтае абмежаванне і атрымайце доступ да дадатковых функцый, абнавіўшы <i>{app_name}</i>.</string>
     <string name="dialog_command_disabled_insert_transfer">Для аперацый перадачы патрабуецца другі акаўнт.</string>
     <string name="dialog_remind_rate_how_many_stars">Колькі зорачак вы б паставілі {app_name}?</string>

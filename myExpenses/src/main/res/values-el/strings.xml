@@ -509,7 +509,6 @@
     <string name="onboarding_privacy_bullet_no_account">Δεν απαιτείται δημιουργία λογαριασμού ή εγγραφή με email</string>
     <string name="onboarding_privacy_bullet_local_only">Τα οικονομικά σας δεδομένα παραμένουν αποκλειστικά στη συσκευή σας</string>
     <string name="onboarding_privacy_bullet_byoc">Προαιρετικός συγχρονισμός με τον δικό σας χώρο αποθήκευσης στο σύννεφο (WebDAV, Nextcloud, Drive, Dropbox)</string>
-    <string name="onboarding_restore_dialog_title">Επαναφορά υπαρχόντων δεδομένων</string>
     <string name="pref_sync_notification_summary">Ειδοποίηση σχετικά με την πρόοδο του συγχρονισμού</string>
     <string name="pref_debug_logging_summary">Εγγραφή πληροφοριών εντοπισμού σφαλμάτων στο αρχείο καταγραφής συστήματος</string>
     <string name="plan_custom_recurrence_info">Αποθηκεύστε πρώτα το πρότυπο. Στη συνέχεια, το σχέδιο θα ανοίξει στην εφαρμογή ημερολογίου, όπου μπορείτε να ορίσετε μια προσαρμοσμένη περιοδικότητα.</string>

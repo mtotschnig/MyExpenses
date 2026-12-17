@@ -373,7 +373,6 @@
     <string name="onboarding_privacy_bullet_no_account">ගිණුමක් හෝ විද්‍යුත් තැපැල් ලියාපදිංචියක් අවශ්‍ය නොවේ</string>
     <string name="onboarding_privacy_bullet_local_only">ඔබේ මූල්‍ය දත්ත ඔබේ උපාංගයේ පමණක් පවතී</string>
     <string name="onboarding_privacy_bullet_byoc">ඔබේම වලාකුළු ආචයනය සමඟ විකල්ප සමමුහුර්තකරණය (WebDAV, Nextcloud, Drive, Dropbox)</string>
-    <string name="onboarding_restore_dialog_title">පවතින දත්ත ප්‍රතිසාධනය කරන්න</string>
     <string name="backup_error_passphrase_decryption">සුරැකි උපස්ථ මුරවැකිය විකේතනය කළ නොහැක. කරුණාකර සැකසීම් තුළ ඔබේ මුරවැකිය යළි සකසන්න.</string>
     <string name="account_type_investment">ආයෝජන</string>
     <string name="contrib_feature_ad_free_label">දැන්වීම් නොමැත</string>

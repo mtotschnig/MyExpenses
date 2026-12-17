@@ -5,13 +5,14 @@ import android.os.Bundle
 import android.view.Menu
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.compose.setContent
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.withResumed
 import com.evernote.android.state.State
+import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
 import org.totschnig.myexpenses.MyApplication
 import org.totschnig.myexpenses.R
@@ -29,14 +30,18 @@ import org.totschnig.myexpenses.provider.KEY_SYNC_ACCOUNT_NAME
 import org.totschnig.myexpenses.sync.BackendService
 import org.totschnig.myexpenses.sync.GenericAccountService.Companion.getAccountNames
 import org.totschnig.myexpenses.sync.json.AccountMetaData
+import org.totschnig.myexpenses.ui.SnackbarAction
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import org.totschnig.myexpenses.util.distrib.DistributionHelper.versionNumber
 import org.totschnig.myexpenses.util.safeMessage
 import org.totschnig.myexpenses.viewmodel.CurrencyViewModel
+import org.totschnig.myexpenses.viewmodel.OnboardingPath
+import org.totschnig.myexpenses.viewmodel.OnboardingStep
 import org.totschnig.myexpenses.viewmodel.OnboardingViewModel
-import org.totschnig.myexpenses.viewmodel.PendingOnboardingAction
 import org.totschnig.myexpenses.viewmodel.RestoreViewModel.Companion.KEY_BACKUP_FROM_SYNC
+import org.totschnig.myexpenses.viewmodel.RestoreViewModel.Companion.KEY_ENCRYPT
 import org.totschnig.myexpenses.viewmodel.RestoreViewModel.Companion.KEY_PASSWORD
+import org.totschnig.myexpenses.viewmodel.SqlCryptContinuation
 import org.totschnig.myexpenses.viewmodel.SyncViewModel.SyncAccountData
 import org.totschnig.myexpenses.widget.updateAllWidgets
 
@@ -46,15 +51,10 @@ class OnboardingActivity : SyncBackendSetupActivity() {
 
     private lateinit var onBackPressedCallback: OnBackPressedCallback
 
-    private val startBanking =
-        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-            if (result.resultCode == RESULT_OK) {
-                start()
-            }
-        }
-
     @State
     var accountName: String? = null
+
+    private val syncAccounts = mutableStateOf<List<String>>(emptyList())
 
     override val drawToTopEdge = true
 
@@ -81,7 +81,6 @@ class OnboardingActivity : SyncBackendSetupActivity() {
                 CrashHandler.report(e)
             }
         }
-        viewModel.refreshEncryptionState()
 
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -106,7 +105,6 @@ class OnboardingActivity : SyncBackendSetupActivity() {
                                 start()
                             }.onFailure { throwable ->
                                 viewModel.isExecuting = false
-                                viewModel.refreshEncryptionState()
                                 showDismissibleSnackBar(throwable.safeMessage)
                             }
                             syncViewModel.syncSetupResultProcessed()
@@ -118,10 +116,7 @@ class OnboardingActivity : SyncBackendSetupActivity() {
 
         onBackPressedCallback = object : OnBackPressedCallback(false) {
             override fun handleOnBackPressed() {
-                val previousChapter = viewModel.uiState.value.activeChapter?.previous()
-                if (previousChapter != null) {
-                    viewModel.navigateToChapter(previousChapter)
-                } else {
+                if (!viewModel.navigateBack()) {
                     isEnabled = false
                     onBackPressedDispatcher.onBackPressed()
                 }
@@ -132,10 +127,12 @@ class OnboardingActivity : SyncBackendSetupActivity() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.uiState.collect { state ->
-                    onBackPressedCallback.isEnabled = state.activeChapter?.previous() != null
+                    onBackPressedCallback.isEnabled = state.currentStep.previous() != null
                 }
             }
         }
+
+        refreshSyncAccounts()
 
         setContent {
             AppTheme {
@@ -144,24 +141,32 @@ class OnboardingActivity : SyncBackendSetupActivity() {
                     currencies = currencyViewModel.currenciesFromEnum,
                     defaultCurrencyCode = currencyViewModel.default.code,
                     accountTypes = AccountType.initialAccountTypes,
-                    syncAccounts = getAccountNames(this).toList(),
+                    syncAccounts = syncAccounts.value,
                     availableSyncBackends = BackendService.allAvailable(this)
                         .map { it.id to it.label },
-                    onRestoreLocalClick = {
-                        withResultCallbackLauncher.launch(
-                            Intent(this, BackupRestoreActivity::class.java).apply {
-                                action = BackupRestoreActivity.ACTION_RESTORE
-                            }
-                        )
+                    onSafeguardsNext = { path ->
+                        if (viewModel.uiState.value.safeguards.sqlEncrypt && !isSqlCryptLoaded) {
+                            viewModel.requestSqlCryptConfirmation(
+                                SqlCryptContinuation.AdvanceFromSafeguards(path)
+                            )
+                        } else {
+                            advanceFromSafeguards(path)
+                        }
                     },
-                    onRestoreCloudClick = { account ->
+                    onRestoreLocalClick = {
+                        if (viewModel.uiState.value.restore.encryptDatabase && !isSqlCryptLoaded) {
+                            viewModel.requestSqlCryptConfirmation(
+                                SqlCryptContinuation.LaunchLocalRestore
+                            )
+                        } else {
+                            launchLocalRestore(viewModel.uiState.value.restore.encryptDatabase)
+                        }
+                    },
+                    onSelectCloudAccount = { account ->
                         fetchAccountData(account)
                     },
                     onStartSyncBackendClick = { backendId ->
                         startSetup(backendId)
-                    },
-                    onStartBankingClick = {
-                        contribFeatureCalled(ContribFeature.BANKING, null)
                     },
                     onLearnMoreEncrypt = {
                         ConfirmationDialogFragment.newInstance(
@@ -192,19 +197,59 @@ class OnboardingActivity : SyncBackendSetupActivity() {
                         ).show(supportFragmentManager, "ENCRYPT")
                     },
                     onGetStartedClick = {
-                        viewModel.applyPrivacySettings()
-                        executeOrDeferForEncryption(
-                            PendingOnboardingAction.GetStarted(viewModel.currentAccount)
+                        if (viewModel.uiState.value.safeguards.sqlEncrypt && !isSqlCryptLoaded) {
+                            viewModel.requestSqlCryptConfirmation(
+                                SqlCryptContinuation.AdvanceFromSafeguards(OnboardingPath.MANUAL)
+                            )
+                        } else {
+                            viewModel.saveAccountAndComplete()
+                        }
+                    },
+                    onConfirmSqlCryptDownload = {
+                        if (viewModel.confirmSqlCryptDownload() != null) {
+                            requireSqlCrypt()
+                        }
+                    },
+                    onDismissSqlCryptConfirmation = {
+                        viewModel.dismissSqlCryptConfirmation()
+                    },
+                    bankingTrialInfo = ContribFeature.BANKING.fullInfo(this).takeIf {
+                        !licenceHandler.hasAccessTo(ContribFeature.BANKING)
+                    },
+                    bankingStepContent = {
+                        bankingFeature.onboardingStepRenderer?.invoke(
+                            { onReady -> viewModel.prepareForBanking(onReady) },
+                            {
+                                if (prefHandler.commitBoolean(PrefKey.ONBOARDING_COMPLETED, true)) {
+                                    start()
+                                } else {
+                                    showSnackBar("Failed to persist onboarding completion")
+                                }
+                            },
+                            viewModel::setBankingBusy,
+                            { message, onDismissed ->
+                                showDismissibleSnackBar(
+                                    message,
+                                    object : Snackbar.Callback() {
+                                        override fun onDismissed(
+                                            transientBottomBar: Snackbar?,
+                                            event: Int
+                                        ) {
+                                            if (event == DISMISS_EVENT_SWIPE ||
+                                                event == DISMISS_EVENT_ACTION ||
+                                                event == DISMISS_EVENT_TIMEOUT
+                                            ) {
+                                                onDismissed()
+                                            }
+                                        }
+                                    }
+                                )
+                            }
                         )
                     }
                 )
             }
         }
-    }
-
-    override fun onResume() {
-        super.onResume()
-        viewModel.refreshEncryptionState()
     }
 
     override fun onCreateOptionsMenu(menu: Menu) = false
@@ -222,72 +267,156 @@ class OnboardingActivity : SyncBackendSetupActivity() {
 
     override val createAccountTaskShouldQueryLocalAccounts = false
 
+    override fun onResume() {
+        super.onResume()
+        refreshSyncAccounts()
+    }
+
+    private fun refreshSyncAccounts() {
+        syncAccounts.value = getAccountNames(this).toList()
+    }
+
     override fun onReceiveSyncAccountData(data: SyncAccountData) {
         lifecycleScope.launch {
             lifecycle.withResumed {
+                refreshSyncAccounts()
                 accountName = data.accountName
-                if (data.backups.isNotEmpty() || data.remoteAccounts.isNotEmpty()) {
-                    if (checkForDuplicateUuids(data.remoteAccounts)) {
-                        showSnackBar("Found accounts with duplicate uuids")
-                    } else {
-                        RestoreFromCloudDialogFragment.newInstance(
-                            data.backups,
-                            data.remoteAccounts
-                        )
-                            .show(supportFragmentManager, FRAGMENT_TAG_RESTORE)
+                when (viewModel.uiState.value.currentStep) {
+                    OnboardingStep.RestoreBackup -> {
+                        when {
+                            data.backups.isNotEmpty() -> {
+                                RestoreFromCloudDialogFragment.newInstance(
+                                    data.backups,
+                                    emptyList()
+                                ).show(supportFragmentManager, FRAGMENT_TAG_RESTORE)
+                            }
+
+                            data.remoteAccounts.isNotEmpty() -> {
+                                showSnackBar(
+                                    message = getString(R.string.onboarding_no_backups_found) +
+                                        " " +
+                                        getString(R.string.onboarding_sync_accounts_available),
+                                    duration = Snackbar.LENGTH_LONG,
+                                    snackBarAction = SnackbarAction(
+                                        getString(R.string.onboarding_path_sync_cloud)
+                                    ) {
+                                        viewModel.selectPath(OnboardingPath.SYNC)
+                                    }
+                                )
+                            }
+
+                            else -> {
+                                showSnackBar(R.string.onboarding_no_backups_found)
+                            }
+                        }
                     }
-                } else {
-                    showSnackBar("Neither backups nor sync accounts found")
+
+                    OnboardingStep.SyncBackendSelect -> {
+                        when {
+                            data.remoteAccounts.isNotEmpty() -> {
+                                if (checkForDuplicateUuids(data.remoteAccounts)) {
+                                    showSnackBar("Found accounts with duplicate uuids")
+                                } else {
+                                    RestoreFromCloudDialogFragment.newInstance(
+                                        emptyList(),
+                                        data.remoteAccounts
+                                    ).show(supportFragmentManager, FRAGMENT_TAG_RESTORE)
+                                }
+                            }
+
+                            data.backups.isNotEmpty() -> {
+                                showSnackBar(
+                                    message =
+                                        getString(R.string.onboarding_no_sync_accounts_found) +
+                                            " " +
+                                            getString(R.string.onboarding_backups_available),
+                                    duration = Snackbar.LENGTH_LONG,
+                                    snackBarAction = SnackbarAction(
+                                        getString(R.string.onboarding_path_restore_backup)
+                                    ) {
+                                        viewModel.selectPath(OnboardingPath.RESTORE)
+                                    }
+                                )
+                            }
+
+                            else -> {
+                                showSnackBar(R.string.onboarding_no_sync_accounts_found)
+                            }
+                        }
+                    }
+
+                    else -> Unit
                 }
             }
         }
     }
 
+    private fun advanceFromSafeguards(path: OnboardingPath) {
+        when (path) {
+            OnboardingPath.MANUAL -> viewModel.navigateToStep(OnboardingStep.ManualAccountSetup)
+
+            OnboardingPath.SYNC -> viewModel.navigateToStep(OnboardingStep.SyncBackendSelect)
+
+            OnboardingPath.BANKING -> if (licenceHandler.hasTrialAccessTo(ContribFeature.BANKING)) {
+                contribFeatureCalled(ContribFeature.BANKING, null)
+            } else {
+                contribFeatureRequested(ContribFeature.BANKING, null)
+            }
+
+            OnboardingPath.RESTORE -> viewModel.navigateToStep(OnboardingStep.RestoreBackup)
+        }
+    }
+
+    private fun launchLocalRestore(encrypt: Boolean) {
+        withResultCallbackLauncher.launch(
+            Intent(this, BackupRestoreActivity::class.java).apply {
+                action = BackupRestoreActivity.ACTION_RESTORE
+                putExtra(KEY_ENCRYPT, encrypt)
+            }
+        )
+    }
+
+    private fun launchCloudBackupRestore(
+        syncAccountName: String,
+        backup: String,
+        password: String?,
+        encrypt: Boolean
+    ) {
+        doRestore(
+            Bundle(4).apply {
+                putString(KEY_SYNC_ACCOUNT_NAME, syncAccountName)
+                putString(KEY_BACKUP_FROM_SYNC, backup)
+                putString(KEY_PASSWORD, password)
+                putBoolean(KEY_ENCRYPT, encrypt)
+            }
+        )
+    }
+
     override fun onSqlCryptReady() {
-        viewModel.pendingAction.value?.let { action ->
-            viewModel.setPendingAction(null)
+        viewModel.consumePendingSqlCryptContinuation()?.let { continuation ->
             featureManager.initActivity(this)
-            executeAction(action)
+            when (continuation) {
+                is SqlCryptContinuation.AdvanceFromSafeguards ->
+                    advanceFromSafeguards(continuation.path)
+
+                SqlCryptContinuation.LaunchLocalRestore ->
+                    launchLocalRestore(encrypt = true)
+
+                is SqlCryptContinuation.LaunchCloudBackupRestore ->
+                    launchCloudBackupRestore(
+                        syncAccountName = continuation.accountName,
+                        backup = continuation.backup,
+                        password = continuation.password,
+                        encrypt = true
+                    )
+            }
         }
     }
 
     override fun onFeatureError(throwable: Throwable, feature: Feature?) {
         super.onFeatureError(throwable, feature)
         if (feature == null || feature == Feature.SQLCRYPT) {
-            viewModel.setPendingAction(null)
-        }
-    }
-
-    private fun executeOrDeferForEncryption(action: PendingOnboardingAction) {
-        if (viewModel.isBusy) return
-
-        if (prefHandler.encryptDatabase && !isSqlCryptLoaded) {
-            viewModel.setPendingAction(action)
-            requireSqlCrypt()
-        } else {
-            executeAction(action)
-        }
-    }
-
-    private fun executeAction(action: PendingOnboardingAction) {
-        when (action) {
-            is PendingOnboardingAction.GetStarted ->
-                viewModel.saveAccountAndComplete(action.account)
-
-            PendingOnboardingAction.Banking -> launchBanking()
-
-            is PendingOnboardingAction.SyncAccounts -> launchSyncAccounts(
-                action.uuids,
-                action.accountName
-            )
-
-            is PendingOnboardingAction.BackupRestore -> doRestore(
-                Bundle(4).apply {
-                    putString(KEY_SYNC_ACCOUNT_NAME, action.accountName)
-                    putString(KEY_BACKUP_FROM_SYNC, action.backup)
-                    putString(KEY_PASSWORD, action.password)
-                }
-            )
+            viewModel.clearPendingSqlCryptContinuation()
         }
     }
 
@@ -298,55 +427,62 @@ class OnboardingActivity : SyncBackendSetupActivity() {
     override fun onPostRestoreTask(result: Result<Unit>) {
         super.onPostRestoreTask(result)
         result.onSuccess {
-            prefHandler.isOnboardingCompleted = true
+            prefHandler.commitBoolean(PrefKey.ONBOARDING_COMPLETED, true)
             restartAfterRestore()
         }.onFailure {
             viewModel.isExecuting = false
-            viewModel.refreshEncryptionState()
         }
     }
 
     fun setupFromBackup(backup: String?, password: String?) {
-        executeOrDeferForEncryption(
-            PendingOnboardingAction.BackupRestore(
-                accountName = accountName,
-                backup = backup,
-                password = password
+        val syncAccount = accountName ?: return
+        val backupName = backup ?: return
+        val encrypt = viewModel.uiState.value.restore.encryptDatabase
+        if (encrypt && !isSqlCryptLoaded) {
+            viewModel.requestSqlCryptConfirmation(
+                SqlCryptContinuation.LaunchCloudBackupRestore(
+                    accountName = syncAccount,
+                    backup = backupName,
+                    password = password
+                )
             )
-        )
+        } else {
+            launchCloudBackupRestore(
+                syncAccountName = syncAccount,
+                backup = backupName,
+                password = password,
+                encrypt = encrypt
+            )
+        }
     }
 
     fun setupFromSyncAccounts(syncAccounts: List<AccountMetaData>) {
-        executeOrDeferForEncryption(
-            PendingOnboardingAction.SyncAccounts(
-                uuids = syncAccounts.map { it.uuid },
-                accountName = accountName!!
-            )
-        )
-    }
-
-    private fun launchSyncAccounts(uuids: List<String>, syncAccountName: String) {
+        val syncAccount = accountName ?: return
         viewModel.isExecuting = true
         showSnackBarIndefinite(R.string.progress_dialog_fetching_data_from_sync_backend)
-        syncViewModel.setupFromSyncAccounts(uuids, syncAccountName)
+        syncViewModel.setupFromSyncAccounts(
+            accountUuids = syncAccounts.map { it.uuid },
+            accountName = syncAccount,
+            onBeforeDbWrite = { viewModel.applySafeguardsSettings() }
+        )
     }
 
     override fun onNegative(args: Bundle) {
         if (args.getInt(ConfirmationDialogFragment.KEY_COMMAND_NEGATIVE) ==
             R.id.ENCRYPT_CANCEL_COMMAND
         ) {
-            viewModel.setSqlEncrypt(false)
+            if (viewModel.uiState.value.currentStep == OnboardingStep.RestoreBackup) {
+                viewModel.setRestoreEncryptDatabase(false)
+            } else {
+                viewModel.setSqlEncrypt(false)
+            }
         }
     }
 
     override fun startBanking() {
-        executeOrDeferForEncryption(PendingOnboardingAction.Banking)
-    }
-
-    private fun launchBanking() {
-        bankingFeature.bankingActivityClass?.let {
-            startBanking.launch(Intent(this, it))
-        } ?: run {
+        if (bankingFeature.onboardingStepRenderer != null) {
+            viewModel.navigateToStep(OnboardingStep.BankingSetup)
+        } else {
             showSnackBar("BankingFeature not installed")
         }
     }
