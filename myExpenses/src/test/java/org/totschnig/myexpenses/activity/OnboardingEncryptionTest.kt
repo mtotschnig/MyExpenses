@@ -631,11 +631,23 @@ class OnboardingEncryptionTest {
             }
         }
 
-        // A succeeding plaintext restore replaces the DB and updates ENCRYPT_DATABASE
+        // A succeeding plaintext restore replaces the DB, removes stale sidecars, and updates ENCRYPT_DATABASE
+        val journalFile = File(plaintextDb.parentFile, "${plaintextDb.name}-journal").apply {
+            writeText("stale-journal")
+        }
+        val walFile = File(plaintextDb.parentFile, "${plaintextDb.name}-wal").apply {
+            writeText("stale-wal")
+        }
+        val shmFile = File(plaintextDb.parentFile, "${plaintextDb.name}-shm").apply {
+            writeText("stale-shm")
+        }
         assertThat(DbUtils.restore(testApp, validBackup, encrypt = false)).isTrue()
         assertThat(prefHandler.encryptDatabase).isFalse()
         assertThat(plaintextDb.exists()).isTrue()
         assertThat(tempPlaintextDb.exists()).isFalse()
+        assertThat(journalFile.exists()).isFalse()
+        assertThat(walFile.exists()).isFalse()
+        assertThat(shmFile.exists()).isFalse()
 
         // A failed encrypted restore (:sqlcrypt absent in unit tests) leaves ENCRYPT_DATABASE unchanged
         assertThat(DbUtils.restore(testApp, validBackup, encrypt = true)).isFalse()

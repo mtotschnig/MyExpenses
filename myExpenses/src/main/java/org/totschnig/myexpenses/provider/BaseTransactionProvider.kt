@@ -1129,16 +1129,28 @@ abstract class BaseTransactionProvider : ContentProvider() {
             } else {
                 FileCopyUtils.copy(backupFile, tempDb)
             }
-            staged && tempDb.renameTo(currentDb)
+            if (staged && tempDb.renameTo(currentDb)) {
+                deleteDatabaseSidecars(currentDb)
+                true
+            } else {
+                false
+            }
         } finally {
             if (tempDb.exists()) {
                 tempDb.delete()
             }
+            deleteDatabaseSidecars(tempDb)
         }
         if (result) {
             prefHandler.putBoolean(PrefKey.ENCRYPT_DATABASE, encrypt)
         }
         return result
+    }
+
+    private fun deleteDatabaseSidecars(dbFile: File) {
+        for (suffix in listOf("-journal", "-wal", "-shm")) {
+            File(dbFile.parentFile, "${dbFile.name}$suffix").takeIf { it.exists() }?.delete()
+        }
     }
 
     fun budgetCategoryUpsert(db: SupportSQLiteDatabase, uri: Uri, values: ContentValues): Int {

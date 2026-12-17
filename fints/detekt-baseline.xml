@@ -13,15 +13,11 @@
     <ID>CyclomaticComplexMethod:Composables.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun ColumnScope.BankingCredentials</ID>
     <ID>CyclomaticComplexMethod:HbciConverter.kt:HbciConverter$fun UmsLine.toTransaction: Pair&lt;Transaction, Map&lt;out Attribute, String&gt;&gt;</ID>
     <ID>LargeClass:BankingViewModel.kt:BankingViewModel : ContentResolvingAndroidViewModel</ID>
-    <ID>LongMethod:Banking.kt:@Composable fun AccountRow</ID>
-    <ID>LongMethod:Banking.kt:Banking$@Composable private fun SetupDialog</ID>
     <ID>LongMethod:Banking.kt:Banking$@OptIn(ExperimentalMaterial3Api::class) override fun onCreate</ID>
     <ID>LongMethod:BankingViewModel.kt:BankingViewModel$fun addBank</ID>
     <ID>LongMethod:BankingViewModel.kt:BankingViewModel$fun importAccounts</ID>
     <ID>LongMethod:BankingViewModel.kt:BankingViewModel$fun syncAccount</ID>
     <ID>LongMethod:BankingViewModel.kt:BankingViewModel.MyHBCICallback$override fun callback</ID>
-    <ID>LongMethod:Composables.kt:@Composable fun MigrationDialog</ID>
-    <ID>LongMethod:Composables.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun ColumnScope.BankingCredentials</ID>
     <ID>MagicNumber:BankingViewModel.kt:BankingViewModel$20</ID>
     <ID>MagicNumber:BankingViewModel.kt:BankingViewModel$3</ID>
     <ID>MagicNumber:BankingViewModel.kt:BankingViewModel$443</ID>

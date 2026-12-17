@@ -366,7 +366,7 @@ public class TransactionDatabase extends BaseTransactionDatabase {
 
   @Override
   public void onCorruption(@NonNull SupportSQLiteDatabase db) {
-    throw new RuntimeException("Database corrupted");
+    throw new RuntimeException(buildCorruptionMessage(db));
   }
 
   @Override

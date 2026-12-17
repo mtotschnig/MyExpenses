@@ -30,6 +30,5 @@
     <ID>NewLineAtEndOfFile:WebUiComponent.kt:org.totschnig.webui.WebUiComponent.kt</ID>
     <ID>ReturnCount:WebInputService.kt:WebInputService$override fun onStartCommand: Int</ID>
     <ID>TooManyFunctions:Certificates.kt:org.totschnig.webui.Certificates.kt</ID>
-    <ID>TooManyFunctions:WebInputService.kt:WebInputService : LifecycleServiceIWebInputService</ID>
   </CurrentIssues>
 </SmellBaseline>

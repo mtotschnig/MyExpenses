@@ -345,6 +345,8 @@
     <ID>MagicNumber:BalanceSheet.kt:1000</ID>
     <ID>MagicNumber:BaseTransactionDatabase.kt:BaseTransactionDatabase$3</ID>
     <ID>MagicNumber:BaseTransactionDatabase.kt:BaseTransactionDatabase$5</ID>
+    <ID>MagicNumber:BaseTransactionDatabase.kt:BaseTransactionDatabase.Companion$16</ID>
+    <ID>MagicNumber:BaseTransactionDatabase.kt:BaseTransactionDatabase.Companion$4</ID>
     <ID>MagicNumber:BaseTransactionProvider.kt:BaseTransactionProvider$3</ID>
     <ID>MagicNumber:Budget.kt:0.2f</ID>
     <ID>MagicNumber:Budget.kt:0.35f</ID>

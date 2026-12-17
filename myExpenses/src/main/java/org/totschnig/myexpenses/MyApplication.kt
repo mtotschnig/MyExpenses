@@ -195,7 +195,6 @@ open class MyApplication :
         if (hasIncompleteOnboarding && isMissingSqlCrypt) {
             prefHandler.isOnboardingCompleted = false
         }
-        currencyContext.preload()
         NotificationBuilderWrapper.createChannels(this)
         if (BuildConfig.DEBUG) {
             contentResolver.persistedUriPermissions.forEach(
@@ -206,6 +205,15 @@ open class MyApplication :
                     )
                 }
             )
+        }
+    }
+
+    private var currenciesPreloaded = false
+
+    override fun onStart(owner: LifecycleOwner) {
+        if (!currenciesPreloaded && prefHandler.isOnboardingCompleted) {
+            currenciesPreloaded = true
+            currencyContext.preload()
         }
     }
 

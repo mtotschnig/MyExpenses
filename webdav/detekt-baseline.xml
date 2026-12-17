@@ -25,7 +25,6 @@
     <ID>TooGenericExceptionCaught:WebDavClient.kt:WebDavClient$e2: Exception</ID>
     <ID>TooGenericExceptionCaught:WebDavClient.kt:WebDavClient$e: Exception</ID>
     <ID>TooGenericExceptionCaught:WebdavSetup.kt:WebdavSetup$e: Exception</ID>
-    <ID>TooManyFunctions:WebDavBackendProvider.kt:WebDavBackendProvider : AbstractSyncBackendProvider</ID>
     <ID>TooManyFunctions:WebDavClient.kt:WebDavClient</ID>
     <ID>VariableNaming:WebDavClient.kt:WebDavClient$private val MIME_XML: MediaType = "application/xml; charset=utf-8".toMediaTypeOrNull()!!</ID>
   </CurrentIssues>
