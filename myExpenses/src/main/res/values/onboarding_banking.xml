@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- FinTS banking is only available in Germany; only a German translation is needed. -->
+    <string name="add_new_bank">Add new bank</string>
+</resources>

@@ -14,6 +14,7 @@
  */
 package org.totschnig.myexpenses.activity
 
+import android.content.ComponentName
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -285,6 +286,12 @@ class BackupRestoreActivity :
 
     val calledExternally: Boolean
         get() = Intent.ACTION_VIEW == intent.action
+
+    val explicitEncryptChoice: Boolean?
+        get() = intent.getBooleanExtra(KEY_ENCRYPT, false).takeIf {
+            callingActivity == ComponentName(this, OnboardingActivity::class.java) &&
+                intent.hasExtra(KEY_ENCRYPT)
+        }
 
     fun onSourceSelected(
         mUri: Uri,

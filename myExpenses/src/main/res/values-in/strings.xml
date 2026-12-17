@@ -54,7 +54,6 @@
     <string name="onboarding_privacy_bullet_no_account">Tidak memerlukan pendaftaran akun atau email</string>
     <string name="onboarding_privacy_bullet_local_only">Data keuangan Anda tetap tersimpan eksklusif di perangkat Anda</string>
     <string name="onboarding_privacy_bullet_byoc">Sinkronisasi opsional dengan penyimpanan cloud Anda sendiri (WebDAV, Nextcloud, Drive, Dropbox)</string>
-    <string name="onboarding_restore_dialog_title">Pulihkan Data yang Ada</string>
     <string name="dialog_confirm_discard_changes">Buang perubahan\?</string>
     <string name="contrib_key_requires">Memerlukan %1$s.</string>
     <string name="licence_status_free">Gratis</string>

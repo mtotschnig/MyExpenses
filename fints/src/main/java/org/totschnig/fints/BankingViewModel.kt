@@ -11,6 +11,16 @@ import androidx.annotation.WorkerThread
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
+import java.io.File
+import java.io.StreamCorruptedException
+import java.security.SecureRandom
+import java.time.LocalDate
+import java.time.ZoneId
+import java.util.Date
+import java.util.Properties
+import javax.inject.Inject
+import kotlin.coroutines.resume
+import kotlin.coroutines.suspendCoroutine
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -38,6 +48,7 @@ import org.kapott.hbci.passport.HBCIPassport
 import org.kapott.hbci.status.HBCIExecStatus
 import org.kapott.hbci.structures.Konto
 import org.totschnig.fints.R
+import org.totschnig.fints.R as RF
 import org.totschnig.myexpenses.MyApplication
 import org.totschnig.myexpenses.db2.AccountInformation
 import org.totschnig.myexpenses.db2.Attribute
@@ -58,6 +69,7 @@ import org.totschnig.myexpenses.db2.saveTransactionAttributes
 import org.totschnig.myexpenses.db2.updateAccount
 import org.totschnig.myexpenses.feature.BankingFeature
 import org.totschnig.myexpenses.model.AccountType
+import org.totschnig.myexpenses.model.AccountType.Companion.CASH
 import org.totschnig.myexpenses.model.ContribFeature
 import org.totschnig.myexpenses.model2.Bank
 import org.totschnig.myexpenses.provider.KEY_ACCOUNT_TYPE_LABEL
@@ -85,17 +97,6 @@ import org.totschnig.myexpenses.util.safeMessage
 import org.totschnig.myexpenses.util.tracking.Tracker
 import org.totschnig.myexpenses.viewmodel.ContentResolvingAndroidViewModel
 import timber.log.Timber
-import java.io.File
-import java.io.StreamCorruptedException
-import java.security.SecureRandom
-import java.time.LocalDate
-import java.time.ZoneId
-import java.util.Date
-import java.util.Properties
-import javax.inject.Inject
-import kotlin.coroutines.resume
-import kotlin.coroutines.suspendCoroutine
-import org.totschnig.fints.R as RF
 
 data class TanRequest(val message: String, val bitmap: Bitmap?, val submit: (String?) -> Unit)
 data class TanMediumRequest(val options: List<String>, val submit: (Pair<String, Boolean>?) -> Unit)
@@ -164,16 +165,17 @@ class BankingViewModel(application: Application) : ContentResolvingAndroidViewMo
         prefHandler.putString(keySelectedSecMech(bankId), secMech)
     }
 
-
     private val _tanRequested = MutableLiveData<TanRequest?>(null)
     val tanRequested: LiveData<TanRequest?> = _tanRequested
 
     private fun requestTan(message: String, bitmap: Bitmap?): CompletableDeferred<String?> {
         val future = CompletableDeferred<String?>()
-        _tanRequested.postValue(TanRequest(message, bitmap) {
-            future.complete(it)
-            _tanRequested.postValue(null)
-        })
+        _tanRequested.postValue(
+            TanRequest(message, bitmap) {
+                future.complete(it)
+                _tanRequested.postValue(null)
+            }
+        )
         return future
     }
 
@@ -182,10 +184,12 @@ class BankingViewModel(application: Application) : ContentResolvingAndroidViewMo
 
     private fun requestTanMedium(options: List<String>): CompletableDeferred<Pair<String, Boolean>?> {
         val future = CompletableDeferred<Pair<String, Boolean>?>()
-        _tanMediumRequested.postValue(TanMediumRequest(options) {
-            future.complete(it)
-            _tanMediumRequested.postValue(null)
-        })
+        _tanMediumRequested.postValue(
+            TanMediumRequest(options) {
+                future.complete(it)
+                _tanMediumRequested.postValue(null)
+            }
+        )
         return future
     }
 
@@ -194,10 +198,12 @@ class BankingViewModel(application: Application) : ContentResolvingAndroidViewMo
 
     private fun requestPushTan(message: String): CompletableDeferred<Unit> {
         val future = CompletableDeferred<Unit>()
-        _pushTanRequested.postValue(PushTanRequest(message) {
-            future.complete(Unit)
-            _pushTanRequested.postValue(null)
-        })
+        _pushTanRequested.postValue(
+            PushTanRequest(message) {
+                future.complete(Unit)
+                _pushTanRequested.postValue(null)
+            }
+        )
         return future
     }
 
@@ -206,10 +212,12 @@ class BankingViewModel(application: Application) : ContentResolvingAndroidViewMo
 
     private fun requestSecMech(options: List<SecMech>): CompletableDeferred<Pair<String, Boolean>?> {
         val future = CompletableDeferred<Pair<String, Boolean>?>()
-        _secMechRequested.postValue(SecMechRequest(options) {
-            future.complete(it)
-            _secMechRequested.postValue(null)
-        })
+        _secMechRequested.postValue(
+            SecMechRequest(options) {
+                future.complete(it)
+                _secMechRequested.postValue(null)
+            }
+        )
         return future
     }
 
@@ -243,7 +251,7 @@ class BankingViewModel(application: Application) : ContentResolvingAndroidViewMo
             /*
                 Konto to AccountInformation which is non null, if account has already been imported
              */
-            val accounts: List<Pair<Konto, AccountInformation?>>,
+            val accounts: List<Pair<Konto, AccountInformation?>>
         ) : WorkState()
 
         abstract class Done : WorkState()
@@ -274,12 +282,15 @@ class BankingViewModel(application: Application) : ContentResolvingAndroidViewMo
     }
 
     private fun logEvent(event: String, bankingCredentials: BankingCredentials) {
-        tracker.logEvent(event, Bundle(1).apply {
-            putString(
-                Tracker.EVENT_PARAM_BLZ,
-                bankingCredentials.bank?.blz ?: bankingCredentials.blz
-            )
-        })
+        tracker.logEvent(
+            event,
+            Bundle(1).apply {
+                putString(
+                    Tracker.EVENT_PARAM_BLZ,
+                    bankingCredentials.bank?.blz ?: bankingCredentials.blz
+                )
+            }
+        )
     }
 
     private fun initHBCI(bankingCredentials: BankingCredentials): BankInfo? {
@@ -294,7 +305,7 @@ class BankingViewModel(application: Application) : ContentResolvingAndroidViewMo
     private fun passportFile(blz: String, user: String) =
         File(
             getApplication<MyApplication>().filesDir,
-            "passport_${blz}_${user}.dat"
+            "passport_${blz}_$user.dat"
         )
 
     private fun buildPassport(info: BankInfo, file: File) =
@@ -309,7 +320,7 @@ class BankingViewModel(application: Application) : ContentResolvingAndroidViewMo
     private fun <T> doHBCI(
         bankingCredentials: BankingCredentials,
         forceNewFile: Boolean = false,
-        work: (BankInfo, HBCIPassport, HBCIHandler) -> T,
+        work: (BankInfo, HBCIPassport, HBCIHandler) -> T
     ): Result<T> {
         val info = initHBCI(bankingCredentials) ?: run {
             HBCIUtils.doneThread()
@@ -337,13 +348,14 @@ class BankingViewModel(application: Application) : ContentResolvingAndroidViewMo
             return Result.failure(
                 if (Utils.getCause(e) is StreamCorruptedException) {
                     Exception(getString(R.string.wrong_pin))
-                } else e
+                } else {
+                    e
+                }
             )
         }
 
         val handle = try {
             HBCIHandler(bankingCredentials.hbciVersion.id, passport)
-
         } catch (e: Exception) {
             if (BuildConfig.DEBUG) {
                 Timber.e(e)
@@ -371,10 +383,18 @@ class BankingViewModel(application: Application) : ContentResolvingAndroidViewMo
         }
     }
 
-    fun addBank(bankingCredentials: BankingCredentials) {
+    fun addBank(
+        bankingCredentials: BankingCredentials,
+        skipDuplicateCheck: Boolean = false
+    ) {
         clearError()
 
-        if (bankingCredentials.isNew && banks.value.any { it.blz == bankingCredentials.blz && it.userId == bankingCredentials.user }) {
+        if (!skipDuplicateCheck && bankingCredentials.isNew &&
+            banks.value.any {
+                it.blz == bankingCredentials.blz &&
+                    it.userId == bankingCredentials.user
+            }
+        ) {
             error(getString(R.string.bank_already_added))
             return
         }
@@ -412,7 +432,9 @@ class BankingViewModel(application: Application) : ContentResolvingAndroidViewMo
                             userId = bankingCredentials.user
                         )
                     )
-                } else bankingCredentials.bank!!
+                } else {
+                    bankingCredentials.bank!!
+                }
 
                 if (accounts.isNullOrEmpty()) {
                     error("Keine Konten ermittelbar")
@@ -432,12 +454,18 @@ class BankingViewModel(application: Application) : ContentResolvingAndroidViewMo
                         repository.importedAccounts(bankingCredentials.bank!!.id)
                             .collect { accountInfoList ->
                                 _workState.value = WorkState.AccountsLoaded(
-                                    bank, supportedGvs,
+                                    bank,
+                                    supportedGvs,
                                     accounts.map { konto ->
                                         konto to accountInfoList.find {
-                                            it.iban == konto.iban || (it.number == konto.number && it.subnumber == konto.subnumber)
+                                            it.iban == konto.iban ||
+                                                (
+                                                    it.number == konto.number &&
+                                                        it.subnumber == konto.subnumber
+                                                    )
                                         }
-                                    })
+                                    }
+                                )
                             }
                     }
                 }
@@ -450,7 +478,7 @@ class BankingViewModel(application: Application) : ContentResolvingAndroidViewMo
 
     fun syncAccount(
         credentials: BankingCredentials,
-        account: Pair<Long, Long>?,
+        account: Pair<Long, Long>?
     ) {
         if (_workState.value is WorkState.Loading) {
             log("Double click")
@@ -461,16 +489,22 @@ class BankingViewModel(application: Application) : ContentResolvingAndroidViewMo
             _workState.value = WorkState.Loading()
 
             val accounts: List<AccountInformation>? = account?.let { (accountId, accountTypeId) ->
-                listOfNotNull(repository.accountInformation(accountId, accountTypeId).first().let {
-                    when {
-                        it.lastSynced == null -> {
-                            report(Exception("Error while retrieving Information for account (lastSynced)"))
-                            null
-                        }
+                listOfNotNull(
+                    repository.accountInformation(accountId, accountTypeId).first().let {
+                        when {
+                            it.lastSynced == null -> {
+                                report(
+                                    Exception(
+                                        "Error while retrieving Information for account (lastSynced)"
+                                    )
+                                )
+                                null
+                            }
 
-                        else -> it
+                            else -> it
+                        }
                     }
-                })
+                )
             } ?: credentials.bank?.let {
                 repository.importedAccounts(it.id).first()
             }
@@ -556,18 +590,18 @@ class BankingViewModel(application: Application) : ContentResolvingAndroidViewMo
                         }
                     }
                     setAccountLastSynced(accountInformation.accountId)
-
                 }
                 _workState.value =
                     WorkState.Success(
-                        if (importCount > 0)
+                        if (importCount > 0) {
                             getQuantityString(
                                 R.plurals.transactions_imported,
                                 importCount,
                                 importCount
                             )
-                        else
+                        } else {
                             getString(R.string.transactions_imported_none)
+                        }
                     )
                 logEvent(Tracker.EVENT_FINTS_TRANSACTIONS_LOADED, credentials)
                 if (credentials.bank?.asWellKnown == null) {
@@ -582,23 +616,26 @@ class BankingViewModel(application: Application) : ContentResolvingAndroidViewMo
 
     private fun setAccountLastSynced(accountId: Long) {
         repository.saveAccountAttributes(
-            accountId, listOf(
+            accountId,
+            listOf(
                 BankingAttribute.LAST_SYCNED_WITH_BANK to LocalDate.now().toString()
             ).toMap()
         )
     }
 
     @SuppressLint("Recycle")
-    private fun isDuplicate(transaction: Transaction, checkSum: String): Boolean {
-        return contentResolver.query(
-            TransactionProvider.TRANSACTIONS_URI,
-            arrayOf(KEY_AMOUNT, KEY_DATE),
-            "(select $KEY_VALUE from $TABLE_TRANSACTION_ATTRIBUTES left join $TABLE_ATTRIBUTES on $KEY_ATTRIBUTE_ID = $TABLE_ATTRIBUTES.$KEY_ROWID WHERE $KEY_ATTRIBUTE_NAME = ? and $KEY_TRANSACTIONID = $VIEW_EXTENDED.$KEY_ROWID) = ? ",
-            arrayOf(FinTsAttribute.CHECKSUM.name, checkSum), null
-        )?.useAndMapToList {
-            it.getLong(0) == transaction.amount && it.getLong(1) == transaction.date
-        }?.any { it } == true
-    }
+    private fun isDuplicate(
+        transaction: Transaction,
+        checkSum: String
+    ): Boolean = contentResolver.query(
+        TransactionProvider.TRANSACTIONS_URI,
+        arrayOf(KEY_AMOUNT, KEY_DATE),
+        "(select $KEY_VALUE from $TABLE_TRANSACTION_ATTRIBUTES left join $TABLE_ATTRIBUTES on $KEY_ATTRIBUTE_ID = $TABLE_ATTRIBUTES.$KEY_ROWID WHERE $KEY_ATTRIBUTE_NAME = ? and $KEY_TRANSACTIONID = $VIEW_EXTENDED.$KEY_ROWID) = ? ",
+        arrayOf(FinTsAttribute.CHECKSUM.name, checkSum),
+        null
+    )?.useAndMapToList {
+        it.getLong(0) == transaction.amount && it.getLong(1) == transaction.date
+    }?.any { it } == true
 
     private fun HBCIJob<*>.setStartParam(localDate: LocalDate) {
         setParam(
@@ -635,7 +672,7 @@ class BankingViewModel(application: Application) : ContentResolvingAndroidViewMo
         bankingCredentials: BankingCredentials,
         bank: Bank,
         accounts: List<Pair<Konto, AccountImportConfig>>,
-        startDate: LocalDate?,
+        startDate: LocalDate?
     ) {
         if (_workState.value is WorkState.Loading) {
             log("Double click")
@@ -646,7 +683,7 @@ class BankingViewModel(application: Application) : ContentResolvingAndroidViewMo
         clearError()
         var successCount = 0
         viewModelScope.launch(context = coroutineContext()) {
-            accounts.forEach { (konto, targetAccountConfig) ->
+            for ((konto, targetAccountConfig) in accounts) {
                 doHBCI(
                     bankingCredentials
                 ) { _, _, handle ->
@@ -691,23 +728,36 @@ class BankingViewModel(application: Application) : ContentResolvingAndroidViewMo
                     val result = umsatzJob.jobResult as GVRKUms
 
                     if (!result.isOK) {
-                        _workState.value = WorkState.Abort
                         error(result.toString())
                         return@doHBCI
                     }
 
-                    val (accountId, accountType) = targetAccountConfig.takeIf { it.targetAccountId != 0L }
+                    val (accountId, accountType) = targetAccountConfig.takeIf {
+                        it.targetAccountId !=
+                            0L
+                    }
                         ?.also {
                             repository.updateAccount(it.targetAccountId) {
                                 put(KEY_BANK_ID, bank.id)
                             }
                         }
-                        ?.let { config -> config.targetAccountId to this@BankingViewModel.accounts.value.first { it.id == config.targetAccountId }.type!! }
+                        ?.let { config ->
+                            config.targetAccountId to
+                                this@BankingViewModel.accounts.value.first {
+                                    it.id ==
+                                        config.targetAccountId
+                                }.type!!
+                        }
                         ?: run {
                             val accountType =
                                 repository.findAccountType(
-                                    (if (targetAccountConfig.gv == GV.DKKKU) AccountType.CCARD
-                                    else AccountType.BANK).name
+                                    (
+                                        if (targetAccountConfig.gv == GV.DKKKU) {
+                                            AccountType.CCARD
+                                        } else {
+                                            AccountType.BANK
+                                        }
+                                        ).name
                                 )!!
                             repository.createAccount(
                                 konto.toAccount(
@@ -725,9 +775,12 @@ class BankingViewModel(application: Application) : ContentResolvingAndroidViewMo
 
                     for (umsLine in result.flatData) {
                         with(converter) {
-                            val (transaction, transactionAttributes: Map<out Attribute, String>) = umsLine.toTransaction(
-                                currencyContext, accountId, accountType.id
-                            )
+                            val (transaction, transactionAttributes: Map<out Attribute, String>) =
+                                umsLine.toTransaction(
+                                    currencyContext,
+                                    accountId,
+                                    accountType.id
+                                )
                             val id = repository.createTransaction(transaction).id
                             repository.saveTransactionAttributes(id, transactionAttributes)
                         }
@@ -737,13 +790,17 @@ class BankingViewModel(application: Application) : ContentResolvingAndroidViewMo
                     successCount++
                 }.onFailure {
                     error(it, bankingCredentials)
-                    _workState.value = WorkState.Abort
+                    break
                 }
             }
-            licenceHandler.recordUsage(ContribFeature.BANKING)
-            _workState.value = WorkState.Success(
-                getQuantityString(R.plurals.accounts_imported, successCount, successCount)
-            )
+            if (successCount > 0) {
+                licenceHandler.recordUsage(ContribFeature.BANKING)
+                _workState.value = WorkState.Success(
+                    getQuantityString(R.plurals.accounts_imported, successCount, successCount)
+                )
+            } else {
+                _workState.value = WorkState.Abort
+            }
         }
     }
 
@@ -774,7 +831,7 @@ class BankingViewModel(application: Application) : ContentResolvingAndroidViewMo
     }
 
     private fun passphraseFile(blz: String, user: String) =
-        File(getApplication<MyApplication>().filesDir, "passphrase_${blz}_${user}.bin")
+        File(getApplication<MyApplication>().filesDir, "passphrase_${blz}_$user.bin")
 
     private fun getPassPhraseRepository(blz: String, user: String) =
         PassphraseRepository(getApplication(), passphraseFile(blz, user)) {
@@ -786,7 +843,6 @@ class BankingViewModel(application: Application) : ContentResolvingAndroidViewMo
                 .generate(20)
                 .toByteArray()
         }
-
 
     inner class MyHBCICallback(private val bankingCredentials: BankingCredentials) :
         AbstractHBCICallback() {
@@ -811,13 +867,14 @@ class BankingViewModel(application: Application) : ContentResolvingAndroidViewMo
             reason: Int,
             msg: String,
             datatype: Int,
-            retData: StringBuffer,
+            retData: StringBuffer
         ) {
             log("callback:$reason")
             when (reason) {
                 NEED_PASSPHRASE_LOAD, NEED_PASSPHRASE_SAVE ->
                     retData.replace(
-                        0, retData.length,
+                        0,
+                        retData.length,
                         if (bankingCredentials.bank?.version == 1) {
                             log("Using legacy password (=PIN)")
                             bankingCredentials.password!!
@@ -832,9 +889,13 @@ class BankingViewModel(application: Application) : ContentResolvingAndroidViewMo
                     )
 
                 NEED_PT_PIN -> retData.replace(0, retData.length, bankingCredentials.password!!)
+
                 NEED_BLZ -> retData.replace(0, retData.length, bankingCredentials.blz)
+
                 NEED_USERID -> retData.replace(0, retData.length, bankingCredentials.user)
+
                 NEED_CUSTOMERID -> retData.replace(0, retData.length, bankingCredentials.user)
+
                 NEED_PT_PHOTOTAN -> try {
                     val code = MatrixCode(retData.toString())
 
@@ -867,26 +928,41 @@ class BankingViewModel(application: Application) : ContentResolvingAndroidViewMo
                 NEED_PT_SECMECH -> {
                     val options = SecMech.parse(retData.toString())
                     retData.replace(
-                        0, retData.length,
+                        0,
+                        retData.length,
                         if (options.size == 1) {
                             options[0].id
-                        } else selectedSecMech.takeIf { pref -> options.any { it.id == pref } }
-                            ?: runBlocking {
-                                requestSecMech(options).await()?.let { (secMec, shouldPersist) ->
-                                    selectedSecMech = secMec
-                                    if (shouldPersist && bankingCredentials.bank != null) {
-                                        persistSelectedSecMech(bankingCredentials.bank.id, secMec)
+                        } else {
+                            selectedSecMech.takeIf { pref -> options.any { it.id == pref } }
+                                ?: runBlocking {
+                                    requestSecMech(
+                                        options
+                                    ).await()?.let { (secMec, shouldPersist) ->
+                                        selectedSecMech = secMec
+                                        if (shouldPersist && bankingCredentials.bank != null) {
+                                            persistSelectedSecMech(
+                                                bankingCredentials.bank.id,
+                                                secMec
+                                            )
+                                        }
+                                        secMec
                                     }
-                                    secMec
-                                } ?: throw HBCI_Exception("Security mechanism selection cancelled")
-                            }
+                                        ?: throw HBCI_Exception(
+                                            "Security mechanism selection cancelled"
+                                        )
+                                }
+                        }
                     )
                 }
 
                 NEED_PT_TAN -> {
                     val flicker = retData.toString()
                     if (flicker.isNotEmpty()) {
-                        throwAndReport(HBCI_Exception("Flicker not yet implemented for ${bankingCredentials.blz} Please contact support@myexpenses.mobi !"))
+                        throwAndReport(
+                            HBCI_Exception(
+                                "Flicker not yet implemented for ${bankingCredentials.blz} Please contact support@myexpenses.mobi !"
+                            )
+                        )
                     } else {
                         val tan = runBlocking {
                             requestTan(msg, null).await()
@@ -899,17 +975,20 @@ class BankingViewModel(application: Application) : ContentResolvingAndroidViewMo
                 NEED_PT_TANMEDIA -> {
                     val options = retData.toString().split("|")
                     retData.replace(
-                        0, retData.length,
+                        0,
+                        retData.length,
                         if (options.size == 1) {
                             options[0]
-                        } else selectedTanMedium.takeIf { options.contains(it) } ?: runBlocking {
-                            requestTanMedium(options).await()?.let { (medium, shouldPersist) ->
-                                selectedTanMedium = medium
-                                if (shouldPersist && bankingCredentials.bank != null) {
-                                    persistSelectedTanMedium(bankingCredentials.bank.id, medium)
-                                }
-                                medium
-                            } ?: throw HBCI_Exception("TAN media selection cancelled")
+                        } else {
+                            selectedTanMedium.takeIf { options.contains(it) } ?: runBlocking {
+                                requestTanMedium(options).await()?.let { (medium, shouldPersist) ->
+                                    selectedTanMedium = medium
+                                    if (shouldPersist && bankingCredentials.bank != null) {
+                                        persistSelectedTanMedium(bankingCredentials.bank.id, medium)
+                                    }
+                                    medium
+                                } ?: throw HBCI_Exception("TAN media selection cancelled")
+                            }
                         }
                     )
                 }
@@ -952,7 +1031,8 @@ class BankingViewModel(application: Application) : ContentResolvingAndroidViewMo
                     contentResolver.update(
                         ContentUris.withAppendedId(TransactionProvider.BANKS_URI, bank.id),
                         ContentValues().also { it.put(KEY_VERSION, 2) },
-                        null, null
+                        null,
+                        null
                     )
                     cont.resume(ResultUnit)
                 }.onFailure {
@@ -975,7 +1055,7 @@ class BankingViewModel(application: Application) : ContentResolvingAndroidViewMo
 
     val accounts by lazy {
         accountsMinimal(
-            query = "$KEY_ACCOUNT_TYPE_LABEL != '${AccountType.CASH.name}' AND $KEY_BANK_ID IS NULL",
+            query = "$KEY_ACCOUNT_TYPE_LABEL != '${CASH.name}' AND $KEY_BANK_ID IS NULL",
             withAggregates = false
         ).stateIn(
             viewModelScope,
@@ -1001,7 +1081,8 @@ class BankingViewModel(application: Application) : ContentResolvingAndroidViewMo
                 bankingCredentials = credentials
             ) { _, _, handle ->
                 handle.sync(true)
-                _workState.value = WorkState.Success(getString(org.totschnig.myexpenses.R.string.done_label))
+                _workState.value =
+                    WorkState.Success(getString(org.totschnig.myexpenses.R.string.done_label))
             }
         }
     }

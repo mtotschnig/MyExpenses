@@ -78,6 +78,7 @@
     <ID>CyclomaticComplexMethod:MyExpensesV2.kt:MyExpensesV2$override fun onCreate</ID>
     <ID>CyclomaticComplexMethod:MyExpensesV2ViewModel.kt:MyExpensesV2ViewModel$private fun saveAssetTransfer</ID>
     <ID>CyclomaticComplexMethod:MyExpensesV2ViewModel.kt:MyExpensesV2ViewModel$private fun saveTradeInternal</ID>
+    <ID>CyclomaticComplexMethod:OnboardingActivity.kt:OnboardingActivity$override fun onCreate</ID>
     <ID>CyclomaticComplexMethod:PartiesList.kt:PartiesList.PayeeAdapter$override fun onItemClick</ID>
     <ID>CyclomaticComplexMethod:PlanExecutor.kt:PlanExecutor$@RequiresPermission(allOf = [Manifest.permission.READ_CALENDAR, Manifest.permission.WRITE_CALENDAR]) @SuppressLint("InlinedApi") override suspend fun doWork: Result</ID>
     <ID>CyclomaticComplexMethod:PortfolioSetupDialog.kt:@Composable fun PortfolioSetupDialog</ID>
@@ -103,7 +104,6 @@
     <ID>CyclomaticComplexMethod:SyncDelegate.kt:SyncDelegate$private fun mergeUpdate: TransactionChange</ID>
     <ID>CyclomaticComplexMethod:SyncHandler.kt:SyncHandler$fun collectOperations: ArrayList&lt;ContentProviderOperation&gt;</ID>
     <ID>CyclomaticComplexMethod:SyncHandler.kt:SyncHandler$private fun TransactionChange.toContentValues: ContentValues</ID>
-    <ID>CyclomaticComplexMethod:SyncViewModel.kt:SyncViewModel$protected fun saveSyncAccountsForSetup</ID>
     <ID>CyclomaticComplexMethod:TemplatesList.kt:TemplatesList$override fun onLoadFinished</ID>
     <ID>CyclomaticComplexMethod:TemplatesList.kt:TemplatesList.MyAdapter$@SuppressLint("SetTextI18n") override fun bindView</ID>
     <ID>CyclomaticComplexMethod:TradeList.kt:@Composable fun TradeRow</ID>
@@ -192,7 +192,6 @@
     <ID>LargeClass:ManageCategories.kt:ManageCategories : ProtectedFragmentActivityContribIFace</ID>
     <ID>LargeClass:MyExpensesV2ViewModel.kt:MyExpensesV2ViewModel : MyExpensesViewModel</ID>
     <ID>LargeClass:MyExpensesViewModel.kt:MyExpensesViewModel : PrintViewModel</ID>
-    <ID>LargeClass:OnboardingEncryptionTest.kt:OnboardingEncryptionTest</ID>
     <ID>LargeClass:QifParserTest.kt:QifParserTest</ID>
     <ID>LargeClass:SplitCalculationBugsTest.kt:SplitCalculationBugsTest : BaseTestWithRepository</ID>
     <ID>LargeClass:SyncAdapter.kt:SyncAdapter : AbstractThreadedSyncAdapter</ID>
@@ -273,7 +272,7 @@
     <ID>LongMethod:MyExpensesV2ViewModel.kt:MyExpensesV2ViewModel$private fun saveAssetTransfer</ID>
     <ID>LongMethod:MyExpensesV2ViewModel.kt:MyExpensesV2ViewModel$private fun saveTradeInternal</ID>
     <ID>LongMethod:OnboardingActivity.kt:OnboardingActivity$override fun onCreate</ID>
-    <ID>LongMethod:OnboardingViewModel.kt:OnboardingViewModel$fun saveAccountAndComplete</ID>
+    <ID>LongMethod:OnboardingActivity.kt:OnboardingActivity$override fun onReceiveSyncAccountData</ID>
     <ID>LongMethod:PartiesList.kt:PartiesList.PayeeAdapter$override fun onItemClick</ID>
     <ID>LongMethod:PartyListViewModel.kt:PartyListViewModel$fun mergeParties</ID>
     <ID>LongMethod:PlanExecutor.kt:PlanExecutor$@RequiresPermission(allOf = [Manifest.permission.READ_CALENDAR, Manifest.permission.WRITE_CALENDAR]) @SuppressLint("InlinedApi") override suspend fun doWork: Result</ID>
@@ -313,7 +312,6 @@
     <ID>LongMethod:SyncHandler.kt:SyncHandler$fun collectOperations: ArrayList&lt;ContentProviderOperation&gt;</ID>
     <ID>LongMethod:SyncHandler.kt:SyncHandler$private fun TransactionChange.toContentValues: ContentValues</ID>
     <ID>LongMethod:SyncViewModel.kt:SyncViewModel$private suspend fun buildResult: Result&lt;SyncAccountData&gt;</ID>
-    <ID>LongMethod:SyncViewModel.kt:SyncViewModel$protected fun saveSyncAccountsForSetup</ID>
     <ID>LongMethod:TemplateWidgetService.kt:TemplateRemoteViewsFactory$override fun RemoteViews.populate</ID>
     <ID>LongMethod:TemplatesList.kt:TemplatesList$override fun onLoadFinished</ID>
     <ID>LongMethod:TemplatesList.kt:TemplatesList.MyAdapter$@SuppressLint("SetTextI18n") override fun bindView</ID>
@@ -822,7 +820,6 @@
     <ID>MaxLineLength:RepositoryAttributes.kt:private</ID>
     <ID>MaxLineLength:RepositoryPaymentMethod.kt:"(select count(*) from $TABLE_TRANSACTIONS WHERE $KEY_METHODID=$TABLE_METHODS.$KEY_ROWID) AS $KEY_MAPPED_TRANSACTIONS"</ID>
     <ID>MaxLineLength:RepositoryTransaction.kt:*</ID>
-    <ID>MaxLineLength:RestoreFromCloudDialogFragment.kt:RestoreFromCloudDialogFragment$if (binding.passwordLayout.passwordLayout.visibility == View.VISIBLE) binding.passwordLayout.passwordEdit.text.toString() else null</ID>
     <ID>MaxLineLength:RoadmapViewModel.kt:RoadmapViewModel$it?.compareTo(VOTE_REMINDER_DAYS) == 1 &amp;&amp; TimeUnit.MILLISECONDS.toDays(System.currentTimeMillis() - prefHandler.getLong(PrefKey.VOTE_REMINDER_LAST_CHECK, 0)) &gt; VOTE_REMINDER_DAYS</ID>
     <ID>MaxLineLength:SelectSingleMethodDialogFragment.kt:SelectSingleMethodDialogFragment.Companion$fun</ID>
     <ID>MaxLineLength:SetupSyncDialogFragment.kt:SetupSyncDialogFragment$if (!it) CrashHandler.report(IllegalStateException("setupSynchronization returned false "))</ID>
@@ -954,11 +951,9 @@
     <ID>NewLineAtEndOfFile:AttachmentInfo.kt:org.totschnig.myexpenses.viewmodel.data.AttachmentInfo.kt</ID>
     <ID>NewLineAtEndOfFile:BackendService.kt:org.totschnig.myexpenses.sync.BackendService.kt</ID>
     <ID>NewLineAtEndOfFile:BackupPurgeReceiver.kt:org.totschnig.myexpenses.service.BackupPurgeReceiver.kt</ID>
-    <ID>NewLineAtEndOfFile:BackupSourcesDialogFragment.kt:org.totschnig.myexpenses.dialog.BackupSourcesDialogFragment.kt</ID>
     <ID>NewLineAtEndOfFile:BalanceDialogFragment.kt:org.totschnig.myexpenses.dialog.BalanceDialogFragment.kt</ID>
     <ID>NewLineAtEndOfFile:BalanceType.kt:org.totschnig.myexpenses.model.BalanceType.kt</ID>
     <ID>NewLineAtEndOfFile:Bank.kt:org.totschnig.myexpenses.model2.Bank.kt</ID>
-    <ID>NewLineAtEndOfFile:BankingFeature.kt:org.totschnig.myexpenses.feature.BankingFeature.kt</ID>
     <ID>NewLineAtEndOfFile:BaseDialogFragment.kt:org.totschnig.myexpenses.dialog.BaseDialogFragment.kt</ID>
     <ID>NewLineAtEndOfFile:BaseHelpTest.kt:org.totschnig.myexpenses.util.BaseHelpTest.kt</ID>
     <ID>NewLineAtEndOfFile:BasePreferenceIOBRFragment.kt:org.totschnig.myexpenses.fragment.preferences.BasePreferenceIOBRFragment.kt</ID>
@@ -1223,7 +1218,6 @@
     <ID>NewLineAtEndOfFile:RepositoryTagsTest.kt:org.totschnig.myexpenses.db2.RepositoryTagsTest.kt</ID>
     <ID>NewLineAtEndOfFile:ResourceStorage.kt:org.totschnig.myexpenses.sync.ResourceStorage.kt</ID>
     <ID>NewLineAtEndOfFile:ResourceStorageTest.kt:org.totschnig.myexpenses.sync.ResourceStorageTest.kt</ID>
-    <ID>NewLineAtEndOfFile:RestoreFromCloudDialogFragment.kt:org.totschnig.myexpenses.dialog.RestoreFromCloudDialogFragment.kt</ID>
     <ID>NewLineAtEndOfFile:ReviewManager.kt:org.totschnig.myexpenses.util.distrib.ReviewManager.kt</ID>
     <ID>NewLineAtEndOfFile:RoadmapRepository.kt:org.totschnig.myexpenses.viewmodel.repository.RoadmapRepository.kt</ID>
     <ID>NewLineAtEndOfFile:RoadmapService.kt:org.totschnig.myexpenses.retrofit.RoadmapService.kt</ID>
@@ -1368,6 +1362,7 @@
     <ID>ReturnCount:MoreUiUtils.kt:fun resolveThemeColor: Int</ID>
     <ID>ReturnCount:MyApplication.kt:MyApplication$fun shouldLock: Boolean</ID>
     <ID>ReturnCount:NestedScrollableHost.kt:NestedScrollableHost$private fun handleInterceptTouchEvent: Boolean</ID>
+    <ID>ReturnCount:OnboardingViewModel.kt:OnboardingViewModel$fun navigateBack: Boolean</ID>
     <ID>ReturnCount:PermissionHelper.kt:PermissionHelper$@JvmStatic fun canReadUri: Boolean</ID>
     <ID>ReturnCount:PlanExecutor.kt:PlanExecutor$@RequiresPermission(allOf = [Manifest.permission.READ_CALENDAR, Manifest.permission.WRITE_CALENDAR]) @SuppressLint("InlinedApi") override suspend fun doWork: Result</ID>
     <ID>ReturnCount:PlanNotificationClickHandler.kt:PlanNotificationClickHandler$@Deprecated("Deprecated in Java") override fun onHandleIntent</ID>
@@ -1531,6 +1526,7 @@
     <ID>TooManyFunctions:MyApplication.kt:MyApplication : ApplicationOnSharedPreferenceChangeListenerDefaultLifecycleObserver</ID>
     <ID>TooManyFunctions:MyExpensesV2ViewModel.kt:MyExpensesV2ViewModel : MyExpensesViewModel</ID>
     <ID>TooManyFunctions:MyExpensesViewModel.kt:MyExpensesViewModel : PrintViewModel</ID>
+    <ID>TooManyFunctions:OnboardingScreen.kt:org.totschnig.myexpenses.compose.onboarding.OnboardingScreen.kt</ID>
     <ID>TooManyFunctions:OnboardingViewModel.kt:OnboardingViewModel : ContentResolvingAndroidViewModel</ID>
     <ID>TooManyFunctions:PrefHandler.kt:PrefHandler</ID>
     <ID>TooManyFunctions:PrintLayoutConfigurationViewModel.kt:PrintLayoutConfigurationViewModel : AndroidViewModel</ID>

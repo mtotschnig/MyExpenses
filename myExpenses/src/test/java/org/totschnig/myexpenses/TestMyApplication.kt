@@ -13,6 +13,7 @@ import org.totschnig.myexpenses.di.DaggerAppComponent
 import org.totschnig.myexpenses.di.FeatureModule
 import org.totschnig.myexpenses.di.NoOpTracker
 import org.totschnig.myexpenses.di.UiModule
+import org.totschnig.myexpenses.feature.BankingFeature
 import org.totschnig.myexpenses.feature.Feature
 import org.totschnig.myexpenses.feature.FeatureManager
 import org.totschnig.myexpenses.preference.PrefHandler
@@ -27,6 +28,7 @@ import org.totschnig.myexpenses.util.tracking.Tracker
 // Used by Robolectric
 class TestMyApplication : MyApplication() {
     var featureManagerDelegate: FeatureManager? = null
+    var bankingFeatureDelegate: BankingFeature? = null
 
     override fun buildAppComponent(): AppComponent = DaggerAppComponent.builder()
         .licenceModule(MockLicenceModule(Clock.systemUTC()))
@@ -57,6 +59,9 @@ class TestMyApplication : MyApplication() {
             override fun providesConfigurator(prefHandler: PrefHandler) = Configurator.NO_OP
         })
         .featureModule(object : FeatureModule() {
+            override fun provideBankingFeature(): BankingFeature? =
+                bankingFeatureDelegate ?: super.provideBankingFeature()
+
             override fun provideFeatureManager(prefHandler: PrefHandler) =
                 object : FeatureManager() {
                     override fun initActivity(activity: Activity) {

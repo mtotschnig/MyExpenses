@@ -1,5 +1,6 @@
 package org.totschnig.myexpenses.compose.onboarding
 
+import androidx.appcompat.R as RA
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -13,11 +14,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExposedDropdownMenu
 import androidx.compose.material3.ExposedDropdownMenuAnchorType.Companion.PrimaryNotEditable
@@ -42,11 +46,13 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import org.totschnig.myexpenses.R
+import org.totschnig.myexpenses.compose.TestTags
 import org.totschnig.myexpenses.model.AccountType
 import org.totschnig.myexpenses.viewmodel.data.Currency
 
@@ -63,7 +69,9 @@ fun AccountSetupStep(
     descriptionState: TextFieldState,
     accountColor: Int,
     onAccountColorChange: (Int) -> Unit,
-    modifier: Modifier = Modifier
+    onGetStartedClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    isBusy: Boolean = false
 ) {
     val context = LocalContext.current
     var moreOptionsExpanded by rememberSaveable { mutableStateOf(false) }
@@ -165,7 +173,7 @@ fun AccountSetupStep(
                     onClick = { moreOptionsExpanded = true },
                     modifier = Modifier.align(Alignment.End)
                 ) {
-                    Text("More options")
+                    Text(stringResource(RA.string.abc_action_menu_overflow_description))
                 }
             }
 
@@ -328,6 +336,28 @@ fun AccountSetupStep(
                     }
                 }
             }
+        }
+
+        Spacer(modifier = Modifier.height(20.dp))
+
+        Button(
+            enabled = !isBusy,
+            onClick = onGetStartedClick,
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag(TestTags.Onboarding.GET_STARTED)
+        ) {
+            if (isBusy) {
+                CircularProgressIndicator(
+                    modifier = Modifier.size(18.dp),
+                    strokeWidth = 2.dp
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+            }
+            Text(
+                text = stringResource(R.string.onboarding_get_started),
+                style = MaterialTheme.typography.titleMedium
+            )
         }
     }
 }

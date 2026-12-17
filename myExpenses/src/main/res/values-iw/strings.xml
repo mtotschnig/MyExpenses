@@ -537,7 +537,6 @@
     <string name="onboarding_privacy_bullet_no_account">אין צורך ברישום חשבון או כתובת דוא״ל</string>
     <string name="onboarding_privacy_bullet_local_only">הנתונים הכספיים שלך נשארים אך ורק במכשיר שלך</string>
     <string name="onboarding_privacy_bullet_byoc">סנכרון אופציונלי עם אחסון הענן שלך (WebDAV, Nextcloud, Drive, Dropbox)</string>
-    <string name="onboarding_restore_dialog_title">שחזור נתונים קיימים</string>
     <string name="contributed_by">נתרם על ידי %s</string>
     <string name="pref_sync_notification_summary">הודע על התקדמות הסנכרון</string>
     <string name="pref_debug_logging_summary">כתוב מידע לצורך פתרון באגים ביומן המערכת</string>

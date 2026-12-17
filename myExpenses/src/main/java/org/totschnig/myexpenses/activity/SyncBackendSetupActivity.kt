@@ -158,7 +158,10 @@ abstract class SyncBackendSetupActivity :
         }
     }
 
+    internal open fun onCloudLookupStateChanged(inProgress: Boolean) {}
+
     private fun createAccountDo(args: Bundle) {
+        onCloudLookupStateChanged(true)
         showLoadingSnackBar()
         syncViewModel.createSyncAccount(
             args,
@@ -166,8 +169,9 @@ abstract class SyncBackendSetupActivity :
             createAccountTaskShouldReturnBackups,
             createAccountTaskShouldQueryRemoteAccounts
         ).observe(this) { result ->
+            dismissSnackBar()
+            onCloudLookupStateChanged(false)
             result.onSuccess {
-                dismissSnackBar()
                 recordUsage(ContribFeature.SYNCHRONIZATION)
                 if ("xiaomi".equals(Build.MANUFACTURER, ignoreCase = true)) {
                     @Suppress("MaxLineLength")
@@ -188,9 +192,11 @@ abstract class SyncBackendSetupActivity :
         data.map(AccountMetaData::uuid).distinct().count() < data.count()
 
     fun fetchAccountData(accountName: String) {
+        onCloudLookupStateChanged(true)
         showLoadingSnackBar()
         syncViewModel.fetchAccountData(accountName).observe(this) { result ->
             dismissSnackBar()
+            onCloudLookupStateChanged(false)
             result.onSuccess {
                 onReceiveSyncAccountData(it)
             }.onFailure {

@@ -455,7 +455,6 @@
     <string name="onboarding_privacy_bullet_no_account">Inget konto eller e-postregistrering krävs</string>
     <string name="onboarding_privacy_bullet_local_only">Dina finansiella uppgifter stannar uteslutande på din enhet</string>
     <string name="onboarding_privacy_bullet_byoc">Valfri synkronisering med din egen molnlagring (WebDAV, Nextcloud, Drive, Dropbox)</string>
-    <string name="onboarding_restore_dialog_title">Återställ befintliga data</string>
     <string name="account_type_investment">Investeringar</string>
     <string name="contrib_feature_roadmap_voting_label">Rösträtt på <b>färdplan för utveckling</b></string>
     <string name="dialog_command_disabled_balance">Inga clearade transaktioner att stämma av.</string>

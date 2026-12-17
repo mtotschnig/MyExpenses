@@ -18,8 +18,8 @@ class BackupSourcesDialogFragment() : ImportSourceDialogFragment() {
     private lateinit var encrypt: CheckBox
     override val withSelectFromAppFolder = true
 
-    //Normally, it is recommended to pass configuration to fragment via setArguments,
-    //but since we safe uri in instance state, it is safe to set it in constructor
+    // Normally, it is recommended to pass configuration to fragment via setArguments,
+    // but since we save uri in instance state, it is safe to set it in constructor
     constructor(data: Uri?) : this() {
         uri = data
     }
@@ -28,12 +28,17 @@ class BackupSourcesDialogFragment() : ImportSourceDialogFragment() {
 
     override fun setupDialogView(view: View) {
         super.setupDialogView(view)
+        val backupRestoreActivity = requireActivity() as BackupRestoreActivity
         val selectorVisibility =
-            if ((requireActivity() as BackupRestoreActivity).calledExternally) View.GONE else View.VISIBLE
+            if (backupRestoreActivity.calledExternally) {
+                View.GONE
+            } else {
+                View.VISIBLE
+            }
         view.findViewById<View>(R.id.summary).visibility = selectorVisibility
         view.findViewById<View>(R.id.btn_browse).visibility = selectorVisibility
         encrypt = view.findViewById(R.id.encrypt_database)
-        if (prefHandler.encryptDatabase) {
+        if (backupRestoreActivity.explicitEncryptChoice == null && prefHandler.encryptDatabase) {
             encrypt.isVisible = true
             encrypt.isChecked = true
         }
@@ -61,9 +66,12 @@ class BackupSourcesDialogFragment() : ImportSourceDialogFragment() {
 
     override fun checkTypeParts(mimeType: String, extension: String): Boolean {
         val typeParts = mimeType.split("/")
-        if (typeParts[0] == "application" && ((typeParts[1] == "zip") || (typeParts[1]) == "octet-stream")
-            && (extension == "" || extension == "zip" || extension == "enc")
-        ) return true
+        if (typeParts[0] == "application" &&
+            ((typeParts[1] == "zip") || (typeParts[1]) == "octet-stream") &&
+            (extension == "" || extension == "zip" || extension == "enc")
+        ) {
+            return true
+        }
         if (extension == "zip" || extension == "enc") {
             report(
                 Exception(
@@ -80,9 +88,12 @@ class BackupSourcesDialogFragment() : ImportSourceDialogFragment() {
             return
         }
         if (id == AlertDialog.BUTTON_POSITIVE) {
-            (activity as BackupRestoreActivity).onSourceSelected(
+            val backupRestoreActivity = activity as BackupRestoreActivity
+            val shouldEncrypt = backupRestoreActivity.explicitEncryptChoice
+                ?: (prefHandler.encryptDatabase && encrypt.isChecked)
+            backupRestoreActivity.onSourceSelected(
                 uri!!,
-                prefHandler.encryptDatabase && encrypt.isChecked
+                shouldEncrypt
             )
         } else {
             super.onClick(dialog, id)
@@ -90,8 +101,6 @@ class BackupSourcesDialogFragment() : ImportSourceDialogFragment() {
     }
 
     companion object {
-        fun newInstance(data: Uri?): BackupSourcesDialogFragment {
-            return BackupSourcesDialogFragment(data)
-        }
+        fun newInstance(data: Uri?): BackupSourcesDialogFragment = BackupSourcesDialogFragment(data)
     }
 }

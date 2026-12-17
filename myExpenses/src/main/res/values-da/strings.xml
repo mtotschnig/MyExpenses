@@ -495,7 +495,6 @@
     <string name="onboarding_privacy_bullet_no_account">Ingen konto- eller e-mailregistrering påkrævet</string>
     <string name="onboarding_privacy_bullet_local_only">Dine finansielle data forbliver udelukkende på din enhed</string>
     <string name="onboarding_privacy_bullet_byoc">Valgfri synkronisering med dit eget skylager (WebDAV, Nextcloud, Drive, Dropbox)</string>
-    <string name="onboarding_restore_dialog_title">Gendan eksisterende data</string>
     <string name="contributed_by">Bidraget af %s</string>
     <string name="pref_sync_notification_summary">Underret om synkroniseringsfremskridt</string>
     <string name="pref_debug_logging_summary">Skriv fejlfindingsoplysninger i systemloggen</string>

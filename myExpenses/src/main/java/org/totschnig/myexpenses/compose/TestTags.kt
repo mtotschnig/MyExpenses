@@ -53,8 +53,10 @@ object TestTags {
     }
 
     object Onboarding {
-        const val STEP_1_NEXT = "STEP_1_NEXT"
-        const val STEP_2_NEXT = "STEP_2_NEXT"
+        const val START_FRESH = "START_FRESH"
+        const val PATH_MENU = "PATH_MENU"
+        const val SAFEGUARDS_NEXT = "SAFEGUARDS_NEXT"
+        const val GET_STARTED = "GET_STARTED"
     }
 }
 

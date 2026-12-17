@@ -506,7 +506,6 @@
     <string name="onboarding_privacy_bullet_no_account">Não requer conta nem registo de e-mail</string>
     <string name="onboarding_privacy_bullet_local_only">Os seus dados financeiros permanecem exclusivamente no seu dispositivo</string>
     <string name="onboarding_privacy_bullet_byoc">Sincronização opcional com o seu próprio armazenamento na nuvem (WebDAV, Nextcloud, Drive, Dropbox)</string>
-    <string name="onboarding_restore_dialog_title">Restaurar dados existentes</string>
     <string name="pref_category_exchange_rates">Taxas de câmbio</string>
     <!-- Title of a section on the Settings screen where each entry corresponds to a subsection dedicated to one feature (functionality)  -->
     <string name="pref_category_title_features">Características</string>

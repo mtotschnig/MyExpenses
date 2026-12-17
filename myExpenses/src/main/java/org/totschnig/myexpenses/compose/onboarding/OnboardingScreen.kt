@@ -3,7 +3,6 @@ package org.totschnig.myexpenses.compose.onboarding
 import android.content.Context
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
@@ -12,7 +11,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -26,32 +24,29 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.filled.AccountBalance
 import androidx.compose.material.icons.filled.AccountBalanceWallet
 import androidx.compose.material.icons.filled.Cloud
 import androidx.compose.material.icons.filled.CloudDownload
-import androidx.compose.material.icons.filled.ExpandLess
-import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.FolderZip
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Security
-import androidx.compose.material3.Button
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SheetState
-import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberBottomSheetState
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -72,10 +67,8 @@ import androidx.compose.ui.unit.dp
 import com.google.accompanist.drawablepainter.rememberDrawablePainter
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.model.AccountType
-import org.totschnig.myexpenses.viewmodel.OnboardingChapter
-import org.totschnig.myexpenses.viewmodel.OnboardingChapter.HOW_IT_WORKS
-import org.totschnig.myexpenses.viewmodel.OnboardingChapter.INITIAL_SETUP
-import org.totschnig.myexpenses.viewmodel.OnboardingChapter.SECURITY_PRIVACY
+import org.totschnig.myexpenses.viewmodel.OnboardingPath
+import org.totschnig.myexpenses.viewmodel.OnboardingStep
 import org.totschnig.myexpenses.viewmodel.OnboardingUiState
 import org.totschnig.myexpenses.viewmodel.OnboardingViewModel
 import org.totschnig.myexpenses.viewmodel.data.Currency
@@ -83,9 +76,6 @@ import org.totschnig.myexpenses.viewmodel.data.Currency
 const val NAV_PANE_WEIGHT = 1f
 const val CONTENT_PANE_WEIGHT = 1.3f
 
-val stepInnerPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 16.dp, top = 4.dp)
-
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun OnboardingScreen(
     viewModel: OnboardingViewModel,
@@ -94,20 +84,20 @@ fun OnboardingScreen(
     accountTypes: List<AccountType>,
     syncAccounts: List<String>,
     availableSyncBackends: List<Pair<Int, String>>,
+    onSafeguardsNext: (OnboardingPath) -> Unit,
     onRestoreLocalClick: () -> Unit,
-    onRestoreCloudClick: (String) -> Unit,
+    onSelectCloudAccount: (String) -> Unit,
     onStartSyncBackendClick: (Int) -> Unit,
-    onStartBankingClick: () -> Unit,
     onLearnMoreEncrypt: () -> Unit,
     onGetStartedClick: () -> Unit,
+    onConfirmSqlCryptDownload: () -> Unit,
+    onDismissSqlCryptConfirmation: () -> Unit,
     modifier: Modifier = Modifier,
+    bankingTrialInfo: String? = null,
+    bankingStepContent: (@Composable () -> Unit)? = null,
     isBankingAvailable: Boolean = LocalResources.current.getBoolean(R.bool.fints)
 ) {
     val uiState by viewModel.uiState.collectAsState()
-    val pendingAction by viewModel.pendingAction.collectAsState()
-    val isDatabaseOpened by viewModel.isDatabaseOpened.collectAsState()
-    val isBusy = pendingAction != null || uiState.isExecuting
-    val isEncryptionEditable = !isBusy && !isDatabaseOpened && !uiState.isEncryptionModeLocked
     val context = LocalContext.current
     val defaultLabel = stringResource(R.string.default_account_name)
 
@@ -116,26 +106,38 @@ fun OnboardingScreen(
     val widthDp = with(density) { windowInfo.containerSize.width.toDp() }
     val isExpandedWindow = widthDp >= 840.dp
 
+    val pathSteps = uiState.currentStep.stepsForCurrentPath()
+    val currentStepIndex = pathSteps.indexOf(uiState.currentStep).coerceAtLeast(0)
+    val activePath = uiState.currentStep.activePath()
+
     LaunchedEffect(defaultLabel, defaultCurrencyCode, accountTypes) {
         viewModel.initDefaultLabel(defaultLabel)
         viewModel.initDefaultCurrency(defaultCurrencyCode)
         viewModel.initDefaultAccountType(accountTypes)
     }
 
-    val sheetState = rememberBottomSheetState(initialValue = SheetValue.Hidden)
-
     Scaffold(
         modifier = modifier.fillMaxSize(),
-        bottomBar = {
-            OnboardingBottomBar(
-                maxChapterReached = uiState.maxChapterReached,
-                isBusy = isBusy,
-                onRestoreClick = {
-                    viewModel.applyPrivacySettings()
-                    viewModel.setShowRestoreBottomSheet(true)
-                },
-                onGetStartedClick = onGetStartedClick
-            )
+        topBar = {
+            if (!isExpandedWindow && activePath != null) {
+                TopAppBar(
+                    title = { Text(uiState.currentStep.stepTitle()) },
+                    subtitle = { Text(activePath.title()) },
+                    navigationIcon = {
+                        IconButton(
+                            enabled = !uiState.isBusy,
+                            onClick = { viewModel.navigateBack() }
+                        ) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                contentDescription = stringResource(
+                                    androidx.appcompat.R.string.abc_action_bar_up_description
+                                )
+                            )
+                        }
+                    }
+                )
+            }
         }
     ) { innerPadding ->
         Box(
@@ -153,7 +155,6 @@ fun OnboardingScreen(
                         .padding(32.dp),
                     horizontalArrangement = Arrangement.spacedBy(32.dp)
                 ) {
-                    // Left Column: Branding & Step Navigation Rail
                     Column(
                         modifier = Modifier.weight(NAV_PANE_WEIGHT),
                         horizontalAlignment = Alignment.CenterHorizontally
@@ -163,112 +164,40 @@ fun OnboardingScreen(
                         Spacer(modifier = Modifier.height(24.dp))
 
                         OnboardingNavRail(
-                            uiState = uiState,
-                            onNavigateToChapter = viewModel::navigateToChapter
+                            activePath = activePath,
+                            pathSteps = pathSteps,
+                            currentStep = uiState.currentStep,
+                            currentStepIndex = currentStepIndex,
+                            isBusy = uiState.isBusy,
+                            onNavigateToStep = viewModel::navigateToStep
                         )
                     }
 
-                    // Right Column: Active Step Content
                     Column(
-                        modifier = Modifier.weight(CONTENT_PANE_WEIGHT)
+                        modifier = Modifier.weight(CONTENT_PANE_WEIGHT),
+                        verticalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
-                        AnimatedContent(
-                            targetState = uiState.activeChapter,
-                            transitionSpec = { fadeIn() togetherWith fadeOut() },
-                            label = "onboarding_step_crossfade"
-                        ) { activeChapter ->
-                            Card(
-                                modifier = Modifier.fillMaxWidth(),
-                                colors = CardDefaults.cardColors(
-                                    containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
-                                )
-                            ) {
-                                Column(modifier = Modifier.padding(24.dp)) {
-                                    when (activeChapter) {
-                                        HOW_IT_WORKS -> {
-                                            Text(
-                                                text = HOW_IT_WORKS.title(),
-                                                style = MaterialTheme.typography.titleLarge,
-                                                fontWeight = FontWeight.Bold,
-                                                color = MaterialTheme.colorScheme.primary
-                                            )
-                                            PrivacyPrinciplesStep(
-                                                onNextClick = {
-                                                    viewModel.navigateToChapter(
-                                                        SECURITY_PRIVACY
-                                                    )
-                                                }
-                                            )
-                                        }
-
-                                        SECURITY_PRIVACY -> {
-                                            Text(
-                                                text = SECURITY_PRIVACY.title(),
-                                                style = MaterialTheme.typography.titleLarge,
-                                                fontWeight = FontWeight.Bold,
-                                                color = MaterialTheme.colorScheme.primary
-                                            )
-                                            SafeguardsStep(
-                                                sqlEncrypt = uiState.sqlEncrypt,
-                                                sqlEncryptEnabled = isEncryptionEditable,
-                                                onSqlEncryptChanged = {
-                                                    viewModel.setSqlEncrypt(it)
-                                                },
-                                                trackingEnabled = uiState.trackingEnabled,
-                                                onTrackingChanged = {
-                                                    viewModel.setTrackingEnabled(it)
-                                                },
-                                                crashReportsEnabled = uiState.crashReportsEnabled,
-                                                onCrashReportsChanged = {
-                                                    viewModel.setCrashReportsEnabled(it)
-                                                },
-                                                autoBackupEnabled = uiState.autoBackupEnabled,
-                                                onAutoBackupChanged = {
-                                                    viewModel.setAutoBackupEnabled(it)
-                                                },
-                                                backupPassphrase = viewModel.backupPassphraseState,
-                                                onLearnMoreEncrypt = onLearnMoreEncrypt,
-                                                onNextClick = {
-                                                    viewModel.applyPrivacySettings()
-                                                    viewModel.navigateToChapter(
-                                                        INITIAL_SETUP
-                                                    )
-                                                }
-                                            )
-                                        }
-
-                                        else -> {
-                                            Text(
-                                                text = INITIAL_SETUP.title(),
-                                                style = MaterialTheme.typography.titleLarge,
-                                                fontWeight = FontWeight.Bold,
-                                                color = MaterialTheme.colorScheme.primary
-                                            )
-                                            Spacer(modifier = Modifier.height(8.dp))
-                                            AccountSetupStep(
-                                                labelState = viewModel.labelState,
-                                                amountState = viewModel.amountState,
-                                                selectedCurrencyCode = uiState.selectedCurrencyCode,
-                                                onCurrencyCodeChange = {
-                                                    viewModel.setSelectedCurrencyCode(it)
-                                                },
-                                                currencies = currencies,
-                                                selectedAccountType = uiState.selectedAccountType,
-                                                onAccountTypeChange = {
-                                                    viewModel.setSelectedAccountType(it)
-                                                },
-                                                accountTypes = accountTypes,
-                                                descriptionState = viewModel.descriptionState,
-                                                accountColor = uiState.accountColor,
-                                                onAccountColorChange = {
-                                                    viewModel.setAccountColor(it)
-                                                }
-                                            )
-                                        }
-                                    }
-                                }
-                            }
+                        if (activePath == OnboardingPath.BANKING && bankingTrialInfo != null) {
+                            PathTrialBanner(text = bankingTrialInfo)
                         }
+
+                        OnboardingStepContentCard(
+                            uiState = uiState,
+                            viewModel = viewModel,
+                            isExpandedWindow = true,
+                            currencies = currencies,
+                            accountTypes = accountTypes,
+                            syncAccounts = syncAccounts,
+                            availableSyncBackends = availableSyncBackends,
+                            isBankingAvailable = isBankingAvailable,
+                            onSafeguardsNext = onSafeguardsNext,
+                            onRestoreLocalClick = onRestoreLocalClick,
+                            onSelectCloudAccount = onSelectCloudAccount,
+                            onStartSyncBackendClick = onStartSyncBackendClick,
+                            onLearnMoreEncrypt = onLearnMoreEncrypt,
+                            onGetStartedClick = onGetStartedClick,
+                            bankingStepContent = bankingStepContent
+                        )
                     }
                 }
             } else {
@@ -281,234 +210,328 @@ fun OnboardingScreen(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
-                    OnboardingHeader(context = context)
+                    if (uiState.currentStep == OnboardingStep.Welcome) {
+                        OnboardingHeader(context = context)
+                    }
 
-                    HowItWorksCard(
-                        uiState = uiState,
-                        onNavigateToChapter = viewModel::navigateToChapter
-                    )
+                    if (activePath == OnboardingPath.BANKING && bankingTrialInfo != null) {
+                        PathTrialBanner(text = bankingTrialInfo)
+                    }
 
-                    SecurityPrivacyCard(
-                        uiState = uiState,
-                        viewModel = viewModel,
-                        sqlEncryptEnabled = isEncryptionEditable,
-                        onLearnMoreEncrypt = onLearnMoreEncrypt
-                    )
-
-                    InitialSetupCard(
+                    OnboardingStepContentCard(
                         uiState = uiState,
                         viewModel = viewModel,
+                        isExpandedWindow = false,
                         currencies = currencies,
-                        accountTypes = accountTypes
+                        accountTypes = accountTypes,
+                        syncAccounts = syncAccounts,
+                        availableSyncBackends = availableSyncBackends,
+                        isBankingAvailable = isBankingAvailable,
+                        onSafeguardsNext = onSafeguardsNext,
+                        onRestoreLocalClick = onRestoreLocalClick,
+                        onSelectCloudAccount = onSelectCloudAccount,
+                        onStartSyncBackendClick = onStartSyncBackendClick,
+                        onLearnMoreEncrypt = onLearnMoreEncrypt,
+                        onGetStartedClick = onGetStartedClick,
+                        bankingStepContent = bankingStepContent
                     )
                 }
             }
         }
     }
 
-    if (uiState.showRestoreBottomSheet) {
-        RestoreBottomSheet(
-            sheetState = sheetState,
-            syncAccounts = syncAccounts,
-            availableSyncBackends = availableSyncBackends,
-            isBankingAvailable = isBankingAvailable,
-            onDismiss = { viewModel.setShowRestoreBottomSheet(false) },
-            onRestoreLocalClick = {
-                viewModel.setShowRestoreBottomSheet(false)
-                viewModel.applyPrivacySettings()
-                onRestoreLocalClick()
+    if (uiState.pendingSqlCryptConfirm != null) {
+        AlertDialog(
+            onDismissRequest = onDismissSqlCryptConfirmation,
+            title = { Text(stringResource(R.string.onboarding_sqlcrypt_download_title)) },
+            text = { Text(stringResource(R.string.onboarding_sqlcrypt_download_message)) },
+            confirmButton = {
+                TextButton(onClick = onConfirmSqlCryptDownload) {
+                    Text(stringResource(R.string.action_download))
+                }
             },
-            onRestoreCloudClick = { accountName ->
-                viewModel.setShowRestoreBottomSheet(false)
-                viewModel.applyPrivacySettings()
-                onRestoreCloudClick(accountName)
-            },
-            onStartSyncBackendClick = { backendId ->
-                viewModel.setShowRestoreBottomSheet(false)
-                viewModel.applyPrivacySettings()
-                onStartSyncBackendClick(backendId)
-            },
-            onStartBankingClick = {
-                viewModel.setShowRestoreBottomSheet(false)
-                viewModel.applyPrivacySettings()
-                onStartBankingClick()
+            dismissButton = {
+                TextButton(onClick = onDismissSqlCryptConfirmation) {
+                    Text(stringResource(android.R.string.cancel))
+                }
             }
         )
     }
 }
 
 @Composable
-private fun OnboardingStepCard(
-    chapter: OnboardingChapter,
-    isCurrentActive: Boolean,
-    isEnabled: Boolean,
-    onTitleClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    content: @Composable () -> Unit
+private fun PathTrialBanner(
+    text: String,
+    modifier: Modifier = Modifier
 ) {
     Card(
         modifier = modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(
-            containerColor = if (isCurrentActive) {
-                MaterialTheme.colorScheme.surfaceContainerHigh
-            } else {
-                MaterialTheme.colorScheme.surfaceContainerLow
-            }
+            containerColor = MaterialTheme.colorScheme.secondaryContainer
         )
     ) {
-        Column {
-            Row(
+        Row(
+            modifier = Modifier.padding(16.dp),
+            verticalAlignment = Alignment.Top
+        ) {
+            Icon(
+                imageVector = Icons.Default.Info,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                modifier = Modifier.size(20.dp)
+            )
+            Spacer(modifier = Modifier.width(12.dp))
+            Text(
+                text = text,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSecondaryContainer
+            )
+        }
+    }
+}
+
+@Composable
+private fun OnboardingStepContentCard(
+    uiState: OnboardingUiState,
+    viewModel: OnboardingViewModel,
+    isExpandedWindow: Boolean,
+    currencies: List<Currency>,
+    accountTypes: List<AccountType>,
+    syncAccounts: List<String>,
+    availableSyncBackends: List<Pair<Int, String>>,
+    isBankingAvailable: Boolean,
+    onSafeguardsNext: (OnboardingPath) -> Unit,
+    onRestoreLocalClick: () -> Unit,
+    onSelectCloudAccount: (String) -> Unit,
+    onStartSyncBackendClick: (Int) -> Unit,
+    onLearnMoreEncrypt: () -> Unit,
+    onGetStartedClick: () -> Unit,
+    bankingStepContent: (@Composable () -> Unit)?
+) {
+    AnimatedContent(
+        targetState = uiState.currentStep,
+        transitionSpec = { fadeIn() togetherWith fadeOut() },
+        label = "onboarding_step_crossfade"
+    ) { step ->
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
+            )
+        ) {
+            Column(modifier = Modifier.padding(24.dp)) {
+                if (isExpandedWindow || step == OnboardingStep.Welcome) {
+                    Text(
+                        text = step.stepTitle(),
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    Spacer(modifier = Modifier.height(12.dp))
+                }
+
+                when (step) {
+                    OnboardingStep.Welcome -> {
+                        PrivacyPrinciplesStep(
+                            isBusy = uiState.isBusy,
+                            isBankingAvailable = isBankingAvailable,
+                            onSelectPath = viewModel::selectPath
+                        )
+                    }
+
+                    is OnboardingStep.Safeguards -> {
+                        SafeguardsStep(
+                            sqlEncrypt = uiState.safeguards.sqlEncrypt,
+                            onSqlEncryptChanged = viewModel::setSqlEncrypt,
+                            trackingEnabled = uiState.safeguards.trackingEnabled,
+                            onTrackingChanged = viewModel::setTrackingEnabled,
+                            crashReportsEnabled = uiState.safeguards.crashReportsEnabled,
+                            onCrashReportsChanged = viewModel::setCrashReportsEnabled,
+                            autoBackupEnabled = uiState.safeguards.autoBackupEnabled,
+                            onAutoBackupChanged = viewModel::setAutoBackupEnabled,
+                            backupPassphrase = viewModel.backupPassphraseState,
+                            onLearnMoreEncrypt = onLearnMoreEncrypt,
+                            onNextClick = { onSafeguardsNext(step.path) },
+                            isBusy = uiState.isBusy
+                        )
+                    }
+
+                    OnboardingStep.ManualAccountSetup -> {
+                        AccountSetupStep(
+                            labelState = viewModel.labelState,
+                            amountState = viewModel.amountState,
+                            selectedCurrencyCode = uiState.manualAccount.selectedCurrencyCode,
+                            onCurrencyCodeChange = viewModel::setSelectedCurrencyCode,
+                            currencies = currencies,
+                            selectedAccountType = uiState.manualAccount.selectedAccountType,
+                            onAccountTypeChange = viewModel::setSelectedAccountType,
+                            accountTypes = accountTypes,
+                            descriptionState = viewModel.descriptionState,
+                            accountColor = uiState.manualAccount.accountColor,
+                            onAccountColorChange = viewModel::setAccountColor,
+                            onGetStartedClick = onGetStartedClick,
+                            isBusy = uiState.isBusy
+                        )
+                    }
+
+                    OnboardingStep.RestoreBackup -> {
+                        RestoreBackupStep(
+                            encryptDatabase = uiState.restore.encryptDatabase,
+                            isBusy = uiState.isBusy,
+                            syncAccounts = syncAccounts,
+                            availableSyncBackends = availableSyncBackends,
+                            onEncryptChanged = viewModel::setRestoreEncryptDatabase,
+                            onLearnMoreEncrypt = onLearnMoreEncrypt,
+                            onRestoreLocalClick = onRestoreLocalClick,
+                            onSelectCloudAccount = onSelectCloudAccount,
+                            onStartSyncBackendClick = onStartSyncBackendClick
+                        )
+                    }
+
+                    OnboardingStep.SyncBackendSelect -> {
+                        SyncBackendStep(
+                            isBusy = uiState.isBusy,
+                            syncAccounts = syncAccounts,
+                            availableSyncBackends = availableSyncBackends,
+                            onSelectCloudAccount = onSelectCloudAccount,
+                            onStartSyncBackendClick = onStartSyncBackendClick
+                        )
+                    }
+
+                    OnboardingStep.BankingSetup -> {
+                        bankingStepContent?.invoke()
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun RestoreBackupStep(
+    encryptDatabase: Boolean,
+    isBusy: Boolean,
+    syncAccounts: List<String>,
+    availableSyncBackends: List<Pair<Int, String>>,
+    onEncryptChanged: (Boolean) -> Unit,
+    onLearnMoreEncrypt: () -> Unit,
+    onRestoreLocalClick: () -> Unit,
+    onSelectCloudAccount: (String) -> Unit,
+    onStartSyncBackendClick: (Int) -> Unit
+) {
+    Column(modifier = Modifier.fillMaxWidth()) {
+        if (isBusy) {
+            LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+            Spacer(modifier = Modifier.height(12.dp))
+        }
+
+        DatabaseEncryptionToggleRow(
+            sqlEncrypt = encryptDatabase,
+            enabled = !isBusy,
+            onSqlEncryptChanged = onEncryptChanged,
+            onLearnMoreEncrypt = onLearnMoreEncrypt
+        )
+
+        HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
+
+        ListItem(
+            leadingContent = { Icon(Icons.Default.FolderZip, contentDescription = null) },
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable(enabled = !isBusy, onClick = onRestoreLocalClick)
+        ) {
+            Text(stringResource(R.string.onboarding_restore_from_local))
+        }
+
+        CloudBackendList(
+            isBusy = isBusy,
+            syncAccounts = syncAccounts,
+            availableSyncBackends = availableSyncBackends,
+            onSelectCloudAccount = onSelectCloudAccount,
+            onStartSyncBackendClick = onStartSyncBackendClick
+        )
+    }
+}
+
+@Composable
+private fun SyncBackendStep(
+    isBusy: Boolean,
+    syncAccounts: List<String>,
+    availableSyncBackends: List<Pair<Int, String>>,
+    onSelectCloudAccount: (String) -> Unit,
+    onStartSyncBackendClick: (Int) -> Unit
+) {
+    Column(modifier = Modifier.fillMaxWidth()) {
+        if (isBusy) {
+            LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+            Spacer(modifier = Modifier.height(12.dp))
+        }
+
+        CloudBackendList(
+            isBusy = isBusy,
+            syncAccounts = syncAccounts,
+            availableSyncBackends = availableSyncBackends,
+            onSelectCloudAccount = onSelectCloudAccount,
+            onStartSyncBackendClick = onStartSyncBackendClick
+        )
+    }
+}
+
+@Composable
+private fun CloudBackendList(
+    isBusy: Boolean,
+    syncAccounts: List<String>,
+    availableSyncBackends: List<Pair<Int, String>>,
+    onSelectCloudAccount: (String) -> Unit,
+    onStartSyncBackendClick: (Int) -> Unit
+) {
+    if (syncAccounts.isNotEmpty()) {
+        HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+        syncAccounts.forEach { accountName ->
+            ListItem(
+                leadingContent = {
+                    Icon(Icons.Default.CloudDownload, contentDescription = null)
+                },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable(enabled = isEnabled, onClick = onTitleClick)
-                    .padding(16.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+                    .clickable(enabled = !isBusy) { onSelectCloudAccount(accountName) }
             ) {
-                Text(
-                    text = chapter.title(),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold,
-                    color = if (isCurrentActive) {
-                        MaterialTheme.colorScheme.primary
-                    } else {
-                        MaterialTheme.colorScheme.onSurfaceVariant
-                    }
-                )
-
-                if (isEnabled) {
-                    Icon(
-                        imageVector = if (isCurrentActive) {
-                            Icons.Default.ExpandLess
-                        } else {
-                            Icons.Default.ExpandMore
-                        },
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
+                Text(accountName)
             }
+        }
+    }
 
-            AnimatedVisibility(
-                modifier = Modifier.padding(stepInnerPadding),
-                visible = isCurrentActive
+    if (availableSyncBackends.isNotEmpty()) {
+        HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+        Text(
+            text = stringResource(R.string.onboarding_restore_from_cloud),
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
+        )
+        availableSyncBackends.forEach { (backendId, backendLabel) ->
+            ListItem(
+                leadingContent = {
+                    Icon(Icons.Default.Cloud, contentDescription = null)
+                },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable(enabled = !isBusy) { onStartSyncBackendClick(backendId) }
             ) {
-                content()
+                Text(backendLabel)
             }
         }
-    }
-}
-
-@Composable
-private fun HowItWorksCard(
-    uiState: OnboardingUiState,
-    onNavigateToChapter: (OnboardingChapter) -> Unit
-) {
-    val isCurrentActive = uiState.activeChapter == HOW_IT_WORKS
-    OnboardingStepCard(
-        chapter = HOW_IT_WORKS,
-        isCurrentActive = isCurrentActive,
-        isEnabled = true,
-        onTitleClick = {
-            onNavigateToChapter(
-                if (isCurrentActive) {
-                    SECURITY_PRIVACY
-                } else {
-                    HOW_IT_WORKS
-                }
-            )
-        }
-    ) {
-        PrivacyPrinciplesStep(
-            onNextClick = { onNavigateToChapter(SECURITY_PRIVACY) }
-        )
-    }
-}
-
-@Composable
-private fun SecurityPrivacyCard(
-    uiState: OnboardingUiState,
-    viewModel: OnboardingViewModel,
-    sqlEncryptEnabled: Boolean,
-    onLearnMoreEncrypt: () -> Unit
-) {
-    val isCurrentActive = uiState.activeChapter == SECURITY_PRIVACY
-    OnboardingStepCard(
-        chapter = SECURITY_PRIVACY,
-        isCurrentActive = isCurrentActive,
-        isEnabled = uiState.maxChapterReached >= SECURITY_PRIVACY,
-        onTitleClick = {
-            viewModel.navigateToChapter(
-                if (isCurrentActive) {
-                    INITIAL_SETUP
-                } else {
-                    SECURITY_PRIVACY
-                }
-            )
-        }
-    ) {
-        SafeguardsStep(
-            sqlEncrypt = uiState.sqlEncrypt,
-            sqlEncryptEnabled = sqlEncryptEnabled,
-            onSqlEncryptChanged = { viewModel.setSqlEncrypt(it) },
-            trackingEnabled = uiState.trackingEnabled,
-            onTrackingChanged = { viewModel.setTrackingEnabled(it) },
-            crashReportsEnabled = uiState.crashReportsEnabled,
-            onCrashReportsChanged = { viewModel.setCrashReportsEnabled(it) },
-            autoBackupEnabled = uiState.autoBackupEnabled,
-            onAutoBackupChanged = { viewModel.setAutoBackupEnabled(it) },
-            backupPassphrase = viewModel.backupPassphraseState,
-            onLearnMoreEncrypt = onLearnMoreEncrypt,
-            onNextClick = {
-                viewModel.applyPrivacySettings()
-                viewModel.navigateToChapter(INITIAL_SETUP)
-            }
-        )
-    }
-}
-
-@Composable
-private fun InitialSetupCard(
-    uiState: OnboardingUiState,
-    viewModel: OnboardingViewModel,
-    currencies: List<Currency>,
-    accountTypes: List<AccountType>
-) {
-    val isCurrentActive = uiState.activeChapter == INITIAL_SETUP
-    OnboardingStepCard(
-        chapter = INITIAL_SETUP,
-        isCurrentActive = isCurrentActive,
-        isEnabled = uiState.maxChapterReached >= INITIAL_SETUP,
-        onTitleClick = {
-            viewModel.navigateToChapter(
-                if (isCurrentActive) {
-                    null
-                } else {
-                    INITIAL_SETUP
-                }
-            )
-        }
-    ) {
-        AccountSetupStep(
-            labelState = viewModel.labelState,
-            amountState = viewModel.amountState,
-            selectedCurrencyCode = uiState.selectedCurrencyCode,
-            onCurrencyCodeChange = { viewModel.setSelectedCurrencyCode(it) },
-            currencies = currencies,
-            selectedAccountType = uiState.selectedAccountType,
-            onAccountTypeChange = { viewModel.setSelectedAccountType(it) },
-            accountTypes = accountTypes,
-            descriptionState = viewModel.descriptionState,
-            accountColor = uiState.accountColor,
-            onAccountColorChange = { viewModel.setAccountColor(it) }
-        )
     }
 }
 
 @Composable
 private fun OnboardingNavRail(
-    uiState: OnboardingUiState,
-    onNavigateToChapter: (OnboardingChapter) -> Unit,
+    activePath: OnboardingPath?,
+    pathSteps: List<OnboardingStep>,
+    currentStep: OnboardingStep,
+    currentStepIndex: Int,
+    isBusy: Boolean,
+    onNavigateToStep: (OnboardingStep) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Card(
@@ -521,42 +544,36 @@ private fun OnboardingNavRail(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Text(
-                text = "Steps",
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
+            if (activePath != null) {
+                Text(
+                    text = activePath.title(),
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 4.dp)
+                )
+            }
 
-            OnboardingNavItem(
-                chapter = HOW_IT_WORKS,
-                isSelected = uiState.activeChapter == HOW_IT_WORKS,
-                isEnabled = true,
-                icon = Icons.AutoMirrored.Filled.HelpOutline,
-                onSelect = { onNavigateToChapter(HOW_IT_WORKS) }
-            )
-
-            OnboardingNavItem(
-                chapter = SECURITY_PRIVACY,
-                isSelected = uiState.activeChapter == SECURITY_PRIVACY,
-                isEnabled = uiState.maxChapterReached >= SECURITY_PRIVACY,
-                icon = Icons.Default.Security,
-                onSelect = { onNavigateToChapter(SECURITY_PRIVACY) }
-            )
-
-            OnboardingNavItem(
-                chapter = INITIAL_SETUP,
-                isSelected = uiState.activeChapter == INITIAL_SETUP,
-                isEnabled = uiState.maxChapterReached >= INITIAL_SETUP,
-                icon = Icons.Default.AccountBalanceWallet,
-                onSelect = { onNavigateToChapter(INITIAL_SETUP) }
-            )
+            pathSteps.forEachIndexed { index, step ->
+                OnboardingNavItem(
+                    title = stringResource(
+                        R.string.onboarding_step_title_format,
+                        index + 1,
+                        step.stepTitle()
+                    ),
+                    isSelected = step == currentStep,
+                    isEnabled = !isBusy && index <= currentStepIndex,
+                    icon = step.icon(),
+                    onSelect = { onNavigateToStep(step) }
+                )
+            }
         }
     }
 }
 
 @Composable
 private fun OnboardingNavItem(
-    chapter: OnboardingChapter,
+    title: String,
     isSelected: Boolean,
     isEnabled: Boolean,
     icon: ImageVector,
@@ -589,7 +606,7 @@ private fun OnboardingNavItem(
             )
             Spacer(modifier = Modifier.width(12.dp))
             Text(
-                text = chapter.title(),
+                text = title,
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                 color = if (isEnabled) {
@@ -602,61 +619,6 @@ private fun OnboardingNavItem(
                     MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
                 }
             )
-        }
-    }
-}
-
-@Composable
-private fun OnboardingBottomBar(
-    maxChapterReached: OnboardingChapter,
-    isBusy: Boolean,
-    onRestoreClick: () -> Unit,
-    onGetStartedClick: () -> Unit
-) {
-    Surface(
-        tonalElevation = 2.dp,
-        modifier = Modifier.fillMaxWidth()
-    ) {
-        Box(
-            modifier = Modifier.fillMaxWidth(),
-            contentAlignment = Alignment.Center
-        ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .widthIn(max = 1100.dp)
-                    .padding(horizontal = 24.dp, vertical = 8.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                IconButton(
-                    enabled = !isBusy,
-                    onClick = onRestoreClick
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.CloudDownload,
-                        contentDescription = stringResource(R.string.menu_restore),
-                        tint = MaterialTheme.colorScheme.primary
-                    )
-                }
-
-                Button(
-                    enabled = maxChapterReached >= INITIAL_SETUP && !isBusy,
-                    onClick = onGetStartedClick
-                ) {
-                    if (isBusy) {
-                        CircularProgressIndicator(
-                            modifier = Modifier.size(18.dp),
-                            strokeWidth = 2.dp
-                        )
-                        Spacer(modifier = Modifier.width(8.dp))
-                    }
-                    Text(
-                        text = stringResource(R.string.onboarding_get_started),
-                        style = MaterialTheme.typography.titleMedium
-                    )
-                }
-            }
         }
     }
 }
@@ -700,106 +662,90 @@ private fun OnboardingHeader(context: Context) {
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun RestoreBottomSheet(
-    sheetState: SheetState,
-    syncAccounts: List<String>,
-    availableSyncBackends: List<Pair<Int, String>>,
-    isBankingAvailable: Boolean,
-    onDismiss: () -> Unit,
-    onRestoreLocalClick: () -> Unit,
-    onRestoreCloudClick: (String) -> Unit,
-    onStartSyncBackendClick: (Int) -> Unit,
-    onStartBankingClick: () -> Unit
-) {
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = sheetState
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 8.dp)
-        ) {
-            Text(
-                text = stringResource(R.string.onboarding_restore_dialog_title),
-                style = MaterialTheme.typography.titleLarge,
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
-            )
+private fun OnboardingStep.activePath(): OnboardingPath? = when (this) {
+    OnboardingStep.Welcome -> null
+    is OnboardingStep.Safeguards -> path
+    OnboardingStep.ManualAccountSetup -> OnboardingPath.MANUAL
+    OnboardingStep.RestoreBackup -> OnboardingPath.RESTORE
+    OnboardingStep.SyncBackendSelect -> OnboardingPath.SYNC
+    OnboardingStep.BankingSetup -> OnboardingPath.BANKING
+}
 
-            ListItem(
-                leadingContent = { Icon(Icons.Default.FolderZip, contentDescription = null) },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable(onClick = onRestoreLocalClick)
-            ) {
-                Text(stringResource(R.string.onboarding_restore_from_local))
-            }
+private fun OnboardingStep.stepsForCurrentPath(): List<OnboardingStep> = when (this) {
+    OnboardingStep.Welcome -> listOf(OnboardingStep.Welcome)
 
-            if (syncAccounts.isNotEmpty()) {
-                HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
-                syncAccounts.forEach { accountName ->
-                    ListItem(
-                        leadingContent = {
-                            Icon(
-                                Icons.Default.CloudDownload,
-                                contentDescription = null
-                            )
-                        },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable { onRestoreCloudClick(accountName) }
-                    ) { Text(accountName) }
-                }
-            }
+    is OnboardingStep.Safeguards -> when (path) {
+        OnboardingPath.MANUAL -> listOf(
+            OnboardingStep.Welcome,
+            OnboardingStep.Safeguards(OnboardingPath.MANUAL),
+            OnboardingStep.ManualAccountSetup
+        )
 
-            if (availableSyncBackends.isNotEmpty()) {
-                HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
-                Text(
-                    text = stringResource(R.string.onboarding_restore_from_cloud),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
-                )
-                availableSyncBackends.forEach { (backendId, backendLabel) ->
-                    ListItem(
-                        leadingContent = {
-                            Icon(
-                                Icons.Default.Cloud,
-                                contentDescription = null
-                            )
-                        },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable { onStartSyncBackendClick(backendId) }
-                    ) { Text(backendLabel) }
-                }
-            }
+        OnboardingPath.SYNC -> listOf(
+            OnboardingStep.Welcome,
+            OnboardingStep.Safeguards(OnboardingPath.SYNC),
+            OnboardingStep.SyncBackendSelect
+        )
 
-            if (isBankingAvailable) {
-                HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
-                ListItem(
-                    leadingContent = {
-                        Icon(
-                            Icons.Default.AccountBalance,
-                            contentDescription = null
-                        )
-                    },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable(onClick = onStartBankingClick)
-                ) { Text("Banking") }
-            }
+        OnboardingPath.BANKING -> listOf(
+            OnboardingStep.Welcome,
+            OnboardingStep.Safeguards(OnboardingPath.BANKING),
+            OnboardingStep.BankingSetup
+        )
 
-            Spacer(modifier = Modifier.height(24.dp))
-        }
+        OnboardingPath.RESTORE -> listOf(
+            OnboardingStep.Welcome,
+            OnboardingStep.RestoreBackup
+        )
     }
+
+    OnboardingStep.ManualAccountSetup -> listOf(
+        OnboardingStep.Welcome,
+        OnboardingStep.Safeguards(OnboardingPath.MANUAL),
+        OnboardingStep.ManualAccountSetup
+    )
+
+    OnboardingStep.RestoreBackup -> listOf(
+        OnboardingStep.Welcome,
+        OnboardingStep.RestoreBackup
+    )
+
+    OnboardingStep.SyncBackendSelect -> listOf(
+        OnboardingStep.Welcome,
+        OnboardingStep.Safeguards(OnboardingPath.SYNC),
+        OnboardingStep.SyncBackendSelect
+    )
+
+    OnboardingStep.BankingSetup -> listOf(
+        OnboardingStep.Welcome,
+        OnboardingStep.Safeguards(OnboardingPath.BANKING),
+        OnboardingStep.BankingSetup
+    )
 }
 
 @Composable
-fun OnboardingChapter.title(): String = stringResource(
-    R.string.onboarding_step_title_format,
-    stepNumber,
-    stringResource(titleResId)
-)
+private fun OnboardingPath.title(): String = when (this) {
+    OnboardingPath.MANUAL -> stringResource(R.string.onboarding_get_started)
+    OnboardingPath.RESTORE -> stringResource(R.string.onboarding_path_restore_backup)
+    OnboardingPath.SYNC -> stringResource(R.string.onboarding_path_sync_cloud)
+    OnboardingPath.BANKING -> "Banking" // not translated because only relevant in Germany
+}
+
+@Composable
+private fun OnboardingStep.stepTitle(): String = when (this) {
+    OnboardingStep.Welcome -> stringResource(R.string.onboarding_step_1_title)
+    is OnboardingStep.Safeguards -> stringResource(R.string.onboarding_step_2_title)
+    OnboardingStep.ManualAccountSetup -> stringResource(R.string.onboarding_step_3_title)
+    OnboardingStep.RestoreBackup -> stringResource(R.string.onboarding_step_restore_title)
+    OnboardingStep.SyncBackendSelect -> stringResource(R.string.onboarding_step_sync_title)
+    OnboardingStep.BankingSetup -> stringResource(R.string.add_new_bank)
+}
+
+private fun OnboardingStep.icon(): ImageVector = when (this) {
+    OnboardingStep.Welcome -> Icons.AutoMirrored.Filled.HelpOutline
+    is OnboardingStep.Safeguards -> Icons.Default.Security
+    OnboardingStep.ManualAccountSetup -> Icons.Default.AccountBalanceWallet
+    OnboardingStep.RestoreBackup -> Icons.Default.FolderZip
+    OnboardingStep.SyncBackendSelect -> Icons.Default.Cloud
+    OnboardingStep.BankingSetup -> Icons.Default.AccountBalance
+}

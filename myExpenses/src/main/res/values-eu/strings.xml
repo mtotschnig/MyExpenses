@@ -520,7 +520,6 @@
     <string name="onboarding_privacy_bullet_no_account">Ez da konturik edo posta elektroniko bidezko erregistrorik behar</string>
     <string name="onboarding_privacy_bullet_local_only">Zure finantza-datuak zure gailuan bakarrik gordetzen dira</string>
     <string name="onboarding_privacy_bullet_byoc">Aukerako sinkronizazioa zure hodeiko biltegiratzearekin (WebDAV, Nextcloud, Drive, Dropbox)</string>
-    <string name="onboarding_restore_dialog_title">Leheneratu lehendik dauden datuak</string>
     <string name="contributed_by">%s-(r)en laguntzaz</string>
     <string name="pref_sync_notification_summary">Jakinarazi sinkronizazioaren aurreratzeari buruz</string>
     <string name="pref_debug_logging_summary">Idatzi arazketa informazioa sistemaren egunkarian</string>

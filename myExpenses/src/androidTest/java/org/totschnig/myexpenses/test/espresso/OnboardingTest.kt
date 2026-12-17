@@ -3,7 +3,6 @@ package org.totschnig.myexpenses.test.espresso
 import android.content.Intent
 import android.icu.util.Currency
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
-import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -52,8 +51,8 @@ class OnboardingTest : BaseUiTest<OnboardingActivity>() {
     @Test
     fun navigateButtonsAndBackKey() {
         checkWelcomePage()
-        clickNextStep1()
-        clickNextStep2()
+        clickStartFresh()
+        clickSafeguardsNext()
         checkAccountSetupPage()
         pressBack()
         pressBack()
@@ -77,15 +76,16 @@ class OnboardingTest : BaseUiTest<OnboardingActivity>() {
     }
 
     @Test
-    fun onboarding_opensRestoreBottomSheet() {
-        // Click bottom-left restore icon button in fixed bottom bar
-        composeTestRule.onNodeWithContentDescription(getString(R.string.menu_restore))
+    fun onboarding_opensRestoreBackupPath() {
+        composeTestRule.onNodeWithTag(TestTags.Onboarding.PATH_MENU).performClick()
+        composeTestRule.waitForIdle()
+        composeTestRule.onNodeWithText(getString(R.string.onboarding_path_restore_backup))
             .performClick()
+        composeTestRule.waitForIdle()
 
-        // Verify bottom sheet options appear
-        composeTestRule.onNodeWithText(getString(R.string.onboarding_restore_dialog_title))
-            .assertExists()
         composeTestRule.onNodeWithText(getString(R.string.onboarding_restore_from_local))
+            .assertExists()
+        composeTestRule.onNodeWithText(getString(R.string.encrypt_database))
             .assertExists()
     }
 
@@ -134,7 +134,7 @@ class OnboardingTest : BaseUiTest<OnboardingActivity>() {
         // Recreate activity to simulate orientation / configuration change
         testScenario.recreate()
 
-        // Verify Step 3 remains open and custom label is preserved
+        // Verify Account Setup step remains open and custom label is preserved
         checkAccountSetupPage()
         composeTestRule.onNodeWithText("My Wallet").assertExists()
     }
@@ -161,11 +161,10 @@ class OnboardingTest : BaseUiTest<OnboardingActivity>() {
 
     @Test
     fun onboardingWithEncryption_savesDataToEncryptedDatabase() {
-        // Go to Step 2 where Database Encryption switch lives
-        clickNextStep1()
+        clickStartFresh()
         composeTestRule.onNodeWithText(getString(R.string.encrypt_database)).performClick()
         composeTestRule.waitForIdle()
-        clickNextStep2()
+        clickSafeguardsNext()
         clickGetStarted()
 
         assertThat(prefHandler.encryptDatabase).isTrue()
@@ -179,24 +178,24 @@ class OnboardingTest : BaseUiTest<OnboardingActivity>() {
     }
 
     private fun navigateToAccountSetup() {
-        clickNextStep1()
-        clickNextStep2()
+        clickStartFresh()
+        clickSafeguardsNext()
     }
 
-    private fun clickNextStep1() {
-        composeTestRule.onNodeWithTag(TestTags.Onboarding.STEP_1_NEXT).performScrollTo()
+    private fun clickStartFresh() {
+        composeTestRule.onNodeWithTag(TestTags.Onboarding.START_FRESH).performScrollTo()
             .performClick()
         composeTestRule.waitForIdle()
     }
 
-    private fun clickNextStep2() {
-        composeTestRule.onNodeWithTag(TestTags.Onboarding.STEP_2_NEXT).performScrollTo()
+    private fun clickSafeguardsNext() {
+        composeTestRule.onNodeWithTag(TestTags.Onboarding.SAFEGUARDS_NEXT).performScrollTo()
             .performClick()
         composeTestRule.waitForIdle()
     }
 
     private fun clickGetStarted() {
-        composeTestRule.onNodeWithText(getString(R.string.onboarding_get_started))
+        composeTestRule.onNodeWithTag(TestTags.Onboarding.GET_STARTED).performScrollTo()
             .performClick()
     }
 

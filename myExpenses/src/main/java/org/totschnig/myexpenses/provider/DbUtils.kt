@@ -65,6 +65,20 @@ object DbUtils {
         return result
     }
 
+    fun resetUncompletedDatabase(app: MyApplication) {
+        check(!app.appComponent.prefHandler().isOnboardingCompleted) {
+            "Refusing to reset database after onboarding is completed"
+        }
+        val client = app.contentResolver.acquireContentProviderClient(
+            TransactionProvider.AUTHORITY
+        )!!
+        try {
+            (client.localContentProvider as TransactionProvider).resetUncompletedDatabase()
+        } finally {
+            client.release()
+        }
+    }
+
     @JvmStatic
     fun weekStartFromGroupSqlExpression(year: Int, week: Int): String = String.format(
         Locale.US,

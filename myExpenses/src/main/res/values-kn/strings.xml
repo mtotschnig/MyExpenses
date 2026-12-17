@@ -525,7 +525,6 @@
     <string name="onboarding_privacy_bullet_no_account">ಯಾವುದೇ ಖಾತೆ ಅಥವಾ ಇಮೇಲ್ ನೋಂದಣಿ ಅಗತ್ಯವಿಲ್ಲ</string>
     <string name="onboarding_privacy_bullet_local_only">ನಿಮ್ಮ ಹಣಕಾಸಿನ ಡೇಟಾ ನಿಮ್ಮ ಸಾಧನದಲ್ಲಿ ಮಾತ್ರ ಉಳಿಯುತ್ತದೆ</string>
     <string name="onboarding_privacy_bullet_byoc">ನಿಮ್ಮ ಸ್ವಂತ ಕ್ಲೌಡ್ ಸ್ಟೋರೇಜ್‌ನೊಂದಿಗೆ ಐಚ್ಛಿಕ ಸಿಂಕ್ (WebDAV, Nextcloud, Drive, Dropbox)</string>
-    <string name="onboarding_restore_dialog_title">ಅಸ್ತಿತ್ವದಲ್ಲಿರುವ ಡೇಟಾವನ್ನು ಮರುಸ್ಥಾಪಿಸಿ</string>
     <string name="contributed_by">%s ಕೊಡುಗೆ ನೀಡಿದೆ</string>
     <string name="pref_sync_notification_summary">ಸಿಂಕ್ರೊನೈಸೇಶನ್ ಪ್ರಗತಿಯ ಬಗ್ಗೆ ತಿಳಿಸಿ</string>
     <string name="pref_debug_logging_summary">ಡೀಬಗ್ ಮಾಡುವ ಮಾಹಿತಿಯನ್ನು ಸಿಸ್ಟಮ್ ಲಾಗ್‌ಗೆ ಬರೆಯಿರಿ</string>
