@@ -331,7 +331,6 @@ class OnboardingViewModel(
         viewModelScope.launch(context = coroutineContext()) {
             val result = runCatching {
                 applySafeguardsSettings()
-                prefHandler.putString(PrefKey.HOME_CURRENCY, account.currency)
                 DbUtils.resetUncompletedDatabase(getApplication())
                 val accountType =
                     account.type?.name?.let { repository.findAccountType(it) } ?: account.type
@@ -346,6 +345,7 @@ class OnboardingViewModel(
                         .build()
                 )
                 contentResolver.applyBatch(TransactionProvider.AUTHORITY, ops)
+                prefHandler.putString(PrefKey.HOME_CURRENCY, account.currency)
                 if (!prefHandler.commitBoolean(PrefKey.ONBOARDING_COMPLETED, true)) {
                     throw IOException("Failed to persist onboarding completion")
                 }
