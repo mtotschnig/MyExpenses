@@ -2,11 +2,13 @@ package org.totschnig.myexpenses.activity
 
 import android.accounts.AccountManager
 import android.app.Activity
+import android.content.ComponentName
 import android.content.ContentProviderOperation
 import android.content.Context
 import android.content.Intent
 import android.database.sqlite.SQLiteConstraintException
 import android.os.Bundle
+import android.widget.CheckBox
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.ui.test.assertIsEnabled
@@ -31,6 +33,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
+import org.robolectric.Shadows
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.TestMyApplication
 import org.totschnig.myexpenses.compose.TestTags
@@ -62,6 +65,7 @@ import org.totschnig.myexpenses.sync.GenericAccountService
 import org.totschnig.myexpenses.viewmodel.OnboardingPath
 import org.totschnig.myexpenses.viewmodel.OnboardingStep
 import org.totschnig.myexpenses.viewmodel.OnboardingViewModel
+import org.totschnig.myexpenses.viewmodel.RestoreViewModel
 import org.totschnig.myexpenses.viewmodel.SyncViewModel
 
 @RunWith(AndroidJUnit4::class)
@@ -875,5 +879,56 @@ class OnboardingEncryptionTest {
             )
         ).isNull()
         controller2.pause().stop().destroy()
+    }
+
+    @Test
+    fun backupRestoreOnlyTrustsEncryptExtraFromOnboardingActivity() {
+        val prefHandler = testApp.appComponent.prefHandler()
+        prefHandler.putBoolean(PrefKey.ENCRYPT_DATABASE, true)
+
+        // 1. Untrusted caller (null or external component) cannot override encryption via KEY_ENCRYPT
+        val untrustedIntent = Intent(targetContext, BackupRestoreActivity::class.java).apply {
+            action = BackupRestoreActivity.ACTION_RESTORE
+            putExtra(RestoreViewModel.KEY_ENCRYPT, false)
+        }
+        val untrustedController =
+            Robolectric.buildActivity(BackupRestoreActivity::class.java, untrustedIntent)
+        Shadows.shadowOf(untrustedController.get()).setCallingActivity(
+            ComponentName("com.example.external", "com.example.external.MaliciousActivity")
+        )
+        untrustedController.create().start().resume()
+        val untrustedActivity = untrustedController.get()
+        untrustedActivity.supportFragmentManager.executePendingTransactions()
+        assertThat(untrustedActivity.explicitEncryptChoice).isNull()
+        val untrustedDialog = untrustedActivity.supportFragmentManager.findFragmentByTag(
+            RestoreActivity.FRAGMENT_TAG_RESTORE
+        ) as org.totschnig.myexpenses.dialog.BackupSourcesDialogFragment
+        val untrustedCheckbox =
+            untrustedDialog.dialog!!.findViewById<CheckBox>(R.id.encrypt_database)
+        assertThat(untrustedCheckbox.visibility).isEqualTo(android.view.View.VISIBLE)
+        assertThat(untrustedCheckbox.isChecked).isTrue()
+        untrustedController.pause().stop().destroy()
+
+        // 2. OnboardingActivity caller's explicit KEY_ENCRYPT is honored and hides the checkbox
+        val onboardingIntent = Intent(targetContext, BackupRestoreActivity::class.java).apply {
+            action = BackupRestoreActivity.ACTION_RESTORE
+            putExtra(RestoreViewModel.KEY_ENCRYPT, false)
+        }
+        val onboardingController =
+            Robolectric.buildActivity(BackupRestoreActivity::class.java, onboardingIntent)
+        Shadows.shadowOf(onboardingController.get()).setCallingActivity(
+            ComponentName(targetContext, OnboardingActivity::class.java)
+        )
+        onboardingController.create().start().resume()
+        val onboardingActivity = onboardingController.get()
+        onboardingActivity.supportFragmentManager.executePendingTransactions()
+        assertThat(onboardingActivity.explicitEncryptChoice).isFalse()
+        val onboardingDialog = onboardingActivity.supportFragmentManager.findFragmentByTag(
+            RestoreActivity.FRAGMENT_TAG_RESTORE
+        ) as org.totschnig.myexpenses.dialog.BackupSourcesDialogFragment
+        val onboardingCheckbox =
+            onboardingDialog.dialog!!.findViewById<CheckBox>(R.id.encrypt_database)
+        assertThat(onboardingCheckbox.visibility).isEqualTo(android.view.View.GONE)
+        onboardingController.pause().stop().destroy()
     }
 }

@@ -13,7 +13,6 @@ import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.activity.BackupRestoreActivity
 import org.totschnig.myexpenses.util.ImportFileResultHandler
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler.Companion.report
-import org.totschnig.myexpenses.viewmodel.RestoreViewModel
 
 class BackupSourcesDialogFragment() : ImportSourceDialogFragment() {
     private lateinit var encrypt: CheckBox
@@ -29,8 +28,9 @@ class BackupSourcesDialogFragment() : ImportSourceDialogFragment() {
 
     override fun setupDialogView(view: View) {
         super.setupDialogView(view)
+        val backupRestoreActivity = requireActivity() as BackupRestoreActivity
         val selectorVisibility =
-            if ((requireActivity() as BackupRestoreActivity).calledExternally) {
+            if (backupRestoreActivity.calledExternally) {
                 View.GONE
             } else {
                 View.VISIBLE
@@ -38,9 +38,7 @@ class BackupSourcesDialogFragment() : ImportSourceDialogFragment() {
         view.findViewById<View>(R.id.summary).visibility = selectorVisibility
         view.findViewById<View>(R.id.btn_browse).visibility = selectorVisibility
         encrypt = view.findViewById(R.id.encrypt_database)
-        val hasExplicitEncryptExtra =
-            requireActivity().intent.hasExtra(RestoreViewModel.KEY_ENCRYPT)
-        if (!hasExplicitEncryptExtra && prefHandler.encryptDatabase) {
+        if (backupRestoreActivity.explicitEncryptChoice == null && prefHandler.encryptDatabase) {
             encrypt.isVisible = true
             encrypt.isChecked = true
         }
@@ -91,13 +89,8 @@ class BackupSourcesDialogFragment() : ImportSourceDialogFragment() {
         }
         if (id == AlertDialog.BUTTON_POSITIVE) {
             val backupRestoreActivity = activity as BackupRestoreActivity
-            val shouldEncrypt = if (
-                backupRestoreActivity.intent.hasExtra(RestoreViewModel.KEY_ENCRYPT)
-            ) {
-                backupRestoreActivity.intent.getBooleanExtra(RestoreViewModel.KEY_ENCRYPT, false)
-            } else {
-                prefHandler.encryptDatabase && encrypt.isChecked
-            }
+            val shouldEncrypt = backupRestoreActivity.explicitEncryptChoice
+                ?: (prefHandler.encryptDatabase && encrypt.isChecked)
             backupRestoreActivity.onSourceSelected(
                 uri!!,
                 shouldEncrypt
