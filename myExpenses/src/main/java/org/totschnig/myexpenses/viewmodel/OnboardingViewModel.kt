@@ -92,10 +92,11 @@ data class OnboardingUiState(
     val isExecuting: Boolean = false,
     val awaitingSqlCrypt: Boolean = false,
     val bankingBusy: Boolean = false,
+    val cloudLookupBusy: Boolean = false,
     val pendingSqlCryptConfirm: SqlCryptContinuation? = null
 ) {
     val isBusy: Boolean
-        get() = isExecuting || awaitingSqlCrypt || bankingBusy
+        get() = isExecuting || awaitingSqlCrypt || bankingBusy || cloudLookupBusy
 }
 
 class OnboardingViewModel(
@@ -137,6 +138,10 @@ class OnboardingViewModel(
 
     fun setBankingBusy(busy: Boolean) {
         _uiState.update { it.copy(bankingBusy = busy) }
+    }
+
+    fun setCloudLookupBusy(busy: Boolean) {
+        _uiState.update { it.copy(cloudLookupBusy = busy) }
     }
 
     private val securePrefs by lazy {

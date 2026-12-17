@@ -245,8 +245,7 @@ class OnboardingEncryptionTest {
                 assertThat(vm.uiState.value.restore.encryptDatabase).isTrue()
                 assertThat(vm.uiState.value.safeguards.sqlEncrypt).isFalse()
                 assertThat(activity.prefHandler.encryptDatabase).isFalse()
-                activity.accountName = "test-sync-account"
-                activity.setupFromBackup("backup.zip", null)
+                activity.setupFromBackup("test-sync-account", "backup.zip", null)
             }
             composeTestRule.waitForIdle()
 
@@ -757,6 +756,52 @@ class OnboardingEncryptionTest {
             }
             composeTestRule.waitForIdle()
             assertThat(prefHandler.isOnboardingCompleted).isTrue()
+        }
+    }
+
+    @Test
+    fun cloudLookupBlocksNavigationAndBindsDialogToAccountName() {
+        ActivityScenario.launch<OnboardingActivity>(
+            Intent(targetContext, OnboardingActivity::class.java)
+        ).use { scenario ->
+            scenario.onActivity { activity ->
+                ViewModelProvider(activity)[OnboardingViewModel::class.java]
+                    .selectPath(OnboardingPath.RESTORE)
+            }
+            composeTestRule.waitForIdle()
+
+            // While a cloud lookup is in progress, onboarding is busy and Back is blocked
+            scenario.onActivity { activity ->
+                val vm = ViewModelProvider(activity)[OnboardingViewModel::class.java]
+                activity.onCloudLookupStateChanged(true)
+                assertThat(vm.uiState.value.cloudLookupBusy).isTrue()
+                assertThat(vm.uiState.value.isBusy).isTrue()
+                assertThat(vm.navigateBack()).isTrue()
+                assertThat(vm.uiState.value.currentStep).isEqualTo(OnboardingStep.RestoreBackup)
+
+                // Finishing the lookup clears busy and opens a dialog bound to its accountName
+                activity.onCloudLookupStateChanged(false)
+                activity.onReceiveSyncAccountData(
+                    SyncViewModel.SyncAccountData(
+                        accountName = "active-backend",
+                        remoteAccounts = emptyList(),
+                        backups = listOf("active-backup.zip"),
+                        localAccountsNotSynced = emptyList()
+                    )
+                )
+            }
+            composeTestRule.waitForIdle()
+
+            scenario.onActivity { activity ->
+                val vm = ViewModelProvider(activity)[OnboardingViewModel::class.java]
+                assertThat(vm.uiState.value.cloudLookupBusy).isFalse()
+                val dialog = activity.supportFragmentManager.findFragmentByTag(
+                    RestoreActivity.FRAGMENT_TAG_RESTORE
+                )
+                assertThat(dialog).isNotNull()
+                assertThat(dialog!!.requireArguments().getString("accountName"))
+                    .isEqualTo("active-backend")
+            }
         }
     }
 }

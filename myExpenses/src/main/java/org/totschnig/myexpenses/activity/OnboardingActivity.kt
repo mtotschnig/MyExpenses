@@ -11,7 +11,6 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.withResumed
-import com.evernote.android.state.State
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
 import org.totschnig.myexpenses.MyApplication
@@ -51,9 +50,6 @@ class OnboardingActivity : SyncBackendSetupActivity() {
 
     private lateinit var onBackPressedCallback: OnBackPressedCallback
 
-    @State
-    var accountName: String? = null
-
     private val syncAccounts = mutableStateOf<List<String>>(emptyList())
 
     override val drawToTopEdge = true
@@ -67,6 +63,8 @@ class OnboardingActivity : SyncBackendSetupActivity() {
             finish()
             return
         }
+
+        viewModel.setCloudLookupBusy(false)
 
         with((application as MyApplication).appComponent) {
             inject(currencyViewModel)
@@ -163,10 +161,14 @@ class OnboardingActivity : SyncBackendSetupActivity() {
                         }
                     },
                     onSelectCloudAccount = { account ->
-                        fetchAccountData(account)
+                        if (!viewModel.isBusy) {
+                            fetchAccountData(account)
+                        }
                     },
                     onStartSyncBackendClick = { backendId ->
-                        startSetup(backendId)
+                        if (!viewModel.isBusy) {
+                            startSetup(backendId)
+                        }
                     },
                     onLearnMoreEncrypt = {
                         ConfirmationDialogFragment.newInstance(
@@ -276,16 +278,20 @@ class OnboardingActivity : SyncBackendSetupActivity() {
         syncAccounts.value = getAccountNames(this).toList()
     }
 
+    override fun onCloudLookupStateChanged(inProgress: Boolean) {
+        viewModel.setCloudLookupBusy(inProgress)
+    }
+
     override fun onReceiveSyncAccountData(data: SyncAccountData) {
         lifecycleScope.launch {
             lifecycle.withResumed {
                 refreshSyncAccounts()
-                accountName = data.accountName
                 when (viewModel.uiState.value.currentStep) {
                     OnboardingStep.RestoreBackup -> {
                         when {
                             data.backups.isNotEmpty() -> {
                                 RestoreFromCloudDialogFragment.newInstance(
+                                    data.accountName,
                                     data.backups,
                                     emptyList()
                                 ).show(supportFragmentManager, FRAGMENT_TAG_RESTORE)
@@ -318,6 +324,7 @@ class OnboardingActivity : SyncBackendSetupActivity() {
                                     showSnackBar("Found accounts with duplicate uuids")
                                 } else {
                                     RestoreFromCloudDialogFragment.newInstance(
+                                        data.accountName,
                                         emptyList(),
                                         data.remoteAccounts
                                     ).show(supportFragmentManager, FRAGMENT_TAG_RESTORE)
@@ -434,8 +441,7 @@ class OnboardingActivity : SyncBackendSetupActivity() {
         }
     }
 
-    fun setupFromBackup(backup: String?, password: String?) {
-        val syncAccount = accountName ?: return
+    fun setupFromBackup(syncAccount: String, backup: String?, password: String?) {
         val backupName = backup ?: return
         val encrypt = viewModel.uiState.value.restore.encryptDatabase
         if (encrypt && !isSqlCryptLoaded) {
@@ -456,8 +462,7 @@ class OnboardingActivity : SyncBackendSetupActivity() {
         }
     }
 
-    fun setupFromSyncAccounts(syncAccounts: List<AccountMetaData>) {
-        val syncAccount = accountName ?: return
+    fun setupFromSyncAccounts(syncAccount: String, syncAccounts: List<AccountMetaData>) {
         viewModel.isExecuting = true
         showSnackBarIndefinite(R.string.progress_dialog_fetching_data_from_sync_backend)
         syncViewModel.setupFromSyncAccounts(

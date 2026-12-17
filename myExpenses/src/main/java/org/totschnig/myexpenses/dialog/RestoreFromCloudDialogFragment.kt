@@ -161,11 +161,13 @@ class RestoreFromCloudDialogFragment :
                         null
                     }
                 activity.setupFromBackup(
+                    accountName,
                     backups[findListView(contentForTab)!!.checkedItemPosition],
                     password
                 )
             } else if (id == R.id.sync_account_list_container) {
                 activity.setupFromSyncAccounts(
+                    accountName,
                     syncAccounts.filterIndexed { index, _ ->
                         findListView(
                             contentForTab
@@ -175,6 +177,9 @@ class RestoreFromCloudDialogFragment :
             }
         }
     }
+
+    private val accountName: String
+        get() = requireArguments().getString(KEY_ACCOUNT_NAME)!!
 
     private val syncAccounts: ArrayList<AccountMetaData>
         get() = BundleCompat.getParcelableArrayList(
@@ -195,13 +200,16 @@ class RestoreFromCloudDialogFragment :
     }
 
     companion object {
+        private const val KEY_ACCOUNT_NAME = "accountName"
         private const val KEY_BACKUP_LIST = "backupList"
         private const val KEY_SYNC_ACCOUNT_LIST = "syncAccountList"
         fun newInstance(
+            accountName: String,
             backupList: List<String>,
             syncAccountList: List<AccountMetaData>
         ): RestoreFromCloudDialogFragment {
-            val arguments = Bundle(2)
+            val arguments = Bundle(3)
+            arguments.putString(KEY_ACCOUNT_NAME, accountName)
             arguments.putStringArrayList(KEY_BACKUP_LIST, ArrayList(backupList))
             arguments.putParcelableArrayList(KEY_SYNC_ACCOUNT_LIST, ArrayList(syncAccountList))
             val fragment = RestoreFromCloudDialogFragment()
