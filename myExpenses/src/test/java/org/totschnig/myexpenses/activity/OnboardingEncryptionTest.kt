@@ -69,7 +69,7 @@ import org.totschnig.myexpenses.viewmodel.RestoreViewModel
 import org.totschnig.myexpenses.viewmodel.SyncViewModel
 
 @RunWith(AndroidJUnit4::class)
-@Suppress("LongMethod")
+@Suppress("LongMethod", "LargeClass")
 class OnboardingEncryptionTest {
 
     @get:Rule
