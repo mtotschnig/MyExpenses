@@ -5,8 +5,10 @@ import android.content.ContentResolver
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.ImageDecoder
 import android.graphics.Matrix
 import android.net.Uri
+import android.os.Build
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.Keep
@@ -18,10 +20,10 @@ import androidx.lifecycle.lifecycleScope
 import com.theartofdev.edmodo.cropper.CropImage
 import com.theartofdev.edmodo.cropper.CropImageView
 import java.io.IOException
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.totschnig.myexpenses.MyApplication
 import org.totschnig.myexpenses.activity.BaseActivity
 import org.totschnig.myexpenses.feature.OcrFeature
 import org.totschnig.myexpenses.preference.PrefKey
@@ -33,6 +35,7 @@ const val CROP_IMAGE_REQUEST_KEY = "CropImageRequest"
 const val PICK_IMAGE_REQUEST_KEY = "PickImageRequest"
 
 private const val JPEG_QUALITY = 95
+private const val MAX_DECODE_PIXELS = 4_000_000L
 private const val ROTATE_90 = 90f
 private const val ROTATE_180 = 180f
 private const val ROTATE_270 = 270f
@@ -106,17 +109,9 @@ abstract class OcrFeature : OcrFeature {
                         onException(IllegalStateException("Could not determine captured image URI"))
                         return@register
                     }
-                    activity.lifecycleScope.launch {
-                        try {
-                            val resultUri = withContext(Dispatchers.IO) {
-                                prepareDirectCaptureUri(activity, pickedUri, pendingCaptureUri)
-                            }
-                            onResult(resultUri)
-                        } catch (e: CancellationException) {
-                            throw e
-                        } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
-                            onException(e)
-                        }
+                    val application = activity.requireApplication()
+                    activity.ocrViewModel.runCapturePreparation {
+                        prepareDirectCaptureUri(application, pickedUri, pendingCaptureUri)
                     }
                 }
 
@@ -155,7 +150,7 @@ abstract class OcrFeature : OcrFeature {
             val cameraPackage =
                 activity.prefHandler.getString(PrefKey.CAMERA_APP)?.takeIf { it.isNotEmpty() }
             if (withCrop) {
-                val uris = withContext(Dispatchers.IO) {
+                val (captureUri, outputUri) = withContext(Dispatchers.IO) {
                     PictureDirHelper.getOutputMediaUri(
                         temp = true,
                         application = activity.requireApplication(),
@@ -170,8 +165,8 @@ abstract class OcrFeature : OcrFeature {
                     .setCameraOnly(!cameraChooser)
                     .setCameraPackage(cameraPackage)
                     .setAllowFlipping(false)
-                    .setCaptureImageOutputUri(uris.first)
-                    .setOutputUri(uris.second)
+                    .setCaptureImageOutputUri(captureUri)
+                    .setOutputUri(outputUri)
                     .setGuidelines(CropImageView.Guidelines.ON)
                     .setInitialCropWindowPaddingRatio(0f)
                     .getIntent(activity)
@@ -203,33 +198,37 @@ abstract class OcrFeature : OcrFeature {
     }
 
     private fun prepareDirectCaptureUri(
-        activity: BaseActivity,
+        application: MyApplication,
         pickedUri: Uri,
         pendingCaptureUri: Uri?
     ): Uri {
-        val contentResolver = activity.contentResolver
+        val contentResolver = application.contentResolver
         val targetUri = pendingCaptureUri ?: PictureDirHelper.getOutputMediaUri(
             temp = true,
-            application = activity.requireApplication(),
+            application = application,
             fileName = "SCAN"
         )
-        val matrix = exifOrientationMatrix(readExifOrientation(contentResolver, pickedUri))
-        if (isJpeg(contentResolver, pickedUri) && matrix == null) {
+        val orientation = readExifOrientation(contentResolver, pickedUri)
+        val bounds = readImageBounds(contentResolver, pickedUri)
+        if (bounds.outMimeType == "image/jpeg" && orientation !in EXIF_TRANSFORMS) {
             if (pickedUri != pendingCaptureUri) {
                 FileCopyUtils.copy(contentResolver, pickedUri, targetUri)
             }
-            return targetUri
+        } else {
+            reencodeAsJpeg(contentResolver, pickedUri, targetUri, bounds, orientation)
         }
-        reencodeAsJpeg(contentResolver, pickedUri, targetUri, matrix)
         return targetUri
     }
 
-    private fun isJpeg(contentResolver: ContentResolver, uri: Uri): Boolean {
+    private fun readImageBounds(
+        contentResolver: ContentResolver,
+        uri: Uri
+    ): BitmapFactory.Options {
         val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         contentResolver.openInputStream(uri)?.use { input ->
             BitmapFactory.decodeStream(input, null, options)
         }
-        return options.outMimeType == "image/jpeg"
+        return options
     }
 
     private fun readExifOrientation(contentResolver: ContentResolver, uri: Uri): Int =
@@ -246,30 +245,59 @@ abstract class OcrFeature : OcrFeature {
         contentResolver: ContentResolver,
         sourceUri: Uri,
         targetUri: Uri,
-        matrix: Matrix?
+        bounds: BitmapFactory.Options,
+        orientation: Int
     ) {
-        val decoded = contentResolver.openInputStream(sourceUri)?.use { input ->
-            BitmapFactory.decodeStream(input)
-        } ?: throw IOException("Could not decode image $sourceUri")
-
-        val transformed = if (matrix != null) {
-            Bitmap.createBitmap(decoded, 0, 0, decoded.width, decoded.height, matrix, true).also {
-                if (it !== decoded) decoded.recycle()
+        val bitmap = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            val source = ImageDecoder.createSource(contentResolver, sourceUri)
+            ImageDecoder.decodeBitmap(source) { decoder, info, _ ->
+                decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+                decoder.setTargetSampleSize(calculateSampleSize(info.size.width, info.size.height))
             }
         } else {
-            decoded
+            decodeBitmapLegacy(contentResolver, sourceUri, bounds, orientation)
         }
 
         try {
             val saved = contentResolver.openOutputStream(targetUri)?.use { output ->
-                transformed.compress(Bitmap.CompressFormat.JPEG, JPEG_QUALITY, output)
+                bitmap.compress(Bitmap.CompressFormat.JPEG, JPEG_QUALITY, output)
             } == true
             if (!saved) {
                 throw IOException("Failed to save image to $targetUri")
             }
         } finally {
-            transformed.recycle()
+            bitmap.recycle()
         }
+    }
+
+    private fun decodeBitmapLegacy(
+        contentResolver: ContentResolver,
+        sourceUri: Uri,
+        bounds: BitmapFactory.Options,
+        orientation: Int
+    ): Bitmap {
+        val decodeOptions = BitmapFactory.Options().apply {
+            inSampleSize = calculateSampleSize(bounds.outWidth, bounds.outHeight)
+        }
+        val decoded = contentResolver.openInputStream(sourceUri)?.use { input ->
+            BitmapFactory.decodeStream(input, null, decodeOptions)
+        } ?: throw IOException("Could not decode image $sourceUri")
+
+        val matrix = exifOrientationMatrix(orientation) ?: return decoded
+        return Bitmap.createBitmap(decoded, 0, 0, decoded.width, decoded.height, matrix, true)
+            .also {
+                if (it !== decoded) decoded.recycle()
+            }
+    }
+
+    private fun calculateSampleSize(width: Int, height: Int): Int {
+        if (width <= 0 || height <= 0) return 1
+        var sampleSize = 1
+        val pixels = width.toLong() * height.toLong()
+        while (pixels / (sampleSize.toLong() * sampleSize.toLong()) > MAX_DECODE_PIXELS) {
+            sampleSize *= 2
+        }
+        return sampleSize
     }
 
     private fun exifOrientationMatrix(orientation: Int): Matrix? =

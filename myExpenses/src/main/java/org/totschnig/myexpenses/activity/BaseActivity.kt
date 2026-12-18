@@ -543,6 +543,20 @@ abstract class BaseActivity :
                 }
             }
         }
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                ocrViewModel.preparedCaptureResult.collect { result ->
+                    result?.let {
+                        ocrViewModel.clearPreparedCaptureResult()
+                        it.onSuccess { uri ->
+                            ocrViewModel.showPreview(uri, supportFragmentManager)
+                        }.onFailure { throwable ->
+                            if (throwable is Exception) processImageCaptureError(throwable)
+                        }
+                    }
+                }
+            }
+        }
         if (prefHandler.shouldSecureWindow) {
             window.setFlags(
                 WindowManager.LayoutParams.FLAG_SECURE,

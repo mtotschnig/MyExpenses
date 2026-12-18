@@ -11,7 +11,12 @@ import androidx.lifecycle.viewModelScope
 import androidx.preference.ListPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceGroup
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.totschnig.myexpenses.MyApplication
 import org.totschnig.myexpenses.activity.BaseActivity
 import org.totschnig.myexpenses.feature.OcrFeature
@@ -34,6 +39,8 @@ class OcrViewModel(
     private var savedOnResult: ((Uri) -> Unit)? = null
     private var savedOnException: ((Exception) -> Unit)? = null
     private var savedOnCancel: (() -> Unit)? = null
+    private val _preparedCaptureResult: MutableStateFlow<Result<Uri>?> = MutableStateFlow(null)
+    val preparedCaptureResult: StateFlow<Result<Uri>?> = _preparedCaptureResult
 
     fun tessDataExists() = liveData(context = viewModelScope.coroutineContext + Dispatchers.IO) {
         emit(ocrFeature.isAvailable(getApplication<MyApplication>()))
@@ -43,10 +50,14 @@ class OcrViewModel(
         emit(ocrFeature.downloadTessData(getApplication()))
     }
 
+    fun showPreview(uri: Uri, fragmentManager: FragmentManager) {
+        ocrFeature.showPreview(uri, fragmentManager)
+    }
+
     fun registerCaptureLaunchers(
         baseActivity: BaseActivity,
         onResult: (Uri) -> Unit = {
-            ocrFeature.showPreview(it, baseActivity.supportFragmentManager)
+            showPreview(it, baseActivity.supportFragmentManager)
         },
         onException: (Exception) -> Unit = { baseActivity.processImageCaptureError(it) },
         onCancel: (() -> Unit)? = null
@@ -63,12 +74,28 @@ class OcrViewModel(
         withCrop: Boolean = baseActivity.prefHandler.getBoolean(PrefKey.OCR_CROP, true)
     ) {
         val onResult = savedOnResult ?: {
-            ocrFeature.showPreview(it, baseActivity.supportFragmentManager)
+            showPreview(it, baseActivity.supportFragmentManager)
         }
         val onException = savedOnException ?: { baseActivity.processImageCaptureError(it) }
         val onCancel = savedOnCancel
         ocrFeature.registerCaptureLaunchers(baseActivity, onResult, onException, onCancel)
         ocrFeature.startCapture(baseActivity, fileName, withCrop)
+    }
+
+    fun runCapturePreparation(block: suspend () -> Uri) {
+        viewModelScope.launch {
+            _preparedCaptureResult.value = try {
+                Result.success(withContext(Dispatchers.IO) { block() })
+            } catch (e: CancellationException) {
+                throw e
+            } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
+                Result.failure(e)
+            }
+        }
+    }
+
+    fun clearPreparedCaptureResult() {
+        _preparedCaptureResult.value = null
     }
 
     fun handleOcrData(intent: Intent?, fragmentManager: FragmentManager) {
