@@ -26,10 +26,7 @@ import org.junit.Assume
 import org.junit.BeforeClass
 import org.junit.Test
 import org.totschnig.myexpenses.R
-import org.totschnig.myexpenses.compose.TEST_TAG_CAB
-import org.totschnig.myexpenses.compose.TEST_TAG_CONTEXT_MENU
-import org.totschnig.myexpenses.compose.TEST_TAG_LIST
-import org.totschnig.myexpenses.compose.TEST_TAG_SELECT_DIALOG
+import org.totschnig.myexpenses.compose.TestTags
 import org.totschnig.myexpenses.db2.FLAG_INCOME
 import org.totschnig.myexpenses.db2.createParty
 import org.totschnig.myexpenses.db2.createSplitTransaction
@@ -140,7 +137,7 @@ class MyExpensesCabTest : BaseMyExpensesTest() {
     fun cloneTransfer() = runTest {
         account = buildAccount("Test account 1")
         val transferAccount = buildAccount("Test account 2")
-        val (_, peer) = repository.insertTransfer(
+        val (_, transferPeer) = repository.insertTransfer(
             accountId = account.id,
             transferAccountId = transferAccount.id,
             amount = -100L
@@ -151,7 +148,7 @@ class MyExpensesCabTest : BaseMyExpensesTest() {
         closeKeyboardAndSave()
         assertListSize(2)
         val newPeer = repository.loadTransactions(transferAccount.id).maxOf { it.id }
-        assertThat(newPeer).isNotEqualTo(peer)
+        assertThat(newPeer).isNotEqualTo(transferPeer)
         assertTransaction(
             repository.loadTransactions(account.id).maxOf { it.id },
             TransactionData(
@@ -304,11 +301,11 @@ class MyExpensesCabTest : BaseMyExpensesTest() {
         onView(withId(R.id.checkBox)).inRoot(isDialog()).perform(click())
         onView(withText(R.string.menu_delete)).perform(click())
         val voidStatus = getString(R.string.status_void)
-        composeTestRule.onNodeWithTag(TEST_TAG_LIST).onChildren().onFirst()
+        composeTestRule.onNodeWithTag(TestTags.LIST).onChildren().onFirst()
             .assertContentDescriptionEquals(voidStatus)
         assertListSize(origListSize)
         clickContextItem(R.string.menu_undelete_transaction)
-        composeTestRule.onNodeWithTag(TEST_TAG_LIST).onChildren().onFirst()
+        composeTestRule.onNodeWithTag(TestTags.LIST).onChildren().onFirst()
             .assert(hasContentDescription(voidStatus).not())
         assertListSize(origListSize)
     }
@@ -355,7 +352,7 @@ class MyExpensesCabTest : BaseMyExpensesTest() {
         doLaunch()
         openCab(null)
         doWithRotation {
-            composeTestRule.onNodeWithTag(TEST_TAG_CAB).assertExists()
+            composeTestRule.onNodeWithTag(TestTags.CAB).assertExists()
         }
     }
 
@@ -366,10 +363,10 @@ class MyExpensesCabTest : BaseMyExpensesTest() {
             it.viewModel.setSealed(account.id, true)
         }
         openCab(null)
-        composeTestRule.onNodeWithTag(TEST_TAG_CAB).assertDoesNotExist()
-        composeTestRule.onNodeWithTag(TEST_TAG_CONTEXT_MENU).onChildAt(0)
+        composeTestRule.onNodeWithTag(TestTags.CAB).assertDoesNotExist()
+        composeTestRule.onNodeWithTag(TestTags.CONTEXT_MENU).onChildAt(0)
             .assert(hasText(getString(R.string.details)))
-        composeTestRule.onNodeWithTag(TEST_TAG_CONTEXT_MENU).onChildAt(1)
+        composeTestRule.onNodeWithTag(TestTags.CONTEXT_MENU).onChildAt(1)
             .assert(hasText(getString(R.string.filter)))
     }
 
@@ -379,7 +376,7 @@ class MyExpensesCabTest : BaseMyExpensesTest() {
         val transferAccount = buildAccount("Test account 2")
         clickContextItem(R.string.menu_transform_to_transfer)
         composeTestRule.onNode(
-            hasAnyAncestor(hasTestTag(TEST_TAG_SELECT_DIALOG)) and hasText("Test account 2")
+            hasAnyAncestor(hasTestTag(TestTags.Dialog.SELECT)) and hasText("Test account 2")
         )
             .performClick()
         onView(withId(android.R.id.button1)).perform(click())
@@ -396,7 +393,7 @@ class MyExpensesCabTest : BaseMyExpensesTest() {
     fun unlinkTransfer() {
         account = buildAccount("Test account 1")
         val transferAccount = buildAccount("Test account 2")
-        val (transfer, peer) = repository.insertTransfer(
+        val (data, transferPeer) = repository.insertTransfer(
             accountId = account.id,
             transferAccountId = transferAccount.id,
             amount = -100L
@@ -405,10 +402,10 @@ class MyExpensesCabTest : BaseMyExpensesTest() {
         clickContextItem(R.string.menu_unlink_transfer)
         onView(withId(android.R.id.button1)).perform(click())
         assertThat(
-            repository.loadTransaction(transfer.id).isTransfer
+            repository.loadTransaction(data.id).isTransfer
         ).isFalse()
         assertThat(
-            repository.loadTransaction(peer!!.id).isTransfer
+            repository.loadTransaction(transferPeer!!.id).isTransfer
         ).isFalse()
         cleanup {
             repository.deleteAccount(transferAccount.id)

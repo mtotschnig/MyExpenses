@@ -26,6 +26,7 @@ import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.espresso.matcher.ViewMatchers.withText
 import com.adevinta.android.barista.internal.matcher.HelperMatchers
 import com.google.common.truth.Truth.assertThat
+import java.time.LocalDate
 import org.hamcrest.CoreMatchers.containsString
 import org.hamcrest.Matchers
 import org.junit.After
@@ -33,8 +34,7 @@ import org.junit.Test
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.activity.Action
 import org.totschnig.myexpenses.activity.ManageCategories
-import org.totschnig.myexpenses.compose.TEST_TAG_EDIT_TEXT
-import org.totschnig.myexpenses.compose.TEST_TAG_POSITIVE_BUTTON
+import org.totschnig.myexpenses.compose.TestTags
 import org.totschnig.myexpenses.db2.FLAG_NEUTRAL
 import org.totschnig.myexpenses.db2.deleteAccount
 import org.totschnig.myexpenses.db2.deleteBudget
@@ -55,7 +55,6 @@ import org.totschnig.myexpenses.testutils.BaseComposeTest
 import org.totschnig.myexpenses.testutils.TestShard1
 import org.totschnig.myexpenses.testutils.cleanup
 import org.totschnig.myexpenses.viewmodel.data.Budget
-import java.time.LocalDate
 
 @TestShard1
 class CategoriesCabTest : BaseComposeTest<ManageCategories>() {
@@ -142,7 +141,9 @@ class CategoriesCabTest : BaseComposeTest<ManageCategories>() {
             put(KEY_SECOND_GROUP, 7)
             contentResolver.update(
                 BaseTransactionProvider.budgetAllocationUri(budgetId, categoryId),
-                this, null, null
+                this,
+                null,
+                null
             )
         }
     }
@@ -151,7 +152,6 @@ class CategoriesCabTest : BaseComposeTest<ManageCategories>() {
     fun shouldDeleteCategoryAfterDataReload() {
         baseFixture()
         launch().use {
-
             assertTextAtPosition("TestCategory", 0, anyDescendant = true)
             clickMenuItem(R.id.SORT_COMMAND)
             onData(HelperMatchers.menuIdMatcher(R.id.SORT_LABEL_COMMAND))
@@ -178,7 +178,9 @@ class CategoriesCabTest : BaseComposeTest<ManageCategories>() {
                     matches(
                         withText(
                             getQuantityString(
-                                R.plurals.not_deletable_mapped_transactions, 1, 1
+                                R.plurals.not_deletable_mapped_transactions,
+                                1,
+                                1
                             )
                         )
                     )
@@ -200,7 +202,9 @@ class CategoriesCabTest : BaseComposeTest<ManageCategories>() {
                     matches(
                         withText(
                             getQuantityString(
-                                R.plurals.not_deletable_mapped_templates, 1, 1
+                                R.plurals.not_deletable_mapped_templates,
+                                1,
+                                1
                             )
                         )
                     )
@@ -217,7 +221,9 @@ class CategoriesCabTest : BaseComposeTest<ManageCategories>() {
         val budgetId = fixtureWithMappedBudget()
         launch().use {
             callDelete(false)
-            onView(withText(containsString(getString(R.string.warning_delete_category_with_budget)))).check(
+            onView(
+                withText(containsString(getString(R.string.warning_delete_category_with_budget)))
+            ).check(
                 matches(isDisplayed())
             )
             onView(withText(R.string.response_no)).perform(click())
@@ -246,13 +252,14 @@ class CategoriesCabTest : BaseComposeTest<ManageCategories>() {
         launch().use {
             composeTestRule.onNodeWithText("TestCategory").performClick()
             onContextMenu(R.string.subcategory)
-            composeTestRule.onNodeWithTag(TEST_TAG_EDIT_TEXT)
+            composeTestRule.onNodeWithTag(TestTags.EDIT_TEXT)
                 .performTextInput("Subcategory")
-            composeTestRule.onNodeWithTag(TEST_TAG_POSITIVE_BUTTON).performClick()
+            composeTestRule.onNodeWithTag(TestTags.POSITIVE_BUTTON).performClick()
             assertThat(
                 repository.count(
                     TransactionProvider.CATEGORIES_URI,
-                    "$KEY_PARENTID = ?", arrayOf(categoryId.toString())
+                    "$KEY_PARENTID = ?",
+                    arrayOf(categoryId.toString())
                 )
             ).isEqualTo(1)
         }
@@ -274,5 +281,4 @@ class CategoriesCabTest : BaseComposeTest<ManageCategories>() {
 
     private fun onContextMenu(@StringRes menuItemId: Int) =
         composeTestRule.onNodeWithText(getString(menuItemId)).performClick()
-
 }

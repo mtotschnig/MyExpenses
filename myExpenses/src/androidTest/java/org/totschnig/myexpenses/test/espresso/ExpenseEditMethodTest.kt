@@ -45,7 +45,6 @@ class ExpenseEditMethodTest : BaseExpenseEditTest() {
 
     @Test
     fun shouldSaveMethod() = runTest {
-
         launch()
         setAmount(101)
         setMethod(PreDefinedPaymentMethod.CREDITCARD)
@@ -62,7 +61,6 @@ class ExpenseEditMethodTest : BaseExpenseEditTest() {
 
     @Test
     fun shouldLoadAndUpdateMethodWithOutlier() = runTest {
-
         val pm = repository.findPaymentMethod(PreDefinedPaymentMethod.CREDITCARD.name)
         val transaction = repository.insertTransaction(
             accountId = account1.id,
@@ -85,7 +83,6 @@ class ExpenseEditMethodTest : BaseExpenseEditTest() {
 
     @Test
     fun shouldLoadAndUpdateMethodWithOutlierTemplate() = runTest {
-
         val pm = repository.findPaymentMethod(PreDefinedPaymentMethod.CREDITCARD.name)
         val template = repository.insertTemplate(
             title = TEMPLATE_TITLE,
@@ -106,7 +103,6 @@ class ExpenseEditMethodTest : BaseExpenseEditTest() {
 
     @Test
     fun shouldLoadAndUpdateMethodWithOutlierTransactionFromTemplate() = runTest {
-
         val pm = repository.findPaymentMethod(PreDefinedPaymentMethod.CREDITCARD.name)
         val template = repository.insertTemplate(
             title = TEMPLATE_TITLE,
@@ -130,7 +126,6 @@ class ExpenseEditMethodTest : BaseExpenseEditTest() {
 
     @Test
     fun shouldLoadAndUpdateMethodWithOutlierTemplateFromTransaction() = runTest {
-
         val pm = repository.findPaymentMethod(PreDefinedPaymentMethod.CREDITCARD.name)
         val transaction = repository.insertTransaction(
             accountId = account1.id,
@@ -155,7 +150,7 @@ class ExpenseEditMethodTest : BaseExpenseEditTest() {
         closeSoftKeyboard()
         checkMethod(pm)
         toggleType()
-        //for an income creditcard is an outlier
+        // for an income creditcard is an outlier
         onView(withId(R.id.MethodSpinner)).check(
             matches(
                 withEffectiveVisibility(

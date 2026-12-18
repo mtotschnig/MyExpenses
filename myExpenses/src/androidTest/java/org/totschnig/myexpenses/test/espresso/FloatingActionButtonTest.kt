@@ -17,7 +17,7 @@ import org.junit.Before
 import org.junit.Test
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.activity.ExpenseEdit
-import org.totschnig.myexpenses.compose.TEST_TAG_FAB_TRANSACTIONS
+import org.totschnig.myexpenses.compose.TestTags
 import org.totschnig.myexpenses.compose.transactions.Action.Expense
 import org.totschnig.myexpenses.contract.TransactionsContract.Transactions
 import org.totschnig.myexpenses.db2.deleteAccount
@@ -59,7 +59,7 @@ class FloatingActionButtonTest : BaseMyExpensesTest() {
 
     @Test
     fun floatingActionButtonOpensForm() {
-        composeTestRule.onNodeWithTag(TEST_TAG_FAB_TRANSACTIONS).performClick()
+        composeTestRule.onNodeWithTag(TestTags.Transactions.FAB).performClick()
         intended(
             allOf(
                 hasComponent(ExpenseEdit::class.java.name),
@@ -127,7 +127,7 @@ class FloatingActionButtonTest : BaseMyExpensesTest() {
             hasContentDescription(
                 getString(androidx.appcompat.R.string.abc_action_menu_overflow_description)
             ) and hasAnyAncestor(
-                hasTestTag(TEST_TAG_FAB_TRANSACTIONS)
+                hasTestTag(TestTags.Transactions.FAB)
             )
         ).performClick()
     }

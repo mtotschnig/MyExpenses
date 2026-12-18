@@ -28,12 +28,7 @@ import org.hamcrest.CoreMatchers.containsString
 import org.junit.After
 import org.junit.Test
 import org.totschnig.myexpenses.activity.BudgetActivity
-import org.totschnig.myexpenses.compose.TEST_TAG_BUDGET_ALLOCATION
-import org.totschnig.myexpenses.compose.TEST_TAG_BUDGET_BUDGET
-import org.totschnig.myexpenses.compose.TEST_TAG_BUDGET_ROOT
-import org.totschnig.myexpenses.compose.TEST_TAG_BUDGET_SPENT
-import org.totschnig.myexpenses.compose.TEST_TAG_HEADER
-import org.totschnig.myexpenses.compose.TEST_TAG_ROW
+import org.totschnig.myexpenses.compose.TestTags
 import org.totschnig.myexpenses.db2.deleteAccount
 import org.totschnig.myexpenses.db2.deleteCategory
 import org.totschnig.myexpenses.db2.insertTransaction
@@ -159,14 +154,14 @@ class BudgetActivityTest : BaseComposeTest<BudgetActivity>() {
     private fun doTheTest(allocation: Long) {
         val onChildren = listNode.onChildren()
         testBudgetNumbers(
-            onChildren.filterToOne(hasTestTag(TEST_TAG_HEADER)),
+            onChildren.filterToOne(hasTestTag(TestTags.HEADER)),
             200000,
             allocation,
             -12300,
             "Account" to "123"
         )
         testBudgetNumbers(
-            onChildren.filter(hasTestTag(TEST_TAG_ROW)).onFirst(),
+            onChildren.filter(hasTestTag(TestTags.ROW)).onFirst(),
             23000,
             null,
             -12300,
@@ -183,17 +178,17 @@ class BudgetActivityTest : BaseComposeTest<BudgetActivity>() {
     ) {
         // Hack: we scroll by large amount to make sure all numbers are visible
         composeTestRule
-            .onNodeWithTag(TEST_TAG_BUDGET_ROOT)
+            .onNodeWithTag(TestTags.Budget.ROOT)
             .performTouchInput {
                 swipeLeft()
             }
-        node.onChildren().filterToOne(hasTestTag(TEST_TAG_BUDGET_BUDGET))
+        node.onChildren().filterToOne(hasTestTag(TestTags.Budget.BUDGET))
             .assert(hasAmount(budget))
         allocation?.let {
-            node.onChildren().filterToOne(hasTestTag(TEST_TAG_BUDGET_ALLOCATION))
+            node.onChildren().filterToOne(hasTestTag(TestTags.Budget.ALLOCATION))
                 .assert(hasAmount(it))
         }
-        node.onChildren().filterToOne(hasTestTag(TEST_TAG_BUDGET_SPENT)).also {
+        node.onChildren().filterToOne(hasTestTag(TestTags.Budget.SPENT)).also {
             it.assert(hasAmount(spent))
             it.performClick()
         }

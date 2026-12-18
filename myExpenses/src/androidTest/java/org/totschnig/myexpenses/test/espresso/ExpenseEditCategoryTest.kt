@@ -81,7 +81,7 @@ class ExpenseEditCategoryTest : BaseExpenseEditTest() {
         val transaction = repository.insertTransaction(
             accountId = account1.id,
             amount = 100,
-            categoryId = categoryId,
+            categoryId = categoryId
         )
         launch(getIntentForEditTransaction(transaction.id))
         verifyCategory()
@@ -93,7 +93,7 @@ class ExpenseEditCategoryTest : BaseExpenseEditTest() {
             title = TEMPLATE_TITLE,
             accountId = account1.id,
             amount = 100,
-            categoryId = categoryId,
+            categoryId = categoryId
         )
         launch(getIntentForEditTemplate(template.id))
         verifyCategory()
@@ -105,7 +105,7 @@ class ExpenseEditCategoryTest : BaseExpenseEditTest() {
             title = TEMPLATE_TITLE,
             accountId = account1.id,
             amount = 100,
-            categoryId = categoryId,
+            categoryId = categoryId
         )
         launch(getIntentForTransactionFromTemplate(template.id))
         verifyCategory()
@@ -116,7 +116,7 @@ class ExpenseEditCategoryTest : BaseExpenseEditTest() {
         val transaction = repository.insertTransaction(
             accountId = account1.id,
             amount = 100,
-            categoryId = categoryId,
+            categoryId = categoryId
         )
         launch(getIntentForTemplateFromTransaction(transaction.id))
         checkToolbarTitleForTemplate()

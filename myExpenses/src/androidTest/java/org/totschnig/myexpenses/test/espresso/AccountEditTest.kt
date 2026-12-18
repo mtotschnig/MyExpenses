@@ -117,8 +117,18 @@ class AccountEditTest : BaseUiTest<AccountEdit>() {
         setCurrency("VND")
         setAccountType(AccountType.INVESTMENT.name)
         doWithRotation {
-            onView(withId(R.id.Currency)).check(matches(withSpinnerText(java.util.Currency.getInstance("VND").displayName)))
-            onView(withId(R.id.AccountType)).check(matches(withSpinnerText(AccountType.INVESTMENT.name)))
+            onView(withId(R.id.Currency)).check(
+                matches(
+                    withSpinnerText(
+                        java.util.Currency.getInstance(
+                            "VND"
+                        ).displayName
+                    )
+                )
+            )
+            onView(
+                withId(R.id.AccountType)
+            ).check(matches(withSpinnerText(AccountType.INVESTMENT.name)))
         }
     }
 

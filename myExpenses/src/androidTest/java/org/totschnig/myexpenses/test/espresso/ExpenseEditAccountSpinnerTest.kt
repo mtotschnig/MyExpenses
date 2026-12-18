@@ -2,6 +2,7 @@ package org.totschnig.myexpenses.test.espresso
 
 import android.widget.Spinner
 import com.google.common.truth.Truth.assertThat
+import java.util.Currency
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
@@ -22,10 +23,9 @@ import org.totschnig.myexpenses.testutils.ACCOUNT_LABEL_1
 import org.totschnig.myexpenses.testutils.BaseExpenseEditTest
 import org.totschnig.myexpenses.testutils.TestShard2
 import org.totschnig.myexpenses.testutils.cleanup
-import java.util.Currency
 
 @TestShard2
-class ExpenseEditAccountSpinnerTest: BaseExpenseEditTest() {
+class ExpenseEditAccountSpinnerTest : BaseExpenseEditTest() {
     private lateinit var favoriteAccount: Account
     private lateinit var hiddenAccount: Account
     private lateinit var currency1: CurrencyUnit
@@ -38,7 +38,10 @@ class ExpenseEditAccountSpinnerTest: BaseExpenseEditTest() {
         currency1 = CurrencyUnit(Currency.getInstance("USD"))
         currency2 = CurrencyUnit(Currency.getInstance("EUR"))
         val type = repository.findAccountType(PREDEFINED_NAME_BANK)!!
-        account1 = Account(label = ACCOUNT_LABEL_1, currency = currency1.code, type = type).createIn(repository)
+        account1 =
+            Account(label = ACCOUNT_LABEL_1, currency = currency1.code, type = type).createIn(
+                repository
+            )
         favoriteAccount =
             Account(label = "ZZZ", currency = currency2.code, type = type)
                 .createIn(repository)
@@ -46,7 +49,6 @@ class ExpenseEditAccountSpinnerTest: BaseExpenseEditTest() {
         hiddenAccount =
             Account(label = "AAA", currency = "JPY", type = type).createIn(repository)
         repository.setAccountProperty(hiddenAccount.id, KEY_FLAG, inactive)
-
     }
 
     @After
@@ -77,7 +79,7 @@ class ExpenseEditAccountSpinnerTest: BaseExpenseEditTest() {
         }
     }
 
-    //https://github.com/mtotschnig/MyExpenses/issues/1775
+    // https://github.com/mtotschnig/MyExpenses/issues/1775
     @Test
     fun transferAccountSelectionIsValid() {
         launch(getBaseIntent(Transactions.TYPE_TRANSFER)).use {

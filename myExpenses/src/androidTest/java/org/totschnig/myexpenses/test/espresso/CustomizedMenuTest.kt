@@ -14,7 +14,7 @@ import org.totschnig.myexpenses.testutils.TestShard1
 import org.totschnig.myexpenses.testutils.cleanupSuspend
 
 @TestShard1
-class CustomizedMenuTest: BaseMyExpensesTest() {
+class CustomizedMenuTest : BaseMyExpensesTest() {
 
     @Test
     fun startWithCustomizedMenu() = runTest {

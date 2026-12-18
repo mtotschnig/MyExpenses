@@ -49,7 +49,7 @@ class ExpenseEditPayeeTest : BaseExpenseEditTest() {
                     label = DEBT_LABEL,
                     description = "",
                     currency = homeCurrency,
-                    date = System.currentTimeMillis() / 1000,
+                    date = System.currentTimeMillis() / 1000
                 )
             )
         }
@@ -75,7 +75,6 @@ class ExpenseEditPayeeTest : BaseExpenseEditTest() {
     fun shouldSelectPayee() {
         doTheTest(null)
     }
-
 
     @Test
     fun shouldSelectPayeeWithIban() {
@@ -146,7 +145,7 @@ class ExpenseEditPayeeTest : BaseExpenseEditTest() {
             val transaction = repository.insertTransaction(
                 accountId = account1.id,
                 amount = 100,
-                debtId = debtId,
+                debtId = debtId
             )
             launch(getIntentForEditTransaction(transaction.id))
             verifyDebt()

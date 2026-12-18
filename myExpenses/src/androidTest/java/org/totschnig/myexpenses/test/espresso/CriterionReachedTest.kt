@@ -2,6 +2,10 @@ package org.totschnig.myexpenses.test.espresso
 
 import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.onNodeWithText
+import java.util.Currency
+import kotlin.math.absoluteValue
+import kotlin.math.sign
+import kotlin.test.Test
 import org.junit.After
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.activity.ExpenseEdit
@@ -18,11 +22,6 @@ import org.totschnig.myexpenses.testutils.ACCOUNT_LABEL_2
 import org.totschnig.myexpenses.testutils.BaseExpenseEditTest
 import org.totschnig.myexpenses.testutils.TestShard1
 import org.totschnig.myexpenses.testutils.cleanup
-import java.util.Currency
-import kotlin.math.absoluteValue
-import kotlin.math.sign
-import kotlin.test.Test
-
 
 @TestShard1
 class CriterionReachedTest : BaseExpenseEditTest() {
@@ -188,13 +187,15 @@ class CriterionReachedTest : BaseExpenseEditTest() {
         amount: Int,
         expectedTitle: Int?,
         openingBalance: Long = 0,
-        repeat: Int = 1,
+        repeat: Int = 1
     ) {
         fixture(criterion, openingBalance)
-        launchForResult(getIntentForNewTransaction().apply {
-            putExtra(ExpenseEdit.KEY_INCOME, amount > 0)
-            putExtra(Transactions.OPERATION_TYPE, Transactions.TYPE_TRANSACTION)
-        }).use {
+        launchForResult(
+            getIntentForNewTransaction().apply {
+                putExtra(ExpenseEdit.KEY_INCOME, amount > 0)
+                putExtra(Transactions.OPERATION_TYPE, Transactions.TYPE_TRANSACTION)
+            }
+        ).use {
             if (repeat > 1) {
                 clickMenuItem(R.id.SAVE_AND_NEW_COMMAND)
             }
@@ -214,17 +215,19 @@ class CriterionReachedTest : BaseExpenseEditTest() {
         criterion: Long,
         existingAmount: Long,
         editedAmount: Int,
-        expectedTitle: Int?,
+        expectedTitle: Int?
     ) {
         fixture(criterion)
         val transactionId = repository.insertTransaction(
             accountId = account1.id,
             amount = existingAmount
         ).id
-        launchForResult(getIntentForNewTransaction().apply {
-            putExtra(KEY_ROWID, transactionId)
-            putExtra(Transactions.OPERATION_TYPE, Transactions.TYPE_TRANSACTION)
-        }).use {
+        launchForResult(
+            getIntentForNewTransaction().apply {
+                putExtra(KEY_ROWID, transactionId)
+                putExtra(Transactions.OPERATION_TYPE, Transactions.TYPE_TRANSACTION)
+            }
+        ).use {
             if (editedAmount.sign != existingAmount.sign) {
                 toggleType()
             }
@@ -242,7 +245,7 @@ class CriterionReachedTest : BaseExpenseEditTest() {
         criterion: Long,
         existingAmount: Long,
         editedAmount: Int,
-        expectedTitle: Int?,
+        expectedTitle: Int?
     ) {
         fixture(criterion)
         val account2 = Account(
@@ -255,10 +258,12 @@ class CriterionReachedTest : BaseExpenseEditTest() {
             accountId = account1.id,
             amount = existingAmount
         ).id
-        launchForResult(getIntentForNewTransaction().apply {
-            putExtra(KEY_ROWID, transactionId)
-            putExtra(Transactions.OPERATION_TYPE, Transactions.TYPE_TRANSACTION)
-        }).use {
+        launchForResult(
+            getIntentForNewTransaction().apply {
+                putExtra(KEY_ROWID, transactionId)
+                putExtra(Transactions.OPERATION_TYPE, Transactions.TYPE_TRANSACTION)
+            }
+        ).use {
             if (editedAmount.sign != existingAmount.sign) {
                 toggleType()
             }

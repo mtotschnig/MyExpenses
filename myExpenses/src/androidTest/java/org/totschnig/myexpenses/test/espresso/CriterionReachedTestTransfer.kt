@@ -1,11 +1,15 @@
 package org.totschnig.myexpenses.test.espresso
 
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.onNodeWithText
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.assertion.ViewAssertions.matches
 import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.espresso.matcher.ViewMatchers.withSubstring
+import java.util.Currency
+import kotlin.math.absoluteValue
+import kotlin.test.Test
 import org.junit.After
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.contract.TransactionsContract.Transactions
@@ -19,9 +23,6 @@ import org.totschnig.myexpenses.provider.KEY_ROWID
 import org.totschnig.myexpenses.testutils.BaseExpenseEditTest
 import org.totschnig.myexpenses.testutils.TestShard1
 import org.totschnig.myexpenses.testutils.cleanup
-import java.util.Currency
-import kotlin.math.absoluteValue
-import kotlin.test.Test
 
 @TestShard1
 class CriterionReachedTestTransfer : BaseExpenseEditTest() {
@@ -52,7 +53,6 @@ class CriterionReachedTestTransfer : BaseExpenseEditTest() {
             repository.deleteAccount(account2.id)
         }
     }
-
 
     @Test
     fun savingGoalExceeded() {
@@ -108,11 +108,11 @@ class CriterionReachedTestTransfer : BaseExpenseEditTest() {
     @Test
     fun creditLimitReachedEdited() {
         doTheTestWithEditedTransfer(
-            100, R.string.credit_limit_reached,
+            100,
+            R.string.credit_limit_reached,
             R.string.saving_goal_exceeded
         )
     }
-
 
     /**
      * @param amount amount entered in major units
@@ -120,16 +120,18 @@ class CriterionReachedTestTransfer : BaseExpenseEditTest() {
     private fun doTheTestWithNewTransfer(
         amount: Int,
         expectedTitle: Int?,
-        expectedSnackBar: Int? = null,
+        expectedSnackBar: Int? = null
     ) {
         fixture()
-        launchForResult(intent.apply {
-            putExtra(Transactions.OPERATION_TYPE, Transactions.TYPE_TRANSFER)
-        }).use {
+        launchForResult(
+            intent.apply {
+                putExtra(Transactions.OPERATION_TYPE, Transactions.TYPE_TRANSFER)
+            }
+        ).use {
             setAmount(amount.absoluteValue)
             clickFab()
             if (expectedTitle != null) {
-                composeTestRule.onNodeWithText(getString(expectedTitle)).isDisplayed()
+                composeTestRule.onNodeWithText(getString(expectedTitle)).assertIsDisplayed()
                 expectedSnackBar?.let {
                     onView(withId(com.google.android.material.R.id.snackbar_text))
                         .check(matches(withSubstring(getString(expectedSnackBar))))
@@ -143,7 +145,7 @@ class CriterionReachedTestTransfer : BaseExpenseEditTest() {
     private fun doTheTestWithEditedTransfer(
         editedAmount: Int,
         expectedTitle: Int?,
-        expectedSnackBar: Int? = null,
+        expectedSnackBar: Int? = null
     ) {
         fixture()
         val transactionId = repository.insertTransfer(
@@ -151,14 +153,16 @@ class CriterionReachedTestTransfer : BaseExpenseEditTest() {
             transferAccountId = account2.id,
             amount = -4000
         ).data.id
-        launchForResult(getIntentForNewTransaction().apply {
-            putExtra(KEY_ROWID, transactionId)
-            putExtra(Transactions.OPERATION_TYPE, Transactions.TYPE_TRANSACTION)
-        }).use {
+        launchForResult(
+            getIntentForNewTransaction().apply {
+                putExtra(KEY_ROWID, transactionId)
+                putExtra(Transactions.OPERATION_TYPE, Transactions.TYPE_TRANSACTION)
+            }
+        ).use {
             setAmount(editedAmount)
             clickFab()
             if (expectedTitle != null) {
-                composeTestRule.onNodeWithText(getString(expectedTitle)).isDisplayed()
+                composeTestRule.onNodeWithText(getString(expectedTitle)).assertIsDisplayed()
                 expectedSnackBar?.let {
                     onView(withId(com.google.android.material.R.id.snackbar_text))
                         .check(matches(withSubstring(getString(expectedSnackBar))))
@@ -178,10 +182,12 @@ class CriterionReachedTestTransfer : BaseExpenseEditTest() {
             amount = 6000
         ).data.id
 
-        launchForResult(getIntentForNewTransaction().apply {
-            putExtra(KEY_ROWID, transactionId)
-            putExtra(Transactions.OPERATION_TYPE, Transactions.TYPE_TRANSACTION)
-        }).use {
+        launchForResult(
+            getIntentForNewTransaction().apply {
+                putExtra(KEY_ROWID, transactionId)
+                putExtra(Transactions.OPERATION_TYPE, Transactions.TYPE_TRANSACTION)
+            }
+        ).use {
             clickMenuItem(R.id.INVERT_COMMAND)
             clickFab()
             composeTestRule.onNodeWithText(getString(R.string.saving_goal_exceeded)).isDisplayed()

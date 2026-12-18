@@ -19,13 +19,13 @@ import org.totschnig.myexpenses.testutils.TestShard2
 import org.totschnig.myexpenses.testutils.cleanup
 
 @TestShard2
-class ExpenseEditCachedDataTest: BaseExpenseEditTest() {
+class ExpenseEditCachedDataTest : BaseExpenseEditTest() {
 
     private lateinit var party: Party
 
-    //BUG: https://github.com/mtotschnig/MyExpenses/issues/1293
-    //TODO: test all fields
-    //fails on Tablet portrait
+    // BUG: https://github.com/mtotschnig/MyExpenses/issues/1293
+    // TODO: test all fields
+    // fails on Tablet portrait
     @Test
     fun shouldRestoreCachedData() {
         account1 = buildAccount(ACCOUNT_LABEL_1)

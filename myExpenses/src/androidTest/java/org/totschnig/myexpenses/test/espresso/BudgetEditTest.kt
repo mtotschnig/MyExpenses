@@ -17,6 +17,8 @@ import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
 import androidx.test.espresso.matcher.ViewMatchers.withEffectiveVisibility
 import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.espresso.matcher.ViewMatchers.withText
+import kotlin.reflect.KClass
+import kotlin.test.Test
 import org.junit.After
 import org.junit.Before
 import org.totschnig.myexpenses.R
@@ -31,9 +33,6 @@ import org.totschnig.myexpenses.testutils.BaseUiTest
 import org.totschnig.myexpenses.testutils.TestShard1
 import org.totschnig.myexpenses.testutils.cleanup
 import org.totschnig.myexpenses.testutils.withAccount
-import kotlin.reflect.KClass
-import kotlin.test.Test
-
 
 @TestShard1
 class BudgetEditTest : BaseUiTest<BudgetEdit>() {
@@ -105,7 +104,7 @@ class BudgetEditTest : BaseUiTest<BudgetEdit>() {
             )
         )
         onView(withId(R.id.Accounts)).perform(click())
-        onData( withAccount(homeCurrency.code))
+        onData(withAccount(homeCurrency.code))
             .perform(click())
         testFilterWithDialog(R.id.FILTER_ACCOUNT_COMMAND, R.string.search_account)
     }

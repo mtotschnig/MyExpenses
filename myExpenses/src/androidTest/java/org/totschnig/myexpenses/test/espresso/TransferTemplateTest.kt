@@ -4,6 +4,7 @@ import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.assertion.ViewAssertions.matches
 import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.espresso.matcher.ViewMatchers.withText
+import java.util.Currency
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
@@ -19,7 +20,6 @@ import org.totschnig.myexpenses.testutils.ACCOUNT_LABEL_2
 import org.totschnig.myexpenses.testutils.BaseExpenseEditTest
 import org.totschnig.myexpenses.testutils.TestShard5
 import org.totschnig.myexpenses.testutils.cleanup
-import java.util.Currency
 
 @TestShard5
 class TransferTemplateTest : BaseExpenseEditTest() {
@@ -51,13 +51,15 @@ class TransferTemplateTest : BaseExpenseEditTest() {
         amount: Int?,
         templateAssertion: () -> Unit
     ) {
-        launch(intent.apply {
-            putExtra(
-                TransactionsContract.Transactions.OPERATION_TYPE,
-                TransactionsContract.Transactions.TYPE_TRANSFER
-            )
-            putExtra(ExpenseEdit.KEY_NEW_TEMPLATE, true)
-        }).use {
+        launch(
+            intent.apply {
+                putExtra(
+                    TransactionsContract.Transactions.OPERATION_TYPE,
+                    TransactionsContract.Transactions.TYPE_TRANSFER
+                )
+                putExtra(ExpenseEdit.KEY_NEW_TEMPLATE, true)
+            }
+        ).use {
             setTitle()
             if (amount != null) {
                 setAmount(amount)

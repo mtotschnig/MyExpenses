@@ -14,7 +14,7 @@ import org.totschnig.myexpenses.testutils.TestShard4
 import org.totschnig.myexpenses.testutils.cleanup
 
 @TestShard4
-class MyExpensesTagsTest: BaseMyExpensesTest() {
+class MyExpensesTagsTest : BaseMyExpensesTest() {
 
     private lateinit var account: Account
 

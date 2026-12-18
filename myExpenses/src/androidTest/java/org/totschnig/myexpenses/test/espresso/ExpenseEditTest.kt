@@ -16,6 +16,8 @@ import androidx.test.rule.GrantPermissionRule
 import com.adevinta.android.barista.interaction.BaristaSeekBarInteractions
 import com.google.common.truth.Truth
 import com.google.common.truth.Truth.assertThat
+import java.time.LocalDate
+import java.util.Currency
 import org.hamcrest.CoreMatchers.instanceOf
 import org.hamcrest.Matchers.allOf
 import org.hamcrest.Matchers.containsString
@@ -55,8 +57,6 @@ import org.totschnig.myexpenses.testutils.TestShard2
 import org.totschnig.myexpenses.testutils.cleanup
 import org.totschnig.myexpenses.testutils.withIdAndParent
 import org.totschnig.myexpenses.viewmodel.data.Currency as DisplayCurrency
-import java.time.LocalDate
-import java.util.Currency
 
 @TestShard2
 class ExpenseEditTest : BaseExpenseEditTest() {
@@ -97,12 +97,18 @@ class ExpenseEditTest : BaseExpenseEditTest() {
 
     @Test
     fun formForTransactionIsPrepared() {
-        launch(getIntentForNewTransaction().apply {
-            putExtra(Transactions.OPERATION_TYPE, TYPE_TRANSACTION)
-        }).use {
+        launch(
+            getIntentForNewTransaction().apply {
+                putExtra(Transactions.OPERATION_TYPE, TYPE_TRANSACTION)
+            }
+        ).use {
             checkEffectiveVisible(
-                R.id.DateTimeRow, R.id.AmountRow, R.id.CommentRow, R.id.CategoryRow,
-                R.id.PayeeRow, R.id.AccountRow
+                R.id.DateTimeRow,
+                R.id.AmountRow,
+                R.id.CommentRow,
+                R.id.CategoryRow,
+                R.id.PayeeRow,
+                R.id.AccountRow
             )
             checkEffectiveGone(R.id.Status, R.id.Recurrence, R.id.TitleRow)
             clickMenuItem(R.id.CREATE_TEMPLATE_COMMAND)
@@ -122,19 +128,23 @@ class ExpenseEditTest : BaseExpenseEditTest() {
 
     @Test
     fun statusIsShownWhenBankAccountIsSelected() {
-        launch(intent.apply {
-            putExtra(Transactions.OPERATION_TYPE, TYPE_TRANSACTION)
-            putExtra(KEY_ACCOUNTID, account2.id)
-        }).use {
+        launch(
+            intent.apply {
+                putExtra(Transactions.OPERATION_TYPE, TYPE_TRANSACTION)
+                putExtra(KEY_ACCOUNTID, account2.id)
+            }
+        ).use {
             checkEffectiveVisible(R.id.Status)
         }
     }
 
     @Test
     fun amountInputWithFractionDigitLessCurrency() {
-        launch(intent.apply {
-            putExtra(KEY_ACCOUNTID, yenAccount.id)
-        }).use {
+        launch(
+            intent.apply {
+                putExtra(KEY_ACCOUNTID, yenAccount.id)
+            }
+        ).use {
             setAmount(100)
         }
     }
@@ -156,11 +166,16 @@ class ExpenseEditTest : BaseExpenseEditTest() {
 
     @Test
     fun formForTransferIsPrepared() {
-        launch(getIntentForNewTransaction().apply {
-            putExtra(Transactions.OPERATION_TYPE, Transactions.TYPE_TRANSFER)
-        }).use {
+        launch(
+            getIntentForNewTransaction().apply {
+                putExtra(Transactions.OPERATION_TYPE, Transactions.TYPE_TRANSFER)
+            }
+        ).use {
             checkEffectiveVisible(
-                R.id.DateTimeRow, R.id.AmountRow, R.id.CommentRow, R.id.AccountRow,
+                R.id.DateTimeRow,
+                R.id.AmountRow,
+                R.id.CommentRow,
+                R.id.AccountRow,
                 R.id.TransferAccountRow
             )
             checkEffectiveGone(R.id.Status, R.id.Recurrence, R.id.TitleRow)
@@ -172,12 +187,18 @@ class ExpenseEditTest : BaseExpenseEditTest() {
 
     @Test
     fun formForSplitIsPrepared() {
-        launch(getIntentForNewTransaction().apply {
-            putExtra(Transactions.OPERATION_TYPE, Transactions.TYPE_SPLIT)
-        }).use {
+        launch(
+            getIntentForNewTransaction().apply {
+                putExtra(Transactions.OPERATION_TYPE, Transactions.TYPE_SPLIT)
+            }
+        ).use {
             checkEffectiveVisible(
-                R.id.DateTimeRow, R.id.AmountRow, R.id.CommentRow, R.id.SplitRow,
-                R.id.PayeeRow, R.id.AccountRow
+                R.id.DateTimeRow,
+                R.id.AmountRow,
+                R.id.CommentRow,
+                R.id.SplitRow,
+                R.id.PayeeRow,
+                R.id.AccountRow
             )
             checkEffectiveGone(R.id.Status, R.id.Recurrence, R.id.TitleRow)
             clickMenuItem(R.id.CREATE_TEMPLATE_COMMAND)
@@ -188,14 +209,22 @@ class ExpenseEditTest : BaseExpenseEditTest() {
 
     @Test
     fun formForTemplateIsPrepared() {
-        //New Templates are created without account_id passed in via intent
-        launch(intent.apply {
-            putExtra(Transactions.OPERATION_TYPE, TYPE_TRANSACTION)
-            putExtra(ExpenseEdit.KEY_NEW_TEMPLATE, true)
-        }).use {
+        // New Templates are created without account_id passed in via intent
+        launch(
+            intent.apply {
+                putExtra(Transactions.OPERATION_TYPE, TYPE_TRANSACTION)
+                putExtra(ExpenseEdit.KEY_NEW_TEMPLATE, true)
+            }
+        ).use {
             checkEffectiveVisible(
-                R.id.TitleRow, R.id.AmountRow, R.id.CommentRow, R.id.CategoryRow,
-                R.id.PayeeRow, R.id.AccountRow, R.id.Recurrence, R.id.DefaultActionRow
+                R.id.TitleRow,
+                R.id.AmountRow,
+                R.id.CommentRow,
+                R.id.CategoryRow,
+                R.id.PayeeRow,
+                R.id.AccountRow,
+                R.id.Recurrence,
+                R.id.DefaultActionRow
             )
             checkEffectiveGone(R.id.PB)
         }
@@ -204,36 +233,38 @@ class ExpenseEditTest : BaseExpenseEditTest() {
     @Test
     fun accountIdInExtraShouldPopulateSpinner() {
         val allAccounts = arrayOf(account1, account2)
-        for (a in allAccounts) {
+        for ((id, label) in allAccounts) {
             val i = intent.apply {
                 putExtra(Transactions.OPERATION_TYPE, TYPE_TRANSACTION)
-                putExtra(KEY_ACCOUNTID, a.id)
+                putExtra(KEY_ACCOUNTID, id)
             }
             launch(i).use {
-                checkAccount(a.label)
+                checkAccount(label)
             }
         }
     }
 
     @Test
     fun saveAsNewWorksMultipleTimesInARow() {
-        //We test with an account that is not sorted first, in order to verify that account is kept
-        //after save and new fab is clicked
-        launch(intent.apply {
-            putExtra(Transactions.OPERATION_TYPE, TYPE_TRANSACTION)
-            putExtra(KEY_ACCOUNTID, account2.id)
-        }).use {
+        // We test with an account that is not sorted first, in order to verify that account is kept
+        // after save and new fab is clicked
+        launch(
+            intent.apply {
+                putExtra(Transactions.OPERATION_TYPE, TYPE_TRANSACTION)
+                putExtra(KEY_ACCOUNTID, account2.id)
+            }
+        ).use {
             val success = getString(R.string.save_transaction_and_new_success)
             val times = 5
             val amount = 2
-            clickMenuItem(R.id.SAVE_AND_NEW_COMMAND) //toggle save and new on
+            clickMenuItem(R.id.SAVE_AND_NEW_COMMAND) // toggle save and new on
             repeat(times) {
                 setAmount(amount)
                 clickFab()
                 checkAccount(account2.label)
                 onView(withText(success)).check(matches(isDisplayed()))
             }
-            //we assume two fraction digits
+            // we assume two fraction digits
             Truth.assertWithMessage("Transaction sum does not match saved transactions")
                 .that(repository.getTransactionSum(account2))
                 .isEqualTo(-amount * times * 100L)
@@ -255,7 +286,7 @@ class ExpenseEditTest : BaseExpenseEditTest() {
         setAmount(111)
         setTitle()
         selectRecurrenceFromSpinner(Recurrence.DAILY)
-        //set execution to automatic
+        // set execution to automatic
         onView(withId(R.id.PlanExecution)).perform(scrollTo(), click())
         BaristaSeekBarInteractions.setProgressTo(R.id.advanceExecutionSeek, 15)
         clickFab()
@@ -316,7 +347,7 @@ class ExpenseEditTest : BaseExpenseEditTest() {
         }
     }
 
-    //https://github.com/mtotschnig/MyExpenses/issues/1803
+    // https://github.com/mtotschnig/MyExpenses/issues/1803
     @Test
     fun loadAndSaveTemplateWithPlan() {
         val planId = repository.createPlan(

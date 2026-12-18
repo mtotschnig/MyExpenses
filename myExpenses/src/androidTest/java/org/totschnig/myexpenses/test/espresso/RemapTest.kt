@@ -19,7 +19,7 @@ import kotlinx.coroutines.runBlocking
 import org.hamcrest.CoreMatchers.allOf
 import org.junit.Test
 import org.totschnig.myexpenses.R
-import org.totschnig.myexpenses.compose.TEST_TAG_SELECT_DIALOG
+import org.totschnig.myexpenses.compose.TestTags
 import org.totschnig.myexpenses.db2.deleteAccount
 import org.totschnig.myexpenses.db2.deleteCategory
 import org.totschnig.myexpenses.db2.insertTransaction
@@ -284,7 +284,7 @@ class RemapTest : BaseMyExpensesTest() {
         openCab(R.id.REMAP_PARENT)
         clickMenuItemCompose(R.id.REMAP_ACCOUNT_COMMAND)
         composeTestRule.onAllNodesWithText(target)
-            .filterToOne(hasAnyAncestor(hasTestTag(TEST_TAG_SELECT_DIALOG)))
+            .filterToOne(hasAnyAncestor(hasTestTag(TestTags.Dialog.SELECT)))
             .performClick()
         // Espresso recorder
 

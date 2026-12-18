@@ -21,8 +21,7 @@ import org.junit.Test
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.activity.Action
 import org.totschnig.myexpenses.activity.ManageCategories
-import org.totschnig.myexpenses.compose.TEST_TAG_EDIT_TEXT
-import org.totschnig.myexpenses.compose.TEST_TAG_POSITIVE_BUTTON
+import org.totschnig.myexpenses.compose.TestTags
 import org.totschnig.myexpenses.db2.deleteAllCategories
 import org.totschnig.myexpenses.provider.KEY_PARENTID
 import org.totschnig.myexpenses.provider.TransactionProvider
@@ -63,9 +62,9 @@ class ManageCategoriesTest : BaseComposeTest<ManageCategories>() {
     fun shouldCreateMainCategory() {
         clickFab()
         val origCategoryCount = repository.count(TransactionProvider.CATEGORIES_URI)
-        composeTestRule.onNodeWithTag(TEST_TAG_EDIT_TEXT)
+        composeTestRule.onNodeWithTag(TestTags.EDIT_TEXT)
             .performTextInput("Main category")
-        composeTestRule.onNodeWithTag(TEST_TAG_POSITIVE_BUTTON).performClick()
+        composeTestRule.onNodeWithTag(TestTags.POSITIVE_BUTTON).performClick()
         assertThat(repository.count(TransactionProvider.CATEGORIES_URI))
             .isEqualTo(1 + origCategoryCount)
     }
@@ -74,12 +73,12 @@ class ManageCategoriesTest : BaseComposeTest<ManageCategories>() {
     fun shouldCreateSubCategoryFromParentDropdown() {
         val parentId = writeCategory(label = "Parent Category")
         clickFab()
-        composeTestRule.onNodeWithTag(TEST_TAG_EDIT_TEXT)
+        composeTestRule.onNodeWithTag(TestTags.EDIT_TEXT)
             .performTextInput("Sub category")
         composeTestRule.onNodeWithText(getString(R.string.category_type_main)).performClick()
         composeTestRule.onNode(hasAnyAncestor(isPopup()) and hasText("Parent Category"))
             .performClick()
-        composeTestRule.onNodeWithTag(TEST_TAG_POSITIVE_BUTTON).performClick()
+        composeTestRule.onNodeWithTag(TestTags.POSITIVE_BUTTON).performClick()
         assertThat(
             repository.count(
                 TransactionProvider.CATEGORIES_URI,
@@ -97,7 +96,7 @@ class ManageCategoriesTest : BaseComposeTest<ManageCategories>() {
         composeTestRule.onNodeWithText(getString(R.string.category_type_main)).performClick()
         composeTestRule.onNode(hasAnyAncestor(isPopup()) and hasText("Parent Category"))
             .performClick()
-        composeTestRule.onNodeWithTag(TEST_TAG_POSITIVE_BUTTON).performClick()
+        composeTestRule.onNodeWithTag(TestTags.POSITIVE_BUTTON).performClick()
         assertThat(
             repository.count(
                 TransactionProvider.CATEGORIES_URI,

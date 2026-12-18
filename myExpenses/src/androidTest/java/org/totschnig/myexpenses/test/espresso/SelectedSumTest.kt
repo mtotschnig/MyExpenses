@@ -8,7 +8,7 @@ import androidx.test.espresso.Espresso.pressBack
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
-import org.totschnig.myexpenses.compose.TEST_TAG_CAB
+import org.totschnig.myexpenses.compose.TestTags
 import org.totschnig.myexpenses.db2.deleteAccount
 import org.totschnig.myexpenses.db2.insertTransaction
 import org.totschnig.myexpenses.testutils.BaseMyExpensesTest
@@ -21,7 +21,7 @@ class SelectedSumTest : BaseMyExpensesTest() {
 
     @Before
     fun fixture() {
-        account =  buildAccount("Test account 1")
+        account = buildAccount("Test account 1")
         repeat(6) {
             repository.insertTransaction(
                 accountId = account.id,
@@ -48,15 +48,16 @@ class SelectedSumTest : BaseMyExpensesTest() {
     private fun runTheTest() {
         openCab(null)
         var sum = 12
-        for (i in 1 .. 5) {
+        for (i in 1..5) {
             select(i)
-            sum+=12
+            sum += 12
             testTitle(sum)
         }
     }
 
     private fun testTitle(sum: Int) {
-        composeTestRule.onNodeWithTag(TEST_TAG_CAB).assertTextContains(String.format("%.2f", sum.toFloat()), substring = true)
+        composeTestRule.onNodeWithTag(TestTags.CAB)
+            .assertTextContains(String.format("%.2f", sum.toFloat()), substring = true)
     }
 
     private fun select(position: Int) {

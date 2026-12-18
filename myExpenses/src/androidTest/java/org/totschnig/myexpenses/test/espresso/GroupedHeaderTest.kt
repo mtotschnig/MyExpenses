@@ -5,12 +5,11 @@ import androidx.compose.ui.test.filter
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.onChildren
 import androidx.compose.ui.test.onFirst
-import androidx.compose.ui.test.printToLog
+import java.time.LocalDateTime
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
-import org.totschnig.myexpenses.compose.TEST_TAG_GROUP_SUMMARY
-import org.totschnig.myexpenses.compose.TEST_TAG_GROUP_SUMS
+import org.totschnig.myexpenses.compose.TestTags
 import org.totschnig.myexpenses.db2.deleteAccount
 import org.totschnig.myexpenses.db2.insertTransaction
 import org.totschnig.myexpenses.db2.setGrouping
@@ -18,7 +17,6 @@ import org.totschnig.myexpenses.model.Grouping
 import org.totschnig.myexpenses.model2.Account
 import org.totschnig.myexpenses.testutils.BaseMyExpensesTest
 import org.totschnig.myexpenses.testutils.TestShard3
-import java.time.LocalDateTime
 
 @TestShard3
 class GroupedHeaderTest : BaseMyExpensesTest() {
@@ -63,15 +61,16 @@ class GroupedHeaderTest : BaseMyExpensesTest() {
         val parent = listNodeUnmerged.onChildren()
             .filter(hasHeaderId(headerId))
             .onFirst()
-        //parent.printToLog("DEBUGG")
+        // parent.printToLog("DEBUGG")
         val header = parent.onChildren()
         val firstSummary = header
-            .filter(hasTestTag(TEST_TAG_GROUP_SUMMARY)).onFirst().onChildren()
-        val firstSums = header.filter(hasTestTag(TEST_TAG_GROUP_SUMS)).onFirst().onChildren()
+            .filter(hasTestTag(TestTags.Transactions.GROUP_SUMMARY)).onFirst().onChildren()
+        val firstSums =
+            header.filter(hasTestTag(TestTags.Transactions.GROUP_SUMS)).onFirst().onChildren()
         val delta = income + expense + transfer
         firstSummary[0].assert(hasAmount(start))
         firstSummary[1].assert(hasAmount(delta))
-        firstSummary[2].assert(hasAmount(start+delta))
+        firstSummary[2].assert(hasAmount(start + delta))
         firstSums[0].assert(hasAmount(income))
         firstSums[1].assert(hasAmount(expense))
         firstSums[2].assert(hasAmount(transfer))

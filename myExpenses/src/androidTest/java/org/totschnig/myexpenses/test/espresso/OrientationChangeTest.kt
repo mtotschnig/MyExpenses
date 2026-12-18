@@ -14,6 +14,7 @@ import androidx.test.espresso.assertion.ViewAssertions.matches
 import androidx.test.espresso.matcher.ViewMatchers.isAssignableFrom
 import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.espresso.matcher.ViewMatchers.withSpinnerText
+import java.util.Currency
 import org.hamcrest.CoreMatchers.allOf
 import org.hamcrest.CoreMatchers.instanceOf
 import org.hamcrest.CoreMatchers.`is`
@@ -42,8 +43,6 @@ import org.totschnig.myexpenses.testutils.TestShard4
 import org.totschnig.myexpenses.testutils.cleanup
 import org.totschnig.myexpenses.testutils.toolbarTitle
 import org.totschnig.myexpenses.testutils.withStatus
-import java.util.Currency
-
 
 @TestShard4
 class OrientationChangeTest : BaseExpenseEditTest() {
@@ -59,8 +58,8 @@ class OrientationChangeTest : BaseExpenseEditTest() {
         account1 = Account(
             label = ACCOUNT_LABEL_1,
             currency = currency1.code,
-            type = accountTypeBank,
-            ).createIn(repository)
+            type = accountTypeBank
+        ).createIn(repository)
         currency2 = CurrencyUnit(Currency.getInstance("EUR"))
         account2 = Account(
             label = ACCOUNT_LABEL_2,
@@ -109,9 +108,9 @@ class OrientationChangeTest : BaseExpenseEditTest() {
         checkMethod(PreDefinedPaymentMethod.CREDITCARD)
         doWithRotation {
             onIdle()
-            checkMethod(PreDefinedPaymentMethod.CREDITCARD)        }
+            checkMethod(PreDefinedPaymentMethod.CREDITCARD)
+        }
     }
-
 
     @Test
     fun shouldKeepStatusAfterOrientationChange() {
@@ -124,8 +123,8 @@ class OrientationChangeTest : BaseExpenseEditTest() {
         i.putExtra(KEY_ROWID, id)
         testScenario = ActivityScenario.launch(i)
         closeSoftKeyboard()
-        //onView(withId(R.id.Status)).perform(nestedScrollToAction(), click()) leads to Status spinner
-        //being overlayed by Floating Action Button on phone landscape
+        // onView(withId(R.id.Status)).perform(nestedScrollToAction(), click()) leads to Status spinner
+        // being overlayed by Floating Action Button on phone landscape
         onView(isAssignableFrom(NestedScrollView::class.java)).perform(swipeUp())
         onView(withId(R.id.Status)).perform(click())
         onData(
@@ -134,7 +133,7 @@ class OrientationChangeTest : BaseExpenseEditTest() {
                 withStatus(CrStatus.CLEARED)
             )
         ).perform(click())
-        //withSpinnerText matches toString of object
+        // withSpinnerText matches toString of object
         val string = CrStatus.CLEARED.toString()
         onView(withId(R.id.Status)).check(matches(withSpinnerText(`is`(string))))
         doWithRotation {
@@ -163,7 +162,8 @@ class OrientationChangeTest : BaseExpenseEditTest() {
         testScenario = ActivityScenario.launch(
             Intent(targetContext, ExpenseEdit::class.java).apply {
                 putExtra(KEY_ROWID, id)
-            })
+            }
+        )
         doWithRotation {
             onIdle()
             checkEffectiveGone(R.id.OperationType)

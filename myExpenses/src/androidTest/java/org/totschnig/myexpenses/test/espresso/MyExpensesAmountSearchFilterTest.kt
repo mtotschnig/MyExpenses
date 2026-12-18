@@ -14,7 +14,7 @@ import org.junit.After
 import org.junit.Before
 import org.junit.Test
 import org.totschnig.myexpenses.R
-import org.totschnig.myexpenses.compose.TEST_TAG_LIST
+import org.totschnig.myexpenses.compose.TestTags
 import org.totschnig.myexpenses.db2.deleteAccount
 import org.totschnig.myexpenses.db2.insertTransaction
 import org.totschnig.myexpenses.model2.Account
@@ -67,7 +67,7 @@ class MyExpensesAmountSearchFilterTest : BaseMyExpensesTest() {
     }
 
     private fun amountIsDisplayed(amount: Long, position: Int) {
-        composeTestRule.onNodeWithTag(TEST_TAG_LIST)
+        composeTestRule.onNodeWithTag(TestTags.LIST)
             .onChildren()[position].assert(hasAmount(amount))
     }
 

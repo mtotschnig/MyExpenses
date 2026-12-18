@@ -4,6 +4,7 @@ import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.assertion.ViewAssertions.matches
 import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.espresso.matcher.ViewMatchers.withText
+import java.util.Currency
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
@@ -19,7 +20,6 @@ import org.totschnig.myexpenses.testutils.ACCOUNT_LABEL_2
 import org.totschnig.myexpenses.testutils.BaseExpenseEditTest
 import org.totschnig.myexpenses.testutils.TestShard2
 import org.totschnig.myexpenses.testutils.cleanup
-import java.util.Currency
 
 @TestShard2
 class ForeignTransferTemplateTest : BaseExpenseEditTest() {
@@ -52,13 +52,15 @@ class ForeignTransferTemplateTest : BaseExpenseEditTest() {
         amountField: Int? = R.id.Amount,
         templateAssertion: () -> Unit
     ) {
-        launch(intent.apply {
-            putExtra(
-                TransactionsContract.Transactions.OPERATION_TYPE,
-                TransactionsContract.Transactions.TYPE_TRANSFER
-            )
-            putExtra(ExpenseEdit.KEY_NEW_TEMPLATE, true)
-        }).use {
+        launch(
+            intent.apply {
+                putExtra(
+                    TransactionsContract.Transactions.OPERATION_TYPE,
+                    TransactionsContract.Transactions.TYPE_TRANSFER
+                )
+                putExtra(ExpenseEdit.KEY_NEW_TEMPLATE, true)
+            }
+        ).use {
             setTitle()
             if (amountField != null) {
                 setAmount(3000, amountField)
@@ -69,39 +71,58 @@ class ForeignTransferTemplateTest : BaseExpenseEditTest() {
         }
     }
 
-
     @Test
     fun withAmountOnFirstAccountSave() {
         runTheTest(Action.SAVE) {
-            assertTemplate(expectedAccount = account1, expectedAmount = -300000, expectedCategory = transferCategoryId)
+            assertTemplate(
+                expectedAccount = account1,
+                expectedAmount = -300000,
+                expectedCategory = transferCategoryId
+            )
         }
     }
 
     @Test
     fun withAmountOnFirstAccountEdit() {
         runTheTest(Action.EDIT) {
-            assertTemplate(expectedAccount = account1, expectedAmount = -300000, expectedCategory = transferCategoryId)
+            assertTemplate(
+                expectedAccount = account1,
+                expectedAmount = -300000,
+                expectedCategory = transferCategoryId
+            )
         }
     }
 
     @Test
     fun withAmountOnSecondAccountSave() {
         runTheTest(Action.SAVE, R.id.TransferAmount) {
-            assertTemplate(expectedAccount = account2, expectedAmount = 300000, expectedCategory = transferCategoryId)
+            assertTemplate(
+                expectedAccount = account2,
+                expectedAmount = 300000,
+                expectedCategory = transferCategoryId
+            )
         }
     }
 
     @Test
     fun withAmountOnSecondAccountEdit() {
         runTheTest(Action.EDIT, R.id.TransferAmount) {
-            assertTemplate(expectedAccount = account2, expectedAmount = 300000, expectedCategory = transferCategoryId)
+            assertTemplate(
+                expectedAccount = account2,
+                expectedAmount = 300000,
+                expectedCategory = transferCategoryId
+            )
         }
     }
 
     @Test
     fun withoutAmountEdit() {
         runTheTest(Action.EDIT, null) {
-            assertTemplate(expectedAccount = account1, expectedAmount = 0, expectedCategory = transferCategoryId)
+            assertTemplate(
+                expectedAccount = account1,
+                expectedAmount = 0,
+                expectedCategory = transferCategoryId
+            )
         }
     }
 

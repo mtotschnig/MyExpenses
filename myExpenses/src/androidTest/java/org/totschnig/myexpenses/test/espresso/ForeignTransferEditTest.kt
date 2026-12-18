@@ -2,6 +2,7 @@ package org.totschnig.myexpenses.test.espresso
 
 import androidx.test.core.app.ActivityScenario
 import com.google.common.truth.Truth.assertThat
+import java.util.Currency
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
@@ -16,7 +17,6 @@ import org.totschnig.myexpenses.testutils.BaseExpenseEditTest
 import org.totschnig.myexpenses.testutils.TestShard2
 import org.totschnig.myexpenses.testutils.cleanup
 import org.totschnig.myexpenses.util.minorUnitDelta
-import java.util.Currency
 
 @TestShard2
 class ForeignTransferEditTest : BaseExpenseEditTest() {
@@ -52,7 +52,7 @@ class ForeignTransferEditTest : BaseExpenseEditTest() {
             accountId = account1.id,
             transferAccountId = account2.id,
             amount = initialAmount,
-            transferAmount = initialTransferAmount,
+            transferAmount = initialTransferAmount
         )
         val transferId = transaction.data.id
         val peerId = transaction.transferPeer!!.id
@@ -90,7 +90,7 @@ class ForeignTransferEditTest : BaseExpenseEditTest() {
         runForeignTransferTest(
             currency2 = currency2,
             initialAmount = -180L, // $1.8
-            initialTransferAmount = 1000L, // 1000 CFA
+            initialTransferAmount = 1000L // 1000 CFA
         )
     }
 }

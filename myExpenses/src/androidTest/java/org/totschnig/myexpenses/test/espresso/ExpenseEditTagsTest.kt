@@ -148,8 +148,8 @@ class ExpenseEditTagsTest : BaseExpenseEditTest() {
         ).check(matches(isDisplayed()))
         closeSoftKeyboard()
         onView(withId(R.id.TagSelection)).perform(click())
-        onView(withText(TAG_LABEL)).perform(click()) //unselect
-        onView(withText(TAG_LABEL_2)).perform(click()) //select
+        onView(withText(TAG_LABEL)).perform(click()) // unselect
+        onView(withText(TAG_LABEL_2)).perform(click()) // select
         clickFab() // confirm tag selection
         clickFab() // save transaction
         assertTransaction(
@@ -167,7 +167,7 @@ class ExpenseEditTagsTest : BaseExpenseEditTest() {
         val template = repository.insertTemplate(
             title = TEMPLATE_TITLE,
             accountId = account1.id,
-            amount = 100,
+            amount = 100
         )
         repository.saveTagsForTemplate(listOf(tagId1), template.id)
         launch(getIntentForEditTemplate(template.id))
@@ -179,8 +179,8 @@ class ExpenseEditTagsTest : BaseExpenseEditTest() {
         ).check(matches(isDisplayed()))
         closeSoftKeyboard()
         onView(withId(R.id.TagSelection)).perform(click())
-        onView(withText(TAG_LABEL)).perform(click()) //unselect
-        onView(withText(TAG_LABEL_2)).perform(click()) //select
+        onView(withText(TAG_LABEL)).perform(click()) // unselect
+        onView(withText(TAG_LABEL_2)).perform(click()) // select
         clickFab() // confirm tag selection
         clickFab() // save transaction
         assertTemplate(
@@ -195,13 +195,15 @@ class ExpenseEditTagsTest : BaseExpenseEditTest() {
         val template = repository.insertTemplate(
             title = TEMPLATE_TITLE,
             accountId = account1.id,
-            amount = 100,
+            amount = 100
         )
         repository.saveTagsForTemplate(listOf(tagId1), template.id)
-        launch(intent.apply {
-            action = ExpenseEdit.ACTION_CREATE_FROM_TEMPLATE
-            putExtra(KEY_TEMPLATEID, template.id)
-        })
+        launch(
+            intent.apply {
+                action = ExpenseEdit.ACTION_CREATE_FROM_TEMPLATE
+                putExtra(KEY_TEMPLATEID, template.id)
+            }
+        )
         onView(
             allOf(
                 isDescendantOfA(withId(R.id.TagGroup)),
@@ -210,8 +212,8 @@ class ExpenseEditTagsTest : BaseExpenseEditTest() {
         ).check(matches(isDisplayed()))
         closeSoftKeyboard()
         onView(withId(R.id.TagSelection)).perform(click())
-        onView(withText(TAG_LABEL)).perform(click()) //unselect
-        onView(withText(TAG_LABEL_2)).perform(click()) //select
+        onView(withText(TAG_LABEL)).perform(click()) // unselect
+        onView(withText(TAG_LABEL_2)).perform(click()) // select
         clickFab() // confirm tag selection
         clickFab() // save transaction
         assertTransaction(

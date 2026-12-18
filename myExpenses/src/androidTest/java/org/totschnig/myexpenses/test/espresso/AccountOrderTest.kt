@@ -3,11 +3,11 @@ package org.totschnig.myexpenses.test.espresso
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performScrollToIndex
+import kotlin.test.Test
 import org.junit.After
 import org.junit.Before
 import org.totschnig.myexpenses.R
-import org.totschnig.myexpenses.compose.TEST_TAG_ACCOUNT_LABEL
-import org.totschnig.myexpenses.compose.TEST_TAG_PAGER
+import org.totschnig.myexpenses.compose.TestTags
 import org.totschnig.myexpenses.db2.deleteAccount
 import org.totschnig.myexpenses.db2.findAccountFlag
 import org.totschnig.myexpenses.db2.updateAccount
@@ -21,10 +21,8 @@ import org.totschnig.myexpenses.provider.KEY_USAGES
 import org.totschnig.myexpenses.testutils.BaseMyExpensesTest
 import org.totschnig.myexpenses.testutils.TestShard1
 import org.totschnig.myexpenses.testutils.cleanup
-import kotlin.test.Test
 
 @TestShard1
-
 class AccountOrderTest : BaseMyExpensesTest() {
     private lateinit var accounts: List<TestAccount>
     private lateinit var hiddenAccount: TestAccount
@@ -35,7 +33,7 @@ class AccountOrderTest : BaseMyExpensesTest() {
         val usages: Int,
         val customSort: Int,
         val id: Long = 0,
-        val visible: Boolean = true,
+        val visible: Boolean = true
     )
 
     @Before
@@ -59,7 +57,7 @@ class AccountOrderTest : BaseMyExpensesTest() {
                 }
             }
         }
-        return copy(id=dbAccount.id)
+        return copy(id = dbAccount.id)
     }
 
     @After
@@ -91,19 +89,18 @@ class AccountOrderTest : BaseMyExpensesTest() {
         doTheTest(Sort.CUSTOM, accounts.sortedBy { it.customSort })
     }
 
-
     private fun doTheTest(sort: Sort, expectedOrder: List<TestAccount>) {
         prefHandler.putString(PrefKey.SORT_ORDER_ACCOUNTS, sort.name)
         launch()
-        expectedOrder.forEachIndexed { index, account->
-            composeTestRule.onNodeWithTag(TEST_TAG_PAGER)
+        expectedOrder.forEachIndexed { index, account ->
+            composeTestRule.onNodeWithTag(TestTags.PAGER)
                 .performScrollToIndex(index)
-            composeTestRule.onNodeWithTag(TEST_TAG_ACCOUNT_LABEL, true)
+            composeTestRule.onNodeWithTag(TestTags.Accounts.LABEL, true)
                 .assertTextEquals(account.label)
         }
-        composeTestRule.onNodeWithTag(TEST_TAG_PAGER)
+        composeTestRule.onNodeWithTag(TestTags.PAGER)
             .performScrollToIndex(accounts.size)
-        composeTestRule.onNodeWithTag(TEST_TAG_ACCOUNT_LABEL, true)
+        composeTestRule.onNodeWithTag(TestTags.Accounts.LABEL, true)
             .assertTextEquals(getString(R.string.grand_total))
     }
 }
