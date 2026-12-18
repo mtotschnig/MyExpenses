@@ -24,7 +24,7 @@ object TestFeatureModule : FeatureModule() {
             resultCallback = onResult
         }
 
-        override fun startCapture(activity: BaseActivity, fileName: String) {
+        override fun startCapture(activity: BaseActivity, fileName: String, withCrop: Boolean) {
             resultCallback(Uri.parse("file:///android_asset/screenshot.jpg"))
         }
     }

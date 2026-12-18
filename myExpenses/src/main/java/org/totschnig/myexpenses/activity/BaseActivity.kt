@@ -452,7 +452,6 @@ abstract class BaseActivity :
             enableEdgeToEdge()
         }
         with(injector) {
-            inject(ocrViewModel)
             inject(featureViewModel)
             inject(baseViewModel)
         }
@@ -520,6 +519,7 @@ abstract class BaseActivity :
             }
         )
         super.onCreate(savedInstanceState)
+        injector.inject(ocrViewModel)
         tracker.init(this, licenceHandler.licenceStatus)
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -538,6 +538,20 @@ abstract class BaseActivity :
                             it == BaseFunctionalityViewModel.Scheme.HTTPS
                         ) {
                             showDismissibleSnackBar("HTTP PUT completed successfully.", callback)
+                        }
+                    }
+                }
+            }
+        }
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                ocrViewModel.preparedCaptureResult.collect { result ->
+                    result?.let {
+                        ocrViewModel.clearPreparedCaptureResult()
+                        it.onSuccess { uri ->
+                            ocrViewModel.showPreview(uri, supportFragmentManager)
+                        }.onFailure { throwable ->
+                            if (throwable is Exception) processImageCaptureError(throwable)
                         }
                     }
                 }

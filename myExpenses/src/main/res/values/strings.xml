@@ -1243,5 +1243,7 @@
     <string name="single_pane_view">Single pane</string>
     <string name="split_pane_view">Split view</string>
     <string name="inactive_accounts_tooltip_text">Accounts flagged as inactive are hidden from the account list. You can manage or unhide them under %1$s > %2$s.</string>
+    <string name="pref_ocr_crop_title">Crop image</string>
+    <string name="pref_ocr_crop_summary">Crop or rotate the captured image before text recognition</string>
 
 </resources>
