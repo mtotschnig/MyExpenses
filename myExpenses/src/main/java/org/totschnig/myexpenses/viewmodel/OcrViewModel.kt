@@ -22,6 +22,7 @@ import org.totschnig.myexpenses.activity.BaseActivity
 import org.totschnig.myexpenses.feature.OcrFeature
 import org.totschnig.myexpenses.preference.PrefKey
 
+@Suppress("TooManyFunctions")
 class OcrViewModel(
     application: Application,
     private val savedStateHandle: SavedStateHandle
