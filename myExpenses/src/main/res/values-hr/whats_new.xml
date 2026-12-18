@@ -22,4 +22,5 @@
     <string name="whats_new_417_2">PDF izvoz sada koristi ugrađeni PDF sustav sustava Android za potpunu podršku za fontove, složena pisma i emojije.</string>
     <string name="sync_encryption_notice_title">Važna obavijest o šifriranju sinkronizacije u oblaku</string>
     <string name="sync_encryption_notice_summary">Šifriranje za sinkronizaciju u oblaku je nadograđeno. Ako sinkronizirate na više uređaja, ažurirajte sve uređaje na verziju 4.1.7 ili noviju.</string>
+    <string name="whats_new_382">Funkcija %1$s se može pozvati iz widgeta %2$s.</string>
 </resources>
