@@ -20,7 +20,7 @@
     <string name="help_ExpenseEdit_transaction_title">交易表單</string>
     <string name="menu_save_and_new_help_text">如果勾選此選項，則在您儲存資料後，表單會保持開啟狀態，以便使用相同的資料建立新交易。</string>
     <string name="menu_original_amount_help_text">顯示一個允許定義額外金額的欄位。例如，如果您使用信用卡以外幣付款，除了從您的卡中扣除的金額外，您還可以記住原始價格。原始金額在計算總和時會被忽略。</string>
-    <string name="form_AccountEdit_type_help_text">您可以將帳戶類型定義為現金、銀行、資產、負債或信用卡。該類型決定了您可以在「設定」-&gt;「管理」-&gt;「付款方式」下設定的可用付款方式。</string>
+    <string name="form_AccountEdit_type_help_text">您可以將帳戶類型定義為現金、銀行、資產、負債或信用卡。該類型決定了您可以在「設定」-&gt;「管理設定」-&gt;「付款方法」下設定的可用付款方式。</string>
     <string name="menu_create_sync_backend_help_text">從子選單中選擇您要新增的同步後端類型，並提供每種類型的特定詳細資訊。</string>
     <string name="help_Budget_amount_click_1">變更金額永遠不會影響過去的期間。除非您決定僅針對目前期間設定金額，否則它會影響未來的期間。</string>
     <string name="cab_remove_help_text">移除所選的後端。</string>
@@ -39,7 +39,7 @@
     <string name="help_ExpenseEdit_templateSplit_title">分割範本表單</string>
     <string name="help_ExpenseEdit_transaction_info">使用此表單輸入新交易或編輯現有交易。使用動作列中的下拉式選單切換至新增轉帳或分割交易的表單。</string>
     <string name="help_ExpenseEdit_templateCategory_info">使用此表單輸入新範本或編輯現有範本。使用動作列中的下拉式選單在交易、轉帳和分割的範本之間切換。</string>
-    <string name="form_calculator_help_text"><![CDATA[<img src=?calcIcon> 按鈕會開啟計算機。]]></string>
+    <string name="form_calculator_help_text"><![CDATA[<img src="?calcIcon"> 按鈕會開啟計算機。]]></string>
     <string name="form_comment_help_text">輸入任何關於此物件的備註。</string>
     <string name="form_ExpenseEdit_splitPartCategory_category_help_text">為此分割部分選擇一個類別。</string>
     <string name="form_ExpenseEdit_templateTransfer_foreign_currency_help_text">如果「來源」和「目的地」帳戶的貨幣不同，您只需指定其中一個的金額。另一個金額將在您從範本建立實例時計算。</string>
@@ -64,7 +64,7 @@
     <string name="help_ManageParties_select_mapping_info">點選即可選擇交易對象。</string>
     <string name="help_ManageParties_mergeMode_info_2">系統會提示您選擇要保留哪個版本。</string>
     <string name="menu_merge_help_text">如果同一個交易對象在列表中以不同的拼寫方式出現多次，您可以將它們合併。</string>
-    <string name="help_ManageTemplates_templates_info"><![CDATA[<img src=ic_menu_template>雖然範本可以透過交易的捷徑選單衍生而來，但您也可以在這裡點選浮動動作按鈕從頭開始建立新範本（適用於交易或轉帳）。點選範本將會建立一個實例。<br><img src=ic_event>計畫是您在規劃行事曆中建立的事件（單次或循環）的範本。點選計畫將會開啟行事曆檢視，其中會顯示計畫過去和即將發生的實例。]]></string>
+    <string name="help_ManageTemplates_templates_info"><![CDATA[<img src="ic_menu_template">雖然範本可以透過交易的捷徑選單衍生而來，但您也可以在這裡點選浮動動作按鈕從頭開始建立新範本（適用於交易或轉帳）。點選範本將會建立一個實例。<br><img src="ic_event">計畫是您在規劃行事曆中建立的事件（單次或循環）的範本。點選計畫將會開啟行事曆檢視，其中會顯示計畫過去和即將發生的實例。]]></string>
     <string name="help_ManageTemplates_plans_intro">每個醒目提示的日期代表計畫的一個實例。</string>
     <string name="help_ManageTemplates_plans_info_header">實例的狀態由以下圖示指示：</string>
     <string name="help_ManageTemplates_plans_info_open">該實例尚未套用。</string>
@@ -78,7 +78,7 @@
     <string name="help_ManageCategories_select_mapping_info">除了您在「偏好設定」畫面中管理類別時可以執行的動作（建立、編輯、刪除）之外，您也可以在此畫面上透過點選，將交易對應到所選類別。</string>
     <string name="help_ManageCategories_select_filter_info">點選一個項目即可開始多選。</string>
     <string name="help_ManageCategories_manage_info">此畫面允許建立、編輯和刪除類別。預設情況下，類別列表中的主要排序準則是您使用類別的次數（次要準則是字母順序）。這讓您可以快速存取最常用的類別。</string>
-    <string name="help_ManageCategories_expand_collapse"><![CDATA[點選 <img src=ic_expand_more>/<img src=ic_expand_less> 圖示即可展開或收合類別。]]></string>
+    <string name="help_ManageCategories_expand_collapse"><![CDATA[點選 <img src="ic_expand_more">/<img src="ic_expand_less"> 圖示即可展開或收合類別。]]></string>
     <string name="help_ManageCategories_manage_context">點選一個項目以顯示其捷徑選單。長按即可開始多選。</string>
     <string name="menu_ManageCategories_distribution_grouping_help_text">設定群組類型，並顯示每日、每月、每週或每年的分佈。</string>
     <string name="menu_back_help_text">瀏覽至上一個群組。也可以透過從左向右滑動手勢來完成。</string>
@@ -88,16 +88,16 @@
     <string name="menu_categories_export_help_text">類別將會匯出至 QIF 檔案。</string>
     <string name="cab_ManageCategories_select_filter_select_help_text">所選類別將用於篩選交易列表。</string>
     <string name="menu_ManageCategories_sort_help_text">類別列表可以按標題（字母順序）、使用頻率或最後一次對應交易的時間排序。</string>
-    <string name="cab_ManageCategories_color_help_text">您可以指派顏色給主類別。此顏色將用於在圖表中表示該類別。子類別將使用其主類別顏色的陰影。</string>
+    <string name="cab_ManageCategories_color_help_text">您可以指派顏色給主類別。此顏色將用於在圖表中表示該類別。子類別將使用其主類別顏色的不同深淺色調。</string>
     <string name="help_ExpenseEdit_transfer_title">轉帳表單</string>
     <string name="help_ExpenseEdit_split_info">分割交易是單筆交易分割成多個部分，其中每個部分都可以指派給不同的類別，或轉帳到不同的帳戶。</string>
     <string name="form_account_help_text">選擇交易所屬的帳戶。</string>
     <string name="form_date_time_help_text">輸入交易發生的日期和時間。</string>
-    <string name="form_date_time_help_text_configuration">您可以在設定中停用時間輸入，並啟用記帳日期和價值日期之間的區分。</string>
-    <string name="form_date_time_help_text_link"><![CDATA[如果 <img src=ic_hchain>/<img src=ic_hchain_broken> 切換鈕處於連結狀態，則設定價值日期或記帳日期也會更新另一個日期。]]></string>
+    <string name="form_date_time_help_text_configuration">您可以在設定中停用時間輸入，並啟用記帳日期和生效日期之間的區分。</string>
+    <string name="form_date_time_help_text_link"><![CDATA[如果 <img src="ic_hchain">/<img src="ic_hchain_broken"> 切換鈕處於連結狀態，則設定生效日期或記帳日期也會更新另一個日期。]]></string>
     <string name="form_amount_switch_help_text">使用切換鈕在支出和收入之間切換。</string>
-    <string name="form_crstatus_help_text">對於屬於銀行帳戶的交易，您可以將交易狀態變更為已清算。要將其設定為已核對，您必須使用交易列表中的「平衡帳戶」指令。如果狀態設定為無效，則不會計算該交易。</string>
-    <string name="form_method_help_text">僅當目前帳戶的類型連結至任何付款方式時，此欄位才可用。預設情況下，只有銀行帳戶連結至付款方式（支票、信用卡、存款、直接扣款）。前往「設定」-&gt;「管理」-&gt;「付款方式」以設定帳戶類型與付款方式之間的關聯。當您選擇定義為編號的方式時，會顯示一個額外的欄位，用於輸入參考編號。</string>
+    <string name="form_crstatus_help_text">對於屬於銀行帳戶的交易，您可以將交易狀態變更為已清算。要將其設定為已核對，您必須使用交易列表中的「結平帳戶」指令。如果狀態設定為無效，則不會計算該交易。</string>
+    <string name="form_method_help_text">僅當目前帳戶的類型連結至任何付款方式時，此欄位才可用。預設情況下，只有銀行帳戶連結至付款方式（支票、信用卡、存款、直接付款）。前往「設定」-&gt;「管理設定」-&gt;「付款方法」以設定帳戶類型與付款方式之間的關聯。當您選擇定義為編號的方式時，會顯示一個額外的欄位，用於輸入參考編號。</string>
     <string name="form_default_action_help_text">對於每個範本，您都可以設定在範本列表中輕點它時，是立即儲存實例，還是進入其編輯表單以便在儲存之前修改它。您隨時都可以透過長按來存取這兩個動作。</string>
     <string name="form_category_help_text">此按鈕會開啟類別列表，您可以在其中選擇要對應到交易的類別。</string>
     <string name="form_transfer_from_account_transfer_to_account_help_text">指派此物件的轉出或轉入帳戶。</string>
@@ -114,8 +114,8 @@
     <string name="menu_exclude_from_totals_help_text">如果您勾選此選項，則此帳戶將不會包含在每種貨幣的總計中。</string>
     <string name="help_MethodEdit_title">付款方式表單</string>
     <string name="help_ManageStaleImages_info">此畫面可讓您處理已刪除交易遺留下來的影像檔。長按項目即可刪除它們，或將它們從（可能是內部）儲存資料夾移至外部儲存空間上的備份資料夾 (%s)。</string>
-    <string name="help_CsvImportActivity_info"><![CDATA[選擇要匯入的檔案後，您需要設定檔案的編碼方式（UTF-8 或 ISO-8859-1）、哪個字元分隔欄位（逗號、分號或定位鍵），以及日期的格式。資料可以匯入到現有帳戶或新帳戶中，您可以在新帳戶中設定貨幣和帳戶類型。<br><br>按下動作列中的「剖析」按鈕後，資料將以表格形式呈現給您。在透過動作列中的按鈕觸發匯入之前，您可以選擇要捨棄的列，並且必須將欄位對應到相應的資料欄位。<br><br>當您捨棄第一列時，系統會提示您是否要將其視為標題列。如果是，則 *My Expenses* 會嘗試根據標題儲存格的內容自動對應欄位。它還會記住您根據標題列所做的對應，並在下次匯入具有相同標題格式的檔案時還原該對應。]]></string>
-    <string name="help_ExportDialog_date_format"><![CDATA[可以使用單引號 (\') 引用文字，以避免解讀。\'\'（兩個單引號）代表一個單引號。有關更多詳細資訊，請參閱完整的 <a href=%s>規格</a>，或聯絡 support@myexpenses.mobi 尋求協助。]]></string>
+    <string name="help_CsvImportActivity_info"><![CDATA[選擇要匯入的檔案後，您需要設定檔案的編碼方式（UTF-8 或 ISO-8859-1）、哪個字元分隔欄位（逗號、分號或 Tab 鍵），以及日期的格式。資料可以匯入到現有帳戶或新帳戶中，您可以在新帳戶中設定貨幣和帳戶類型。<br><br>按下動作列中的「解析」按鈕後，資料將以表格形式呈現給您。在透過動作列中的按鈕觸發匯入之前，您可以選擇要捨棄的列，並且必須將欄位對應到相應的資料欄位。<br><br>當您捨棄第一列時，系統會提示您是否要將其視為標題列。如果是，則 <i>My Expenses</i> 會嘗試根據標題儲存格的內容自動對應欄位。它還會記住您根據標題列所做的對應，並在下次匯入具有相同標題格式的檔案時還原該對應。]]></string>
+    <string name="help_ExportDialog_date_format"><![CDATA[可以使用單引號 (\') 引用文字，以避免解讀。\'\'（兩個單引號）代表一個單引號。有關更多詳細資訊，請參閱完整的 <a href="%s">規格</a>，或聯絡 support@myexpenses.mobi 尋求協助。]]></string>
     <string name="cab_close_reopen_help_text">透過關閉帳戶，您可以防止對其資料進行任何變更（新增、刪除、編輯），但仍允許將其納入所有統計計算中。</string>
     <string name="help_ManageSyncBackends_intro">My Expenses 允許為每個帳戶設定不同的同步後端。例如，您可以將一個帳戶與共用資料夾同步，同時將另一個帳戶與私人資料夾同步。在此畫面上，您可以新增或移除同步後端，開始或停止與遠端可用的帳戶同步。雖然同步會定期自動進行，但您也可以在這裡手動觸發與後端的同步。請注意，My Expenses 需要完全控制遠端資料夾。您不應該使用其他工具或介面來變更其內容，因為這很可能會導致同步失敗。</string>
     <string name="help_ManageSyncBackends_saf">此選項允許透過 Android 的檔案選擇器對話框選擇資料夾。如果您安裝了支援選擇資料夾來儲存內容的雲端儲存應用程式（例如 NextCloud），則此選項主要很有用。</string>
@@ -137,7 +137,7 @@
     <string name="form_DebtEdit_date_help_text">輸入債務產生的日期。</string>
     <string name="help_SetupSync_info">此畫面允許您選擇要在裝置和後端之間同步的資料。它會列出您裝置上所有尚未同步到其他後端的帳戶，以及儲存在後端的所有帳戶。點選 &lt;img src=ic_hchain_broken&gt; / &lt;img src=ic_hchain&gt; 將會選取或取消選取要同步的帳戶。如果您選取一個在本機和遠端都已存在的帳戶，您需要決定最初是要使用裝置上的資料覆寫後端上的現有資料，還是反過來。</string>
     <string name="cab_ManageCategories_select_help_text">將所選類別對應到交易，然後返回交易表單。</string>
-    <string name="help_WebUI_info_1">從您桌上型電腦上的網頁瀏覽器呼叫副標題中顯示的 URL。</string>
+    <string name="help_WebUI_info_1">從您桌上型電腦上的網頁瀏覽器開啟副標題中顯示的網址。</string>
     <string name="help_WebUI_info_3">您可以設定密碼來保護存取。在網頁瀏覽器顯示的對話方塊中，只會考量密碼，而忽略使用者名稱。</string>
     <string name="help_WebUI_info_4">顯示所選帳戶的交易時，網頁使用者介面將會使用您在 Android 裝置上的應用程式中設定的相同篩選器。</string>
     <string name="help_DebtOverview_info">點選項目即可展開／收合。</string>
@@ -154,7 +154,7 @@
     <string name="menu_forward_help_text">瀏覽至下一個群組。也可以透過從右向左滑動手勢來完成。</string>
     <string name="menu_ManageCategories_search_help_text">只會顯示符合您查詢的主類別和子類別。</string>
     <string name="menu_categories_setup_default_help_text">將會匯入一組預設類別。</string>
-    <string name="form_attach_image_help_text"><![CDATA[<img src=android:ic_menu_camera> 按鈕可讓您將影像（例如，從圖庫或相機）附加到物件。]]></string>
+    <string name="form_attach_image_help_text"><![CDATA[<img src="android:ic_menu_camera"> 按鈕可讓您將影像（例如，從圖庫或相機）附加到物件。]]></string>
     <string name="form_split_parts_heading_help_text_1">使用 + 圖示輸入所需數量的分割部分。</string>
     <string name="form_plan_help_text_mode">計畫可以設定為自動或手動。當自動計畫的實例發生時，系統會建立交易，您也會收到通知。當計畫為手動時，您也會收到通知，讓您可以選擇取消、修改或套用範本。</string>
     <string name="menu_save_help_text">儲存資料並關閉表單。</string>
@@ -162,7 +162,7 @@
     <string name="form_description_help_text">說明僅供參考。</string>
     <string name="form_AccountEdit_amount_switch_help_text">使用切換鈕以負數的期初餘額開始。</string>
     <string name="form_currency_help_text">從提供的目前貨幣列表中選擇一種貨幣。</string>
-    <string name="form_AccountEdit_type_help_text_reconciliation">除現金帳戶外，所有帳戶都提供核對功能：它允許在確認後將交易狀態設定為已清算，並透過「平衡帳戶」指令將整個帳戶與您的銀行對帳單核對。</string>
+    <string name="form_AccountEdit_type_help_text_reconciliation">除現金帳戶外，所有帳戶都提供核對功能：它允許在確認後將交易狀態設定為已清算，並透過「結平帳戶」指令將整個帳戶與您的銀行對帳單核對。</string>
     <string name="form_MethodEdit_type_help_text">透過方式的類型，您可以判斷它是否適用於支出（借方）、收入（貸方）或兩者皆可（中性）。</string>
     <string name="form_MethodEdit_numbered_help_text">當某種方式被編號時，對應到該方式的交易將會有一個額外的欄位，用於輸入參考編號。</string>
     <string name="form_MethodEdit_account_types_help_text">選擇此方式適用的帳戶類型。</string>
@@ -196,11 +196,51 @@
     <string name="help_ManageSyncBackends_webdav">如果您的雲端儲存空間供應商支援此協定，My Expenses 將能夠與其同步資料。只需提供資料夾的 URL 以及您的使用者名稱和密碼即可。如果您使用 https 且您的網路伺服器使用自簽憑證，您將能夠明確信任它。</string>
     <string name="help_ManageSyncBackends_drive">選擇您擁有或與您共用的任何資料夾。</string>
     <string name="cab_sync_now_help_text">觸發與所選後端的立即同步。</string>
-    <string name="cab_sync_unlink_help_text">所選帳戶將不再與後端同步</string>
+    <string name="cab_sync_unlink_help_text">所選帳戶將不再與後端同步。</string>
     <string name="form_BudgetEdit_type_help_text">預算定義為定期（每日、每月、每週、每年）或單次。對於單次預算，您可以指定其開始和結束日期。定期預算（未篩選）可以設定為預設值：這表示交易列表（如果設定為按日、週、月或年分組資料）將顯示每個期間此預算的進度。</string>
     <string name="help_ManageTags_select_filter_info">點選標籤即可選取或取消選取標籤以篩選交易列表。</string>
     <string name="menu_chart_help_text">切換圖表的可視性。</string>
     <string name="cab_debts_help_text">此子選單允許定義與所選交易對象關聯的新債務，以及管理現有債務：檢查交易記錄和剩餘餘額，以及編輯、結清或刪除它們。</string>
     <string name="menu_aggregate_neutral_categories_help_text">對應到收入類別的交易一律計為收入，對應到支出類別的交易一律計為支出。此選項允許您設定如何計算對應到中性類別的交易：根據預設，如果它們是正數，則代表收入；如果是負數，則代表支出。但是，如果啟用此選項，它們將一律包含在您的收入和支出總和中。</string>
     <string name="help_fab_confirm_selection">使用浮動動作按鈕確認選擇。</string>
+    <string name="help_MyExpensesV2_accounts_info"><![CDATA[管理您的帳戶並追蹤您的淨資產。使用工具列下拉式選單在帳戶清單和資產負債表之間切換。使用 <img src="tune"> <b>%1$s</b> 選單為帳戶分組和排序，使用 <img src="data"> <b>%2$s</b> 選單設定類型、標籤和貨幣。點選帳戶可檢視其摘要，或點選 <img src="ic_chevron_end"> 圖示檢視其交易記錄。<img src="more"> 圖示為每個帳戶提供其他操作。]]></string>
+    <string name="help_MyExpensesV2_transactions_info">檢視並管理所選帳戶的交易記錄。使用浮動動作按鈕新增交易。</string>
+    <string name="help_MyExpensesV2_portfolio_info">在此投資組合中追蹤您的投資。您可以匯入交易並檢視資產分佈。帳戶摘要連結至價格畫面，您可以在其中設定資產的目前價格。</string>
+    <string name="menu_import_trades_help_text">從 CSV 檔案將投資交易匯入至您的投資組合中。</string>
+    <string name="menu_sync_help_text">立即觸發與目前帳戶所設定雲端服務的同步。</string>
+    <string name="fab_create_portfolio_help_text">建立投資組合以追蹤投資、股票或其他非現金資產。免費版本僅限建立一個投資組合。</string>
+    <string name="fab_expense_help_text">建立一筆新的支出交易。</string>
+    <string name="fab_income_help_text">建立一筆新的收入交易。</string>
+    <string name="fab_transfer_help_text">在兩個帳戶之間建立一筆轉帳。</string>
+    <string name="fab_split_help_text">建立一筆分割交易，將單筆支出或收入的各個部分分別歸類。</string>
+    <string name="fab_scan_help_text">掃描收據以使用 OCR 自動擷取資料。</string>
+    <string name="fab_trade_buy_help_text">記錄您投資組合中的資產買入。</string>
+    <string name="fab_trade_sell_help_text">記錄您投資組合中的資產賣出。</string>
+    <string name="fab_trade_deposit_help_text">向您的投資組合餘額存入現金。</string>
+    <string name="fab_trade_withdraw_help_text">從您的投資組合餘額提取現金。</string>
+    <string name="fab_trade_transfer_help_text">在投資組合之間轉移資產。</string>
+    <string name="menu_ManageBudgets_grouping_help_text">預算列表可以按帳戶或按預算類型分組。</string>
+    <string name="help_PriceHistory_info">外幣帳戶可設定為使用動態匯率。您可以為每一天下載或輸入相對於本地貨幣的特定匯率。此畫面列出指定貨幣自最早交易日期以來每天儲存的匯率。匯率來源標示如下：</string>
+    <string name="cab_PriceHistory_download_help_text">從已設定的供應商下載指定日期的匯率。部分供應商不會為每一天（例如週末或國定假日）提供匯率，而是回傳較早日期的匯率。</string>
+    <string name="cab_PriceHistory_add_help_text">手動輸入指定日期的匯率。使用者提供的匯率優先於下載的匯率。</string>
+    <string name="dynamic_exchange_rate_help_text_1">如果外幣帳戶設定為使用動態匯率，您可以為每筆交易設定特定的等值金額。</string>
+    <string name="dynamic_exchange_rate_help_text_2">使用動態匯率的外幣帳戶，其目前價值會根據最新的匯率計算。</string>
+    <string name="dynamic_exchange_rate_help_text_3">「%s」選項可讓您追蹤所有帳戶的最新淨資產。</string>
+    <string name="help_user_exchange_rate">此匯率由使用者在編輯交易的等值金額時提供。</string>
+    <string name="help_calculated_exchange_rate">此匯率是在重新設定本地貨幣時根據現有匯率自動計算的。</string>
+    <string name="help_PrintLayoutConfiguration_info">拖曳欄位之間的黑色矩形即可調整欄寬。圖示 &lt;img src=add_column_start&gt; 和 &lt;img src=add_column_end&gt; 可新增欄位。您可以拖曳欄位並放置到新位置或回收區域。如果將一個欄位拖放到另一個欄位上，就會建立組合欄位，這兩個欄位將一起列印在同一行中。</string>
+    <string name="account_types_help_v2">帳戶類型將帳戶分類為：
+        \n\u2022 <b>資產</b>（您擁有的財產，例如現金、銀行帳戶或投資）或
+        \n\u2022 <b>負債</b>（您欠下的債務，例如信用卡或貸款）。
+        \n您可以新增自訂類型並設定其順序，這主要會影響它們在資產負債表上的顯示方式。</string>
+    <string name="account_flags_help_v2">標籤可讓您設定帳戶的可見性與優先順序：
+        \n\u2022 隱藏較少使用的帳戶，同時仍可選擇是否將隱藏帳戶包含在合算帳戶與資產負債表中。
+        \n\u2022 在交易表單的帳戶選擇中優先顯示最愛帳戶。
+        \n您也可以使用標籤來標示特定用途的帳戶（例如家庭帳戶與個人帳戶），然後依需求只顯示其中一類。</string>
+    <string name="menu_balance_sheet_help_text">資產負債表顯示所有帳戶的淨資產，即您的資產（您擁有的）與負債（您欠下的）之間的差額。它反映您在選定時間點（無論是過去、現在甚至未來）的財務狀況。資產負債表的呈現也會受到標籤影響（標籤可改變帳戶是否計入總計）。</string>
+    <string name="menu_balance_sheet_help_text_date">點選日期以選擇其他日期。</string>
+    <string name="cab_flag_help_text">為所選帳戶指派標籤，例如「最愛」或「未啟用」。</string>
+    <string name="form_payer_or_payee_help_text"><![CDATA[此欄位可讓您選取或建立付款人／收款人。開始輸入名稱後會顯示建議。如果未選取任何建議，系統會建立新的交易對象。如果選取了某項建議，它會以標籤條形式顯示。
+        <br><img src="ic_menu_edit"> 修改所選交易對象的詳細資訊。
+        <br><img src="ic_menu_close_clear_cancel"> 移除目前的選擇，文字輸入欄將會重新出現。]]></string>
 </resources>
