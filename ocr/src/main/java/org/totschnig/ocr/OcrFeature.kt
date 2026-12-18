@@ -1,6 +1,7 @@
 package org.totschnig.ocr
 
 import android.app.Activity
+import android.content.ContentResolver
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -30,6 +31,21 @@ import org.totschnig.myexpenses.util.io.FileCopyUtils
 const val FRAGMENT_TAG = "SCAN_PREVIEW"
 const val CROP_IMAGE_REQUEST_KEY = "CropImageRequest"
 const val PICK_IMAGE_REQUEST_KEY = "PickImageRequest"
+
+private const val JPEG_QUALITY = 95
+private const val ROTATE_90 = 90f
+private const val ROTATE_180 = 180f
+private const val ROTATE_270 = 270f
+
+private val EXIF_TRANSFORMS = mapOf(
+    ExifInterface.ORIENTATION_FLIP_HORIZONTAL to (0f to true),
+    ExifInterface.ORIENTATION_ROTATE_180 to (ROTATE_180 to false),
+    ExifInterface.ORIENTATION_FLIP_VERTICAL to (ROTATE_180 to true),
+    ExifInterface.ORIENTATION_TRANSPOSE to (ROTATE_90 to true),
+    ExifInterface.ORIENTATION_ROTATE_90 to (ROTATE_90 to false),
+    ExifInterface.ORIENTATION_TRANSVERSE to (ROTATE_270 to true),
+    ExifInterface.ORIENTATION_ROTATE_270 to (ROTATE_270 to false)
+)
 
 data class CropCaptureBinding(
     val cropLauncher: ActivityResultLauncher<Intent>,
@@ -98,7 +114,7 @@ abstract class OcrFeature : OcrFeature {
                             onResult(resultUri)
                         } catch (e: CancellationException) {
                             throw e
-                        } catch (e: Exception) {
+                        } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
                             onException(e)
                         }
                     }
@@ -177,7 +193,7 @@ abstract class OcrFeature : OcrFeature {
                 }
                 try {
                     binding.pickLauncher.launch(intent)
-                } catch (e: Exception) {
+                } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
                     activity.ocrViewModel.pendingCaptureUri = null
                     activity.baseViewModel.cleanupOrigFile(captureOutputUri)
                     binding.onException(e)
@@ -192,12 +208,33 @@ abstract class OcrFeature : OcrFeature {
         pendingCaptureUri: Uri?
     ): Uri {
         val contentResolver = activity.contentResolver
+        val targetUri = pendingCaptureUri ?: PictureDirHelper.getOutputMediaUri(
+            temp = true,
+            application = activity.requireApplication(),
+            fileName = "SCAN"
+        )
+        val matrix = exifOrientationMatrix(readExifOrientation(contentResolver, pickedUri))
+        if (isJpeg(contentResolver, pickedUri) && matrix == null) {
+            if (pickedUri != pendingCaptureUri) {
+                FileCopyUtils.copy(contentResolver, pickedUri, targetUri)
+            }
+            return targetUri
+        }
+        reencodeAsJpeg(contentResolver, pickedUri, targetUri, matrix)
+        return targetUri
+    }
+
+    private fun isJpeg(contentResolver: ContentResolver, uri: Uri): Boolean {
         val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-        contentResolver.openInputStream(pickedUri)?.use { input ->
+        contentResolver.openInputStream(uri)?.use { input ->
             BitmapFactory.decodeStream(input, null, options)
         }
-        val orientation = runCatching {
-            contentResolver.openInputStream(pickedUri)?.use { input ->
+        return options.outMimeType == "image/jpeg"
+    }
+
+    private fun readExifOrientation(contentResolver: ContentResolver, uri: Uri): Int =
+        runCatching {
+            contentResolver.openInputStream(uri)?.use { input ->
                 ExifInterface(input).getAttributeInt(
                     ExifInterface.TAG_ORIENTATION,
                     ExifInterface.ORIENTATION_NORMAL
@@ -205,25 +242,15 @@ abstract class OcrFeature : OcrFeature {
             }
         }.getOrNull() ?: ExifInterface.ORIENTATION_NORMAL
 
-        val matrix = exifOrientationMatrix(orientation)
-        val isJpeg = options.outMimeType == "image/jpeg"
-
-        if (isJpeg && matrix == null) {
-            if (pickedUri == pendingCaptureUri) {
-                return pickedUri
-            }
-            val targetUri = pendingCaptureUri ?: PictureDirHelper.getOutputMediaUri(
-                temp = true,
-                application = activity.requireApplication(),
-                fileName = "SCAN"
-            )
-            FileCopyUtils.copy(contentResolver, pickedUri, targetUri)
-            return targetUri
-        }
-
-        val decoded = contentResolver.openInputStream(pickedUri)?.use { input ->
+    private fun reencodeAsJpeg(
+        contentResolver: ContentResolver,
+        sourceUri: Uri,
+        targetUri: Uri,
+        matrix: Matrix?
+    ) {
+        val decoded = contentResolver.openInputStream(sourceUri)?.use { input ->
             BitmapFactory.decodeStream(input)
-        } ?: throw IOException("Could not decode image $pickedUri")
+        } ?: throw IOException("Could not decode image $sourceUri")
 
         val transformed = if (matrix != null) {
             Bitmap.createBitmap(decoded, 0, 0, decoded.width, decoded.height, matrix, true).also {
@@ -233,47 +260,23 @@ abstract class OcrFeature : OcrFeature {
             decoded
         }
 
-        val targetUri = pendingCaptureUri ?: PictureDirHelper.getOutputMediaUri(
-            temp = true,
-            application = activity.requireApplication(),
-            fileName = "SCAN"
-        )
         try {
-            contentResolver.openOutputStream(targetUri)?.use { output ->
-                if (!transformed.compress(Bitmap.CompressFormat.JPEG, 95, output)) {
-                    throw IOException("Failed to compress image to $targetUri")
-                }
-            } ?: throw IOException("Could not open OutputStream $targetUri")
+            val saved = contentResolver.openOutputStream(targetUri)?.use { output ->
+                transformed.compress(Bitmap.CompressFormat.JPEG, JPEG_QUALITY, output)
+            } == true
+            if (!saved) {
+                throw IOException("Failed to save image to $targetUri")
+            }
         } finally {
             transformed.recycle()
         }
-        return targetUri
     }
 
-    private fun exifOrientationMatrix(orientation: Int): Matrix? = when (orientation) {
-        ExifInterface.ORIENTATION_FLIP_HORIZONTAL -> Matrix().apply { setScale(-1f, 1f) }
-
-        ExifInterface.ORIENTATION_ROTATE_180 -> Matrix().apply { setRotate(180f) }
-
-        ExifInterface.ORIENTATION_FLIP_VERTICAL -> Matrix().apply {
-            setRotate(180f)
-            postScale(-1f, 1f)
+    private fun exifOrientationMatrix(orientation: Int): Matrix? =
+        EXIF_TRANSFORMS[orientation]?.let { (rotation, flipHorizontal) ->
+            Matrix().apply {
+                if (rotation != 0f) setRotate(rotation)
+                if (flipHorizontal) postScale(-1f, 1f)
+            }
         }
-
-        ExifInterface.ORIENTATION_TRANSPOSE -> Matrix().apply {
-            setRotate(90f)
-            postScale(-1f, 1f)
-        }
-
-        ExifInterface.ORIENTATION_ROTATE_90 -> Matrix().apply { setRotate(90f) }
-
-        ExifInterface.ORIENTATION_TRANSVERSE -> Matrix().apply {
-            setRotate(-90f)
-            postScale(-1f, 1f)
-        }
-
-        ExifInterface.ORIENTATION_ROTATE_270 -> Matrix().apply { setRotate(-90f) }
-
-        else -> null
-    }
 }
