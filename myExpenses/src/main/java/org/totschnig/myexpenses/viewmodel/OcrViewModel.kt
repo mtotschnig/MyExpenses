@@ -5,6 +5,7 @@ import android.content.Intent
 import android.net.Uri
 import androidx.fragment.app.FragmentManager
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.liveData
 import androidx.lifecycle.viewModelScope
 import androidx.preference.ListPreference
@@ -14,8 +15,18 @@ import kotlinx.coroutines.Dispatchers
 import org.totschnig.myexpenses.MyApplication
 import org.totschnig.myexpenses.activity.BaseActivity
 import org.totschnig.myexpenses.feature.OcrFeature
+import org.totschnig.myexpenses.preference.PrefKey
 
-class OcrViewModel(application: Application) : AndroidViewModel(application) {
+class OcrViewModel(
+    application: Application,
+    private val savedStateHandle: SavedStateHandle
+) : AndroidViewModel(application) {
+
+    var pendingCaptureUri: Uri?
+        get() = savedStateHandle[KEY_PENDING_CAPTURE_URI]
+        set(value) {
+            savedStateHandle[KEY_PENDING_CAPTURE_URI] = value
+        }
 
     private val ocrFeature: OcrFeature
         get() = getApplication<MyApplication>().appComponent.ocrFeature() ?: object : OcrFeature {}
@@ -48,7 +59,8 @@ class OcrViewModel(application: Application) : AndroidViewModel(application) {
 
     fun startCapture(
         baseActivity: BaseActivity,
-        fileName: String = "SCAN"
+        fileName: String = "SCAN",
+        withCrop: Boolean = baseActivity.prefHandler.getBoolean(PrefKey.OCR_CROP, true)
     ) {
         val onResult = savedOnResult ?: {
             ocrFeature.showPreview(it, baseActivity.supportFragmentManager)
@@ -56,7 +68,7 @@ class OcrViewModel(application: Application) : AndroidViewModel(application) {
         val onException = savedOnException ?: { baseActivity.processImageCaptureError(it) }
         val onCancel = savedOnCancel
         ocrFeature.registerCaptureLaunchers(baseActivity, onResult, onException, onCancel)
-        ocrFeature.startCapture(baseActivity, fileName)
+        ocrFeature.startCapture(baseActivity, fileName, withCrop)
     }
 
     fun handleOcrData(intent: Intent?, fragmentManager: FragmentManager) {
@@ -70,9 +82,9 @@ class OcrViewModel(application: Application) : AndroidViewModel(application) {
     fun configureOcrEnginePrefs(
         tesseract: ListPreference,
         mlkit: ListPreference,
-        gmsDocumentScanner: Preference?
+        ocrCrop: Preference?
     ) {
-        ocrFeature.configureOcrEnginePrefs(tesseract, mlkit, gmsDocumentScanner)
+        ocrFeature.configureOcrEnginePrefs(tesseract, mlkit, ocrCrop)
     }
 
     fun configureAttachPicturePrefs(
@@ -83,4 +95,8 @@ class OcrViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun shouldShowEngineSelection() = ocrFeature.shouldShowEngineSelection()
+
+    companion object {
+        private const val KEY_PENDING_CAPTURE_URI = "pendingCaptureUri"
+    }
 }

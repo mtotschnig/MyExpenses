@@ -33,4 +33,9 @@
         android:title="@string/pref_mlkit_script_title"
         my:isPreferenceVisible="false"
         my:useSimpleSummaryProvider="true" />
+    <SwitchPreferenceCompat
+        android:defaultValue="true"
+        android:key="@string/pref_ocr_crop_key"
+        android:summary="@string/pref_ocr_crop_summary"
+        android:title="@string/pref_ocr_crop_title" />
 </PreferenceScreen>

@@ -662,7 +662,8 @@ open class ExpenseEdit :
     private fun startCapture() {
         ocrViewModel.startCapture(
             this,
-            PictureDirHelper.defaultFileName
+            PictureDirHelper.defaultFileName,
+            withCrop = true
         )
     }
 

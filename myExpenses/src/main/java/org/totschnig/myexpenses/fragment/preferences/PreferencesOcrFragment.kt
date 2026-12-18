@@ -101,9 +101,9 @@ class PreferencesOcrFragment : BasePreferenceFragment() {
     fun configureOcrEnginePrefs() {
         val tesseract = findPreference<ListPreference>(PrefKey.TESSERACT_LANGUAGE)
         val mlkit = findPreference<ListPreference>(PrefKey.MLKIT_SCRIPT)
-        val gmsScanner = findPreference<Preference>(PrefKey.GMS_DOCUMENT_SCANNER)
+        val ocrCrop = findPreference<Preference>(PrefKey.OCR_CROP)
         if (tesseract != null && mlkit != null) {
-            preferenceActivity.ocrViewModel.configureOcrEnginePrefs(tesseract, mlkit, gmsScanner)
+            preferenceActivity.ocrViewModel.configureOcrEnginePrefs(tesseract, mlkit, ocrCrop)
         }
     }
 

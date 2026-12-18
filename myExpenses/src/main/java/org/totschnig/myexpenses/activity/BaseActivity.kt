@@ -452,7 +452,6 @@ abstract class BaseActivity :
             enableEdgeToEdge()
         }
         with(injector) {
-            inject(ocrViewModel)
             inject(featureViewModel)
             inject(baseViewModel)
         }
@@ -520,6 +519,7 @@ abstract class BaseActivity :
             }
         )
         super.onCreate(savedInstanceState)
+        injector.inject(ocrViewModel)
         tracker.init(this, licenceHandler.licenceStatus)
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
