@@ -538,10 +538,12 @@ class MyExpensesViewModelTest : BaseViewModelTest() {
         val grandTotalPage = viewModel.buildTransactionPagingSource(grandTotal).load(
             PagingSource.LoadParams.Refresh(key = null, loadSize = 50, placeholdersEnabled = false)
         ) as PagingSource.LoadResult.Page
-        // 5 items: 1 expense + 2 merged same-currency transfers + 1 transfer to excluded + 1 merged cross-currency transfer
+        // 5 items: 1 expense + 2 merged same-currency transfers + 1 transfer to excluded
+        // + 1 merged cross-currency transfer
         assertThat(grandTotalPage.data).hasSize(5)
         grandTotalPage.data.forEach { viewModel.selectionHandler.select(it) }
-        // -1200 (expense) + 0 + 0 (same-currency internal) - 2000 (to excluded) + 0 (foreign internal, rate=1) = -3200
+        // -1200 (expense) + 0 + 0 (same-currency internal) - 2000 (to excluded)
+        // + 0 (foreign internal, rate=1) = -3200
         assertThat(viewModel.selectedTransactionSum).isEqualTo(-3200L)
     }
 
