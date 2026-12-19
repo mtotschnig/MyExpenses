@@ -14,7 +14,7 @@ references:
   target: myExpenses/src/main/java/org/totschnig/myexpenses/viewmodel/AccountEditViewModel.kt#save
 - kind: code
   role: implementation
-  target: myExpenses/src/main/java/org/totschnig/myexpenses/viewmodel/OnBoardingDataViewModel.kt#saveAccount
+  target: myExpenses/src/main/java/org/totschnig/myexpenses/viewmodel/OnboardingViewModel.kt#saveAccountAndComplete
 ---
 
 # Create account

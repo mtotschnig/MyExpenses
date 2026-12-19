@@ -14,6 +14,9 @@ references:
   target: myExpenses/src/main/java/org/totschnig/myexpenses/compose/transactions/TransactionRenderer.kt
 - kind: code
   role: implementation
+  target: myExpenses/src/main/java/org/totschnig/myexpenses/compose/transactions/TransactionList.kt#TransactionList
+- kind: code
+  role: implementation
   target: myExpenses/src/main/java/org/totschnig/myexpenses/compose/filter/FilterDialog.kt#FilterDialog
 - kind: code
   role: implementation
