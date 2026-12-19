@@ -49,7 +49,7 @@
     <ID>CyclomaticComplexMethod:CategoryDelegate.kt:CategoryDelegate$fun autoFill</ID>
     <ID>CyclomaticComplexMethod:CategoryDialogs.kt:@Composable fun CategoryEdit</ID>
     <ID>CyclomaticComplexMethod:CategoryTree.kt:@Composable fun Category</ID>
-    <ID>CyclomaticComplexMethod:CategoryTree.kt:@OptIn(ExperimentalFoundationApi::class) @Composable fun CategoryRenderer</ID>
+    <ID>CyclomaticComplexMethod:CategoryTree.kt:@Composable fun CategoryRenderer</ID>
     <ID>CyclomaticComplexMethod:ConfirmationDialogFragment.kt:ConfirmationDialogFragment$override fun onCreateDialog: Dialog</ID>
     <ID>CyclomaticComplexMethod:ContribDialogFragment.kt:ContribDialogFragment$override fun onCreateDialog: Dialog</ID>
     <ID>CyclomaticComplexMethod:CsvExporter.kt:CsvExporter$override fun TransactionDTO.marshall</ID>
@@ -225,6 +225,7 @@
     <ID>LongMethod:BaseTransactionProvider.kt:BaseTransactionProvider$private fun ensureCategoryInternal: Pair&lt;Long, Boolean&gt;</ID>
     <ID>LongMethod:BudgetActivity.kt:BudgetActivity$override fun dispatchCommand</ID>
     <ID>LongMethod:BudgetActivity.kt:BudgetActivity$override fun onCreate</ID>
+    <ID>LongMethod:BudgetActivity.kt:BudgetActivity$private fun showEditBudgetDialog</ID>
     <ID>LongMethod:BudgetEdit.kt:BudgetEdit$override fun onCreate</ID>
     <ID>LongMethod:BudgetViewModel2.kt:BudgetViewModel2$fun exportBudget</ID>
     <ID>LongMethod:BudgetWidget.kt:BudgetWidget$override suspend fun updateWidgetDo</ID>
@@ -669,9 +670,6 @@
     <ID>MaxLineLength:BaseViewModel.kt:BaseViewModel$val SharingStarted.Companion.WhileSubscribedWithTimeout: SharingStarted get() = WhileSubscribed(stopTimeoutMillis = 5000)</ID>
     <ID>MaxLineLength:Budget.kt:Budget$Grouping.NONE -&gt; if (start == null || end == null) throw IllegalArgumentException("start and date are required with Grouping.NONE")</ID>
     <ID>MaxLineLength:Budget.kt:Budget$else -&gt; if (start != null || end != null) throw IllegalArgumentException("start and date are only allowed with Grouping.NONE")</ID>
-    <ID>MaxLineLength:Budget.kt:breakPoint * (labelFraction + numberOfColumns * numberFraction) + DividerDefaults.Thickness * numberOfColumns</ID>
-    <ID>MaxLineLength:BudgetActivity.kt:BudgetActivity$if (category.level == 1) R.string.budget_exceeded_error_1_2 else R.string.sub_budget_exceeded_error_1_2</ID>
-    <ID>MaxLineLength:BudgetActivity.kt:BudgetActivity$if (category.level == 1) R.string.budget_exceeded_error_2 else R.string.sub_budget_exceeded_error_2</ID>
     <ID>MaxLineLength:BudgetLegacy.kt:context.getString(if (level &gt; 1) R.string.sub_budget_exceeded_error_2 else R.string.budget_exceeded_error_2)</ID>
     <ID>MaxLineLength:BudgetViewModel2.kt:BudgetViewModel2$keepCriterion = if (allocatedOnly) { { !(it.budget == BudgetAllocation.EMPTY &amp;&amp; it.sum == 0L) } } else null</ID>
     <ID>MaxLineLength:ButtonWithDialog.kt:ButtonWithDialog$context: Context</ID>
@@ -682,7 +680,6 @@
     <ID>MaxLineLength:CalendarListPreferenceDialogFragmentCompat.kt:CalendarListPreferenceDialogFragmentCompat$CalendarContract.Calendars.CALENDAR_ACCESS_LEVEL + " &gt;= " + CalendarContract.Calendars.CAL_ACCESS_CONTRIBUTOR</ID>
     <ID>MaxLineLength:CalendarListPreferenceDialogFragmentCompat.kt:CalendarListPreferenceDialogFragmentCompat$if (success) R.string.planner_create_calendar_success else R.string.planner_create_calendar_failure</ID>
     <ID>MaxLineLength:CategoryDelegate.kt:CategoryDelegate$if</ID>
-    <ID>MaxLineLength:CategoryTree.kt:HorizontalDivider(thickness = if (index2 == category1.children.lastIndex &amp;&amp; index1 != filteredChildren.lastIndex) 2.dp else 1.dp)</ID>
     <ID>MaxLineLength:ChangeLogTriggers.kt:*</ID>
     <ID>MaxLineLength:ClearingLastPagingSourceFactory.kt:ClearingPagingSource$abstract</ID>
     <ID>MaxLineLength:ContextualActionBarFragment.kt:ContextualActionBarFragment.&lt;no name provided&gt;$expandableListSelectionType = if (lv is ExpandableListView) PACKED_POSITION_TYPE_GROUP else PACKED_POSITION_TYPE_NULL</ID>
@@ -872,7 +869,6 @@
     <ID>MaxLineLength:TransactionDelegate.kt:TransactionDelegate$planEditData</ID>
     <ID>MaxLineLength:TransactionDelegate.kt:TransactionDelegate$valueDate = if (dateEditBinding.Date2Button.isVisible) dateEditBinding.Date2Button.date else date.toLocalDate()</ID>
     <ID>MaxLineLength:TransactionDelegate.kt:TransactionDelegate$}</ID>
-    <ID>MaxLineLength:TransactionDetailFragment.kt:TransactionDetailFragment$(requireActivity() as? MyExpensesV2)?.editTrade(transaction.transferPeerParent ?: transaction.id)</ID>
     <ID>MaxLineLength:TransactionList.kt:// paging library requires a stable number of items in order to keep up with refreshes in the middle of the list</ID>
     <ID>MaxLineLength:TransactionListViewModel.kt:TransactionListViewModel$withTransfers -&gt; effectiveTypeExpressionIncludeTransfers(typeWithFallback) + " = " + type.asCategoryType</ID>
     <ID>MaxLineLength:TransactionPagingSource.kt:TransactionPagingSource$if</ID>
@@ -944,7 +940,6 @@
     <ID>NewLineAtEndOfFile:AndCriterion.kt:org.totschnig.myexpenses.provider.filter.AndCriterion.kt</ID>
     <ID>NewLineAtEndOfFile:AppDirHelper.kt:org.totschnig.myexpenses.util.AppDirHelper.kt</ID>
     <ID>NewLineAtEndOfFile:AppModule.kt:org.totschnig.myexpenses.di.AppModule.kt</ID>
-    <ID>NewLineAtEndOfFile:AppScrollbars.kt:org.totschnig.myexpenses.compose.scrollbar.AppScrollbars.kt</ID>
     <ID>NewLineAtEndOfFile:Archive.kt:org.totschnig.myexpenses.provider.Archive.kt</ID>
     <ID>NewLineAtEndOfFile:ArchiveTest.kt:org.totschnig.myexpenses.provider.ArchiveTest.kt</ID>
     <ID>NewLineAtEndOfFile:ArrayUtils.kt:org.totschnig.myexpenses.util.ArrayUtils.kt</ID>
@@ -964,7 +959,6 @@
     <ID>NewLineAtEndOfFile:BatchPriceDownloadDialogFragment.kt:org.totschnig.myexpenses.dialog.BatchPriceDownloadDialogFragment.kt</ID>
     <ID>NewLineAtEndOfFile:BillingManager.kt:org.totschnig.myexpenses.util.licence.BillingManager.kt</ID>
     <ID>NewLineAtEndOfFile:BroadCastReceiverExt.kt:org.totschnig.myexpenses.util.BroadCastReceiverExt.kt</ID>
-    <ID>NewLineAtEndOfFile:Budget.kt:org.totschnig.myexpenses.compose.Budget.kt</ID>
     <ID>NewLineAtEndOfFile:Budget.kt:org.totschnig.myexpenses.viewmodel.data.Budget.kt</ID>
     <ID>NewLineAtEndOfFile:BudgetAllocation.kt:org.totschnig.myexpenses.viewmodel.data.BudgetAllocation.kt</ID>
     <ID>NewLineAtEndOfFile:BudgetEdit.kt:org.totschnig.myexpenses.activity.BudgetEdit.kt</ID>
@@ -1002,10 +996,8 @@
     <ID>NewLineAtEndOfFile:ColorUtils.kt:org.totschnig.myexpenses.util.ColorUtils.kt</ID>
     <ID>NewLineAtEndOfFile:CommentCriterion.kt:org.totschnig.myexpenses.provider.filter.CommentCriterion.kt</ID>
     <ID>NewLineAtEndOfFile:ComplexCriterion.kt:org.totschnig.myexpenses.provider.filter.ComplexCriterion.kt</ID>
-    <ID>NewLineAtEndOfFile:Components.kt:org.totschnig.myexpenses.compose.Components.kt</ID>
     <ID>NewLineAtEndOfFile:ComposeBaseDialogFragment.kt:org.totschnig.myexpenses.dialog.ComposeBaseDialogFragment.kt</ID>
     <ID>NewLineAtEndOfFile:ComposeBaseDialogFragment2.kt:org.totschnig.myexpenses.dialog.ComposeBaseDialogFragment2.kt</ID>
-    <ID>NewLineAtEndOfFile:ComposeBaseDialogFragment3.kt:org.totschnig.myexpenses.dialog.ComposeBaseDialogFragment3.kt</ID>
     <ID>NewLineAtEndOfFile:CompositionLocal.kt:org.totschnig.myexpenses.compose.CompositionLocal.kt</ID>
     <ID>NewLineAtEndOfFile:ConfigurationModule.kt:org.totschnig.myexpenses.di.ConfigurationModule.kt</ID>
     <ID>NewLineAtEndOfFile:Configurator.kt:org.totschnig.myexpenses.util.config.Configurator.kt</ID>
@@ -1118,7 +1110,6 @@
     <ID>NewLineAtEndOfFile:ManageAccountTypes.kt:org.totschnig.myexpenses.activity.ManageAccountTypes.kt</ID>
     <ID>NewLineAtEndOfFile:ManageCategories.kt:org.totschnig.myexpenses.activity.ManageCategories.kt</ID>
     <ID>NewLineAtEndOfFile:ManageCategoriesViewModel.kt:org.totschnig.myexpenses.viewmodel.ManageCategoriesViewModel.kt</ID>
-    <ID>NewLineAtEndOfFile:ManageCurrencies.kt:org.totschnig.myexpenses.activity.ManageCurrencies.kt</ID>
     <ID>NewLineAtEndOfFile:ManageMethods.kt:org.totschnig.myexpenses.activity.ManageMethods.kt</ID>
     <ID>NewLineAtEndOfFile:ManageParties.kt:org.totschnig.myexpenses.activity.ManageParties.kt</ID>
     <ID>NewLineAtEndOfFile:ManageTags.kt:org.totschnig.myexpenses.activity.ManageTags.kt</ID>
@@ -1231,7 +1222,6 @@
     <ID>NewLineAtEndOfFile:SelectDefaultTransferCategoryDialogFragment.kt:org.totschnig.myexpenses.dialog.SelectDefaultTransferCategoryDialogFragment.kt</ID>
     <ID>NewLineAtEndOfFile:SelectFilterDialog.kt:org.totschnig.myexpenses.dialog.select.SelectFilterDialog.kt</ID>
     <ID>NewLineAtEndOfFile:SelectFromMappedTableDialogFragment.kt:org.totschnig.myexpenses.dialog.select.SelectFromMappedTableDialogFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:SelectFromTableDialogFragment.kt:org.totschnig.myexpenses.dialog.select.SelectFromTableDialogFragment.kt</ID>
     <ID>NewLineAtEndOfFile:SelectFromTableViewModel.kt:org.totschnig.myexpenses.viewmodel.SelectFromTableViewModel.kt</ID>
     <ID>NewLineAtEndOfFile:SelectMethodDialogFragment.kt:org.totschnig.myexpenses.dialog.select.SelectMethodDialogFragment.kt</ID>
     <ID>NewLineAtEndOfFile:SelectMethodsAllDialogFragment.kt:org.totschnig.myexpenses.dialog.select.SelectMethodsAllDialogFragment.kt</ID>
@@ -1298,7 +1288,6 @@
     <ID>NewLineAtEndOfFile:Tracker.kt:org.totschnig.myexpenses.util.tracking.Tracker.kt</ID>
     <ID>NewLineAtEndOfFile:TransactionDTO.kt:org.totschnig.myexpenses.model.TransactionDTO.kt</ID>
     <ID>NewLineAtEndOfFile:TransactionDelegate.kt:org.totschnig.myexpenses.delegate.TransactionDelegate.kt</ID>
-    <ID>NewLineAtEndOfFile:TransactionDetailFragment.kt:org.totschnig.myexpenses.dialog.TransactionDetailFragment.kt</ID>
     <ID>NewLineAtEndOfFile:TransactionDetailViewModel.kt:org.totschnig.myexpenses.viewmodel.TransactionDetailViewModel.kt</ID>
     <ID>NewLineAtEndOfFile:TransactionEditData.kt:org.totschnig.myexpenses.viewmodel.data.TransactionEditData.kt</ID>
     <ID>NewLineAtEndOfFile:TransactionMapper.kt:org.totschnig.myexpenses.viewmodel.data.mapper.TransactionMapper.kt</ID>
@@ -1328,7 +1317,6 @@
     <ID>NewLineAtEndOfFile:menus.kt:org.totschnig.myexpenses.compose.transactions.menus.kt</ID>
     <ID>NewLineAtEndOfFile:modifiers.kt:org.totschnig.myexpenses.compose.modifiers.kt</ID>
     <ID>NewLineAtEndOfFile:naturalSort.kt:org.totschnig.myexpenses.viewmodel.naturalSort.kt</ID>
-    <ID>NewLineAtEndOfFile:tidBits.kt:org.totschnig.myexpenses.compose.tidBits.kt</ID>
     <ID>NewLineAtEndOfFile:uuid.kt:org.totschnig.myexpenses.model.uuid.kt</ID>
     <ID>ReturnCount:AbstractSyncSetup.kt:AbstractSyncSetup$override fun onResult: Boolean</ID>
     <ID>ReturnCount:AccountEdit.kt:AccountEdit$override fun saveState</ID>
@@ -1552,8 +1540,6 @@
     <ID>TooManyFunctions:TemplatesList.kt:TemplatesList : SortableListFragmentLoaderCallbacksOnDialogResultListener</ID>
     <ID>TooManyFunctions:TransactionDelegate.kt:TransactionDelegate : OnItemSelectedListener</ID>
     <ID>TooManyFunctions:TransactionEditViewModel.kt:TransactionEditViewModel : TagHandlingViewModel</ID>
-    <ID>TopLevelPropertyNaming:Budget.kt:const val labelFraction = 0.35f</ID>
-    <ID>TopLevelPropertyNaming:Budget.kt:const val numberFraction = 0.2f</ID>
     <ID>TopLevelPropertyNaming:QifReduceTransfersTest.kt:const val account1 = "Konto 1"</ID>
     <ID>TopLevelPropertyNaming:QifReduceTransfersTest.kt:const val account2 = "Konto 2"</ID>
     <ID>VariableNaming:BaseViewModel.kt:BaseViewModel$val SharingStarted.Companion.WhileSubscribedWithTimeout: SharingStarted get() = WhileSubscribed(stopTimeoutMillis = 5000)</ID>
