@@ -12,7 +12,7 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import org.totschnig.myexpenses.compose.AppTheme
-import org.totschnig.myexpenses.compose.TEST_TAG_DIALOG_ROOT
+import org.totschnig.myexpenses.compose.TestTags
 
 /**
  * variant of [ComposeBaseDialogFragment] which guarantees
@@ -32,26 +32,28 @@ abstract class ComposeBaseDialogFragment3 : BaseDialogFragment() {
     override fun initBuilder(): AlertDialog.Builder =
         super.initBuilder().apply {
             setTitle(title)
-            setView(ComposeView(context).apply {
-                setContent {
-                    AppTheme {
-                        Column(
-                            modifier = Modifier
-                                .testTag(TEST_TAG_DIALOG_ROOT)
-                                .fillMaxWidth()
-                                .padding(
-                                    start = horizontalPadding,
-                                    end = horizontalPadding,
-                                    //on fullScreen 24.dp seems too much, due to System UI
-                                    bottom = if (fullScreen) 0.dp else bottomPadding,
-                                    top = titlePadding
-                                )
-                        ) {
-                            MainContent()
+            setView(
+                ComposeView(context).apply {
+                    setContent {
+                        AppTheme {
+                            Column(
+                                modifier = Modifier
+                                    .testTag(TestTags.Dialog.ROOT)
+                                    .fillMaxWidth()
+                                    .padding(
+                                        start = horizontalPadding,
+                                        end = horizontalPadding,
+                                        // on fullScreen 24.dp seems too much, due to System UI
+                                        bottom = if (fullScreen) 0.dp else bottomPadding,
+                                        top = titlePadding
+                                    )
+                            ) {
+                                MainContent()
+                            }
                         }
                     }
                 }
-            })
+            )
         }
 
     override fun onCreateDialog(savedInstanceState: Bundle?) = initBuilder().create()

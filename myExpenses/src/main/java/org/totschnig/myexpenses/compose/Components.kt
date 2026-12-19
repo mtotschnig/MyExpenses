@@ -4,7 +4,6 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -28,7 +27,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ButtonRow(modifier: Modifier = Modifier, content: @Composable RowScope.() -> Unit) {
     FlowRow(
@@ -69,7 +67,7 @@ fun ButtonRow2(
         if (positiveButton != null) {
             TextButton(
                 modifier = Modifier
-                    .testTag(TEST_TAG_POSITIVE_BUTTON)
+                    .testTag(TestTags.POSITIVE_BUTTON)
                     .weight(1f),
                 enabled = positiveButton.enabled,
                 onClick = positiveButton.onClick
@@ -95,7 +93,7 @@ fun DialogFrame(
     ) {
         Surface(
             shape = MaterialTheme.shapes.medium,
-            color = MaterialTheme.colorScheme.background,
+            color = MaterialTheme.colorScheme.background
         ) {
             Column(
                 modifier = Modifier
@@ -127,7 +125,7 @@ fun DialogFrame2(
     onDismissRequest: () -> Unit = {},
     positiveButton: ButtonDefinition?,
     negativeButtonLabel: Int = android.R.string.cancel,
-    content:  LazyListScope.() -> Unit
+    content: LazyListScope.() -> Unit
 ) {
     val titleBottomPadding = 12.dp
     Dialog(
@@ -135,7 +133,7 @@ fun DialogFrame2(
     ) {
         Surface(
             shape = MaterialTheme.shapes.medium,
-            color = MaterialTheme.colorScheme.background,
+            color = MaterialTheme.colorScheme.background
         ) {
             LazyColumn(
                 modifier = Modifier

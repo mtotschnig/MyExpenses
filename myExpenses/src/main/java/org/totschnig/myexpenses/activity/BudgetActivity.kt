@@ -54,6 +54,8 @@ import eltos.simpledialogfragment.SimpleDialog
 import eltos.simpledialogfragment.SimpleDialog.OnDialogResultListener
 import eltos.simpledialogfragment.form.AmountInputHostDialog
 import eltos.simpledialogfragment.form.Check
+import java.math.BigDecimal
+import kotlin.math.pow
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -62,7 +64,7 @@ import org.totschnig.myexpenses.compose.AppTheme
 import org.totschnig.myexpenses.compose.Budget
 import org.totschnig.myexpenses.compose.ChipGroup
 import org.totschnig.myexpenses.compose.ExpansionMode
-import org.totschnig.myexpenses.compose.TEST_TAG_BUDGET_ROOT
+import org.totschnig.myexpenses.compose.TestTags
 import org.totschnig.myexpenses.compose.breakPoint
 import org.totschnig.myexpenses.compose.rememberMutableStateListOf
 import org.totschnig.myexpenses.injector
@@ -88,9 +90,6 @@ import org.totschnig.myexpenses.viewmodel.BudgetViewModel2
 import org.totschnig.myexpenses.viewmodel.data.Budget
 import org.totschnig.myexpenses.viewmodel.data.Category
 import timber.log.Timber
-import java.math.BigDecimal
-import kotlin.math.pow
-
 
 class BudgetActivity : DistributionBaseActivity<BudgetViewModel2>(), OnDialogResultListener {
     companion object {
@@ -167,9 +166,10 @@ class BudgetActivity : DistributionBaseActivity<BudgetViewModel2>(), OnDialogRes
                         },
                         text = {
                             Text(
-                                stringResource(R.string.warning_budget_sync_import) + " " + stringResource(
-                                    R.string.continue_confirmation
-                                )
+                                stringResource(R.string.warning_budget_sync_import) + " " +
+                                    stringResource(
+                                        R.string.continue_confirmation
+                                    )
                             )
                         }
                     )
@@ -191,8 +191,12 @@ class BudgetActivity : DistributionBaseActivity<BudgetViewModel2>(), OnDialogRes
                             derivedStateOf {
                                 when (sort.value) {
                                     Sort.SPENT -> category.value.sortChildrenBySumRecursive()
+
                                     Sort.ALLOCATED -> category.value.sortChildrenByBudgetRecursive()
-                                    Sort.AVAILABLE -> category.value.sortChildrenByAvailableRecursive()
+
+                                    Sort.AVAILABLE ->
+                                        category.value.sortChildrenByAvailableRecursive()
+
                                     else -> category.value
                                 }
                             }
@@ -203,22 +207,21 @@ class BudgetActivity : DistributionBaseActivity<BudgetViewModel2>(), OnDialogRes
                         hasRollovers = category.value.hasRolloverNext
                         Column(verticalArrangement = Arrangement.Center) {
                             RenderFilters(budget)
-                            LayoutHelper(
-                                data = { modifier, withContentPadding ->
-                                    RenderBudget(
-                                        modifier = modifier,
-                                        category = sortedData.value,
-                                        budget = budget,
-                                        currencyUnit = currencyUnit,
-                                        sort = sort.value,
-                                        withContentPadding = withContentPadding
-                                    )
-                                }, chart = {
-                                    RenderChart(
-                                        it,
-                                        sortedData.value
-                                    )
-                                })
+                            LayoutHelper(data = { modifier, withContentPadding ->
+                                RenderBudget(
+                                    modifier = modifier,
+                                    category = sortedData.value,
+                                    budget = budget,
+                                    currencyUnit = currencyUnit,
+                                    sort = sort.value,
+                                    withContentPadding = withContentPadding
+                                )
+                            }, chart = {
+                                RenderChart(
+                                    it,
+                                    sortedData.value
+                                )
+                            })
                         }
                     }
                 }
@@ -244,7 +247,9 @@ class BudgetActivity : DistributionBaseActivity<BudgetViewModel2>(), OnDialogRes
         if (showFilter.value) {
             val whereFilter = viewModel.whereFilter.collectAsState().value
             ChipGroup(
-                modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.padding_main_screen)),
+                modifier = Modifier.padding(
+                    horizontal = dimensionResource(R.dimen.padding_main_screen)
+                ),
                 budget = budget,
                 criteria = whereFilter.asSimpleList
             )
@@ -258,15 +263,15 @@ class BudgetActivity : DistributionBaseActivity<BudgetViewModel2>(), OnDialogRes
         budget: Budget,
         currencyUnit: CurrencyUnit,
         sort: Sort,
-        withContentPadding: Boolean,
+        withContentPadding: Boolean
     ) {
-        BoxWithConstraints(modifier = modifier.testTag(TEST_TAG_BUDGET_ROOT)) {
+        BoxWithConstraints(modifier = modifier.testTag(TestTags.Budget.ROOT)) {
             val narrowScreen = this.maxWidth.value < breakPoint.value
             Timber.d("narrowScreen : %b (%f)", narrowScreen, maxWidth.value)
 
             Budget(
                 category = category.copy(
-                    sum = viewModel.sum.collectAsState().value,
+                    sum = viewModel.sum.collectAsState().value
                 ),
                 expansionMode = ExpansionMode.DefaultCollapsed(
                     rememberMutableStateListOf()
@@ -288,25 +293,29 @@ class BudgetActivity : DistributionBaseActivity<BudgetViewModel2>(), OnDialogRes
                 hasRolloverNext = category.hasRolloverNext,
                 editRollOver = if (viewModel.duringRollOverEdit) {
                     viewModel.editRollOverMap
-                } else null,
+                } else {
+                    null
+                },
                 narrowScreen = narrowScreen,
                 showChart = showChart.value,
                 currentSort = sort,
                 onChangeSort = viewModel::setSortOrder,
-                contentPadding = if (withContentPadding)
-                    WindowInsets.navigationBars.asPaddingValues() else PaddingValues(0.dp)
+                contentPadding = if (withContentPadding) {
+                    WindowInsets.navigationBars.asPaddingValues()
+                } else {
+                    PaddingValues(0.dp)
+                }
             )
         }
     }
 
     @Composable
     fun RenderChart(modifier: Modifier, category: Category) {
-        if (category.children.count { it.budget.totalAllocated > 0 } >= 3)
+        if (category.children.count { it.budget.totalAllocated > 0 } >= 3) {
             AndroidView(
                 modifier = modifier,
                 factory = { ctx ->
                     requireChart(ctx).apply {
-
                         description.isEnabled = false
 
                         webLineWidth = 1f
@@ -323,7 +332,6 @@ class BudgetActivity : DistributionBaseActivity<BudgetViewModel2>(), OnDialogRes
                             textColor = textColorSecondary.defaultColor
                         }
 
-
                         with(yAxis) {
                             setLabelCount(5, false)
                             textSize = 9f
@@ -334,25 +342,34 @@ class BudgetActivity : DistributionBaseActivity<BudgetViewModel2>(), OnDialogRes
                     }
                 }
             )
-        else
+        } else {
             Text(
                 stringResource(R.string.not_enough_data),
                 modifier.wrapContentHeight(),
                 textAlign = TextAlign.Center
             )
+        }
     }
 
     private fun showEditBudgetDialog(
         category: Category,
         parentItem: Category?,
         currencyUnit: CurrencyUnit,
-        withOneTimeCheck: Boolean,
+        withOneTimeCheck: Boolean
     ) {
         val simpleFormDialog = AmountInputHostDialog.build()
-            .title(if (category.level > 0) category.label else getString(R.string.dialog_title_edit_budget))
+            .title(
+                if (category.level >
+                    0
+                ) {
+                    category.label
+                } else {
+                    getString(R.string.dialog_title_edit_budget)
+                }
+            )
             .neg()
         val amount = Money(currencyUnit, category.budget.budget)
-        //The rollOver reduces the amount we need to allocate specific for this period
+        // The rollOver reduces the amount we need to allocate specific for this period
         val min =
             category.children.sumOf { it.budget.budget } - category.budget.rollOverPrevious
         val max = if (category.level > 0) {
@@ -368,14 +385,28 @@ class BudgetActivity : DistributionBaseActivity<BudgetViewModel2>(), OnDialogRes
                 showSnackBar(
                     concatResStrings(
                         this,
-                        if (category.level == 1) R.string.budget_exceeded_error_1_2 else R.string.sub_budget_exceeded_error_1_2,
-                        if (category.level == 1) R.string.budget_exceeded_error_2 else R.string.sub_budget_exceeded_error_2
+                        if (category.level ==
+                            1
+                        ) {
+                            R.string.budget_exceeded_error_1_2
+                        } else {
+                            R.string.sub_budget_exceeded_error_1_2
+                        },
+                        if (category.level ==
+                            1
+                        ) {
+                            R.string.budget_exceeded_error_2
+                        } else {
+                            R.string.sub_budget_exceeded_error_2
+                        }
                     )
                 )
                 return
             }
             maxLong
-        } else null
+        } else {
+            null
+        }
         simpleFormDialog
             .fields(
                 *buildList {
@@ -388,7 +419,7 @@ class BudgetActivity : DistributionBaseActivity<BudgetViewModel2>(), OnDialogRes
                             this@BudgetActivity
                         )
                     )
-                    if (withOneTimeCheck)
+                    if (withOneTimeCheck) {
                         add(
                             Check.box(KEY_ONE_TIME)
                                 .label(
@@ -399,6 +430,7 @@ class BudgetActivity : DistributionBaseActivity<BudgetViewModel2>(), OnDialogRes
                                 )
                                 .check(category.budget.oneTime)
                         )
+                    }
                 }.toTypedArray()
             )
             .show(this, EDIT_BUDGET_DIALOG)
@@ -451,13 +483,13 @@ class BudgetActivity : DistributionBaseActivity<BudgetViewModel2>(), OnDialogRes
     }
 
     override fun dispatchCommand(command: Int, tag: Any?) =
-        if (super.dispatchCommand(command, tag)) {
-            true
-        } else when (command) {
+        super.dispatchCommand(command, tag) || when (command) {
             R.id.MANAGE_CATEGORIES_COMMAND -> {
-                startActivity(Intent(this, ManageCategories::class.java).apply {
-                    action = Action.MANAGE.name
-                })
+                startActivity(
+                    Intent(this, ManageCategories::class.java).apply {
+                        action = Action.MANAGE.name
+                    }
+                )
                 true
             }
 
@@ -474,9 +506,11 @@ class BudgetActivity : DistributionBaseActivity<BudgetViewModel2>(), OnDialogRes
 
             R.id.EDIT_COMMAND -> {
                 viewModel.accountInfo.value?.let {
-                    startActivity(Intent(this, BudgetEdit::class.java).apply {
-                        putExtra(KEY_ROWID, it.id)
-                    })
+                    startActivity(
+                        Intent(this, BudgetEdit::class.java).apply {
+                            putExtra(KEY_ROWID, it.id)
+                        }
+                    )
                 }
                 true
             }
@@ -508,7 +542,7 @@ class BudgetActivity : DistributionBaseActivity<BudgetViewModel2>(), OnDialogRes
                     .title(supportActionBar?.subtitle?.toString())
                     .msg(
                         getString(R.string.dialog_confirm_rollover_delete) + " " +
-                                getString(R.string.continue_confirmation)
+                            getString(R.string.continue_confirmation)
                     )
                     .pos(R.string.menu_delete)
                     .neg(android.R.string.cancel)
@@ -556,10 +590,13 @@ class BudgetActivity : DistributionBaseActivity<BudgetViewModel2>(), OnDialogRes
     private val dismissCallback = object : Snackbar.Callback() {
         override fun onDismissed(
             transientBottomBar: Snackbar,
-            event: Int,
+            event: Int
         ) {
-            if (event == DISMISS_EVENT_SWIPE || event == DISMISS_EVENT_ACTION || event == DISMISS_EVENT_TIMEOUT)
+            if (event == DISMISS_EVENT_SWIPE || event == DISMISS_EVENT_ACTION ||
+                event == DISMISS_EVENT_TIMEOUT
+            ) {
                 viewModel.messageShown()
+            }
         }
     }
 
@@ -578,14 +615,17 @@ class BudgetActivity : DistributionBaseActivity<BudgetViewModel2>(), OnDialogRes
             viewModel.exportBudget(item.title.toString())
             true
         }
+
         R.id.SYNC_COMMAND_EXPORT -> {
             viewModel.exportBudget()
             true
         }
+
         R.id.SYNC_COMMAND_IMPORT -> {
             showImportConfirmation.value = true
             true
         }
+
         else -> super.onOptionsItemSelected(item)
     }
 
@@ -636,14 +676,17 @@ class BudgetActivity : DistributionBaseActivity<BudgetViewModel2>(), OnDialogRes
                 } else {
                     viewModel.accountInfo.value?.let {
                         if (it.accountId > 0 && it.syncAccountName == null) {
-                            //a budget for an account that is not synced can not be synced
+                            // a budget for an account that is not synced can not be synced
                             menuItem.setEnabledAndVisible(false)
                         } else {
                             menuItem.populateWithSync(
-                                //if the account is synced with a backend, we offer to sync with the same backend
-                                //budgets for aggregate accounts can be synced with any backend
-                                if (it.syncAccountName != null) arrayOf(it.syncAccountName) else
+                                // if the account is synced with a backend, we offer to sync with the same backend
+                                // budgets for aggregate accounts can be synced with any backend
+                                if (it.syncAccountName != null) {
+                                    arrayOf(it.syncAccountName)
+                                } else {
                                     GenericAccountService.getAccountNames(this)
+                                }
                             )
                         }
                     }
@@ -672,24 +715,34 @@ class BudgetActivity : DistributionBaseActivity<BudgetViewModel2>(), OnDialogRes
                 xAxis.valueFormatter = IAxisValueFormatter { value, _ ->
                     labels[value.toInt() % labels.size]
                 }
-                data = RadarData(buildList<RadarDataSet> {
-                    add(
-                        RadarDataSet(
-                            allocated,
-                            getString(R.string.budget_table_header_allocated)
-                        ).apply {
-                            color = ResourcesCompat.getColor(resources, R.color.colorIncome, null)
-                            lineWidth = 2f
-                            isDrawHighlightCircleEnabled = true
-                            setDrawHighlightIndicators(false)
-                        })
-                    add(RadarDataSet(spent, getString(R.string.budget_table_header_spent)).apply {
-                        color = ResourcesCompat.getColor(resources, R.color.colorExpense, null)
-                        lineWidth = 2f
-                        isDrawHighlightCircleEnabled = true
-                        setDrawHighlightIndicators(false)
-                    })
-                }).apply {
+                data = RadarData(
+                    buildList<RadarDataSet> {
+                        add(
+                            RadarDataSet(
+                                allocated,
+                                getString(R.string.budget_table_header_allocated)
+                            ).apply {
+                                color =
+                                    ResourcesCompat.getColor(resources, R.color.colorIncome, null)
+                                lineWidth = 2f
+                                isDrawHighlightCircleEnabled = true
+                                setDrawHighlightIndicators(false)
+                            }
+                        )
+                        add(
+                            RadarDataSet(
+                                spent,
+                                getString(R.string.budget_table_header_spent)
+                            ).apply {
+                                color =
+                                    ResourcesCompat.getColor(resources, R.color.colorExpense, null)
+                                lineWidth = 2f
+                                isDrawHighlightCircleEnabled = true
+                                setDrawHighlightIndicators(false)
+                            }
+                        )
+                    }
+                ).apply {
                     setValueTextSize(8f)
                     setDrawValues(false)
                     setValueTextColor(Color.WHITE)

@@ -36,7 +36,7 @@ import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.compose.CharIcon
-import org.totschnig.myexpenses.compose.TEST_TAG_FILTER_CARD
+import org.totschnig.myexpenses.compose.TestTags
 import org.totschnig.myexpenses.compose.optional
 import org.totschnig.myexpenses.provider.filter.AndCriterion
 import org.totschnig.myexpenses.provider.filter.CommentCriterion
@@ -99,7 +99,7 @@ private fun FilterCardImpl(
     FlowRow(
         modifier = Modifier
             .fillMaxWidth()
-            .testTag(TEST_TAG_FILTER_CARD)
+            .testTag(TestTags.Dialog.FILTER_CARD)
             .background(color = colorResource(id = R.color.cardBackground))
             .padding(
                 horizontal = dimensionResource(R.dimen.padding_main_screen),

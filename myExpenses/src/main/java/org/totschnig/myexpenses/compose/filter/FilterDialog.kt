@@ -82,7 +82,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.compose.CharIcon
-import org.totschnig.myexpenses.compose.TEST_TAG_DIALOG
+import org.totschnig.myexpenses.compose.TestTags
 import org.totschnig.myexpenses.compose.conditional
 import org.totschnig.myexpenses.model.AccountType
 import org.totschnig.myexpenses.model.CurrencyUnit
@@ -206,7 +206,7 @@ fun FilterDialog(
     ) {
         Surface(
             modifier = Modifier
-                .testTag(TEST_TAG_DIALOG)
+                .testTag(TestTags.Dialog.DIALOG)
                 .conditional(
                     isLarge,
                     ifTrue = { defaultMinSize(minHeight = 400.dp) },

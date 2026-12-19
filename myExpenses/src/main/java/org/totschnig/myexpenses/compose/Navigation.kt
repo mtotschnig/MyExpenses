@@ -67,15 +67,22 @@ data class SubMenuEntry(
     override val command: String? = null,
     override val icon: @Composable (() -> Painter)? = null,
     override val tint: Color? = null,
-    override val contentDescription: String? = null,
+    override val contentDescription: String? = null
 ) : IMenuEntry {
-    constructor(label: Int, subMenu: Menu, command: String? = null, icon: ImageVector? = null) : this(
+    constructor(
+        label: Int,
+        subMenu: Menu,
+        command: String? = null,
+        icon: ImageVector? = null
+    ) : this(
         label = UiText.StringResource(label),
         subMenu = subMenu,
         command = command,
         icon = if (icon != null) {
             @Composable { rememberVectorPainter(image = icon) }
-        } else null
+        } else {
+            null
+        }
     )
 }
 
@@ -85,7 +92,7 @@ data class CheckableMenuEntry(
     override val command: String? = null,
     val isRadio: Boolean = false,
     override val contentDescription: String? = null,
-    override val action: () -> Unit,
+    override val action: () -> Unit
 ) : IActionMenuEntry {
     constructor(
         label: Int,
@@ -93,16 +100,16 @@ data class CheckableMenuEntry(
         command: String,
         isRadio: Boolean = false,
         contentDescription: String? = null,
-        action: () -> Unit,
+        action: () -> Unit
     ) :
-            this(
-                UiText.StringResource(label),
-                isChecked,
-                command,
-                isRadio,
-                contentDescription,
-                action
-            )
+        this(
+            UiText.StringResource(label),
+            isChecked,
+            command,
+            isRadio,
+            contentDescription,
+            action
+        )
 
     override val icon: @Composable () -> Painter
         get() = {
@@ -124,7 +131,7 @@ data class MenuEntry(
     override val icon: @Composable (() -> Painter)? = null,
     override val tint: Color? = null,
     override val contentDescription: String? = null,
-    override val action: () -> Unit,
+    override val action: () -> Unit
 ) : IActionMenuEntry {
     constructor(
         label: Int,
@@ -132,13 +139,18 @@ data class MenuEntry(
         icon: ImageVector? = null,
         tint: Color? = null,
         contentDescription: String? = null,
-        action: () -> Unit,
+        action: () -> Unit
     ) : this(
         UiText.StringResource(label),
         command,
         if (icon != null) {
             @Composable { rememberVectorPainter(image = icon) }
-        } else null, tint, contentDescription, action
+        } else {
+            null
+        },
+        tint,
+        contentDescription,
+        action
     )
 
     companion object {
@@ -175,14 +187,16 @@ data class MenuEntry(
 @Composable
 fun OverFlowMenu(
     modifier: Modifier = Modifier,
-    testTag: String = TEST_TAG_OVERFLOW_MENU,
-    menu: Menu,
+    testTag: String = TestTags.OVERFLOW_MENU,
+    menu: Menu
 ) {
     TooltipIconMenu(
         modifier = modifier.testTag(testTag),
-        tooltip = stringResource(id = androidx.appcompat.R.string.abc_action_menu_overflow_description),
+        tooltip = stringResource(
+            id = androidx.appcompat.R.string.abc_action_menu_overflow_description
+        ),
         imageVector = Icons.Filled.MoreVert,
-        menu = menu,
+        menu = menu
     )
 }
 
@@ -194,10 +208,10 @@ fun OverFlowMenu(
 fun HierarchicalMenu(
     expanded: MutableState<Boolean>,
     menu: Menu,
-    title: String? = null,
+    title: String? = null
 ) {
     DropdownMenu(
-        modifier = Modifier.testTag(TEST_TAG_CONTEXT_MENU),
+        modifier = Modifier.testTag(TestTags.CONTEXT_MENU),
         expanded = expanded.value,
         onDismissRequest = { expanded.value = false }
     ) {
@@ -232,7 +246,7 @@ private fun RowScope.EntryContent(entry: IMenuEntry, offset: Dp = 0.dp) {
 private fun EntryListRenderer(
     expanded: MutableState<Boolean>,
     menu: Menu,
-    offset: Dp = 0.dp,
+    offset: Dp = 0.dp
 ) {
     val tracker = LocalTracker.current
     menu.forEach { entry ->
@@ -270,10 +284,17 @@ private fun EntryListRenderer(
                         Row {
                             EntryContent(entry, offset)
                             Icon(
-                                imageVector = if (subMenuVisible) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore,
+                                imageVector = if (subMenuVisible) {
+                                    Icons.Filled.ExpandLess
+                                } else {
+                                    Icons.Filled.ExpandMore
+                                },
                                 contentDescription = stringResource(
-                                    if (subMenuVisible) R.string.collapse
-                                    else R.string.expand
+                                    if (subMenuVisible) {
+                                        R.string.collapse
+                                    } else {
+                                        R.string.expand
+                                    }
                                 ),
                                 modifier = Modifier
                                     .size(24.dp)
@@ -304,7 +325,8 @@ private fun Entry() {
                 label = R.string.menu_edit,
                 command = "",
                 icon = Icons.Filled.Edit
-            ) {})
+            ) {}
+        )
     }
 }
 
@@ -316,7 +338,8 @@ private fun Overflow() {
         menu = listOf(
             emptyEntry(R.string.menu_learn_more),
             SubMenuEntry(
-                label = R.string.hide, subMenu = listOf(
+                label = R.string.hide,
+                subMenu = listOf(
                     MenuEntry(
                         label = R.string.menu_edit,
                         command = "",
@@ -332,4 +355,3 @@ private fun Overflow() {
         )
     )
 }
-

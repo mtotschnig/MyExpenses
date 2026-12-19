@@ -87,7 +87,7 @@ import org.totschnig.myexpenses.compose.PagingErrorItem
 import org.totschnig.myexpenses.compose.PagingErrorPage
 import org.totschnig.myexpenses.compose.SubMenuEntry
 import org.totschnig.myexpenses.compose.SumDetails
-import org.totschnig.myexpenses.compose.TEST_TAG_GROUP_SUMMARY
+import org.totschnig.myexpenses.compose.TestTags
 import org.totschnig.myexpenses.compose.UiText
 import org.totschnig.myexpenses.compose.amountSemantics
 import org.totschnig.myexpenses.compose.conditional
@@ -140,7 +140,7 @@ private inline fun LazyPagingItems<Transaction2>.getPositionByPredicate(
     headerData: HeaderData,
     predicate: (Transaction2) -> Boolean
 ): ScrollCalculationResult {
-    var (index, visibleIndex, lastHeader) = start
+    var (index, visibleIndex, lastHeaderId) = start
     var found = false
     while (index < itemCount) {
         val transaction2 = get(index) ?: break
@@ -150,16 +150,16 @@ private inline fun LazyPagingItems<Transaction2>.getPositionByPredicate(
             break
         }
         val headerId = headerData.calculateGroupId(transaction2)
-        if (headerId != lastHeader) {
+        if (headerId != lastHeaderId) {
             visibleIndex++
             log("increasing visibleIndex %d for header: %d", visibleIndex, headerId)
-            lastHeader = headerId
+            lastHeaderId = headerId
         }
         index++
         visibleIndex++
     }
     log("index/visibleIndex: %d/%d; found %b", index, visibleIndex, found)
-    return ScrollCalculationResult(index, visibleIndex, lastHeader, found)
+    return ScrollCalculationResult(index, visibleIndex, lastHeaderId, found)
 }
 
 private fun LazyPagingItems<Transaction2>.getCurrentPosition(
@@ -728,7 +728,7 @@ fun HeaderData(
             )
         FlowRow(
             modifier = Modifier
-                .testTag(TEST_TAG_GROUP_SUMMARY)
+                .testTag(TestTags.Transactions.GROUP_SUMMARY)
                 .fillMaxWidth(),
             horizontalArrangement = if (alignStart) Arrangement.Start else Arrangement.Center
         ) {

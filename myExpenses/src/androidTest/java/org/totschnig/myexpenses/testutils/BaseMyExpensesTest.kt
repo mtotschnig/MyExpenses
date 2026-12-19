@@ -23,17 +23,7 @@ import androidx.test.espresso.IdlingResource
 import org.junit.After
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.activity.MyExpensesV2
-import org.totschnig.myexpenses.compose.TEST_TAG_ACCOUNTS
-import org.totschnig.myexpenses.compose.TEST_TAG_ACCOUNT_LABEL
-import org.totschnig.myexpenses.compose.TEST_TAG_BALANCE_AMOUNT
-import org.totschnig.myexpenses.compose.TEST_TAG_BALANCE_HEADER
-import org.totschnig.myexpenses.compose.TEST_TAG_DIALOG
-import org.totschnig.myexpenses.compose.TEST_TAG_LIST
-import org.totschnig.myexpenses.compose.TEST_TAG_NAV_ACCOUNTS
-import org.totschnig.myexpenses.compose.TEST_TAG_NAV_OVERFLOW
-import org.totschnig.myexpenses.compose.TEST_TAG_NAV_TRANSACTIONS
-import org.totschnig.myexpenses.compose.TEST_TAG_OVERFLOW_MENU
-import org.totschnig.myexpenses.compose.TEST_TAG_PAGER
+import org.totschnig.myexpenses.compose.TestTags
 import org.totschnig.myexpenses.dialog.MenuItem
 import org.totschnig.myexpenses.model.CurrencyUnit
 import org.totschnig.myexpenses.model.Money
@@ -49,7 +39,8 @@ abstract class BaseMyExpensesTest : BaseComposeTest<MyExpensesV2>() {
             Intent(targetContext, MyExpensesV2::class.java).apply {
                 putExtra(KEY_ROWID, id)
                 putExtra(KEY_CURRENCY, currency)
-            })
+            }
+        )
         testScenario.onActivity { activity ->
             activity?.let {
                 transactionPagingIdlingResource =
@@ -59,16 +50,16 @@ abstract class BaseMyExpensesTest : BaseComposeTest<MyExpensesV2>() {
         }
     }
 
-    fun hasChildCount(expectedChildCount: Int): SemanticsMatcher {
-        return SemanticsMatcher("has $expectedChildCount children") {
-            it.children.size == expectedChildCount
-        }
+    fun hasChildCount(expectedChildCount: Int): SemanticsMatcher = SemanticsMatcher(
+        "has $expectedChildCount children"
+    ) {
+        it.children.size == expectedChildCount
     }
 
     @OptIn(ExperimentalTestApi::class)
     fun assertListSize(expectedSize: Int) {
         composeTestRule.waitUntilNodeCount(
-            hasTestTag(TEST_TAG_LIST) and hasRowCount(expectedSize),
+            hasTestTag(TestTags.LIST) and hasRowCount(expectedSize),
             count = 1
         )
     }
@@ -87,7 +78,7 @@ abstract class BaseMyExpensesTest : BaseComposeTest<MyExpensesV2>() {
 
         if (nodes.isEmpty()) {
             // Not found, open the overflow menu first
-            composeTestRule.onNodeWithTag(TEST_TAG_NAV_OVERFLOW).performClick()
+            composeTestRule.onNodeWithTag(TestTags.Nav.OVERFLOW).performClick()
         }
 
         // Now the item should be available to click
@@ -106,7 +97,10 @@ abstract class BaseMyExpensesTest : BaseComposeTest<MyExpensesV2>() {
         composeTestRule.onNodeWithTag(testTag).performClick()
     }
 
-    fun clickMenuItemOverflowCompose(testTag: String, menuTestTag: String = TEST_TAG_OVERFLOW_MENU) {
+    fun clickMenuItemOverflowCompose(
+        testTag: String,
+        menuTestTag: String = TestTags.OVERFLOW_MENU
+    ) {
         // 1. Check if the item is already visible (e.g. on tablet or as a quick action)
         val nodes = composeTestRule.onAllNodesWithTag(testTag).fetchSemanticsNodes()
 
@@ -130,7 +124,8 @@ abstract class BaseMyExpensesTest : BaseComposeTest<MyExpensesV2>() {
 
     fun clearFilters() {
         composeTestRule.onNodeWithTag(MenuItem.Search.testTag).performClick()
-        composeTestRule.onNodeWithContentDescription(getString(R.string.clear_all_filters)).performClick()
+        composeTestRule.onNodeWithContentDescription(getString(R.string.clear_all_filters))
+            .performClick()
         composeTestRule.onNodeWithText(getString(android.R.string.ok)).performClick()
         composeTestRule.onNodeWithContentDescription(getString(R.string.apply)).performClick()
         waitForDialogClosed()
@@ -138,7 +133,7 @@ abstract class BaseMyExpensesTest : BaseComposeTest<MyExpensesV2>() {
 
     private fun waitForDialogClosed() {
         composeTestRule.waitUntil {
-            composeTestRule.onNodeWithTag(TEST_TAG_DIALOG).isNotDisplayed()
+            composeTestRule.onNodeWithTag(TestTags.Dialog.DIALOG).isNotDisplayed()
         }
     }
 
@@ -150,7 +145,7 @@ abstract class BaseMyExpensesTest : BaseComposeTest<MyExpensesV2>() {
     }
 
     protected fun assertDataSize(size: Int) {
-        with(composeTestRule.onNodeWithTag(TEST_TAG_PAGER)) {
+        with(composeTestRule.onNodeWithTag(TestTags.PAGER)) {
             if (size > 0) {
                 assert(hasColumnCount(size))
             } else {
@@ -161,19 +156,26 @@ abstract class BaseMyExpensesTest : BaseComposeTest<MyExpensesV2>() {
 
     protected fun checkTitle(label: String, currency: CurrencyUnit = homeCurrency) {
         val balance = currencyFormatter.formatMoney(Money(currency, 0))
-        composeTestRule.onNodeWithTag(TEST_TAG_ACCOUNT_LABEL, useUnmergedTree = true).assertTextEquals(label)
-        composeTestRule.onNodeWithTag(TEST_TAG_BALANCE_AMOUNT, useUnmergedTree = true).assertTextEquals(balance)
+        composeTestRule.onNodeWithTag(TestTags.Accounts.LABEL, useUnmergedTree = true)
+            .assertTextEquals(label)
+        composeTestRule.onNodeWithTag(TestTags.Accounts.BALANCE_AMOUNT, useUnmergedTree = true)
+            .assertTextEquals(balance)
     }
 
     fun navigateToAccounts() {
-        if (composeTestRule.onAllNodesWithTag(TEST_TAG_ACCOUNTS).fetchSemanticsNodes().isEmpty()) {
-            composeTestRule.onNodeWithTag(TEST_TAG_NAV_ACCOUNTS).performClick()
+        if (composeTestRule.onAllNodesWithTag(TestTags.Accounts.ROOT).fetchSemanticsNodes()
+                .isEmpty()
+        ) {
+            composeTestRule.onNodeWithTag(TestTags.Nav.ACCOUNTS).performClick()
         }
     }
 
     fun navigateToTransactions() {
-        if (composeTestRule.onAllNodesWithTag(TEST_TAG_BALANCE_HEADER).fetchSemanticsNodes().isEmpty()) {
-            composeTestRule.onNodeWithTag(TEST_TAG_NAV_TRANSACTIONS).performClick()
+        if (composeTestRule.onAllNodesWithTag(TestTags.Accounts.BALANCE_HEADER)
+                .fetchSemanticsNodes()
+                .isEmpty()
+        ) {
+            composeTestRule.onNodeWithTag(TestTags.Nav.TRANSACTIONS).performClick()
         }
     }
 }

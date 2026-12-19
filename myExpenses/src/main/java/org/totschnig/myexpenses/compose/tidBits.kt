@@ -55,7 +55,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.futured.donut.compose.DonutProgress
 import app.futured.donut.compose.data.DonutModel
+import java.text.DecimalFormat
+import kotlin.experimental.and
+import kotlin.experimental.inv
+import kotlin.experimental.or
 import org.totschnig.myexpenses.R
+import org.totschnig.myexpenses.compose.TestTags
 import org.totschnig.myexpenses.compose.scrollbar.STICKY_HEADER_CONTENT_TYPE
 import org.totschnig.myexpenses.db2.FLAG_EXPENSE
 import org.totschnig.myexpenses.db2.FLAG_INCOME
@@ -64,17 +69,13 @@ import org.totschnig.myexpenses.util.formatMoney
 import org.totschnig.myexpenses.util.ui.DisplayProgress
 import org.totschnig.myexpenses.util.ui.displayProgress
 import org.totschnig.myexpenses.viewmodel.data.BI_ARROW
-import java.text.DecimalFormat
-import kotlin.experimental.and
-import kotlin.experimental.inv
-import kotlin.experimental.or
 
 @Composable
 fun ExpansionHandle(
     modifier: Modifier = Modifier,
     isExpanded: Boolean,
     contentDescription: String? = null,
-    toggle: () -> Unit,
+    toggle: () -> Unit
 ) {
     val rotationAngle by animateFloatAsState(
         targetValue = if (isExpanded) 0F else 180F
@@ -84,10 +85,13 @@ fun ExpansionHandle(
             modifier = Modifier.rotate(rotationAngle),
             imageVector = Icons.Default.ExpandLess,
             contentDescription = (contentDescription?.let { "$it: " } ?: "") +
-                    stringResource(
-                        id = if (isExpanded) R.string.collapse
-                        else R.string.expand
-                    )
+                stringResource(
+                    id = if (isExpanded) {
+                        R.string.collapse
+                    } else {
+                        R.string.expand
+                    }
+                )
         )
     }
 }
@@ -96,7 +100,7 @@ fun ExpansionHandle(
 fun ColorCircle(
     modifier: Modifier = Modifier,
     color: Int,
-    content: @Composable BoxScope.() -> Unit = {},
+    content: @Composable BoxScope.() -> Unit = {}
 ) {
     ColorCircle(modifier, Color(color), content)
 }
@@ -105,7 +109,7 @@ fun ColorCircle(
 fun ColorCircle(
     modifier: Modifier = Modifier,
     color: Color,
-    content: @Composable BoxScope.() -> Unit = {},
+    content: @Composable BoxScope.() -> Unit = {}
 ) {
     Box(
         modifier = modifier
@@ -125,9 +129,8 @@ fun DonutInABox(
     progress: Float,
     fontSize: TextUnit,
     color: Color,
-    excessColor: Color,
+    excessColor: Color
 ) {
-
     Box(modifier = modifier) {
         val context = LocalContext.current
         DonutProgress(
@@ -136,7 +139,9 @@ fun DonutInABox(
                 cap = 100f,
                 gapWidthDegrees = 0f,
                 gapAngleDegrees = 0f,
-                strokeWidth = LocalResources.current.getDimension(R.dimen.progress_donut_stroke_width),
+                strokeWidth = LocalResources.current.getDimension(
+                    R.dimen.progress_donut_stroke_width
+                ),
                 strokeCap = StrokeCap.Butt,
                 backgroundLineColor = MaterialTheme.colorScheme.surfaceVariant,
                 sections = DisplayProgress.calcProgressVisualRepresentation(
@@ -155,7 +160,7 @@ fun DonutInABox(
                             DisplayProgress.contentDescription(context, progress)
                     },
                 text = progress.displayProgress,
-                fontSize = fontSize,
+                fontSize = fontSize
             )
         }
     }
@@ -165,7 +170,7 @@ fun DonutInABox(
 fun TypeConfiguration(
     modifier: Modifier,
     typeFlags: Byte,
-    onCheckedChange: (Byte) -> Unit,
+    onCheckedChange: (Byte) -> Unit
 ) {
     MultiChoiceSegmentedButtonRow(
         modifier = modifier
@@ -175,7 +180,14 @@ fun TypeConfiguration(
             SegmentedButton(
                 shape = SegmentedButtonDefaults.itemShape(index = index, count = options.size),
                 onCheckedChange = {
-                    onCheckedChange(if (it) typeFlags or type.second else typeFlags and type.second.inv())
+                    onCheckedChange(
+                        if (it) {
+                            typeFlags or type.second
+                        } else {
+                            typeFlags and
+                                type.second.inv()
+                        }
+                    )
                 },
                 checked = (typeFlags and type.second) != 0u.toByte()
             ) {
@@ -190,7 +202,7 @@ fun CheckBoxWithLabel(
     modifier: Modifier = Modifier,
     label: String,
     checked: Boolean,
-    onCheckedChange: (Boolean) -> Unit,
+    onCheckedChange: (Boolean) -> Unit
 ) {
     Row(
         modifier = Modifier
@@ -200,7 +212,7 @@ fun CheckBoxWithLabel(
                 onValueChange = onCheckedChange
             ).then(modifier),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
-        verticalAlignment = Alignment.CenterVertically,
+        verticalAlignment = Alignment.CenterVertically
     ) {
         Checkbox(checked = checked, onCheckedChange = null)
         Text(text = label)
@@ -219,13 +231,13 @@ fun SumDetails(
     expenseSum: Money,
     transferSum: Money,
     alignStart: Boolean,
-    modifier: Modifier = Modifier,
+    modifier: Modifier = Modifier
 ) {
     val amountFormatter = LocalCurrencyFormatter.current
 
     FlowRow(
         modifier = modifier
-            .testTag(TEST_TAG_GROUP_SUMS)
+            .testTag(TestTags.Transactions.GROUP_SUMS)
             .fillMaxWidth(),
         horizontalArrangement = if (alignStart) Arrangement.Start else Arrangement.Center
     ) {
@@ -312,7 +324,6 @@ fun Color.calculateOnColor(): Color {
     // luminance() returns a value between 0.0 (Black) and 1.0 (White)
     return if (this.luminance() > 0.5f) Color.Black else Color.White
 }
-
 
 val isTablet: Boolean
     @Composable get() = LocalConfiguration.current.smallestScreenWidthDp >= 600

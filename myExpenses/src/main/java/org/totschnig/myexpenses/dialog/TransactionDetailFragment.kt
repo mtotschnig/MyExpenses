@@ -75,6 +75,9 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.google.accompanist.drawablepainter.rememberDrawablePainter
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
+import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
 import org.totschnig.myexpenses.R
@@ -87,7 +90,7 @@ import org.totschnig.myexpenses.compose.ColoredAmountText
 import org.totschnig.myexpenses.compose.Icon
 import org.totschnig.myexpenses.compose.LocalDateFormatter
 import org.totschnig.myexpenses.compose.SumDetails
-import org.totschnig.myexpenses.compose.TEST_TAG_PART_LIST
+import org.totschnig.myexpenses.compose.TestTags
 import org.totschnig.myexpenses.compose.conditional
 import org.totschnig.myexpenses.compose.emToDp
 import org.totschnig.myexpenses.compose.filter.FilterCard
@@ -118,9 +121,6 @@ import org.totschnig.myexpenses.viewmodel.LoadResult
 import org.totschnig.myexpenses.viewmodel.TransactionDetailViewModel
 import org.totschnig.myexpenses.viewmodel.data.Transaction
 import org.totschnig.myexpenses.viewmodel.data.getIndicatorPrefixForLabel
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
-import javax.inject.Inject
 
 class TransactionDetailFragment : ComposeBaseDialogFragment3() {
     private val viewModel: TransactionDetailViewModel by viewModels()
@@ -235,7 +235,9 @@ class TransactionDetailFragment : ComposeBaseDialogFragment3() {
                                 transaction.status == STATUS_ARCHIVE ->
                                     "${getString(R.string.archive)} (${transaction.comment})"
 
-                                else -> getString(if (isIncome) R.string.income else R.string.expense)
+                                else -> getString(
+                                    if (isIncome) R.string.income else R.string.expense
+                                )
                             }
                         )
                     }
@@ -248,11 +250,13 @@ class TransactionDetailFragment : ComposeBaseDialogFragment3() {
                     ExpandedRenderer(transaction)
 
                     if (transaction.isSplit || transaction.isArchive) {
-
                         HeadingRenderer(
                             stringResource(
-                                if (transaction.isSplit) R.string.split_parts_heading
-                                else R.string.import_select_transactions
+                                if (transaction.isSplit) {
+                                    R.string.split_parts_heading
+                                } else {
+                                    R.string.import_select_transactions
+                                }
                             )
                         )
 
@@ -262,7 +266,7 @@ class TransactionDetailFragment : ComposeBaseDialogFragment3() {
                             modifier = Modifier.weight(1f, fill = false),
                             itemsAvailable = parts.value.size,
                             contentPadding = PaddingValues(horizontal = super.horizontalPadding),
-                            testTag = TEST_TAG_PART_LIST,
+                            testTag = TestTags.Transactions.PART_LIST
                         ) {
                             var selectedArchivedTransaction by mutableLongStateOf(0)
                             items(parts.value) { part ->
@@ -281,7 +285,9 @@ class TransactionDetailFragment : ComposeBaseDialogFragment3() {
                                             Column(modifier = Modifier.padding(8.dp)) {
                                                 ExpandedRenderer(part, true)
                                                 if (part.isSplit) {
-                                                    HeadingRenderer(stringResource(R.string.split_parts_heading))
+                                                    HeadingRenderer(
+                                                        stringResource(R.string.split_parts_heading)
+                                                    )
                                                     viewModel.parts(part.id, sortOrder)
                                                         .observeAsState(emptyList())
                                                         .value.forEach {
@@ -320,10 +326,14 @@ class TransactionDetailFragment : ComposeBaseDialogFragment3() {
                                     R.string.warning_archived_transfer_cannot_be_edited
                                 )
                             }
+
                             transaction.isPortfolio || transaction.transferPeerIsPortfolio -> {
                                 dismiss()
-                                (requireActivity() as? MyExpensesV2)?.editTrade(transaction.transferPeerParent ?: transaction.id)
+                                (requireActivity() as? MyExpensesV2)?.editTrade(
+                                    transaction.transferPeerParent ?: transaction.id
+                                )
                             }
+
                             else -> {
                                 dismiss()
                                 (requireActivity() as BaseActivity).startEdit(
@@ -331,7 +341,10 @@ class TransactionDetailFragment : ComposeBaseDialogFragment3() {
                                         requireActivity(),
                                         ExpenseEdit::class.java
                                     ).apply {
-                                        putExtra(KEY_ROWID, transaction.transferPeerParent ?: transaction.id)
+                                        putExtra(
+                                            KEY_ROWID,
+                                            transaction.transferPeerParent ?: transaction.id
+                                        )
                                     }
                                 )
                             }
@@ -349,9 +362,16 @@ class TransactionDetailFragment : ComposeBaseDialogFragment3() {
         val isIncome = transaction.amount.amountMinor > 0
         if (!forPart || transaction.isTransfer) {
             TableRow(
-                label = if (transaction.isTransfer) R.string.transfer_from_account else R.string.account,
-                content = if (transaction.isTransfer && isIncome)
-                    transaction.transferAccount!! else transaction.accountLabel
+                label = if (transaction.isTransfer) {
+                    R.string.transfer_from_account
+                } else {
+                    R.string.account
+                },
+                content = if (transaction.isTransfer && isIncome) {
+                    transaction.transferAccount!!
+                } else {
+                    transaction.accountLabel
+                }
             )
         }
         if (transaction.isTransfer) {
@@ -519,7 +539,6 @@ class TransactionDetailFragment : ComposeBaseDialogFragment3() {
                         horizontalArrangement = Arrangement.spacedBy(4.dp),
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-
                         it.forEach { (uri, info) ->
                             val onClick = {
                                 viewIntentProvider.startViewAction(
@@ -557,7 +576,8 @@ class TransactionDetailFragment : ComposeBaseDialogFragment3() {
                                         .clickable(onClick = onClick),
                                     painter = painterResource(
                                         id = info.fallbackResource ?: 0
-                                    ), contentDescription = null
+                                    ),
+                                    contentDescription = null
                                 )
                             }
                         }
@@ -629,7 +649,9 @@ class TransactionDetailFragment : ComposeBaseDialogFragment3() {
                         part.isTransfer -> getIndicatorPrefixForLabel(
                             part.amount.amountMinor
                         ) + part.transferAccount
+
                         part.isSplit -> getString(R.string.split_transaction)
+
                         else -> part.categoryPath
                     }?.let {
                         append(it)
@@ -649,7 +671,9 @@ class TransactionDetailFragment : ComposeBaseDialogFragment3() {
                             if (length > 0) {
                                 append(COMMENT_SEPARATOR)
                             }
-                            withStyle(style = SpanStyle(textDecoration = TextDecoration.Underline)) {
+                            withStyle(
+                                style = SpanStyle(textDecoration = TextDecoration.Underline)
+                            ) {
                                 append(it.displayName)
                             }
                         }
@@ -658,7 +682,9 @@ class TransactionDetailFragment : ComposeBaseDialogFragment3() {
                             if (isNotEmpty) {
                                 append(COMMENT_SEPARATOR)
                             }
-                            withStyle(style = SpanStyle(textDecoration = TextDecoration.Underline)) {
+                            withStyle(
+                                style = SpanStyle(textDecoration = TextDecoration.Underline)
+                            ) {
                                 append(it)
                                 isNotEmpty = true
                             }
@@ -690,7 +716,8 @@ class TransactionDetailFragment : ComposeBaseDialogFragment3() {
                             }
                         }
                     }
-                })
+                }
+            )
             if (part.isForeign) {
                 Column(horizontalAlignment = Alignment.End) {
                     ColoredAmountText(part.amount, part.type)
@@ -714,12 +741,11 @@ class TransactionDetailFragment : ComposeBaseDialogFragment3() {
         )
     }
 
-    private fun formatCurrency(money: Money, abs: Boolean): String {
-        return currencyFormatter.formatCurrency(
+    private fun formatCurrency(money: Money, abs: Boolean): String =
+        currencyFormatter.formatCurrency(
             money.amountMajor.let { if (abs) it.abs() else it },
             money.currencyUnit
         )
-    }
 
     private val Transaction.isForeign
         get() = amount.currencyUnit.code != currencyContext.homeCurrencyUnit.code
@@ -771,5 +797,4 @@ class NoRippleInteractionSource : MutableInteractionSource {
     override suspend fun emit(interaction: Interaction) {}
 
     override fun tryEmit(interaction: Interaction) = true
-
 }

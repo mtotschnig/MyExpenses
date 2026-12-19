@@ -1,7 +1,6 @@
 package org.totschnig.myexpenses.compose
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
@@ -50,6 +49,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import kotlin.math.floor
+import kotlin.math.sqrt
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.db2.FLAG_EXPENSE
 import org.totschnig.myexpenses.db2.FLAG_INCOME
@@ -57,8 +58,6 @@ import org.totschnig.myexpenses.db2.FLAG_TRANSFER
 import org.totschnig.myexpenses.model.CurrencyUnit
 import org.totschnig.myexpenses.util.toggle
 import org.totschnig.myexpenses.viewmodel.data.Category
-import kotlin.math.floor
-import kotlin.math.sqrt
 
 val Byte?.typeBorderColor: Color
     @Composable get() = when (this) {
@@ -103,7 +102,13 @@ fun Category(
             }
     ) {
         val filteredChildren =
-            if (excludedSubTree == null) category.children else category.children.filter { it.id != excludedSubTree }
+            if (excludedSubTree ==
+                null
+            ) {
+                category.children
+            } else {
+                category.children.filter { it.id != excludedSubTree }
+            }
         val subTreePadding = startPadding + 12.dp
         if (withRoot || category.level > 0) {
             CategoryRenderer(
@@ -130,7 +135,13 @@ fun Category(
                             expansionMode = expansionMode,
                             menuGenerator = menuGenerator,
                             selectedAncestor = selectedAncestor
-                                ?: if (choiceMode.mainOnly || choiceMode.isSelected(category.id)) category else null,
+                                ?: if (choiceMode.mainOnly ||
+                                    choiceMode.isSelected(category.id)
+                                ) {
+                                    category
+                                } else {
+                                    null
+                                },
                             choiceMode = choiceMode,
                             excludedSubTree = excludedSubTree,
                             startPadding = subTreePadding,
@@ -143,7 +154,7 @@ fun Category(
         } else if (!withRoot || expansionMode.isExpanded(category.id)) {
             LazyColumn(
                 modifier = Modifier
-                    .testTag(TEST_TAG_LIST)
+                    .testTag(TestTags.LIST)
                     .semantics {
                         collectionInfo = CollectionInfo(filteredChildren.size, 1)
                     },
@@ -167,9 +178,18 @@ fun Category(
                                     excludedSubTree = excludedSubTree,
                                     startPadding = subTreePadding,
                                     sumCurrency = sumCurrency,
-                                    withTypeColors = withTypeColors,
+                                    withTypeColors = withTypeColors
                                 )
-                                HorizontalDivider(thickness = if (index2 == category1.children.lastIndex && index1 != filteredChildren.lastIndex) 2.dp else 1.dp)
+                                HorizontalDivider(
+                                    thickness = if (index2 ==
+                                        category1.children.lastIndex &&
+                                        index1 != filteredChildren.lastIndex
+                                    ) {
+                                        2.dp
+                                    } else {
+                                        1.dp
+                                    }
+                                )
                             }
                         }
                     } else {
@@ -190,7 +210,7 @@ fun Category(
                                 excludedSubTree = excludedSubTree,
                                 startPadding = subTreePadding,
                                 sumCurrency = sumCurrency,
-                                withTypeColors = withTypeColors,
+                                withTypeColors = withTypeColors
                             )
                             HorizontalDivider()
                         }
@@ -203,7 +223,7 @@ fun Category(
 
 @Composable
 fun getCategoryContentDescription(category: Category): String {
-     val categoryTypeString = if (category.level == 1) {
+    val categoryTypeString = if (category.level == 1) {
         stringResource(id = R.string.category_type_main)
     } else {
         stringResource(id = R.string.category_type_sub)
@@ -212,7 +232,7 @@ fun getCategoryContentDescription(category: Category): String {
     var description = stringResource(
         id = R.string.category_description_base,
         categoryTypeString, // %1$s
-        category.level      // %2$d
+        category.level // %2$d
     )
 
     if (category.children.isNotEmpty()) {
@@ -227,7 +247,6 @@ fun getCategoryContentDescription(category: Category): String {
     return description
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun CategoryRenderer(
     category: Category,
@@ -251,32 +270,36 @@ fun CategoryRenderer(
             .conditional(choiceMode.isSelectable(category.id)) {
                 if (menu == null) {
                     clickable(onClick = onToggleSelection)
-                } else when (choiceMode) {
-                    is ChoiceMode.MultiChoiceMode ->
-                        combinedClickable(
-                            onLongClick = onToggleSelection,
-                            onClick = {
-                                if (choiceMode.selectionState.isEmpty()) {
-                                    showMenu.value = true
-                                } else {
-                                    onToggleSelection()
+                } else {
+                    when (choiceMode) {
+                        is ChoiceMode.MultiChoiceMode ->
+                            combinedClickable(
+                                onLongClick = onToggleSelection,
+                                onClick = {
+                                    if (choiceMode.selectionState.isEmpty()) {
+                                        showMenu.value = true
+                                    } else {
+                                        onToggleSelection()
+                                    }
                                 }
-                            }
-                        )
+                            )
 
-                    is ChoiceMode.SingleChoiceMode ->
-                        combinedClickable(
-                            onLongClick = { showMenu.value = true },
-                            onClick = {
-                                if (choiceMode.selectParentOnClick || category.children.isEmpty()) {
-                                    onToggleSelection()
-                                } else {
-                                    expansionMode.toggle(category)
+                        is ChoiceMode.SingleChoiceMode ->
+                            combinedClickable(
+                                onLongClick = { showMenu.value = true },
+                                onClick = {
+                                    if (choiceMode.selectParentOnClick ||
+                                        category.children.isEmpty()
+                                    ) {
+                                        onToggleSelection()
+                                    } else {
+                                        expansionMode.toggle(category)
+                                    }
                                 }
-                            }
-                        )
+                            )
 
-                    else -> Modifier
+                        else -> Modifier
+                    }
                 }
             }
             .conditional(choiceMode.isNodeSelected(category.id)) {
@@ -318,7 +341,6 @@ fun CategoryRenderer(
                     .clearAndSetSemantics {},
                 contentAlignment = Alignment.Center
             ) {
-
                 Icon(icon = category.icon, color = category.color?.let { Color(it) })
             }
         } else if (category.color != null) {
@@ -341,7 +363,7 @@ fun CategoryRenderer(
             ColoredAmountText(
                 modifier = Modifier.padding(start = 4.dp),
                 amount = category.aggregateSum,
-                currency = it,
+                currency = it
             )
         }
 
@@ -373,7 +395,13 @@ private fun TreePreview() {
                     add(
                         buildCategory(
                             childColors?.get(it % childColors.size),
-                            if (nrOfChildren == 1) 0 else floor(sqrt(nrOfChildren.toFloat())).toInt(),
+                            if (nrOfChildren ==
+                                1
+                            ) {
+                                0
+                            } else {
+                                floor(sqrt(nrOfChildren.toFloat())).toInt()
+                            },
                             null,
                             level + 1,
                             counter
@@ -398,13 +426,15 @@ private fun TreePreview() {
                 level = 0,
                 parentId = null
             ),
-            expansionMode = ExpansionMode.DefaultCollapsed(remember {
-                mutableStateListOf(
-                    0,
-                    1,
-                    2
-                )
-            }),
+            expansionMode = ExpansionMode.DefaultCollapsed(
+                remember {
+                    mutableStateListOf(
+                        0,
+                        1,
+                        2
+                    )
+                }
+            ),
             choiceMode = ChoiceMode.SingleChoiceMode(remember { mutableStateOf(null) }),
             sumCurrency = CurrencyUnit.DebugInstance
         )
@@ -466,8 +496,8 @@ sealed class ChoiceMode(
         override fun toggleSelection(selectedAncestor: Category?, category: Category) {
             (selectedAncestor ?: category).let {
                 if (selectionState.toggle(it.id)) {
-                    //when we select a category, children are implicitly selected, so we remove
-                    //them from the explicit selection
+                    // when we select a category, children are implicitly selected, so we remove
+                    // them from the explicit selection
                     it.recursiveUnselectChildren(selectionState)
                 }
             }
@@ -495,4 +525,3 @@ sealed class ChoiceMode(
         override fun toggleSelection(selectedAncestor: Category?, category: Category) {}
     }
 }
-

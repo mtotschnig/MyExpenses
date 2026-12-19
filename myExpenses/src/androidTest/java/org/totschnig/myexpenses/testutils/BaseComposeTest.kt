@@ -3,21 +3,33 @@ package org.totschnig.myexpenses.testutils
 import androidx.annotation.StringRes
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
-import androidx.compose.ui.test.*
-import androidx.compose.ui.test.junit4.createEmptyComposeRule
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.click
+import androidx.compose.ui.test.hasAnyDescendant
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
+import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.onChildren
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
 import org.junit.Rule
 import org.totschnig.myexpenses.activity.ProtectedFragmentActivity
-import org.totschnig.myexpenses.compose.TEST_TAG_LIST
+import org.totschnig.myexpenses.compose.TestTags
 import org.totschnig.myexpenses.compose.amountProperty
 import org.totschnig.myexpenses.compose.headerProperty
 import timber.log.Timber
 
 abstract class BaseComposeTest<A : ProtectedFragmentActivity> : BaseUiTest<A>() {
     val listNode: SemanticsNodeInteraction
-        get() = composeTestRule.onNodeWithTag(TEST_TAG_LIST)
+        get() = composeTestRule.onNodeWithTag(TestTags.LIST)
 
     val listNodeUnmerged: SemanticsNodeInteraction
-        get() = composeTestRule.onNodeWithTag(TEST_TAG_LIST, useUnmergedTree = true)
+        get() = composeTestRule.onNodeWithTag(TestTags.LIST, useUnmergedTree = true)
 
     @get:Rule
     val composeTestRule = createEmptyComposeRule()
@@ -26,9 +38,9 @@ abstract class BaseComposeTest<A : ProtectedFragmentActivity> : BaseUiTest<A>() 
         text: String,
         position: Int,
         substring: Boolean = true,
-        anyDescendant: Boolean = false,
+        anyDescendant: Boolean = false
     ) {
-        composeTestRule.onNodeWithTag(TEST_TAG_LIST)
+        composeTestRule.onNodeWithTag(TestTags.LIST)
             .assertTextAtPosition(text, position, substring, anyDescendant)
     }
 
@@ -36,7 +48,7 @@ abstract class BaseComposeTest<A : ProtectedFragmentActivity> : BaseUiTest<A>() 
         text: String,
         position: Int,
         substring: Boolean = true,
-        anyDescendant: Boolean = false,
+        anyDescendant: Boolean = false
     ) {
         val nodeInteraction = onChildren()[position]
         if (anyDescendant) {
@@ -74,7 +86,7 @@ abstract class BaseComposeTest<A : ProtectedFragmentActivity> : BaseUiTest<A>() 
         @StringRes resId: Int,
         listNode: SemanticsNodeInteraction = this.listNode,
         position: Int = 0,
-        onLongClick: Boolean = false,
+        onLongClick: Boolean = false
     ) {
         clickContextItem(resId, listNode.onChildren()[position], onLongClick)
     }
@@ -82,7 +94,7 @@ abstract class BaseComposeTest<A : ProtectedFragmentActivity> : BaseUiTest<A>() 
     fun clickContextItem(
         @StringRes resId: Int,
         itemNode: SemanticsNodeInteraction,
-        onLongClick: Boolean = false,
+        onLongClick: Boolean = false
     ) {
         itemNode.performTouchInput {
             if (onLongClick) longClick() else click()
@@ -92,6 +104,4 @@ abstract class BaseComposeTest<A : ProtectedFragmentActivity> : BaseUiTest<A>() 
         }
         composeTestRule.onNodeWithText(getString(resId)).performClick()
     }
-
-
 }

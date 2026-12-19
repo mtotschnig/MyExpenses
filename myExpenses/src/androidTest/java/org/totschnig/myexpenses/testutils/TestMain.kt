@@ -26,8 +26,7 @@ import org.junit.rules.RuleChain
 import org.junit.rules.TestRule
 import org.totschnig.myexpenses.BuildConfig
 import org.totschnig.myexpenses.R
-import org.totschnig.myexpenses.compose.TEST_TAG_ACCOUNTS
-import org.totschnig.myexpenses.compose.TEST_TAG_OVERFLOW_MENU_TRANSACTIONS
+import org.totschnig.myexpenses.compose.TestTags
 import org.totschnig.myexpenses.dialog.MenuItem
 import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.test.espresso.SettingsTest
@@ -62,7 +61,7 @@ abstract class TestMain(locale: String?) : BaseMyExpensesTest() {
                 // Expand Portfolio
                 composeTestRule.onNode(
                     hasText(getString(R.string.Sub_2_1)) and
-                        hasAnyAncestor(hasTestTag(TEST_TAG_ACCOUNTS))
+                        hasAnyAncestor(hasTestTag(TestTags.Accounts.ROOT))
                 ).performClick()
                 if (shouldTakeScreenShot) {
                     Thread.sleep(1000)
@@ -77,7 +76,7 @@ abstract class TestMain(locale: String?) : BaseMyExpensesTest() {
                 }
                 clickMenuItemOverflowCompose(
                     MenuItem.Reset.testTag,
-                    menuTestTag = TEST_TAG_OVERFLOW_MENU_TRANSACTIONS
+                    menuTestTag = TestTags.Transactions.OVERFLOW_MENU
                 )
                 composeTestRule.waitForIdle()
                 try {
@@ -97,13 +96,13 @@ abstract class TestMain(locale: String?) : BaseMyExpensesTest() {
                 pressBack()
                 clickMenuItemOverflowCompose(
                     MenuItem.Distribution.testTag,
-                    menuTestTag = TEST_TAG_OVERFLOW_MENU_TRANSACTIONS
+                    menuTestTag = TestTags.Transactions.OVERFLOW_MENU
                 )
                 takeScreenshot("3_distribution")
                 pressBack()
                 clickMenuItemOverflowCompose(
                     MenuItem.History.testTag,
-                    menuTestTag = TEST_TAG_OVERFLOW_MENU_TRANSACTIONS
+                    menuTestTag = TestTags.Transactions.OVERFLOW_MENU
                 )
                 clickMenuItem(R.id.GROUPING_COMMAND)
                 onView(withText(R.string.grouping_month)).perform(click())
@@ -151,7 +150,7 @@ abstract class TestMain(locale: String?) : BaseMyExpensesTest() {
                 takeScreenshot("1_summarize")
                 clickMenuItemOverflowCompose(
                     MenuItem.Distribution.testTag,
-                    menuTestTag = TEST_TAG_OVERFLOW_MENU_TRANSACTIONS
+                    menuTestTag = TestTags.Transactions.OVERFLOW_MENU
                 )
                 if (shouldTakeScreenShot) {
                     Thread.sleep(1000)
@@ -160,7 +159,7 @@ abstract class TestMain(locale: String?) : BaseMyExpensesTest() {
                 pressBack()
                 clickMenuItemOverflowCompose(
                     MenuItem.History.testTag,
-                    menuTestTag = TEST_TAG_OVERFLOW_MENU_TRANSACTIONS
+                    menuTestTag = TestTags.Transactions.OVERFLOW_MENU
                 )
                 clickMenuItem(R.id.GROUPING_COMMAND)
                 onView(withText(R.string.grouping_month)).perform(click())

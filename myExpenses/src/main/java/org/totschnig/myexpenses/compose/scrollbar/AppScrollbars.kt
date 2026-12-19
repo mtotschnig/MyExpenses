@@ -79,10 +79,11 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.delay
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.compose.AppTheme
-import org.totschnig.myexpenses.compose.TEST_TAG_LIST
+import org.totschnig.myexpenses.compose.TestTags
 import org.totschnig.myexpenses.compose.simpleStickyHeader
 import timber.log.Timber
 
@@ -100,8 +101,8 @@ fun LazyColumnWithScrollbarAndBottomPadding(
     groupCount: Int = 0,
     withFab: Boolean = true,
     verticalArrangement: Arrangement.Vertical = Arrangement.Top,
-    testTag: String = TEST_TAG_LIST,
-    content: LazyListScope.() -> Unit,
+    testTag: String = TestTags.LIST,
+    content: LazyListScope.() -> Unit
 ) {
     LazyColumnWithScrollbar(
         modifier = modifier,
@@ -111,8 +112,11 @@ fun LazyColumnWithScrollbarAndBottomPadding(
         groupCount = groupCount,
         contentPadding = PaddingValues(
             bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() +
-                    if (withFab)
-                        dimensionResource(R.dimen.fab_related_bottom_padding) else 0.dp
+                if (withFab) {
+                    dimensionResource(R.dimen.fab_related_bottom_padding)
+                } else {
+                    0.dp
+                }
         ),
         verticalArrangement = verticalArrangement,
         testTag = testTag,
@@ -129,8 +133,8 @@ fun LazyColumnWithScrollbar(
     groupCount: Int = 0,
     contentPadding: PaddingValues = PaddingValues(0.dp),
     verticalArrangement: Arrangement.Vertical = Arrangement.Top,
-    testTag: String = TEST_TAG_LIST,
-    content: LazyListScope.() -> Unit,
+    testTag: String = TestTags.LIST,
+    content: LazyListScope.() -> Unit
 ) {
     val totalItems = itemsAvailable + groupCount
     Box(modifier = modifier) {
@@ -176,7 +180,7 @@ fun ColumnWithScrollbar(
     modifier: Modifier = Modifier,
     fastScroll: Boolean = false,
     verticalArrangement: Arrangement.Vertical = Arrangement.Top,
-    content: @Composable ColumnScope.() -> Unit,
+    content: @Composable ColumnScope.() -> Unit
 ) {
     val state = rememberScrollState()
     Box(modifier = modifier) {
@@ -212,8 +216,6 @@ fun ColumnWithScrollbar(
     }
 }
 
-
-
 /**
  * A simple [Scrollbar].
  * Its thumb disappears when the scrolling container is dormant.
@@ -225,7 +227,7 @@ fun ColumnWithScrollbar(
 fun ScrollableState.DecorativeScrollbar(
     state: ScrollbarState,
     orientation: Orientation,
-    modifier: Modifier = Modifier,
+    modifier: Modifier = Modifier
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     Scrollbar(
@@ -236,9 +238,9 @@ fun ScrollableState.DecorativeScrollbar(
         thumb = {
             DecorativeScrollbarThumb(
                 interactionSource = interactionSource,
-                orientation = orientation,
+                orientation = orientation
             )
-        },
+        }
     )
 }
 
@@ -255,7 +257,7 @@ fun ScrollableState.DraggableScrollbar(
     state: ScrollbarState,
     orientation: Orientation,
     onThumbMoved: (Float) -> Unit,
-    modifier: Modifier = Modifier,
+    modifier: Modifier = Modifier
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     Scrollbar(
@@ -266,10 +268,10 @@ fun ScrollableState.DraggableScrollbar(
         thumb = {
             DraggableScrollbarThumb(
                 interactionSource = interactionSource,
-                orientation = orientation,
+                orientation = orientation
             )
         },
-        onThumbMoved = onThumbMoved,
+        onThumbMoved = onThumbMoved
     )
 }
 
@@ -279,7 +281,7 @@ fun ScrollableState.DraggableScrollbar(
 @Composable
 private fun ScrollableState.DecorativeScrollbarThumb(
     interactionSource: InteractionSource,
-    orientation: Orientation,
+    orientation: Orientation
 ) {
     Box(
         modifier = Modifier
@@ -289,7 +291,7 @@ private fun ScrollableState.DecorativeScrollbarThumb(
                     Horizontal -> height(4.dp).fillMaxWidth()
                 }
             }
-            .scrollThumb(this, interactionSource),
+            .scrollThumb(this, interactionSource)
     )
 }
 
@@ -299,7 +301,7 @@ private fun ScrollableState.DecorativeScrollbarThumb(
 @Composable
 private fun ScrollableState.DraggableScrollbarThumb(
     interactionSource: InteractionSource,
-    orientation: Orientation,
+    orientation: Orientation
 ) {
     Box(
         modifier = Modifier
@@ -309,15 +311,14 @@ private fun ScrollableState.DraggableScrollbarThumb(
                     Horizontal -> height(12.dp).fillMaxWidth()
                 }
             }
-            .scrollThumb(this, interactionSource),
+            .scrollThumb(this, interactionSource)
     )
 }
-
 
 @Composable
 private fun Modifier.scrollThumb(
     scrollableState: ScrollableState,
-    interactionSource: InteractionSource,
+    interactionSource: InteractionSource
 ): Modifier {
     val colorState = scrollbarThumbColor(scrollableState, interactionSource)
     Timber.d("colorState %s", colorState.value)
@@ -365,14 +366,14 @@ private class ScrollThumbNode(var colorProducer: ColorProducer) : DrawModifierNo
 @Composable
 private fun scrollbarThumbColor(
     scrollableState: ScrollableState,
-    interactionSource: InteractionSource,
+    interactionSource: InteractionSource
 ): State<Color> {
     var thumbState by remember { mutableStateOf(ThumbState.Inactive) }
     val pressed by interactionSource.collectIsPressedAsState()
     val hovered by interactionSource.collectIsHoveredAsState()
     val dragged by interactionSource.collectIsDraggedAsState()
     val active = (scrollableState.canScrollForward || scrollableState.canScrollBackward) &&
-            (pressed || hovered || dragged || scrollableState.isScrollInProgress)
+        (pressed || hovered || dragged || scrollableState.isScrollInProgress)
 
     val color = animateColorAsState(
         targetValue = when (thumbState) {
@@ -381,9 +382,9 @@ private fun scrollbarThumbColor(
             ThumbState.Dormant -> Color.Transparent
         },
         animationSpec = SpringSpec(
-            stiffness = Spring.StiffnessLow,
+            stiffness = Spring.StiffnessLow
         ),
-        label = "Scrollbar thumb color",
+        label = "Scrollbar thumb color"
     )
 
     LaunchedEffect(active, thumbState) {
@@ -392,12 +393,14 @@ private fun scrollbarThumbColor(
             active -> {
                 thumbState = ThumbState.Active
             }
+
             // If the state is Inactive (either initially or after being Active),
             // start a timer to fade to Dormant.
             thumbState == ThumbState.Inactive -> {
-                delay(SCROLLBAR_INACTIVE_TO_DORMANT_TIME_IN_MS)
+                delay(SCROLLBAR_INACTIVE_TO_DORMANT_TIME_IN_MS.milliseconds)
                 thumbState = ThumbState.Dormant
             }
+
             // If the state is Active but the user is no longer interacting,
             // transition to Inactive, which will then trigger the case above.
             thumbState == ThumbState.Active -> {
@@ -412,7 +415,7 @@ private fun scrollbarThumbColor(
 private enum class ThumbState {
     Active,
     Inactive,
-    Dormant,
+    Dormant
 }
 
 @Preview

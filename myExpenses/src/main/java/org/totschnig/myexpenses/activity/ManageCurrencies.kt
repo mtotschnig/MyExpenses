@@ -51,7 +51,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.compose.AppTheme
-import org.totschnig.myexpenses.compose.TEST_TAG_LIST
+import org.totschnig.myexpenses.compose.TestTags
 import org.totschnig.myexpenses.compose.currencies.EditCurrencyDialog
 import org.totschnig.myexpenses.injector
 import org.totschnig.myexpenses.model.CommodityType
@@ -70,7 +70,6 @@ class ManageCurrencies : ProtectedFragmentActivity() {
 
         setContent {
             AppTheme {
-
                 var editingCurrency by rememberSaveable { mutableStateOf<CurrencyUnit?>(null) }
                 var showEditDialog by rememberSaveable { mutableStateOf(false) }
                 var isSaving by rememberSaveable { mutableStateOf(false) }
@@ -99,7 +98,13 @@ class ManageCurrencies : ProtectedFragmentActivity() {
                 LaunchedEffect(updateComplete) {
                     updateComplete?.let {
                         if (it > 0) {
-                            showSnackBar(getString(R.string.change_fraction_digits_result, it, editingCurrency?.code))
+                            showSnackBar(
+                                getString(
+                                    R.string.change_fraction_digits_result,
+                                    it,
+                                    editingCurrency?.code
+                                )
+                            )
                         }
                         showEditDialog = false
                         isSaving = false
@@ -127,7 +132,14 @@ class ManageCurrencies : ProtectedFragmentActivity() {
                         currency = editingCurrency,
                         defaultType = tabs[pagerState.currentPage],
                         onDismiss = { showEditDialog = false },
-                        onConfirm = { code, symbol, fractionDigits, label, commodityType, shouldUpdate ->
+                        onConfirm = {
+                                code,
+                                symbol,
+                                fractionDigits,
+                                label,
+                                commodityType,
+                                shouldUpdate
+                            ->
                             errorMessage = null
                             isSaving = true
                             if (editingCurrency != null) {
@@ -139,10 +151,18 @@ class ManageCurrencies : ProtectedFragmentActivity() {
                                     label,
                                     editingCurrency!!.code.takeIf { it != code },
                                     editingCurrency!!.fractionDigits.takeIf { shouldUpdate },
-                                    commodityType.takeIf { !Utils.isKnownCurrency(editingCurrency!!.code) }
+                                    commodityType.takeIf {
+                                        !Utils.isKnownCurrency(editingCurrency!!.code)
+                                    }
                                 )
                             } else {
-                                viewModel.newCurrency(code, symbol, fractionDigits, label, commodityType)
+                                viewModel.newCurrency(
+                                    code,
+                                    symbol,
+                                    fractionDigits,
+                                    label,
+                                    commodityType
+                                )
                             }
                         },
                         isCurrencyUsed = { viewModel.isCurrencyUsed(it) },
@@ -195,7 +215,9 @@ class ManageCurrencies : ProtectedFragmentActivity() {
                         FloatingActionButton(onClick = { openEditDialog(null) }) {
                             Icon(
                                 Icons.Default.Add,
-                                contentDescription = stringResource(R.string.dialog_title_new_currency)
+                                contentDescription = stringResource(
+                                    R.string.dialog_title_new_currency
+                                )
                             )
                         }
                     }
@@ -226,7 +248,7 @@ class ManageCurrencies : ProtectedFragmentActivity() {
 fun CurrencyListView(
     units: List<CurrencyUnit>,
     onEdit: (CurrencyUnit) -> Unit,
-    onDelete: (CurrencyUnit) -> Unit,
+    onDelete: (CurrencyUnit) -> Unit
 ) {
     if (units.isEmpty()) {
         Box(
@@ -239,7 +261,7 @@ fun CurrencyListView(
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
-                .testTag(TEST_TAG_LIST)
+                .testTag(TestTags.LIST)
         ) {
             items(units, key = { it.code }) { unit ->
                 var showMenu by remember { mutableStateOf(false) }
@@ -247,7 +269,7 @@ fun CurrencyListView(
                 ListItem(
                     modifier = Modifier
                         .animateItem()
-                        .clickable{ showMenu = true },
+                        .clickable { showMenu = true },
                     leadingContent = {
                         Text(
                             text = unit.code,
@@ -261,18 +283,25 @@ fun CurrencyListView(
                     },
                     headlineContent = {
                         Text(
-                            unit.description + (unit.symbol.takeIf { it != unit.code }?.let {
-                                " ($it)"
-                            } ?: "")
+                            unit.description + (
+                                unit.symbol.takeIf { it != unit.code }?.let {
+                                    " ($it)"
+                                } ?: ""
+                                )
                         )
                     },
                     supportingContent = {
-                        Text("${stringResource(R.string.number_of_fraction_digits)}: ${unit.fractionDigits}")
+                        Text(
+                            "${stringResource(
+                                R.string.number_of_fraction_digits
+                            )}: ${unit.fractionDigits}"
+                        )
                     },
                     trailingContent = {
                         DropdownMenu(
                             expanded = showMenu,
-                            onDismissRequest = { showMenu = false }) {
+                            onDismissRequest = { showMenu = false }
+                        ) {
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.menu_edit)) },
                                 onClick = {

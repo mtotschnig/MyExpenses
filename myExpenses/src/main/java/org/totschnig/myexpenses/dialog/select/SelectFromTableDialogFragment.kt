@@ -24,7 +24,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.fragment.app.viewModels
 import org.totschnig.myexpenses.MyApplication
-import org.totschnig.myexpenses.compose.TEST_TAG_SELECT_DIALOG
+import org.totschnig.myexpenses.compose.TestTags
 import org.totschnig.myexpenses.compose.scrollbar.LazyColumnWithScrollbar
 import org.totschnig.myexpenses.compose.select
 import org.totschnig.myexpenses.compose.toggle
@@ -118,7 +118,7 @@ abstract class SelectFromTableDialogFragment(private val withNullItem: Boolean) 
                     LazyColumnWithScrollbar(
                         modifier = Modifier
                             .dialogPadding()
-                            .testTag(TEST_TAG_SELECT_DIALOG),
+                            .testTag(TestTags.Dialog.SELECT),
                         itemsAvailable = data.items.size
                     ) {
                         items(data.items.size) {
@@ -138,11 +138,13 @@ abstract class SelectFromTableDialogFragment(private val withNullItem: Boolean) 
                                 if (choiceMode == AbsListView.CHOICE_MODE_MULTIPLE) {
                                     Checkbox(
                                         checked = selected,
-                                        onCheckedChange = { onSelect(dataHolder) })
+                                        onCheckedChange = { onSelect(dataHolder) }
+                                    )
                                 } else {
                                     RadioButton(
                                         selected = selected,
-                                        onClick = { onSelect(dataHolder) })
+                                        onClick = { onSelect(dataHolder) }
+                                    )
                                 }
                             }
                         }

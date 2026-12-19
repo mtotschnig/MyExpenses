@@ -99,12 +99,7 @@ import org.totschnig.myexpenses.activity.StartScreen
 import org.totschnig.myexpenses.compose.ColoredAmountText
 import org.totschnig.myexpenses.compose.LocalCurrencyFormatter
 import org.totschnig.myexpenses.compose.OverFlowMenu
-import org.totschnig.myexpenses.compose.TEST_TAG_ACCOUNT_LABEL
-import org.totschnig.myexpenses.compose.TEST_TAG_BALANCE_AMOUNT
-import org.totschnig.myexpenses.compose.TEST_TAG_BALANCE_HEADER
-import org.totschnig.myexpenses.compose.TEST_TAG_CAB
-import org.totschnig.myexpenses.compose.TEST_TAG_FAB_TRANSACTIONS
-import org.totschnig.myexpenses.compose.TEST_TAG_PAGER
+import org.totschnig.myexpenses.compose.TestTags
 import org.totschnig.myexpenses.compose.TooltipIconButton
 import org.totschnig.myexpenses.compose.accounts.AccountEvent
 import org.totschnig.myexpenses.compose.accounts.AccountEventHandler
@@ -242,7 +237,7 @@ fun TransactionScreen(
                         },
                         title = {
                             ColoredAmountText(
-                                modifier = Modifier.testTag(TEST_TAG_CAB),
+                                modifier = Modifier.testTag(TestTags.CAB),
                                 prefix = "${viewModel.selectionState.value.size}  (Σ: ",
                                 amount = viewModel.selectedTransactionSum,
                                 currency = currentAccount.currencyUnit,
@@ -370,7 +365,7 @@ fun TransactionScreen(
                 FloatingActionButton(
                     onClick = { },
                     modifier = Modifier
-                        .testTag(TEST_TAG_FAB_TRANSACTIONS)
+                        .testTag(TestTags.Transactions.FAB)
                         .semantics { disabled() },
                     containerColor = MaterialTheme.colorScheme.surfaceVariant,
                     contentColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f),
@@ -407,7 +402,7 @@ fun TransactionScreen(
 
                     if (primaryAction != null) {
                         FloatingActionButtonMenu(
-                            modifier = Modifier.testTag(TEST_TAG_FAB_TRANSACTIONS),
+                            modifier = Modifier.testTag(TestTags.Transactions.FAB),
                             primaryAction = primaryAction,
                             isStandard = fabStyleState == FabStyle.Standard,
                             containerColor = accountColor,
@@ -534,7 +529,7 @@ fun TransactionScreen(
                 HorizontalPager(
                     modifier = Modifier
                         .fillMaxSize()
-                        .testTag(TEST_TAG_PAGER)
+                        .testTag(TestTags.PAGER)
                         .semantics {
                             collectionInfo = CollectionInfo(1, accountList.size)
                         },
@@ -646,7 +641,7 @@ private fun BalanceHeader(
 
     Row(
         modifier = modifier
-            .testTag(TEST_TAG_BALANCE_HEADER)
+            .testTag(TestTags.Accounts.BALANCE_HEADER)
             .semantics {
                 role = Role.Button
             }
@@ -780,7 +775,7 @@ private fun AccountLabel(
     modifier: Modifier = Modifier
 ) {
     Text(
-        modifier = modifier.testTag(TEST_TAG_ACCOUNT_LABEL),
+        modifier = modifier.testTag(TestTags.Accounts.LABEL),
         text = account.labelV2(LocalContext.current),
         style = MaterialTheme.typography.titleMedium,
         maxLines = 1,
@@ -820,7 +815,7 @@ private fun BalanceSection(
             )
         ) {
             ColoredAmountText(
-                modifier = Modifier.testTag(TEST_TAG_BALANCE_AMOUNT),
+                modifier = Modifier.testTag(TestTags.Accounts.BALANCE_AMOUNT),
                 amount = balance,
                 currency = account.currencyUnit,
                 fontWeight = FontWeight.SemiBold,

@@ -9,7 +9,6 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
@@ -85,7 +84,6 @@ fun Budget(
     onChangeSort: ((Sort) -> Unit)? = null,
     contentPadding: PaddingValues = PaddingValues(0.dp)
 ) {
-
     Column(
         modifier = modifier.conditional(category.level == 0) {
             conditional(narrowScreen) {
@@ -133,7 +131,8 @@ fun Budget(
             val withRollOverColumn = hasRolloverNext || editRollOver != null
             val numberOfColumns = if (withRollOverColumn) 4 else 3
             val tableWidth =
-                breakPoint * (labelFraction + numberOfColumns * numberFraction) + DividerDefaults.Thickness * numberOfColumns
+                breakPoint * (LABEL_FRACTION + numberOfColumns * NUMBER_FRACTION) +
+                    DividerDefaults.Thickness * numberOfColumns
             Header(
                 withRollOverColumn,
                 narrowScreen,
@@ -143,7 +142,7 @@ fun Budget(
             )
             HorizontalDivider(modifier = if (narrowScreen) Modifier.width(tableWidth) else Modifier)
             LazyColumn(
-                modifier = Modifier.testTag(TEST_TAG_LIST),
+                modifier = Modifier.testTag(TestTags.LIST),
                 verticalArrangement = Arrangement.Center,
                 contentPadding = contentPadding
             ) {
@@ -157,12 +156,14 @@ fun Budget(
                         editRollOver,
                         narrowScreen
                     )
-                    HorizontalDivider(modifier = if (narrowScreen) Modifier.width(tableWidth) else Modifier)
+                    HorizontalDivider(
+                        modifier = if (narrowScreen) Modifier.width(tableWidth) else Modifier
+                    )
                 }
                 category.children.forEach { model ->
                     item(key = model.id) {
                         Budget(
-                            modifier = Modifier.testTag(TEST_TAG_ROW),
+                            modifier = Modifier.testTag(TestTags.ROW),
                             category = model,
                             expansionMode = expansionMode,
                             currency = currency,
@@ -188,11 +189,11 @@ private fun Summary(
     onShowTransactions: () -> Unit,
     hasRolloverNext: Boolean,
     editRollOver: SnapshotStateMap<Long, Long>?,
-    narrowScreen: Boolean,
+    narrowScreen: Boolean
 ) {
     Row(
         modifier = Modifier
-            .testTag(TEST_TAG_HEADER)
+            .testTag(TestTags.HEADER)
             .height(IntrinsicSize.Min),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -216,8 +217,8 @@ private fun Summary(
 }
 
 val breakPoint = 600.dp
-const val labelFraction = 0.35f
-const val numberFraction = 0.2f
+const val LABEL_FRACTION = 0.35f
+const val NUMBER_FRACTION = 0.2f
 val columnPadding = 8.dp
 
 private fun Modifier.labelColumn(scope: RowScope, narrowScreen: Boolean) =
@@ -230,7 +231,7 @@ private fun Modifier.labelColumn(scope: RowScope, narrowScreen: Boolean) =
 private fun Modifier.numberColumn(
     scope: RowScope,
     narrowScreen: Boolean,
-    isLast: Boolean = false,
+    isLast: Boolean = false
 ): Modifier =
     conditional(
         narrowScreen,
@@ -244,14 +245,14 @@ private fun Header(
     narrowScreen: Boolean,
     showChart: Boolean,
     currentSort: Sort,
-    onChangeSort: (Sort) -> Unit,
+    onChangeSort: (Sort) -> Unit
 ) {
     @Composable
     fun RowScope.HeaderCell(
         stringRes: Int,
         sort: Sort? = null,
         color: Color? = null,
-        isNumberColumn: Boolean = true,
+        isNumberColumn: Boolean = true
     ) {
         Row(
             modifier = Modifier
@@ -278,12 +279,15 @@ private fun Header(
                 modifier = Modifier.weight(1f),
                 textAlign = TextAlign.Center,
                 fontWeight = FontWeight.Bold,
-                text = stringResource(id = stringRes),
+                text = stringResource(id = stringRes)
             )
             if (currentSort == sort) {
                 Icon(
-                    imageVector = if (sort.isDescending) Icons.Default.ArrowDownward
-                    else Icons.Default.ArrowUpward,
+                    imageVector = if (sort.isDescending) {
+                        Icons.Default.ArrowDownward
+                    } else {
+                        Icons.Default.ArrowUpward
+                    },
                     contentDescription = null
                 )
             }
@@ -323,7 +327,7 @@ private fun BudgetCategoryRenderer(
     onShowTransactions: () -> Unit,
     hasRolloverNext: Boolean,
     editRollOver: SnapshotStateMap<Long, Long>?,
-    narrowScreen: Boolean,
+    narrowScreen: Boolean
 ) {
     Row(
         modifier = Modifier.height(IntrinsicSize.Min).minimumInteractiveComponentSize(),
@@ -340,11 +344,17 @@ private fun BudgetCategoryRenderer(
             if (category.children.isNotEmpty()) {
                 IconButton(onClick = { expansionMode.toggle(category = category) }) {
                     Icon(
-                        imageVector = if (isExpanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+                        imageVector = if (isExpanded) {
+                            Icons.Default.ExpandLess
+                        } else {
+                            Icons.Default.ExpandMore
+                        },
                         contentDescription = stringResource(
-                            id = if (isExpanded)
-                                R.string.collapse else
+                            id = if (isExpanded) {
+                                R.string.collapse
+                            } else {
                                 R.string.expand
+                            }
                         )
                     )
                 }
@@ -371,19 +381,23 @@ private fun RowScope.BudgetNumbers(
     onShowTransactions: () -> Unit,
     hasRolloverNext: Boolean,
     editRollOver: SnapshotStateMap<Long, Long>?,
-    narrowScreen: Boolean,
+    narrowScreen: Boolean
 ) {
     val rollOverFromChildren = category.aggregateRollOverPrevious()
-    val totalBudget = category.budget.budget + category.budget.rollOverPrevious + rollOverFromChildren
+    val totalBudget =
+        category.budget.budget + category.budget.rollOverPrevious + rollOverFromChildren
 
-    //Allocation
+    // Allocation
     val allocation =
-        if (category.children.isEmpty()) totalBudget else
+        if (category.children.isEmpty()) {
+            totalBudget
+        } else {
             category.children.sumOf { it.budget.budget }
+        }
     Column(modifier = Modifier.numberColumn(this, narrowScreen)) {
         AmountText(
             modifier = Modifier
-                .testTag(TEST_TAG_BUDGET_BUDGET)
+                .testTag(TestTags.Budget.BUDGET)
                 .clickable(onClick = onBudgetEdit)
                 .fillMaxWidth(),
             amount = category.budget.budget,
@@ -412,26 +426,29 @@ private fun RowScope.BudgetNumbers(
             val errorIndication = if (isError) "!" else ""
             AmountText(
                 modifier = Modifier
-                    .testTag(TEST_TAG_BUDGET_ALLOCATION)
+                    .testTag(TestTags.Budget.ALLOCATION)
                     .fillMaxWidth(),
                 prefix = "$errorIndication(",
                 postfix = ")$errorIndication",
                 amount = allocation,
                 currency = currency,
                 textAlign = TextAlign.End,
-                color = if (isError)
-                    colorResource(id = R.color.colorErrorDialog) else Color.Unspecified
+                color = if (isError) {
+                    colorResource(id = R.color.colorErrorDialog)
+                } else {
+                    Color.Unspecified
+                }
             )
         }
     }
 
     VerticalDivider()
 
-    //Spent
+    // Spent
     val aggregateSum = category.aggregateSum
     AmountText(
         modifier = Modifier
-            .testTag(TEST_TAG_BUDGET_SPENT)
+            .testTag(TestTags.Budget.SPENT)
             .numberColumn(this, narrowScreen)
             .clickable(onClick = onShowTransactions),
         amount = aggregateSum,
@@ -443,7 +460,7 @@ private fun RowScope.BudgetNumbers(
     VerticalDivider()
     val withRollOverColumn = hasRolloverNext || editRollOver != null
 
-    //Remainder
+    // Remainder
     val remainder = totalBudget + aggregateSum
     Box(modifier = Modifier.numberColumn(this, narrowScreen, isLast = !withRollOverColumn)) {
         ColoredAmountText(
@@ -455,7 +472,7 @@ private fun RowScope.BudgetNumbers(
         )
     }
 
-    //Rollover
+    // Rollover
 
     if (withRollOverColumn) {
         VerticalDivider()
@@ -524,25 +541,20 @@ private fun RowScope.BudgetNumbers(
     }
 }
 
-fun Category.aggregateRollOverPrevious(): Long {
-    return children.sumOf {
-        it.budget.rollOverPrevious + it.aggregateRollOverPrevious()
-    }
+fun Category.aggregateRollOverPrevious(): Long = children.sumOf {
+    it.budget.rollOverPrevious + it.aggregateRollOverPrevious()
 }
 
-fun Category.aggregateRollOverNext(rollOverMap: Map<Long, Long>?): Long {
-    return children.sumOf {
-        (rollOverMap?.getOrDefault(it.id, it.budget.rollOverNext) ?: it.budget.rollOverNext) +
-                it.aggregateRollOverNext(rollOverMap)
-    }
+fun Category.aggregateRollOverNext(rollOverMap: Map<Long, Long>?): Long = children.sumOf {
+    (rollOverMap?.getOrDefault(it.id, it.budget.rollOverNext) ?: it.budget.rollOverNext) +
+        it.aggregateRollOverNext(rollOverMap)
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ChipGroup(
     modifier: Modifier = Modifier,
     budget: Budget?,
-    criteria: List<SimpleCriterion<*>>,
+    criteria: List<SimpleCriterion<*>>
 ) {
     val context = LocalContext.current
     FlowRow(
@@ -550,9 +562,20 @@ fun ChipGroup(
         verticalArrangement = Arrangement.spacedBy(4.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp)
     ) {
-        ((budget?.let { listOf(stringResource(R.string.account) to it.label(context)) } ?: emptyList()) +
-                criteria.map { stringResource(it.displayInfo.title) to  it.prettyPrint(context) })
-            .forEach { FilterItem(it.first, it. second) }
+        (
+            (
+                budget?.let {
+                    listOf(stringResource(R.string.account) to it.label(context))
+                }
+                    ?: emptyList()
+                ) +
+                criteria.map {
+                    stringResource(it.displayInfo.title) to it.prettyPrint(
+                        context
+                    )
+                }
+            )
+            .forEach { FilterItem(it.first, it.second) }
     }
 }
 
@@ -573,6 +596,6 @@ fun FilterItem(title: String?, filter: String) {
             )
             .defaultMinSize(minHeight = 32.dp)
             .padding(horizontal = 8.dp)
-            .wrapContentHeight(Alignment.CenterVertically),
+            .wrapContentHeight(Alignment.CenterVertically)
     )
 }

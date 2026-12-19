@@ -103,7 +103,7 @@ import org.totschnig.myexpenses.compose.AmountEdit
 import org.totschnig.myexpenses.compose.AmountText
 import org.totschnig.myexpenses.compose.LocalCurrencyFormatter
 import org.totschnig.myexpenses.compose.LocalDateFormatter
-import org.totschnig.myexpenses.compose.TEST_TAG_DIALOG
+import org.totschnig.myexpenses.compose.TestTags
 import org.totschnig.myexpenses.compose.conditional
 import org.totschnig.myexpenses.compose.currencies.EditCurrencyDialog
 import org.totschnig.myexpenses.model.AccountType
@@ -169,7 +169,7 @@ fun TradeScreen(
     ) {
         Surface(
             modifier = Modifier
-                .testTag(TEST_TAG_DIALOG)
+                .testTag(TestTags.Dialog.DIALOG)
                 .conditional(
                     isLarge,
                     ifTrue = {

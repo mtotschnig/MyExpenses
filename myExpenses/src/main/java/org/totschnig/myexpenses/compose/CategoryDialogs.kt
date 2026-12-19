@@ -171,7 +171,7 @@ fun CategoryEdit(
             Spacer(modifier = Modifier.height(fieldPadding))
         }
         OutlinedTextField(
-            modifier = Modifier.testTag(TEST_TAG_EDIT_TEXT),
+            modifier = Modifier.testTag(TestTags.EDIT_TEXT),
             label = { Text(stringResource(id = R.string.label)) },
             value = label,
             isError = isError != null,
