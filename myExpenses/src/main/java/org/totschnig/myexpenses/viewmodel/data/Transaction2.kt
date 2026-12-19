@@ -129,8 +129,12 @@ data class Transaction2(
     val type: Byte = FLAG_NEUTRAL,
     val isSameCurrency: Boolean = true,
     val isPortfolio: Boolean = false,
-    val headerId: Int = 0
+    val headerId: Int = 0,
+    val aggregateAmount: Long? = null
 ) : Parcelable {
+
+    val sumAmount: Long
+        get() = aggregateAmount ?: displayAmount.amountMinor
 
     val isSplit: Boolean
         get() = catId == SPLIT_CATID
@@ -354,6 +358,9 @@ fun List<Transaction2>.pickForMerge(
         } else {
             firstOrNull { it.currency == homeCurrency } ?: first()
         }
-        candidate.copy(type = FLAG_NEUTRAL)
+        candidate.copy(
+            type = FLAG_NEUTRAL,
+            aggregateAmount = sumOf { it.displayAmount.amountMinor }
+        )
     }
 }

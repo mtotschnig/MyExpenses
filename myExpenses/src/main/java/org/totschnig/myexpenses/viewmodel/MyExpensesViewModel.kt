@@ -264,7 +264,7 @@ open class MyExpensesViewModel(
     fun expansionHandler(key: String) = DataStoreExpansionHandler(key, dataStore, viewModelScope)
 
     val selectedTransactionSum: Long
-        get() = selectionState.value.sumOf { it.amount.amountMinor }
+        get() = selectionState.value.sumOf { it.sumAmount }
 
     @Parcelize
     data class SelectionInfo(
@@ -275,7 +275,8 @@ open class MyExpensesViewModel(
         val isSplit: Boolean,
         val crStatus: CrStatus,
         val accountType: Long?,
-        val isPortfolio: Boolean
+        val isPortfolio: Boolean,
+        val sumAmount: Long = amount.amountMinor
     ) : Parcelable {
         constructor(transaction: Transaction2) : this(
             transaction.id,
@@ -285,7 +286,8 @@ open class MyExpensesViewModel(
             transaction.isSplit,
             transaction.crStatus,
             transaction.accountType,
-            transaction.isPortfolio
+            transaction.isPortfolio,
+            transaction.sumAmount
         )
 
         val isTransfer: Boolean
