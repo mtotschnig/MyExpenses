@@ -58,6 +58,9 @@
     <ID>CyclomaticComplexMethod:Debt.kt:@Composable fun DebtRenderer</ID>
     <ID>CyclomaticComplexMethod:DeepLinkActivity.kt:DeepLinkActivity$override fun onCreate</ID>
     <ID>CyclomaticComplexMethod:EditCurrencyDialog.kt:@Composable fun EditCurrencyDialog</ID>
+    <ID>CyclomaticComplexMethod:EventRecurrence.kt:EventRecurrence$fun parse</ID>
+    <ID>CyclomaticComplexMethod:EventRecurrence.kt:EventRecurrence$override fun equals: Boolean</ID>
+    <ID>CyclomaticComplexMethod:EventRecurrenceFormatter.kt:EventRecurrenceFormatter$fun getRepeatString: String?</ID>
     <ID>CyclomaticComplexMethod:ExpenseEdit.kt:ExpenseEdit$override fun onCreate</ID>
     <ID>CyclomaticComplexMethod:ExpenseEdit.kt:ExpenseEdit$private fun onSaved</ID>
     <ID>CyclomaticComplexMethod:ExportDialogFragment.kt:ExportDialogFragment$override fun onClick</ID>
@@ -173,10 +176,14 @@
     <ID>EnumNaming:TransactionChange.kt:TransactionChange.Type$unarchive</ID>
     <ID>EnumNaming:TransactionChange.kt:TransactionChange.Type$unsplit</ID>
     <ID>EnumNaming:TransactionChange.kt:TransactionChange.Type$updated</ID>
+    <ID>ExceptionRaisedInUnexpectedLocation:EventRecurrence.kt:EventRecurrence$override fun hashCode: Int</ID>
     <ID>ExplicitItLambdaParameter:CSVParser.kt:CSVParser${ it -&gt; saveGetFromRecord(record, it).takeIf { it.isNotEmpty() }?.let { tagList -&gt; val tokenizer = StringTokenizer(tagList) tokenizer.quoteMatcher = StringMatcherFactory.INSTANCE.quoteMatcher() tokenizer.delimiterMatcher = StringMatcherFactory.INSTANCE.commaMatcher() with(tokenizer.tokenList.filterNotNull()) { transaction.addTags(this) tags.addAll(this) } } }</ID>
     <ID>ForbiddenComment:CalculatorInputTest.kt:CalculatorInputTest$// TODO: Add more tests:</ID>
     <ID>ForbiddenComment:CalendarListPreferenceDialogFragmentCompat.kt:CalendarListPreferenceDialogFragmentCompat$//TODO: use Async Task Strict Mode violation</ID>
     <ID>ForbiddenComment:ContextualActionBarFragment.kt:ContextualActionBarFragment.&lt;no name provided&gt;$//TODO:should we convert the flat positions here?</ID>
+    <ID>ForbiddenComment:EventRecurrence.kt:EventRecurrence$/* * From RFC 2445 section 4.3.10: * * recur = "FREQ"=freq *( * ; either UNTIL or COUNT may appear in a 'recur', * ; but UNTIL and COUNT MUST NOT occur in the same 'recur' * * ( ";" "UNTIL" "=" enddate ) / * ( ";" "COUNT" "=" 1*DIGIT ) / * * ; the rest of these keywords are optional, * ; but MUST NOT occur more than once * * ( ";" "INTERVAL" "=" 1*DIGIT ) / * ( ";" "BYSECOND" "=" byseclist ) / * ( ";" "BYMINUTE" "=" byminlist ) / * ( ";" "BYHOUR" "=" byhrlist ) / * ( ";" "BYDAY" "=" bywdaylist ) / * ( ";" "BYMONTHDAY" "=" bymodaylist ) / * ( ";" "BYYEARDAY" "=" byyrdaylist ) / * ( ";" "BYWEEKNO" "=" bywknolist ) / * ( ";" "BYMONTH" "=" bymolist ) / * ( ";" "BYSETPOS" "=" bysplist ) / * ( ";" "WKST" "=" weekday ) / * ( ";" x-name "=" text ) * ) * * The rule parts are not ordered in any particular sequence. * * Examples: * FREQ=MONTHLY;INTERVAL=2;COUNT=10;BYDAY=1SU,-1SU * FREQ=YEARLY;INTERVAL=4;BYMONTH=11;BYDAY=TU;BYMONTHDAY=2,3,4,5,6,7,8 * * Strategy: * (1) Split the string at ';' boundaries to get an array of rule "parts". * (2) For each part, find substrings for left/right sides of '=' (name/value). * (3) Call a &lt;name&gt;-specific parsing function to parse the &lt;value&gt; into an * output field. * * By keeping track of which names we've seen in a bit vector, we can verify the * constraints indicated above (FREQ appears first, none of them appear more than once -- * though x-[name] would require special treatment), and we have either UNTIL or COUNT * but not both. * * In general, RFC 2445 property names (e.g. "FREQ") and enumerations ("TU") must * be handled in a case-insensitive fashion, but case may be significant for other * properties. We don't have any case-sensitive values in RRULE, except possibly * for the custom "X-" properties, but we ignore those anyway. Thus, we can trivially * convert the entire string to upper case and then use simple comparisons. * * Differences from previous version: * - allows lower-case property and enumeration values [optional] * - enforces that FREQ appears first * - enforces that only one of UNTIL and COUNT may be specified * - allows (but ignores) X-* parts * - improved validation on various values (e.g. UNTIL timestamps) * - error messages are more specific * * TODO: enforce additional constraints listed in RFC 5545, notably the "N/A" entries * in section 3.3.10. For example, if FREQ=WEEKLY, we should reject a rule that * includes a BYMONTHDAY part. */</ID>
+    <ID>ForbiddenComment:EventRecurrence.kt:EventRecurrence$/* TODO: replace with "if (freq != 0) throw" if nothing requires this */</ID>
+    <ID>ForbiddenComment:EventRecurrence.kt:EventRecurrence.Companion$* Determines whether two integer arrays contain identical elements. * * * The native implementation over-allocated the arrays (and may have stuff left over from * a previous run), so we can't just check the arrays -- the separately-maintained count * field also matters. We assume that a null array will have a count of zero, and that the * array can hold as many elements as the associated count indicates. * * * TODO: replace this with Arrays.equals() when the old parser goes away.</ID>
     <ID>ForbiddenComment:ImportSourceDialogFragment.kt:ImportSourceDialogFragment$//TODO: we should not depend on activity implementing MessageDialogListener</ID>
     <ID>ForbiddenComment:TemplatesList.kt:TemplatesList.MyAdapter$// TODO: simplify confer TemplateWidget</ID>
     <ID>FunctionNaming:SyncAdapter.kt:SyncAdapter.Companion$@JvmStatic fun KEY_LAST_SYNCED_LOCAL: String</ID>
@@ -245,6 +252,7 @@
     <ID>LongMethod:DebtViewModel.kt:DebtViewModel$fun exportHtml: LiveData&lt;Uri&gt;</ID>
     <ID>LongMethod:DualSplitTransactionTest.kt:DualSplitTransactionTest$@Test fun testPromotionToDualSplit</ID>
     <ID>LongMethod:DualSplitTransactionTest.kt:DualSplitTransactionTest$@Test fun testUpdateToDualSplit</ID>
+    <ID>LongMethod:EventRecurrenceFormatter.kt:EventRecurrenceFormatter$fun getRepeatString: String?</ID>
     <ID>LongMethod:ExpenseEdit.kt:ExpenseEdit$override fun onCreate</ID>
     <ID>LongMethod:ExpenseEdit.kt:ExpenseEdit$override fun saveState</ID>
     <ID>LongMethod:ExpenseEdit.kt:ExpenseEdit$private fun onSaved</ID>
@@ -314,6 +322,7 @@
     <ID>LongMethod:TemplatesList.kt:TemplatesList$override fun onLoadFinished</ID>
     <ID>LongMethod:TemplatesList.kt:TemplatesList.MyAdapter$@SuppressLint("SetTextI18n") override fun bindView</ID>
     <ID>LongMethod:TradePagingSource.kt:TradePagingSource$override suspend fun load: LoadResult&lt;Int, Trade&gt;</ID>
+    <ID>LongMethod:TradeScreenTest.kt:TradeScreenTest$@Test fun matchingTransactions_autoLinksSingleMatchAndAllowsManualToggle</ID>
     <ID>LongMethod:Transaction2.kt:Transaction2.Companion$fun fromCursor: Transaction2</ID>
     <ID>LongMethod:TransactionDelegate.kt:TransactionDelegate$open fun bind</ID>
     <ID>LongMethod:TransactionDelegate.kt:TransactionDelegate$open fun syncStateAndValidate: TransactionEditData?</ID>
@@ -324,6 +333,7 @@
     <ID>LongMethod:TransactionTest.kt:BaseTransactionTest$@Test fun testUpdateSplitRemoveTransferPart</ID>
     <ID>LongMethod:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$fun upgrade</ID>
     <ID>LongMethod:VersionInfo.kt:VersionInfo$fun getChanges: Array&lt;String&gt;?</ID>
+    <ID>LoopWithTooManyJumpStatements:EventRecurrence.kt:EventRecurrence$for</ID>
     <ID>LoopWithTooManyJumpStatements:ImportTradesDialog.kt:while</ID>
     <ID>LoopWithTooManyJumpStatements:QifParser.kt:QifParser$do</ID>
     <ID>LoopWithTooManyJumpStatements:QifParser.kt:QifParser$while</ID>
@@ -388,6 +398,8 @@
     <ID>MagicNumber:DistributionBaseActivity.kt:DistributionBaseActivity$0.4f</ID>
     <ID>MagicNumber:DistributionBaseActivity.kt:DistributionBaseActivity$0.5f</ID>
     <ID>MagicNumber:DistributionBaseActivity.kt:DistributionBaseActivity$0.6f</ID>
+    <ID>MagicNumber:EventRecurrence.kt:EventRecurrence$5</ID>
+    <ID>MagicNumber:EventRecurrence.kt:EventRecurrence.Companion$8</ID>
     <ID>MagicNumber:ExpenseEdit.kt:ExpenseEdit$100</ID>
     <ID>MagicNumber:FloatSeekBarPreference.kt:FloatSeekBarPreference$.1F</ID>
     <ID>MagicNumber:GrisbiImportHelper.kt:GrisbiImportHelper$10</ID>
@@ -758,7 +770,6 @@
     <ID>MaxLineLength:PermissionHelper.kt:PermissionHelper$PERMISSIONS_REQUEST_NOTIFICATIONS_PLANNER -&gt; Utils.getTextWithAppName(context, R.string.notifications_permission_required_planner).toString()</ID>
     <ID>MaxLineLength:PermissionHelper.kt:PermissionHelper$PERMISSIONS_REQUEST_NOTIFICATIONS_WEBUI -&gt; context.getString(R.string.notifications_permission_required_webui)</ID>
     <ID>MaxLineLength:PermissionHelper.kt:PermissionHelper$PERMISSIONS_REQUEST_STORAGE -&gt; "In order to save images to external storage you must grant Storage Permission"</ID>
-    <ID>MaxLineLength:Plan.kt:Plan$if (recurrence == Recurrence.LAST_DAY_OF_MONTH) localDate.withDayOfMonth(localDate.lengthOfMonth()) else localDate</ID>
     <ID>MaxLineLength:PlanExecutor.kt:PlanExecutor$)</ID>
     <ID>MaxLineLength:PlanExecutor.kt:PlanExecutor$currencyContext</ID>
     <ID>MaxLineLength:PlanExecutor.kt:PlanExecutor$log(if (template == null) "Template.getInstanceForPlanIfInstanceIsOpen returned null, instance might already have been dealt with" else "Plan refers to a closed account or debt")</ID>
@@ -782,7 +793,6 @@
     <ID>MaxLineLength:RemindRateDialogFragment.kt:RemindRateDialogFragment$if (binding.rating.rating &gt;= POSITIVE_RATING) R.id.RATE_COMMAND else R.id.FEEDBACK_COMMAND</ID>
     <ID>MaxLineLength:RemindRateDialogFragment.kt:RemindRateDialogFragment$setText(if (rating &gt;= POSITIVE_RATING) R.string.dialog_remind_rate_yes else R.string.pref_send_feedback_title)</ID>
     <ID>MaxLineLength:RemindRateDialogFragment.kt:RemindRateDialogFragment.Companion$val nextReminder = prefHandler.getLong(PrefKey.NEXT_REMINDER_RATE, Utils.getInstallTime(activity) + DateUtils.DAY_IN_MILLIS * 30)</ID>
-    <ID>MaxLineLength:RepositoryAttributes.kt:private</ID>
     <ID>MaxLineLength:RepositoryPaymentMethod.kt:"(select count(*) from $TABLE_TRANSACTIONS WHERE $KEY_METHODID=$TABLE_METHODS.$KEY_ROWID) AS $KEY_MAPPED_TRANSACTIONS"</ID>
     <ID>MaxLineLength:RepositoryTransaction.kt:*</ID>
     <ID>MaxLineLength:RoadmapViewModel.kt:RoadmapViewModel$it?.compareTo(VOTE_REMINDER_DAYS) == 1 &amp;&amp; TimeUnit.MILLISECONDS.toDays(System.currentTimeMillis() - prefHandler.getLong(PrefKey.VOTE_REMINDER_LAST_CHECK, 0)) &gt; VOTE_REMINDER_DAYS</ID>
@@ -1064,7 +1074,6 @@
     <ID>NewLineAtEndOfFile:PaymentMethodTest.kt:org.totschnig.myexpenses.repository.PaymentMethodTest.kt</ID>
     <ID>NewLineAtEndOfFile:PermissionHelper.kt:org.totschnig.myexpenses.util.PermissionHelper.kt</ID>
     <ID>NewLineAtEndOfFile:PictureDirHelper.kt:org.totschnig.myexpenses.util.PictureDirHelper.kt</ID>
-    <ID>NewLineAtEndOfFile:Plan.kt:org.totschnig.myexpenses.db2.entities.Plan.kt</ID>
     <ID>NewLineAtEndOfFile:PlanExecutor.kt:org.totschnig.myexpenses.service.PlanExecutor.kt</ID>
     <ID>NewLineAtEndOfFile:PlanInfoCursorWrapperTest.kt:org.totschnig.myexpenses.provider.PlanInfoCursorWrapperTest.kt</ID>
     <ID>NewLineAtEndOfFile:PlanMonthFragment.kt:org.totschnig.myexpenses.fragment.PlanMonthFragment.kt</ID>
@@ -1101,19 +1110,8 @@
     <ID>NewLineAtEndOfFile:QifReduceTransfersTest.kt:org.totschnig.myexpenses.export.qif.QifReduceTransfersTest.kt</ID>
     <ID>NewLineAtEndOfFile:QifUtilTwoSidesOfTheSameTransferTest.kt:org.totschnig.myexpenses.export.qif.QifUtilTwoSidesOfTheSameTransferTest.kt</ID>
     <ID>NewLineAtEndOfFile:RemindRateDialogFragment.kt:org.totschnig.myexpenses.dialog.RemindRateDialogFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:Repository.kt:org.totschnig.myexpenses.db2.Repository.kt</ID>
-    <ID>NewLineAtEndOfFile:RepositoryAccountFlags.kt:org.totschnig.myexpenses.db2.RepositoryAccountFlags.kt</ID>
-    <ID>NewLineAtEndOfFile:RepositoryAccountTypes.kt:org.totschnig.myexpenses.db2.RepositoryAccountTypes.kt</ID>
-    <ID>NewLineAtEndOfFile:RepositoryAttachments.kt:org.totschnig.myexpenses.db2.RepositoryAttachments.kt</ID>
-    <ID>NewLineAtEndOfFile:RepositoryAttributes.kt:org.totschnig.myexpenses.db2.RepositoryAttributes.kt</ID>
-    <ID>NewLineAtEndOfFile:RepositoryBank.kt:org.totschnig.myexpenses.db2.RepositoryBank.kt</ID>
     <ID>NewLineAtEndOfFile:RepositoryBudgetTest.kt:org.totschnig.myexpenses.db2.RepositoryBudgetTest.kt</ID>
-    <ID>NewLineAtEndOfFile:RepositoryCategory.kt:org.totschnig.myexpenses.db2.RepositoryCategory.kt</ID>
     <ID>NewLineAtEndOfFile:RepositoryCategoryTest.kt:org.totschnig.myexpenses.db2.RepositoryCategoryTest.kt</ID>
-    <ID>NewLineAtEndOfFile:RepositoryPaymentMethod.kt:org.totschnig.myexpenses.db2.RepositoryPaymentMethod.kt</ID>
-    <ID>NewLineAtEndOfFile:RepositoryPlan.kt:org.totschnig.myexpenses.db2.RepositoryPlan.kt</ID>
-    <ID>NewLineAtEndOfFile:RepositoryPrices.kt:org.totschnig.myexpenses.db2.RepositoryPrices.kt</ID>
-    <ID>NewLineAtEndOfFile:RepositoryTags.kt:org.totschnig.myexpenses.db2.RepositoryTags.kt</ID>
     <ID>NewLineAtEndOfFile:RepositoryTagsTest.kt:org.totschnig.myexpenses.db2.RepositoryTagsTest.kt</ID>
     <ID>NewLineAtEndOfFile:ResourceStorage.kt:org.totschnig.myexpenses.sync.ResourceStorage.kt</ID>
     <ID>NewLineAtEndOfFile:ResourceStorageTest.kt:org.totschnig.myexpenses.sync.ResourceStorageTest.kt</ID>
@@ -1229,6 +1227,10 @@
     <ID>ReturnCount:DebtActivity.kt:DebtActivity$override fun dispatchCommand: Boolean</ID>
     <ID>ReturnCount:DistributionActivity.kt:DistributionActivity.&lt;no name provided&gt;$override fun onFling: Boolean</ID>
     <ID>ReturnCount:DistributionBaseActivity.kt:DistributionBaseActivity$override fun dispatchCommand: Boolean</ID>
+    <ID>ReturnCount:EventRecurrence.kt:EventRecurrence$fun repeatsOnEveryWeekDay: Boolean</ID>
+    <ID>ReturnCount:EventRecurrence.kt:EventRecurrence.Companion$private fun arraysEqual: Boolean</ID>
+    <ID>ReturnCount:EventRecurrenceFormatter.kt:EventRecurrenceFormatter$fun getRepeatString: String?</ID>
+    <ID>ReturnCount:EventRecurrenceFormatter.kt:EventRecurrenceFormatter$private fun dayToUtilDay: Int</ID>
     <ID>ReturnCount:ExpenseEdit.kt:ExpenseEdit$override fun dispatchCommand: Boolean</ID>
     <ID>ReturnCount:Grouping.kt:Grouping.Companion$fun getDisplayTitleForWeek: String</ID>
     <ID>ReturnCount:HelpDialogFragment.kt:HelpDialogFragment$override fun onCreateDialog: Dialog</ID>
@@ -1295,6 +1297,7 @@
     <ID>ThrowingExceptionsWithoutMessageOrCause:TransactionMapper.kt:TransactionMapper$NullPointerException()</ID>
     <ID>ThrowsCount:AbstractSyncBackendProvider.kt:AbstractSyncBackendProvider$@Throws(Exception::class) override suspend fun setUp</ID>
     <ID>ThrowsCount:Archive.kt:fun SupportSQLiteDatabase.archive: Long</ID>
+    <ID>ThrowsCount:EventRecurrence.kt:EventRecurrence$fun parse</ID>
     <ID>ThrowsCount:ImageOptimizer.kt:ImageOptimizer$fun optimize</ID>
     <ID>ThrowsCount:ImportDataViewModel.kt:ImportDataViewModel$fun insertAccounts: Int</ID>
     <ID>ThrowsCount:MoreDbUtils.kt:fun parseCategoriesFromXml: List&lt;CategoryTreeItem&gt;</ID>
