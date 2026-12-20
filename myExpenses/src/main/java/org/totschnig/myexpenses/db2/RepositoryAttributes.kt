@@ -6,6 +6,7 @@ import android.content.ContentValues
 import android.database.Cursor
 import android.net.Uri
 import androidx.sqlite.db.SupportSQLiteDatabase
+import java.util.EnumSet
 import org.totschnig.myexpenses.provider.KEY_ACCOUNTID
 import org.totschnig.myexpenses.provider.KEY_ATTRIBUTE_NAME
 import org.totschnig.myexpenses.provider.KEY_CONTEXT
@@ -18,7 +19,6 @@ import org.totschnig.myexpenses.provider.TransactionProvider.TRANSACTIONS_ATTRIB
 import org.totschnig.myexpenses.provider.getString
 import org.totschnig.myexpenses.provider.insert
 import org.totschnig.myexpenses.provider.useAndMapToList
-import java.util.EnumSet
 
 interface Attribute {
     val name: String
@@ -39,7 +39,13 @@ interface Attribute {
             db: SupportSQLiteDatabase,
             attributeClass: Class<E>
         ) where E : Enum<E>, E : Attribute {
-            initDatabaseInternal(db, attributeClass, TABLE_ATTRIBUTES, KEY_ATTRIBUTE_NAME, KEY_CONTEXT)
+            initDatabaseInternal(
+                db,
+                attributeClass,
+                TABLE_ATTRIBUTES,
+                KEY_ATTRIBUTE_NAME,
+                KEY_CONTEXT
+            )
         }
 
         fun <E> initDatabaseInternal(
@@ -50,10 +56,13 @@ interface Attribute {
             keyContext: String
         ) where E : Enum<E>, E : Attribute {
             EnumSet.allOf(attributeClass).forEach {
-                db.insert(table, ContentValues().apply {
-                    put(keyName, it.name)
-                    put(keyContext, it.context)
-                })
+                db.insert(
+                    table,
+                    ContentValues().apply {
+                        put(keyName, it.name)
+                        put(keyContext, it.context)
+                    }
+                )
             }
         }
     }
@@ -81,7 +90,14 @@ enum class FinTsAttribute(override val userVisible: Boolean = true) : Attribute 
 }
 
 enum class BankingAttribute : Attribute {
-    NAME, BLZ, IBAN, BIC, NUMBER, SUBNUMBER, LAST_SYCNED_WITH_BANK, GESCHAEFTS_VORFALL;
+    NAME,
+    BLZ,
+    IBAN,
+    BIC,
+    NUMBER,
+    SUBNUMBER,
+    LAST_SYCNED_WITH_BANK,
+    GESCHAEFTS_VORFALL;
 
     companion object {
         const val CONTEXT = "Banking"
@@ -90,10 +106,12 @@ enum class BankingAttribute : Attribute {
     override val userVisible = true
     override val context: String
         get() = CONTEXT
-
 }
 
-fun Repository.saveTransactionAttributes(transactionId: Long, attributes: Map<out Attribute, String>) {
+fun Repository.saveTransactionAttributes(
+    transactionId: Long,
+    attributes: Map<out Attribute, String>
+) {
     saveAttributes(TRANSACTIONS_ATTRIBUTES_URI, KEY_TRANSACTIONID, transactionId, attributes)
 }
 
@@ -101,7 +119,12 @@ fun Repository.saveAccountAttributes(accountId: Long, attributes: Map<out Attrib
     saveAttributes(ACCOUNTS_ATTRIBUTES_URI, KEY_ACCOUNTID, accountId, attributes)
 }
 
-private fun Repository.saveAttributes(uri: Uri, linkColumn: String, rowId: Long, attributes: Map<out Attribute, String>) {
+private fun Repository.saveAttributes(
+    uri: Uri,
+    linkColumn: String,
+    rowId: Long,
+    attributes: Map<out Attribute, String>
+) {
     val ops = ArrayList<ContentProviderOperation>()
     attributes.forEach {
         ops.add(
@@ -117,9 +140,12 @@ private fun Repository.saveAttributes(uri: Uri, linkColumn: String, rowId: Long,
 }
 
 @SuppressLint("Recycle")
-fun Repository.loadAttributes(transactionId: Long): List<Pair<Attribute, String>> {
-    return contentResolver.query(
-        TRANSACTIONS_ATTRIBUTES_URI, null,
-        "$KEY_TRANSACTIONID = ?", arrayOf(transactionId.toString()), null
-    )?.useAndMapToList { Attribute.from(it) } ?: emptyList()
-}
+fun Repository.loadAttributes(
+    transactionId: Long
+): List<Pair<Attribute, String>> = contentResolver.query(
+    TRANSACTIONS_ATTRIBUTES_URI,
+    null,
+    "$KEY_TRANSACTIONID = ?",
+    arrayOf(transactionId.toString()),
+    null
+)?.useAndMapToList { Attribute.from(it) } ?: emptyList()

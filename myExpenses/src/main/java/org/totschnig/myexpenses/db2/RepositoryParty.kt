@@ -46,10 +46,8 @@ fun Repository.deleteParty(id: Long) {
 }
 
 // legacy methods with ContentResolver receiver
-fun ContentResolver.requireParty(name: String): Long? {
-    return findParty(name) ?: Party.create(name = name)
-        ?.let { createParty(it) }?.id
-}
+fun ContentResolver.requireParty(name: String): Long? = findParty(name) ?: Party.create(name = name)
+    ?.let { createParty(it) }?.id
 
 fun ContentResolver.createParty(party: Party) =
     insert(
@@ -79,7 +77,10 @@ fun Repository.unsetParentId(partyId: Long) {
 
 fun Repository.getPartyName(partyId: Long) = contentResolver.query(
     ContentUris.withAppendedId(PAYEES_URI, partyId),
-    arrayOf(KEY_PAYEE_NAME), null, null, null
+    arrayOf(KEY_PAYEE_NAME),
+    null,
+    null,
+    null
 )?.use {
     it.moveToFirst()
     it.getString(0)
@@ -88,12 +89,16 @@ fun Repository.getPartyName(partyId: Long) = contentResolver.query(
 @VisibleForTesting
 fun Repository.getParty(partyId: Long) = contentResolver.query(
     ContentUris.withAppendedId(PAYEES_URI, partyId),
-    arrayOf(KEY_PAYEE_NAME, KEY_PARENTID), null, null, null
+    arrayOf(KEY_PAYEE_NAME, KEY_PARENTID),
+    null,
+    null,
+    null
 )?.use {
     if (it.moveToFirst()) {
         Party(partyId, it.getString(0), parentId = it.getLongOrNull(1))
-    } else
+    } else {
         null
+    }
 }
 
 @VisibleForTesting
@@ -101,7 +106,8 @@ fun Repository.setParentId(partyId: Long, parentId: Long?) {
     contentResolver.update(
         ContentUris.withAppendedId(PAYEES_URI, partyId),
         ContentValues(1).apply { put(KEY_PARENTID, parentId) },
-        null, null
+        null,
+        null
     )
 }
 
@@ -114,12 +120,9 @@ fun Repository.cleanupUnusedParties() {
     )
 }
 
-
-fun Repository.observePayeeMap(): Flow<Map<Long, String>> {
-    return contentResolver.observeQuery(
-        PAYEES_URI,
-        arrayOf(KEY_ROWID, KEY_PAYEE_NAME)
-    ).mapToMap { cursor ->
-        cursor.getLong(0) to cursor.getString(1)
-    }
+fun Repository.observePayeeMap(): Flow<Map<Long, String>> = contentResolver.observeQuery(
+    PAYEES_URI,
+    arrayOf(KEY_ROWID, KEY_PAYEE_NAME)
+).mapToMap { cursor ->
+    cursor.getLong(0) to cursor.getString(1)
 }

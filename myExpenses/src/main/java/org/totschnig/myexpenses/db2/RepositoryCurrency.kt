@@ -68,12 +68,14 @@ suspend fun Repository.updateCurrency(
         oldCode?.let { putString(QUERY_PARAMETER_OLD_CODE, it) }
         oldFractionDigits?.let { putInt(QUERY_PARAMETER_OLD_FRACTION_DIGITS, it) }
     }
-    with(contentResolver.call(
-        DUAL_URI,
-        METHOD_UPDATE_CURRENCY,
-        null,
-        extras
-    )!!) {
+    with(
+        contentResolver.call(
+            DUAL_URI,
+            METHOD_UPDATE_CURRENCY,
+            null,
+            extras
+        )!!
+    ) {
         getInt(KEY_RESULT, 0) to getInt(KEY_UPDATED_ACCOUNTS_COUNT, 0)
     }
 }
@@ -82,7 +84,8 @@ suspend fun Repository.deleteCurrency(code: String): Int =
     withContext(Dispatchers.IO) {
         contentResolver.delete(
             CURRENCIES_URI.buildUpon().appendPath(code).build(),
-            null, null
+            null,
+            null
 
         )
     }

@@ -9,6 +9,8 @@ import android.net.Uri
 import androidx.core.database.getLongOrNull
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
+import javax.inject.Inject
+import javax.inject.Singleton
 import org.totschnig.myexpenses.model.CurrencyContext
 import org.totschnig.myexpenses.model.Grouping
 import org.totschnig.myexpenses.preference.PrefHandler
@@ -43,8 +45,6 @@ import org.totschnig.myexpenses.provider.getString
 import org.totschnig.myexpenses.provider.getStringOrNull
 import org.totschnig.myexpenses.viewmodel.data.Budget
 import org.totschnig.myexpenses.viewmodel.data.Debt
-import javax.inject.Inject
-import javax.inject.Singleton
 
 @Singleton
 open class Repository @Inject constructor(
@@ -69,24 +69,28 @@ open class Repository @Inject constructor(
         contentResolver.call(TRANSACTIONS_URI, TransactionProvider.METHOD_BULK_END, null, null)
     }
 
-    //Payee
+    // Payee
 
-    fun autoFill(payeeId: Long): AutoFillInfo? {
-        return contentResolver.query(
-            ContentUris.withAppendedId(AUTOFILL_URI, payeeId),
-            arrayOf(KEY_CATID), null, null, null
-        )?.use { cursor ->
-            cursor.takeIf { it.moveToFirst() }?.let {
-                it.getLongOrNull(0)?.let { categoryId -> AutoFillInfo(categoryId) }
-            }
+    fun autoFill(payeeId: Long): AutoFillInfo? = contentResolver.query(
+        ContentUris.withAppendedId(AUTOFILL_URI, payeeId),
+        arrayOf(KEY_CATID),
+        null,
+        null,
+        null
+    )?.use { cursor ->
+        cursor.takeIf { it.moveToFirst() }?.let {
+            it.getLongOrNull(0)?.let { categoryId -> AutoFillInfo(categoryId) }
         }
     }
 
-    //Transaction
+    // Transaction
     fun getUuidForTransaction(transactionId: Long) =
         contentResolver.query(
             ContentUris.withAppendedId(TRANSACTIONS_URI, transactionId),
-            arrayOf(KEY_UUID), null, null, null
+            arrayOf(KEY_UUID),
+            null,
+            null,
+            null
         )?.use {
             if (it.moveToFirst()) it.getString(0) else null
         }
@@ -98,7 +102,9 @@ open class Repository @Inject constructor(
     } else {
         contentResolver.update(
             ContentUris.withAppendedId(DEBTS_URI, debt.id),
-            debt.toContentValues(), null, null
+            debt.toContentValues(),
+            null,
+            null
         )
         debt.id
     }
@@ -137,7 +143,10 @@ open class Repository @Inject constructor(
      */
     open fun getSequenceCount() = contentResolver.query(
         TransactionProvider.SQLITE_SEQUENCE_TRANSACTIONS_URI,
-        null, null, null, null
+        null,
+        null,
+        null,
+        null
     )?.use {
         if (it.moveToFirst()) it.getLong(0) else null
     } ?: 0L

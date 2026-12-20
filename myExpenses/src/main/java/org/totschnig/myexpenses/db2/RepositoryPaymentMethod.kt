@@ -25,17 +25,18 @@ import org.totschnig.myexpenses.provider.getBoolean
 import org.totschnig.myexpenses.provider.getEnumOrNull
 import org.totschnig.myexpenses.provider.useAndMapToList
 
-fun fullProjection(context: Context) = basePaymentMethodProjection(context) + mappingColumns + KEY_ROWID
+fun fullProjection(context: Context) =
+    basePaymentMethodProjection(context) + mappingColumns + KEY_ROWID
 
 fun basePaymentMethodProjection(context: Context) = arrayOf(
     localizedLabelForPaymentMethod(
         context,
         KEY_LABEL
-    ) + " AS " + KEY_LABEL, //0
-    KEY_ICON, //1
-    KEY_TYPE, //2
-    KEY_IS_NUMBERED, //3
-    "$preDefinedName AS $KEY_PREDEFINED_METHOD_NAME", //4
+    ) + " AS " + KEY_LABEL, // 0
+    KEY_ICON, // 1
+    KEY_TYPE, // 2
+    KEY_IS_NUMBERED, // 3
+    "$preDefinedName AS $KEY_PREDEFINED_METHOD_NAME" // 4
 )
 
 val mappingColumns = arrayOf(
@@ -90,7 +91,6 @@ fun Repository.loadPaymentMethod(context: Context, id: Long): PaymentMethod {
             it.getEnumOrNull<PreDefinedPaymentMethod>(4),
             accountTypes
         )
-
     }
 }
 
@@ -103,7 +103,9 @@ private fun PaymentMethod.toContentValues(context: Context?) = ContentValues().a
         putNull(KEY_ICON)
     }
     put(KEY_IS_NUMBERED, isNumbered)
-    if (preDefinedPaymentMethod == null || preDefinedPaymentMethod.getLocalizedLabel(context!!) != label) {
+    if (preDefinedPaymentMethod == null ||
+        preDefinedPaymentMethod.getLocalizedLabel(context!!) != label
+    ) {
         put(KEY_LABEL, label)
     }
 }
@@ -155,11 +157,15 @@ fun Repository.findPaymentMethod(label: String) = contentResolver.query(
 /**
  * this method does not check, if label is predefined
  */
-fun Repository.writePaymentMethod(label: String, accountTypeId: Long): Long {
-    return createPaymentMethod(null, PaymentMethod(label = label, accountTypes = listOfNotNull(
-        accountTypeId
-    ))).id
-}
+fun Repository.writePaymentMethod(label: String, accountTypeId: Long): Long = createPaymentMethod(
+    null,
+    PaymentMethod(
+        label = label,
+        accountTypes = listOfNotNull(
+            accountTypeId
+        )
+    )
+).id
 
 fun Repository.deleteMethod(id: Long) {
     contentResolver.delete(
@@ -172,7 +178,10 @@ fun Repository.deleteMethod(id: Long) {
 
 fun Repository.getMethod(methodId: Long) = contentResolver.query(
     ContentUris.withAppendedId(METHODS_URI, methodId),
-    arrayOf(KEY_LABEL), null, null, null
+    arrayOf(KEY_LABEL),
+    null,
+    null,
+    null
 )?.use {
     it.moveToFirst()
     it.getString(0)

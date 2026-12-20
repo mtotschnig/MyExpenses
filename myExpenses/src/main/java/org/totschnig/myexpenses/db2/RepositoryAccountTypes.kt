@@ -19,7 +19,7 @@ import org.totschnig.myexpenses.provider.withAppendedId
 fun Repository.getAccountTypes(): Flow<List<AccountType>> = contentResolver.observeQuery(
     ACCOUNT_TYPES_URI,
     sortOrder = "$KEY_TYPE_SORT_KEY DESC",
-    notifyForDescendants = true,
+    notifyForDescendants = true
 ).mapToList {
     AccountType.fromCursor(it)
 }
@@ -70,23 +70,30 @@ fun Repository.deleteAccountType(accountTypeId: Long) {
 
 fun Repository.findAccountType(name: String): AccountType? = contentResolver.query(
     ACCOUNT_TYPES_URI,
-null,
-"$KEY_LABEL = ?",
-arrayOf(name),
-null
+    null,
+    "$KEY_LABEL = ?",
+    arrayOf(name),
+    null
 )?.use {
     if (it.moveToFirst()) {
         AccountType.fromCursor(it)
-    } else null
+    } else {
+        null
+    }
 }
 
 fun Repository.saveAccountTypeOrder(sortedIds: LongArray) {
-    contentResolver.call(DUAL_URI, METHOD_TYPE_SORT, null, Bundle().apply {
-        putLongArray(KEY_SORTED_IDS, sortedIds)
-    })
+    contentResolver.call(
+        DUAL_URI,
+        METHOD_TYPE_SORT,
+        null,
+        Bundle().apply {
+            putLongArray(KEY_SORTED_IDS, sortedIds)
+        }
+    )
 }
 
-fun Repository.requireAccountTypeForSync(name: String): AccountType = findAccountType(name) ?:
-AccountType.initialAccountTypes.firstOrNull { it.nameForSyncLegacy == name }?.let {
-    findAccountType(it.name)
-} ?:  addAccountType(AccountType(name =name))
+fun Repository.requireAccountTypeForSync(name: String): AccountType = findAccountType(name)
+    ?: AccountType.initialAccountTypes.firstOrNull { it.nameForSyncLegacy == name }?.let {
+        findAccountType(it.name)
+    } ?: addAccountType(AccountType(name = name))

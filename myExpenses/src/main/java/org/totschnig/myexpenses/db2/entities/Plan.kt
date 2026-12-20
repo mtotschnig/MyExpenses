@@ -2,13 +2,6 @@ package org.totschnig.myexpenses.db2.entities
 
 import android.content.Context
 import android.text.format.Time
-import org.totschnig.myexpenses.R
-import org.totschnig.myexpenses.calendar.EventRecurrence
-import org.totschnig.myexpenses.calendar.EventRecurrenceFormatter
-import org.totschnig.myexpenses.util.Utils
-import org.totschnig.myexpenses.util.crashreporting.CrashHandler
-import org.totschnig.myexpenses.util.safeMessage
-import org.totschnig.myexpenses.util.toEpochMillis
 import java.text.DateFormat
 import java.time.DayOfWeek
 import java.time.LocalDate
@@ -16,13 +9,20 @@ import java.time.LocalTime
 import java.time.temporal.ChronoField
 import java.util.Date
 import java.util.Locale
+import org.totschnig.myexpenses.R
+import org.totschnig.myexpenses.calendar.EventRecurrence
+import org.totschnig.myexpenses.calendar.EventRecurrenceFormatter
+import org.totschnig.myexpenses.util.Utils
+import org.totschnig.myexpenses.util.crashreporting.CrashHandler
+import org.totschnig.myexpenses.util.safeMessage
+import org.totschnig.myexpenses.util.toEpochMillis
 
 data class Plan(
     val id: Long,
     val dtStart: Long,
     val rRule: String?,
     val title: String,
-    val description: String,
+    val description: String
 ) {
     constructor(localDate: LocalDate, rRule: String?, title: String, description: String) : this(
         0L,
@@ -36,9 +36,15 @@ data class Plan(
         localDate: LocalDate,
         recurrence: Recurrence,
         title: String,
-        description: String,
+        description: String
     ) : this(
-        if (recurrence == Recurrence.LAST_DAY_OF_MONTH) localDate.withDayOfMonth(localDate.lengthOfMonth()) else localDate,
+        if (recurrence ==
+            Recurrence.LAST_DAY_OF_MONTH
+        ) {
+            localDate.withDayOfMonth(localDate.lengthOfMonth())
+        } else {
+            localDate
+        },
         recurrence.toRule(localDate),
         title,
         description
@@ -46,33 +52,43 @@ data class Plan(
 }
 
 enum class Recurrence {
-    NONE, ONETIME, DAILY, WEEKLY, MONTHLY, LAST_DAY_OF_MONTH, YEARLY, CUSTOM;
+    NONE,
+    ONETIME,
+    DAILY,
+    WEEKLY,
+    MONTHLY,
+    LAST_DAY_OF_MONTH,
+    YEARLY,
+    CUSTOM;
 
     fun toRule(localDate: LocalDate): String? {
         val weekStart = calendarDay2String(Utils.getFirstDayOfWeek(Locale.getDefault()))
         return when (this) {
             DAILY -> "FREQ=DAILY;INTERVAL=1;WKST=$weekStart"
-            WEEKLY -> "FREQ=WEEKLY;INTERVAL=1;WKST=$weekStart;BYDAY=${
-                calendarDay2String(
-                    localDate[ChronoField.DAY_OF_WEEK]
-                )
-            }"
+
+            WEEKLY ->
+                "FREQ=WEEKLY;INTERVAL=1;WKST=$weekStart;BYDAY=${
+                    calendarDay2String(
+                        localDate[ChronoField.DAY_OF_WEEK]
+                    )
+                }"
 
             MONTHLY -> {
                 "FREQ=MONTHLY;INTERVAL=1;WKST=$weekStart"
             }
 
-            LAST_DAY_OF_MONTH -> "FREQ=MONTHLY;INTERVAL=1;BYDAY=SU,MO,TU,WE,TH,FR,SA;BYSETPOS=-1;WKST=$weekStart"
+            LAST_DAY_OF_MONTH ->
+                "FREQ=MONTHLY;INTERVAL=1;BYDAY=SU,MO,TU,WE,TH,FR,SA;BYSETPOS=-1;WKST=$weekStart"
+
             YEARLY -> "FREQ=YEARLY;INTERVAL=1;WKST=$weekStart"
+
             else -> null
         }
     }
 
-    private fun calendarDay2String(calendarDay: Int): String {
-        return EventRecurrence.day2String(
-            EventRecurrence.dayOfWeek2Day(DayOfWeek.of(calendarDay))
-        )
-    }
+    private fun calendarDay2String(calendarDay: Int): String = EventRecurrence.day2String(
+        EventRecurrence.dayOfWeek2Day(DayOfWeek.of(calendarDay))
+    )
 
     fun label(context: Context) = when (this) {
         ONETIME -> context.getString(R.string.does_not_repeat)
@@ -86,7 +102,7 @@ enum class Recurrence {
 }
 
 fun prettyTimeInfo(ctx: Context, rRule: String?, start: Long): String {
-    return  rRule?.takeIf { it.isNotEmpty() }?.let {
+    return rRule?.takeIf { it.isNotEmpty() }?.let {
         val eventRecurrence =
             EventRecurrence()
         try {
@@ -99,7 +115,7 @@ fun prettyTimeInfo(ctx: Context, rRule: String?, start: Long): String {
         date.set(start)
         eventRecurrence.setStartDate(date)
         EventRecurrenceFormatter.getRepeatString(ctx, ctx.resources, eventRecurrence, true)
-    } ?:  DateFormat
+    } ?: DateFormat
         .getDateInstance(DateFormat.FULL)
         .format(Date(start))
 }

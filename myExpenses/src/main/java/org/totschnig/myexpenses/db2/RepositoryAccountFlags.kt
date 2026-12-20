@@ -67,9 +67,14 @@ fun Repository.deleteAccountFlag(accountFlagId: Long) {
 }
 
 fun Repository.saveAccountFlagOrder(sortedIds: LongArray) {
-    contentResolver.call(DUAL_URI, METHOD_FLAG_SORT, null, Bundle().apply {
-        putLongArray(KEY_SORTED_IDS, sortedIds)
-    })
+    contentResolver.call(
+        DUAL_URI,
+        METHOD_FLAG_SORT,
+        null,
+        Bundle().apply {
+            putLongArray(KEY_SORTED_IDS, sortedIds)
+        }
+    )
 }
 
 fun Repository.saveSelectedAccountsForFlag(
@@ -79,7 +84,7 @@ fun Repository.saveSelectedAccountsForFlag(
     contentResolver.update(
         ACCOUNTS_URI,
         contentValuesOf(
-            KEY_FLAG to accountFlagId,
+            KEY_FLAG to accountFlagId
         ),
         "$KEY_ROWID IN (${flaggedAccounts.joinToString(",") { "?" }})",
         flaggedAccounts.map { it.toString() }.toTypedArray()
@@ -95,5 +100,7 @@ fun Repository.findAccountFlag(name: String): AccountFlag? = contentResolver.que
 )?.use {
     if (it.moveToFirst()) {
         AccountFlag.fromCursor(it)
-    } else null
+    } else {
+        null
+    }
 }

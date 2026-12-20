@@ -9,6 +9,7 @@ import android.net.Uri
 import android.os.Bundle
 import androidx.annotation.VisibleForTesting
 import app.cash.copper.flow.observeQuery
+import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.transform
@@ -34,8 +35,6 @@ import org.totschnig.myexpenses.provider.mapToMap
 import org.totschnig.myexpenses.provider.useAndMapToList
 import org.totschnig.myexpenses.sync.json.TagInfo
 import org.totschnig.myexpenses.viewmodel.data.Tag
-import java.io.IOException
-
 
 fun Repository.loadActiveTagsForAccount(accountId: Long) =
     contentResolver.loadTags(ACCOUNTS_TAGS_URI, KEY_ACCOUNTID, accountId)
@@ -50,7 +49,7 @@ fun Repository.saveActiveTagsForAccount(tags: List<Long>?, accountId: Long) =
     contentResolver.saveTags(ACCOUNTS_TAGS_URI, KEY_ACCOUNTID, tags, accountId)
 
 fun Repository.saveTagsForTransaction(tags: List<Long>, transactionId: Long) {
-   saveTagsForTransaction(tags.toLongArray(), transactionId)
+    saveTagsForTransaction(tags.toLongArray(), transactionId)
 }
 
 fun Repository.saveTagsForTransaction(tags: LongArray, transactionId: Long) {
@@ -108,15 +107,19 @@ fun Repository.extractTagId(tagInfo: TagInfo): Long {
     val existingTag = find(tagInfo.label)
     return if (existingTag != null) {
         if (existingTag.second != tagInfo.color) {
-           contentResolver.update(ContentUris.withAppendedId(TAGS_URI, existingTag.first),
-               ContentValues(1).apply {
-                   put(KEY_COLOR, tagInfo.color)
-               }, null, null
-               )
+            contentResolver.update(
+                ContentUris.withAppendedId(TAGS_URI, existingTag.first),
+                ContentValues(1).apply {
+                    put(KEY_COLOR, tagInfo.color)
+                },
+                null,
+                null
+            )
         }
         existingTag.first
-    } else
+    } else {
         writeTag(tagInfo.label, tagInfo.color)
+    }
 }
 
 fun Repository.extractTagId(label: String) =
@@ -133,21 +136,26 @@ private fun Repository.find(label: String) = contentResolver.query(
     arrayOf(label.trim()),
     null
 )?.use {
-    if (it.moveToFirst())
-        it.getLong(0) to it.getInt(1) else null
+    if (it.moveToFirst()) {
+        it.getLong(0) to it.getInt(1)
+    } else {
+        null
+    }
 }
 
 @VisibleForTesting
 fun Repository.writeTag(label: String, colorInt: Int? = null) =
-    ContentUris.parseId(contentResolver.insert(
-        TAGS_URI,
-        ContentValues().apply {
-            put(KEY_LABEL, label.trim())
-            colorInt?.let {
-                put(KEY_COLOR, it)
+    ContentUris.parseId(
+        contentResolver.insert(
+            TAGS_URI,
+            ContentValues().apply {
+                put(KEY_LABEL, label.trim())
+                colorInt?.let {
+                    put(KEY_COLOR, it)
+                }
             }
-        }
-    )!!)
+        )!!
+    )
 
 @VisibleForTesting
 fun Repository.deleteAllTags() {
@@ -176,26 +184,28 @@ fun Cursor.toTagMap() = buildMap {
     while (moveToNext()) {
         put(
             getString(KEY_ROWID),
-            (getString(KEY_LABEL) to
-                    getIntOrNull(KEY_COLOR))
+            (
+                getString(KEY_LABEL) to
+                    getIntOrNull(KEY_COLOR)
+                )
         )
     }
 }
 
 fun Repository.getTag(tagId: Long) = contentResolver.query(
     ContentUris.withAppendedId(TAGS_URI, tagId),
-    arrayOf(KEY_LABEL), null, null, null
+    arrayOf(KEY_LABEL),
+    null,
+    null,
+    null
 )?.use {
     it.moveToFirst()
     it.getString(0)
 }
 
-
-fun Repository.observeTagMap(): Flow<Map<Long, String>> {
-    return contentResolver.observeQuery(
-        TAGS_URI,
-        arrayOf(KEY_ROWID, KEY_LABEL)
-    ).mapToMap { cursor ->
-        cursor.getLong(0) to cursor.getString(1)
-    }
+fun Repository.observeTagMap(): Flow<Map<Long, String>> = contentResolver.observeQuery(
+    TAGS_URI,
+    arrayOf(KEY_ROWID, KEY_LABEL)
+).mapToMap { cursor ->
+    cursor.getLong(0) to cursor.getString(1)
 }

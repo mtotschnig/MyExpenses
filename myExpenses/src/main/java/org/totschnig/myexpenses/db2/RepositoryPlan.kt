@@ -1,14 +1,15 @@
 package org.totschnig.myexpenses.db2
 
 import android.Manifest
-import android.content.ContentResolver
 import android.content.ContentUris
 import android.content.ContentValues
 import android.content.Context
 import android.database.sqlite.SQLiteException
-import android.provider.CalendarContract
 import android.provider.CalendarContract.Events
 import androidx.annotation.RequiresPermission
+import java.time.LocalDate
+import java.time.LocalTime
+import java.util.TimeZone
 import org.totschnig.myexpenses.db2.entities.Plan
 import org.totschnig.myexpenses.db2.entities.Recurrence
 import org.totschnig.myexpenses.preference.PrefKey
@@ -19,9 +20,6 @@ import org.totschnig.myexpenses.provider.getString
 import org.totschnig.myexpenses.provider.useAndMapToOne
 import org.totschnig.myexpenses.util.toEpochMillis
 import timber.log.Timber
-import java.time.LocalDate
-import java.time.LocalTime
-import java.util.TimeZone
 
 class CalendarIntegrationNotAvailableException : IllegalStateException()
 
@@ -30,7 +28,7 @@ fun Repository.createPlan(
     title: String,
     description: String,
     date: LocalDate,
-    recurrence: Recurrence,
+    recurrence: Recurrence
 ): Plan {
     val calendarId =
         (plannerUtils.checkPlanner() ?: throw CalendarIntegrationNotAvailableException())
@@ -66,7 +64,7 @@ fun Repository.createPlan(
 fun Repository.updatePlan(
     planId: Long,
     title: String?,
-    description: String,
+    description: String
 ) {
     val values = ContentValues().apply {
         title?.let { put(Events.TITLE, title) }
@@ -81,28 +79,26 @@ fun Repository.updatePlan(
 }
 
 @RequiresPermission(allOf = [Manifest.permission.READ_CALENDAR, Manifest.permission.WRITE_CALENDAR])
-fun Repository.loadPlan(planId: Long): Plan? {
-    return contentResolver.query(
-        ContentUris.withAppendedId(Events.CONTENT_URI, planId),
-        arrayOf(
-            Events._ID,
-            Events.DTSTART,
-            Events.RRULE,
-            Events.TITLE,
-            Events.DESCRIPTION
-        ),
-        null,
-        null,
-        null
-    )?.useAndMapToOne {
-        Plan(
-            it.getLong(Events._ID),
-            it.getLong(Events.DTSTART),
-            it.getString(Events.RRULE),
-            it.getString(Events.TITLE),
-            it.getString(Events.DESCRIPTION)
-        )
-    }
+fun Repository.loadPlan(planId: Long): Plan? = contentResolver.query(
+    ContentUris.withAppendedId(Events.CONTENT_URI, planId),
+    arrayOf(
+        Events._ID,
+        Events.DTSTART,
+        Events.RRULE,
+        Events.TITLE,
+        Events.DESCRIPTION
+    ),
+    null,
+    null,
+    null
+)?.useAndMapToOne {
+    Plan(
+        it.getLong(Events._ID),
+        it.getLong(Events.DTSTART),
+        it.getString(Events.RRULE),
+        it.getString(Events.TITLE),
+        it.getString(Events.DESCRIPTION)
+    )
 }
 
 @RequiresPermission(allOf = [Manifest.permission.READ_CALENDAR, Manifest.permission.WRITE_CALENDAR])
@@ -111,8 +107,10 @@ fun Repository.deletePlan(id: Long) {
     val eventUri =
         Events.CONTENT_URI.buildUpon().appendPath(id.toString()).build()
     contentResolver.query(
-        eventUri, arrayOf("1 as ignore"),
-        Events.CALENDAR_ID + " = ?", arrayOf(calendarId),
+        eventUri,
+        arrayOf("1 as ignore"),
+        Events.CALENDAR_ID + " = ?",
+        arrayOf(calendarId),
         null
     )?.use {
         if (it.count > 0) {
@@ -124,7 +122,8 @@ fun Repository.deletePlan(id: Long) {
         } else {
             Timber.w(
                 "Attempt to delete event %d, which does not exist in calendar %s, has been blocked",
-                id, calendarId
+                id,
+                calendarId
             )
         }
     }
@@ -144,10 +143,13 @@ fun updateCustomAppUri(
             ContentUris.withAppendedId(
                 Events.CONTENT_URI,
                 planId
-            ), ContentValues().apply {
+            ),
+            ContentValues().apply {
                 put(Events.CUSTOM_APP_URI, templateUri(templateId).toString())
                 put(Events.CUSTOM_APP_PACKAGE, context.packageName)
-            }, null, null
+            },
+            null,
+            null
         )
     } catch (_: SQLiteException) {
         // we have seen a buggy calendar provider implementation on Symphony phone

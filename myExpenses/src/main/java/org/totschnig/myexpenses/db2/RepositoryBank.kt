@@ -4,6 +4,7 @@ import android.content.ContentUris
 import android.content.ContentValues
 import app.cash.copper.flow.mapToList
 import app.cash.copper.flow.observeQuery
+import java.time.LocalDate
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
@@ -24,14 +25,11 @@ import org.totschnig.myexpenses.provider.KEY_USER_ID
 import org.totschnig.myexpenses.provider.KEY_VALUE
 import org.totschnig.myexpenses.provider.KEY_VERSION
 import org.totschnig.myexpenses.provider.TransactionProvider
-import java.time.LocalDate
 
-fun Repository.loadBanks(): Flow<List<Bank>> {
-    return contentResolver.observeQuery(
-        uri = TransactionProvider.BANKS_URI,
-        notifyForDescendants = true
-    ).mapToList { Bank.fromCursor(it) }
-}
+fun Repository.loadBanks(): Flow<List<Bank>> = contentResolver.observeQuery(
+    uri = TransactionProvider.BANKS_URI,
+    notifyForDescendants = true
+).mapToList { Bank.fromCursor(it) }
 
 fun Repository.loadBank(bankId: Long) = contentResolver.query(
     TransactionProvider.BANKS_URI,
@@ -44,16 +42,18 @@ fun Repository.loadBank(bankId: Long) = contentResolver.query(
     Bank.fromCursor(it)
 }
 
-
 fun Repository.createBank(bank: Bank): Bank {
     val id = ContentUris.parseId(
-        contentResolver.insert(TransactionProvider.BANKS_URI, ContentValues().apply {
-            put(KEY_BLZ, bank.blz)
-            put(KEY_BIC, bank.bic)
-            put(KEY_BANK_NAME, bank.bankName)
-            put(KEY_USER_ID, bank.userId)
-            put(KEY_VERSION, 2)
-        })!!
+        contentResolver.insert(
+            TransactionProvider.BANKS_URI,
+            ContentValues().apply {
+                put(KEY_BLZ, bank.blz)
+                put(KEY_BIC, bank.bic)
+                put(KEY_BANK_NAME, bank.bankName)
+                put(KEY_USER_ID, bank.userId)
+                put(KEY_VERSION, 2)
+            }
+        )!!
     )
     return bank.copy(id = id)
 }
@@ -76,7 +76,7 @@ data class AccountInformation(
     val iban: String?,
     val bic: String?,
     val lastSynced: LocalDate?,
-    val geschaeftsVorfall: String?,
+    val geschaeftsVorfall: String?
 ) {
     companion object {
         fun fromMap(accountId: Long, accountTypeId: Long, map: Map<Attribute, String>) =
@@ -89,7 +89,9 @@ data class AccountInformation(
                 subnumber = map[BankingAttribute.SUBNUMBER],
                 iban = map[BankingAttribute.IBAN],
                 bic = map[BankingAttribute.BIC],
-                lastSynced = map[BankingAttribute.LAST_SYCNED_WITH_BANK]?.let { LocalDate.parse(it) },
+                lastSynced = map[BankingAttribute.LAST_SYCNED_WITH_BANK]?.let {
+                    LocalDate.parse(it)
+                },
                 geschaeftsVorfall = map[BankingAttribute.GESCHAEFTS_VORFALL]
             )
     }
@@ -105,10 +107,12 @@ fun Repository.importedAccounts(bankId: Long): Flow<List<AccountInformation>> =
         KEY_ROWID
     ).mapToList { cursor -> cursor.getLong(0) to cursor.getLong(1) }
         .flatMapLatest { list ->
-            if (list.isEmpty()) flowOf(emptyList()) else
+            if (list.isEmpty()) {
+                flowOf(emptyList())
+            } else {
                 combine(list.map { (id, type) -> accountInformation(id, type) }) { it.toList() }
+            }
         }
-
 
 fun Repository.accountInformation(accountId: Long, accountTypeId: Long): Flow<AccountInformation> =
     contentResolver.observeQuery(
