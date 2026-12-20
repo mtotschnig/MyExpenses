@@ -1,10 +1,10 @@
 package org.totschnig.myexpenses.provider
 
 import android.content.ContentValues
+import java.time.LocalDateTime
 import org.totschnig.myexpenses.model.CrStatus
 import org.totschnig.myexpenses.model.generateUuid
 import org.totschnig.myexpenses.util.toEpoch
-import java.time.LocalDateTime
 
 data class TransactionInfo @JvmOverloads constructor(
     val accountId: Long,
