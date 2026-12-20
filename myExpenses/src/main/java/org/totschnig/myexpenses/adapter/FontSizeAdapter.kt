@@ -25,8 +25,10 @@ class FontSizeAdapter(context: Context) : ArrayAdapter<String?>(
     companion object {
         private fun getItemLayoutResourceId(context: Context): Int {
             val a = context.obtainStyledAttributes(
-                null, R.styleable.AlertDialog,
-                R.attr.alertDialogStyle, 0
+                null,
+                R.styleable.AlertDialog,
+                R.attr.alertDialogStyle,
+                0
             )
             val resId = a.getResourceId(R.styleable.AlertDialog_singleChoiceItemLayout, 0)
             a.recycle()
@@ -34,11 +36,17 @@ class FontSizeAdapter(context: Context) : ArrayAdapter<String?>(
         }
 
         fun TextView.updateTextSize(context: Context, value: Int) {
-            val systemFontScale = Settings.System.getFloat(context.contentResolver, Settings.System.FONT_SCALE, 1.0f)
+            val systemFontScale =
+                Settings.System.getFloat(context.contentResolver, Settings.System.FONT_SCALE, 1.0f)
             val base = 14f
             val factor = 1 + value / 10f
             val size = base * systemFontScale * factor
-            Timber.d("updateTextView: systemFontScale %f, factor: %f, size: %f", systemFontScale, factor, size)
+            Timber.d(
+                "updateTextView: systemFontScale %f, factor: %f, size: %f",
+                systemFontScale,
+                factor,
+                size
+            )
             setTextSize(TypedValue.COMPLEX_UNIT_DIP, size)
         }
     }

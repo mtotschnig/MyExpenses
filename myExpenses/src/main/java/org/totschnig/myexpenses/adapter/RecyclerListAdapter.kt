@@ -24,13 +24,13 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.annotation.DrawableRes
 import androidx.recyclerview.widget.RecyclerView
+import java.util.Collections
+import java.util.Locale
 import kotlinx.parcelize.Parcelize
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.adapter.helper.ItemTouchHelperAdapter
 import org.totschnig.myexpenses.adapter.helper.ItemTouchHelperViewHolder
 import org.totschnig.myexpenses.adapter.helper.OnStartDragListener
-import java.util.Collections
-import java.util.Locale
 
 @Parcelize
 data class SortableItem(
@@ -41,7 +41,7 @@ data class SortableItem(
 
 /**
  * Simple RecyclerView.Adapter that implements [ItemTouchHelperAdapter] to respond to move and
- * dismiss events from a [ItemTouchHelper].
+ * dismiss events from a [androidx.recyclerview.widget.ItemTouchHelper].
  *
  * @author Paul Burke (ipaulpro)
  */
@@ -49,7 +49,6 @@ class RecyclerListAdapter(
     private val mDragStartListener: OnStartDragListener,
     val items: ArrayList<SortableItem>
 ) : RecyclerView.Adapter<RecyclerListAdapter.ItemViewHolder>(), ItemTouchHelperAdapter {
-
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ItemViewHolder {
         val view = LayoutInflater.from(parent.context)
@@ -66,7 +65,6 @@ class RecyclerListAdapter(
             0,
             0
         )
-
 
         // Start a drag whenever the handle view it touched
         holder.handleView.setOnTouchListener { v: View?, event: MotionEvent ->
@@ -87,15 +85,14 @@ class RecyclerListAdapter(
         return true
     }
 
-    override fun getItemCount(): Int {
-        return items.size
-    }
+    override fun getItemCount(): Int = items.size
 
     /**
      * Simple example of a view holder that implements [ItemTouchHelperViewHolder] and has a
      * "handle" view that initiates a drag event when touched.
      */
-    class ItemViewHolder internal constructor(itemView: View) : RecyclerView.ViewHolder(itemView),
+    class ItemViewHolder internal constructor(itemView: View) :
+        RecyclerView.ViewHolder(itemView),
         ItemTouchHelperViewHolder {
         val textView: TextView
         val handleView: ImageView
@@ -106,7 +103,9 @@ class RecyclerListAdapter(
         }
 
         override fun onItemSelected() {
-            itemView.setBackgroundColor(itemView.context.resources.getColor(R.color.activatedBackground))
+            itemView.setBackgroundColor(
+                itemView.context.resources.getColor(R.color.activatedBackground)
+            )
         }
 
         override fun onItemClear() {

@@ -33,7 +33,7 @@ class TradePagingSource(
     private val account: DataBaseAccount,
     val whereFilter: StateFlow<Criterion?>,
     private val pageSize: Int,
-    coroutineScope: CoroutineScope,
+    coroutineScope: CoroutineScope
 ) : ClearingPagingSource<Int, Trade, TradePagingSource>() {
 
     private val contentResolver = context.contentResolver
@@ -76,9 +76,13 @@ class TradePagingSource(
     }
 
     override fun getRefreshKey(state: PagingState<Int, Trade>) =
-        if (hasNewCriterion) null else state.anchorPosition?.let { anchorPosition ->
-            state.closestPageToPosition(anchorPosition)?.prevKey?.plus(pageSize)
-                ?: state.closestPageToPosition(anchorPosition)?.nextKey?.minus(pageSize)
+        if (hasNewCriterion) {
+            null
+        } else {
+            state.anchorPosition?.let { anchorPosition ->
+                state.closestPageToPosition(anchorPosition)?.prevKey?.plus(pageSize)
+                    ?: state.closestPageToPosition(anchorPosition)?.nextKey?.minus(pageSize)
+            }
         }
 
     override suspend fun load(params: LoadParams<Int>): LoadResult<Int, Trade> = try {
@@ -102,7 +106,11 @@ class TradePagingSource(
             }
 
             val count = contentResolver.query(
-                uri, arrayOf("count(*)"), selection, selectionArgs, null
+                uri,
+                arrayOf("count(*)"),
+                selection,
+                selectionArgs,
+                null
             )!!.use {
                 it.moveToFirst()
                 it.getInt(0)
@@ -112,7 +120,8 @@ class TradePagingSource(
             val ids = contentResolver.query(
                 uri.withLimit(actualLoadSize, actualOffset),
                 arrayOf(KEY_ROWID),
-                selection, selectionArgs,
+                selection,
+                selectionArgs,
                 if (account.sortBy == KEY_DATE) account.sortOrder else null,
                 null
             )!!.use { cursor ->
@@ -127,7 +136,8 @@ class TradePagingSource(
             count to repository.loadTrades(ids, account.sortBy to account.sortDirection)
         }
 
-        val prevKey = if (isAmountSort || position == 0) null else (position - pageSize).coerceAtLeast(0)
+        val prevKey =
+            if (isAmountSort || position == 0) null else (position - pageSize).coerceAtLeast(0)
         val nextKey = if (isAmountSort || trades.size < loadSize) null else position + trades.size
 
         LoadResult.Page(
@@ -135,7 +145,13 @@ class TradePagingSource(
             prevKey = prevKey,
             nextKey = nextKey,
             itemsBefore = if (isAmountSort) 0 else actualOffset,
-            itemsAfter = if (isAmountSort) 0 else (totalCount - (actualOffset + trades.size)).coerceAtLeast(0)
+            itemsAfter = if (isAmountSort) {
+                0
+            } else {
+                (totalCount - (actualOffset + trades.size)).coerceAtLeast(
+                    0
+                )
+            }
         )
     } catch (e: Exception) {
         LoadResult.Error(e)

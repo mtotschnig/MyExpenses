@@ -34,28 +34,26 @@ class SplitPartRVAdapter(
     val colorExpense: Int = ContextCompat.getColor(context, R.color.colorExpense)
     val colorIncome: Int = ContextCompat.getColor(context, R.color.colorIncome)
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-        return ViewHolder(
-            SplitPartRowBinding.inflate(
-                LayoutInflater.from(parent.context),
-                parent,
-                false
-            )
-        ).apply {
-            onItemClicked?.let { onClick ->
-                itemView.setOnClickListener { _ ->
-                    bindingAdapterPosition.takeIf { it != RecyclerView.NO_POSITION }?.let { pos ->
-                        onClick.invoke(pos)
-                    }
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder = ViewHolder(
+        SplitPartRowBinding.inflate(
+            LayoutInflater.from(parent.context),
+            parent,
+            false
+        )
+    ).apply {
+        onItemClicked?.let { onClick ->
+            itemView.setOnClickListener { _ ->
+                bindingAdapterPosition.takeIf { it != RecyclerView.NO_POSITION }?.let { pos ->
+                    onClick.invoke(pos)
                 }
             }
-            onItemLongClicked?.let { onLongClick ->
-                itemView.setOnLongClickListener { view ->
-                    bindingAdapterPosition.takeIf { it != RecyclerView.NO_POSITION }?.let { pos ->
-                        onLongClick.invoke(view)
-                        true
-                    } ?: false
-                }
+        }
+        onItemLongClicked?.let { onLongClick ->
+            itemView.setOnLongClickListener { view ->
+                bindingAdapterPosition.takeIf { it != RecyclerView.NO_POSITION }?.let {
+                    onLongClick.invoke(view)
+                    true
+                } ?: false
             }
         }
     }
@@ -67,7 +65,11 @@ class SplitPartRVAdapter(
     inner class ViewHolder(private val binding: SplitPartRowBinding) :
         RecyclerView.ViewHolder(binding.root) {
         fun bind(transaction: SplitPart) {
-            transaction.icon?.let { binding.icon.setImageDrawable(IIconInfo.resolveIcon(it)?.asDrawable(binding.root.context)) }
+            transaction.icon?.let {
+                binding.icon.setImageDrawable(
+                    IIconInfo.resolveIcon(it)?.asDrawable(binding.root.context)
+                )
+            }
             binding.amount.apply {
                 text = currencyFormatter.formatMoney(transaction.amount)
                 setTextColor(
@@ -81,7 +83,11 @@ class SplitPartRVAdapter(
             binding.category.text = buildSpannedString {
                 append(
                     when {
-                        transaction.isTransfer -> getIndicatorPrefixForLabel(transaction.amount.amountMinor) + transaction.transferAccount
+                        transaction.isTransfer -> getIndicatorPrefixForLabel(
+                            transaction.amount.amountMinor
+                        ) +
+                            transaction.transferAccount
+
                         else -> transaction.categoryPath ?: ""
                     }
                 )
@@ -126,13 +132,13 @@ class SplitPartRVAdapter(
 
     companion object {
         val DIFF_CALLBACK = object : DiffUtil.ItemCallback<SplitPart>() {
-            override fun areItemsTheSame(oldItem: SplitPart, newItem: SplitPart): Boolean {
-                return oldItem.uuid == newItem.uuid
-            }
+            override fun areItemsTheSame(
+                oldItem: SplitPart,
+                newItem: SplitPart
+            ): Boolean = oldItem.uuid == newItem.uuid
 
-            override fun areContentsTheSame(oldItem: SplitPart, newItem: SplitPart): Boolean {
-                return oldItem == newItem
-            }
+            override fun areContentsTheSame(oldItem: SplitPart, newItem: SplitPart): Boolean =
+                oldItem == newItem
         }
     }
 
@@ -145,7 +151,7 @@ class SplitPartRVAdapter(
         val tags: List<Tag>,
         val icon: String?,
         val uuid: String
-    )  {
+    ) {
         val isTransfer
             get() = transferAccount != null
     }

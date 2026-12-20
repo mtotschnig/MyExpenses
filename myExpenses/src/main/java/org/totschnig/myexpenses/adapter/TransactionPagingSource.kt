@@ -8,6 +8,8 @@ import android.net.Uri
 import android.os.Handler
 import android.os.Looper
 import androidx.paging.PagingState
+import java.time.Duration
+import java.time.Instant
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -23,14 +25,12 @@ import org.totschnig.myexpenses.provider.TransactionProvider
 import org.totschnig.myexpenses.provider.asSequence
 import org.totschnig.myexpenses.provider.filter.Criterion
 import org.totschnig.myexpenses.provider.withLimit
+import org.totschnig.myexpenses.viewmodel.PAGE_SIZE
 import org.totschnig.myexpenses.viewmodel.data.PageAccount
 import org.totschnig.myexpenses.viewmodel.data.Transaction2
 import org.totschnig.myexpenses.viewmodel.data.mergeTransfers
 import org.totschnig.myexpenses.viewmodel.data.pickForMerge
-import org.totschnig.myexpenses.viewmodel.PAGE_SIZE
 import timber.log.Timber
-import java.time.Duration
-import java.time.Instant
 
 open class TransactionPagingSource(
     val context: Context,
@@ -39,7 +39,7 @@ open class TransactionPagingSource(
     val tags: StateFlow<Map<String, Pair<String, Int?>>>,
     val currencyContext: CurrencyContext,
     coroutineScope: CoroutineScope,
-    prefHandler: PrefHandler,
+    prefHandler: PrefHandler
 ) : ClearingPagingSource<Int, Transaction2, TransactionPagingSource>() {
 
     val contentResolver: ContentResolver
@@ -100,20 +100,28 @@ open class TransactionPagingSource(
     }
 
     override fun getRefreshKey(state: PagingState<Int, Transaction2>) =
-        if (hasNewCriterion) null else state.anchorPosition?.let { anchorPosition ->
-            (anchorPosition - state.config.pageSize / 2).coerceAtLeast(0)
-        }.also {
-            Timber.i("Calculating refreshKey for anchorPosition %d: %d", state.anchorPosition, it)
+        if (hasNewCriterion) {
+            null
+        } else {
+            state.anchorPosition?.let { anchorPosition ->
+                (anchorPosition - state.config.pageSize / 2).coerceAtLeast(0)
+            }.also {
+                Timber.i(
+                    "Calculating refreshKey for anchorPosition %d: %d",
+                    state.anchorPosition,
+                    it
+                )
+            }
         }
 
     @SuppressLint("InlinedApi")
     override suspend fun load(params: LoadParams<Int>): LoadResult<Int, Transaction2> = try {
         val position = params.key ?: 0
-        //if the previous page was loaded from an offset between 0 and loadSize,
-        //we must take care to load only the missing items before the offset
+        // if the previous page was loaded from an offset between 0 and loadSize,
+        // we must take care to load only the missing items before the offset
         val loadSize = if (position < 0) params.loadSize + position else params.loadSize
-        val fetchSize =
-            if (account.isAggregate) loadSize + 1 else loadSize // We'll fetch one more item as a lookahead.
+        // We'll fetch one more item as a lookahead.
+        val fetchSize = if (account.isAggregate) loadSize + 1 else loadSize
         Timber.i(
             "Requesting data for account %d at position %d with loadSize %d",
             account.id,
@@ -179,7 +187,9 @@ open class TransactionPagingSource(
                 .let { merged ->
                     val lastItem = merged.lastOrNull()
                     val lookAheadItemId = lookaheadItem?.id
-                    if (lastItem?.transferPeer != null && lookAheadItemId != null && lastItem.transferPeer == lookAheadItemId) {
+                    if (lastItem?.transferPeer != null && lookAheadItemId != null &&
+                        lastItem.transferPeer == lookAheadItemId
+                    ) {
                         includeNextHalfTransfer = true
                         // We pull the half transfer in and advance nextKey by one more
                         merged.toMutableList().also {
@@ -188,13 +198,20 @@ open class TransactionPagingSource(
                                 currencyContext.homeCurrencyString
                             )
                         }
-                    } else merged
+                    } else {
+                        merged
+                    }
                 }
-        } else itemsForThisPage
+        } else {
+            itemsForThisPage
+        }
 
         val prevKey = if (position > 0) (position - PAGE_SIZE) else null
-        val nextKey = if (fullList.size < fetchSize) null else
+        val nextKey = if (fullList.size < fetchSize) {
+            null
+        } else {
             offset + loadSize + if (includeNextHalfTransfer) 1 else 0
+        }
         val itemsAfter = if (nextKey == null) 0 else (totalCount - nextKey).coerceAtLeast(0)
         Timber.i(
             "Setting prevKey %d, nextKey %d, itemsBefore %d, itemsAfter %d",

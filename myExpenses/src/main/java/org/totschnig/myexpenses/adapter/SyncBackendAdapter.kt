@@ -21,14 +21,20 @@ class SyncBackendAdapter(
     private var syncAccounts: List<Pair<String, Boolean>>
 ) : BaseExpandableListAdapter() {
     enum class SyncState {
-        SYNCED_TO_THIS, SYNCED_TO_OTHER, UNSYNCED, SEALED, UNKNOWN, ERROR
+        SYNCED_TO_THIS,
+        SYNCED_TO_OTHER,
+        UNSYNCED,
+        SEALED,
+        UNKNOWN,
+        ERROR
     }
 
     private val accountMetaDataMap = SparseArray<List<Result<AccountMetaData>>?>()
     private val layoutInflater = LayoutInflater.from(context)
     private var localAccountInfo: List<LocalAccountInfo>? = null
 
-    fun getMetaData(groupPosition: Int, childPosititon: Int) = getChild(groupPosition, childPosititon).getOrNull()
+    fun getMetaData(groupPosition: Int, childPosition: Int) =
+        getChild(groupPosition, childPosition).getOrNull()
 
     override fun getChild(groupPosition: Int, childPosititon: Int) =
         getChildList(groupPosition)!![childPosititon]
@@ -38,8 +44,11 @@ class SyncBackendAdapter(
     override fun getChildId(groupPosition: Int, childPosition: Int) = childPosition.toLong()
 
     override fun getChildView(
-        groupPosition: Int, childPosition: Int,
-        isLastChild: Boolean, convertView: View?, parent: ViewGroup
+        groupPosition: Int,
+        childPosition: Int,
+        isLastChild: Boolean,
+        convertView: View?,
+        parent: ViewGroup
     ): View {
         val result = convertView ?: layoutInflater.inflate(R.layout.sync_account_row, parent, false)
         val accountMetaData = getChild(groupPosition, childPosition)
@@ -51,14 +60,17 @@ class SyncBackendAdapter(
                 .setBackgroundColor(it.color)
             when (getSyncState(groupPosition, childPosition)) {
                 SyncState.UNKNOWN, SyncState.ERROR -> syncStateView.visibility = View.GONE
+
                 SyncState.SYNCED_TO_THIS -> {
                     syncStateView.visibility = View.VISIBLE
                     syncStateView.setImageResource(R.drawable.ic_sync)
                 }
+
                 SyncState.UNSYNCED, SyncState.SYNCED_TO_OTHER -> {
                     syncStateView.visibility = View.VISIBLE
                     syncStateView.setImageResource(R.drawable.ic_action_sync_unlink)
                 }
+
                 SyncState.SEALED -> {
                     syncStateView.visibility = View.VISIBLE
                     syncStateView.setImageResource(R.drawable.ic_lock)
@@ -76,30 +88,24 @@ class SyncBackendAdapter(
         return childList?.size ?: 0
     }
 
-    override fun getGroup(groupPosition: Int): Pair<String, Boolean> {
-        return syncAccounts[groupPosition]
-    }
+    override fun getGroup(groupPosition: Int): Pair<String, Boolean> = syncAccounts[groupPosition]
 
-    fun getBackendLabel(groupPosition: Int): String {
-        return getGroup(groupPosition).first
-    }
+    fun getBackendLabel(groupPosition: Int): String = getGroup(groupPosition).first
 
     fun isEncrypted(packedPosition: Long): Boolean {
         val groupPosition = ExpandableListView.getPackedPositionGroup(packedPosition)
         return getGroup(groupPosition).second
     }
 
-    override fun getGroupCount(): Int {
-        return syncAccounts.size
-    }
+    override fun getGroupCount(): Int = syncAccounts.size
 
-    override fun getGroupId(groupPosition: Int): Long {
-        return groupPosition.toLong()
-    }
+    override fun getGroupId(groupPosition: Int): Long = groupPosition.toLong()
 
     override fun getGroupView(
-        groupPosition: Int, isExpanded: Boolean,
-        convertView: View?, parent: ViewGroup
+        groupPosition: Int,
+        isExpanded: Boolean,
+        convertView: View?,
+        parent: ViewGroup
     ): View {
         val result = convertView ?: layoutInflater.inflate(R.layout.sync_backend_row, parent, false)
         val group = getGroup(groupPosition)
@@ -110,13 +116,9 @@ class SyncBackendAdapter(
         return result
     }
 
-    override fun hasStableIds(): Boolean {
-        return false
-    }
+    override fun hasStableIds(): Boolean = false
 
-    override fun isChildSelectable(groupPosition: Int, childPosition: Int): Boolean {
-        return true
-    }
+    override fun isChildSelectable(groupPosition: Int, childPosition: Int): Boolean = true
 
     fun setAccountList(accountList: List<Pair<String, Boolean>>) {
         syncAccounts = accountList
@@ -132,29 +134,29 @@ class SyncBackendAdapter(
         notifyDataSetChanged()
     }
 
-    fun hasAccountMetadata(groupPosition: Int): Boolean {
-        return accountMetaDataMap[groupPosition] != null
-    }
+    fun hasAccountMetadata(groupPosition: Int): Boolean = accountMetaDataMap[groupPosition] != null
 
     fun setLocalAccountInfo(localAccountInfo: List<LocalAccountInfo>) {
         this.localAccountInfo = localAccountInfo
         notifyDataSetChanged()
     }
 
-    fun getSyncState(packedPosition: Long): SyncState {
-        return getSyncState(
-            ExpandableListView.getPackedPositionGroup(packedPosition),
-            ExpandableListView.getPackedPositionChild(packedPosition)
-        )
-    }
+    fun getSyncState(packedPosition: Long): SyncState = getSyncState(
+        ExpandableListView.getPackedPositionGroup(packedPosition),
+        ExpandableListView.getPackedPositionChild(packedPosition)
+    )
 
     private fun getSyncState(groupPosition: Int, childPosition: Int) =
         getChild(groupPosition, childPosition).map { accountMetaData ->
             localAccountInfo?.find { it.uuid == accountMetaData.uuid }?.let {
-                if (it.isSealed) SyncState.SEALED else when (it.syncAccountName) {
-                    getBackendLabel(groupPosition) -> SyncState.SYNCED_TO_THIS
-                    null -> SyncState.UNSYNCED
-                    else -> SyncState.SYNCED_TO_OTHER
+                if (it.isSealed) {
+                    SyncState.SEALED
+                } else {
+                    when (it.syncAccountName) {
+                        getBackendLabel(groupPosition) -> SyncState.SYNCED_TO_THIS
+                        null -> SyncState.UNSYNCED
+                        else -> SyncState.SYNCED_TO_OTHER
+                    }
                 }
             } ?: SyncState.UNKNOWN
         }.getOrElse { SyncState.ERROR }
@@ -175,5 +177,4 @@ class SyncBackendAdapter(
         val groupPosition = ExpandableListView.getPackedPositionGroup(packedPosition)
         return getBackendLabel(groupPosition)
     }
-
 }
