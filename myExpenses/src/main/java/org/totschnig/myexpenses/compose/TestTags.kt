@@ -58,4 +58,16 @@ object TestTags {
         const val SAFEGUARDS_NEXT = "SAFEGUARDS_NEXT"
         const val GET_STARTED = "GET_STARTED"
     }
+
+    object Trade {
+        const val QUANTITY = "TRADE_QUANTITY"
+        const val PRICE = "TRADE_PRICE"
+        const val PRINCIPAL = "TRADE_PRINCIPAL"
+        const val TOTAL = "TRADE_TOTAL"
+        const val COST_AMOUNT = "TRADE_COST_AMOUNT"
+        const val AVAILABLE_BALANCE = "TRADE_AVAILABLE_BALANCE"
+        const val COMMENT = "TRADE_COMMENT"
+        const val DATE_FIELD = "TRADE_DATE_FIELD"
+        const val TIME_FIELD = "TRADE_TIME_FIELD"
+    }
 }

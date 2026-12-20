@@ -142,7 +142,7 @@ data class CostLegUiState(
 ) : Parcelable
 
 @Stable
-private class TradeFormState(
+internal class TradeFormState(
     selectedSubaccountIdState: MutableState<Long?>,
     selectedAssetState: MutableState<CurrencyUnit?>,
     typeState: MutableState<TradeType>,
@@ -697,7 +697,8 @@ private fun TradeScreenContent(
                 )
                 Text(
                     currencyFormatter.formatCurrency(totalAmount, reportingCurrency),
-                    style = MaterialTheme.typography.bodyLarge
+                    style = MaterialTheme.typography.bodyLarge,
+                    modifier = Modifier.testTag(TestTags.Trade.TOTAL)
                 )
             }
 
@@ -738,7 +739,9 @@ private fun TradeScreenContent(
                 value = state.comment,
                 onValueChange = { state.comment = it },
                 label = { Text(stringResource(R.string.notes)) },
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag(TestTags.Trade.COMMENT)
             )
         }
     }
@@ -838,13 +841,17 @@ private fun TradeDateTimeRow(
             value = LocalDateFormatter.current.format(date.toLocalDate()),
             label = stringResource(R.string.date),
             onClick = onDateClick,
-            modifier = Modifier.weight(1f)
+            modifier = Modifier
+                .weight(1f)
+                .testTag(TestTags.Trade.DATE_FIELD)
         )
         ReadOnlyPickerField(
             value = date.toLocalTime().format(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT)),
             label = stringResource(R.string.time),
             onClick = onTimeClick,
-            modifier = Modifier.weight(1f)
+            modifier = Modifier
+                .weight(1f)
+                .testTag(TestTags.Trade.TIME_FIELD)
         )
     }
 }
@@ -968,6 +975,7 @@ private fun QuantityAndPriceRow(
             AmountEdit(
                 value = state.quantity,
                 onValueChange = { state.quantity = it },
+                modifier = Modifier.testTag(TestTags.Trade.QUANTITY),
                 fractionDigits = (if (isAssetTrade) state.selectedAsset else reportingCurrency)
                     ?.fractionDigits ?: 2,
                 enabled = !isAssetTrade || state.selectedAsset != null
@@ -1008,6 +1016,7 @@ private fun QuantityAndPriceRow(
                 AmountEdit(
                     value = state.price,
                     onValueChange = { state.price = it },
+                    modifier = Modifier.testTag(TestTags.Trade.PRICE),
                     fractionDigits = 10
                 )
             }
@@ -1031,6 +1040,7 @@ private fun AvailableBalanceHint(
         MaterialTheme.colorScheme.onSurfaceVariant
     }
     Row(
+        modifier = Modifier.testTag(TestTags.Trade.AVAILABLE_BALANCE),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp)
     ) {
@@ -1070,7 +1080,8 @@ private fun PrincipalRow(
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 currencyFormatter.formatCurrency(principalAmount, reportingCurrency),
-                style = MaterialTheme.typography.bodyLarge
+                style = MaterialTheme.typography.bodyLarge,
+                modifier = Modifier.testTag(TestTags.Trade.PRINCIPAL)
             )
             RoundingModeMenu(
                 isRoundingNecessary = isRoundingNecessary,
@@ -1220,6 +1231,7 @@ private fun CostLegRow(
             AmountEdit(
                 value = leg.amount,
                 onValueChange = onAmountChange,
+                modifier = Modifier.testTag(TestTags.Trade.COST_AMOUNT),
                 fractionDigits = fractionDigits
             )
         }
@@ -1617,7 +1629,7 @@ fun FundingSourceSelector(
     }
 }
 
-private fun resolveInitialTradeType(initialTrade: Trade?, initialAction: Action?): TradeType =
+internal fun resolveInitialTradeType(initialTrade: Trade?, initialAction: Action?): TradeType =
     initialTrade?.type ?: when (initialAction) {
         Action.Sell -> TradeType.AssetTrade.SELL
         Action.AssetTransfer -> TradeType.Transfer(false)
@@ -1626,7 +1638,7 @@ private fun resolveInitialTradeType(initialTrade: Trade?, initialAction: Action?
         else -> TradeType.AssetTrade.BUY
     }
 
-private fun resolveInitialFundingSource(
+internal fun resolveInitialFundingSource(
     initialTrade: Trade?,
     fundingAccounts: List<Pair<Long, String>>
 ): FundingSource {
@@ -1638,7 +1650,7 @@ private fun resolveInitialFundingSource(
     }
 }
 
-private fun computeInitialCostLegs(
+internal fun computeInitialCostLegs(
     initialTrade: Trade?,
     initialCostCategoryRefs: List<CategoryRef>,
     canAddMultipleCostLegs: Boolean
@@ -1662,7 +1674,7 @@ private fun computeInitialCostLegs(
         ).map { ref -> CostLegUiState(category = ref) }
 }
 
-private fun applicableTradeTypes(initialTrade: Trade?): List<TradeType> =
+internal fun applicableTradeTypes(initialTrade: Trade?): List<TradeType> =
     when (initialTrade?.type) {
         null -> TradeType.entries
 
@@ -1676,7 +1688,7 @@ private fun applicableTradeTypes(initialTrade: Trade?): List<TradeType> =
         else -> listOf(TradeType.Transfer(true))
     }
 
-private fun calculateAvailableBalance(
+internal fun calculateAvailableBalance(
     portfolio: FullAccount,
     isAssetTrade: Boolean,
     selectedSubaccountId: Long?,
@@ -1698,7 +1710,7 @@ private fun calculateAvailableBalance(
     return (subaccountBalance + initialAdjustment) to selectedAsset
 }
 
-private fun toggleCommodityType(
+internal fun toggleCommodityType(
     selectedTypes: Set<CommodityType>,
     type: CommodityType
 ): Set<CommodityType> = when {
@@ -1712,7 +1724,7 @@ private fun toggleCommodityType(
     }
 }
 
-private fun RoundingMode.displayLabel(): String = when (this) {
+internal fun RoundingMode.displayLabel(): String = when (this) {
     RoundingMode.UP -> "↑↑ (0.1 → 1)"
     RoundingMode.DOWN -> "↓↓ (0.9 → 0)"
     RoundingMode.HALF_UP -> "½↑ (0.5 → 1)"
