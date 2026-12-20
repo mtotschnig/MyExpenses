@@ -17,6 +17,7 @@ import eltos.simpledialogfragment.SimpleDialog.OnDialogResultListener
 import eltos.simpledialogfragment.form.Check
 import eltos.simpledialogfragment.form.Input
 import eltos.simpledialogfragment.form.SimpleFormDialog
+import java.util.Locale
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.databinding.RoadmapBinding
 import org.totschnig.myexpenses.dialog.ConfirmationDialogFragment
@@ -34,7 +35,6 @@ import org.totschnig.myexpenses.util.safeMessage
 import org.totschnig.myexpenses.viewmodel.RoadmapViewModel
 import org.totschnig.myexpenses.viewmodel.repository.RoadmapRepository
 import org.totschnig.myexpenses.viewmodel.repository.RoadmapRepository.Companion.ROADMAP_URL
-import java.util.Locale
 
 class RoadmapVoteActivity : ProtectedFragmentActivity(), OnDialogResultListener {
     private lateinit var binding: RoadmapBinding
@@ -140,7 +140,7 @@ class RoadmapVoteActivity : ProtectedFragmentActivity(), OnDialogResultListener 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         val inflater = menuInflater
         inflater.inflate(R.menu.search, menu)
-        configureSearch(this, menu,  callback = ::onQueryTextChange)
+        configureSearch(this, menu, callback = ::onQueryTextChange)
         menu.add(Menu.NONE, R.id.ROADMAP_SUBMIT_VOTE, 0, "").apply {
             setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS)
         }
@@ -198,24 +198,26 @@ class RoadmapVoteActivity : ProtectedFragmentActivity(), OnDialogResultListener 
             }
 
             R.id.ROADMAP_CLEAR_COMMAND -> {
-                ConfirmationDialogFragment.newInstance(Bundle().apply {
-                    putString(
-                        ConfirmationDialogFragment.KEY_TITLE_STRING,
-                        "Clear Vote"
-                    )
-                    putString(
-                        ConfirmationDialogFragment.KEY_MESSAGE,
-                        getString(R.string.menu_RoadmapVoteActivity_clear_help_text)
-                    )
-                    putInt(
-                        ConfirmationDialogFragment.KEY_COMMAND_POSITIVE,
-                        R.id.ROADMAP_CLEAR_COMMAND_DO
-                    )
-                    putInt(
-                        ConfirmationDialogFragment.KEY_POSITIVE_BUTTON_LABEL,
-                        R.string.menu_clear
-                    )
-                })
+                ConfirmationDialogFragment.newInstance(
+                    Bundle().apply {
+                        putString(
+                            ConfirmationDialogFragment.KEY_TITLE_STRING,
+                            "Clear Vote"
+                        )
+                        putString(
+                            ConfirmationDialogFragment.KEY_MESSAGE,
+                            getString(R.string.menu_RoadmapVoteActivity_clear_help_text)
+                        )
+                        putInt(
+                            ConfirmationDialogFragment.KEY_COMMAND_POSITIVE,
+                            R.id.ROADMAP_CLEAR_COMMAND_DO
+                        )
+                        putInt(
+                            ConfirmationDialogFragment.KEY_POSITIVE_BUTTON_LABEL,
+                            R.string.menu_clear
+                        )
+                    }
+                )
                     .show(supportFragmentManager, "Clear")
                 true
             }
@@ -227,7 +229,9 @@ class RoadmapVoteActivity : ProtectedFragmentActivity(), OnDialogResultListener 
             }
 
             R.id.ROADMAP_SUBMIT_VOTE -> {
-                if (lastVote?.let { it.vote == voteWeights && it.version == versionFromPref } == true) {
+                if (lastVote?.let { it.vote == voteWeights && it.version == versionFromPref } ==
+                    true
+                ) {
                     showSnackBar("Modify your vote, before submitting it again.")
                 } else {
                     val msg = if (lastVote != null) {
@@ -238,13 +242,18 @@ class RoadmapVoteActivity : ProtectedFragmentActivity(), OnDialogResultListener 
                     val simpleFormDialog = SimpleFormDialog.build().msg(msg)
                     val fields = buildList {
                         if (lastVote == null) {
-                            add(Input.email(KEY_EMAIL).required().apply {
-                                if (isPro && DistributionHelper.isGithub) {
-                                    text(prefHandler.getString(PrefKey.LICENCE_EMAIL, null))
+                            add(
+                                Input.email(KEY_EMAIL).required().apply {
+                                    if (isPro && DistributionHelper.isGithub) {
+                                        text(prefHandler.getString(PrefKey.LICENCE_EMAIL, null))
+                                    }
                                 }
-                            })
+                            )
                         }
-                        add(Check.box(KEY_CONTACT_CONSENT).label(getString(R.string.roadmap_consent_checkbox)))
+                        add(
+                            Check.box(KEY_CONTACT_CONSENT)
+                                .label(getString(R.string.roadmap_consent_checkbox))
+                        )
                     }.toTypedArray()
                     simpleFormDialog.fields(*fields)
                     simpleFormDialog.show(this, DIALOG_TAG_SUBMIT_VOTE)
@@ -287,10 +296,12 @@ class RoadmapVoteActivity : ProtectedFragmentActivity(), OnDialogResultListener 
                 val dialog = SimpleSeekBarDialog.build()
                     .title(dataSetFiltered!![info.position].title)
                     .max(available)
-                    .extra(Bundle(2).apply {
-                        putInt(KEY_ROWID, info.id.toInt())
-                        putInt(KEY_POSITION, info.position)
-                    })
+                    .extra(
+                        Bundle(2).apply {
+                            putInt(KEY_ROWID, info.id.toInt())
+                            putInt(KEY_POSITION, info.position)
+                        }
+                    )
                 if (value != null) {
                     dialog.value(value.coerceAtMost(available))
                 }
@@ -366,13 +377,9 @@ class RoadmapVoteActivity : ProtectedFragmentActivity(), OnDialogResultListener 
             holder.weightView.text = weight?.toString() ?: "0"
         }
 
-        override fun getItemId(position: Int): Long {
-            return dataSetFiltered!![position].number.toLong()
-        }
+        override fun getItemId(position: Int): Long = dataSetFiltered!![position].number.toLong()
 
-        override fun getItemCount(): Int {
-            return dataSetFiltered?.size ?: 0
-        }
+        override fun getItemCount(): Int = dataSetFiltered?.size ?: 0
     }
 
     private class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {

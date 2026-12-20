@@ -127,12 +127,14 @@ class MethodEdit : EditActivity(), CompoundButton.OnCheckedChangeListener, OnIco
 
     private fun setUpAccountTypeGrid(allTypes: List<AccountType>, checked: List<Long>?) {
         allTypes.forEach { accountType ->
-            binding.AccountTypeGrid.addView(AppCompatCheckBox(this).also {
-                it.text = accountType.title(this)
-                it.isChecked = checked?.contains(accountType.id) == true
-                it.tag = accountType.id
-                it.setOnCheckedChangeListener(this)
-            })
+            binding.AccountTypeGrid.addView(
+                AppCompatCheckBox(this).also {
+                    it.text = accountType.title(this)
+                    it.isChecked = checked?.contains(accountType.id) == true
+                    it.tag = accountType.id
+                    it.setOnCheckedChangeListener(this)
+                }
+            )
         }
     }
 
@@ -191,10 +193,13 @@ class MethodEdit : EditActivity(), CompoundButton.OnCheckedChangeListener, OnIco
         binding.Icon.setCompoundDrawablesRelativeWithIntrinsicBounds(
             icon?.let {
                 IIconInfo.resolveIcon(it)?.asDrawable(
-                    this, androidx.appcompat.R.attr.colorPrimary
+                    this,
+                    androidx.appcompat.R.attr.colorPrimary
                 )
             },
-            null, null, null
+            null,
+            null,
+            null
         )
         binding.ClearIcon.isVisible = icon != null
     }

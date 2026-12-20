@@ -25,7 +25,9 @@ import org.totschnig.myexpenses.viewmodel.data.PageAccount
 import org.totschnig.myexpenses.viewmodel.data.Tag
 
 enum class Action {
-    SELECT_MAPPING, SELECT_FILTER, MANAGE
+    SELECT_MAPPING,
+    SELECT_FILTER,
+    MANAGE
 }
 
 const val HELP_VARIANT_MANGE = "manage"
@@ -34,7 +36,8 @@ const val HELP_VARIANT_SELECT_FILTER = "select_filter"
 
 val Intent.asAction get() = enumValueOrDefault(action, Action.SELECT_MAPPING)
 
-abstract class PickObjectContract : ActivityResultContract<Pair<PageAccount?, IdCriterion?>, IdCriterion?>() {
+abstract class PickObjectContract :
+    ActivityResultContract<Pair<PageAccount?, IdCriterion?>, IdCriterion?>() {
     abstract val activityClass: Class<out Activity>
     override fun createIntent(context: Context, input: Pair<PageAccount?, IdCriterion?>) =
         Intent(context, activityClass).apply {
@@ -72,9 +75,14 @@ class PickCategoryContract : PickObjectContract() {
     override fun parseResult(resultCode: Int, intent: Intent?) = intent?.extras?.let {
         val (label, catIds) = extractObjects(resultCode, it)
         if (catIds != null && label != null) {
-            if (catIds.size == 1 && catIds[0] == NULL_ITEM_ID) CategoryCriterion() else
+            if (catIds.size == 1 && catIds[0] == NULL_ITEM_ID) {
+                CategoryCriterion()
+            } else {
                 CategoryCriterion(label, *catIds)
-        } else null
+            }
+        } else {
+            null
+        }
     }
 }
 
@@ -84,9 +92,14 @@ class PickPayeeContract : PickObjectContract() {
     override fun parseResult(resultCode: Int, intent: Intent?) = intent?.extras?.let {
         val (label, catIds) = extractObjects(resultCode, it)
         if (catIds != null && label != null) {
-            if (catIds.size == 1 && catIds[0] == NULL_ITEM_ID) PayeeCriterion() else
+            if (catIds.size == 1 && catIds[0] == NULL_ITEM_ID) {
+                PayeeCriterion()
+            } else {
                 PayeeCriterion(label, *catIds)
-        } else null
+            }
+        } else {
+            null
+        }
     }
 }
 

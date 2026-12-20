@@ -23,18 +23,28 @@ class SafSetup : ProtectedFragmentActivity() {
                     Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
                 )
                 lifecycleScope.launch {
-                    setResult(RESULT_OK, Intent().apply {
-                        putExtra(
-                            AccountManager.KEY_ACCOUNT_NAME,
-                            BackendService.SAF.buildAccountName(
-                                withContext(Dispatchers.IO) {
-                                    DocumentFile.fromTreeUri(this@SafSetup, uri)!!.displayName
-                                })
-                        )
-                        putExtra(AccountManager.KEY_USERDATA, Bundle(1).apply {
-                            putString(GenericAccountService.KEY_SYNC_PROVIDER_URL, uri.toString())
-                        })
-                    })
+                    setResult(
+                        RESULT_OK,
+                        Intent().apply {
+                            putExtra(
+                                AccountManager.KEY_ACCOUNT_NAME,
+                                BackendService.SAF.buildAccountName(
+                                    withContext(Dispatchers.IO) {
+                                        DocumentFile.fromTreeUri(this@SafSetup, uri)!!.displayName
+                                    }
+                                )
+                            )
+                            putExtra(
+                                AccountManager.KEY_USERDATA,
+                                Bundle(1).apply {
+                                    putString(
+                                        GenericAccountService.KEY_SYNC_PROVIDER_URL,
+                                        uri.toString()
+                                    )
+                                }
+                            )
+                        }
+                    )
                     finish()
                 }
             } else {
@@ -48,7 +58,7 @@ class SafSetup : ProtectedFragmentActivity() {
             restoreRequest.launch(null)
         } catch (_: ActivityNotFoundException) {
             showSnackBar(
-                "Could not open directory picker. This feature may not be supported on your device.",
+                "Could not open directory picker. This feature may not be supported on your device."
             )
         }
     }

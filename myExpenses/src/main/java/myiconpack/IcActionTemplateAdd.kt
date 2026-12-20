@@ -15,10 +15,22 @@ val IcActionTemplateAdd: ImageVector
         if (_icActionTemplateAdd != null) {
             return _icActionTemplateAdd!!
         }
-        _icActionTemplateAdd = Builder(name = "IcActionTemplateAdd", defaultWidth = 24.0.dp,
-                defaultHeight = 24.0.dp, viewportWidth = 24.0f, viewportHeight = 24.0f).apply {
-            path(fill = null, stroke = null, strokeLineWidth = 0.0f, strokeLineCap = Butt,
-                    strokeLineJoin = Miter, strokeLineMiter = 4.0f, pathFillType = NonZero) {
+        _icActionTemplateAdd = Builder(
+            name = "IcActionTemplateAdd",
+            defaultWidth = 24.0.dp,
+            defaultHeight = 24.0.dp,
+            viewportWidth = 24.0f,
+            viewportHeight = 24.0f
+        ).apply {
+            path(
+                fill = null,
+                stroke = null,
+                strokeLineWidth = 0.0f,
+                strokeLineCap = Butt,
+                strokeLineJoin = Miter,
+                strokeLineMiter = 4.0f,
+                pathFillType = NonZero
+            ) {
                 moveTo(0.0f, 0.0f)
                 horizontalLineToRelative(24.0f)
                 verticalLineToRelative(24.0f)
@@ -26,9 +38,15 @@ val IcActionTemplateAdd: ImageVector
                 verticalLineTo(0.0f)
                 close()
             }
-            path(fill = SolidColor(Color(0xFF000000)), stroke = null, strokeLineWidth = 0.0f,
-                    strokeLineCap = Butt, strokeLineJoin = Miter, strokeLineMiter = 4.0f,
-                    pathFillType = NonZero) {
+            path(
+                fill = SolidColor(Color(0xFF000000)),
+                stroke = null,
+                strokeLineWidth = 0.0f,
+                strokeLineCap = Butt,
+                strokeLineJoin = Miter,
+                strokeLineMiter = 4.0f,
+                pathFillType = NonZero
+            ) {
                 moveTo(15.0f, 2.0f)
                 horizontalLineTo(6.0f)
                 curveTo(4.9f, 2.0f, 4.0f, 2.9f, 4.0f, 4.0f)
@@ -62,7 +80,7 @@ val IcActionTemplateAdd: ImageVector
                 close()
             }
         }
-        .build()
+            .build()
         return _icActionTemplateAdd!!
     }
 

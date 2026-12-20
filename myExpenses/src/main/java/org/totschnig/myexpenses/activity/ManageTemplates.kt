@@ -41,7 +41,6 @@ class ManageTemplates : ProtectedFragmentActivity(), ConfirmationDialogListener,
     private val mListFragment
         get() = supportFragmentManager.findFragmentById(R.id.fragment_container) as TemplatesList
 
-
     public override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setHelpVariant(HELP_VARIANT_TEMPLATES, true)
@@ -55,8 +54,8 @@ class ManageTemplates : ProtectedFragmentActivity(), ConfirmationDialogListener,
             val uriPath = uriString.toUri().pathSegments
             try {
                 calledFromCalendarWithId =
-                    uriPath[uriPath.size - 1].toLong() //legacy uri had account_id/template_id
-                if (calledFromCalendarWithId == 0L) { //ignore 0 that were introduced by legacy bug
+                    uriPath[uriPath.size - 1].toLong() // legacy uri had account_id/template_id
+                if (calledFromCalendarWithId == 0L) { // ignore 0 that were introduced by legacy bug
                     calledFromCalendarWithId = NOT_CALLED
                 }
             } catch (e: Exception) {
@@ -71,16 +70,16 @@ class ManageTemplates : ProtectedFragmentActivity(), ConfirmationDialogListener,
 
     override fun onFabClicked() {
         super.onFabClicked()
-        startActivity(Intent(this, ExpenseEdit::class.java).apply {
-            putExtra(Transactions.OPERATION_TYPE, Transactions.TYPE_TRANSACTION)
-            putExtra(ExpenseEdit.KEY_NEW_TEMPLATE, true)
-        })
+        startActivity(
+            Intent(this, ExpenseEdit::class.java).apply {
+                putExtra(Transactions.OPERATION_TYPE, Transactions.TYPE_TRANSACTION)
+                putExtra(ExpenseEdit.KEY_NEW_TEMPLATE, true)
+            }
+        )
     }
 
     override fun dispatchCommand(command: Int, tag: Any?) =
-        if (super.dispatchCommand(command, tag)) {
-            true
-        } else when (command) {
+        super.dispatchCommand(command, tag) || when (command) {
             R.id.DELETE_COMMAND_DO -> {
                 finishActionMode()
                 mListFragment.dispatchDeleteDo((tag as LongArray))
@@ -91,6 +90,7 @@ class ManageTemplates : ProtectedFragmentActivity(), ConfirmationDialogListener,
                 finishActionMode()
                 true
             }
+
             else -> false
         }
 
@@ -114,7 +114,7 @@ class ManageTemplates : ProtectedFragmentActivity(), ConfirmationDialogListener,
                 .startActivities()
         } else {
             // Stay in same task
-           super.doHome()
+            super.doHome()
         }
     }
 
@@ -135,9 +135,11 @@ class ManageTemplates : ProtectedFragmentActivity(), ConfirmationDialogListener,
                 is ContribPayload.InstantiateSplitTemplateEdit -> {
                     mListFragment.dispatchCreateInstanceEditDo(tag.templateId)
                 }
+
                 is ContribPayload.InstantiateSplitTemplateSave -> {
                     tag.rowIds?.let { mListFragment.dispatchCreateInstanceSaveDo(it) }
                 }
+
                 else -> {}
             }
         }

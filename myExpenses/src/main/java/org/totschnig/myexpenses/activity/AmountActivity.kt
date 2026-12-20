@@ -27,7 +27,7 @@ import org.totschnig.myexpenses.viewmodel.TagBaseViewModel
 import org.totschnig.myexpenses.viewmodel.TagHandlingViewModel
 import org.totschnig.myexpenses.viewmodel.data.Tag
 
-abstract class AmountActivity<T: TagHandlingViewModel> : EditActivity() {
+abstract class AmountActivity<T : TagHandlingViewModel> : EditActivity() {
     abstract val amountLabel: TextView
     abstract val amountRow: ViewGroup
     abstract val exchangeRateRow: ViewGroup

@@ -26,7 +26,7 @@ const val HELP_VARIANT_MERGE_MODE = "mergeMode"
 class ManageParties : DebtActivity() {
     override val debtViewModel: DebtViewModel by viewModels()
     private val listFragment: PartiesList
-        get() =  supportFragmentManager.findFragmentById(R.id.fragment_container) as PartiesList
+        get() = supportFragmentManager.findFragmentById(R.id.fragment_container) as PartiesList
 
     fun setFabEnabled(enabled: Boolean) {
         floatingActionButton.isEnabled = enabled
@@ -75,18 +75,21 @@ class ManageParties : DebtActivity() {
         if (title != 0) supportActionBar!!.setTitle(title)
     }
 
-    override fun dispatchCommand(command: Int, tag: Any?): Boolean {
-        return super.dispatchCommand(command, tag) || when (command) {
-            R.id.DELETE_COMMAND -> {
-                listFragment.doDelete((tag as Bundle).getLong(KEY_ROWID))
-                true
-            }
-            R.id.CLEANUP_COMMAND_DO -> {
-                listFragment.doCleanup()
-                true
-            }
-            else -> false
+    override fun dispatchCommand(command: Int, tag: Any?): Boolean = super.dispatchCommand(
+        command,
+        tag
+    ) || when (command) {
+        R.id.DELETE_COMMAND -> {
+            listFragment.doDelete((tag as Bundle).getLong(KEY_ROWID))
+            true
         }
+
+        R.id.CLEANUP_COMMAND_DO -> {
+            listFragment.doCleanup()
+            true
+        }
+
+        else -> false
     }
 
     override val fabActionName = "CREATE_PARTY"

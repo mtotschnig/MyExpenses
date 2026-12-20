@@ -11,12 +11,11 @@ import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.model.Money.Companion.convertBigDecimal
 import org.totschnig.myexpenses.ui.MyTextWatcher
 
-internal class AmountInputViewHolder(field: AmountInput) : FormElementViewHolder<AmountInput>(field) {
+internal class AmountInputViewHolder(field: AmountInput) :
+    FormElementViewHolder<AmountInput>(field) {
     private lateinit var inputLayout: TextInputLayout
     private lateinit var amountInput: org.totschnig.myexpenses.ui.AmountInput
-    override fun getContentViewLayout(): Int {
-        return R.layout.simpledialogfragment_form_item_amount
-    }
+    override fun getContentViewLayout(): Int = R.layout.simpledialogfragment_form_item_amount
 
     override fun setUpView(
         view: View,
@@ -55,13 +54,12 @@ internal class AmountInputViewHolder(field: AmountInput) : FormElementViewHolder
         results.putSerializable(key, amountInput.typedValue)
     }
 
-    override fun focus(actions: FocusActions): Boolean {
-        return amountInput.requestFocus()
-    }
+    override fun focus(actions: FocusActions): Boolean = amountInput.requestFocus()
 
-    override fun posButtonEnabled(context: Context): Boolean {
-        return if (!field.required) true else amountInput.getUntypedValue(false).getOrNull() != null
-    }
+    override fun posButtonEnabled(context: Context): Boolean =
+        !field.required || amountInput.getUntypedValue(
+            false
+        ).getOrNull() != null
 
     override fun validate(context: Context): Boolean {
         val result = amountInput.getUntypedValue(true).getOrNull() ?: return false

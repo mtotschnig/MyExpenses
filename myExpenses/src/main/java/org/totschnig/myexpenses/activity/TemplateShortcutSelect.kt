@@ -83,7 +83,7 @@ fun SelectionScreen(
             .fillMaxWidth()
             .padding(
                 horizontal = horizontalPadding,
-                vertical = verticalPadding,
+                vertical = verticalPadding
             )
     ) {
         var selectedItem by remember { mutableStateOf<TemplateInfo?>(null) }
@@ -116,13 +116,15 @@ fun SelectionScreen(
                 .align(Alignment.CenterHorizontally),
             onClick = {
                 selectedItem?.also(onSubmit) ?: onCancel()
-            }) {
+            }
+        ) {
             Text(
                 stringResource(
-                    id = if (selectedItem == null)
+                    id = if (selectedItem == null) {
                         android.R.string.cancel
-                    else
+                    } else {
                         R.string.add_shortcut
+                    }
                 )
             )
         }

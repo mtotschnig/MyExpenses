@@ -10,19 +10,19 @@ import android.view.Menu
 import android.view.View
 import androidx.appcompat.widget.PopupMenu
 import androidx.core.content.ContextCompat
-import org.totschnig.myexpenses.R
-import org.totschnig.myexpenses.databinding.CalculatorBinding
-import org.totschnig.myexpenses.databinding.OkCancelButtonsBinding
-import org.totschnig.myexpenses.provider.KEY_AMOUNT
-import org.totschnig.myexpenses.util.Utils
 import java.math.BigDecimal
 import java.math.MathContext
 import java.text.DecimalFormat
 import java.text.NumberFormat
 import java.text.ParseException
 import java.util.Stack
+import org.totschnig.myexpenses.R
+import org.totschnig.myexpenses.databinding.CalculatorBinding
+import org.totschnig.myexpenses.databinding.OkCancelButtonsBinding
+import org.totschnig.myexpenses.provider.KEY_AMOUNT
+import org.totschnig.myexpenses.util.Utils
 
-//TODO move to DialogFragment in order to have material styled ok and cancel buttons
+// TODO move to DialogFragment in order to have material styled ok and cancel buttons
 /*
 Originally based on Financisto's Calculator
  */
@@ -125,7 +125,7 @@ class CalculatorInput : ProtectedFragmentActivity(), View.OnClickListener {
         else -> super.onKeyUp(keyCode, event)
     }
 
-    override fun onCreateOptionsMenu(menu: Menu) = false //no help at the moment
+    override fun onCreateOptionsMenu(menu: Menu) = false // no help at the moment
 
     override fun onCreateContextMenu(menu: ContextMenu, v: View, menuInfo: ContextMenuInfo) {
         menu.add(0, v.id, 0, "Paste")
@@ -284,7 +284,9 @@ class CalculatorInput : ProtectedFragmentActivity(), View.OnClickListener {
         } else if (lastOp == R.id.bSubtract) {
             stack.push(BigDecimal(valOne).subtract(BigDecimal(valTwo)).toPlainString())
         } else if (lastOp == R.id.bMultiply) {
-            stack.push(BigDecimal(valOne).multiply(BigDecimal(valTwo)).stripTrailingZeros().toPlainString())
+            stack.push(
+                BigDecimal(valOne).multiply(BigDecimal(valTwo)).stripTrailingZeros().toPlainString()
+            )
         } else if (lastOp == R.id.bDivide) {
             val d2 = BigDecimal(valTwo)
             if (d2.compareTo(NULL_VALUE) == 0) {
@@ -302,9 +304,11 @@ class CalculatorInput : ProtectedFragmentActivity(), View.OnClickListener {
     private fun doPercentChar() {
         setDisplay(
             BigDecimal(result).let {
-                if (lastOp == R.id.bAdd || lastOp == R.id.bSubtract)
+                if (lastOp == R.id.bAdd || lastOp == R.id.bSubtract) {
                     it.multiply(BigDecimal(stack.peek()))
-                else it
+                } else {
+                    it
+                }
             }.divide(HUNDRED).toPlainString()
         )
         doEqualsChar()

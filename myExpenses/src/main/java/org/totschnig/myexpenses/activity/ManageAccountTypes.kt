@@ -73,7 +73,8 @@ import org.totschnig.myexpenses.model.AccountType
 import org.totschnig.myexpenses.viewmodel.AccountTypeViewModel
 import org.totschnig.myexpenses.viewmodel.AccountTypesUiState
 
-class ManageAccountTypes : ProtectedFragmentActivity(),
+class ManageAccountTypes :
+    ProtectedFragmentActivity(),
     SortUtilityDialogFragment.OnConfirmListener {
 
     val viewModel: AccountTypeViewModel by viewModels()
@@ -98,7 +99,8 @@ class ManageAccountTypes : ProtectedFragmentActivity(),
                                 uiState.accountTypes.filter { it.isAsset == isAsset }.map {
                                     SortableItem(it.id, it.title(this))
                                 }
-                            ))
+                            )
+                        )
                             .show(supportFragmentManager, "SORT_TYPES")
                     }
                 )
@@ -107,7 +109,6 @@ class ManageAccountTypes : ProtectedFragmentActivity(),
     }
 
     override fun onSortOrderConfirmed(sortedIds: LongArray) {
-
         viewModel.onSortOrderConfirmed(sortedIds)
     }
 }
@@ -121,8 +122,12 @@ private fun ManageAccountTypesScreen(
     onEdit: (AccountType) -> Unit = {},
     onDelete: (AccountType) -> Unit = {},
     onDialogDismiss: () -> Unit = {},
-    onSave: (name: String, isAsset: Boolean, supportsReconciliation: Boolean) -> Unit = { _, _, _ -> },
-    onSort: (Boolean) -> Unit = {},
+    onSave: (
+        name: String,
+        isAsset: Boolean,
+        supportsReconciliation: Boolean
+    ) -> Unit = { _, _, _ -> },
+    onSort: (Boolean) -> Unit = {}
 ) {
     val scrollBehavior = pinnedScrollBehavior()
     Scaffold(
@@ -134,7 +139,9 @@ private fun ManageAccountTypesScreen(
                     IconButton(onClick = onClose) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = stringResource(id = androidx.appcompat.R.string.abc_action_bar_up_description)
+                            contentDescription = stringResource(
+                                id = androidx.appcompat.R.string.abc_action_bar_up_description
+                            )
                         )
                     }
                 },
@@ -158,14 +165,17 @@ private fun ManageAccountTypesScreen(
             if (uiState.isLoading) {
                 CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
             } else {
-
                 val layoutDirection = LocalLayoutDirection.current
 
                 val totalPadding = PaddingValues(
-                    start = paddingValues.calculateStartPadding(layoutDirection) + horizontalPadding,
+                    start = paddingValues.calculateStartPadding(
+                        layoutDirection
+                    ) + horizontalPadding,
                     top = paddingValues.calculateTopPadding(),
                     end = paddingValues.calculateEndPadding(layoutDirection) + horizontalPadding,
-                    bottom = paddingValues.calculateBottomPadding() + dimensionResource(R.dimen.fab_related_bottom_padding)
+                    bottom =
+                        paddingValues.calculateBottomPadding() +
+                            dimensionResource(R.dimen.fab_related_bottom_padding)
                 )
                 AccountTypeList(
                     paddingValues = totalPadding,
@@ -196,7 +206,7 @@ private fun AccountTypeList(
     onEditClick: (AccountType) -> Unit,
     onDeleteClick: (AccountType) -> Unit,
     onSortClick: (Boolean) -> Unit,
-    paddingValues: PaddingValues,
+    paddingValues: PaddingValues
 ) {
     val resources = LocalResources.current
 
@@ -241,7 +251,7 @@ private fun LazyListScope.section(
     list: List<AccountType>,
     onEditClick: (AccountType) -> Unit,
     onDeleteClick: (AccountType) -> Unit,
-    onSort: () -> Unit,
+    onSort: () -> Unit
 ) {
     item {
         Row(
@@ -273,7 +283,7 @@ private fun AccountTypeItem(
     modifier: Modifier,
     accountType: AccountType,
     onEditClick: () -> Unit,
-    onDeleteClick: () -> Unit,
+    onDeleteClick: () -> Unit
 ) {
     val context = LocalContext.current
 
@@ -293,16 +303,19 @@ private fun AccountTypeItem(
     ) {
         Text(
             text = accountType.title(context) +
-                    ((accountType.count ?: 0).takeIf { it > 0 }?.let { " ($it)" } ?: ""),
-            style = MaterialTheme.typography.bodyLarge,
+                ((accountType.count ?: 0).takeIf { it > 0 }?.let { " ($it)" } ?: ""),
+            style = MaterialTheme.typography.bodyLarge
         )
         if (!accountType.isPredefined) {
-            HierarchicalMenu(showMenu, buildList {
-                add(MenuEntry.edit("EDIT_FLAG", onEditClick))
-                if ((accountType.count ?: 0) == 0) {
-                    add(MenuEntry.delete("DELETE_FLAG", onDeleteClick))
+            HierarchicalMenu(
+                showMenu,
+                buildList {
+                    add(MenuEntry.edit("EDIT_FLAG", onEditClick))
+                    if ((accountType.count ?: 0) == 0) {
+                        add(MenuEntry.delete("DELETE_FLAG", onDeleteClick))
+                    }
                 }
-            })
+            )
         }
     }
 }
@@ -314,15 +327,22 @@ private fun AddEditAccountTypeDialog(
     onDismiss: () -> Unit = {},
     onSave: (name: String, isAsset: Boolean, supportsReconciliation: Boolean) -> Unit =
         { _, _, _ -> },
-    allTypes: List<AccountType> = emptyList(),
+    allTypes: List<AccountType> = emptyList()
 ) {
-
     val context = LocalContext.current
 
     var name by rememberSaveable { mutableStateOf(editingAccountType.name) }
 
     val title =
-        stringResource(if (editingAccountType.id == 0L) R.string.new_account_type else R.string.edit_account_type)
+        stringResource(
+            if (editingAccountType.id ==
+                0L
+            ) {
+                R.string.new_account_type
+            } else {
+                R.string.edit_account_type
+            }
+        )
 
     val options =
         listOf(R.string.balance_sheet_section_assets, R.string.balance_sheet_section_liabilities)
@@ -340,10 +360,10 @@ private fun AddEditAccountTypeDialog(
     val nameAlreadyExists = remember {
         derivedStateOf {
             AccountType.isReservedName(name) ||
-                    allTypes.any {
-                        it.id != editingAccountType.id &&
-                                (it.name == name || it.title(context) == name)
-                    }
+                allTypes.any {
+                    it.id != editingAccountType.id &&
+                        (it.name == name || it.title(context) == name)
+                }
         }
     }
 

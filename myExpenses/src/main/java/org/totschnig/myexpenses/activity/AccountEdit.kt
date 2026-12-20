@@ -35,6 +35,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import eltos.simpledialogfragment.SimpleDialog.OnDialogResultListener
 import eltos.simpledialogfragment.color.SimpleColorDialog
+import java.math.BigDecimal
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.apache.commons.lang3.ArrayUtils
@@ -77,15 +78,18 @@ import org.totschnig.myexpenses.viewmodel.SyncBackendViewModel
 import org.totschnig.myexpenses.viewmodel.data.Currency
 import org.totschnig.myexpenses.viewmodel.data.Currency.Companion.create
 import org.totschnig.myexpenses.viewmodel.data.Tag
-import java.math.BigDecimal
 
 /**
  * Activity for editing an account
  *
  * @author Michael Totschnig
  */
-class AccountEdit : AmountActivity<AccountEditViewModel>(), ExchangeRateEdit.Host,
-    AdapterView.OnItemSelectedListener, ContribIFace, OnDialogResultListener {
+class AccountEdit :
+    AmountActivity<AccountEditViewModel>(),
+    ExchangeRateEdit.Host,
+    AdapterView.OnItemSelectedListener,
+    ContribIFace,
+    OnDialogResultListener {
     lateinit var binding: OneAccountBinding
     private lateinit var currencySpinner: SpinnerHelper
     private lateinit var accountTypeSpinner: SpinnerHelper
@@ -201,8 +205,10 @@ class AccountEdit : AmountActivity<AccountEditViewModel>(), ExchangeRateEdit.Hos
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.accountTypes.collect { accountTypes ->
                     accountTypeAdapter.addAllAccountTypes(accountTypes)
-                    (viewModel.accountType.takeIf { it != 0L }
-                        ?: accountTypes.find { it.isCashAccount }?.id)?.let {
+                    (
+                        viewModel.accountType.takeIf { it != 0L }
+                            ?: accountTypes.find { it.isCashAccount }?.id
+                        )?.let {
                         accountTypeSpinner.setSelection(accountTypeAdapter.getPosition(it))
                     }
                 }
@@ -228,10 +234,13 @@ class AccountEdit : AmountActivity<AccountEditViewModel>(), ExchangeRateEdit.Hos
 
     private fun configureSyncBackendAdapter(fromSavedState: Boolean) {
         val syncBackendAdapter = ArrayAdapter(
-            this, android.R.layout.simple_spinner_item,
+            this,
+            android.R.layout.simple_spinner_item,
             ArrayUtils.insert(0, getAccountNames(this), getString(R.string.synchronization_none))
         )
-        syncBackendAdapter.setDropDownViewResource(androidx.appcompat.R.layout.support_simple_spinner_dropdown_item)
+        syncBackendAdapter.setDropDownViewResource(
+            androidx.appcompat.R.layout.support_simple_spinner_dropdown_item
+        )
         syncSpinner.adapter = syncBackendAdapter
         viewModel.syncAccountName?.let { syncAccountName ->
             val position = syncBackendAdapter.getPosition(syncAccountName)
@@ -265,7 +274,8 @@ class AccountEdit : AmountActivity<AccountEditViewModel>(), ExchangeRateEdit.Hos
                 account.exchangeRate,
                 currencyUnit,
                 homeCurrency
-            ), true
+            ),
+            true
         )
         configureForCurrency(currencyUnit)
         binding.Amount.setAmount(Money(currencyUnit, account.openingBalance).amountMajor)
@@ -327,7 +337,8 @@ class AccountEdit : AmountActivity<AccountEditViewModel>(), ExchangeRateEdit.Hos
             ?.getOrNull()
             ?.amountMinor
 
-        @Suppress("UNCHECKED_CAST") val account = Account(
+        @Suppress("UNCHECKED_CAST")
+        val account = Account(
             id = rowId,
             label = label,
             currency = currency,
@@ -336,15 +347,25 @@ class AccountEdit : AmountActivity<AccountEditViewModel>(), ExchangeRateEdit.Hos
             type = (accountTypeSpinner.selectedItem as SpinnerItem.Item<AccountType>).data,
             color = color,
             uuid = viewModel.uuid,
-            syncAccountName = if (syncSpinner.selectedItemPosition > 0) syncSpinner.selectedItem as String else null,
+            syncAccountName = if (syncSpinner.selectedItemPosition >
+                0
+            ) {
+                syncSpinner.selectedItem as String
+            } else {
+                null
+            },
             criterion = criterion,
             excludeFromTotals = viewModel.excludeFromTotals,
             dynamicExchangeRates = viewModel.dynamicExchangeRates && isForeignExchange,
-            exchangeRate = (if (isForeignExchange) {
-                binding.ERR.ExchangeRate.getRate(false)?.let {
-                    calculateRawExchangeRate(it, currencyUnit, homeCurrency)
+            exchangeRate = (
+                if (isForeignExchange) {
+                    binding.ERR.ExchangeRate.getRate(false)?.let {
+                        calculateRawExchangeRate(it, currencyUnit, homeCurrency)
+                    }
+                } else {
+                    null
                 }
-            } else null) ?: 1.0
+                ) ?: 1.0
         )
         super.saveState()
         viewModel.save(account).observe(this) { result ->
@@ -358,9 +379,12 @@ class AccountEdit : AmountActivity<AccountEditViewModel>(), ExchangeRateEdit.Hos
                         uuid = uuid
                     )
                 }
-                setResult(RESULT_OK, Intent().apply {
-                    putExtra(KEY_ROWID, id)
-                })
+                setResult(
+                    RESULT_OK,
+                    Intent().apply {
+                        putExtra(KEY_ROWID, id)
+                    }
+                )
                 finish()
             }
             isSaving = false
@@ -368,8 +392,10 @@ class AccountEdit : AmountActivity<AccountEditViewModel>(), ExchangeRateEdit.Hos
     }
 
     override fun onItemSelected(
-        parent: AdapterView<*>, view: View?, position: Int,
-        id: Long,
+        parent: AdapterView<*>,
+        view: View?,
+        position: Int,
+        id: Long
     ) {
         setDirty()
         val parentId = parent.id
@@ -383,7 +409,7 @@ class AccountEdit : AmountActivity<AccountEditViewModel>(), ExchangeRateEdit.Hos
                         configureForCurrency(currencyUnit)
                     }
                 } catch (_: IllegalArgumentException) {
-                    //will be reported to user when he tries so safe
+                    // will be reported to user when he tries so safe
                 }
             }
 
@@ -489,7 +515,6 @@ class AccountEdit : AmountActivity<AccountEditViewModel>(), ExchangeRateEdit.Hos
             }
         }
 
-
     override fun setupListeners() {
         super.setupListeners()
         binding.Label.addTextChangedListener(this)
@@ -577,10 +602,11 @@ class AccountEdit : AmountActivity<AccountEditViewModel>(), ExchangeRateEdit.Hos
          * Returns the ID of the newly created account if successful, otherwise null.
          */
         class CreateContract : ActivityResultContract<Unit, Long?>() {
-            override fun createIntent(context: Context, input: Unit): Intent {
-                return Intent(context, AccountEdit::class.java).apply {
-                    putExtra(KEY_COLOR, Account.DEFAULT_COLOR)
-                }
+            override fun createIntent(
+                context: Context,
+                input: Unit
+            ): Intent = Intent(context, AccountEdit::class.java).apply {
+                putExtra(KEY_COLOR, Account.DEFAULT_COLOR)
             }
 
             override fun parseResult(resultCode: Int, intent: Intent?): Long? {

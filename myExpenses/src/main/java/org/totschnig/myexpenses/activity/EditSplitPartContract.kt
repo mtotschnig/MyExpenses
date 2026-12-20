@@ -9,6 +9,7 @@ import org.totschnig.myexpenses.viewmodel.data.TransactionEditData
 
 const val KEY_SPLIT_PART = "splitPart"
 const val KEY_SPLIT_PART_LIST = "splitPartList"
+
 /**
  * An ActivityResultContract to edit a split transaction part.
  *
@@ -16,15 +17,14 @@ const val KEY_SPLIT_PART_LIST = "splitPartList"
  *        or null to create a new part.
  * Output: The saved TransactionEditData object, or null if the user canceled.
  */
-abstract class EditSplitPartContract : ActivityResultContract<TransactionEditData, ArrayList<TransactionEditData>?>() {
+abstract class EditSplitPartContract :
+    ActivityResultContract<TransactionEditData, ArrayList<TransactionEditData>?>() {
 
     abstract fun prepareIntent(intent: Intent)
 
     override fun createIntent(context: Context, input: TransactionEditData): Intent {
-
         // Create an intent to launch the ExpenseEdit activity.
         val intent = Intent(context, ExpenseEdit::class.java).apply {
-
             // Pass the TransactionEditData object as a Parcelable extra.
             // This object contains all the details of the split part.
             putExtra(KEY_SPLIT_PART, input)
@@ -39,8 +39,11 @@ abstract class EditSplitPartContract : ActivityResultContract<TransactionEditDat
         }
         // Extract the TransactionEditData object from the result intent's extras.
         return intent?.extras?.let {
-            BundleCompat.getParcelableArrayList(it,
-                KEY_SPLIT_PART_LIST, TransactionEditData::class.java)
+            BundleCompat.getParcelableArrayList(
+                it,
+                KEY_SPLIT_PART_LIST,
+                TransactionEditData::class.java
+            )
         }
     }
 }

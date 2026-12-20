@@ -27,7 +27,6 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.ImportExport
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -57,6 +56,11 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.snackbar.Snackbar
+import java.math.BigDecimal
+import java.math.MathContext
+import java.security.SecureRandom
+import java.text.DecimalFormat
+import java.time.LocalDate
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.totschnig.myexpenses.R
@@ -81,11 +85,6 @@ import org.totschnig.myexpenses.util.safeMessage
 import org.totschnig.myexpenses.util.transformForUser
 import org.totschnig.myexpenses.viewmodel.PriceHistoryViewModel
 import org.totschnig.myexpenses.viewmodel.data.Price
-import java.math.BigDecimal
-import java.math.MathContext
-import java.security.SecureRandom
-import java.text.DecimalFormat
-import java.time.LocalDate
 
 class PriceHistory : ProtectedFragmentActivity() {
 
@@ -98,7 +97,6 @@ class PriceHistory : ProtectedFragmentActivity() {
             }
         }
 
-    @OptIn(ExperimentalMaterial3Api::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.inject(viewModel)
@@ -114,7 +112,9 @@ class PriceHistory : ProtectedFragmentActivity() {
             AppTheme {
                 val nestedScrollInterop = rememberNestedScrollInteropConnection()
                 PriceListScreen(
-                    viewModel.pricesWithMissingDates.collectAsState(initial = mapOf(LocalDate.now() to null)).value,
+                    viewModel.pricesWithMissingDates.collectAsState(
+                        initial = mapOf(LocalDate.now() to null)
+                    ).value,
                     currencyContext[viewModel.baseCurrency],
                     Modifier
                         .nestedScroll(nestedScrollInterop)
@@ -145,7 +145,6 @@ class PriceHistory : ProtectedFragmentActivity() {
                             lifecycleScope.launch {
                                 val homeCurrencyString = currencyContext.homeCurrencyString
                                 try {
-
                                     viewModel.loadFromNetwork(it, date).also {
                                         if (it.first != date) {
                                             showSnackBar(it.first.toString())
@@ -217,55 +216,64 @@ class PriceHistory : ProtectedFragmentActivity() {
     }
 
     override fun onOptionsItemSelected(item: MenuItem) = super.onOptionsItemSelected(item) ||
-            when (item.itemId) {
-                R.id.INVERT_COMMAND -> {
-                    lifecycleScope.launch {
-                        viewModel.persistInverseRate(!item.isChecked)
-                        invalidateOptionsMenu()
-                    }
-                    true
+        when (item.itemId) {
+            R.id.INVERT_COMMAND -> {
+                lifecycleScope.launch {
+                    viewModel.persistInverseRate(!item.isChecked)
+                    invalidateOptionsMenu()
                 }
+                true
+            }
 
-                R.id.BATCH_DOWNLOAD_COMMAND -> {
-                    viewModel.effectiveSource?.also { source ->
-                        BatchPriceDownloadDialogFragment.newInstance(source.name)
-                            .show(supportFragmentManager, "BATCH_DOWNLOAD")
-                    } ?: run {
-                        showSnackBar(getString(R.string.exchange_rate_not_supported, viewModel.commodity, viewModel.homeCurrency))
-                    }
-                    true
-                }
-
-                R.id.EXPORT_COMMAND -> {
-                    viewModel.export()
-                    true
-                }
-
-                R.id.IMPORT_COMMAND -> {
-                    openCsvLauncher.launch(
-                        arrayOf(
-                            "text/csv",
-                            "text/comma-separated-values",
-                            "application/csv",
-                            "text/plain"
+            R.id.BATCH_DOWNLOAD_COMMAND -> {
+                viewModel.effectiveSource?.also { source ->
+                    BatchPriceDownloadDialogFragment.newInstance(source.name)
+                        .show(supportFragmentManager, "BATCH_DOWNLOAD")
+                } ?: run {
+                    showSnackBar(
+                        getString(
+                            R.string.exchange_rate_not_supported,
+                            viewModel.commodity,
+                            viewModel.homeCurrency
                         )
                     )
-                    true
                 }
-
-                else -> ExchangeRateApi.getById(item.itemId)?.also {
-                    viewModel.userSelectedSource = it
-                    invalidateOptionsMenu()
-                } != null
+                true
             }
+
+            R.id.EXPORT_COMMAND -> {
+                viewModel.export()
+                true
+            }
+
+            R.id.IMPORT_COMMAND -> {
+                openCsvLauncher.launch(
+                    arrayOf(
+                        "text/csv",
+                        "text/comma-separated-values",
+                        "application/csv",
+                        "text/plain"
+                    )
+                )
+                true
+            }
+
+            else -> ExchangeRateApi.getById(item.itemId)?.also {
+                viewModel.userSelectedSource = it
+                invalidateOptionsMenu()
+            } != null
+        }
 
     private val dismissCallback = object : Snackbar.Callback() {
         override fun onDismissed(
             transientBottomBar: Snackbar,
-            event: Int,
+            event: Int
         ) {
-            if (event == DISMISS_EVENT_SWIPE || event == DISMISS_EVENT_ACTION || event == DISMISS_EVENT_TIMEOUT)
+            if (event == DISMISS_EVENT_SWIPE || event == DISMISS_EVENT_ACTION ||
+                event == DISMISS_EVENT_TIMEOUT
+            ) {
                 viewModel.messageShown()
+            }
         }
     }
 
@@ -289,7 +297,8 @@ class PriceHistory : ProtectedFragmentActivity() {
                                 R.string.export_sdcard_success,
                                 it.second
                             )
-                        }, onFailure = { it.safeMessage }), dismissCallback
+                        }, onFailure = { it.safeMessage }),
+                        dismissCallback
                     )
                 }
             }
@@ -316,27 +325,33 @@ class PriceHistory : ProtectedFragmentActivity() {
             fileUri.fileName(this)
         )
 
-        ConfirmationDialogFragment.newInstance(Bundle().apply {
-            putString(ConfirmationDialogFragment.KEY_MESSAGE, message)
-            putInt(ConfirmationDialogFragment.KEY_POSITIVE_BUTTON_LABEL, R.string.menu_import)
-            putInt(ConfirmationDialogFragment.KEY_COMMAND_POSITIVE, R.id.IMPORT_COMMAND_DO)
-            putBundle(KEY_TAG_POSITIVE_BUNDLE, Bundle(1).apply {
-                putParcelable(KEY_URI, fileUri)
-            })
-        }).show(supportFragmentManager, "ProcessFileConfirmationDialog")
+        ConfirmationDialogFragment.newInstance(
+            Bundle().apply {
+                putString(ConfirmationDialogFragment.KEY_MESSAGE, message)
+                putInt(ConfirmationDialogFragment.KEY_POSITIVE_BUTTON_LABEL, R.string.menu_import)
+                putInt(ConfirmationDialogFragment.KEY_COMMAND_POSITIVE, R.id.IMPORT_COMMAND_DO)
+                putBundle(
+                    KEY_TAG_POSITIVE_BUNDLE,
+                    Bundle(1).apply {
+                        putParcelable(KEY_URI, fileUri)
+                    }
+                )
+            }
+        ).show(supportFragmentManager, "ProcessFileConfirmationDialog")
     }
 
-    override fun dispatchCommand(command: Int, tag: Any?): Boolean {
-        return super.dispatchCommand(command, tag) || when (command) {
-            R.id.IMPORT_COMMAND_DO -> {
-                BundleCompat.getParcelable(tag as Bundle, KEY_URI, Uri::class.java)?.let {
-                    viewModel.importPricesFromUri(it)
-                }
-                true
+    override fun dispatchCommand(command: Int, tag: Any?): Boolean = super.dispatchCommand(
+        command,
+        tag
+    ) || when (command) {
+        R.id.IMPORT_COMMAND_DO -> {
+            BundleCompat.getParcelable(tag as Bundle, KEY_URI, Uri::class.java)?.let {
+                viewModel.importPricesFromUri(it)
             }
-
-            else -> false
+            true
         }
+
+        else -> false
     }
 }
 
@@ -348,7 +363,7 @@ fun PriceListScreen(
     onDelete: (Price) -> Unit,
     onSave: (LocalDate, BigDecimal) -> Unit,
     onDownload: (LocalDate) -> Unit,
-    inverseRate: Boolean = false,
+    inverseRate: Boolean = false
 ) {
     val column1Weight = .4f
     val column2Weight = .4f
@@ -382,7 +397,6 @@ fun PriceListScreen(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     TableCell(LocalDateFormatter.current.format(date), column1Weight)
                     if (editedDate.value == date) {
-
                         var valueForEdit by rememberSaveable { mutableStateOf(rate) }
 
                         val isValid = remember {
@@ -416,7 +430,8 @@ fun PriceListScreen(
                                     contentDescription = stringResource(android.R.string.cancel),
                                     modifier = Modifier.clickable {
                                         editedDate.value = null
-                                    })
+                                    }
+                                )
                             },
                             isError = isValid.value == false,
                             allowNegative = false
@@ -458,17 +473,24 @@ fun PriceListScreen(
                     Row(Modifier.width(96.dp), horizontalArrangement = Arrangement.Center) {
                         IconButton(onClick = { editedDate.value = date }) {
                             Icon(
-                                imageVector = if (price?.source == ExchangeRateSource.User) Icons.Default.Edit else Icons.Default.Add,
+                                imageVector = if (price?.source ==
+                                    ExchangeRateSource.User
+                                ) {
+                                    Icons.Default.Edit
+                                } else {
+                                    Icons.Default.Add
+                                },
                                 contentDescription = stringResource(R.string.menu_edit)
                             )
                         }
                         if (price == null) {
-                            IconButton(onClick = {
-                                if (editedDate.value == date) {
-                                    editedDate.value = null
+                            IconButton(
+                                onClick = {
+                                    if (editedDate.value == date) {
+                                        editedDate.value = null
+                                    }
+                                    onDownload(date)
                                 }
-                                onDownload(date)
-                            }
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.Download,
@@ -495,7 +517,7 @@ fun PriceListScreen(
 fun RowScope.TableCell(
     text: String,
     weight: Float,
-    isHeader: Boolean = false,
+    isHeader: Boolean = false
 ) {
     Text(
         text = text,
@@ -511,7 +533,6 @@ fun RowScope.TableCell(
 
 val BigDecimal.reciprocal: BigDecimal
     get() = BigDecimal.ONE.divide(this, MathContext.DECIMAL64)
-
 
 @Preview
 @Composable

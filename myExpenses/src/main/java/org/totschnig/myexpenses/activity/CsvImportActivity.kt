@@ -8,6 +8,8 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.viewModels
 import androidx.viewpager2.widget.ViewPager2
 import com.evernote.android.state.State
+import java.io.FileNotFoundException
+import javax.inject.Inject
 import org.apache.commons.csv.CSVRecord
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.db2.Repository
@@ -25,9 +27,6 @@ import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import org.totschnig.myexpenses.viewmodel.AccountConfiguration
 import org.totschnig.myexpenses.viewmodel.CsvImportViewModel
 import org.totschnig.myexpenses.viewmodel.CsvImportViewModel.Companion.KEY_HEADER_LINE_POSITION
-import java.io.FileNotFoundException
-import javax.inject.Inject
-
 
 class CsvImportActivity : TabbedActivity(), ConfirmationDialogListener {
 
@@ -58,7 +57,6 @@ class CsvImportActivity : TabbedActivity(), ConfirmationDialogListener {
                     binding.viewPager.currentItem = currentItem - 1
                 } else {
                     onBackPressedDispatcher.onBackPressed()
-
                 }
             }
         }
@@ -81,20 +79,24 @@ class CsvImportActivity : TabbedActivity(), ConfirmationDialogListener {
 
     override fun dispatchCommand(command: Int, tag: Any?) = when {
         super.dispatchCommand(command, tag) -> true
+
         command == R.id.CLOSE_COMMAND -> {
             finish()
             true
         }
+
         else -> false
     }
 
     override fun doHome() {
         if (binding.viewPager.currentItem == 1) {
             binding.viewPager.currentItem = 0
-        } else super.doHome()
+        } else {
+            super.doHome()
+        }
     }
 
-    override fun createFragment(position: Int) = when(position) {
+    override fun createFragment(position: Int) = when (position) {
         0 -> CsvImportParseFragment.newInstance()
         1 -> CsvImportDataFragment.newInstance()
         else -> throw IllegalArgumentException()
@@ -102,16 +104,17 @@ class CsvImportActivity : TabbedActivity(), ConfirmationDialogListener {
 
     override fun getItemCount() = 2
 
-    override fun getTitle(position: Int) = when(position) {
+    override fun getTitle(position: Int) = when (position) {
         0 -> getString(R.string.menu_parse)
         1 -> getString(R.string.preview)
         else -> throw IllegalArgumentException()
     }
 
-
     override fun onPositive(args: Bundle, checked: Boolean) {
         super.onPositive(args, checked)
-        if (args.getInt(ConfirmationDialogFragment.KEY_COMMAND_POSITIVE) == R.id.SET_HEADER_COMMAND) {
+        if (args.getInt(ConfirmationDialogFragment.KEY_COMMAND_POSITIVE) ==
+            R.id.SET_HEADER_COMMAND
+        ) {
             dataFragment!!.setHeader(args.getInt(KEY_HEADER_LINE_POSITION))
         }
     }
@@ -142,6 +145,7 @@ class CsvImportActivity : TabbedActivity(), ConfirmationDialogListener {
                             R.string.parse_error_file_not_found,
                             uri
                         )
+
                         else -> getString(R.string.parse_error_other_exception, it.message)
                     }
                 )
@@ -168,11 +172,25 @@ class CsvImportActivity : TabbedActivity(), ConfirmationDialogListener {
                     }
                     val msg = StringBuilder()
                     if (discardedRows > 0) {
-                        msg.append(" ${getString(R.string.csv_import_records_discarded, discardedRows)}")
+                        msg.append(
+                            " ${
+                                getString(
+                                    R.string.csv_import_records_discarded,
+                                    discardedRows
+                                )
+                            }"
+                        )
                     }
-                    msg.append(resultList.joinToString(" ") {
-                        resources.getQuantityString(R.plurals.import_transactions_result, it.successCount,it.successCount, it.label)
-                    })
+                    msg.append(
+                        resultList.joinToString(" ") {
+                            resources.getQuantityString(
+                                R.plurals.import_transactions_result,
+                                it.successCount,
+                                it.successCount,
+                                it.label
+                            )
+                        }
+                    )
 
                     showMessage(
                         msg,

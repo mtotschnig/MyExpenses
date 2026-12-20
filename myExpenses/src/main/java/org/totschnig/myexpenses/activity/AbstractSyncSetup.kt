@@ -1,7 +1,6 @@
 package org.totschnig.myexpenses.activity
 
 import android.accounts.AccountManager
-import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
@@ -18,7 +17,8 @@ import org.totschnig.myexpenses.viewmodel.AbstractSetupViewModel
 const val DIALOG_TAG_FOLDER_SELECT = "FOLDER_SELECT"
 const val DIALOG_TAG_FOLDER_CREATE = "FOLDER_CREATE"
 
-abstract class AbstractSyncSetup<T : AbstractSetupViewModel> : ProtectedFragmentActivity(),
+abstract class AbstractSyncSetup<T : AbstractSetupViewModel> :
+    ProtectedFragmentActivity(),
     SimpleDialog.OnDialogResultListener {
     lateinit var viewModel: T
 
@@ -54,9 +54,15 @@ abstract class AbstractSyncSetup<T : AbstractSetupViewModel> : ProtectedFragment
     abstract fun instantiateViewModel(): T
 
     fun success(folder: Pair<String, String>) {
-        setResult(RESULT_OK, Intent().apply {
-            putExtra(AccountManager.KEY_ACCOUNT_NAME, viewModel.backendService.buildAccountName(folder.second))
-            buildSuccessIntent(folder) }
+        setResult(
+            RESULT_OK,
+            Intent().apply {
+                putExtra(
+                    AccountManager.KEY_ACCOUNT_NAME,
+                    viewModel.backendService.buildAccountName(folder.second)
+                )
+                buildSuccessIntent(folder)
+            }
         )
         finish()
     }
@@ -70,7 +76,8 @@ abstract class AbstractSyncSetup<T : AbstractSetupViewModel> : ProtectedFragment
                 .choiceMin(1)
                 .items(
                     pairs.map { pair -> pair.second }.toTypedArray(),
-                    LongArray(pairs.size) { it.toLong() })
+                    LongArray(pairs.size) { it.toLong() }
+                )
                 .neg()
                 .pos(R.string.select)
                 .neut(R.string.menu_create_folder)
@@ -99,7 +106,11 @@ abstract class AbstractSyncSetup<T : AbstractSetupViewModel> : ProtectedFragment
                     BUTTON_POSITIVE -> {
                         extras.getString(SimpleListDialog.SELECTED_SINGLE_LABEL)?.let {
                             success(
-                                viewModel.folderList.value!![extras.getInt(CustomListDialog.SELECTED_SINGLE_POSITION)]
+                                viewModel.folderList.value!![
+                                    extras.getInt(
+                                        CustomListDialog.SELECTED_SINGLE_POSITION
+                                    )
+                                ]
                             )
                         } ?: run {
                             Toast.makeText(
@@ -109,16 +120,20 @@ abstract class AbstractSyncSetup<T : AbstractSetupViewModel> : ProtectedFragment
                             ).show()
                         }
                     }
+
                     BUTTON_NEUTRAL -> showCreateFolderDialog()
+
                     BUTTON_NEGATIVE -> abort()
                 }
                 return true
             }
+
             DIALOG_TAG_FOLDER_CREATE -> {
                 when (which) {
                     BUTTON_POSITIVE -> {
                         onFolderCreate(extras.getString(SimpleInputDialog.TEXT, "MyExpenses"))
                     }
+
                     BUTTON_NEGATIVE -> abort()
                 }
                 return true

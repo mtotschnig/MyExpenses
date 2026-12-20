@@ -29,6 +29,10 @@ class ManageStaleImages : ProtectedFragmentActivity() {
     }
 
     override fun onPermissionsGranted(requestCode: Int, perms: List<String>) {
-        (supportFragmentManager.findFragmentById(R.id.fragment_container) as StaleImagesList).saveImageDo()
+        (
+            supportFragmentManager.findFragmentById(
+                R.id.fragment_container
+            ) as StaleImagesList
+            ).saveImageDo()
     }
 }

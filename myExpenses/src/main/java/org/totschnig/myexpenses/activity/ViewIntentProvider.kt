@@ -1,13 +1,13 @@
 package org.totschnig.myexpenses.activity
 
-import android.content.Intent
 import android.app.Activity
 import android.content.Context
+import android.content.Intent
 import android.net.Uri
-import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import android.widget.Toast
-import org.totschnig.myexpenses.util.safeMessage
 import java.lang.Exception
+import org.totschnig.myexpenses.util.crashreporting.CrashHandler
+import org.totschnig.myexpenses.util.safeMessage
 
 interface ViewIntentProvider {
     fun getViewIntent(context: Context, uri: Uri, type: String?): Intent

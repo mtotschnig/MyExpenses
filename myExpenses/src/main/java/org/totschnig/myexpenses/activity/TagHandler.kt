@@ -10,14 +10,20 @@ import kotlinx.coroutines.launch
 import org.totschnig.myexpenses.fragment.ConfirmTagDialogFragment
 import org.totschnig.myexpenses.fragment.TagList.Companion.KEY_TAG_LIST
 
-class TagHandler(val activity: BaseMyExpenses<*>): FragmentResultListener {
+class TagHandler(val activity: BaseMyExpenses<*>) : FragmentResultListener {
 
     init {
-        activity.supportFragmentManager.setFragmentResultListener(CONFIRM_MAP_TAG_REQUEST, activity, this)
+        activity.supportFragmentManager.setFragmentResultListener(
+            CONFIRM_MAP_TAG_REQUEST,
+            activity,
+            this
+        )
     }
 
     private val getTags =
-        activity.registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        activity.registerForActivityResult(
+            ActivityResultContracts.StartActivityForResult()
+        ) { result ->
             if (result.resultCode == Activity.RESULT_OK) {
                 ConfirmTagDialogFragment().also {
                     it.arguments = result.data!!.extras
@@ -29,9 +35,11 @@ class TagHandler(val activity: BaseMyExpenses<*>): FragmentResultListener {
         with(activity) {
             lifecycleScope.launch {
                 if (checkSealed(selectionState.map { it.id })) {
-                    getTags.launch(Intent(this@with, ManageTags::class.java).apply {
-                        action = Action.SELECT_MAPPING.name
-                    })
+                    getTags.launch(
+                        Intent(this@with, ManageTags::class.java).apply {
+                            action = Action.SELECT_MAPPING.name
+                        }
+                    )
                 }
             }
         }

@@ -4,6 +4,8 @@ import android.os.Bundle
 import androidx.activity.viewModels
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
+import java.time.LocalDate
+import kotlin.math.sign
 import kotlinx.coroutines.flow.filterNotNull
 import org.totschnig.myexpenses.MyApplication
 import org.totschnig.myexpenses.R
@@ -19,8 +21,6 @@ import org.totschnig.myexpenses.util.epoch2ZonedDateTime
 import org.totschnig.myexpenses.viewmodel.CurrencyViewModel
 import org.totschnig.myexpenses.viewmodel.DebtViewModel
 import org.totschnig.myexpenses.viewmodel.data.Debt
-import java.time.LocalDate
-import kotlin.math.sign
 
 class DebtEdit : EditActivity(), ButtonWithDialog.Host {
     private lateinit var binding: OneDebtBinding
@@ -59,7 +59,6 @@ class DebtEdit : EditActivity(), ButtonWithDialog.Host {
             inject(currencyViewModel)
         }
         lifecycleScope.launchWhenStarted {
-
             currencyViewModel.currencies.collect { list ->
                 binding.Amount.setCurrencies(list)
                 if (savedInstanceState == null) {
@@ -91,7 +90,6 @@ class DebtEdit : EditActivity(), ButtonWithDialog.Host {
                     }
                 }
             }
-
         }
         if (savedInstanceState == null) {
             if (debtId == 0L) {
@@ -140,11 +138,16 @@ class DebtEdit : EditActivity(), ButtonWithDialog.Host {
         binding.Amount.selectedCurrency?.let { currency ->
             val currencyUnit = currencyContext[currency.code]
             binding.Amount.getAmount(currencyUnit).getOrNull()?.let { amount ->
-                val equivalentAmount = if (currency.code == homeCurrency.code) null else
-                    (binding.EquivalentAmount.getAmount(homeCurrency).getOrNull()
-                        ?: return).let {
+                val equivalentAmount = if (currency.code == homeCurrency.code) {
+                    null
+                } else {
+                    (
+                        binding.EquivalentAmount.getAmount(homeCurrency).getOrNull()
+                            ?: return
+                        ).let {
                         if (amount.amountMinor.sign == -1) -it else it
                     }
+                }
                 isSaving = true
                 viewModel.saveDebt(
                     Debt(
@@ -170,5 +173,4 @@ class DebtEdit : EditActivity(), ButtonWithDialog.Host {
 
     override val date: LocalDate
         get() = binding.DateButton.date
-
 }

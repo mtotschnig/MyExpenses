@@ -4,6 +4,8 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.browser.customtabs.CustomTabsIntent
+import androidx.core.content.IntentCompat
+import androidx.core.net.toUri
 import androidx.lifecycle.lifecycleScope
 import com.evernote.android.state.State
 import kotlinx.coroutines.CancellationException
@@ -14,7 +16,6 @@ import org.totschnig.myexpenses.dialog.DonateDialogFragment
 import org.totschnig.myexpenses.injector
 import org.totschnig.myexpenses.model.ContribFeature
 import org.totschnig.myexpenses.model.ContribPayload
-import androidx.core.content.IntentCompat
 import org.totschnig.myexpenses.util.ShortcutHelper
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler.Companion.report
 import org.totschnig.myexpenses.util.distrib.DistributionHelper
@@ -25,8 +26,6 @@ import org.totschnig.myexpenses.util.licence.Package
 import org.totschnig.myexpenses.util.safeMessage
 import org.totschnig.myexpenses.util.tracking.Tracker
 import timber.log.Timber
-import androidx.core.net.toUri
-
 
 /**
  * Manages the dialog shown to user when they request usage of a premium functionality or click on
@@ -39,6 +38,7 @@ import androidx.core.net.toUri
 class ContribInfoDialogActivity : IapActivity() {
     @State
     var doFinishAfterMessageDismiss = true
+
     @State
     var purchaseStarted = false
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -64,7 +64,9 @@ class ContribInfoDialogActivity : IapActivity() {
         if (purchaseStarted) {
             if (intent.action == ACTION_FINISH) {
                 showMessage(
-                    "${getString(R.string.paypal_callback_info)} ${intent.getStringExtra(KEY_MESSAGE)}"
+                    "${getString(
+                        R.string.paypal_callback_info
+                    )} ${intent.getStringExtra(KEY_MESSAGE)}"
                 )
             } else {
                 finish(true)
@@ -74,10 +76,19 @@ class ContribInfoDialogActivity : IapActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        setIntent(intent.also {
-            it.putExtra(KEY_FEATURE, this.intent.getStringExtra(KEY_FEATURE))
-            it.putExtra(KEY_TAG, IntentCompat.getParcelableExtra(this.intent, KEY_TAG, ContribPayload::class.java))
-        })
+        setIntent(
+            intent.also {
+                it.putExtra(KEY_FEATURE, this.intent.getStringExtra(KEY_FEATURE))
+                it.putExtra(
+                    KEY_TAG,
+                    IntentCompat.getParcelableExtra(
+                        this.intent,
+                        KEY_TAG,
+                        ContribPayload::class.java
+                    )
+                )
+            }
+        )
     }
 
     private val packageFromExtra: Package?
@@ -97,9 +108,12 @@ class ContribInfoDialogActivity : IapActivity() {
     }
 
     fun contribBuyDo(aPackage: Package) {
-        logEvent(Tracker.EVENT_CONTRIB_DIALOG_BUY, Bundle(1).apply {
-            putString(Tracker.EVENT_PARAM_PACKAGE, aPackage.javaClass.simpleName)
-        })
+        logEvent(
+            Tracker.EVENT_CONTRIB_DIALOG_BUY,
+            Bundle(1).apply {
+                putString(Tracker.EVENT_PARAM_PACKAGE, aPackage.javaClass.simpleName)
+            }
+        )
         when (distribution) {
             DistributionHelper.Distribution.PLAY, DistributionHelper.Distribution.AMAZON ->
                 lifecycleScope.launch {
@@ -153,11 +167,14 @@ class ContribInfoDialogActivity : IapActivity() {
             val feature = ContribFeature.valueOf(featureStringFromExtra)
             val shouldCallFeature =
                 licenceHandler.hasAccessTo(feature) ||
-                        (!canceled && licenceHandler.usagesLeft(feature))
+                    (!canceled && licenceHandler.usagesLeft(feature))
             if (callerIsContribIface()) {
                 val i = Intent()
                 i.putExtra(KEY_FEATURE, featureStringFromExtra)
-                i.putExtra(KEY_TAG, IntentCompat.getParcelableExtra(intent, KEY_TAG, ContribPayload::class.java))
+                i.putExtra(
+                    KEY_TAG,
+                    IntentCompat.getParcelableExtra(intent, KEY_TAG, ContribPayload::class.java)
+                )
                 if (shouldCallFeature) {
                     setResult(RESULT_OK, i)
                 } else {
@@ -195,8 +212,10 @@ class ContribInfoDialogActivity : IapActivity() {
             Timber.d("Purchase is premium upgrade. Congratulating user.")
             showMessage(
                 String.format(
-                    "%s (%s) %s", getString(R.string.licence_validation_premium),
-                    newStatus, getString(R.string.thank_you)
+                    "%s (%s) %s",
+                    getString(R.string.licence_validation_premium),
+                    newStatus,
+                    getString(R.string.thank_you)
                 )
             )
         } else if (newStatus != null) {
@@ -236,7 +255,6 @@ class ContribInfoDialogActivity : IapActivity() {
                 addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
             }
 
-
         fun getIntentFor(context: Context?, feature: ContribFeature?) =
             Intent(context, ContribInfoDialogActivity::class.java).apply {
                 action = Intent.ACTION_MAIN
@@ -248,7 +266,7 @@ class ContribInfoDialogActivity : IapActivity() {
         fun getIntentFor(
             context: Context,
             aPackage: Package,
-            shouldReplaceExisting: Boolean,
+            shouldReplaceExisting: Boolean
         ) = Intent(context, ContribInfoDialogActivity::class.java).apply {
             action = Intent.ACTION_MAIN
             putExtra(KEY_PACKAGE, aPackage.id)

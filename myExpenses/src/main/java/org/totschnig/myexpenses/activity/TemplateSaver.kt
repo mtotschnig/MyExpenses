@@ -10,7 +10,6 @@ import org.totschnig.myexpenses.db2.RepositoryTransaction
 import org.totschnig.myexpenses.injector
 import org.totschnig.myexpenses.provider.KEY_TEMPLATEID
 import org.totschnig.myexpenses.viewmodel.AccountSealedException
-import org.totschnig.myexpenses.viewmodel.PlanInstanceInfo
 import org.totschnig.myexpenses.viewmodel.TemplatesListViewModel
 
 class TemplateSaver : ComponentActivity() {
@@ -40,7 +39,7 @@ fun Context.showTemplateInstantiationResult(result: Result<RepositoryTransaction
                 )
             },
             onFailure = {
-                when(it) {
+                when (it) {
                     is AccountSealedException -> getString(R.string.object_sealed)
                     else -> getString(R.string.save_transaction_template_deleted)
                 }

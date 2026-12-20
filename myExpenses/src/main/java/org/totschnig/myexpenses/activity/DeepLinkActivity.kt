@@ -17,7 +17,7 @@ import org.totschnig.myexpenses.viewmodel.LicenceValidationViewModel
 
 class DeepLinkActivity : ProtectedFragmentActivity() {
     @State
-    var isPdt = false //PayPalDataTransfer
+    var isPdt = false // PayPalDataTransfer
     private val licenceValidationViewModel: LicenceValidationViewModel by viewModels()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -29,10 +29,13 @@ class DeepLinkActivity : ProtectedFragmentActivity() {
                 if (data == null) {
                     showWebSite()
                 } else if (data.lastPathSegment == "callback.html") {
-                    showMessage("My Expenses implements a new licence validation mechanism. Please request a new key.")
-                } else if ("verify" == data.fragment) { //callback2.html
+                    showMessage(
+                        "My Expenses implements a new licence validation mechanism. Please request a new key."
+                    )
+                } else if ("verify" == data.fragment) { // callback2.html
                     val isSandbox = data.getBooleanQueryParameter("sandbox", false)
-                    if (isSandbox == BuildConfig.DEBUG) { //prevent a sandbox call from hitting production app, and vice versa
+                    if (isSandbox == BuildConfig.DEBUG) {
+                        // prevent a sandbox call from hitting production app, and vice versa
                         val existingKey = prefHandler.getString(PrefKey.NEW_LICENCE, "")
                         val existingEmail = prefHandler.getString(PrefKey.LICENCE_EMAIL, "")
                         val key = data.getQueryParameter("key")
@@ -40,20 +43,30 @@ class DeepLinkActivity : ProtectedFragmentActivity() {
                         isPdt = data.getBooleanQueryParameter("isPdt", true)
                         if (TextUtils.isEmpty(key) || TextUtils.isEmpty(email)) {
                             showMessageWithPayPalInfo("Missing parameter key and/or email")
-                        } else if (existingKey == "" || existingKey == key && existingEmail == email ||
-                                !licenceHandler.isContribEnabled) {
+                        } else if ((existingKey == "") ||
+                            ((existingKey == key) && (existingEmail == email)) ||
+                            !licenceHandler.isContribEnabled
+                        ) {
                             prefHandler.putString(PrefKey.NEW_LICENCE, key)
                             prefHandler.putString(PrefKey.LICENCE_EMAIL, email)
-                            showSnackBarIndefinite( R.string.progress_validating_licence)
+                            showSnackBarIndefinite(R.string.progress_validating_licence)
                             licenceValidationViewModel.validateLicence()
                         } else {
-                            showMessageWithPayPalInfo(String.format(
-                                    "There is already a licence active on this device, key: %s", existingKey))
+                            showMessageWithPayPalInfo(
+                                String.format(
+                                    "There is already a licence active on this device, key: %s",
+                                    existingKey
+                                )
+                            )
                         }
                     } else {
-                        showMessageWithPayPalInfo(String.format("%s app was called from %s environment",
+                        showMessageWithPayPalInfo(
+                            String.format(
+                                "%s app was called from %s environment",
                                 if (BuildConfig.DEBUG) "Debug" else "Production",
-                                if (isSandbox) "Sandbox" else "Live"))
+                                if (isSandbox) "Sandbox" else "Live"
+                            )
+                        )
                     }
                 } else {
                     showWebSite()
@@ -82,9 +95,12 @@ class DeepLinkActivity : ProtectedFragmentActivity() {
                     result?.let {
                         dismissSnackBar()
                         if (isPdt) {
-                            startActivity(ContribInfoDialogActivity.getOnPurchaseCompleteIntent(
-                                this@DeepLinkActivity, it.second
-                            ))
+                            startActivity(
+                                ContribInfoDialogActivity.getOnPurchaseCompleteIntent(
+                                    this@DeepLinkActivity,
+                                    it.second
+                                )
+                            )
                         } else {
                             showMessageWithPayPalInfo(it.second)
                         }

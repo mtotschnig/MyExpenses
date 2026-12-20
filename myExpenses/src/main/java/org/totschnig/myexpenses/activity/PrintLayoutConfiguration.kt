@@ -8,13 +8,11 @@ import android.view.MenuItem
 import android.view.View.LAYOUT_DIRECTION_LTR
 import androidx.activity.viewModels
 import androidx.compose.animation.animateContentSize
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.draganddrop.dragAndDropSource
 import androidx.compose.foundation.draganddrop.dragAndDropTarget
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -124,7 +122,9 @@ class PrintLayoutConfiguration : EditActivity() {
         if (item.itemId == R.id.DEFAULT_COMMAND) {
             viewModel.resetToDefault()
             true
-        } else super.onOptionsItemSelected(item)
+        } else {
+            super.onOptionsItemSelected(item)
+        }
 
     override val fabDescription: Int
         get() = R.string.menu_save
@@ -144,19 +144,15 @@ class PrintLayoutConfiguration : EditActivity() {
 
     @Composable
     fun DraggableTableRow() {
-        fun onDropped(scope: CoroutineScope, dropPosition: Int): (Field) -> Unit {
-            return {
-                setDirty()
-                scope.launch {
-                    viewModel.move(it, dropPosition)
-                }
+        fun onDropped(scope: CoroutineScope, dropPosition: Int): (Field) -> Unit = {
+            setDirty()
+            scope.launch {
+                viewModel.move(it, dropPosition)
             }
         }
 
-        fun allowDrop(dropPosition: Int): (Field) -> Boolean {
-            return {
-                viewModel.allowDrop(it, dropPosition)
-            }
+        fun allowDrop(dropPosition: Int): (Field) -> Boolean = {
+            viewModel.allowDrop(it, dropPosition)
         }
 
         val nestedScrollInterop = rememberNestedScrollInteropConnection()
@@ -192,10 +188,8 @@ class PrintLayoutConfiguration : EditActivity() {
                                 .animateContentSize()
                                 .weight(viewModel.columnWidths.getOrNull(columnNumber) ?: 1f)
                                 .border(1.dp, Color.Gray)
-                                .background(MaterialTheme.colorScheme.secondaryContainer),
+                                .background(MaterialTheme.colorScheme.secondaryContainer)
                         ) {
-
-
                             val scope = rememberCoroutineScope()
                             Column(Modifier.semantics { isTraversalGroup = true }) {
                                 Row(
@@ -207,7 +201,9 @@ class PrintLayoutConfiguration : EditActivity() {
                                             viewModel.addColumn(columnNumber)
                                         }) {
                                             Icon(
-                                                painter = painterResource(R.drawable.add_column_start),
+                                                painter = painterResource(
+                                                    R.drawable.add_column_start
+                                                ),
                                                 contentDescription = "Add column left"
                                             )
                                         }
@@ -229,7 +225,9 @@ class PrintLayoutConfiguration : EditActivity() {
                                             viewModel.addColumn(columnNumber + 1)
                                         }) {
                                             Icon(
-                                                painter = painterResource(R.drawable.add_column_end),
+                                                painter = painterResource(
+                                                    R.drawable.add_column_end
+                                                ),
                                                 contentDescription = "Add column right"
                                             )
                                         }
@@ -247,7 +245,8 @@ class PrintLayoutConfiguration : EditActivity() {
                                     key(
                                         field,
                                         dropPosition
-                                    ) { //without key, dragAndDropSource caches the draggable node
+                                    ) {
+                                        // without key, dragAndDropSource caches the draggable node
                                         DraggableItem(
                                             field,
                                             modifier = Modifier
@@ -302,7 +301,8 @@ class PrintLayoutConfiguration : EditActivity() {
                                                                         viewModel.moveLeft(field)
                                                                         true
                                                                     }
-                                                                ))
+                                                                )
+                                                            )
                                                         }
                                                         add(
                                                             CustomAccessibilityAction(
@@ -357,17 +357,23 @@ class PrintLayoutConfiguration : EditActivity() {
                                                 ) {
                                                     setDirty()
                                                     true
-                                                } else false
+                                                } else {
+                                                    false
+                                                }
                                             }
                                         }
                                     }
                                     .pointerInput(Unit) {
-
                                         detectHorizontalDragGestures { change, dragAmount ->
                                             change.consume()
                                             val dragAmountDp =
-                                                (if (layoutDirection == LAYOUT_DIRECTION_LTR)
-                                                    dragAmount else -dragAmount).toDp()
+                                                (
+                                                    if (layoutDirection == LAYOUT_DIRECTION_LTR) {
+                                                        dragAmount
+                                                    } else {
+                                                        -dragAmount
+                                                    }
+                                                    ).toDp()
                                             if (viewModel.resizeColumnByDelta(
                                                     columnNumber,
                                                     dragAmountDp / this@BoxWithConstraints.maxWidth
@@ -435,9 +441,11 @@ class PrintLayoutConfiguration : EditActivity() {
                         .background(bgColor, RoundedCornerShape(16.dp))
                         .dragAndDropTarget(
                             shouldStartDragAndDrop = { event ->
-                                ((event.toAndroidDragEvent().localState as? Field)?.let {
-                                    inactiveFields.contains(it)
-                                } == false).also {
+                                (
+                                    (event.toAndroidDragEvent().localState as? Field)?.let {
+                                        inactiveFields.contains(it)
+                                    } == false
+                                    ).also {
                                     Timber.d("shouldStartDragAndDrop: $it")
                                 }
                             },
@@ -446,7 +454,8 @@ class PrintLayoutConfiguration : EditActivity() {
                 ) {
                     if (dragStarted) {
                         Icon(
-                            imageVector = Icons.Default.Delete, contentDescription = "Remove field",
+                            imageVector = Icons.Default.Delete,
+                            contentDescription = "Remove field",
                             modifier = Modifier
                                 .align(Alignment.Center)
                                 .size(32.dp)
@@ -458,28 +467,31 @@ class PrintLayoutConfiguration : EditActivity() {
                         ) {
                             inactiveFields.forEach { field ->
                                 key(field) {
-                                    DraggableItem(field, Modifier.semantics {
-                                        customActions = listOf(
-                                            CustomAccessibilityAction(
-                                                label = "Insert at front",
-                                                action = {
-                                                    viewModel.addFieldStart(field)
-                                                    true
-                                                }
-                                            ),
-                                            CustomAccessibilityAction(
-                                                label = "Insert at end",
-                                                action = {
-                                                    viewModel.addFieldEnd(field)
-                                                    true
-                                                })
-                                        )
-                                    })
+                                    DraggableItem(
+                                        field,
+                                        Modifier.semantics {
+                                            customActions = listOf(
+                                                CustomAccessibilityAction(
+                                                    label = "Insert at front",
+                                                    action = {
+                                                        viewModel.addFieldStart(field)
+                                                        true
+                                                    }
+                                                ),
+                                                CustomAccessibilityAction(
+                                                    label = "Insert at end",
+                                                    action = {
+                                                        viewModel.addFieldEnd(field)
+                                                        true
+                                                    }
+                                                )
+                                            )
+                                        }
+                                    )
                                 }
                             }
                         }
                     }
-
                 }
             }
         }
@@ -493,7 +505,6 @@ class PrintLayoutConfiguration : EditActivity() {
 
 @Composable
 fun DropTarget(onDropped: (Field) -> Unit, allowDrop: (Field) -> Boolean = { true }) {
-
     val targeted = MaterialTheme.colorScheme.surface
     var bgColor by remember { mutableStateOf(Color.Transparent) }
     val target = remember {
@@ -525,7 +536,8 @@ fun DropTarget(onDropped: (Field) -> Unit, allowDrop: (Field) -> Boolean = { tru
                     (it.toAndroidDragEvent().localState as? Field)?.let(allowDrop) == true
                 },
                 target = target
-            ), contentAlignment = Alignment.Center
+            ),
+        contentAlignment = Alignment.Center
     ) {
         Icon(
             modifier = Modifier.semantics {
@@ -537,12 +549,11 @@ fun DropTarget(onDropped: (Field) -> Unit, allowDrop: (Field) -> Boolean = { tru
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun DraggableItem(
     field: Field,
     modifier: Modifier = Modifier,
-    onDropped: ((Field) -> Unit)? = null,
+    onDropped: ((Field) -> Unit)? = null
 ) {
     val targeted = MaterialTheme.colorScheme.surface
     val normal = MaterialTheme.colorScheme.surfaceContainerHighest
@@ -571,22 +582,16 @@ fun DraggableItem(
     Box(
         modifier = modifier
             .background(bgColor, shape = RoundedCornerShape(4.dp))
-            .dragAndDropSource { ->
-                detectTapGestures(
-                    onPress = {
-                        startTransfer(
-                            DragAndDropTransferData(
-                                clipData = ClipData.newPlainText(field.toString(), ""),
-                                localState = field
-                            )
-                        )
-                    }
+            .dragAndDropSource { _ ->
+                DragAndDropTransferData(
+                    clipData = ClipData.newPlainText(field.toString(), ""),
+                    localState = field
                 )
             }
             .dragAndDropTarget(
                 shouldStartDragAndDrop = {
                     onDropped != null &&
-                            (it.toAndroidDragEvent().localState as? Field) != field
+                        (it.toAndroidDragEvent().localState as? Field) != field
                 },
                 target = target
             )

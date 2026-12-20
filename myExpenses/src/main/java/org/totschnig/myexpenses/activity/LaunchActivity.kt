@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.text.format.DateUtils
 import androidx.lifecycle.lifecycleScope
 import com.vmadalin.easypermissions.EasyPermissions.somePermissionPermanentlyDenied
+import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.launch
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.dialog.ExtendProLicenceDialogFragment
@@ -16,7 +17,6 @@ import org.totschnig.myexpenses.util.PermissionHelper
 import org.totschnig.myexpenses.util.distrib.DistributionHelper.isGithub
 import org.totschnig.myexpenses.util.licence.LicenceHandler.Companion.log
 import org.totschnig.myexpenses.util.licence.LicenceStatus
-import java.util.concurrent.TimeUnit
 
 @SuppressLint("CustomSplashScreen")
 abstract class LaunchActivity : IapActivity() {
@@ -36,12 +36,14 @@ abstract class LaunchActivity : IapActivity() {
                         val licenceValidity = licenceHandler.validUntilMillis
                         if (licenceValidity != 0L) {
                             val daysToGo = TimeUnit.MILLISECONDS.toDays(licenceValidity - now)
-                            if (daysToGo <= 7 && (now -
+                            if (daysToGo <= 7 && (
+                                    now -
                                         prefHandler.getLong(
                                             PrefKey.PROFESSIONAL_EXPIRATION_REMINDER_LAST_SHOWN,
                                             0
                                         )
-                                        > DateUtils.DAY_IN_MILLIS)
+                                        > DateUtils.DAY_IN_MILLIS
+                                    )
                             ) {
                                 val message: String = if (daysToGo > 1) {
                                     getString(R.string.licence_expires_n_days, daysToGo)
@@ -52,7 +54,7 @@ abstract class LaunchActivity : IapActivity() {
                                 } else if (daysToGo == -1L) {
                                     getString(R.string.licence_expired_yesterday)
                                 } else {
-                                    if (daysToGo < -7) { //grace period is over,
+                                    if (daysToGo < -7) { // grace period is over,
                                         lifecycleScope.launch {
                                             licenceHandler.handleExpiration()
                                         }
@@ -65,8 +67,9 @@ abstract class LaunchActivity : IapActivity() {
                                 )
                                 ExtendProLicenceDialogFragment.newInstance(message)
                                     .show(
-                                    supportFragmentManager, "UP_SELL"
-                                )
+                                        supportFragmentManager,
+                                        "UP_SELL"
+                                    )
                             }
                         }
                     }
@@ -78,7 +81,11 @@ abstract class LaunchActivity : IapActivity() {
     override fun onPermissionsDenied(requestCode: Int, perms: List<String>) {
         super.onPermissionsDenied(requestCode, perms)
         if (requestCode == PermissionHelper.PERMISSIONS_REQUEST_WRITE_CALENDAR &&
-            (PermissionHelper.PermissionGroup.CALENDAR.androidPermissions.any { perms.contains(it) }) &&
+            (
+                PermissionHelper.PermissionGroup.CALENDAR.androidPermissions.any {
+                    perms.contains(it)
+                }
+                ) &&
             somePermissionPermanentlyDenied(
                 this,
                 PermissionHelper.PermissionGroup.CALENDAR.androidPermissions
@@ -103,7 +110,7 @@ abstract class LaunchActivity : IapActivity() {
         if (success) {
             showSnackBar(getString(R.string.licence_validation_premium) + " (" + newStatus + ")")
         } else if (newStatus != null) {
-          showSnackBar(newStatus)
+            showSnackBar(newStatus)
         } else {
             showSnackBar(R.string.licence_validation_failure)
         }

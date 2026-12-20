@@ -16,6 +16,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.evernote.android.state.State
+import java.time.LocalDate
 import kotlinx.coroutines.flow.take
 import kotlinx.coroutines.launch
 import org.totschnig.myexpenses.R
@@ -44,9 +45,10 @@ import org.totschnig.myexpenses.viewmodel.BudgetEditViewModel
 import org.totschnig.myexpenses.viewmodel.data.AccountMinimal
 import org.totschnig.myexpenses.viewmodel.data.Budget
 import org.totschnig.myexpenses.viewmodel.data.getLabelForBudgetType
-import java.time.LocalDate
 
-class BudgetEdit : EditActivity(), AdapterView.OnItemSelectedListener,
+class BudgetEdit :
+    EditActivity(),
+    AdapterView.OnItemSelectedListener,
     DatePicker.OnDateChangedListener {
 
     private val viewModel: BudgetEditViewModel by viewModels()
@@ -270,7 +272,7 @@ class BudgetEdit : EditActivity(), AdapterView.OnItemSelectedListener,
     }
 
     override fun onNothingSelected(parent: AdapterView<*>) {
-        //noop
+        // noop
     }
 
     override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long) {
@@ -323,7 +325,13 @@ class BudgetEdit : EditActivity(), AdapterView.OnItemSelectedListener,
         super.onFabClicked()
         val grouping = typeSpinnerHelper.selectedItem as Grouping
         val duration =
-            if (grouping == Grouping.NONE) binding.DurationFrom.getDate() to binding.DurationTo.getDate() else null
+            if (grouping ==
+                Grouping.NONE
+            ) {
+                binding.DurationFrom.getDate() to binding.DurationTo.getDate()
+            } else {
+                null
+            }
         if (duration != null && duration.second < duration.first) {
             showDismissibleSnackBar(R.string.budget_date_end_after_start)
         } else {
@@ -336,7 +344,9 @@ class BudgetEdit : EditActivity(), AdapterView.OnItemSelectedListener,
                         showDismissibleSnackBar(R.string.number_too_large)
                         return
                     }.getOrNull()?.amountMinor
-                } else null
+                } else {
+                    null
+                }
 
                 val budget = Budget(
                     budgetId,
@@ -360,7 +370,9 @@ class BudgetEdit : EditActivity(), AdapterView.OnItemSelectedListener,
 }
 
 class GroupingAdapter(context: Context) : ArrayAdapter<Grouping>(
-    context, android.R.layout.simple_spinner_item, android.R.id.text1,
+    context,
+    android.R.layout.simple_spinner_item,
+    android.R.id.text1,
     Grouping.entries.toTypedArray()
 ) {
 
@@ -381,7 +393,11 @@ class GroupingAdapter(context: Context) : ArrayAdapter<Grouping>(
     }
 
     private fun setText(position: Int, row: View) {
-        (row.findViewById<View>(android.R.id.text1) as TextView).setText(getItem(position)!!.getLabelForBudgetType())
+        (
+            row.findViewById<View>(
+                android.R.id.text1
+            ) as TextView
+            ).setText(getItem(position)!!.getLabelForBudgetType())
     }
 }
 

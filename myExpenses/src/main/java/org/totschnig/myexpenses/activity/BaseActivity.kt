@@ -173,7 +173,7 @@ abstract class BaseActivity :
     private var snackBar: Snackbar? = null
     private var pwDialog: AlertDialog? = null
 
-    private var _focusAfterRestoreInstanceState: Pair<Int, Int>? = null
+    private var focusAfterRestoreInstanceState: Pair<Int, Int>? = null
 
     private var scheduledRestart = false
     private var confirmCredentialResult: Boolean? = null
@@ -183,12 +183,12 @@ abstract class BaseActivity :
     open val fabActionName: String? = null
 
     override fun setFocusAfterRestoreInstanceState(focusView: Pair<Int, Int>?) {
-        _focusAfterRestoreInstanceState = focusView
+        focusAfterRestoreInstanceState = focusView
     }
 
     override fun onRestoreInstanceState(savedInstanceState: Bundle) {
         super.onRestoreInstanceState(savedInstanceState)
-        _focusAfterRestoreInstanceState?.let {
+        focusAfterRestoreInstanceState?.let {
             findViewById<View>(it.first)?.findViewById<View>(it.second)?.requestFocus()
         }
     }

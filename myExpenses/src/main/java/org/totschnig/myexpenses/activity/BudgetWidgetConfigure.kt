@@ -40,7 +40,6 @@ import org.totschnig.myexpenses.viewmodel.BudgetViewModel
 import org.totschnig.myexpenses.viewmodel.data.Budget
 import org.totschnig.myexpenses.widget.BudgetWidget
 
-
 class BudgetWidgetConfigure : BaseWidgetConfigure() {
 
     private val viewModel: BudgetViewModel by viewModels()
@@ -59,7 +58,7 @@ class BudgetWidgetConfigure : BaseWidgetConfigure() {
                         .fillMaxWidth()
                         .padding(
                             horizontal = horizontalPadding,
-                            vertical = verticalPadding,
+                            vertical = verticalPadding
                         )
                 ) {
                     val data = viewModel.data.collectAsState(null).value
@@ -110,14 +109,15 @@ class BudgetWidgetConfigure : BaseWidgetConfigure() {
                                         apply(BudgetWidget::class.java)
                                         BudgetWidgetUpdateWorker.enqueueSelf(
                                             applicationContext,
-                                            budget.grouping,
+                                            budget.grouping
                                         )
                                     }
                                 } ?: run {
                                     finish()
                                 }
                             }
-                        }) {
+                        }
+                    ) {
                         if (data?.isEmpty() == true) {
                             Icon(
                                 Icons.Default.Add,
@@ -126,10 +126,11 @@ class BudgetWidgetConfigure : BaseWidgetConfigure() {
                         } else {
                             Text(
                                 stringResource(
-                                    id = if (selectedItemPosition == null)
+                                    id = if (selectedItemPosition == null) {
                                         android.R.string.cancel
-                                    else
+                                    } else {
                                         R.string.add_widget
+                                    }
                                 )
                             )
                         }
@@ -201,9 +202,8 @@ class BudgetWidgetConfigure : BaseWidgetConfigure() {
         private fun selectionKeyYear(appWidgetId: Int) = "BUDGET_WIDGET_YEAR_$appWidgetId"
         private fun selectionKeySecond(appWidgetId: Int) = "BUDGET_WIDGET_SECOND_$appWidgetId"
 
-
         private fun sharedPreferences(context: Context) =
-            context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            context.getSharedPreferences(PREFS_NAME, MODE_PRIVATE)
 
         fun clearPreferences(context: Context, appWidgetId: Int) {
             BudgetWidgetUpdateWorker.enqueueSelf(

@@ -21,6 +21,8 @@ import android.view.MenuItem
 import android.view.View
 import androidx.activity.OnBackPressedCallback
 import com.evernote.android.state.State
+import java.time.LocalDate
+import javax.inject.Inject
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.dialog.ConfirmationDialogFragment
 import org.totschnig.myexpenses.injector
@@ -31,10 +33,11 @@ import org.totschnig.myexpenses.ui.ExchangeRateEdit
 import org.totschnig.myexpenses.util.ExchangeRateHandler
 import org.totschnig.myexpenses.util.linkInputsWithLabels
 import org.totschnig.myexpenses.util.transformForUser
-import java.time.LocalDate
-import javax.inject.Inject
 
-abstract class EditActivity : ProtectedFragmentActivity(), TextWatcher, ButtonWithDialog.Host,
+abstract class EditActivity :
+    ProtectedFragmentActivity(),
+    TextWatcher,
+    ButtonWithDialog.Host,
     ExchangeRateEdit.Host {
     protected var isSaving = false
 
@@ -78,12 +81,19 @@ abstract class EditActivity : ProtectedFragmentActivity(), TextWatcher, ButtonWi
             Bundle().apply {
                 putString(
                     ConfirmationDialogFragment.KEY_MESSAGE,
-                    if (newInstance) getString(R.string.discard) + "?" else getString(R.string.dialog_confirm_discard_changes)
+                    if (newInstance) {
+                        getString(
+                            R.string.discard
+                        ) + "?"
+                    } else {
+                        getString(R.string.dialog_confirm_discard_changes)
+                    }
                 )
                 putInt(ConfirmationDialogFragment.KEY_COMMAND_POSITIVE, android.R.id.home)
                 putInt(ConfirmationDialogFragment.KEY_POSITIVE_BUTTON_LABEL, R.string.response_yes)
                 putInt(ConfirmationDialogFragment.KEY_NEGATIVE_BUTTON_LABEL, R.string.response_no)
-            })
+            }
+        )
             .show(supportFragmentManager, "DISCARD")
     }
 
@@ -159,7 +169,7 @@ abstract class EditActivity : ProtectedFragmentActivity(), TextWatcher, ButtonWi
     override suspend fun loadExchangeRate(
         other: CurrencyUnit,
         base: CurrencyUnit,
-        source: ExchangeRateApi?,
+        source: ExchangeRateApi?
     ) = runCatching {
         exchangeRateHandler.loadExchangeRate(other, base, date, source)
     }.fold(

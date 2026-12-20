@@ -7,7 +7,7 @@ import android.os.Bundle
  * a variant of [MultiSelectListPreferenceDialogFragmentCompat] that instead of persisting values,
  * allows to handle clicks in target fragment
  */
-class MultiSelectListPreferenceDialogFragment2: MultiSelectListPreferenceDialogFragmentCompat() {
+class MultiSelectListPreferenceDialogFragment2 : MultiSelectListPreferenceDialogFragmentCompat() {
     interface OnClickListener {
         fun onClick(preference: String, values: Set<String>, which: Int)
     }
@@ -24,9 +24,9 @@ class MultiSelectListPreferenceDialogFragment2: MultiSelectListPreferenceDialogF
 
     companion object {
         fun newInstance(key: String) = MultiSelectListPreferenceDialogFragment2().apply {
-                arguments = Bundle(1).apply {
-                    putString(ARG_KEY, key)
-                }
+            arguments = Bundle(1).apply {
+                putString(ARG_KEY, key)
             }
+        }
     }
 }

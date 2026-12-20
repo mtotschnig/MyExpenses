@@ -121,7 +121,15 @@ class ManageBudgets : ProtectedFragmentActivity() {
                                     viewModel.importDialogDismissed()
                                 }
                             }) {
-                                Text(stringResource(if (selectedBudgets.isNotEmpty()) R.string.menu_import else R.string.menu_close))
+                                Text(
+                                    stringResource(
+                                        if (selectedBudgets.isNotEmpty()) {
+                                            R.string.menu_import
+                                        } else {
+                                            R.string.menu_close
+                                        }
+                                    )
+                                )
                             }
                         },
                         text = {
@@ -146,7 +154,11 @@ class ManageBudgets : ProtectedFragmentActivity() {
                                         }
                                     }
                                     if (notImportableBudgets.isNotEmpty()) {
-                                        Text(stringResource(R.string.budget_import_cannot_be_imported))
+                                        Text(
+                                            stringResource(
+                                                R.string.budget_import_cannot_be_imported
+                                            )
+                                        )
                                         notImportableBudgets.forEach { (uuid, title) ->
                                             Row {
                                                 Text("$title ($uuid)")
@@ -215,7 +227,9 @@ class ManageBudgets : ProtectedFragmentActivity() {
                                         )
                                     }
                                     if (index < list.lastIndex) {
-                                        HorizontalDivider(modifier = Modifier.padding(horizontal = 4.dp))
+                                        HorizontalDivider(
+                                            modifier = Modifier.padding(horizontal = 4.dp)
+                                        )
                                     }
                                 }
                             }
@@ -245,31 +259,30 @@ class ManageBudgets : ProtectedFragmentActivity() {
         return true
     }
 
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        return when (item.itemId) {
-            R.id.GROUPING_BUDGETS_ACCOUNT_COMMAND, R.id.GROUPING_BUDGETS_GROUPING_COMMAND -> {
-                if (!item.isChecked) {
-                    BudgetListViewModel.Grouping.entries.find { it.commandId == item.itemId }?.let {
-                        lifecycleScope.launch {
-                            viewModel.setGrouping(it)
-                            invalidateOptionsMenu()
-                        }
+    override fun onOptionsItemSelected(item: MenuItem): Boolean = when (item.itemId) {
+        R.id.GROUPING_BUDGETS_ACCOUNT_COMMAND, R.id.GROUPING_BUDGETS_GROUPING_COMMAND -> {
+            if (!item.isChecked) {
+                BudgetListViewModel.Grouping.entries.find { it.commandId == item.itemId }?.let {
+                    lifecycleScope.launch {
+                        viewModel.setGrouping(it)
+                        invalidateOptionsMenu()
                     }
                 }
-                true
             }
-
-            Menu.NONE -> {
-                if (item.groupId == R.id.SYNC_COMMAND_IMPORT) {
-                    viewModel.importBudgets(item.title.toString())
-                    true
-                } else false
-            }
-
-            else -> super.onOptionsItemSelected(item)
+            true
         }
-    }
 
+        Menu.NONE -> {
+            if (item.groupId == R.id.SYNC_COMMAND_IMPORT) {
+                viewModel.importBudgets(item.title.toString())
+                true
+            } else {
+                false
+            }
+        }
+
+        else -> super.onOptionsItemSelected(item)
+    }
 
     override val fabDescription = R.string.menu_create_budget
 
@@ -290,7 +303,7 @@ fun BudgetItem(
     currencyUnit: CurrencyUnit,
     allocated: Long,
     spent: Long,
-    onClick: () -> Unit = {},
+    onClick: () -> Unit = {}
 ) {
     val available = allocated + spent
     val padding = Modifier
@@ -298,8 +311,11 @@ fun BudgetItem(
             horizontal = dimensionResource(R.dimen.padding_main_screen)
         )
 
-    val amountPadding = if (narrowScreen)
-        Modifier.padding(end = 8.dp) else Modifier.padding(vertical = 8.dp)
+    val amountPadding = if (narrowScreen) {
+        Modifier.padding(end = 8.dp)
+    } else {
+        Modifier.padding(vertical = 8.dp)
+    }
 
     @Composable
     fun Budgeted(headerModifier: Modifier = Modifier) {
@@ -339,13 +355,19 @@ fun BudgetItem(
         modifier = Modifier
             .fillMaxWidth()
             .semantics { isTraversalGroup = true }
-            .clickable(onClick = onClick)) {
+            .clickable(onClick = onClick)
+    ) {
         Text(
             modifier = padding
                 .align(Alignment.CenterHorizontally)
                 .padding(top = 4.dp),
-            text = if (grouping == BudgetListViewModel.Grouping.Grouping && budget.grouping != Grouping.NONE)
-                budget.title else budget.titleComplete(context)
+            text = if (grouping == BudgetListViewModel.Grouping.Grouping &&
+                budget.grouping != Grouping.NONE
+            ) {
+                budget.title
+            } else {
+                budget.titleComplete(context)
+            }
         )
         ChipGroup(
             modifier = padding,
@@ -369,7 +391,6 @@ fun BudgetItem(
                 color = Color(budget.color),
                 excessColor = LocalColors.current.expense
             )
-
 
             if (narrowScreen) {
                 Column(Modifier.weight(1f)) {
@@ -443,7 +464,8 @@ fun BudgetItemNarrow() {
             null as String?, null as String?, "Wallet with a long name", false
         ),
         criteria = listOf(
-            PayeeCriterion("Payee 1"), TagCriterion("Tags"),
+            PayeeCriterion("Payee 1"),
+            TagCriterion("Tags"),
             MethodCriterion("Method")
         ),
         currencyUnit = CurrencyUnit.DebugInstance,
@@ -472,4 +494,3 @@ fun BudgetItemWide() {
         spent = -500
     )
 }
-

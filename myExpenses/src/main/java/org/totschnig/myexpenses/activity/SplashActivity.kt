@@ -5,12 +5,11 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
+import kotlin.system.exitProcess
 import org.totschnig.myexpenses.MyApplication
-import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.preference.isOnboardingCompleted
 import org.totschnig.myexpenses.widget.EXTRA_START_FROM_WIDGET
 import org.totschnig.myexpenses.widget.EXTRA_START_FROM_WIDGET_DATA_ENTRY
-import kotlin.system.exitProcess
 
 @SuppressLint("CustomSplashScreen")
 class SplashActivity : Activity() {
@@ -31,9 +30,11 @@ class SplashActivity : Activity() {
             } else {
                 Intent(this, OnboardingActivity::class.java)
             }
-            startActivity(targetIntent.apply {
-                flags = Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
-            })
+            startActivity(
+                targetIntent.apply {
+                    flags = Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
+                }
+            )
         } ?: run {
             Handler().post { exitProcess(0) }
         }

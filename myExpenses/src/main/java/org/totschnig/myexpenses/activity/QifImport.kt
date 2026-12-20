@@ -20,7 +20,6 @@ import android.os.Bundle
 import android.text.SpannableString
 import android.text.style.ForegroundColorSpan
 import androidx.activity.viewModels
-import androidx.compose.ui.graphics.Color
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -67,7 +66,7 @@ class QifImport : ProtectedFragmentActivity() {
         withCategories: Boolean,
         withParties: Boolean,
         encoding: String?,
-        autoFillCategories: Boolean,
+        autoFillCategories: Boolean
     ) {
         supportFragmentManager.beginTransaction()
             .add(
@@ -76,7 +75,8 @@ class QifImport : ProtectedFragmentActivity() {
                     null,
                     ProgressDialog.STYLE_SPINNER,
                     true
-                ), PROGRESS_TAG
+                ),
+                PROGRESS_TAG
             )
             .commitNow()
         importViewModel.importData(
@@ -95,14 +95,16 @@ class QifImport : ProtectedFragmentActivity() {
                                 this@QifImport,
                                 R.color.colorErrorDialog
                             )
-                        ), 0, errorMessage.length, 0
+                        ),
+                        0,
+                        errorMessage.length,
+                        0
                     )
                 }
                 progressDialogFragment?.appendToMessage(spannableError)
             }
             progressDialogFragment?.onTaskCompleted()
         }
-
     }
 
     override fun onProgressDialogDismiss() {

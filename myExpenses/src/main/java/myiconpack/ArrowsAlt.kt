@@ -10,17 +10,29 @@ import androidx.compose.ui.graphics.vector.ImageVector.Builder
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 
-//https://fontawesome.com/icons/up-down-left-right CC BY 4.0 License
+// https://fontawesome.com/icons/up-down-left-right CC BY 4.0 License
 val ArrowsAlt: ImageVector
     get() {
         if (_arrowsAlt != null) {
             return _arrowsAlt!!
         }
-        _arrowsAlt = Builder(name = "Arrows-alt", defaultWidth = 24.dp, defaultHeight =
-                24.dp, viewportWidth = 512.0f, viewportHeight = 512.0f).apply {
-            path(fill = SolidColor(Color(0xFF000000)), stroke = null, strokeLineWidth = 0.0f,
-                    strokeLineCap = Butt, strokeLineJoin = Miter, strokeLineMiter = 4.0f,
-                    pathFillType = NonZero) {
+        _arrowsAlt = Builder(
+            name = "Arrows-alt",
+            defaultWidth = 24.dp,
+            defaultHeight =
+                24.dp,
+            viewportWidth = 512.0f,
+            viewportHeight = 512.0f
+        ).apply {
+            path(
+                fill = SolidColor(Color(0xFF000000)),
+                stroke = null,
+                strokeLineWidth = 0.0f,
+                strokeLineCap = Butt,
+                strokeLineJoin = Miter,
+                strokeLineMiter = 4.0f,
+                pathFillType = NonZero
+            ) {
                 moveTo(352.201f, 425.775f)
                 lineToRelative(-79.196f, 79.196f)
                 curveToRelative(-9.373f, 9.373f, -24.568f, 9.373f, -33.941f, 0.0f)
@@ -61,7 +73,7 @@ val ArrowsAlt: ImageVector
                 close()
             }
         }
-        .build()
+            .build()
         return _arrowsAlt!!
     }
 

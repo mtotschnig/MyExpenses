@@ -31,8 +31,16 @@ abstract class TabbedActivity : ProtectedFragmentActivity() {
         }.attach()
         ViewCompat.setOnApplyWindowInsetsListener(binding.appbar) { v, insets ->
             v.updateLayoutParams<ViewGroup.MarginLayoutParams> {
-                leftMargin = insets.getInsets(WindowInsetsCompat.Type.systemBars() + WindowInsetsCompat.Type.displayCutout()).left
-                rightMargin = insets.getInsets(WindowInsetsCompat.Type.systemBars() + WindowInsetsCompat.Type.displayCutout()).right
+                leftMargin =
+                    insets.getInsets(
+                        WindowInsetsCompat.Type.systemBars() +
+                            WindowInsetsCompat.Type.displayCutout()
+                    ).left
+                rightMargin =
+                    insets.getInsets(
+                        WindowInsetsCompat.Type.systemBars() +
+                            WindowInsetsCompat.Type.displayCutout()
+                    ).right
             }
             WindowInsetsCompat.CONSUMED
         }
@@ -51,7 +59,7 @@ abstract class TabbedActivity : ProtectedFragmentActivity() {
     inner class SectionsPagerAdapter(fm: FragmentManager) : FragmentStateAdapter(fm, lifecycle) {
 
         fun getFragmentName(currentPosition: Int): String {
-            //https://stackoverflow.com/a/61178226/1199911
+            // https://stackoverflow.com/a/61178226/1199911
             return "f" + getItemId(currentPosition)
         }
 

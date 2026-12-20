@@ -89,7 +89,8 @@ private const val PADDING_ICON = 4f
 private const val WEIGHT_LABEL = 7f
 private const val WEIGHT_VISIBLE = 2f
 
-class ManageAccountFlags : ProtectedFragmentActivity(),
+class ManageAccountFlags :
+    ProtectedFragmentActivity(),
     SortUtilityDialogFragment.OnConfirmListener {
 
     val viewModel: AccountFlagsViewModel by viewModels()
@@ -116,7 +117,8 @@ class ManageAccountFlags : ProtectedFragmentActivity(),
                                 uiState.accountFlags.map {
                                     SortableItem(it.id, it.title(this))
                                 }
-                            ))
+                            )
+                        )
                             .show(supportFragmentManager, "SORT_FLAGS")
                     },
                     onSetAggregateInvisible = {
@@ -133,7 +135,6 @@ class ManageAccountFlags : ProtectedFragmentActivity(),
         viewModel.onSortOrderConfirmed(sortedIds)
     }
 }
-
 
 // Drag and Drop support using a library or custom implementation can be complex.
 // This example will use a simplified conceptual drag indication.
@@ -156,7 +157,7 @@ fun ManageFlagsScreen(
     aggregateInvisible: Boolean,
     onSort: () -> Unit,
     onSetAggregateInvisible: (Boolean) -> Unit,
-    onSaveSelection: (Set<Long>) -> Unit,
+    onSaveSelection: (Set<Long>) -> Unit
 ) {
     var showConfigDialog by rememberSaveable { mutableStateOf(false) }
     val scrollBehavior = pinnedScrollBehavior()
@@ -169,7 +170,9 @@ fun ManageFlagsScreen(
                     IconButton(onClick = onClose) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = stringResource(id = androidx.appcompat.R.string.abc_action_bar_up_description)
+                            contentDescription = stringResource(
+                                id = androidx.appcompat.R.string.abc_action_bar_up_description
+                            )
                         )
                     }
                 },
@@ -207,14 +210,17 @@ fun ManageFlagsScreen(
             if (uiState.isLoading) {
                 CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
             } else {
-
                 val layoutDirection = LocalLayoutDirection.current
 
                 val totalPadding = PaddingValues(
-                    start = paddingValues.calculateStartPadding(layoutDirection) + horizontalPadding,
+                    start = paddingValues.calculateStartPadding(
+                        layoutDirection
+                    ) + horizontalPadding,
                     top = paddingValues.calculateTopPadding(),
                     end = paddingValues.calculateEndPadding(layoutDirection) + horizontalPadding,
-                    bottom = paddingValues.calculateBottomPadding() + dimensionResource(R.dimen.fab_related_bottom_padding)
+                    bottom =
+                        paddingValues.calculateBottomPadding() +
+                            dimensionResource(R.dimen.fab_related_bottom_padding)
                 )
                 AccountFlagList(
                     paddingValues = totalPadding,
@@ -241,7 +247,9 @@ fun ManageFlagsScreen(
 
     if (showConfigDialog) {
         DialogFrame(
-            title = "${stringResource(R.string.menu_account_flags)} ${stringResource(R.string.settings_label)}",
+            title = "${stringResource(
+                R.string.menu_account_flags
+            )} ${stringResource(R.string.settings_label)}",
             onDismissRequest = { showConfigDialog = false },
             positiveButton = null,
             negativeButtonLabel = R.string.menu_close
@@ -271,7 +279,7 @@ fun AccountFlagList(
     onDeleteClick: (Long) -> Unit,
     onToggleVisibility: (Long, Boolean) -> Unit,
     onStartSelection: (AccountFlag) -> Unit,
-    paddingValues: PaddingValues,
+    paddingValues: PaddingValues
 ) {
     Column(
         modifier = Modifier
@@ -310,7 +318,7 @@ fun AccountFlagList(
         HorizontalDivider()
         LazyColumn(
             modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             itemsIndexed(list, key = { _, item -> item.id }) { index, flag ->
                 AccountFlagItem(
@@ -344,9 +352,8 @@ fun AccountFlagItem(
     onToggleVisibility: (Boolean) -> Unit,
     onEditClick: () -> Unit,
     onDeleteClick: () -> Unit,
-    onStartSelection: () -> Unit,
+    onStartSelection: () -> Unit
 ) {
-
     Row(
         modifier = modifier
             .fillMaxWidth(),
@@ -365,7 +372,7 @@ fun AccountFlagItem(
         val context = LocalContext.current
         Text(
             text = flag.title(context) +
-                    ((flag.count ?: 0).takeIf { it > 0 }?.let { " ($it)" } ?: ""),
+                ((flag.count ?: 0).takeIf { it > 0 }?.let { " ($it)" } ?: ""),
             modifier = Modifier
                 .weight(WEIGHT_LABEL),
             style = MaterialTheme.typography.titleMedium
@@ -385,15 +392,19 @@ fun AccountFlagItem(
             }
         }
         if (flag.id > 0) {
-            OverFlowMenu(menu = buildList {
-                add(MenuEntry.edit("EDIT_FLAG", onEditClick))
-                if ((flag.count ?: 0) == 0) {
-                    add(MenuEntry.delete("DELETE_FLAG", onDeleteClick))
+            OverFlowMenu(
+                menu = buildList {
+                    add(MenuEntry.edit("EDIT_FLAG", onEditClick))
+                    if ((flag.count ?: 0) == 0) {
+                        add(MenuEntry.delete("DELETE_FLAG", onDeleteClick))
+                    }
+                    add(
+                        MenuEntry.select("SELECT_ACCOUNTS_FOR_FLAG") {
+                            onStartSelection()
+                        }
+                    )
                 }
-                add(MenuEntry.select("SELECT_ACCOUNTS_FOR_FLAG") {
-                    onStartSelection()
-                })
-            })
+            )
         } else {
             Spacer(modifier = Modifier.width(LocalMinimumInteractiveComponentSize.current))
         }
@@ -406,7 +417,7 @@ private fun AddEditAccountFlagDialog(
     onDismiss: () -> Unit = {},
     onSave: (name: String, icon: String?) -> Unit =
         { _, _ -> },
-    allFlags: List<AccountFlag> = emptyList(),
+    allFlags: List<AccountFlag> = emptyList()
 ) {
     val context = LocalContext.current
 
@@ -416,15 +427,23 @@ private fun AddEditAccountFlagDialog(
     val showIconSelection = rememberSaveable { mutableStateOf(false) }
 
     val title =
-        stringResource(if (editingAccountFlag.id == 0L) R.string.new_account_flag else R.string.edit_account_flag)
+        stringResource(
+            if (editingAccountFlag.id ==
+                0L
+            ) {
+                R.string.new_account_flag
+            } else {
+                R.string.edit_account_flag
+            }
+        )
 
     val labelAlreadyExists = remember {
         derivedStateOf {
             AccountFlag.isReservedName(label) ||
-                    allFlags.any {
-                        it.id != editingAccountFlag.id &&
-                                (it.label == label || it.title(context) == label)
-                    }
+                allFlags.any {
+                    it.id != editingAccountFlag.id &&
+                        (it.label == label || it.title(context) == label)
+                }
         }
     }
 
@@ -469,7 +488,7 @@ private fun AddEditAccountFlagDialog(
 private fun AccountSelectionDialog(
     selectingAccountsForFlag: Pair<AccountFlag, List<AccountForSelection>>,
     onDismiss: () -> Unit,
-    onSave: (Set<Long>) -> Unit,
+    onSave: (Set<Long>) -> Unit
 ) {
     val (flag, accounts) = selectingAccountsForFlag
 

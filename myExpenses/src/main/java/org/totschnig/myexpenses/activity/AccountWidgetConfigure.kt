@@ -7,7 +7,6 @@ import org.totschnig.myexpenses.dialog.SortUtilityDialogFragment
 import org.totschnig.myexpenses.fragment.AccountWidgetConfigurationFragment
 import org.totschnig.myexpenses.widget.AccountWidget
 
-
 class AccountWidgetConfigure : BaseWidgetConfigure(), SortUtilityDialogFragment.OnConfirmListener {
     private lateinit var binding: AccountWidgetConfigureBinding
 
@@ -21,7 +20,11 @@ class AccountWidgetConfigure : BaseWidgetConfigure(), SortUtilityDialogFragment.
     }
 
     override fun onSortOrderConfirmed(sortedIds: LongArray) {
-        (supportFragmentManager.findFragmentById(R.id.widget_configuration) as AccountWidgetConfigurationFragment)
+        (
+            supportFragmentManager.findFragmentById(
+                R.id.widget_configuration
+            ) as AccountWidgetConfigurationFragment
+            )
             .onSortOrderConfirmed(sortedIds)
     }
 }

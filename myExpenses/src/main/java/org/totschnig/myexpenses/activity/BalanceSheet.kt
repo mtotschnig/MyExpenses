@@ -29,7 +29,6 @@ import androidx.compose.material.icons.filled.Print
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DisplayMode
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -67,6 +66,11 @@ import androidx.compose.ui.window.PopupProperties
 import androidx.core.content.res.ResourcesCompat
 import com.github.mikephil.charting.charts.PieChart
 import com.github.mikephil.charting.data.PieEntry
+import java.time.LocalDate
+import java.util.Currency
+import kotlin.math.abs
+import kotlin.math.absoluteValue
+import kotlin.math.roundToLong
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.compose.AmountText
 import org.totschnig.myexpenses.compose.CheckableMenuEntry
@@ -87,11 +91,6 @@ import org.totschnig.myexpenses.viewmodel.data.BalanceSection
 import org.totschnig.myexpenses.viewmodel.data.FullAccount
 import org.totschnig.myexpenses.viewmodel.data.FullAccount.Companion.partitionByAccountType
 import timber.log.Timber
-import java.time.LocalDate
-import java.util.Currency
-import kotlin.math.abs
-import kotlin.math.absoluteValue
-import kotlin.math.roundToLong
 
 @Composable
 fun BalanceSheetOptions(
@@ -140,7 +139,6 @@ fun BalanceSheetOptions(
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BalanceSheetView(
     modifier: Modifier = Modifier,
@@ -153,12 +151,11 @@ fun BalanceSheetView(
     onPrint: () -> Unit = {},
     showHiddenState: MutableState<Boolean>,
     showZeroState: MutableState<Boolean>,
-    showChartState: MutableState<Boolean>,
+    showChartState: MutableState<Boolean>
 ) {
-
     Column(modifier) {
         val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
-        //Triple of asset or liability, position in section, index of account or null for Debts
+        // Triple of asset or liability, position in section, index of account or null for Debts
         val highlight = remember { mutableStateOf<Triple<Boolean, Int, Long?>?>(null) }
         TopAppBar(
             windowInsets = WindowInsets(0, 0, 0, 0),
@@ -180,7 +177,7 @@ fun BalanceSheetView(
                     showZeroState.takeIf { accounts.any { it.effectiveBalance == 0L } },
                     showChartState,
                     highlight,
-                    onPrint,
+                    onPrint
                 )
             },
             colors = TopAppBarDefaults.topAppBarColors()
@@ -202,7 +199,6 @@ fun BalanceSheetView(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ColumnScope.BalanceSheetViewInner(
     accounts: List<FullAccount>,
@@ -215,9 +211,8 @@ fun ColumnScope.BalanceSheetViewInner(
     showHidden: Boolean,
     showZero: Boolean,
     onNavigate: (FullAccount) -> Unit,
-    bottomPadding: Dp,
+    bottomPadding: Dp
 ) {
-
     val horizontalPadding = dimensionResource(R.dimen.padding_main_screen)
     val datePickerState = rememberDatePickerState(
         initialSelectedDateMillis = System.currentTimeMillis()
@@ -242,7 +237,6 @@ fun ColumnScope.BalanceSheetViewInner(
                 showDatePicker = false
             }
         ) {
-
             BoxWithConstraints(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -289,10 +283,16 @@ fun ColumnScope.BalanceSheetViewInner(
 
     val assetsWithDebts = totalAssets + (debtSum.takeIf { it > 0L } ?: 0L)
     val liabilitiesWithDebts = totalLiabilities + (debtSum.takeIf { it < 0L } ?: 0L)
-    val ratio = if (assetsWithDebts > 0L && liabilitiesWithDebts < 0L)
-        assetsWithDebts.toFloat() / -liabilitiesWithDebts else 1f
-    val angles = if (ratio > 1f) 360f to 360f / ratio else
+    val ratio = if (assetsWithDebts > 0L && liabilitiesWithDebts < 0L) {
+        assetsWithDebts.toFloat() / -liabilitiesWithDebts
+    } else {
+        1f
+    }
+    val angles = if (ratio > 1f) {
+        360f to 360f / ratio
+    } else {
         360f * ratio to 360f
+    }
     LayoutHelper(
         showChart = showChart,
         chart = { modifier ->
@@ -308,7 +308,7 @@ fun ColumnScope.BalanceSheetViewInner(
                     accounts = assets.flatMap { it.accounts },
                     debts = debtSum.takeIf { it > 0 },
                     highlight = highlight,
-                    angle = angles.first,
+                    angle = angles.first
                 )
                 RenderChart(
                     modifier = Modifier
@@ -318,7 +318,7 @@ fun ColumnScope.BalanceSheetViewInner(
                     accounts = liabilities.flatMap { it.accounts },
                     debts = debtSum.takeIf { it < 0 },
                     highlight = highlight,
-                    angle = angles.second,
+                    angle = angles.second
                 )
             }
         },
@@ -326,27 +326,27 @@ fun ColumnScope.BalanceSheetViewInner(
 
             val listState = rememberLazyListState()
             fun lookup(id: Long?): Int {
-                var totalIndex = 0// Assets
+                var totalIndex = 0 // Assets
                 assets.forEach { section ->
                     totalIndex++ // section header
                     section.accounts.forEach {
-                        totalIndex++ //item
+                        totalIndex++ // item
                         if (it.id == id) {
                             return totalIndex
                         }
                     }
                 }
-                totalIndex += 2 //Divider / Liabilities
+                totalIndex += 2 // Divider / Liabilities
                 liabilities.forEach { section ->
                     totalIndex++ // section header
                     section.accounts.forEach {
-                        totalIndex++ //item
+                        totalIndex++ // item
                         if (it.id == id) {
                             return totalIndex
                         }
                     }
                 }
-                totalIndex += 2 //Divider / Debts
+                totalIndex += 2 // Divider / Debts
                 return totalIndex
             }
             LazyColumn(
@@ -360,7 +360,6 @@ fun ColumnScope.BalanceSheetViewInner(
                 ),
                 state = listState
             ) {
-
                 accountTypeChapter(
                     title = R.string.balance_sheet_section_assets,
                     total = totalAssets,
@@ -421,7 +420,7 @@ fun LazyListScope.accountTypeChapter(
     showHidden: Boolean,
     showZero: Boolean,
     highlight: Long?,
-    onNavigate: (FullAccount) -> Unit,
+    onNavigate: (FullAccount) -> Unit
 ) {
     item {
         BalanceSheetSectionHeaderView(
@@ -450,7 +449,7 @@ fun BalanceSheetSectionHeaderView(
     name: String,
     total: Long,
     highlight: Boolean = false,
-    absolute: Boolean = true,
+    absolute: Boolean = true
 ) {
     val homeCurrency = LocalCurrencyContext.current.homeCurrencyUnit
     Row(
@@ -482,7 +481,7 @@ fun LazyListScope.accountTypeSection(
     showHidden: Boolean,
     showZero: Boolean,
     highlight: Long?,
-    onNavigate: (FullAccount) -> Unit,
+    onNavigate: (FullAccount) -> Unit
 ) {
     item {
         val homeCurrency = LocalCurrencyContext.current.homeCurrencyUnit
@@ -518,7 +517,7 @@ fun LazyListScope.accountTypeSection(
 fun BalanceAccountItemView(
     account: FullAccount,
     highlight: Boolean,
-    onNavigate: (FullAccount) -> Unit,
+    onNavigate: (FullAccount) -> Unit
 ) {
     val homeCurrency = LocalCurrencyContext.current.homeCurrencyUnit
     Row(
@@ -549,7 +548,6 @@ fun BalanceAccountItemView(
     }
 }
 
-
 @Composable
 fun RenderChart(
     modifier: Modifier,
@@ -557,7 +555,7 @@ fun RenderChart(
     accounts: List<FullAccount>,
     debts: Long?,
     highlight: MutableState<Triple<Boolean, Int, Long?>?>,
-    angle: Float = 360f,
+    angle: Float = 360f
 ) {
     val context = LocalContext.current
     val accounts = accounts.filter { it.equivalentEffectiveBalance != 0L }
@@ -578,18 +576,24 @@ fun RenderChart(
         onValueSelected = { index ->
             highlight.value = index?.let { Triple(inner, index, accounts.getOrNull(index)?.id) }
         },
-        data = if (debts == null)
-            pieEntries else
+        data = if (debts == null) {
+            pieEntries
+        } else {
             pieEntries + PieEntry(
                 debts.toFloat().absoluteValue,
                 stringResource(R.string.debts)
-            ),
-        colors = if (debts == null) colors else colors +
+            )
+        },
+        colors = if (debts == null) {
+            colors
+        } else {
+            colors +
                 ResourcesCompat.getColor(
                     LocalResources.current,
                     if (inner) R.color.colorExpense else R.color.colorIncome,
                     context.theme
                 )
+        }
     ) {
         if (highlight.value?.first == !inner) {
             it.highlightValue(null)
@@ -602,7 +606,7 @@ fun RenderChart(
 fun LayoutHelper(
     showChart: Boolean,
     chart: @Composable (Modifier) -> Unit,
-    data: @Composable (Modifier) -> Unit,
+    data: @Composable (Modifier) -> Unit
 ) {
     if (showChart) {
         BoxWithConstraints {
@@ -633,28 +637,28 @@ fun BalanceSheet() {
                 currentBalance = 500000,
                 id = 1,
                 currencyUnit = CurrencyUnit.DebugInstance,
-                type = AccountType.BANK, // $5,000.00 (assuming cents)
+                type = AccountType.BANK // $5,000.00 (assuming cents)
             ),
             FullAccount(
                 label = "Savings Account",
                 type = AccountType.BANK,
                 id = 2,
                 currencyUnit = CurrencyUnit.DebugInstance,
-                currentBalance = 1250000, // $12,500.00
+                currentBalance = 1250000 // $12,500.00
             ),
             FullAccount(
                 label = "Credit Card 1",
                 type = AccountType.CCARD,
                 id = 3,
                 currencyUnit = CurrencyUnit.DebugInstance,
-                currentBalance = -25000, // -$250.00 (negative balance for debt)
+                currentBalance = -25000 // -$250.00 (negative balance for debt)
             ),
             FullAccount(
                 label = "Credit Card 2",
                 type = AccountType.CCARD,
                 id = 4,
                 currencyUnit = CurrencyUnit.DebugInstance,
-                currentBalance = -100000, // -$1,000.00
+                currentBalance = -100000 // -$1,000.00
             ),
             FullAccount(
                 label = "USD Cash",
@@ -670,14 +674,14 @@ fun BalanceSheet() {
                 id = 6,
                 currentBalance = 5000000, // ¥50,000.00
                 currencyUnit = CurrencyUnit(Currency.getInstance("JPY")),
-                equivalentCurrentBalance = (5000000 * 0.0075).roundToLong(),
+                equivalentCurrentBalance = (5000000 * 0.0075).roundToLong()
             ),
             FullAccount(
                 label = "USD Invest Account",
                 type = AccountType.ASSET,
                 id = 7,
                 currencyUnit = CurrencyUnit.DebugInstance,
-                currentBalance = 2000000, // $20,000
+                currentBalance = 2000000 // $20,000
             ),
             FullAccount(
                 label = "GBP Cash",
@@ -685,26 +689,25 @@ fun BalanceSheet() {
                 type = AccountType.CASH,
                 currentBalance = 100000, // £1,000.00
                 currencyUnit = CurrencyUnit(Currency.getInstance("GBP")),
-                equivalentCurrentBalance = (100000 * 1.28).roundToLong(),
+                equivalentCurrentBalance = (100000 * 1.28).roundToLong()
             ),
             FullAccount(
                 label = "Loan Account",
                 id = 9,
                 type = AccountType.LIABILITY,
                 currencyUnit = CurrencyUnit.DebugInstance,
-                currentBalance = -1000000, // -$10,000.00 (loan debt)
+                currentBalance = -1000000 // -$10,000.00 (loan debt)
             ),
             FullAccount(
                 label = "Petty Cash",
                 id = 10,
                 type = AccountType.CASH,
                 currencyUnit = CurrencyUnit.DebugInstance,
-                currentBalance = 10000, // $100.00 (loan debt)
+                currentBalance = 10000 // $100.00 (loan debt)
             )
         ),
         showHiddenState = remember { mutableStateOf(false) },
         showZeroState = remember { mutableStateOf(false) },
-        showChartState = remember { mutableStateOf(false) },
+        showChartState = remember { mutableStateOf(false) }
     )
 }
-
