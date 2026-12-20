@@ -1,11 +1,13 @@
 package org.totschnig.myexpenses.db2.entities
 
 import android.content.Context
-import android.text.format.Time
 import java.text.DateFormat
 import java.time.DayOfWeek
+import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
+import java.time.ZoneId
+import java.time.ZonedDateTime
 import java.time.temporal.ChronoField
 import java.util.Date
 import java.util.Locale
@@ -111,9 +113,9 @@ fun prettyTimeInfo(ctx: Context, rRule: String?, start: Long): String {
             CrashHandler.report(e, "rRule", rRule)
             return e.safeMessage
         }
-        val date = Time()
-        date.set(start)
-        eventRecurrence.setStartDate(date)
+        eventRecurrence.setStartDate(
+            ZonedDateTime.ofInstant(Instant.ofEpochMilli(start), ZoneId.systemDefault())
+        )
         EventRecurrenceFormatter.getRepeatString(ctx, ctx.resources, eventRecurrence, true)
     } ?: DateFormat
         .getDateInstance(DateFormat.FULL)
