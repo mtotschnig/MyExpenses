@@ -4,11 +4,12 @@ import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 
-//https://stackoverflow.com/a/74044617/1199911
+// https://stackoverflow.com/a/74044617/1199911
 sealed interface UiText {
 
     @JvmInline
     value class StringValue(val str: String) : UiText
+
     @JvmInline
     value class StringResource(@param:StringRes val resourceId: Int) : UiText
 

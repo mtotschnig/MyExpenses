@@ -60,9 +60,15 @@ import timber.log.Timber
 @Composable
 fun IconSelector(
     modifier: Modifier = Modifier,
-    iconsForCategory: (Resources, IconCategory) -> Map<String, IIconInfo> = IIconInfo.Companion::resolveIconsForCategory,
-    iconsForSearch: (Resources, String) -> Map<String, IIconInfo> = IIconInfo.Companion::searchIcons,
-    onIconSelected: (String) -> Unit,
+    iconsForCategory: (
+        Resources,
+        IconCategory
+    ) -> Map<String, IIconInfo> = IIconInfo.Companion::resolveIconsForCategory,
+    iconsForSearch: (
+        Resources,
+        String
+    ) -> Map<String, IIconInfo> = IIconInfo.Companion::searchIcons,
+    onIconSelected: (String) -> Unit
 ) {
     val resources = LocalResources.current
     val categories = IconCategory.values
@@ -70,11 +76,20 @@ fun IconSelector(
     var searchTerm by rememberSaveable { mutableStateOf("") }
     val icons = remember {
         derivedStateOf {
-            (if (selectedTabIndex > 0)
-                iconsForCategory(resources, categories[selectedTabIndex - 1])
-            else
-                if (searchTerm.isNotEmpty()) iconsForSearch(resources, searchTerm) else emptyMap()
-                    )
+            (
+                if (selectedTabIndex > 0) {
+                    iconsForCategory(resources, categories[selectedTabIndex - 1])
+                } else {
+                    if (searchTerm.isNotEmpty()) {
+                        iconsForSearch(
+                            resources,
+                            searchTerm
+                        )
+                    } else {
+                        emptyMap()
+                    }
+                }
+                )
                 .map { Triple(it.key, it.value, resources.getString(it.value.label)) }
                 .sortedBy { it.third }
         }
@@ -84,16 +99,18 @@ fun IconSelector(
         // Since Compose 1.7.3, on Oreo and below we receive an unwanted focus for the
         // Search tab, which overrides the default focus on the selected tab
         // We try to ignore this first focus change
-        //TODO revisit if this is still necessary (instead of harmful) with future Compose versions
-        var initialFocusProcessed by remember { mutableStateOf(Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) }
+        // TODO revisit if this is still necessary (instead of harmful) with future Compose versions
+        var initialFocusProcessed by remember {
+            mutableStateOf(Build.VERSION.SDK_INT >= Build.VERSION_CODES.P)
+        }
         // Get safe drawing insets
 
         ScrollableTabRow(
-            selectedTabIndex = selectedTabIndex,
-/*            edgePadding = maxOf(
-                TabRowDefaults.ScrollableTabRowEdgeStartPadding,
-                safeDrawingInsets.calculateStartPadding(LocalLayoutDirection.current)
-            )*/
+            selectedTabIndex = selectedTabIndex
+            /*            edgePadding = maxOf(
+                            TabRowDefaults.ScrollableTabRowEdgeStartPadding,
+                            safeDrawingInsets.calculateStartPadding(LocalLayoutDirection.current)
+                        )*/
         ) {
             Tab(
                 modifier = Modifier.width(100.dp),
@@ -148,7 +165,8 @@ fun IconSelector(
                                 onIconSelected(icon.first)
                             }
                             .padding(vertical = 10.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally) {
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
                         Icon(icon.second)
                         Text(
                             modifier = Modifier.horizontalScroll(rememberScrollState()),
@@ -199,9 +217,13 @@ fun IconSelectorDialog(
         ) {
             Surface(
                 modifier = Modifier.fillMaxSize(),
-                color = MaterialTheme.colorScheme.background,
+                color = MaterialTheme.colorScheme.background
             ) {
-                Column(Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Vertical))) {
+                Column(
+                    Modifier.windowInsetsPadding(
+                        WindowInsets.safeDrawing.only(WindowInsetsSides.Vertical)
+                    )
+                ) {
                     IconSelector(
                         modifier = Modifier.weight(1f),
                         onIconSelected = {
@@ -211,12 +233,19 @@ fun IconSelectorDialog(
                     )
 
                     ButtonRow2(
-                        modifier = Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)),
-                        positiveButton = if (icon.value != null)
+                        modifier = Modifier.windowInsetsPadding(
+                            WindowInsets.safeDrawing.only(
+                                WindowInsetsSides.Horizontal
+                            )
+                        ),
+                        positiveButton = if (icon.value != null) {
                             ButtonDefinition(text = R.string.remove, enabled = true) {
                                 icon.value = null
                                 showIconSelection.value = false
-                            } else null,
+                            }
+                        } else {
+                            null
+                        },
                         negativeButton = ButtonDefinition(
                             text = android.R.string.cancel,
                             enabled = true

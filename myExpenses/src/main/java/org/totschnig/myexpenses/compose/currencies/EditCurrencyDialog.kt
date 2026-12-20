@@ -12,7 +12,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SegmentedButton
@@ -29,19 +28,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.google.common.math.IntMath
+import java.util.Locale
+import kotlin.math.abs
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.model.CommodityType
 import org.totschnig.myexpenses.model.CurrencyUnit
 import org.totschnig.myexpenses.util.Utils
-import java.util.Locale
-import kotlin.math.abs
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun EditCurrencyDialog(
     currency: CurrencyUnit?,
@@ -52,14 +49,14 @@ fun EditCurrencyDialog(
         fractionDigits: Int,
         label: String?,
         commodityType: CommodityType,
-        withUpdate: Boolean,
+        withUpdate: Boolean
     ) -> Unit,
     isCurrencyUsed: suspend (String) -> Boolean,
     initialCode: String = "",
     isSaving: Boolean = false,
     errorMessage: Int? = null,
     defaultType: CommodityType = CommodityType.FIAT,
-    allowedTypes: List<CommodityType> = CommodityType.entries,
+    allowedTypes: List<CommodityType> = CommodityType.entries
 ) {
     val isEdit = currency != null
     val isKnownCurrency = isEdit && Utils.isKnownCurrency(currency.code)
@@ -69,9 +66,13 @@ fun EditCurrencyDialog(
     var label by rememberSaveable { mutableStateOf(currency?.description ?: "") }
     var commodityType by rememberSaveable {
         mutableStateOf(
-            if (currency?.commodityType in allowedTypes) currency!!.commodityType
-            else if (defaultType in allowedTypes) defaultType
-            else allowedTypes.firstOrNull() ?: CommodityType.FIAT
+            if (currency?.commodityType in allowedTypes) {
+                currency!!.commodityType
+            } else if (defaultType in allowedTypes) {
+                defaultType
+            } else {
+                allowedTypes.firstOrNull() ?: CommodityType.FIAT
+            }
         )
     }
     var fractionDigitsStr by rememberSaveable {
@@ -101,13 +102,21 @@ fun EditCurrencyDialog(
         val delta = initialFractionDigits - currentFractionDigits
         val part1 = stringResource(R.string.warning_change_fraction_digits_1)
         val part2 = stringResource(
-            if (delta > 0) R.string.warning_change_fraction_digits_2_multiplied else R.string.warning_change_fraction_digits_2_divided,
+            if (delta >
+                0
+            ) {
+                R.string.warning_change_fraction_digits_2_multiplied
+            } else {
+                R.string.warning_change_fraction_digits_2_divided
+            },
             IntMath.pow(10, abs(delta))
         )
         val part3 =
             if (delta > 0) " " + stringResource(R.string.warning_change_fraction_digits_3) else ""
         "$part1 $part2$part3"
-    } else null
+    } else {
+        null
+    }
 
     var localErrorMessage by rememberSaveable { mutableStateOf<Int?>(null) }
     LaunchedEffect(errorMessage) {
@@ -130,6 +139,7 @@ fun EditCurrencyDialog(
                     )
 
                     isEdit -> currency.description
+
                     else -> stringResource(R.string.dialog_title_new_currency)
                 }
             )
@@ -167,7 +177,10 @@ fun EditCurrencyDialog(
                 }
                 OutlinedTextField(
                     value = label,
-                    onValueChange = { label = it; localErrorMessage = null },
+                    onValueChange = {
+                        label = it
+                        localErrorMessage = null
+                    },
                     label = { Text(stringResource(R.string.label)) },
                     singleLine = true,
                     enabled = !isKnownCurrency,
@@ -177,11 +190,16 @@ fun EditCurrencyDialog(
 
                 OutlinedTextField(
                     value = code,
-                    onValueChange = { code = it.uppercase(); localErrorMessage = null },
+                    onValueChange = {
+                        code = it.uppercase()
+                        localErrorMessage = null
+                    },
                     label = { Text(stringResource(R.string.currency_code)) },
                     enabled = !isKnownCurrency,
                     singleLine = true,
-                    keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Characters),
+                    keyboardOptions = KeyboardOptions(
+                        capitalization = KeyboardCapitalization.Characters
+                    ),
                     modifier = Modifier.fillMaxWidth()
                 )
                 Spacer(Modifier.height(8.dp))

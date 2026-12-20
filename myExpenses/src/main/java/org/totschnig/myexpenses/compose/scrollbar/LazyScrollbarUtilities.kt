@@ -17,9 +17,9 @@
 package org.totschnig.myexpenses.compose.scrollbar
 
 import androidx.compose.foundation.lazy.LazyListState
+import kotlin.math.abs
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import timber.log.Timber
-import kotlin.math.abs
 
 /**
  * Linearly interpolates the index for the first item for smooth scrollbar
@@ -37,7 +37,10 @@ internal fun LazyListState.interpolateFirstItemIndex(): Float {
     val firstItem = header?.let {
         visibleItems.firstOrNull { it.offset + it.size > header.size }.also {
             if (it == null) {
-                Timber.w("visibleItems : %s", visibleItems.joinToString { "${it.offset}/${it.size}" })
+                Timber.w(
+                    "visibleItems : %s",
+                    visibleItems.joinToString { "${it.offset}/${it.size}" }
+                )
                 CrashHandler.report(IllegalStateException("No item found"))
             }
         }
@@ -67,7 +70,7 @@ internal fun itemVisibilityPercentage(
     itemSize: Int,
     itemStartOffset: Int,
     viewportStartOffset: Int,
-    viewportEndOffset: Int,
+    viewportEndOffset: Int
 ): Float {
     if (itemSize == 0) return 0f
     val itemEnd = itemStartOffset + itemSize

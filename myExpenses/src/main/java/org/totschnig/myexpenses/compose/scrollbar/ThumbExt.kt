@@ -26,8 +26,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
-import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
+import kotlinx.coroutines.launch
 
 /**
  * Remembers a function to react to [Scrollbar] thumb position displacements for a [LazyListState]
@@ -35,10 +35,10 @@ import kotlin.math.roundToInt
  */
 @Composable
 fun LazyListState.rememberDraggableScroller(
-    itemsAvailable: Int,
+    itemsAvailable: Int
 ): (Float) -> Unit = rememberDraggableScroller(
     itemsAvailable = itemsAvailable,
-    scroll = ::scrollToItem,
+    scroll = ::scrollToItem
 )
 
 @Composable
@@ -61,7 +61,7 @@ fun ScrollState.rememberDraggableScroller(): (Float) -> Unit {
 @Composable
 private inline fun rememberDraggableScroller(
     itemsAvailable: Int,
-    crossinline scroll: suspend (index: Int) -> Unit,
+    crossinline scroll: suspend (index: Int) -> Unit
 ): (Float) -> Unit {
     var percentage by remember { mutableFloatStateOf(Float.NaN) }
     val itemCount by rememberUpdatedState(itemsAvailable)

@@ -22,9 +22,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.snapshotFlow
+import kotlin.math.min
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
-import kotlin.math.min
 
 /**
  * Calculates a [ScrollbarState] driven by the changes in a [LazyListState].
@@ -33,7 +33,7 @@ import kotlin.math.min
  * */
 @Composable
 fun LazyListState.scrollbarState(
-    itemsAvailable: Int,
+    itemsAvailable: Int
 ): ScrollbarState {
     val state = remember { ScrollbarState() }
     LaunchedEffect(this, itemsAvailable) {
@@ -46,7 +46,7 @@ fun LazyListState.scrollbarState(
 
             val firstIndex = min(
                 a = interpolateFirstItemIndex(),
-                b = itemsAvailable.toFloat(),
+                b = itemsAvailable.toFloat()
             )
             if (firstIndex.isNaN()) return@snapshotFlow null
 
@@ -55,24 +55,24 @@ fun LazyListState.scrollbarState(
                     itemSize = itemInfo.size,
                     itemStartOffset = itemInfo.offset,
                     viewportStartOffset = layoutInfo.viewportStartOffset,
-                    viewportEndOffset = layoutInfo.viewportEndOffset,
+                    viewportEndOffset = layoutInfo.viewportEndOffset
                 )
             }
 
             val thumbTravelPercent = min(
                 a = firstIndex / itemsAvailable,
-                b = 1f,
+                b = 1f
             )
             val thumbSizePercent = min(
                 a = itemsVisible / itemsAvailable,
-                b = 1f,
+                b = 1f
             )
             scrollbarStateValue(
                 thumbSizePercent = thumbSizePercent,
                 thumbMovedPercent = when {
                     layoutInfo.reverseLayout -> 1f - thumbTravelPercent
                     else -> thumbTravelPercent
-                },
+                }
             )
         }
             .filterNotNull()
@@ -84,7 +84,6 @@ fun LazyListState.scrollbarState(
 
 private inline fun <T> List<T>.floatSumOf(selector: (T) -> Float): Float =
     fold(initial = 0f) { accumulator, listItem -> accumulator + selector(listItem) }
-
 
 /**
  * Calculates a [ScrollbarState] driven by the changes in a [ScrollState].
@@ -98,7 +97,7 @@ fun ScrollState.scrollbarState(): ScrollbarState {
             if (maxValue == 0) {
                 return@snapshotFlow scrollbarStateValue(
                     thumbSizePercent = 1f,
-                    thumbMovedPercent = 0f,
+                    thumbMovedPercent = 0f
                 )
             }
 
@@ -112,7 +111,7 @@ fun ScrollState.scrollbarState(): ScrollbarState {
 
             scrollbarStateValue(
                 thumbSizePercent = thumbSizePercent,
-                thumbMovedPercent = thumbMovedPercent,
+                thumbMovedPercent = thumbMovedPercent
             )
         }
             .distinctUntilChanged()

@@ -16,13 +16,13 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-//https://gist.github.com/ntoskrnl/14622d88cad3387d14786aa259e4653f
+// https://gist.github.com/ntoskrnl/14622d88cad3387d14786aa259e4653f
 @Composable
 fun Initials(
     name: String,
     modifier: Modifier = Modifier,
     size: Dp = 40.dp,
-    textStyle: TextStyle = MaterialTheme.typography.titleMedium,
+    textStyle: TextStyle = MaterialTheme.typography.titleMedium
 ) {
     Box(modifier.size(size), contentAlignment = Alignment.Center) {
         val parts = name.split(' ')

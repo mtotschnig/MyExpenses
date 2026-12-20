@@ -1,12 +1,10 @@
 package org.totschnig.myexpenses.compose
 
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -60,7 +58,6 @@ import kotlin.experimental.and
 import kotlin.experimental.inv
 import kotlin.experimental.or
 import org.totschnig.myexpenses.R
-import org.totschnig.myexpenses.compose.TestTags
 import org.totschnig.myexpenses.compose.scrollbar.STICKY_HEADER_CONTENT_TYPE
 import org.totschnig.myexpenses.db2.FLAG_EXPENSE
 import org.totschnig.myexpenses.db2.FLAG_INCOME
@@ -224,7 +221,6 @@ fun emToDp(em: Float): Dp = with(LocalDensity.current) {
     (LocalTextStyle.current.fontSize.takeIf { it.isSp } ?: 12.sp).toDp()
 } * em
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun SumDetails(
     incomeSum: Money,
@@ -294,7 +290,6 @@ fun LazyListScope.simpleStickyHeader(text: String) {
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 fun LazyListScope.simpleStickyHeader(content: @Composable (Modifier) -> Unit) {
     stickyHeader(contentType = STICKY_HEADER_CONTENT_TYPE) {
         Surface(

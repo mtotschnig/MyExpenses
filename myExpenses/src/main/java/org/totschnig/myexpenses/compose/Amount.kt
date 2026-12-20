@@ -21,18 +21,18 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
+import kotlin.math.sign
 import org.totschnig.myexpenses.db2.FLAG_EXPENSE
 import org.totschnig.myexpenses.db2.FLAG_INCOME
 import org.totschnig.myexpenses.db2.FLAG_NEUTRAL
 import org.totschnig.myexpenses.model.CurrencyUnit
 import org.totschnig.myexpenses.model.Money
 import org.totschnig.myexpenses.util.formatMoney
-import kotlin.math.sign
 
 fun Modifier.amountBorder(color: Color) = this
     .border(
         border = BorderStroke(1.dp, color),
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(16.dp)
     )
     .padding(8.dp)
 
@@ -94,7 +94,7 @@ fun ColoredAmountText(
     colorFix: Boolean = true,
     overflow: TextOverflow = TextOverflow.Clip,
     softWrap: Boolean = true,
-    maxLines: Int = Int.MAX_VALUE,
+    maxLines: Int = Int.MAX_VALUE
 ) {
     ColoredAmountText(
         money = Money(currency, amount),
@@ -131,7 +131,7 @@ fun ColoredAmountText(
     colorFix: Boolean = true,
     overflow: TextOverflow = TextOverflow.Clip,
     softWrap: Boolean = true,
-    maxLines: Int = Int.MAX_VALUE,
+    maxLines: Int = Int.MAX_VALUE
 ) {
     val type = type ?: when (money.amountMinor.sign) {
         1 -> FLAG_INCOME
@@ -186,7 +186,7 @@ fun coloredAmountText(
     money: String,
     prefix: String,
     postfix: String,
-    type: Color,
+    type: Color
 ): AnnotatedString = buildAnnotatedString {
     append(prefix)
     withStyle(style = SpanStyle(color = type)) {

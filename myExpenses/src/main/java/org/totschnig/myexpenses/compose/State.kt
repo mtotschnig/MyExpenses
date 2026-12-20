@@ -9,7 +9,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.toMutableStateList
 import androidx.compose.runtime.toMutableStateMap
 
-//https://stackoverflow.com/a/68887484/1199911
+// https://stackoverflow.com/a/68887484/1199911
 @Composable
 fun <T> rememberMutableStateListOf(elements: List<T> = emptyList()) = rememberSaveable(
     saver = listSaver(
@@ -61,7 +61,6 @@ fun <K, V> rememberMutableStateMapOf(defaultValue: V, vararg inputs: Any?) =
     ) {
         mutableStateMapOf<K, V>().withDefault { defaultValue }
     }
-
 
 fun <T> MutableState<List<T>>.toggle(element: T) = if (value.contains(element)) {
     value = value - element

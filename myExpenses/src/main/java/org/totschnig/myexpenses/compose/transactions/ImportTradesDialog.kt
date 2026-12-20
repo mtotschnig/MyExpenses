@@ -15,7 +15,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
@@ -41,6 +40,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import java.io.InputStreamReader
+import java.math.BigDecimal
+import java.math.RoundingMode
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -51,18 +53,14 @@ import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.export.qif.QifDateFormat
 import org.totschnig.myexpenses.export.qif.QifUtils
 import org.totschnig.myexpenses.model.CurrencyUnit
+import org.totschnig.myexpenses.model.Money
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import org.totschnig.myexpenses.util.epochMillis2LocalDateTime
-import org.totschnig.myexpenses.model.Money
 import org.totschnig.myexpenses.viewmodel.data.FullAccount
 import org.totschnig.myexpenses.viewmodel.data.FundingSource
 import org.totschnig.myexpenses.viewmodel.data.TradeIntent
 import org.totschnig.myexpenses.viewmodel.data.TradeType
-import java.io.InputStreamReader
-import java.math.BigDecimal
-import java.math.RoundingMode
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ImportTradesDialog(
     onDismiss: () -> Unit,
@@ -70,7 +68,7 @@ fun ImportTradesDialog(
     portfolio: FullAccount,
     assets: List<CurrencyUnit>,
     fundingAccounts: List<Pair<Long, String>>,
-    roundingMode: RoundingMode = RoundingMode.HALF_UP,
+    roundingMode: RoundingMode = RoundingMode.HALF_UP
 ) {
     var selectedUri by remember { mutableStateOf<Uri?>(null) }
     var fundingSource by remember { mutableStateOf(FundingSource.PORTFOLIO) }
@@ -90,14 +88,24 @@ fun ImportTradesDialog(
         parseResult?.missingAssets?.takeIf { it.isNotEmpty() }?.let { missing ->
             val count = missing.values.sum()
             val assets = missing.keys.joinToString(", ")
-            pluralStringResource(R.plurals.import_trades_missing_assets_message, count, count, assets)
+            pluralStringResource(
+                R.plurals.import_trades_missing_assets_message,
+                count,
+                count,
+                assets
+            )
         },
         parseResult?.fatalError?.let {
             stringResource(R.string.parse_error_at_line, parseResult?.fatalErrorLine ?: 0, it)
         },
-        parseResult?.takeIf { it.intents.isEmpty() && it.parseFailures == 0 && it.missingAssets.isEmpty() && it.fatalError == null }?.let {
-            stringResource(R.string.no_data)
+        parseResult?.takeIf {
+            it.intents.isEmpty() && it.parseFailures == 0 &&
+                it.missingAssets.isEmpty() &&
+                it.fatalError == null
         }
+            ?.let {
+                stringResource(R.string.no_data)
+            }
     )
 
     val statusMessage = statusMessages.takeIf { it.isNotEmpty() }?.joinToString(" ")
@@ -190,7 +198,7 @@ fun ImportTradesDialog(
                     statusMessage?.let {
                         Text(
                             text = it,
-                            style = MaterialTheme.typography.bodyMedium,
+                            style = MaterialTheme.typography.bodyMedium
                         )
                     }
 
@@ -240,7 +248,7 @@ fun ImportTradesDialog(
                     statusMessage?.let {
                         Text(
                             text = it,
-                            style = MaterialTheme.typography.bodyMedium,
+                            style = MaterialTheme.typography.bodyMedium
                         )
                     }
 
@@ -251,11 +259,12 @@ fun ImportTradesDialog(
                     ) {
                         items(currentResult.intents) { intent ->
                             ListItem(
-                                headlineContent = {
-                                    Text("${intent.targetAsset.description} (${intent.targetAsset.code})")
-                                },
                                 supportingContent = {
-                                    Text("${intent.date.toLocalDate()} - ${stringResource(intent.type.label)}")
+                                    Text(
+                                        "${intent.date.toLocalDate()} - ${stringResource(
+                                            intent.type.label
+                                        )}"
+                                    )
                                 },
                                 trailingContent = {
                                     Column(horizontalAlignment = Alignment.End) {
@@ -263,7 +272,11 @@ fun ImportTradesDialog(
                                         Text(intent.price.toString())
                                     }
                                 }
-                            )
+                            ) {
+                                Text(
+                                    "${intent.targetAsset.description} (${intent.targetAsset.code})"
+                                )
+                            }
                             HorizontalDivider()
                         }
                     }
@@ -335,7 +348,7 @@ private suspend fun parseCsv(
     fundingSource: FundingSource,
     fundingAccountId: Long?,
     dateFormat: QifDateFormat,
-    roundingMode: RoundingMode,
+    roundingMode: RoundingMode
 ): ImportTradesParseResult = withContext(Dispatchers.IO) {
     val intents = mutableListOf<TradeIntent>()
     val assetMap = assets.associateBy { it.code }
@@ -378,7 +391,9 @@ private suspend fun parseCsv(
                     val date = QifUtils.parseDate(dateStr, dateFormat)
                     val type = when (typeStr.uppercase()) {
                         "BUY", "B" -> TradeType.AssetTrade.BUY
+
                         "SELL", "S" -> TradeType.AssetTrade.SELL
+
                         else -> {
                             parseFailures++
                             continue
@@ -388,7 +403,8 @@ private suspend fun parseCsv(
                     val quantity = record.getSafe("Quantity", "Qty")?.toBigDecimalOrNull()
                     val price = record.getSafe("Price", "Unit Price")?.toBigDecimalOrNull()
                     val total = record.getSafe("Total", "Principal", "Value")?.toBigDecimalOrNull()
-                    val fee = record.getSafe("Fee", "Commission")?.toBigDecimalOrNull() ?: BigDecimal.ZERO
+                    val fee =
+                        record.getSafe("Fee", "Commission")?.toBigDecimalOrNull() ?: BigDecimal.ZERO
 
                     val finalQuantity: Money
                     val finalPrice: BigDecimal
@@ -396,20 +412,37 @@ private suspend fun parseCsv(
 
                     when {
                         quantity != null && price != null -> {
-                            finalQuantity = Money.buildWithMajor(asset, quantity, roundingMode).getOrThrow()
+                            finalQuantity =
+                                Money.buildWithMajor(asset, quantity, roundingMode).getOrThrow()
                             finalPrice = price
-                            finalPrincipal = Money.buildWithMajor(portfolio.currencyUnit, quantity.multiply(price), roundingMode).getOrThrow()
+                            finalPrincipal = Money.buildWithMajor(
+                                portfolio.currencyUnit,
+                                quantity.multiply(price),
+                                roundingMode
+                            ).getOrThrow()
                         }
+
                         quantity != null && total != null && quantity.signum() != 0 -> {
-                            finalQuantity = Money.buildWithMajor(asset, quantity, roundingMode).getOrThrow()
+                            finalQuantity =
+                                Money.buildWithMajor(asset, quantity, roundingMode).getOrThrow()
                             finalPrice = total.divide(quantity, 10, roundingMode)
-                            finalPrincipal = Money.buildWithMajor(portfolio.currencyUnit, total, roundingMode).getOrThrow()
+                            finalPrincipal =
+                                Money.buildWithMajor(portfolio.currencyUnit, total, roundingMode)
+                                    .getOrThrow()
                         }
+
                         price != null && total != null && price.signum() != 0 -> {
-                            finalQuantity = Money.buildWithMajor(asset, total.divide(price, 10, roundingMode), roundingMode).getOrThrow()
+                            finalQuantity = Money.buildWithMajor(
+                                asset,
+                                total.divide(price, 10, roundingMode),
+                                roundingMode
+                            ).getOrThrow()
                             finalPrice = price
-                            finalPrincipal = Money.buildWithMajor(portfolio.currencyUnit, total, roundingMode).getOrThrow()
+                            finalPrincipal =
+                                Money.buildWithMajor(portfolio.currencyUnit, total, roundingMode)
+                                    .getOrThrow()
                         }
+
                         else -> {
                             parseFailures++
                             continue
@@ -426,7 +459,8 @@ private suspend fun parseCsv(
                             principal = finalPrincipal,
                             fundingSource = fundingSource,
                             peerAccountId = fundingAccountId,
-                            fee = Money.buildWithMajor(portfolio.currencyUnit, fee, roundingMode).getOrThrow()
+                            fee = Money.buildWithMajor(portfolio.currencyUnit, fee, roundingMode)
+                                .getOrThrow()
                         )
                     )
                 } catch (_: Exception) {

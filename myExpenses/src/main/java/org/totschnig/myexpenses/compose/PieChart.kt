@@ -17,9 +17,9 @@ import com.github.mikephil.charting.data.PieEntry
 import com.github.mikephil.charting.formatter.IValueFormatter
 import com.github.mikephil.charting.highlight.Highlight
 import com.github.mikephil.charting.listener.OnChartValueSelectedListener
+import java.text.NumberFormat
 import org.totschnig.myexpenses.ui.SelectivePieChartRenderer
 import org.totschnig.myexpenses.util.ui.UiUtils
-import java.text.NumberFormat
 
 const val TEXT_SIZE_SMALL_SP = 14F
 const val TEXT_SIZE_MEDIUM_SP = 18F
@@ -49,14 +49,15 @@ fun PieChartCompose(
                         override fun shouldDrawEntry(
                             index: Int,
                             pieEntry: PieEntry,
-                            value: Float,
+                            value: Float
                         ): Boolean {
                             val greaterThanOne = value > 1f
                             val shouldDraw = greaterThanOne || lastValueGreaterThanOne
                             lastValueGreaterThanOne = greaterThanOne
                             return shouldDraw
                         }
-                    }).apply {
+                    }
+                ).apply {
                     paintEntryLabels.color = color
                     paintEntryLabels.textSize =
                         UiUtils.sp2Px(TEXT_SIZE_SMALL_SP, resources).toFloat()
@@ -71,7 +72,8 @@ fun PieChartCompose(
                 legend.isEnabled = false
                 description.isEnabled = false
             }
-        }) {
+        }
+    ) {
         it.maxAngle = angle
         it.setOnChartValueSelectedListener(object : OnChartValueSelectedListener {
             override fun onValueSelected(e: Entry, highlight: Highlight) {
@@ -96,13 +98,15 @@ private fun PieChart.setCenterText(position: Int) {
     val description = entry.label
     val value = data.dataSet.valueFormatter.getFormattedValue(
         entry.value / data.yValueSum * 100f,
-        entry, position, null
+        entry,
+        position,
+        null
     )
 
     centerText = """
             $description
             $value
-            """.trimIndent()
+    """.trimIndent()
 }
 
 fun PieChart.setChartData(
@@ -110,14 +114,16 @@ fun PieChart.setChartData(
     colors: List<Int>,
     valueLineColor: Int
 ) {
-    this.data = PieData(PieDataSet(data, "").apply {
-        this.colors =  colors
-        sliceSpace = 2f
-        setDrawValues(false)
-        xValuePosition = PieDataSet.ValuePosition.OUTSIDE_SLICE
-        valueLinePart2Length = 0.1f
-        this.valueLineColor = valueLineColor
-    }).apply {
+    this.data = PieData(
+        PieDataSet(data, "").apply {
+            this.colors = colors
+            sliceSpace = 2f
+            setDrawValues(false)
+            xValuePosition = PieDataSet.ValuePosition.OUTSIDE_SLICE
+            valueLinePart2Length = 0.1f
+            this.valueLineColor = valueLineColor
+        }
+    ).apply {
         setValueFormatter(percentFormatter)
     }
     invalidate()

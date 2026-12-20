@@ -17,7 +17,8 @@ suspend fun LazyListState.scrollToPositionIfNotVisible(position: Int) {
             val itemStartOffset = itemInfo.offset
             val itemEndOffset = itemInfo.offset + itemInfo.size
 
-            val isFullyVisible = itemStartOffset >= viewportStartOffset && itemEndOffset <= viewportEndOffset
+            val isFullyVisible =
+                itemStartOffset >= viewportStartOffset && itemEndOffset <= viewportEndOffset
 
             if (!isFullyVisible) {
                 animateScrollToItem(index = position)

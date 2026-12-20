@@ -38,6 +38,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import java.time.LocalDate
+import kotlin.math.absoluteValue
+import kotlin.math.sign
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.compose.MenuEntry.Companion.delete
 import org.totschnig.myexpenses.compose.MenuEntry.Companion.edit
@@ -49,9 +52,6 @@ import org.totschnig.myexpenses.util.toEpoch
 import org.totschnig.myexpenses.viewmodel.DebtViewModel
 import org.totschnig.myexpenses.viewmodel.data.DisplayDebt
 import timber.log.Timber
-import java.time.LocalDate
-import kotlin.math.absoluteValue
-import kotlin.math.sign
 
 @Composable
 fun DebtCard(
@@ -62,7 +62,7 @@ fun DebtCard(
     onDelete: (Int) -> Unit,
     onToggle: () -> Unit,
     onShare: (DebtViewModel.ExportFormat) -> Unit,
-    onTransactionClick: (Long) -> Unit,
+    onTransactionClick: (Long) -> Unit
 ) {
     val cornerSize = 8.dp
     val horizontalPadding = dimensionResource(id = R.dimen.padding_main_screen) - cornerSize
@@ -73,7 +73,9 @@ fun DebtCard(
             .animateContentSize()
             .clickable(onClick = { expanded.value = !expanded.value }),
         shape = RoundedCornerShape(cornerSize),
-        colors = CardDefaults.cardColors(containerColor = colorResource(id = R.color.cardBackground))
+        colors = CardDefaults.cardColors(
+            containerColor = colorResource(id = R.color.cardBackground)
+        )
     ) {
         DebtRenderer(
             debt,
@@ -97,9 +99,8 @@ fun DebtRenderer(
     onDelete: (Int) -> Unit = {},
     onToggle: () -> Unit = {},
     onShare: (DebtViewModel.ExportFormat) -> Unit = {},
-    onTransactionClick: (Long) -> Unit = {},
+    onTransactionClick: (Long) -> Unit = {}
 ) {
-
     val homeCurrency = LocalCurrencyContext.current.homeCurrencyUnit
     val showEquivalentAmount =
         rememberSaveable { mutableStateOf((debt.currency.code == homeCurrency.code)) }
@@ -111,7 +112,6 @@ fun DebtRenderer(
         )
     ) {
         Box(modifier = Modifier.fillMaxWidth()) {
-
             Timber.d("rendering Card")
             Column(
                 modifier = Modifier
@@ -163,13 +163,21 @@ fun DebtRenderer(
                     }
                     if (!expanded) {
                         ColoredAmountText(
-                            if (showEquivalentAmount.value) debt.currentEquivalentBalance else debt.currentBalance,
+                            if (showEquivalentAmount.value) {
+                                debt.currentEquivalentBalance
+                            } else {
+                                debt.currentBalance
+                            },
                             currency
                         )
                     }
                 }
-                val start = if (showEquivalentAmount.value) debt.equivalentAmount
-                    ?: debt.amount else debt.amount
+                val start = if (showEquivalentAmount.value) {
+                    debt.equivalentAmount
+                        ?: debt.amount
+                } else {
+                    debt.amount
+                }
                 if (expanded) {
                     TransactionRenderer(
                         date = epoch2LocalDate(debt.date),
@@ -182,21 +190,29 @@ fun DebtRenderer(
                     val count = transactions.size
                     transactions.forEachIndexed { index, transaction ->
 
-                        val runningTotal = if (showEquivalentAmount.value)
+                        val runningTotal = if (showEquivalentAmount.value) {
                             transaction.equivalentRunningTotal
-                        else
+                        } else {
                             transaction.runningTotal
-
-                        val previousBalance = if (index == 0)
-                            start
-                        else with(transactions[index - 1]) {
-                            if (showEquivalentAmount.value) equivalentRunningTotal else runningTotal
                         }
 
-                        val trend = if (previousBalance.sign * runningTotal.sign == -1)
+                        val previousBalance = if (index == 0) {
+                            start
+                        } else {
+                            with(transactions[index - 1]) {
+                                if (showEquivalentAmount.value) {
+                                    equivalentRunningTotal
+                                } else {
+                                    runningTotal
+                                }
+                            }
+                        }
+
+                        val trend = if (previousBalance.sign * runningTotal.sign == -1) {
                             0
-                        else
+                        } else {
                             runningTotal.absoluteValue.compareTo(previousBalance.absoluteValue)
+                        }
 
                         val trendIcon = when {
                             runningTotal == 0L -> R.drawable.ic_check
@@ -207,7 +223,11 @@ fun DebtRenderer(
 
                         TransactionRenderer(
                             date = transaction.date,
-                            amount = if (showEquivalentAmount.value) transaction.equivalentAmount else transaction.amount,
+                            amount = if (showEquivalentAmount.value) {
+                                transaction.equivalentAmount
+                            } else {
+                                transaction.amount
+                            },
                             runningTotal = runningTotal,
                             currency,
                             index == count - 1,
@@ -270,7 +290,7 @@ fun TransactionRenderer(
     currency: CurrencyUnit,
     boldBalance: Boolean,
     @DrawableRes trendIcon: Int? = null,
-    onTransactionClick: (() -> Unit)? = null,
+    onTransactionClick: (() -> Unit)? = null
 ) {
     Row(
         modifier = Modifier.optional(onTransactionClick) {
@@ -278,7 +298,6 @@ fun TransactionRenderer(
         },
         verticalAlignment = Alignment.CenterVertically
     ) {
-
         Text(
             modifier = Modifier.padding(start = 4.dp),
             text = LocalDateFormatter.current.format(date),
@@ -326,13 +345,28 @@ private fun SingleDebtPreview() {
     )
     val transactions = listOf(
         DebtViewModel.Transaction(
-            1, LocalDate.now(), 100, "EUR", 100, 1
+            1,
+            LocalDate.now(),
+            100,
+            "EUR",
+            100,
+            1
         ),
         DebtViewModel.Transaction(
-            1, LocalDate.now(), 3000, "EUR",1000, 0
+            1,
+            LocalDate.now(),
+            3000,
+            "EUR",
+            1000,
+            0
         ),
         DebtViewModel.Transaction(
-            1, LocalDate.now(), 10000, "EUR",10000, 1
+            1,
+            LocalDate.now(),
+            10000,
+            "EUR",
+            10000,
+            1
         )
     )
     Column(

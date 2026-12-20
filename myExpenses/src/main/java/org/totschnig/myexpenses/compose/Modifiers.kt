@@ -20,14 +20,14 @@ import org.totschnig.myexpenses.compose.transactions.tagBorder
 
 inline fun Modifier.conditional(
     condition: Boolean,
-    ifTrue: Modifier.() -> Modifier,
-) =  if (condition) ifTrue() else this
+    ifTrue: Modifier.() -> Modifier
+) = if (condition) ifTrue() else this
 
 inline fun Modifier.conditional(
     condition: Boolean,
     ifFalse: (Modifier.() -> Modifier),
-    ifTrue: Modifier.() -> Modifier,
-) =  if (condition) ifTrue() else ifFalse()
+    ifTrue: Modifier.() -> Modifier
+) = if (condition) ifTrue() else ifFalse()
 
 inline fun <T> Modifier.optional(
     optional: T?,
@@ -43,7 +43,6 @@ inline fun <T> Modifier.optional(
 @Composable
 private fun TextUnit.toDpScaled(): Dp =
     with(LocalDensity.current) { this@toDpScaled.toDp() }
-
 
 fun Modifier.size(spSize: TextUnit) =
     composed { size(spSize.toDpScaled()) }
@@ -106,7 +105,8 @@ private fun ConditionalTest2() {
                 condition = false,
                 ifTrue = {
                     background(Color.Red)
-                }, ifFalse = {
+                },
+                ifFalse = {
                     background(Color.Blue)
                 }
             )

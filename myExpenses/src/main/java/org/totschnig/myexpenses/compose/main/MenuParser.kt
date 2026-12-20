@@ -2,6 +2,7 @@ package org.totschnig.myexpenses.compose.main
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.view.Menu as AMenu
 import android.view.MenuInflater
 import androidx.annotation.MenuRes
 import androidx.appcompat.view.SupportMenuInflater
@@ -12,7 +13,6 @@ import org.totschnig.myexpenses.compose.Menu
 import org.totschnig.myexpenses.compose.MenuEntry
 import org.totschnig.myexpenses.compose.SubMenuEntry
 import org.totschnig.myexpenses.compose.UiText
-import android.view.Menu as AMenu
 
 /**
  * Parses an XML menu resource and converts its items into a list of MenuAction data objects.
@@ -23,7 +23,7 @@ fun parseMenu(
     context: Context,
     @MenuRes menuRes: Int,
     onPrepareMenuItem: (Int) -> Boolean = { true },
-    onMenuItemClicked: (Int) -> Unit,
+    onMenuItemClicked: (Int) -> Unit
 ): Menu {
     val menu = MenuBuilder(context)
     val inflater: MenuInflater = SupportMenuInflater(context)
@@ -34,7 +34,7 @@ fun parseMenu(
 private fun AMenu.map(
     context: Context,
     onPrepareMenuItem: (Int) -> Boolean,
-    onMenuItemClicked: (Int) -> Unit,
+    onMenuItemClicked: (Int) -> Unit
 ): Menu = buildList {
     this@map.forEach { menuItem ->
         if (onPrepareMenuItem(menuItem.itemId)) {
@@ -53,7 +53,7 @@ private fun AMenu.map(
                     command = context.resources.getResourceName(menuItem.itemId),
                     icon = {
                         rememberDrawablePainter(menuItem.icon)
-                    },
+                    }
                 ) { onMenuItemClicked(menuItem.itemId) }
             )
         }

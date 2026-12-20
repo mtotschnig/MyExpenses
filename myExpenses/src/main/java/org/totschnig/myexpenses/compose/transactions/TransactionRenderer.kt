@@ -71,6 +71,11 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import java.math.BigDecimal
+import java.time.ZonedDateTime
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
+import kotlin.text.Typography.ellipsis
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.compose.CharIcon
 import org.totschnig.myexpenses.compose.HierarchicalMenu
@@ -103,11 +108,6 @@ import org.totschnig.myexpenses.viewmodel.data.TradeType
 import org.totschnig.myexpenses.viewmodel.data.Transaction2
 import org.totschnig.myexpenses.viewmodel.data.getIndicatorCharForLabel
 import org.totschnig.myexpenses.viewmodel.data.getIndicatorPrefixForLabel
-import java.math.BigDecimal
-import java.time.ZonedDateTime
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
-import kotlin.text.Typography.ellipsis
 
 val inlineIconSize = 13.sp
 const val ANNOTATION_TAG = "TAG_BG"
@@ -124,12 +124,16 @@ abstract class ItemRenderer(
     fun Transaction2.buildPrimaryInfo(
         context: Context,
         resolvedExtraInfo: ResolvedExtraInfo?,
-        forLegacy: Boolean,
+        forLegacy: Boolean
     ) = buildAnnotatedString {
         val trade = (resolvedExtraInfo as? ResolvedExtraInfo.Trade)?.trade
         val labels = when (resolvedExtraInfo) {
             is ResolvedExtraInfo.Split -> resolvedExtraInfo.items.joinToString { it.first }
-            is ResolvedExtraInfo.Trade -> context.getString(resolvedExtraInfo.trade.type.label) + " " + resolvedExtraInfo.trade.assetSymbol
+
+            is ResolvedExtraInfo.Trade -> context.getString(resolvedExtraInfo.trade.type.label) +
+                " " +
+                resolvedExtraInfo.trade.assetSymbol
+
             null -> null
         }
         if (isSplit && labels == null) {
@@ -162,7 +166,7 @@ abstract class ItemRenderer(
         context: Context,
         withTags: Boolean,
         resolvedExtraInfo: ResolvedExtraInfo? = null,
-        tagStyle: TagStyle = TagStyle.OUTLINE,
+        tagStyle: TagStyle = TagStyle.OUTLINE
     ): Pair<AnnotatedString, List<String>> {
         val attachmentIcon = if (attachmentCount > 0) "paperclip" else null
         val trade = (resolvedExtraInfo as? ResolvedExtraInfo.Trade)?.trade
@@ -179,9 +183,11 @@ abstract class ItemRenderer(
             comment?.takeIf { it.isNotEmpty() }?.let {
                 withStyle(style = SpanStyle(fontStyle = FontStyle.Italic)) {
                     append(
-                        if (comment.length > 100)
+                        if (comment.length > 100) {
                             comment.take(100) + ellipsis
-                        else comment
+                        } else {
+                            comment
+                        }
                     )
                 }
             }
@@ -206,7 +212,9 @@ abstract class ItemRenderer(
                         val bgColor = pair.color?.let { Color(it) }
                             ?: MaterialTheme.colorScheme.surfaceVariant
                         bgColor.calculateOnColor()
-                    } else null
+                    } else {
+                        null
+                    }
                     if (textColor != null) {
                         withStyle(style = SpanStyle(color = textColor)) {
                             append("\u00A0")
@@ -240,7 +248,7 @@ abstract class ItemRenderer(
     @Composable
     abstract fun RowScope.RenderInner(
         transaction: Transaction2,
-        resolvedExtraInfo: ResolvedExtraInfo? = null,
+        resolvedExtraInfo: ResolvedExtraInfo? = null
     )
 
     abstract fun Modifier.height(): Modifier
@@ -252,7 +260,7 @@ abstract class ItemRenderer(
         selectionHandler: SelectionHandler? = null,
         menuGenerator: (Transaction2) -> Menu? = { null },
         resolvedExtraInfo: ResolvedExtraInfo? = null,
-        padding: PaddingValues = PaddingValues(horizontal = mainScreenPadding, vertical = 3.dp),
+        padding: PaddingValues = PaddingValues(horizontal = mainScreenPadding, vertical = 3.dp)
     ) {
         val showMenu = rememberSaveable { mutableStateOf(false) }
         val activatedBackgroundColor = colorResource(id = R.color.activatedBackground)
@@ -333,63 +341,74 @@ abstract class ItemRenderer(
                             imageVector = trade.type.icon(),
                             contentDescription = null,
                             tint = when (trade.type) {
-                                TradeType.AssetTrade.BUY, TradeType.CashMovement.WITHDRAW -> LocalColors.current.expense
-                                TradeType.AssetTrade.SELL, TradeType.CashMovement.DEPOSIT -> LocalColors.current.income
+                                TradeType.AssetTrade.BUY, TradeType.CashMovement.WITHDRAW ->
+                                    LocalColors.current.expense
+
+                                TradeType.AssetTrade.SELL, TradeType.CashMovement.DEPOSIT ->
+                                    LocalColors.current.income
+
                                 is TradeType.Transfer -> LocalColors.current.transfer
                             }
                         )
                     }
 
-                    isSplit -> resolvedIcons
-                        ?.takeIf { it.isNotEmpty() }
-                        ?.let { icons ->
-                            Icon(
-                                icons[0],
-                                modifier = Modifier
-                                    .align(Alignment.TopStart)
-                                    .fillMaxSize(0.5f),
-                                size = null,
-                                iconResolver = iconResolver
-                            )
-                            icons.getOrNull(1)?.let {
+                    isSplit ->
+                        resolvedIcons
+                            ?.takeIf { it.isNotEmpty() }
+                            ?.let { icons ->
                                 Icon(
-                                    it,
+                                    icons[0],
                                     modifier = Modifier
-                                        .align(Alignment.TopEnd)
+                                        .align(Alignment.TopStart)
                                         .fillMaxSize(0.5f),
                                     size = null,
                                     iconResolver = iconResolver
                                 )
-                            }
-                            icons.getOrNull(2)?.let {
+                                icons.getOrNull(1)?.let {
+                                    Icon(
+                                        it,
+                                        modifier = Modifier
+                                            .align(Alignment.TopEnd)
+                                            .fillMaxSize(0.5f),
+                                        size = null,
+                                        iconResolver = iconResolver
+                                    )
+                                }
+                                icons.getOrNull(2)?.let {
+                                    Icon(
+                                        it,
+                                        modifier = Modifier
+                                            .align(Alignment.BottomStart)
+                                            .fillMaxSize(0.5f),
+                                        size = null,
+                                        iconResolver = iconResolver
+                                    )
+                                }
                                 Icon(
-                                    it,
+                                    imageVector = Icons.AutoMirrored.Filled.CallSplit,
+                                    contentDescription = stringResource(
+                                        id = R.string.split_transaction
+                                    ),
                                     modifier = Modifier
-                                        .align(Alignment.BottomStart)
-                                        .fillMaxSize(0.5f),
-                                    size = null,
-                                    iconResolver = iconResolver
+                                        .align(Alignment.BottomEnd)
+                                        .fillMaxSize(0.5f)
                                 )
-                            }
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Filled.CallSplit,
-                                contentDescription = stringResource(id = R.string.split_transaction),
-                                modifier = Modifier
-                                    .align(Alignment.BottomEnd)
-                                    .fillMaxSize(0.5f)
-                            )
-                        } ?: Icon(
-                        imageVector = Icons.AutoMirrored.Filled.CallSplit,
-                        contentDescription = stringResource(id = R.string.split_transaction),
-                        modifier = Modifier.fillMaxSize()
-                    )
+                            } ?: Icon(
+                            imageVector = Icons.AutoMirrored.Filled.CallSplit,
+                            contentDescription = stringResource(id = R.string.split_transaction),
+                            modifier = Modifier.fillMaxSize()
+                        )
 
                     icon != null -> Icon(icon, iconResolver = iconResolver)
 
                     isTransfer -> CharIcon(
-                        char = if (accountLabel != null) '⬧' else getIndicatorCharForLabel(
-                            displayAmount.amountMinor > 0
-                        )
+                        char = if (accountLabel != null) {
+                            '⬧'
+                        } else {
+                            getIndicatorCharForLabel(
+                                displayAmount.amountMinor > 0
+                            )
+                        }
                     )
 
                     status == STATUS_ARCHIVE -> Icon(
@@ -424,7 +443,7 @@ abstract class ItemRenderer(
         modifier: Modifier = Modifier,
         text: AnnotatedString,
         icons: List<String>,
-        tagStyle: TagStyle = TagStyle.OUTLINE,
+        tagStyle: TagStyle = TagStyle.OUTLINE
     ) {
         var layoutResult by remember { mutableStateOf<TextLayoutResult?>(null) }
         val onSurface = MaterialTheme.colorScheme.onSurface
@@ -445,14 +464,26 @@ abstract class ItemRenderer(
                             val horizontalPadding = 1.dp.toPx()
                             val strokeWidth = 1.5.dp.toPx()
                             for (line in firstLine..lastLine) {
-                                val left = (if (line == firstLine) result.getHorizontalPosition(
-                                    annotation.start,
-                                    false
-                                ) else result.getLineLeft(line)) - horizontalPadding
-                                val right = (if (line == lastLine) result.getHorizontalPosition(
-                                    annotation.end,
-                                    true
-                                ) else result.getLineRight(line)) + horizontalPadding
+                                val left = (
+                                    if (line == firstLine) {
+                                        result.getHorizontalPosition(
+                                            annotation.start,
+                                            false
+                                        )
+                                    } else {
+                                        result.getLineLeft(line)
+                                    }
+                                    ) - horizontalPadding
+                                val right = (
+                                    if (line == lastLine) {
+                                        result.getHorizontalPosition(
+                                            annotation.end,
+                                            true
+                                        )
+                                    } else {
+                                        result.getLineRight(line)
+                                    }
+                                    ) + horizontalPadding
                                 val top = result.getLineTop(line)
                                 val bottom = result.getLineBottom(line)
                                 if (tagStyle == TagStyle.FILLED) {
@@ -505,7 +536,7 @@ abstract class ItemRenderer(
     fun Transaction2.ColoredAmountText(
         style: TextStyle = LocalTextStyle.current,
         displayAmount: Money = this.displayAmount,
-        resolvedExtraInfo: ResolvedExtraInfo? = null,
+        resolvedExtraInfo: ResolvedExtraInfo? = null
     ) {
         val trade = (resolvedExtraInfo as? ResolvedExtraInfo.Trade)?.trade
         val finalAmount = trade?.principal
@@ -516,11 +547,19 @@ abstract class ItemRenderer(
                 TradeType.AssetTrade.SELL, TradeType.CashMovement.DEPOSIT -> FLAG_INCOME
                 is TradeType.Transfer -> FLAG_TRANSFER
             }
-        } else type
+        } else {
+            type
+        }
 
         org.totschnig.myexpenses.compose.ColoredAmountText(
             money = finalAmount,
-            style = if (trade != null || isTrade) style.copy(fontStyle = FontStyle.Italic) else style,
+            style = if (trade != null ||
+                isTrade
+            ) {
+                style.copy(fontStyle = FontStyle.Italic)
+            } else {
+                style
+            },
             type = colorSource.transformType(finalType)
         )
     }
@@ -528,7 +567,7 @@ abstract class ItemRenderer(
 
 data class DateTimeFormatInfo(
     val dateTimeFormatter: DateTimeFormatter,
-    val emSize: Float,
+    val emSize: Float
 )
 
 class CompactTransactionRenderer(
@@ -539,7 +578,7 @@ class CompactTransactionRenderer(
     withAccountLabel: Boolean = false,
     onToggleCrStatus: ((Long) -> Unit)? = null,
     tagStyle: TagStyle = TagStyle.OUTLINE,
-    iconResolver: (String) -> IIconInfo? = IIconInfo::resolveIcon,
+    iconResolver: (String) -> IIconInfo? = IIconInfo::resolveIcon
 ) : ItemRenderer(
     withCategoryIcon,
     colorSource,
@@ -552,7 +591,7 @@ class CompactTransactionRenderer(
     @Composable
     override fun RowScope.RenderInner(
         transaction: Transaction2,
-        resolvedExtraInfo: ResolvedExtraInfo?,
+        resolvedExtraInfo: ResolvedExtraInfo?
     ) {
         val context = LocalContext.current
         val secondaryInfo =
@@ -590,7 +629,9 @@ class CompactTransactionRenderer(
         )
         Column(horizontalAlignment = Alignment.End) {
             if (withOriginalAmount) {
-                transaction.originalAmount?.let { transaction.ColoredAmountText(displayAmount = it) }
+                transaction.originalAmount?.let {
+                    transaction.ColoredAmountText(displayAmount = it)
+                }
             }
             transaction.amount?.let { transaction.ColoredAmountText(displayAmount = it) }
             transaction.ColoredAmountText(resolvedExtraInfo = resolvedExtraInfo)
@@ -607,7 +648,7 @@ class NewTransactionRenderer(
     onToggleCrStatus: ((Long) -> Unit)? = null,
     withAccountLabel: Boolean = false,
     tagStyle: TagStyle = TagStyle.OUTLINE,
-    iconResolver: (String) -> IIconInfo? = IIconInfo::resolveIcon,
+    iconResolver: (String) -> IIconInfo? = IIconInfo::resolveIcon
 ) : ItemRenderer(
     withCategoryIcon,
     colorSource,
@@ -619,7 +660,7 @@ class NewTransactionRenderer(
     @Composable
     override fun RowScope.RenderInner(
         transaction: Transaction2,
-        resolvedExtraInfo: ResolvedExtraInfo?,
+        resolvedExtraInfo: ResolvedExtraInfo?
     ) {
         val context = LocalContext.current
         val primaryInfo = transaction.buildPrimaryInfo(context, resolvedExtraInfo, false)
@@ -678,13 +719,14 @@ class NewTransactionRenderer(
 }
 
 enum class RenderType {
-    Legacy, New
+    Legacy,
+    New
 }
 
 fun Modifier.tagBorder(color: Color) =
     border(
         border = BorderStroke(1.5.dp, color),
-        shape = RoundedCornerShape(8.dp),
+        shape = RoundedCornerShape(8.dp)
     )
         .padding(vertical = 1.dp, horizontal = 4.dp)
 
@@ -710,6 +752,7 @@ fun Modifier.voidMarker(crStatus: CrStatus): Modifier {
 fun InlineChip(text: String, color: Color?, tagStyle: TagStyle = TagStyle.OUTLINE) {
     val chipModifier = when (tagStyle) {
         TagStyle.OUTLINE -> Modifier.tagBorder(color ?: MaterialTheme.colorScheme.onSurface)
+
         TagStyle.FILLED -> {
             val bgColor = color ?: MaterialTheme.colorScheme.surfaceVariant
             Modifier
@@ -727,14 +770,15 @@ fun InlineChip(text: String, color: Color?, tagStyle: TagStyle = TagStyle.OUTLIN
     Text(
         text = text,
         color = textColor,
-        modifier = chipModifier,
+        modifier = chipModifier
     )
 }
 
 @Preview
 @Composable
 private fun RenderNew(@PreviewParameter(SampleProvider::class) transaction: Transaction2) {
-    NewTransactionRenderer(dateTimeFormatter = DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT),
+    NewTransactionRenderer(
+        dateTimeFormatter = DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT),
         iconResolver = ExtraIcons::get
     )
         .Render(transaction)
@@ -770,7 +814,7 @@ private fun RenderExtraInfoSplit() {
         tagStyle = TagStyle.FILLED,
         iconResolver = ExtraIcons::get
     ).Render(
-        SampleProvider().values.toList().get(1),
+        SampleProvider().values.toList()[1],
         resolvedExtraInfo = ResolvedExtraInfo.Split(
             items = listOf(
                 "A" to "shoe",

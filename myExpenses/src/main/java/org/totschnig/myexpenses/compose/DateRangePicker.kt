@@ -11,7 +11,6 @@ import androidx.compose.material3.DateRangePicker
 import androidx.compose.material3.DateRangePickerDefaults
 import androidx.compose.material3.DateRangePickerState
 import androidx.compose.material3.DisplayMode
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -27,49 +26,48 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.fragment.app.DialogFragment
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import org.totschnig.myexpenses.util.epochMillis2LocalDate
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZoneOffset
 import java.time.ZonedDateTime
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import org.totschnig.myexpenses.util.epochMillis2LocalDate
 
-@OptIn(ExperimentalMaterial3Api::class)
 val DateRangePickerState.range: Pair<LocalDate, LocalDate>?
     get() = selectedStartDateMillis?.let { start ->
         selectedEndDateMillis?.let { end ->
             epochMillis2LocalDate(start, ZoneOffset.UTC) to
-                    epochMillis2LocalDate(end, ZoneOffset.UTC)
+                epochMillis2LocalDate(end, ZoneOffset.UTC)
         }
     }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun rememberDefaultDateRangePickerState(): DateRangePickerState {
     val today = LocalDate.now(ZoneOffset.UTC)
     return rememberDateRangePickerState(
         yearRange = (1970..today.year),
-        selectableDates = object: SelectableDates {
+        selectableDates = object : SelectableDates {
             private val endOfToday: Long by lazy {
                 ZonedDateTime.of(today, LocalTime.MAX, ZoneOffset.UTC)
                     .toInstant()
                     .toEpochMilli()
             }
+
             override fun isSelectableDate(utcTimeMillis: Long) = utcTimeMillis <= endOfToday
 
             override fun isSelectableYear(year: Int) = year <= today.year
-        },
+        }
     )
 }
-@OptIn(ExperimentalMaterial3Api::class)
+
 @Composable
 fun DialogFragment.DateRangePickerScaffold(
     confirmButtonText: String,
     state: DateRangePickerState = rememberDefaultDateRangePickerState(),
     warning: String? = null,
     enabled: Boolean? = null,
-    doWork: suspend (Pair<LocalDate, LocalDate>) -> Unit,
+    doWork: suspend (Pair<LocalDate, LocalDate>) -> Unit
 ) {
     Column(Modifier.windowInsetsPadding(WindowInsets.safeDrawing)) {
         val dateFormatter = remember { DatePickerDefaults.dateFormatter() }
@@ -115,14 +113,19 @@ fun DialogFragment.DateRangePickerScaffold(
                     Text(stringResource(id = android.R.string.cancel))
                 }
                 TextButton(
-                    enabled = enabled ?: (state.selectedStartDateMillis != null && state.selectedEndDateMillis != null),
+                    enabled = enabled
+                        ?: (
+                            state.selectedStartDateMillis != null &&
+                                state.selectedEndDateMillis != null
+                            ),
                     onClick = {
                         isWorking = true
                         scope.launch(Dispatchers.IO) {
                             state.range?.let { doWork(it) }
                             dismiss()
                         }
-                    }) {
+                    }
+                ) {
                     Text(confirmButtonText)
                 }
             }

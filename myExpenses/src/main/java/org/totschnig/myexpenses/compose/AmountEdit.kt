@@ -25,10 +25,10 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import org.totschnig.myexpenses.util.Utils
 import java.math.BigDecimal
 import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols
+import org.totschnig.myexpenses.util.Utils
 
 @Composable
 fun AmountEdit(
@@ -40,7 +40,7 @@ fun AmountEdit(
     enabled: Boolean = true,
     allowNegative: Boolean = true,
     keyboardActions: KeyboardActions = KeyboardActions.Default,
-    trailingIcon: @Composable (() -> Unit)? = null,
+    trailingIcon: @Composable (() -> Unit)? = null
 ) {
     val decimalSeparator = remember { Utils.getDefaultDecimalSeparator() }
     // TODO we should take into account the arab separator as well
@@ -79,9 +79,14 @@ fun AmountEdit(
             val input = newValue.replace(otherSeparator, decimalSeparator)
             val decimalSeparatorCount = input.count { it == decimalSeparator }
             if (
-                input.all { it.isDigit() || it == decimalSeparator || (it == '-' && allowNegative) } &&
+                input.all {
+                    it.isDigit() || it == decimalSeparator || (it == '-' && allowNegative)
+                } &&
                 decimalSeparatorCount <= (if (fractionDigits == 0) 0 else 1) &&
-                (decimalSeparatorCount == 0 || input.substringAfter(decimalSeparator).length <= fractionDigits) &&
+                (
+                    decimalSeparatorCount == 0 ||
+                        input.substringAfter(decimalSeparator).length <= fractionDigits
+                    ) &&
                 input.lastIndexOf('-') <= 0
             ) {
                 text = input
@@ -93,7 +98,10 @@ fun AmountEdit(
             }
         },
         modifier = modifier,
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
+        keyboardOptions = KeyboardOptions(
+            keyboardType = KeyboardType.Number,
+            imeAction = ImeAction.Done
+        ),
         keyboardActions = keyboardActions,
         trailingIcon = trailingIcon,
         isError = isError,
@@ -112,14 +120,14 @@ fun DenseTextField(
     trailingIcon: @Composable (() -> Unit)? = null,
     isError: Boolean = false,
     readOnly: Boolean = false,
-    enabled: Boolean = true,
+    enabled: Boolean = true
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val colors: TextFieldColors = OutlinedTextFieldDefaults.colors().copy(
         unfocusedContainerColor = MaterialTheme.colorScheme.surface,
         focusedContainerColor = MaterialTheme.colorScheme.surface,
         errorContainerColor = MaterialTheme.colorScheme.surface
-     )
+    )
     BasicTextField(
         value = value,
         onValueChange = onValueChange,
@@ -131,7 +139,10 @@ fun DenseTextField(
         keyboardOptions = keyboardOptions,
         keyboardActions = keyboardActions,
         cursorBrush = SolidColor(MaterialTheme.colorScheme.error),
-        textStyle = LocalTextStyle.current.copy(color = MaterialTheme.colorScheme.onSurface, textAlign = TextAlign.End),
+        textStyle = LocalTextStyle.current.copy(
+            color = MaterialTheme.colorScheme.onSurface,
+            textAlign = TextAlign.End
+        )
     ) {
         OutlinedTextFieldDefaults.DecorationBox(
             value = value,
@@ -145,7 +156,7 @@ fun DenseTextField(
             contentPadding = TextFieldDefaults.contentPaddingWithoutLabel(
                 start = 8.dp,
                 end = 8.dp,
-                bottom = 4.dp,
+                bottom = 4.dp
             ),
             container = {
                 OutlinedTextFieldDefaults.Container(
@@ -159,7 +170,6 @@ fun DenseTextField(
         )
     }
 }
-
 
 @Preview
 @Composable

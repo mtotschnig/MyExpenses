@@ -41,6 +41,9 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.paging.compose.LazyPagingItems
+import java.text.SimpleDateFormat
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.compose.AmountText
 import org.totschnig.myexpenses.compose.HierarchicalMenu
@@ -57,9 +60,6 @@ import org.totschnig.myexpenses.util.ui.asDateTimeFormatter
 import org.totschnig.myexpenses.viewmodel.data.Trade
 import org.totschnig.myexpenses.viewmodel.data.TradeType
 import org.totschnig.myexpenses.viewmodel.data.getIndicatorCharForLabel
-import java.text.SimpleDateFormat
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
 
 enum class TradeEvent {
     Edit,
@@ -79,11 +79,13 @@ fun TradeList(
     trades: LazyPagingItems<Trade>,
     modifier: Modifier = Modifier,
     renderType: RenderType = RenderType.New,
-    onEvent: ((TradeEvent, Trade) -> Unit)?,
+    onEvent: ((TradeEvent, Trade) -> Unit)?
 ) {
     LazyColumn(
         modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(bottom = dimensionResource(R.dimen.fab_related_bottom_padding))
+        contentPadding = PaddingValues(
+            bottom = dimensionResource(R.dimen.fab_related_bottom_padding)
+        )
     ) {
         items(trades.itemCount) { index ->
             trades[index]?.let { trade ->
@@ -126,7 +128,11 @@ fun TradeRow(
         if (renderType == RenderType.Legacy) {
             val context = LocalContext.current
             val dateFormatter = remember(context) {
-                (Utils.ensureDateFormatWithShortYear(context) as SimpleDateFormat).asDateTimeFormatter
+                (
+                    Utils.ensureDateFormatWithShortYear(
+                        context
+                    ) as SimpleDateFormat
+                    ).asDateTimeFormatter
             }
             Text(
                 modifier = Modifier.width(emToDp(4f)),
@@ -144,7 +150,11 @@ fun TradeRow(
             Icon(
                 imageVector = trade.type.icon(),
                 contentDescription = null,
-                tint = if (trade.type.isIncoming) LocalColors.current.income else LocalColors.current.expense
+                tint = if (trade.type.isIncoming) {
+                    LocalColors.current.income
+                } else {
+                    LocalColors.current.expense
+                }
             )
         }
 
@@ -178,7 +188,8 @@ fun TradeRow(
                     append(" $quantityFormatted x ")
                     append(
                         currencyFormatter.formatCurrency(
-                            trade.price, trade.principal.currencyUnit
+                            trade.price,
+                            trade.principal.currencyUnit
                         )
                     )
                 }
@@ -201,7 +212,13 @@ fun TradeRow(
 
             Text(
                 text = headline,
-                style = if (renderType == RenderType.Legacy) MaterialTheme.typography.bodySmall else MaterialTheme.typography.bodyLarge,
+                style = if (renderType ==
+                    RenderType.Legacy
+                ) {
+                    MaterialTheme.typography.bodySmall
+                } else {
+                    MaterialTheme.typography.bodyLarge
+                },
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -210,7 +227,9 @@ fun TradeRow(
                 trade.comment?.takeIf { it.isNotEmpty() }?.let {
                     Text(
                         text = it,
-                        style = MaterialTheme.typography.bodySmall.copy(fontStyle = FontStyle.Italic),
+                        style = MaterialTheme.typography.bodySmall.copy(
+                            fontStyle = FontStyle.Italic
+                        ),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -218,7 +237,11 @@ fun TradeRow(
                 trade.fee?.takeIf { it.amountMinor > 0L }?.let { fee ->
                     val currencyFormatter = LocalCurrencyFormatter.current
                     Text(
-                        text = stringResource(R.string.trade_fee) + ": " + currencyFormatter.formatMoney(fee),
+                        text =
+                            stringResource(R.string.trade_fee) + ": " +
+                                currencyFormatter.formatMoney(
+                                    fee
+                                ),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
@@ -231,8 +254,12 @@ fun TradeRow(
         // Column 3: Amount and Date
         Column(horizontalAlignment = Alignment.End) {
             val amountColor = when (trade.type) {
-                TradeType.AssetTrade.BUY, TradeType.CashMovement.WITHDRAW -> LocalColors.current.expense
-                TradeType.AssetTrade.SELL, TradeType.CashMovement.DEPOSIT -> LocalColors.current.income
+                TradeType.AssetTrade.BUY, TradeType.CashMovement.WITHDRAW ->
+                    LocalColors.current.expense
+
+                TradeType.AssetTrade.SELL, TradeType.CashMovement.DEPOSIT ->
+                    LocalColors.current.income
+
                 is TradeType.Transfer -> LocalColors.current.transfer
             }
 
@@ -240,7 +267,13 @@ fun TradeRow(
                 amount = trade.principal.amountMinor,
                 currency = trade.principal.currencyUnit,
                 color = amountColor,
-                fontWeight = if (renderType == RenderType.Legacy) FontWeight.Normal else FontWeight.SemiBold,
+                fontWeight = if (renderType ==
+                    RenderType.Legacy
+                ) {
+                    FontWeight.Normal
+                } else {
+                    FontWeight.SemiBold
+                },
                 fontSize = if (renderType == RenderType.Legacy) 14.sp else 16.sp
             )
 

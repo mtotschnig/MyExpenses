@@ -11,9 +11,7 @@ import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 
 @Composable
-fun rememberCollapsingTabRowState(): CollapsingTabRowState {
-    return remember { CollapsingTabRowState() }
-}
+fun rememberCollapsingTabRowState(): CollapsingTabRowState = remember { CollapsingTabRowState() }
 
 class CollapsingTabRowState {
     // Initialize with 0, will be set via onSizeChanged
@@ -31,9 +29,10 @@ class CollapsingTabRowState {
     val nestedScrollConnection = object : NestedScrollConnection {
         override fun onPreScroll(
             available: Offset,
-            source: NestedScrollSource,
-        ) = if (maxHeightPx == null || maxHeightPx == 0f) Offset.Zero else {
-
+            source: NestedScrollSource
+        ) = if (maxHeightPx == null || maxHeightPx == 0f) {
+            Offset.Zero
+        } else {
             val delta = available.y
             val newOffset = (offsetPx + delta).coerceIn(-(maxHeightPx ?: 0f), 0f)
             val consumed = newOffset - offsetPx

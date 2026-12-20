@@ -31,6 +31,7 @@ fun AppTheme(
         }
 
         darkTheme -> darkColorScheme()
+
         else -> lightColorScheme()
     }
 
@@ -44,13 +45,13 @@ fun AppTheme(
             LocalColors provides Colors(
                 income = colorResource(id = R.color.colorIncome),
                 expense = colorResource(id = R.color.colorExpense),
-                transfer = colorResource(id = R.color.colorTransfer),
+                transfer = colorResource(id = R.color.colorTransfer)
             ),
             LocalTracker provides injector.tracker(),
             LocalContentColor provides MaterialTheme.colorScheme.onBackground,
-            LocalCurrencyContext provides injector.currencyContext(),
+            LocalCurrencyContext provides injector.currencyContext()
         ) {
-           ProvideTextStyle(MaterialTheme.typography.bodyMedium, content)
+            ProvideTextStyle(MaterialTheme.typography.bodyMedium, content)
         }
     }
 }
