@@ -20,7 +20,6 @@ class TemplateTest : BaseTemplateTest() {
         )
     }
 
-
     fun testTemplateQueryShouldReturnMainTemplates() {
         insertData()
         insertSplitTemplate()

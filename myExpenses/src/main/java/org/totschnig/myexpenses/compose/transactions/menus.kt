@@ -13,7 +13,7 @@ import org.totschnig.myexpenses.compose.CheckableMenuEntry
 import org.totschnig.myexpenses.compose.MenuEntry
 import org.totschnig.myexpenses.compose.OverFlowMenu
 import org.totschnig.myexpenses.compose.SubMenuEntry
-import org.totschnig.myexpenses.compose.TEST_TAG_OVERFLOW_MENU_TRANSACTIONS
+import org.totschnig.myexpenses.compose.TestTags
 import org.totschnig.myexpenses.compose.TooltipIconMenu
 import org.totschnig.myexpenses.compose.UiText
 import org.totschnig.myexpenses.compose.main.AppEvent
@@ -30,7 +30,7 @@ import org.totschnig.myexpenses.viewmodel.data.FullAccount
 fun AccountFilterMenu(
     activeFilter: AccountGroupingKey?,
     availableFilters: List<AccountGroupingKey>,
-    onFilterChange: (AccountGroupingKey?) -> Unit,
+    onFilterChange: (AccountGroupingKey?) -> Unit
 ) {
     val context = LocalContext.current
 
@@ -69,13 +69,17 @@ private fun viewOptions(currentAccount: BaseAccount, onEvent: AppEventHandler) =
                             )
                         }"
                     ),
-                    isChecked = currentAccount.sortDirection == it.sortDirection && currentAccount.sortBy == it.column,
+                    isChecked =
+                        currentAccount.sortDirection == it.sortDirection &&
+                            currentAccount.sortBy == it.column,
                     isRadio = true
                 ) { onEvent(AppEvent.SetTransactionSort(it)) }
             },
             icon = Icons.Default.SortByAlpha
         ),
-        if ((currentAccount as? FullAccount)?.isPortfolio != true && currentAccount.sortBy == KEY_DATE)
+        if ((currentAccount as? FullAccount)?.isPortfolio != true &&
+            currentAccount.sortBy == KEY_DATE
+        ) {
             SubMenuEntry(
                 label = R.string.menu_grouping,
                 subMenu = Grouping.entries.map { grouping ->
@@ -86,13 +90,16 @@ private fun viewOptions(currentAccount: BaseAccount, onEvent: AppEventHandler) =
                     ) { onEvent(AppEvent.SetTransactionGrouping(grouping)) }
                 },
                 icon = Icons.Default.DateRange
-            ) else null
+            )
+        } else {
+            null
+        }
     )
 
 @Composable
 fun ViewOptionsMenu(
     currentAccount: BaseAccount,
-    onEvent: AppEventHandler,
+    onEvent: AppEventHandler
 ) {
     TooltipIconMenu(
         imageVector = Icons.Default.Tune,
@@ -110,7 +117,7 @@ fun ActionMenu(
 ) {
     if (items.isNotEmpty()) {
         OverFlowMenu(
-            testTag = TEST_TAG_OVERFLOW_MENU_TRANSACTIONS,
+            testTag = TestTags.Transactions.OVERFLOW_MENU,
             menu = items
                 .map {
                     when {
@@ -120,6 +127,7 @@ fun ActionMenu(
                             subMenu = viewOptions(currentAccount, onEvent),
                             command = it.testTag
                         )
+
                         it.isCheckable -> {
                             val isChecked = isChecked(it)
                             CheckableMenuEntry(
@@ -130,6 +138,7 @@ fun ActionMenu(
                                 onEvent(AppEvent.MenuItemClicked(it.id, !isChecked))
                             }
                         }
+
                         else -> MenuEntry(
                             label = UiText.StringValue(it.getLabel(LocalContext.current)),
                             icon = { it.painter },

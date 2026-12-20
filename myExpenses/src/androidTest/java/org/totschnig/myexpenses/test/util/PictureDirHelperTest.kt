@@ -13,7 +13,8 @@ import org.totschnig.myexpenses.util.PictureDirHelper.getOutputMediaUri
 @RunWith(AndroidJUnit4::class)
 class PictureDirHelperTest {
     val app: TestApp
-        get() = InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as TestApp
+        get() = InstrumentationRegistry.getInstrumentation()
+            .targetContext.applicationContext as TestApp
 
     @Test
     fun unProtectedPictureIsBuildAndHasUriScheme() {
@@ -27,21 +28,21 @@ class PictureDirHelperTest {
 
     @Test
     fun fileForUnProtectedUriIsRetrievedAndMapsToOriginalUri() {
-            //given
-            val uri = getOutputMediaUri(false, app)
-            //then
-            val targetContext = InstrumentationRegistry.getInstrumentation().targetContext
-            val file = getFileForUri(targetContext, uri)
-            Assert.assertEquals(getContentUriForFile(targetContext, file), uri)
-        }
+        // given
+        val uri = getOutputMediaUri(false, app)
+        // then
+        val targetContext = InstrumentationRegistry.getInstrumentation().targetContext
+        val file = getFileForUri(targetContext, uri)
+        Assert.assertEquals(getContentUriForFile(targetContext, file), uri)
+    }
 
     @Test
     fun fileForProtectedUriIsRetrievedAndMapsToOriginalUri() {
-            //given
-            val uri = getOutputMediaUri(false, app)
-            //then
-            val targetContext = InstrumentationRegistry.getInstrumentation().targetContext
-            val file = getFileForUri(targetContext, uri)
-            Assert.assertEquals(getContentUriForFile(targetContext, file), uri)
-        }
+        // given
+        val uri = getOutputMediaUri(false, app)
+        // then
+        val targetContext = InstrumentationRegistry.getInstrumentation().targetContext
+        val file = getFileForUri(targetContext, uri)
+        Assert.assertEquals(getContentUriForFile(targetContext, file), uri)
+    }
 }

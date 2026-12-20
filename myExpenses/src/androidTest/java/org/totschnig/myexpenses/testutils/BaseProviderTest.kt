@@ -12,6 +12,7 @@ import android.test.RenamingDelegatingContext
 import android.test.mock.MockContentResolver
 import android.test.mock.MockContext
 import androidx.test.platform.app.InstrumentationRegistry
+import java.io.File
 import org.totschnig.myexpenses.TestApp
 import org.totschnig.myexpenses.db2.Repository
 import org.totschnig.myexpenses.db2.deleteAccount
@@ -22,7 +23,6 @@ import org.totschnig.myexpenses.model.PREDEFINED_NAME_CASH
 import org.totschnig.myexpenses.model2.Account
 import org.totschnig.myexpenses.preference.PrefHandler
 import org.totschnig.myexpenses.provider.TransactionProvider
-import java.io.File
 
 open class BaseProviderTest : ProviderTestCase2<TransactionProvider>(
     TransactionProvider::class.java,
@@ -90,9 +90,9 @@ open class BaseProviderTest : ProviderTestCase2<TransactionProvider>(
         resolver = MockContentResolver()
         val filenamePrefix = "test."
         targetContextWrapper = RenamingDelegatingContext(
-            DelegatedMockContext(resolver),  // The context that most methods are
-            //delegated to
-            context,  // The context that file methods are delegated to
+            DelegatedMockContext(resolver), // The context that most methods are
+            // delegated to
+            context, // The context that file methods are delegated to
             filenamePrefix
         )
         assertNotNull(transactionProvider)
@@ -105,7 +105,7 @@ open class BaseProviderTest : ProviderTestCase2<TransactionProvider>(
     @Deprecated("Deprecated in Java")
     @Throws(Exception::class)
     override fun tearDown() {
-        //we need to skip super.tearDown(), since we do not call super.setUp
+        // we need to skip super.tearDown(), since we do not call super.setUp
     }
 
     override fun getMockContentResolver() = resolver

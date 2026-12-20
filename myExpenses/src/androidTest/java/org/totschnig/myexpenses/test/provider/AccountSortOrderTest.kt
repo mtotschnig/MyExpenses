@@ -16,12 +16,13 @@ import org.totschnig.myexpenses.provider.appendBooleanQueryParameter
 import org.totschnig.myexpenses.util.Utils
 import org.totschnig.shared_test.CursorSubject.Companion.useAndAssert
 
-//TODO test grouping
+// TODO test grouping
 @RunWith(Parameterized::class)
 class AccountSortOrderTest(private val sortOrder: String, private val expectedData: List<String>) {
 
     companion object {
         val currency: String = Utils.getSaveDefault().currencyCode
+
         @JvmStatic
         @Parameterized.Parameters
         fun data() = listOf(
@@ -40,10 +41,31 @@ class AccountSortOrderTest(private val sortOrder: String, private val expectedDa
         get() = providerRule.resolver
 
     private val testAccounts = arrayOf(
-        //TODO setup account type
-        AccountInfo(label = "Account 0", type = 1, openingBalance = 0, usages = 1, lastUsed = 5, currency = currency),
-        AccountInfo(label = "Account 1", type = 1, openingBalance = 100, usages = 4, lastUsed = 0, currency = currency),
-        AccountInfo(label = "Account 2", type = 1, openingBalance = -100, usages = 2, lastUsed = 10, currency = currency)
+        // TODO setup account type
+        AccountInfo(
+            label = "Account 0",
+            type = 1,
+            openingBalance = 0,
+            usages = 1,
+            lastUsed = 5,
+            currency = currency
+        ),
+        AccountInfo(
+            label = "Account 1",
+            type = 1,
+            openingBalance = 100,
+            usages = 4,
+            lastUsed = 0,
+            currency = currency
+        ),
+        AccountInfo(
+            label = "Account 2",
+            type = 1,
+            openingBalance = -100,
+            usages = 2,
+            lastUsed = 10,
+            currency = currency
+        )
     )
 
     private fun insertData() {
@@ -69,7 +91,9 @@ class AccountSortOrderTest(private val sortOrder: String, private val expectedDa
         insertData()
         resolver.query(
             TransactionProvider.ACCOUNTS_URI.buildUpon()
-                .appendBooleanQueryParameter(TransactionProvider.QUERY_PARAMETER_MERGE_CURRENCY_AGGREGATES)
+                .appendBooleanQueryParameter(
+                    TransactionProvider.QUERY_PARAMETER_MERGE_CURRENCY_AGGREGATES
+                )
                 .build(),
             null,
             null,

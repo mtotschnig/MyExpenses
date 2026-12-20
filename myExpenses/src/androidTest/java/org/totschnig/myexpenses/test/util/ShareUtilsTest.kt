@@ -23,9 +23,10 @@ class ShareUtilsTest {
         assertFileScheme(testFileUri)
         val fileUris = listOf(testFileUri)
         val intent = BaseFunctionalityViewModel.buildIntent(context, fileUris, mimeType, null)
-        val sharedUris = IntentCompat.getParcelableArrayListExtra(intent, Intent.EXTRA_STREAM, Uri::class.java)!!
+        val sharedUris =
+            IntentCompat.getParcelableArrayListExtra(intent, Intent.EXTRA_STREAM, Uri::class.java)!!
         assertContentScheme(sharedUris.first())
-        //cleanup
+        // cleanup
         testFile.delete()
     }
 
@@ -41,9 +42,10 @@ class ShareUtilsTest {
         val fileUris = listOf(testFile1Uri, testFile2Uri)
         fileUris.forEach { uri: Uri -> assertFileScheme(uri) }
         val intent = BaseFunctionalityViewModel.buildIntent(context, fileUris, mimeType, null)
-        val sharedUris = IntentCompat.getParcelableArrayListExtra(intent, Intent.EXTRA_STREAM, Uri::class.java)!!
+        val sharedUris =
+            IntentCompat.getParcelableArrayListExtra(intent, Intent.EXTRA_STREAM, Uri::class.java)!!
         sharedUris.forEach { uri: Uri -> assertContentScheme(uri) }
-        //cleanup
+        // cleanup
         testFile1.delete()
         testFile2.delete()
     }

@@ -73,7 +73,6 @@ class TransactionTest : BaseDbTest() {
         )
 
         for (transactionInfo in infos) {
-
             mDb.insert(
                 TABLE_TRANSACTIONS,
                 transactionInfo.contentValues
@@ -82,9 +81,9 @@ class TransactionTest : BaseDbTest() {
     }
 
     /*
-   * Tests the provider's public API for querying data in the table, using the URI for
-   * a dataset of records.
-   */
+     * Tests the provider's public API for querying data in the table, using the URI for
+     * a dataset of records.
+     */
     fun testQueriesOnTransactionUri() {
         val projection = arrayOf(KEY_COMMENT, KEY_DATE, KEY_PAYEEID)
         val selection = "$KEY_COMMENT = ?"
@@ -146,9 +145,9 @@ class TransactionTest : BaseDbTest() {
     }
 
     /*
-   * Tests queries against the provider, using the transaction id URI. This URI encodes a single
-   * record ID. The provider should only return 0 or 1 record.
-   */
+     * Tests queries against the provider, using the transaction id URI. This URI encodes a single
+     * record ID. The provider should only return 0 or 1 record.
+     */
     fun testQueriesOnTransactionIdUri() {
         val selection = "$KEY_COMMENT = ?"
 
@@ -207,8 +206,8 @@ class TransactionTest : BaseDbTest() {
     }
 
     /*
-   *  Tests inserts into the data model.
-   */
+     *  Tests inserts into the data model.
+     */
     fun testInserts() {
         val transaction = TransactionInfo(
             accountId = testAccountId,
@@ -259,7 +258,7 @@ class TransactionTest : BaseDbTest() {
         }
     }
 
-    //Test that we can't insert a record that links to an account_id that does not exist
+    // Test that we can't insert a record that links to an account_id that does not exist
     fun testInsertViolatesForeignKey() {
         val transaction = TransactionInfo(
             accountId = testAccountId + 1,
@@ -279,8 +278,8 @@ class TransactionTest : BaseDbTest() {
     }
 
     /*
-   * Tests deletions from the data model.
-   */
+     * Tests deletions from the data model.
+     */
     fun testDeletes() {
         // Subtest 1.
         // Tries to delete a record from a data model that is empty.
@@ -326,8 +325,8 @@ class TransactionTest : BaseDbTest() {
     }
 
     /*
-   * Tests updates to the data model.
-   */
+     * Tests updates to the data model.
+     */
     fun testUpdates() {
         val columns = "$KEY_COMMENT = ?"
         val selectionArgs = arrayOf("Transaction 1")
@@ -384,12 +383,14 @@ class TransactionTest : BaseDbTest() {
             inputTransactionId.toLong()
         )
 
-        //toggle, then should be cleared
+        // toggle, then should be cleared
         mockContentResolver.update(
             transactionIdUri.buildUpon()
                 .appendPath(TransactionProvider.URI_SEGMENT_TOGGLE_CRSTATUS)
                 .build(),
-            null, null, null
+            null,
+            null,
+            null
         )
 
         mockContentResolver.query(
@@ -403,12 +404,14 @@ class TransactionTest : BaseDbTest() {
             hasString(0, CrStatus.CLEARED.name)
         }
 
-        //toggle again, then should be unreconciled
+        // toggle again, then should be unreconciled
         mockContentResolver.update(
             transactionIdUri.buildUpon()
                 .appendPath(TransactionProvider.URI_SEGMENT_TOGGLE_CRSTATUS)
                 .build(),
-            null, null, null
+            null,
+            null,
+            null
         )
         mockContentResolver.query(
             transactionIdUri,

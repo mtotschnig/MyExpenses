@@ -26,14 +26,13 @@ object TestViewModelModule : ViewModelModule() {
     override fun provideSyncBackendViewModelClass(): Class<out AbstractSyncBackendViewModel> =
         FakeSyncBackendViewModel::class.java
 
-    override fun provideMyExpensesViewModelClass(): Class<out MyExpensesV2ViewModel> {
-        return DecoratingMyExpensesViewModel::class.java
-    }
+    override fun provideMyExpensesViewModelClass(): Class<out MyExpensesV2ViewModel> =
+        DecoratingMyExpensesViewModel::class.java
 }
 
 class DecoratingMyExpensesViewModel(
     application: Application,
-    savedStateHandle: SavedStateHandle,
+    savedStateHandle: SavedStateHandle
 ) : MyExpensesV2ViewModel(application, savedStateHandle) {
     val countingResource = CountingIdlingResource("TransactionPaging", true)
 
@@ -63,7 +62,7 @@ class FakeSyncBackendViewModel(application: Application) :
 
     override fun accountMetadata(
         accountName: String,
-        isFeatureAvailable: Boolean,
+        isFeatureAvailable: Boolean
     ): LiveData<Result<List<Result<AccountMetaData>>>> = liveData {
         val syncedAccount = with(getApplication<TestApp>().fixture) {
             when (accountName) {
@@ -79,7 +78,10 @@ class FakeSyncBackendViewModel(application: Application) :
                     Result.success(
                         AccountMetaData.from(
                             syncedAccount,
-                            getApplication<MyApplication>().appComponent.currencyContext().homeCurrencyString
+                            getApplication<MyApplication>()
+                                .appComponent
+                                .currencyContext()
+                                .homeCurrencyString
                         )
                     )
                 )
@@ -96,7 +98,7 @@ class DecoratedTransactionPagingSource(
     currencyContext: CurrencyContext,
     coroutineScope: CoroutineScope,
     private val countingIdlingResource: CountingIdlingResource,
-    prefHandler: PrefHandler,
+    prefHandler: PrefHandler
 ) : TransactionPagingSource(
     context,
     account,

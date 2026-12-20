@@ -44,7 +44,8 @@ class CategoryTest : BaseDbTest() {
 
     fun testQueriesOnCategoriesUri() {
         val testProjection = arrayOf(
-            KEY_LABEL, KEY_PARENTID
+            KEY_LABEL,
+            KEY_PARENTID
         )
         val labelSelection = "$KEY_LABEL = ?"
         val selectionColumns = "$labelSelection OR $labelSelection OR $labelSelection"
@@ -123,14 +124,20 @@ class CategoryTest : BaseDbTest() {
     }
 
     private fun insertCategory(categoryInfo: CategoryInfo) = mockContentResolver.call(
-        DUAL_URI, METHOD_SAVE_CATEGORY, null, Bundle(1).apply {
-            putParcelable(TransactionProvider.KEY_CATEGORY, Category(
-                label = categoryInfo.label,
-                parentId = categoryInfo.parentId,
-                type = categoryInfo.type.toByte()
+        DUAL_URI,
+        METHOD_SAVE_CATEGORY,
+        null,
+        Bundle(1).apply {
+            putParcelable(
+                TransactionProvider.KEY_CATEGORY,
+                Category(
+                    label = categoryInfo.label,
+                    parentId = categoryInfo.parentId,
+                    type = categoryInfo.type.toByte()
+                )
             )
-            )
-        })?.takeIf { it.containsKey(KEY_ROWID) }?.getLong(KEY_ROWID)
+        }
+    )?.takeIf { it.containsKey(KEY_ROWID) }?.getLong(KEY_ROWID)
 
     fun testInserts() {
         val origSize = repository.count(CATEGORIES_URI)
@@ -157,11 +164,13 @@ class CategoryTest : BaseDbTest() {
         val selectionArgsMain = arrayOf("Main Expense", "Main Income")
         val selectionArgsSub = arrayOf("Sub 1", "Sub 2")
         insertData()
-        assertThat(mockContentResolver.delete(
-            CATEGORIES_URI,
-            selectionColumns,
-            selectionArgsMain
-        )).isEqualTo(2)
+        assertThat(
+            mockContentResolver.delete(
+                CATEGORIES_URI,
+                selectionColumns,
+                selectionArgsMain
+            )
+        ).isEqualTo(2)
         mockContentResolver.query(
             CATEGORIES_URI,
             null,
@@ -202,15 +211,17 @@ class CategoryTest : BaseDbTest() {
 
     fun testUniqueConstraintsCreateSub() {
         insertData()
-        assertThat(insertCategory(
-            CategoryInfo("Sub 1", parentId = testCategories[0].first)
-        )).isNull()
+        assertThat(
+            insertCategory(
+                CategoryInfo("Sub 1", parentId = testCategories[0].first)
+            )
+        ).isNull()
     }
 
     fun testUniqueConstraintsUpdateMain() {
         insertData()
 
-        //we try to set the name of Main Income to Main Expense
+        // we try to set the name of Main Income to Main Expense
         try {
             mockContentResolver.update(
                 CATEGORIES_URI.buildUpon()
@@ -218,7 +229,9 @@ class CategoryTest : BaseDbTest() {
                     .build(),
                 ContentValues().apply {
                     put(KEY_LABEL, "Main Expense")
-                }, null, null
+                },
+                null,
+                null
             )
             fail("Expected unique constraint to prevent main category from being updated.")
         } catch (_: SQLiteConstraintException) {
@@ -235,7 +248,9 @@ class CategoryTest : BaseDbTest() {
                     .build(),
                 ContentValues().apply {
                     put(KEY_LABEL, "Sub 1")
-                }, null, null
+                },
+                null,
+                null
             )
             fail("Expected unique constraint to prevent sub category from being created.")
         } catch (_: SQLiteConstraintException) {
@@ -252,7 +267,9 @@ class CategoryTest : BaseDbTest() {
                 categoryIdUri,
                 ContentValues().apply {
                     put(KEY_COLOR, testColor)
-                }, null, null
+                },
+                null,
+                null
             )
             val projection = arrayOf(
                 KEY_COLOR
@@ -296,17 +313,22 @@ class CategoryTest : BaseDbTest() {
 
     fun testMoveToOtherCategorySucceeds() {
         insertData()
-        //Main Income can be moved to Sub 1
+        // Main Income can be moved to Sub 1
         val sub1Id = testCategories[2].first
         val categoryIdUri = CATEGORIES_URI.buildUpon()
             .appendPath(testCategories[1].first.toString())
             .build()
-        assertEquals(1, mockContentResolver.update(
-            categoryIdUri,
-            ContentValues().apply {
-                put(KEY_PARENTID, sub1Id)
-            }, null, null
-        ))
+        assertEquals(
+            1,
+            mockContentResolver.update(
+                categoryIdUri,
+                ContentValues().apply {
+                    put(KEY_PARENTID, sub1Id)
+                },
+                null,
+                null
+            )
+        )
         val projection = arrayOf(
             KEY_PARENTID
         )
@@ -325,7 +347,7 @@ class CategoryTest : BaseDbTest() {
 
     fun testShouldNotAllowSelfReference() {
         insertData()
-        //Main Expense can not be moved to itself
+        // Main Expense can not be moved to itself
         val main1Id = testCategories[0].first
         val categoryIdUri = CATEGORIES_URI.buildUpon()
             .appendPath(main1Id.toString())
@@ -335,17 +357,18 @@ class CategoryTest : BaseDbTest() {
                 categoryIdUri,
                 ContentValues().apply {
                     put(KEY_PARENTID, main1Id)
-                }, null, null
+                },
+                null,
+                null
             )
             fail("Row with parentId equal to _id must not be allowed")
         } catch (_: SQLiteConstraintException) {
         }
     }
 
-
     fun testShouldNotAllowCyclicHierarchy() {
         insertData()
-        //Main Expense can not be moved to its own child Sub 1
+        // Main Expense can not be moved to its own child Sub 1
         val main1Id = testCategories[0].first
         val sub1Id = testCategories[2].first
         val categoryIdUri = CATEGORIES_URI.buildUpon()
@@ -356,7 +379,9 @@ class CategoryTest : BaseDbTest() {
                 categoryIdUri,
                 ContentValues().apply {
                     put(KEY_PARENTID, sub1Id)
-                }, null, null
+                },
+                null,
+                null
             )
             fail("Moving a category to its own descendant must be blocked.")
         } catch (_: SQLiteConstraintException) {

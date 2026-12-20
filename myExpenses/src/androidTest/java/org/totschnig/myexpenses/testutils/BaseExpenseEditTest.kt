@@ -60,7 +60,6 @@ abstract class BaseExpenseEditTest : BaseComposeTest<TestExpenseEdit>() {
 
     suspend fun load() = repository.loadTransactions(account1.id)
 
-
     fun getBaseIntent(type: Int = TYPE_SPLIT): Intent =
         getIntentForNewTransaction().apply {
             putExtra(Transactions.OPERATION_TYPE, type)
@@ -123,7 +122,7 @@ abstract class BaseExpenseEditTest : BaseComposeTest<TestExpenseEdit>() {
         onView(withText(payee))
             .inRoot(RootMatchers.isPlatformPopup())
             .perform(click())
-        //Auto Fill Dialog
+        // Auto Fill Dialog
         onView(
             Matchers.allOf(
                 isAssignableFrom(Button::class.java),
@@ -162,20 +161,22 @@ abstract class BaseExpenseEditTest : BaseComposeTest<TestExpenseEdit>() {
         onView(withId(R.id.Recurrence)).check(matches(withAdaptedData(`is`(recurrence))))
     }
 
-    protected fun launch(i: Intent = getIntentForNewTransaction()): ActivityScenario<TestExpenseEdit> =
+    protected fun launch(i: Intent = getIntentForNewTransaction()) =
         ActivityScenario.launch<TestExpenseEdit>(i).also {
             testScenario = it
         }
 
-    protected fun launchForResult(i: Intent = getIntentForNewTransaction()): ActivityScenario<TestExpenseEdit> =
+    protected fun launchForResult(i: Intent = getIntentForNewTransaction()) =
         ActivityScenario.launchActivityForResult<TestExpenseEdit>(i).also {
             testScenario = it
         }
 
     fun launchNewTemplate(type: Int = TYPE_TRANSACTION) {
-        launchForResult(getBaseIntent(type).apply {
-            putExtra(ExpenseEdit.KEY_NEW_TEMPLATE, true)
-        })
+        launchForResult(
+            getBaseIntent(type).apply {
+                putExtra(ExpenseEdit.KEY_NEW_TEMPLATE, true)
+            }
+        )
     }
 
     fun setDebt() {
@@ -219,28 +220,32 @@ abstract class BaseExpenseEditTest : BaseComposeTest<TestExpenseEdit>() {
 
     fun checkToolbarTitleForTemplate(
         edit: Boolean = false,
-        @Transactions.TransactionType transactionType: Int = TYPE_TRANSACTION,
+        @Transactions.TransactionType transactionType: Int = TYPE_TRANSACTION
     ) {
         toolbarTitle().check(
             matches(
                 withText(
-                    if (edit) getString(
-                        R.string.menu_edit_template
-                    ) + " (" + getString(
-                        when (transactionType) {
-                            TYPE_TRANSACTION -> R.string.transaction
-                            TYPE_SPLIT -> R.string.split_transaction
-                            TYPE_TRANSFER -> R.string.transfer
-                            else -> throw IllegalArgumentException()
-                        }
-                    ) + ")" else getString(
-                        when (transactionType) {
-                            TYPE_TRANSACTION -> R.string.menu_create_template_for_transaction
-                            TYPE_SPLIT -> R.string.menu_create_template_for_split
-                            TYPE_TRANSFER -> R.string.menu_create_template_for_transfer
-                            else -> throw IllegalArgumentException()
-                        }
-                    )
+                    if (edit) {
+                        getString(
+                            R.string.menu_edit_template
+                        ) + " (" + getString(
+                            when (transactionType) {
+                                TYPE_TRANSACTION -> R.string.transaction
+                                TYPE_SPLIT -> R.string.split_transaction
+                                TYPE_TRANSFER -> R.string.transfer
+                                else -> throw IllegalArgumentException()
+                            }
+                        ) + ")"
+                    } else {
+                        getString(
+                            when (transactionType) {
+                                TYPE_TRANSACTION -> R.string.menu_create_template_for_transaction
+                                TYPE_SPLIT -> R.string.menu_create_template_for_split
+                                TYPE_TRANSFER -> R.string.menu_create_template_for_transfer
+                                else -> throw IllegalArgumentException()
+                            }
+                        )
+                    }
                 )
             )
         )
@@ -251,10 +256,12 @@ abstract class BaseExpenseEditTest : BaseComposeTest<TestExpenseEdit>() {
         onData(
             allOf(
                 instanceOf(String::class.java),
-                `is`(when(defaultAction) {
-                    Action.SAVE -> getString(R.string.menu_save)
-                    Action.EDIT -> getString(R.string.menu_edit)
-                })
+                `is`(
+                    when (defaultAction) {
+                        Action.SAVE -> getString(R.string.menu_save)
+                        Action.EDIT -> getString(R.string.menu_edit)
+                    }
+                )
             )
         ).perform(click())
     }

@@ -6,9 +6,9 @@ import org.totschnig.myexpenses.model.CurrencyUnit
 import org.totschnig.myexpenses.provider.KEY_AMOUNT
 import org.totschnig.myexpenses.provider.KEY_ROWID
 import org.totschnig.myexpenses.provider.KEY_SEALED
+import org.totschnig.myexpenses.provider.PayeeInfo
 import org.totschnig.myexpenses.provider.TABLE_DEBTS
 import org.totschnig.myexpenses.provider.TABLE_PAYEES
-import org.totschnig.myexpenses.provider.PayeeInfo
 import org.totschnig.myexpenses.provider.TABLE_TRANSACTIONS
 import org.totschnig.myexpenses.provider.TransactionInfo
 import org.totschnig.myexpenses.provider.insert
@@ -16,7 +16,7 @@ import org.totschnig.myexpenses.provider.update
 import org.totschnig.myexpenses.testutils.BaseDbTest
 import org.totschnig.myexpenses.viewmodel.data.Debt
 
-class TransactionDebtTest: BaseDbTest() {
+class TransactionDebtTest : BaseDbTest() {
     private var testAccountId: Long = 0
     private var payeeId1: Long = 0
     private var payeeId2: Long = 0
@@ -42,15 +42,39 @@ class TransactionDebtTest: BaseDbTest() {
         )
         debt1 = mDb.insert(
             TABLE_DEBTS,
-            Debt(0, "Debt 1", "", payeeId1, 100000, currency, System.currentTimeMillis() / 1000).toContentValues()
+            Debt(
+                0,
+                "Debt 1",
+                "",
+                payeeId1,
+                100000,
+                currency,
+                System.currentTimeMillis() / 1000
+            ).toContentValues()
         )
         debt2 = mDb.insert(
             TABLE_DEBTS,
-            Debt(0, "Debt 2", "", payeeId2, 100000, currency, System.currentTimeMillis() / 1000).toContentValues()
+            Debt(
+                0,
+                "Debt 2",
+                "",
+                payeeId2,
+                100000,
+                currency,
+                System.currentTimeMillis() / 1000
+            ).toContentValues()
         )
         closedDebt = mDb.insert(
             TABLE_DEBTS,
-            Debt(0, "Closed debt", "", payeeId1, 100000, currency, System.currentTimeMillis() / 1000).toContentValues()
+            Debt(
+                0,
+                "Closed debt",
+                "",
+                payeeId1,
+                100000,
+                currency,
+                System.currentTimeMillis() / 1000
+            ).toContentValues()
         )
         closedTransaction = mDb.insert(
             TABLE_TRANSACTIONS,
@@ -62,8 +86,12 @@ class TransactionDebtTest: BaseDbTest() {
                 debtId = closedDebt
             ).contentValues
         )
-        mDb.update(TABLE_DEBTS, ContentValues(1).apply { put(KEY_SEALED, 1) },
-            "$KEY_ROWID = ?", arrayOf(closedDebt.toString()))
+        mDb.update(
+            TABLE_DEBTS,
+            ContentValues(1).apply { put(KEY_SEALED, 1) },
+            "$KEY_ROWID = ?",
+            arrayOf(closedDebt.toString())
+        )
     }
 
     fun testUpdateTransactionForSealedDebtShouldFail() {
@@ -71,11 +99,12 @@ class TransactionDebtTest: BaseDbTest() {
             mDb.update(
                 TABLE_TRANSACTIONS,
                 ContentValues(1).apply { put(KEY_AMOUNT, 5000) },
-                "$KEY_ROWID = ?", arrayOf(closedTransaction.toString())
+                "$KEY_ROWID = ?",
+                arrayOf(closedTransaction.toString())
             )
             kotlin.test.fail("Update of closed debt did not raise SQLiteConstraintException")
         } catch (_: SQLiteConstraintException) {
-            //Expected
+            // Expected
         }
     }
 
@@ -83,11 +112,14 @@ class TransactionDebtTest: BaseDbTest() {
         try {
             mDb.delete(
                 TABLE_TRANSACTIONS,
-                "$KEY_ROWID = ?", arrayOf(closedTransaction.toString())
+                "$KEY_ROWID = ?",
+                arrayOf(closedTransaction.toString())
             )
-            kotlin.test.fail("Delete of transaction for closed debt did not raise SQLiteConstraintException")
+            kotlin.test.fail(
+                "Delete of transaction for closed debt did not raise SQLiteConstraintException"
+            )
         } catch (_: SQLiteConstraintException) {
-            //Expected
+            // Expected
         }
     }
 
@@ -107,8 +139,7 @@ class TransactionDebtTest: BaseDbTest() {
             )
             kotlin.test.fail("Insert into closed debt dit no raise SQLiteConstraintException")
         } catch (_: SQLiteConstraintException) {
-            //Expected
+            // Expected
         }
     }
-
 }

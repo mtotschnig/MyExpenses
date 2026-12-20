@@ -46,8 +46,8 @@ class CategoryTest : BaseTestWithRepository() {
     @Test
     fun subCategoryShouldInheritTypeAfterUpdateOfType() {
         val mainCategory = Category(label = "Main", type = FLAG_EXPENSE).saveCopy
-        //we first create sub1 and sub2 under main, and then move sub1 to sub2, in order to
-        //create a condition where the original trigger had failed
+        // we first create sub1 and sub2 under main, and then move sub1 to sub2, in order to
+        // create a condition where the original trigger had failed
         val sub1 = repository.saveCategory(Category(label = "Sub", parentId = mainCategory.id))!!
         val sub2 = repository.saveCategory(Category(label = "SubSub", parentId = mainCategory.id))!!
         repository.moveCategory(sub1, sub2)
@@ -121,7 +121,11 @@ class CategoryTest : BaseTestWithRepository() {
             repository.deleteCategory(it)
         }
         val cursor = contentResolver.query(
-            CATEGORY_TREE_URI, null, null, null, null
+            CATEGORY_TREE_URI,
+            null,
+            null,
+            null,
+            null
         )!!
         cursor.moveToFirst()
         val tree = CategoryViewModel.ingest(
@@ -175,7 +179,8 @@ class CategoryTest : BaseTestWithRepository() {
         val testAccountId = insertAccount("Test account")
         val main1 = Category(label = "Main 1", type = FLAG_EXPENSE).saveCopy
         val main2 = Category(label = "Main 2", type = FLAG_EXPENSE).saveCopy
-        val transactionId = repository.insertTransaction(testAccountId, 100, categoryId = main2.id!!).id
+        val transactionId =
+            repository.insertTransaction(testAccountId, 100, categoryId = main2.id!!).id
         val templateId = insertTemplate(testAccountId, "Template", 100, main2.id)
         val budgetId = insertBudget(testAccountId, "Budget", 100)
         contentResolver.update(

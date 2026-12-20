@@ -10,9 +10,9 @@ import org.totschnig.myexpenses.provider.KEY_CATID
 import org.totschnig.myexpenses.provider.KEY_COMMENT
 import org.totschnig.myexpenses.provider.KEY_CURRENCY
 import org.totschnig.myexpenses.provider.KEY_METHODID
+import org.totschnig.myexpenses.provider.PayeeInfo
 import org.totschnig.myexpenses.provider.TABLE_CATEGORIES
 import org.totschnig.myexpenses.provider.TABLE_PAYEES
-import org.totschnig.myexpenses.provider.PayeeInfo
 import org.totschnig.myexpenses.provider.TABLE_TRANSACTIONS
 import org.totschnig.myexpenses.provider.TransactionInfo
 import org.totschnig.myexpenses.provider.TransactionProvider
@@ -28,7 +28,7 @@ class AutoFillTest : BaseDbTest() {
     private var payeeId: Long = 0
     private var payeeId1: Long = 0
     private var duplicateId: Long = 0
-    private var payeeId2 : Long = 0
+    private var payeeId2: Long = 0
     private var catId: Long = 0
     private var catId1: Long = 0
     private var methodChequeId: Long = 0

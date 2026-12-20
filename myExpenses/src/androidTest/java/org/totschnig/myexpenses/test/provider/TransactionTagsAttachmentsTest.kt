@@ -21,7 +21,7 @@ import org.totschnig.myexpenses.provider.insert
 import org.totschnig.myexpenses.testutils.BaseDbTest
 import org.totschnig.shared_test.CursorSubject.Companion.useAndAssert
 
-class TransactionTagsAttachmentsTest: BaseDbTest() {
+class TransactionTagsAttachmentsTest : BaseDbTest() {
     private var testAccountId: Long = 0
 
     @Deprecated("Deprecated in Java")
@@ -30,7 +30,6 @@ class TransactionTagsAttachmentsTest: BaseDbTest() {
         testAccountId = setupTestAccount()
     }
 
-
     /**
      * Bug https://github.com/mtotschnig/MyExpenses/issues/1325
      */
@@ -38,7 +37,8 @@ class TransactionTagsAttachmentsTest: BaseDbTest() {
         val transactionId = mDb.insert(
             TABLE_TRANSACTIONS,
             TransactionInfo(
-                testAccountId, 1000,
+                testAccountId,
+                1000,
                 comment = "Transaction with associated data"
             ).contentValues
         )
@@ -80,12 +80,14 @@ class TransactionTagsAttachmentsTest: BaseDbTest() {
         TABLE_TRANSACTIONS_TAGS,
         ContentValues(2).apply {
             put(
-                KEY_TAGID, mDb.insert(
+                KEY_TAGID,
+                mDb.insert(
                     TABLE_TAGS,
-                ContentValues(1).apply {
-                    put(KEY_LABEL, tag)
-                }
-            ))
+                    ContentValues(1).apply {
+                        put(KEY_LABEL, tag)
+                    }
+                )
+            )
             put(KEY_TRANSACTIONID, transactionId)
         }
     )
@@ -94,13 +96,15 @@ class TransactionTagsAttachmentsTest: BaseDbTest() {
         TABLE_TRANSACTION_ATTACHMENTS,
         ContentValues(2).apply {
             put(
-                KEY_ATTACHMENT_ID, mDb.insert(
+                KEY_ATTACHMENT_ID,
+                mDb.insert(
                     TABLE_ATTACHMENTS,
-                ContentValues(1).apply {
-                    put(KEY_URI, uri)
-                    put(KEY_UUID, generateUuid())
-                }
-            ))
+                    ContentValues(1).apply {
+                        put(KEY_URI, uri)
+                        put(KEY_UUID, generateUuid())
+                    }
+                )
+            )
             put(KEY_TRANSACTIONID, transactionId)
         }
     )

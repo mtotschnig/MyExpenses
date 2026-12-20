@@ -18,8 +18,13 @@ class TestPrefHandler(
         get() = forceEncryptProvider() || super.encryptDatabase
 
     override fun setDefaultValues(context: Context, resId: Int) {
-        PreferenceManager.setDefaultValues(context, databaseName, Context.MODE_PRIVATE,
-            resId, true)
+        PreferenceManager.setDefaultValues(
+            context,
+            databaseName,
+            Context.MODE_PRIVATE,
+            resId,
+            true
+        )
     }
 
     override fun preparePreferenceFragment(preferenceFragmentCompat: PreferenceFragmentCompat) {

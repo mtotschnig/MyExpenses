@@ -36,7 +36,10 @@ class CurrencyMigrationTest : BaseDbTest() {
         }
 
         // 4. Verification
-        mDb.query("SELECT $KEY_SYMBOL, $KEY_FRACTION_DIGITS FROM $TABLE_CURRENCIES WHERE $KEY_CODE = ?", arrayOf(currencyCode)).use { cursor ->
+        mDb.query(
+            "SELECT $KEY_SYMBOL, $KEY_FRACTION_DIGITS FROM $TABLE_CURRENCIES WHERE $KEY_CODE = ?",
+            arrayOf(currencyCode)
+        ).use { cursor ->
             assertTrue(cursor.moveToFirst())
             assertEquals("€€", cursor.getString(KEY_SYMBOL))
             assertEquals(3, cursor.getInt(KEY_FRACTION_DIGITS))
@@ -63,7 +66,10 @@ class CurrencyMigrationTest : BaseDbTest() {
         }
 
         // 4. Verification: Should still be old values
-        mDb.query("SELECT $KEY_SYMBOL, $KEY_FRACTION_DIGITS FROM $TABLE_CURRENCIES WHERE $KEY_CODE = ?", arrayOf(currencyCode)).use { cursor ->
+        mDb.query(
+            "SELECT $KEY_SYMBOL, $KEY_FRACTION_DIGITS FROM $TABLE_CURRENCIES WHERE $KEY_CODE = ?",
+            arrayOf(currencyCode)
+        ).use { cursor ->
             assertTrue(cursor.moveToFirst())
             assertEquals("$", cursor.getString(KEY_SYMBOL))
             assertEquals(2, cursor.getInt(KEY_FRACTION_DIGITS))
@@ -93,12 +99,16 @@ class CurrencyMigrationTest : BaseDbTest() {
         }
 
         // 4. Verification: KEY_FRACTION_DIGITS should be populated
-        mDb.query("SELECT $KEY_FRACTION_DIGITS FROM $TABLE_CURRENCIES WHERE $KEY_CODE = ?", arrayOf(currencyCode)).use { cursor ->
+        mDb.query(
+            "SELECT $KEY_FRACTION_DIGITS FROM $TABLE_CURRENCIES WHERE $KEY_CODE = ?",
+            arrayOf(currencyCode)
+        ).use { cursor ->
             assertTrue(cursor.moveToFirst())
             assertFalse(cursor.isNull(0))
-            val expectedDigits = java.util.Currency.getInstance(currencyCode).defaultFractionDigits.let {
-                if (it == -1) 8 else it
-            }
+            val expectedDigits =
+                java.util.Currency.getInstance(currencyCode).defaultFractionDigits.let {
+                    if (it == -1) 8 else it
+                }
             assertEquals(expectedDigits, cursor.getInt(KEY_FRACTION_DIGITS))
         }
     }

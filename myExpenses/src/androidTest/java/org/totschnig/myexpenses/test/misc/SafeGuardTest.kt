@@ -13,7 +13,8 @@ class SafeGuardTest {
 
     @Test
     fun contribIsNotEnabled() {
-        val licenceHandler = InstrumentationRegistry.getInstrumentation().targetContext.injector.licenceHandler()
+        val licenceHandler =
+            InstrumentationRegistry.getInstrumentation().targetContext.injector.licenceHandler()
         assertThat(licenceHandler.isContribEnabled).isFalse()
         assertThat(licenceHandler.licenceStatus).isNull()
     }

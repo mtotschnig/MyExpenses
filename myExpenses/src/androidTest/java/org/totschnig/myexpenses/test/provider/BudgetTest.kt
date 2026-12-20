@@ -27,7 +27,7 @@ class BudgetTest : BaseDbTest() {
                 "description",
                 "2023-12-01",
                 "2023-12-18"
-            ).contentValues,
+            ).contentValues
         )!!
     )
 
@@ -40,7 +40,7 @@ class BudgetTest : BaseDbTest() {
                 400,
                 Grouping.MONTH,
                 "description"
-            ).contentValues,
+            ).contentValues
         )!!
     )
 
@@ -70,7 +70,9 @@ class BudgetTest : BaseDbTest() {
             budgetAllocationUri(budgetId, 0),
             ContentValues(1).apply {
                 put(KEY_BUDGET, 500)
-            }, null, null
+            },
+            null,
+            null
         )
         assertBudgetAmount(budgetId, 500)
     }
@@ -84,7 +86,9 @@ class BudgetTest : BaseDbTest() {
                 put(KEY_YEAR, 2023)
                 put(KEY_SECOND_GROUP, 12)
                 put(KEY_BUDGET, 500)
-            }, null, null
+            },
+            null,
+            null
         )
         assertBudgetAmount(budgetId, 400, year = 2023, second = 11)
         assertBudgetAmount(budgetId, 500, year = 2023, second = 12)
@@ -94,7 +98,9 @@ class BudgetTest : BaseDbTest() {
                 put(KEY_YEAR, 2023)
                 put(KEY_SECOND_GROUP, 12)
                 put(KEY_BUDGET_ROLLOVER_PREVIOUS, 50)
-            }, null, null
+            },
+            null,
+            null
         )
         assertBudgetAmount(budgetId, 500, rollOver = 50, year = 2023, second = 12)
         mockContentResolver.update(
@@ -103,7 +109,9 @@ class BudgetTest : BaseDbTest() {
                 put(KEY_YEAR, 2023)
                 put(KEY_SECOND_GROUP, 12)
                 put(KEY_BUDGET, 600)
-            }, null, null
+            },
+            null,
+            null
         )
         assertBudgetAmount(budgetId, 600, rollOver = 50, year = 2023, second = 12)
     }

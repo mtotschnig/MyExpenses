@@ -33,14 +33,13 @@ class AttachmentTest : BaseDbTest() {
         "content://org.totschnig.myexpenses.debug.fileprovider/external-files/Pictures/dummy.pdf"
     private val externalAttachmentUri = "content://some.other.app/external-files/Pictures/dummy.pdf"
 
-
     private fun insertFixture() {
-        //Assume account types are populated
+        // Assume account types are populated
         val account = AccountInfo("Test account", cashAccount.id, 0, "USD")
         val accountId = mDb.insert(TABLE_ACCOUNTS, account.contentValues)
         val transaction = TransactionInfo(accountId, 0, comment = "Transaction 0")
-        //We insert two transactions, in order to have transactionId and attachmentId with different values,
-        //so that a bug where they were mixed up, would surface
+        // We insert two transactions, in order to have transactionId and attachmentId with different values,
+        // so that a bug where they were mixed up, would surface
         mDb.insert(TABLE_TRANSACTIONS, transaction.contentValues)
         transactionId = mDb.insert(TABLE_TRANSACTIONS, transaction.contentValues)
     }
@@ -53,7 +52,11 @@ class AttachmentTest : BaseDbTest() {
 
     private fun expectLinkedAttachment(expected: String?) {
         contentResolver.query(
-            testUri, null, "$KEY_TRANSACTIONID = ?", arrayOf(transactionId.toString()), null
+            testUri,
+            null,
+            "$KEY_TRANSACTIONID = ?",
+            arrayOf(transactionId.toString()),
+            null
         ).useAndAssert {
             if (expected == null) {
                 hasCount(0)
@@ -67,19 +70,28 @@ class AttachmentTest : BaseDbTest() {
 
     private fun callDelete(uri: String, callDeleteMethod: Boolean) {
         if (callDeleteMethod) {
-            assertThat(contentResolver.call(
-                TransactionProvider.DUAL_URI,
-                TransactionProvider.METHOD_DELETE_ATTACHMENTS, null, Bundle(2).apply {
-                    putLong(KEY_TRANSACTIONID, transactionId)
-                    putStringArray(KEY_URI_LIST, arrayOf(uri))
-                })!!.getBoolean(KEY_RESULT)
+            assertThat(
+                contentResolver.call(
+                    TransactionProvider.DUAL_URI,
+                    TransactionProvider.METHOD_DELETE_ATTACHMENTS,
+                    null,
+                    Bundle(2).apply {
+                        putLong(KEY_TRANSACTIONID, transactionId)
+                        putStringArray(KEY_URI_LIST, arrayOf(uri))
+                    }
+                )!!.getBoolean(KEY_RESULT)
             ).isTrue()
         } else {
-            assertThat(contentResolver.delete(
-                TransactionProvider.TRANSACTION_ATTACHMENT_SINGLE_URI(
-                    transactionId, attachmentId
-                ),  null, null
-            )).isEqualTo(1)
+            assertThat(
+                contentResolver.delete(
+                    TransactionProvider.TRANSACTION_ATTACHMENT_SINGLE_URI(
+                        transactionId,
+                        attachmentId
+                    ),
+                    null,
+                    null
+                )
+            ).isEqualTo(1)
         }
     }
 
@@ -106,14 +118,19 @@ class AttachmentTest : BaseDbTest() {
     }
 
     private fun doTheTest(withExternalUri: Boolean, withCall: Boolean) {
-        val uri = if(withExternalUri) externalAttachmentUri else internalAttachmentUri
+        val uri = if (withExternalUri) externalAttachmentUri else internalAttachmentUri
         insertFixture()
         expectStaleUris(0)
         expectLinkedAttachment(null)
-        attachmentId = ContentUris.parseId(contentResolver.insert(testUri, ContentValues(1).apply {
-            put(KEY_TRANSACTIONID, transactionId)
-            put(KEY_URI, uri)
-        })!!)
+        attachmentId = ContentUris.parseId(
+            contentResolver.insert(
+                testUri,
+                ContentValues(1).apply {
+                    put(KEY_TRANSACTIONID, transactionId)
+                    put(KEY_URI, uri)
+                }
+            )!!
+        )
         expectStaleUris(0)
         if (withExternalUri) {
             assertThat(persistedPermissions).containsExactly(Uri.parse(externalAttachmentUri))
@@ -124,7 +141,7 @@ class AttachmentTest : BaseDbTest() {
         callDelete(uri, withCall)
         expectLinkedAttachment(null)
         assertThat(persistedPermissions).isEmpty()
-        //uri should now be deleted
+        // uri should now be deleted
         expectStaleUris(if (withExternalUri) 0 else 1)
         expectNoAttachments()
     }

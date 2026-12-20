@@ -7,6 +7,8 @@ import android.provider.CalendarContract
 import android.test.mock.MockContentProvider
 import androidx.test.platform.app.InstrumentationRegistry.getInstrumentation
 import com.google.common.truth.Truth.assertThat
+import java.time.LocalDateTime
+import java.util.concurrent.TimeUnit
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.provider.CalendarProviderProxy
 import org.totschnig.myexpenses.provider.KEY_AMOUNT
@@ -17,20 +19,26 @@ import org.totschnig.myexpenses.provider.TransactionProvider
 import org.totschnig.myexpenses.provider.insert
 import org.totschnig.myexpenses.testutils.BaseTemplateTest
 import timber.log.Timber
-import java.time.LocalDateTime
-import java.util.concurrent.TimeUnit
-
 
 class PlanInfoTest : BaseTemplateTest() {
 
     fun testPlanInfoSortByAmount() {
-        planInfoTestHelper("$KEY_AMOUNT DESC", longArrayOf(weeklyPlan.id, monthlyPlan.id, dailyPlan.id ))
+        planInfoTestHelper(
+            "$KEY_AMOUNT DESC",
+            longArrayOf(weeklyPlan.id, monthlyPlan.id, dailyPlan.id)
+        )
     }
 
     fun testPlanInfoSortByNextInstance() {
         object : MockContentProvider() {
 
-            override fun query(uri: Uri, projection: Array<String>?, selection: String?, selectionArgs: Array<String>?, sortOrder: String?): Cursor {
+            override fun query(
+                uri: Uri,
+                projection: Array<String>?,
+                selection: String?,
+                selectionArgs: Array<String>?,
+                sortOrder: String?
+            ): Cursor {
                 val planId = selectionArgs!![0].toLong()
                 val nextInstanceDays: Long = when (planId) {
                     dailyPlan.id -> 1
@@ -39,7 +47,8 @@ class PlanInfoTest : BaseTemplateTest() {
                     else -> 0
                 }
                 Timber.i("nextInstanceDays %d for planId %d", nextInstanceDays, planId)
-                val nextInstance = System.currentTimeMillis() + TimeUnit.DAYS.toMillis(nextInstanceDays)
+                val nextInstance =
+                    System.currentTimeMillis() + TimeUnit.DAYS.toMillis(nextInstanceDays)
                 return MatrixCursor(arrayOf(CalendarContract.Instances.BEGIN)).apply {
                     addRow(arrayOf(nextInstance))
                 }
@@ -47,16 +56,20 @@ class PlanInfoTest : BaseTemplateTest() {
         }.also {
             mockContentResolver.addProvider(CalendarProviderProxy.AUTHORITY, it)
         }
-        planInfoTestHelper(null, longArrayOf(dailyPlan.id, monthlyPlan.id, weeklyPlan.id ))
+        planInfoTestHelper(null, longArrayOf(dailyPlan.id, monthlyPlan.id, weeklyPlan.id))
     }
 
     private fun planInfoTestHelper(sortOrder: String?, expectedSort: LongArray) {
         insertData()
         val cursor = mockContentResolver.query(
-                TransactionProvider.TEMPLATES_URI.buildUpon()
-                        .appendQueryParameter(TransactionProvider.QUERY_PARAMETER_WITH_PLAN_INFO, "2")
-                        .build(),
-                null, null, null, sortOrder)!!
+            TransactionProvider.TEMPLATES_URI.buildUpon()
+                .appendQueryParameter(TransactionProvider.QUERY_PARAMETER_WITH_PLAN_INFO, "2")
+                .build(),
+            null,
+            null,
+            null,
+            sortOrder
+        )!!
 
         assertEquals(templateInfos.size, cursor.count)
         cursor.moveToFirst()
@@ -65,15 +78,23 @@ class PlanInfoTest : BaseTemplateTest() {
             val planId = cursor.getLong(cursor.getColumnIndexOrThrow(KEY_PLANID))
             val planInfo = cursor.getString(cursor.getColumnIndexOrThrow(KEY_PLAN_INFO))
             with(getInstrumentation().targetContext) {
-                assertThat(planInfo).contains(when (planId) {
-                    dailyPlan.id -> resources.getQuantityString(R.plurals.daily, 1, 1)
-                    weeklyPlan.id -> getString(R.string.weekly_plain)
-                    monthlyPlan.id -> getString(R.string.monthly_on_day, LocalDateTime.now().dayOfMonth)
-                    else -> throw IllegalArgumentException()
-                })
-                orderedElements[cursor.position] = cursor.getLong(cursor.getColumnIndexOrThrow(KEY_PLANID))
-            }
+                assertThat(planInfo).contains(
+                    when (planId) {
+                        dailyPlan.id -> resources.getQuantityString(R.plurals.daily, 1, 1)
 
+                        weeklyPlan.id -> getString(R.string.weekly_plain)
+
+                        monthlyPlan.id -> getString(
+                            R.string.monthly_on_day,
+                            LocalDateTime.now().dayOfMonth
+                        )
+
+                        else -> throw IllegalArgumentException()
+                    }
+                )
+                orderedElements[cursor.position] =
+                    cursor.getLong(cursor.getColumnIndexOrThrow(KEY_PLANID))
+            }
         } while (cursor.moveToNext())
         cursor.close()
         assertThat(orderedElements).isEqualTo(expectedSort)
@@ -86,8 +107,14 @@ class PlanInfoTest : BaseTemplateTest() {
         object : MockContentProvider() {
             private var lastEnd: Long? = null
 
-            //we do not find any instances, we just test that queries arrive in correct order
-            override fun query(uri: Uri, projection: Array<String>?, selection: String?, selectionArgs: Array<String>?, sortOrder: String?): Cursor? {
+            // we do not find any instances, we just test that queries arrive in correct order
+            override fun query(
+                uri: Uri,
+                projection: Array<String>?,
+                selection: String?,
+                selectionArgs: Array<String>?,
+                sortOrder: String?
+            ): Cursor? {
                 val startMilliseconds = uri.pathSegments[2].toLong()
                 val endMilliseconds = uri.pathSegments[3].toLong()
                 Timber.d("from %d to %d", startMilliseconds, endMilliseconds)
@@ -101,16 +128,20 @@ class PlanInfoTest : BaseTemplateTest() {
         }.also {
             mockContentResolver.addProvider(CalendarProviderProxy.AUTHORITY, it)
         }
-        //we only need/must add one row
+        // we only need/must add one row
         mDb.insert(
-                TABLE_TEMPLATES,
-                templateInfos[0].contentValues
+            TABLE_TEMPLATES,
+            templateInfos[0].contentValues
         )
         mockContentResolver.query(
-                TransactionProvider.TEMPLATES_URI.buildUpon()
-                        .appendQueryParameter(TransactionProvider.QUERY_PARAMETER_WITH_PLAN_INFO, "2")
-                        .build(),
-                null, null, null, null)!!.apply {
+            TransactionProvider.TEMPLATES_URI.buildUpon()
+                .appendQueryParameter(TransactionProvider.QUERY_PARAMETER_WITH_PLAN_INFO, "2")
+                .build(),
+            null,
+            null,
+            null,
+            null
+        )!!.apply {
             assertNotNull(this)
             close()
         }
@@ -124,12 +155,15 @@ class EventProvider : MockContentProvider() {
         this.eventResult = expectedResult
     }
 
-    override fun query(uri: Uri, projection: Array<String>?, selection: String?, selectionArgs: Array<String>?, sortOrder: String?): Cursor? {
-        return this.eventResult
-    }
+    override fun query(
+        uri: Uri,
+        projection: Array<String>?,
+        selection: String?,
+        selectionArgs: Array<String>?,
+        sortOrder: String?
+    ): Cursor? = this.eventResult
 }
 
 data class Plan(val id: Long, val rrule: String, val date: Long = System.currentTimeMillis()) {
     fun toMatrixRow() = arrayOf<Any>(id, rrule, date)
 }
-

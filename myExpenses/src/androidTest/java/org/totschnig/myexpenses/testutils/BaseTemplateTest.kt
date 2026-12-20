@@ -12,12 +12,10 @@ import org.totschnig.myexpenses.provider.insert
 import org.totschnig.myexpenses.test.provider.EventProvider
 import org.totschnig.myexpenses.test.provider.Plan
 
-
 abstract class BaseTemplateTest : BaseDbTest() {
 
     fun insertData() {
         for (transactionInfo in templateInfos) {
-
             mDb.insert(
                 TABLE_TEMPLATES,
                 transactionInfo.contentValues
@@ -60,7 +58,6 @@ abstract class BaseTemplateTest : BaseDbTest() {
             )
         )
     }
-
 
     @Deprecated("Deprecated in Java")
     override fun setUp() {

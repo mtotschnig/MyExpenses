@@ -11,6 +11,8 @@ import org.totschnig.myexpenses.util.AppDirHelper.checkAppDir
 class AppDirHelperTest {
     @Test
     fun shouldValidateDefaultAppDir() {
-        Assert.assertTrue(checkAppDir(InstrumentationRegistry.getInstrumentation().targetContext).isSuccess)
+        Assert.assertTrue(
+            checkAppDir(InstrumentationRegistry.getInstrumentation().targetContext).isSuccess
+        )
     }
 }

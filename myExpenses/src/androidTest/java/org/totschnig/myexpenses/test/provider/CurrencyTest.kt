@@ -15,7 +15,9 @@ class CurrencyTest : BaseDbTest() {
     fun testShouldNotDeleteFrameworkCurrency() {
         try {
             getMockContentResolver().delete(
-                TransactionProvider.CURRENCIES_URI.buildUpon().appendPath("EUR").build(), null, null
+                TransactionProvider.CURRENCIES_URI.buildUpon().appendPath("EUR").build(),
+                null,
+                null
             )
             fail("Expected deletion of framework currency to fail")
         } catch (e: IllegalArgumentException) {

@@ -13,6 +13,7 @@ import org.totschnig.myexpenses.model.Grouping
 import org.totschnig.myexpenses.model.sort.SortDirection
 import org.totschnig.myexpenses.provider.AccountInfo
 import org.totschnig.myexpenses.provider.BudgetInfo
+import org.totschnig.myexpenses.provider.DbUtils
 import org.totschnig.myexpenses.provider.KEY_AMOUNT
 import org.totschnig.myexpenses.provider.KEY_CURRENCY
 import org.totschnig.myexpenses.provider.KEY_DATE
@@ -25,7 +26,6 @@ import org.totschnig.myexpenses.provider.KEY_SORT_BY
 import org.totschnig.myexpenses.provider.KEY_SORT_DIRECTION
 import org.totschnig.myexpenses.provider.KEY_SUM_EXPENSES
 import org.totschnig.myexpenses.provider.TABLE_ACCOUNTS
-import org.totschnig.myexpenses.provider.DbUtils
 import org.totschnig.myexpenses.provider.TransactionProvider
 import org.totschnig.myexpenses.provider.TransactionProvider.SORT_URI
 import org.totschnig.shared_test.CursorSubject.Companion.useAndAssert
@@ -46,7 +46,7 @@ class AccountTest {
     )
 
     private fun insertData() {
-        //TODO set up account type
+        // TODO set up account type
         for (account in testAccounts) {
             resolver.insert(
                 TransactionProvider.ACCOUNTS_URI,
@@ -67,7 +67,7 @@ class AccountTest {
     private fun insertAccountWithTwoBudgets(): Long {
         val grouping = Grouping.MONTH
 
-        //TODO set up account type
+        // TODO set up account type
         return ContentUris.parseId(
             resolver.insert(
                 TransactionProvider.ACCOUNTS_URI,
@@ -83,7 +83,9 @@ class AccountTest {
                 ContentUris.withAppendedId(TransactionProvider.ACCOUNT_GROUPINGS_URI, it)
                     .buildUpon()
                     .appendPath(grouping.name).build(),
-                null, null, null
+                null,
+                null,
+                null
             )
             val budgets = arrayOf(
                 BudgetInfo(it, "budget 1", 400, grouping, "description"),
@@ -127,7 +129,7 @@ class AccountTest {
             null,
             null,
             null
-        ).useAndAssert  {
+        ).useAndAssert {
             hasCount(testAccounts.size)
         }
 
@@ -197,7 +199,8 @@ class AccountTest {
         val uri = ContentUris.withAppendedId(TransactionProvider.ACCOUNTS_URI, inputAccountId)
 
         resolver.query(
-            uri, arrayOf(KEY_LABEL),
+            uri,
+            arrayOf(KEY_LABEL),
             selection,
             args,
             null
@@ -221,7 +224,8 @@ class AccountTest {
         }
         val account = AccountInfo(
             "Account 4",
-            4, 1000
+            4,
+            1000
         )
 
         val accountId = ContentUris.parseId(
@@ -339,7 +343,9 @@ class AccountTest {
                 TransactionProvider.ACCOUNT_GROUPINGS_URI,
                 id
             ).buildUpon().appendPath(Grouping.YEAR.name).build(),
-            null, null, null
+            null,
+            null,
+            null
         )
         resolver.query(
             uri,
@@ -384,10 +390,13 @@ class AccountTest {
                 .appendPath(KEY_AMOUNT)
                 .appendPath(SortDirection.ASC.name)
                 .build(),
-            null, null, null
+            null,
+            null,
+            null
         )
         resolver.query(
-            accountIdUri, arrayOf(KEY_SORT_BY, KEY_SORT_DIRECTION),
+            accountIdUri,
+            arrayOf(KEY_SORT_BY, KEY_SORT_DIRECTION),
             null,
             null,
             null
@@ -413,7 +422,7 @@ class AccountTest {
             arrayOf(id.toString()),
             null
         )!!.useAndAssert {
-            //TODO insert transactions and test calculated sum
+            // TODO insert transactions and test calculated sum
             hasCount(1)
             movesToFirst()
             hasLong(KEY_SUM_EXPENSES, 0)
