@@ -2,18 +2,18 @@
   "name": "webui_css_sources",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "private": true,
   "scripts": {
-    "build": "postcss css/styles.css -o ../webui/src/main/assets/styles.css",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build:css": "tailwindcss -i css/styles.css -o ../webui/src/main/assets/styles.css --minify",
+    "copy:alpine": "node -e \"require('fs').copyFileSync('node_modules/@alpinejs/csp/dist/cdn.min.js', '../webui/src/main/assets/alpine.min.js')\"",
+    "build": "npm run build:css && npm run copy:alpine"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "dependencies": {
-    "autoprefixer": "^10.4.20",
-    "cssnano": "^7.0.6",
-    "postcss-cli": "^11.0.0",
-    "tailwindcss": "^3.4.17"
+  "devDependencies": {
+    "@alpinejs/csp": "3.17.6",
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
   }
 }

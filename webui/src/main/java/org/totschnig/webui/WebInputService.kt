@@ -13,10 +13,13 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.lifecycle.LifecycleService
 import androidx.lifecycle.lifecycleScope
 import com.google.gson.Gson
+import io.ktor.http.ContentDisposition
 import io.ktor.http.ContentType
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
+import io.ktor.http.encodeURLPathPart
 import io.ktor.serialization.gson.gson
+import io.ktor.server.application.createApplicationPlugin
 import io.ktor.server.application.install
 import io.ktor.server.auth.Authentication
 import io.ktor.server.auth.UserIdPrincipal
@@ -33,6 +36,7 @@ import io.ktor.server.plugins.statuspages.StatusPages
 import io.ktor.server.request.receive
 import io.ktor.server.response.respond
 import io.ktor.server.response.respondBytes
+import io.ktor.server.response.respondOutputStream
 import io.ktor.server.response.respondText
 import io.ktor.server.routing.Route
 import io.ktor.server.routing.delete
@@ -40,10 +44,10 @@ import io.ktor.server.routing.get
 import io.ktor.server.routing.post
 import io.ktor.server.routing.put
 import io.ktor.server.routing.routing
-import io.ktor.utils.io.jvm.javaio.toByteReadChannel
 import java.io.IOException
 import java.lang.ref.WeakReference
 import java.net.ServerSocket
+import java.security.MessageDigest
 import java.security.Security
 import java.time.LocalDate
 import java.time.LocalTime
@@ -304,7 +308,11 @@ class WebInputService : LifecycleService(), IWebInputService {
                                     basic("auth-basic") {
                                         realm = getString(R.string.app_name)
                                         validate { credentials ->
-                                            if (credentials.password == it) {
+                                            if (MessageDigest.isEqual(
+                                                    credentials.password.toByteArray(),
+                                                    it.toByteArray()
+                                                )
+                                            ) {
                                                 UserIdPrincipal(credentials.name)
                                             } else {
                                                 null
@@ -313,6 +321,30 @@ class WebInputService : LifecycleService(), IWebInputService {
                                     }
                                 }
                             }
+
+                            install(
+                                createApplicationPlugin("SecurityHeaders") {
+                                    onCallRespond { call, _ ->
+                                        call.response.headers.apply {
+                                            if (this["X-Content-Type-Options"] == null) {
+                                                append("X-Content-Type-Options", "nosniff")
+                                            }
+                                            if (this["X-Frame-Options"] == null) {
+                                                append("X-Frame-Options", "DENY")
+                                            }
+                                            if (this["Referrer-Policy"] == null) {
+                                                append("Referrer-Policy", "no-referrer")
+                                            }
+                                            if (this["Content-Security-Policy"] == null) {
+                                                append(
+                                                    "Content-Security-Policy",
+                                                    "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+                                                )
+                                            }
+                                        }
+                                    }
+                                }
+                            )
 
                             install(StatusPages) {
                                 exception<Throwable> { call, cause ->
@@ -330,6 +362,18 @@ class WebInputService : LifecycleService(), IWebInputService {
                                     call.respondText(
                                         readTextFromAssets("styles.css"),
                                         ContentType.Text.CSS
+                                    )
+                                }
+                                get("/download.css") {
+                                    call.respondText(
+                                        readTextFromAssets("download.css"),
+                                        ContentType.Text.CSS
+                                    )
+                                }
+                                get("/alpine.min.js") {
+                                    call.respondText(
+                                        readTextFromAssets("alpine.min.js"),
+                                        ContentType.Text.JavaScript
                                     )
                                 }
                                 get("/favicon.ico") {
@@ -580,22 +624,7 @@ class WebInputService : LifecycleService(), IWebInputService {
         get("/download") {
             val lookup = StringLookup { key ->
                 when (key) {
-                    "data" -> {
-                        gson.toJson(
-                            AppDirHelper
-                                .getAppDirFiles(this@WebInputService)
-                                .getOrThrow()
-                                .map {
-                                    mapOf(
-                                        "name" to it.format(this@WebInputService),
-                                        "link" to "download/${it.name}"
-                                    )
-                                }
-                        )
-                    }
-
                     "no_results" -> getString(R.string.webui_download_no_data)
-
                     else -> throw IllegalStateException("Unknown substitution key $key")
                 }
             }
@@ -609,17 +638,59 @@ class WebInputService : LifecycleService(), IWebInputService {
             call.respondText(text, ContentType.Text.Html)
         }
 
+        get("/download.js") {
+            val lookup = StringLookup { key ->
+                when (key) {
+                    "data" -> {
+                        gson.toJson(
+                            AppDirHelper
+                                .getAppDirFiles(this@WebInputService)
+                                .getOrThrow()
+                                .map {
+                                    mapOf(
+                                        "name" to it.format(this@WebInputService),
+                                        "link" to "/download/${it.name.encodeURLPathPart()}"
+                                    )
+                                }
+                        )
+                    }
+
+                    else -> throw IllegalStateException("Unknown substitution key $key")
+                }
+            }
+            val stringSubstitutor = StringSubstitutor(
+                lookup,
+                DEFAULT_PREFIX,
+                DEFAULT_SUFFIX,
+                DEFAULT_ESCAPE
+            )
+            val text = stringSubstitutor.replace(readTextFromAssets("download.js"))
+            call.respondText(text, ContentType.Text.JavaScript)
+        }
+
         get("/download/{file}") {
+            val fileName = call.parameters["file"]!!
             val appDir = AppDirHelper.getAppDir(this@WebInputService).getOrThrow()
-            val file = appDir.findFile(call.parameters["file"]!!)?.uri?.let {
+            val file = appDir.findFile(fileName)?.uri?.let {
                 AppDirHelper.ensureContentUri(it, this@WebInputService)
             }
             if (file == null) {
                 call.respond(HttpStatusCode.NotFound, "File not found")
             } else {
-                call.respond(
-                    contentResolver.openInputStream(file)!!.toByteReadChannel()
+                val safeFileName = fileName.replace(Regex("[\\r\\n\"\\\\]"), "_")
+                call.response.headers.append(
+                    HttpHeaders.ContentDisposition,
+                    ContentDisposition.Attachment.withParameter(
+                        ContentDisposition.Parameters.FileName,
+                        safeFileName
+                    ).toString()
                 )
+                call.response.headers.append("Content-Security-Policy", "sandbox")
+                call.respondOutputStream(ContentType.Application.OctetStream) {
+                    contentResolver.openInputStream(file)!!.use { input ->
+                        input.copyTo(this)
+                    }
+                }
             }
         }
     }

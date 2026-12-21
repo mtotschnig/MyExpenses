@@ -4,13 +4,21 @@ const dateMode = {
   bookingValue: 3
 };
 
+const iconPaths = {
+  edit: 'M14.06 9.02l.92.92L5.92 19H5v-.92l9.06-9.06M17.66 3c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83a.996.996 0 0 0 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29zm-3.6 3.19L3 17.25V21h3.75L17.81 9.94l-3.75-3.75z',
+  content_copy: 'M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z',
+  delete: 'M16 9v10H8V9h8m-1.5-6h-5l-1 1H5v2h14V4h-3.5l-1-1zM18 7H6v12c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7z'
+};
+
 document.addEventListener('alpine:init', () => {
     document.title = messages.app_name + " " + messages.title_webui
     let date = new Date();
     let dateFormatted = formatDate(date);
     let categoryTreeDepth = ${category_tree_depth};
     Alpine.data('modelData', () => ({
+        messages: messages,
         loading: false,
+        menuOpen: false,
         id: 0,
         signum: false,
         amount: '',
@@ -21,7 +29,7 @@ document.addEventListener('alpine:init', () => {
         account: 0,
         comment: '',
         categoryTreeDepth: categoryTreeDepth,
-        categoryPath:  Array.from(Array(categoryTreeDepth), () => { return { id: 0 }; }),
+        categoryPath: Array.from(Array(categoryTreeDepth), () => { return { id: 0 }; }),
         selectedTags: [],
         method: null,
         number: '',
@@ -129,6 +137,12 @@ document.addEventListener('alpine:init', () => {
             }
             return ${withTime} ? dateMode.dateTime : dateMode.date;
         },
+        get showTime() {
+            return this.currentDateMode == dateMode.dateTime;
+        },
+        get showValueDate() {
+            return this.currentDateMode == dateMode.bookingValue;
+        },
         get dateRowLabel() {
             switch(this.currentDateMode) {
               case dateMode.date: return messages.date;
@@ -144,6 +158,39 @@ document.addEventListener('alpine:init', () => {
         },
         get methodsForTypes() {
             return this.data.methods.filter(item => item.accountTypes.includes(this.accountType) && (item.type == 0 || item.type == (this.signum ? 1 : -1)));
+        },
+        get isMethodNumbered() {
+            return this.method != null && Boolean(this.data.methods.find(item => item.id == this.method)?.isNumbered);
+        },
+        get submitSubtitle() {
+            return '(' + (this.id == 0 ? messages.menu_create_transaction : messages.menu_edit_transaction) + ')';
+        },
+        isTransactionActive(item) {
+            return this.activeTransaction == item || (this.activeTransaction == null && item.id == this.id);
+        },
+        transferIndicator(item) {
+            return item.transferPeer != undefined ? (item.amount > 0 ? '← ' : '→ ') : '';
+        },
+        formatTags(item) {
+            return item.tagLabels.join(', ');
+        },
+        toggleMenu(event, menuEl, item) {
+            if (!this.menuOpen) {
+                positionPopup(event, menuEl);
+                this.activeTransaction = item;
+            }
+            this.menuOpen = !this.menuOpen;
+        },
+        closeMenu() {
+            this.menuOpen = false;
+            this.activeTransaction = null;
+        },
+        isMenuItemVisible(item) {
+            return !item.requiresEdit || this.isEditable(this.activeTransaction);
+        },
+        selectMenuItem(menuId) {
+            this.menuOpen = false;
+            this.contextAction(menuId);
         },
         categoriesByParent(level) {
             let parent = level == 0 ? null : this.categoryPath[level-1].id
@@ -185,20 +232,20 @@ document.addEventListener('alpine:init', () => {
         menu : [
             {
                 id: 'edit',
-                icon: 'edit',
-                label: 'menu_edit',
+                iconPath: iconPaths.edit,
+                label: messages.menu_edit,
                 requiresEdit: true
             },
             {
                 id: 'clone',
-                icon: 'content_copy',
-                label: 'menu_clone_transaction',
+                iconPath: iconPaths.content_copy,
+                label: messages.menu_clone_transaction,
                 requiresEdit: true
             },
             {
                 id: 'delete',
-                icon: 'delete',
-                label: 'menu_delete',
+                iconPath: iconPaths.delete,
+                label: messages.menu_delete,
                 requiresEdit: false
             }
         ],
@@ -250,7 +297,7 @@ document.addEventListener('alpine:init', () => {
                 this.loadTransactions();
                 if (this.id > 0) alert(message("webui_warning_move_transaction", {account: this.accountLabel}));
             });
-            this.$watch('amount', value => { if (value < 0) amount = -value } );
+            this.$watch('amount', value => { if (value < 0) this.amount = -value } );
             ${categoryWatchers}
             this.loadTransactions();
         }
