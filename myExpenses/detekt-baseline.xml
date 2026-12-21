@@ -128,7 +128,7 @@
     <ID>CyclomaticComplexMethod:TransactionRenderer.kt:ItemRenderer$fun Transaction2.buildPrimaryInfo</ID>
     <ID>CyclomaticComplexMethod:TransactionScreen.kt:@Composable fun TransactionScreen</ID>
     <ID>CyclomaticComplexMethod:TransferDelegate.kt:TransferDelegate$override fun buildTransaction: TransactionEditData?</ID>
-    <ID>CyclomaticComplexMethod:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$fun upgrade</ID>
+    <ID>CyclomaticComplexMethod:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$@Suppress("MagicNumber") fun upgrade</ID>
     <ID>CyclomaticComplexMethod:VersionInfo.kt:VersionInfo$fun getChanges: Array&lt;String&gt;?</ID>
     <ID>EmptyDefaultConstructor:CriterionReachedDialogFragment.kt:CriterionReachedDialogFragment</ID>
     <ID>EmptyDefaultConstructor:GroupedSpinnerAdapter.kt:SpinnerItem</ID>
@@ -331,7 +331,7 @@
     <ID>LongMethod:TransactionPagingSource.kt:TransactionPagingSource$@SuppressLint("InlinedApi") override suspend fun load: LoadResult&lt;Int, Transaction2&gt;</ID>
     <ID>LongMethod:TransactionTest.kt:BaseTransactionTest$@Test fun testUpdateSplitAddTransferPart</ID>
     <ID>LongMethod:TransactionTest.kt:BaseTransactionTest$@Test fun testUpdateSplitRemoveTransferPart</ID>
-    <ID>LongMethod:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$fun upgrade</ID>
+    <ID>LongMethod:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$@Suppress("MagicNumber") fun upgrade</ID>
     <ID>LongMethod:VersionInfo.kt:VersionInfo$fun getChanges: Array&lt;String&gt;?</ID>
     <ID>LoopWithTooManyJumpStatements:EventRecurrence.kt:EventRecurrence$for</ID>
     <ID>LoopWithTooManyJumpStatements:ImportTradesDialog.kt:while</ID>
@@ -532,52 +532,6 @@
     <ID>MagicNumber:TransactionRenderer.kt:ItemRenderer$0.5f</ID>
     <ID>MagicNumber:TransactionRenderer.kt:ItemRenderer$100</ID>
     <ID>MagicNumber:TransferDelegate.kt:TransferDelegate$4</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$163</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$176</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$19</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$199</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$202</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$221</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$23</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$28</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$30</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$303</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$316</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$385</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$391</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$393</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$40</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$417</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$429</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$486</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$518</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$539</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$552</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$557</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$558</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$563</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$567</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$576</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$583</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$586</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$604</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$615</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$617</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$627</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$637</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$666</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$705</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$738</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$749</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$774</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$775</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$797</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$803</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$840</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$868</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$880</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$888</ID>
-    <ID>MagicNumber:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$900</ID>
     <ID>MagicNumber:VersionInfo.kt:VersionInfo$740</ID>
     <ID>MatchingDeclarationName:CompositionLocal.kt:Colors</ID>
     <ID>MatchingDeclarationName:FilterHandler.kt:FilterHandlerScope</ID>

@@ -138,6 +138,7 @@ class UpgradeHandlerViewModel(application: Application) :
     private val _upgradeInfo: MutableStateFlow<UpgradeState> = MutableStateFlow(UpgradePending)
     val upgradeInfo: StateFlow<UpgradeState> = _upgradeInfo
 
+    @Suppress("MagicNumber")
     fun upgrade(
         activity: BaseActivity,
         fromVersion: Int,
