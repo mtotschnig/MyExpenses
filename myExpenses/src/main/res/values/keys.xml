@@ -146,12 +146,13 @@
     <string-array name="additional_credits">
         <item>App icon by Pierluigi Rufo.</item>
         <item>Dark theme design originally suggested by meinnoteblog.</item>
-        <item>Configuring and applying custom colors to accounts by khris78</item>
-        <item>Applying Sonar code quality checks by Ayman Abdelghany</item>
+        <item>Configuring and applying custom colors to accounts by khris78.</item>
+        <item>Applying Sonar code quality checks by Ayman Abdelghany.</item>
         <item>Implementing Input Dialogs and Color Pickers by eltos.</item>
         <item>tillgraeger implemented several tickets (#640, #704, #638) in the context of his internship.</item>
         <item>Alessandro Serafini consulted on the debt overview screen and contributed icons ic_debt_down, ic_debt_up and ic_swap_vert.</item>
-        <item>Carlson Büth implemented Mutual TLS / Client Certificate Support for WebDAV Sync</item>
+        <item>Carlson Büth implemented Mutual TLS / Client Certificate Support for WebDAV Sync.</item>
+        <item>TimelordLeo reported GHSA-fr2q-qqfx-7m6q and helped with the fix.</item>
     </string-array>
     <string-array name="noun_icon_credits_keys">
         <item>@drawable/appliance</item>
