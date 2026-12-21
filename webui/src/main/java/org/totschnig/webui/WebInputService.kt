@@ -7,20 +7,16 @@ import android.content.Context
 import android.content.Intent
 import android.os.IBinder
 import androidx.core.app.ServiceCompat
-import androidx.core.database.getLongOrNull
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.lifecycle.LifecycleService
 import androidx.lifecycle.lifecycleScope
-import com.google.gson.Gson
-import io.ktor.http.ContentType
-import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.serialization.gson.gson
+import io.ktor.server.application.createApplicationPlugin
 import io.ktor.server.application.install
 import io.ktor.server.auth.Authentication
 import io.ktor.server.auth.UserIdPrincipal
-import io.ktor.server.auth.authenticate
 import io.ktor.server.auth.basic
 import io.ktor.server.cio.CIO
 import io.ktor.server.engine.EmbeddedServer
@@ -30,48 +26,25 @@ import io.ktor.server.engine.sslConnector
 import io.ktor.server.netty.Netty
 import io.ktor.server.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.server.plugins.statuspages.StatusPages
-import io.ktor.server.request.receive
 import io.ktor.server.response.respond
-import io.ktor.server.response.respondBytes
-import io.ktor.server.response.respondText
-import io.ktor.server.routing.Route
-import io.ktor.server.routing.delete
-import io.ktor.server.routing.get
-import io.ktor.server.routing.post
-import io.ktor.server.routing.put
 import io.ktor.server.routing.routing
-import io.ktor.utils.io.jvm.javaio.toByteReadChannel
 import java.io.IOException
 import java.lang.ref.WeakReference
 import java.net.ServerSocket
+import java.security.MessageDigest
 import java.security.Security
 import java.time.LocalDate
 import java.time.LocalTime
 import javax.inject.Inject
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import org.apache.commons.text.StringSubstitutor
-import org.apache.commons.text.StringSubstitutor.DEFAULT_ESCAPE
-import org.apache.commons.text.StringSubstitutor.DEFAULT_PREFIX
-import org.apache.commons.text.StringSubstitutor.DEFAULT_SUFFIX
-import org.apache.commons.text.lookup.StringLookup
 import org.bouncycastle.jce.provider.BouncyCastleProvider
 import org.totschnig.myexpenses.MyApplication
 import org.totschnig.myexpenses.R
-import org.totschnig.myexpenses.db2.Repository
-import org.totschnig.myexpenses.db2.createTransaction
-import org.totschnig.myexpenses.db2.getCurrencyUnitForAccount
-import org.totschnig.myexpenses.db2.loadTransactions
-import org.totschnig.myexpenses.db2.observePayeeMap
-import org.totschnig.myexpenses.db2.observeTagMap
-import org.totschnig.myexpenses.db2.updateTransaction
 import org.totschnig.myexpenses.di.LocalDateAdapter
 import org.totschnig.myexpenses.di.LocalTimeAdapter
 import org.totschnig.myexpenses.feature.IWebInputService
@@ -82,42 +55,29 @@ import org.totschnig.myexpenses.feature.ServerStateObserver
 import org.totschnig.myexpenses.feature.WebUiBinder
 import org.totschnig.myexpenses.injector
 import org.totschnig.myexpenses.model.ContribFeature
-import org.totschnig.myexpenses.model.CurrencyContext
-import org.totschnig.myexpenses.model.generateUuid
 import org.totschnig.myexpenses.preference.PrefHandler
 import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.preference.isWebUiActive
 import org.totschnig.myexpenses.preference.setWebUiActive
-import org.totschnig.myexpenses.provider.KEY_ACCOUNT_TYPE_LIST
-import org.totschnig.myexpenses.provider.KEY_CURRENCY
-import org.totschnig.myexpenses.provider.KEY_IS_NUMBERED
-import org.totschnig.myexpenses.provider.KEY_LABEL
-import org.totschnig.myexpenses.provider.KEY_LEVEL
-import org.totschnig.myexpenses.provider.KEY_PARENTID
-import org.totschnig.myexpenses.provider.KEY_PAYEE_NAME
-import org.totschnig.myexpenses.provider.KEY_ROWID
-import org.totschnig.myexpenses.provider.KEY_SEALED
-import org.totschnig.myexpenses.provider.KEY_TYPE
-import org.totschnig.myexpenses.provider.TransactionProvider
-import org.totschnig.myexpenses.provider.appendBooleanQueryParameter
-import org.totschnig.myexpenses.provider.useAndMapToList
-import org.totschnig.myexpenses.util.AppDirHelper
-import org.totschnig.myexpenses.util.ICurrencyFormatter
 import org.totschnig.myexpenses.util.NotificationBuilderWrapper
 import org.totschnig.myexpenses.util.NotificationBuilderWrapper.NOTIFICATION_WEB_UI
-import org.totschnig.myexpenses.util.Utils
 import org.totschnig.myexpenses.util.io.getActiveIpAddress
 import org.totschnig.myexpenses.util.licence.LicenceHandler
 
 private const val STOP_CLICK_ACTION = "STOP_CLICK_ACTION"
 
+private val CONTENT_SECURITY_POLICY = listOf(
+    "default-src 'none'",
+    "script-src 'self'",
+    "style-src 'self'",
+    "img-src 'self'",
+    "connect-src 'self'",
+    "base-uri 'none'",
+    "form-action 'self'",
+    "frame-ancestors 'none'"
+).joinToString("; ")
+
 class WebInputService : LifecycleService(), IWebInputService {
-
-    @Inject
-    lateinit var repository: Repository
-
-    @Inject
-    lateinit var gson: Gson
 
     @Inject
     lateinit var prefHandler: PrefHandler
@@ -129,10 +89,7 @@ class WebInputService : LifecycleService(), IWebInputService {
     lateinit var licenceHandler: LicenceHandler
 
     @Inject
-    lateinit var currencyContext: CurrencyContext
-
-    @Inject
-    lateinit var currencyFormatter: ICurrencyFormatter
+    lateinit var webUiRoutes: WebUiRoutes
 
     private lateinit var wrappedContext: Context
 
@@ -143,9 +100,6 @@ class WebInputService : LifecycleService(), IWebInputService {
     class LocalBinder(private val webInputService: WeakReference<WebInputService>) : WebUiBinder() {
         override fun getService() = webInputService.get()
     }
-
-    private lateinit var payeeMapFlow: StateFlow<Map<Long, String>>
-    private lateinit var tagMapFlow: StateFlow<Map<Long, String>>
 
     private val startupMutex = Mutex()
 
@@ -165,16 +119,7 @@ class WebInputService : LifecycleService(), IWebInputService {
                     ).build()
                 startForeground(NOTIFICATION_WEB_UI, notification)*/
 
-        payeeMapFlow = repository.observePayeeMap().stateIn(
-            scope = lifecycleScope,
-            started = SharingStarted.Eagerly,
-            initialValue = emptyMap()
-        )
-        tagMapFlow = repository.observeTagMap().stateIn(
-            scope = lifecycleScope,
-            started = SharingStarted.Eagerly,
-            initialValue = emptyMap()
-        )
+        webUiRoutes.startObserving(lifecycleScope)
 
         lifecycleScope.launch {
             dataStore.isWebUiActive.collect { active ->
@@ -212,15 +157,6 @@ class WebInputService : LifecycleService(), IWebInputService {
     private fun getAddress(useHttps: Boolean) = getActiveIpAddress(this)?.let {
         "${getProtocol(useHttps)}://$it:$port"
     } ?: "Listening on port $port"
-
-    private fun readTextFromAssets(fileName: String) = assets.open(fileName).bufferedReader()
-        .use {
-            it.readText()
-        }
-
-    private fun readBytesFromAssets(fileName: String) = assets.open(fileName).use {
-        it.readBytes()
-    }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         super.onStartCommand(intent, flags, startId)
@@ -304,7 +240,11 @@ class WebInputService : LifecycleService(), IWebInputService {
                                     basic("auth-basic") {
                                         realm = getString(R.string.app_name)
                                         validate { credentials ->
-                                            if (credentials.password == it) {
+                                            if (MessageDigest.isEqual(
+                                                    credentials.password.toByteArray(),
+                                                    it.toByteArray()
+                                                )
+                                            ) {
                                                 UserIdPrincipal(credentials.name)
                                             } else {
                                                 null
@@ -313,6 +253,30 @@ class WebInputService : LifecycleService(), IWebInputService {
                                     }
                                 }
                             }
+
+                            install(
+                                createApplicationPlugin("SecurityHeaders") {
+                                    onCallRespond { call, _ ->
+                                        call.response.headers.apply {
+                                            if (this["X-Content-Type-Options"] == null) {
+                                                append("X-Content-Type-Options", "nosniff")
+                                            }
+                                            if (this["X-Frame-Options"] == null) {
+                                                append("X-Frame-Options", "DENY")
+                                            }
+                                            if (this["Referrer-Policy"] == null) {
+                                                append("Referrer-Policy", "no-referrer")
+                                            }
+                                            if (this["Content-Security-Policy"] == null) {
+                                                append(
+                                                    "Content-Security-Policy",
+                                                    CONTENT_SECURITY_POLICY
+                                                )
+                                            }
+                                        }
+                                    }
+                                }
+                            )
 
                             install(StatusPages) {
                                 exception<Throwable> { call, cause ->
@@ -326,30 +290,8 @@ class WebInputService : LifecycleService(), IWebInputService {
                             }
 
                             routing {
-                                get("/styles.css") {
-                                    call.respondText(
-                                        readTextFromAssets("styles.css"),
-                                        ContentType.Text.CSS
-                                    )
-                                }
-                                get("/favicon.ico") {
-                                    call.respondBytes(
-                                        readBytesFromAssets("favicon.ico"),
-                                        ContentType.Image.XIcon
-                                    )
-                                }
-                                get("messages.js") {
-                                    call.respondText(
-                                        "let messages = ${gson.toJson(getMessagesMap())};",
-                                        ContentType.Text.JavaScript
-                                    )
-                                }
-                                if (passWord == null) {
-                                    serve()
-                                } else {
-                                    authenticate("auth-basic") {
-                                        serve()
-                                    }
+                                with(webUiRoutes) {
+                                    registerRoutes(this@WebInputService, wrappedContext, passWord)
                                 }
                             }
                         }
@@ -386,293 +328,11 @@ class WebInputService : LifecycleService(), IWebInputService {
         }
     }
 
-    private fun Route.serve() {
-        get("data.js") {
-            //noinspection Recycle
-            val categories = contentResolver.query(
-                TransactionProvider.CATEGORIES_URI.buildUpon()
-                    .appendBooleanQueryParameter(
-                        TransactionProvider.QUERY_PARAMETER_HIERARCHICAL
-                    ).build(),
-                arrayOf(KEY_ROWID, KEY_PARENTID, KEY_LABEL, KEY_LEVEL),
-                null,
-                null,
-                null
-            )?.useAndMapToList {
-                mapOf(
-                    "id" to it.getLong(0),
-                    "parent" to it.getLongOrNull(1),
-                    "label" to it.getString(2),
-                    "level" to it.getInt(3)
-                )
-            }
-            val data = mapOf(
-                //noinspection Recycle
-                "accounts" to contentResolver.query(
-                    TransactionProvider.ACCOUNTS_BASE_URI,
-                    arrayOf(KEY_ROWID, KEY_LABEL, KEY_TYPE, KEY_CURRENCY),
-                    "$KEY_SEALED = 0",
-                    null,
-                    null
-                )?.useAndMapToList {
-                    mapOf(
-                        "id" to it.getLong(0),
-                        "label" to it.getString(1),
-                        "type" to it.getString(2),
-                        "currency" to currencyContext[it.getString(3)].symbol
-                    )
-                },
-                //noinspection Recycle
-                "payees" to contentResolver.query(
-                    TransactionProvider.PAYEES_URI,
-                    arrayOf(KEY_ROWID, KEY_PAYEE_NAME),
-                    "$KEY_PARENTID IS  NULL",
-                    null,
-                    null
-                )?.useAndMapToList {
-                    mapOf(
-                        "id" to it.getLong(0),
-                        "name" to it.getString(1)
-                    )
-                },
-                "categories" to categories,
-                //noinspection Recycle
-                "tags" to contentResolver.query(
-                    TransactionProvider.TAGS_URI,
-                    arrayOf(KEY_ROWID, KEY_LABEL),
-                    null,
-                    null,
-                    null
-                )?.useAndMapToList {
-                    mapOf(
-                        "id" to it.getLong(0),
-                        "label" to it.getString(1)
-                    )
-                },
-                //noinspection Recycle
-                "methods" to contentResolver.query(
-                    TransactionProvider.METHODS_URI,
-                    arrayOf(
-                        KEY_ROWID,
-                        KEY_LABEL,
-                        KEY_IS_NUMBERED,
-                        KEY_TYPE,
-                        KEY_ACCOUNT_TYPE_LIST
-                    ),
-                    null,
-                    null,
-                    null
-                )?.useAndMapToList {
-                    mapOf(
-                        "id" to it.getLong(0),
-                        "label" to it.getString(1),
-                        "isNumbered" to (it.getInt(2) > 0),
-                        "type" to it.getInt(3),
-                        "accountTypes" to it.getString(4)?.split(',')
-                    )
-                }
-            )
-            val categoryTreeDepth = categories?.maxOfOrNull { it["level"] as Int } ?: 0
-            val categoryWatchers = if (categoryTreeDepth > 1) {
-                (0..categoryTreeDepth - 2).joinToString(separator = "\n") {
-                    "this.\$watch('categoryPath[$it].id', value => { this.categoryPath[${it + 1}].id=0 } );"
-                }
-            } else {
-                ""
-            }
-            val lookup = StringLookup { key ->
-                when (key) {
-                    "category_tree_depth" -> categoryTreeDepth.toString()
-
-                    "data" -> gson.toJson(data)
-
-                    "categoryWatchers" -> categoryWatchers
-
-                    "withValueDate" -> prefHandler.getBoolean(
-                        PrefKey.TRANSACTION_WITH_VALUE_DATE,
-                        false
-                    ).toString()
-
-                    "withTime" -> prefHandler.getBoolean(
-                        PrefKey.TRANSACTION_WITH_TIME,
-                        false
-                    ).toString()
-
-                    else -> throw IllegalStateException("Unknown substitution key $key")
-                }
-            }
-            val stringSubstitutor = StringSubstitutor(
-                lookup,
-                DEFAULT_PREFIX,
-                DEFAULT_SUFFIX,
-                DEFAULT_ESCAPE
-            )
-            val text = stringSubstitutor.replace(readTextFromAssets("data.js"))
-            call.respondText(text, ContentType.Text.JavaScript)
-        }
-
-        delete("/transactions/{id}") {
-            if (repository.deleteTransaction(call.parameters["id"]!!.toLong())) {
-                call.respond(
-                    HttpStatusCode.OK,
-                    getString(R.string.transaction_deleted)
-                )
-            } else {
-                call.respond(
-                    HttpStatusCode.Conflict,
-                    "Error while deleting transaction."
-                )
-            }
-        }
-
-        put("/transactions/{id}") {
-            val transaction = call.receive<TransactionDTO>()
-            val id = call.parameters["id"]!!.toLong()
-            require(transaction.id == id)
-            repository.updateTransaction(
-                transaction.toEntity(repository.getCurrencyUnitForAccount(transaction.account)!!)
-            )
-            call.respond(
-                HttpStatusCode.OK,
-                getString(R.string.save_transaction_and_new_success)
-            )
-        }
-
-        post("/transactions") {
-            val transaction = call.receive<TransactionDTO>()
-            val id = repository.createTransaction(
-                transaction.toEntity(
-                    repository.getCurrencyUnitForAccount(transaction.account)!!
-                ).copy(
-                    uuid = generateUuid()
-                )
-            ).id
-            call.response.headers.append(HttpHeaders.Location, "/transactions/$id")
-            call.respond(
-                HttpStatusCode.Created,
-                getString(R.string.save_transaction_and_new_success)
-            )
-        }
-
-        get("/") {
-            call.respondText(readTextFromAssets("form.html"), ContentType.Text.Html)
-        }
-
-        get("/transactions") {
-            val accountId = call.request.queryParameters["account_id"]!!.toLong()
-            val currencyUnit = repository.getCurrencyUnitForAccount(accountId)!!
-            val dateFormat = Utils.ensureDateFormatWithShortYear(this@WebInputService)
-            call.respond(
-                repository.loadTransactions(accountId)
-                    .map { entity ->
-                        TransactionDTO.fromEntity(
-                            entity,
-                            currencyUnit,
-                            currencyFormatter,
-                            dateFormat,
-                            payeeMapFlow.value,
-                            tagMapFlow.value
-                        )
-                    }
-            )
-        }
-
-        get("/download") {
-            val lookup = StringLookup { key ->
-                when (key) {
-                    "data" -> {
-                        gson.toJson(
-                            AppDirHelper
-                                .getAppDirFiles(this@WebInputService)
-                                .getOrThrow()
-                                .map {
-                                    mapOf(
-                                        "name" to it.format(this@WebInputService),
-                                        "link" to "download/${it.name}"
-                                    )
-                                }
-                        )
-                    }
-
-                    "no_results" -> getString(R.string.webui_download_no_data)
-
-                    else -> throw IllegalStateException("Unknown substitution key $key")
-                }
-            }
-            val stringSubstitutor = StringSubstitutor(
-                lookup,
-                DEFAULT_PREFIX,
-                DEFAULT_SUFFIX,
-                DEFAULT_ESCAPE
-            )
-            val text = stringSubstitutor.replace(readTextFromAssets("download.html"))
-            call.respondText(text, ContentType.Text.Html)
-        }
-
-        get("/download/{file}") {
-            val appDir = AppDirHelper.getAppDir(this@WebInputService).getOrThrow()
-            val file = appDir.findFile(call.parameters["file"]!!)?.uri?.let {
-                AppDirHelper.ensureContentUri(it, this@WebInputService)
-            }
-            if (file == null) {
-                call.respond(HttpStatusCode.NotFound, "File not found")
-            } else {
-                call.respond(
-                    contentResolver.openInputStream(file)!!.toByteReadChannel()
-                )
-            }
-        }
-    }
-
     private fun isAvailable(portNr: Int) = try {
         ServerSocket(portNr).close()
         true
     } catch (_: IOException) {
         false
-    }
-
-    private fun getMessagesMap(): Map<String, String> {
-        val stringResources = mapOf(
-            "app_name" to R.string.app_name,
-            "title_webui" to R.string.title_webui,
-            "account" to R.string.account,
-            "amount" to R.string.amount,
-            "date" to R.string.date,
-            "time" to R.string.time,
-            "booking_date" to R.string.booking_date,
-            "value_date" to R.string.value_date,
-            "payer_or_payee" to R.string.payer_or_payee,
-            "category" to R.string.category,
-            "tags" to R.string.tags,
-            "comment" to R.string.notes,
-            "method" to R.string.method,
-            "menu_save" to R.string.menu_save,
-            "menu_create_transaction" to R.string.menu_create_transaction,
-            "menu_edit_transaction" to R.string.menu_edit_transaction,
-            "reference_number" to R.string.reference_number,
-            "menu_edit" to R.string.menu_edit,
-            "dialog_confirm_discard_changes" to R.string.dialog_confirm_discard_changes,
-            "menu_clone_transaction" to R.string.menu_clone_transaction,
-            "menu_delete" to R.string.menu_delete,
-            "no_expenses" to R.string.no_expenses,
-            "webui_warning_move_transaction" to R.string.webui_warning_move_transaction,
-            "validate_error_not_empty" to R.string.validate_error_not_empty,
-            "action_download" to R.string.action_download,
-            "split_transaction" to R.string.split_transaction
-        )
-        return buildMap {
-            stringResources.forEach { (key, resId) ->
-                put(key, wrappedContext.getString(resId))
-            }
-            put(
-                "warning_delete_transaction",
-                wrappedContext.resources.getQuantityString(
-                    R.plurals.warning_delete_transaction,
-                    1,
-                    1
-                )
-            )
-        }
     }
 
     override fun onDestroy() {

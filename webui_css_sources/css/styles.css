@@ -1,8 +1,14 @@
-@tailwind base;
+@import "tailwindcss" source(none);
+@source "../../webui/src/main/assets/form.html";
+@source inline("grid-cols-{1..12}");
 
-@tailwind components;
+html {
+  color-scheme: light dark;
+}
 
-@tailwind utilities;
+[x-cloak] {
+  display: none !important;
+}
 
 /*https://www.w3schools.com/howto/howto_css_switch.asp */
 .switch {
