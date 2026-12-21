@@ -137,6 +137,19 @@ class VersionDialogFragment : ComposeBaseDialogFragment(), DialogInterface.OnCli
                                             text = stringResource(it.summary),
                                             style = MaterialTheme.typography.bodyMedium
                                         )
+                                        it.moreInfoUrl?.let { url ->
+                                            Spacer(modifier = Modifier.height(8.dp))
+                                            Text(
+                                                text = stringResource(R.string.learn_more),
+                                                color = MaterialTheme.colorScheme.primary,
+                                                style = MaterialTheme.typography.bodyMedium.copy(
+                                                    textDecoration = TextDecoration.Underline
+                                                ),
+                                                modifier = Modifier.clickable {
+                                                    showMoreInfo(url)
+                                                }
+                                            )
+                                        }
                                     }
                                 }
                             }

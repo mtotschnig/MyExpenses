@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="encryption_remediation_notice_title">Bezbednosno ažuriranje šifrovanja</string>
+    <string name="encryption_remediation_notice_summary">Šifrovanje za rezervne kopije zaštićene lozinkom i sinhronizaciju u oblaku pojačano je u verziji 4.1.7. Postojeće rezervne kopije i pozadinski sistemi sinhronizacije nastavljaju da rade nesmetano — samo proverite da svi sinhronizovani uređaji koriste verziju 4.1.7 ili noviju. Ako imate povišene bezbednosne zahteve ili ste ranije koristili slabu lozinku, po želji možete da zamenite rezervne kopije starije od 4.1.7 i podesite novi šifrovani sistem sinhronizacije pre uklanjanja starih.</string>
+</resources>

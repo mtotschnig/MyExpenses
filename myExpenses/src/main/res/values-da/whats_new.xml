@@ -18,6 +18,6 @@
     <string name="whats_new_416">Tilpasset startdato for årlig gruppering (f.eks. for regnskabsår).</string>
     <string name="whats_new_417_1">Forbedret krypteringssikkerhed for adgangskodebeskyttede sikkerhedskopier og skysynkronisering.</string>
     <string name="whats_new_417_2">PDF-eksport bruger nu Androids indbyggede PDF-motor til fuld understøttelse af skrifttyper, komplekse skriftsystemer og emojis.</string>
-    <string name="sync_encryption_notice_title">Vigtig meddelelse om kryptering af skysynkronisering</string>
-    <string name="sync_encryption_notice_summary">Krypteringen til skysynkronisering er blevet opgraderet. Hvis du synkroniserer på tværs af flere enheder, skal du opdatere alle enheder til version 4.1.7 eller nyere.</string>
+    <string name="encryption_remediation_notice_title">Sikkerhedsopdatering til kryptering</string>
+    <string name="encryption_remediation_notice_summary">Krypteringen for adgangskodebeskyttede sikkerhedskopier og skysynkronisering blev styrket i version 4.1.7. Eksisterende sikkerhedskopier og synkroniseringsbackends fungerer fortsat problemfrit — sørg blot for, at alle synkroniserede enheder kører 4.1.7 eller nyere. Hvis du har skærpede sikkerhedskrav eller tidligere har brugt en svag adgangskode, kan du valgfrit erstatte sikkerhedskopier fra før 4.1.7 og opsætte en ny krypteret synkroniseringsbackend, før du fjerner de gamle.</string>
 </resources>

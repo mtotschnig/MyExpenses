@@ -20,6 +20,6 @@
     <string name="whats_new_416">Prilagođeni datum početka za godišnje grupiranje (npr. za fiskalne godine).</string>
     <string name="whats_new_417_1">Poboljšana sigurnost šifriranja za sigurnosne kopije zaštićene lozinkom i sinkronizaciju u oblaku.</string>
     <string name="whats_new_417_2">PDF izvoz sada koristi ugrađeni PDF sustav sustava Android za potpunu podršku za fontove, složena pisma i emojije.</string>
-    <string name="sync_encryption_notice_title">Važna obavijest o šifriranju sinkronizacije u oblaku</string>
-    <string name="sync_encryption_notice_summary">Šifriranje za sinkronizaciju u oblaku je nadograđeno. Ako sinkronizirate na više uređaja, ažurirajte sve uređaje na verziju 4.1.7 ili noviju.</string>
+    <string name="encryption_remediation_notice_title">Sigurnosno ažuriranje šifriranja</string>
+    <string name="encryption_remediation_notice_summary">Šifriranje za sigurnosne kopije zaštićene lozinkom i sinkronizaciju u oblaku pojačano je u verziji 4.1.7. Postojeće sigurnosne kopije i pozadinski sustavi sinkronizacije nastavljaju raditi bez poteškoća — samo provjerite da svi sinkronizirani uređaji koriste verziju 4.1.7 ili noviju. Ako imate povećane sigurnosne zahtjeve ili ste ranije koristili slabu lozinku, po želji možete zamijeniti sigurnosne kopije starije od 4.1.7 i postaviti novi šifrirani sustav sinkronizacije prije uklanjanja starih.</string>
 </resources>

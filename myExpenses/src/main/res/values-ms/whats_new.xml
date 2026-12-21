@@ -21,6 +21,6 @@
     <string name="whats_new_411_3">Skrin Sejarah untuk akaun agregat kini mencerminkan perubahan nilai mata wang asing</string>
     <string name="whats_new_417_1">Keselamatan penyulitan yang dipertingkatkan untuk sandaran yang dilindungi kata laluan dan penyegerakan awan.</string>
     <string name="whats_new_417_2">Eksport PDF kini menggunakan enjin PDF natif Android untuk sokongan penuh fon, aksara kompleks dan emoji.</string>
-    <string name="sync_encryption_notice_title">Notis Penting tentang Penyulitan Penyegerakan Awan</string>
-    <string name="sync_encryption_notice_summary">Penyulitan untuk penyegerakan awan telah dinaik taraf. Jika anda menyegerakkan merentas beberapa peranti, sila kemas kini semua peranti kepada versi 4.1.7 atau lebih baharu.</string>
+    <string name="encryption_remediation_notice_title">Kemas Kini Keselamatan Penyulitan</string>
+    <string name="encryption_remediation_notice_summary">Penyulitan untuk sandaran yang dilindungi kata laluan dan penyegerakan awan telah diperkukuh dalam versi 4.1.7. Sandaran dan bahagian belakang penyegerakan sedia ada terus berfungsi dengan lancar — cuma pastikan semua peranti yang disegerakkan menjalankan versi 4.1.7 atau lebih baharu. Jika anda mempunyai keperluan keselamatan yang lebih tinggi atau sebelum ini menggunakan kata laluan yang lemah, anda boleh memilih untuk menggantikan sandaran sebelum 4.1.7 dan menyediakan bahagian belakang penyegerakan tersulit yang baharu sebelum membuang yang lama.</string>
 </resources>

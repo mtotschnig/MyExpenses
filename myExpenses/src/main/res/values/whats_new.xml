@@ -22,6 +22,6 @@
     <string name="whats_new_416">Custom start date for yearly grouping (e.g., for fiscal years).</string>
     <string name="whats_new_417_1">Enhanced encryption security for password-protected backups and cloud sync.</string>
     <string name="whats_new_417_2">PDF export now uses Android\'s native PDF engine for full font, complex script, and emoji support.</string>
-    <string name="sync_encryption_notice_title">Important Notice on Cloud Sync Encryption</string>
-    <string name="sync_encryption_notice_summary">Encryption for cloud sync has been upgraded. If you synchronize across multiple devices, please update all devices to version 4.1.7 or later.</string>
+    <string name="encryption_remediation_notice_title">Encryption Security Update</string>
+    <string name="encryption_remediation_notice_summary">Encryption for password-protected backups and cloud sync was strengthened in version 4.1.7. Existing backups and sync backends continue to work seamlessly — just ensure all synced devices run 4.1.7 or later. If you have heightened security requirements or previously used a weak password, you can optionally replace pre-4.1.7 backups and set up a fresh encrypted sync backend before removing the old ones.</string>
 </resources>

@@ -17,6 +17,6 @@
     <string name="whats_new_416">Vlastní datum začátku pro roční seskupování (např. pro fiskální roky).</string>
     <string name="whats_new_417_1">Vylepšené zabezpečení šifrování pro zálohy chráněné heslem a cloudovou synchronizaci.</string>
     <string name="whats_new_417_2">Export do PDF nyní využívá nativní PDF engine systému Android pro plnou podporu fontů, složitých písem a emodži.</string>
-    <string name="sync_encryption_notice_title">Důležité upozornění k šifrování cloudové synchronizace</string>
-    <string name="sync_encryption_notice_summary">Šifrování pro cloudovou synchronizaci bylo vylepšeno. Pokud synchronizujete napříč více zařízeními, aktualizujte prosím všechna zařízení na verzi 4.1.7 nebo novější.</string>
+    <string name="encryption_remediation_notice_title">Aktualizace zabezpečení šifrování</string>
+    <string name="encryption_remediation_notice_summary">Šifrování pro zálohy chráněné heslem a cloudovou synchronizaci bylo ve verzi 4.1.7 posíleno. Stávající zálohy a synchronizační úložiště fungují bez problémů dál — jen se ujistěte, že všechna synchronizovaná zařízení používají verzi 4.1.7 nebo novější. Pokud máte zvýšené nároky na bezpečnost nebo jste dříve používali slabé heslo, můžete volitelně nahradit zálohy vytvořené před verzí 4.1.7 a před odstraněním starých nastavit nové šifrované synchronizační úložiště.</string>
 </resources>

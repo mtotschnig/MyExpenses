@@ -21,6 +21,6 @@
     <string name="whats_new_416">Aangepaste startdatum voor jaarlijkse groepering (bijv. voor boekjaren).</string>
     <string name="whats_new_417_1">Verbeterde versleutelingsbeveiliging voor met een wachtwoord beveiligde back-ups en cloudsynchronisatie.</string>
     <string name="whats_new_417_2">PDF-export gebruikt nu de ingebouwde PDF-engine van Android voor volledige ondersteuning van lettertypen, complexe schriften en emoji\'s.</string>
-    <string name="sync_encryption_notice_title">Belangrijke melding over versleuteling van cloudsynchronisatie</string>
-    <string name="sync_encryption_notice_summary">De versleuteling voor cloudsynchronisatie is verbeterd. Als je synchroniseert op meerdere apparaten, werk dan alle apparaten bij naar versie 4.1.7 of nieuwer.</string>
+    <string name="encryption_remediation_notice_title">Beveiligingsupdate voor versleuteling</string>
+    <string name="encryption_remediation_notice_summary">De versleuteling voor met een wachtwoord beveiligde back-ups en cloudsynchronisatie is versterkt in versie 4.1.7. Bestaande back-ups en synchronisatie-backends blijven naadloos werken — zorg er alleen voor dat alle gesynchroniseerde apparaten versie 4.1.7 of nieuwer gebruiken. Als je hogere beveiligingseisen hebt of eerder een zwak wachtwoord gebruikte, kun je optioneel back-ups van vóór 4.1.7 vervangen en een nieuwe versleutelde synchronisatie-backend instellen voordat je de oude verwijdert.</string>
 </resources>

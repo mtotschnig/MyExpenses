@@ -17,6 +17,6 @@
     <string name="whats_new_416">年度分組的自訂起始日期（例如針對財年）。</string>
     <string name="whats_new_417_1">強化了受密碼保護的備份與雲端同步的加密安全性。</string>
     <string name="whats_new_417_2">PDF 匯出現在採用 Android 原生 PDF 引擎，完整支援各類字型、複雜文字與表情符號。</string>
-    <string name="sync_encryption_notice_title">關於雲端同步加密的重要通知</string>
-    <string name="sync_encryption_notice_summary">雲端同步加密已升級。如果您在多部裝置之間同步，請將所有裝置更新至 4.1.7 或更新版本。</string>
+    <string name="encryption_remediation_notice_title">加密安全更新</string>
+    <string name="encryption_remediation_notice_summary">4.1.7 版本強化了受密碼保護的備份與雲端同步的加密強度。現有的備份與同步後端仍可無縫繼續使用，只需確保所有同步裝置皆使用 4.1.7 或更新版本即可。如果您有更高的安全需求，或先前曾使用較弱的密碼，可以選擇先替換 4.1.7 之前的舊備份並設定新的加密同步後端，再移除舊的項目。</string>
 </resources>

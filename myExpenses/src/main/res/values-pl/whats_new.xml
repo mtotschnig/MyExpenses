@@ -20,6 +20,6 @@
     <string name="whats_new_416">Niestandardowa data rozpoczęcia grupowania rocznego (np. dla lat obrachunkowych).</string>
     <string name="whats_new_417_1">Ulepszone bezpieczeństwo szyfrowania dla kopii zapasowych chronionych hasłem oraz synchronizacji w chmurze.</string>
     <string name="whats_new_417_2">Eksport do PDF korzysta teraz z natywnego silnika PDF systemu Android, zapewniając pełną obsługę czcionek, złożonych pism i emoji.</string>
-    <string name="sync_encryption_notice_title">Ważna informacja dotycząca szyfrowania synchronizacji w chmurze</string>
-    <string name="sync_encryption_notice_summary">Szyfrowanie synchronizacji w chmurze zostało ulepszone. Jeśli synchronizujesz dane na wielu urządzeniach, zaktualizuj wszystkie urządzenia do wersji 4.1.7 lub nowszej.</string>
+    <string name="encryption_remediation_notice_title">Aktualizacja zabezpieczeń szyfrowania</string>
+    <string name="encryption_remediation_notice_summary">Szyfrowanie kopii zapasowych chronionych hasłem oraz synchronizacji w chmurze zostało wzmocnione w wersji 4.1.7. Istniejące kopie zapasowe i usługi synchronizacji nadal działają bezproblemowo — wystarczy upewnić się, że wszystkie synchronizowane urządzenia korzystają z wersji 4.1.7 lub nowszej. Jeśli masz podwyższone wymagania dotyczące bezpieczeństwa lub wcześniej używałeś słabego hasła, możesz opcjonalnie zastąpić kopie zapasowe sprzed wersji 4.1.7 i skonfigurować nową zaszyfrowaną usługę synchronizacji przed usunięciem starych.</string>
 </resources>

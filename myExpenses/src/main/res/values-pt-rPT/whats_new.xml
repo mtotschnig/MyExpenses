@@ -18,6 +18,6 @@
     <string name="whats_new_416">Data de início personalizada para o agrupamento anual (por ex., para anos fiscais).</string>
     <string name="whats_new_417_1">Segurança de encriptação melhorada para cópias de segurança protegidas por palavra-passe e sincronização na nuvem.</string>
     <string name="whats_new_417_2">A exportação em PDF utiliza agora o motor PDF nativo do Android para suporte completo a tipos de letra, escritas complexas e emojis.</string>
-    <string name="sync_encryption_notice_title">Aviso importante sobre a encriptação da sincronização na nuvem</string>
-    <string name="sync_encryption_notice_summary">A encriptação da sincronização na nuvem foi melhorada. Se sincroniza entre vários dispositivos, atualize todos os dispositivos para a versão 4.1.7 ou posterior.</string>
+    <string name="encryption_remediation_notice_title">Atualização de segurança da encriptação</string>
+    <string name="encryption_remediation_notice_summary">A encriptação de cópias de segurança protegidas por palavra-passe e da sincronização na nuvem foi reforçada na versão 4.1.7. As cópias de segurança e serviços de sincronização existentes continuam a funcionar sem problemas — apenas garanta que todos os dispositivos sincronizados utilizam a versão 4.1.7 ou posterior. Se tiver requisitos de segurança elevados ou tiver utilizado anteriormente uma palavra-passe fraca, pode opcionalmente substituir as cópias de segurança anteriores à 4.1.7 e configurar um novo serviço de sincronização encriptado antes de remover os antigos.</string>
 </resources>

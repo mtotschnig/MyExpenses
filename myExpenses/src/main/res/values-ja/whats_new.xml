@@ -18,6 +18,6 @@
     <string name="whats_new_416">年別グループ化の開始日をカスタマイズ（会計年度などに対応）。</string>
     <string name="whats_new_417_1">パスワード保護されたバックアップとクラウド同期の暗号化セキュリティを強化しました。</string>
     <string name="whats_new_417_2">PDF出力でAndroidのネイティブPDFエンジンを使用するようになり、フォント、複雑な文字体系、絵文字に完全対応しました。</string>
-    <string name="sync_encryption_notice_title">クラウド同期の暗号化に関する重要なお知らせ</string>
-    <string name="sync_encryption_notice_summary">クラウド同期の暗号化が強化されました。複数のデバイス間で同期している場合は、すべてのデバイスをバージョン 4.1.7 以降に更新してください。</string>
+    <string name="encryption_remediation_notice_title">暗号化セキュリティのアップデート</string>
+    <string name="encryption_remediation_notice_summary">バージョン 4.1.7 で、パスワード保護されたバックアップとクラウド同期の暗号化が強化されました。既存のバックアップや同期バックエンドは引き続き問題なく利用できます（同期しているすべてのデバイスを 4.1.7 以降にしてください）。より高いセキュリティ要件がある場合や、以前に弱いパスワードを使用していた場合は、古いものを削除する前に 4.1.7 より前のバックアップを置き換え、新しい暗号化同期バックエンドを設定することもできます。</string>
 </resources>

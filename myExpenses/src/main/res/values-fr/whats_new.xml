@@ -21,6 +21,6 @@
     <string name="whats_new_416">Date de début personnalisée pour le regroupement annuel (par exemple, pour les années fiscales).</string>
     <string name="whats_new_417_1">Sécurité de chiffrement renforcée pour les sauvegardes protégées par mot de passe et la synchronisation dans le cloud.</string>
     <string name="whats_new_417_2">L\'exportation PDF utilise désormais le moteur PDF natif d\'Android pour une prise en charge complète des polices, des écritures complexes et des émojis.</string>
-    <string name="sync_encryption_notice_title">Avis important concernant le chiffrement de la synchronisation cloud</string>
-    <string name="sync_encryption_notice_summary">Le chiffrement de la synchronisation dans le cloud a été amélioré. Si vous synchronisez plusieurs appareils, veuillez tous les mettre à jour vers la version 4.1.7 ou ultérieure.</string>
+    <string name="encryption_remediation_notice_title">Mise à jour de sécurité du chiffrement</string>
+    <string name="encryption_remediation_notice_summary">Le chiffrement des sauvegardes protégées par mot de passe et de la synchronisation dans le cloud a été renforcé dans la version 4.1.7. Les sauvegardes et services de synchronisation existants continuent de fonctionner sans interruption — assurez-vous simplement que tous les appareils synchronisés utilisent la version 4.1.7 ou ultérieure. Si vous avez des exigences de sécurité élevées ou avez précédemment utilisé un mot de passe faible, vous pouvez remplacer en option les sauvegardes antérieures à 4.1.7 et configurer un nouveau service de synchronisation chiffré avant de supprimer les anciens.</string>
 </resources>

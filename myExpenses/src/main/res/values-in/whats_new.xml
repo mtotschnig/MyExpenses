@@ -18,6 +18,6 @@
     <string name="whats_new_416">Tanggal mulai kustom untuk pengelompokan tahunan (misalnya, untuk tahun fiskal).</string>
     <string name="whats_new_417_1">Keamanan enkripsi yang ditingkatkan untuk cadangan yang dilindungi kata sandi dan sinkronisasi cloud.</string>
     <string name="whats_new_417_2">Ekspor PDF kini menggunakan mesin PDF bawaan Android untuk dukungan penuh font, aksara kompleks, dan emoji.</string>
-    <string name="sync_encryption_notice_title">Pemberitahuan Penting tentang Enkripsi Sinkronisasi Cloud</string>
-    <string name="sync_encryption_notice_summary">Enkripsi untuk sinkronisasi cloud telah ditingkatkan. Jika Anda menyinkronkan di beberapa perangkat, harap perbarui semua perangkat ke versi 4.1.7 atau yang lebih baru.</string>
+    <string name="encryption_remediation_notice_title">Pembaruan Keamanan Enkripsi</string>
+    <string name="encryption_remediation_notice_summary">Enkripsi untuk cadangan yang dilindungi kata sandi dan sinkronisasi cloud telah diperkuat pada versi 4.1.7. Cadangan dan backend sinkronisasi yang ada tetap berfungsi dengan lancar — cukup pastikan semua perangkat yang disinkronkan menjalankan versi 4.1.7 atau yang lebih baru. Jika Anda memiliki kebutuhan keamanan yang lebih tinggi atau sebelumnya menggunakan kata sandi yang lemah, Anda dapat secara opsional mengganti cadangan sebelum versi 4.1.7 dan menyiapkan backend sinkronisasi terenkripsi yang baru sebelum menghapus yang lama.</string>
 </resources>

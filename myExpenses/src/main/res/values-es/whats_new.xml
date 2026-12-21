@@ -21,6 +21,6 @@
     <string name="whats_new_416">Fecha de inicio personalizada para la agrupación anual (p. ej., para años fiscales).</string>
     <string name="whats_new_417_1">Seguridad de cifrado mejorada para copias de seguridad protegidas con contraseña y sincronización en la nube.</string>
     <string name="whats_new_417_2">La exportación a PDF ahora utiliza el motor PDF nativo de Android para ofrecer compatibilidad completa con fuentes, escrituras complejas y emojis.</string>
-    <string name="sync_encryption_notice_title">Aviso importante sobre el cifrado de la sincronización en la nube</string>
-    <string name="sync_encryption_notice_summary">Se ha mejorado el cifrado para la sincronización en la nube. Si sincroniza entre varios dispositivos, actualice todos los dispositivos a la versión 4.1.7 o posterior.</string>
+    <string name="encryption_remediation_notice_title">Actualización de seguridad del cifrado</string>
+    <string name="encryption_remediation_notice_summary">El cifrado de las copias de seguridad protegidas con contraseña y la sincronización en la nube se reforzó en la versión 4.1.7. Las copias de seguridad y los servicios de sincronización existentes siguen funcionando sin problemas — solo asegúrese de que todos los dispositivos sincronizados ejecuten la versión 4.1.7 o posterior. Si tiene requisitos de seguridad elevados o anteriormente utilizó una contraseña débil, puede sustituir opcionalmente las copias de seguridad anteriores a la 4.1.7 y configurar un nuevo servicio de sincronización cifrado antes de eliminar los antiguos.</string>
 </resources>
