@@ -424,7 +424,6 @@ object OcrTotalIndicators {
         "Celkem",
         "I alt",
         "Total\nSumme\nZu zahlen\nZahlbetrag\nEndsumme\nGesamtbetrag",
-        "Σύνολο ΣΥΝΟΛΟ",
         "Σύνολο\nΣΥΝΟΛΟ",
         "Guztira",
         "Total\nNet a payer\nTOT TTC",
