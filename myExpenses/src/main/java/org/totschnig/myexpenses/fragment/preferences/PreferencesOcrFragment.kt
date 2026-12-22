@@ -8,8 +8,6 @@ import androidx.preference.EditTextPreference
 import androidx.preference.ListPreference
 import androidx.preference.Preference
 import androidx.preference.Preference.OnPreferenceChangeListener
-import org.totschnig.myexpenses.R
-import org.totschnig.myexpenses.preference.PrefKey
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.chrono.IsoChronology
@@ -17,6 +15,10 @@ import java.time.format.DateTimeFormatter
 import java.time.format.DateTimeFormatterBuilder
 import java.time.format.FormatStyle
 import java.util.Locale
+import org.totschnig.myexpenses.R
+import org.totschnig.myexpenses.feature.OcrTotalIndicators
+import org.totschnig.myexpenses.myApplication
+import org.totschnig.myexpenses.preference.PrefKey
 
 @Keep
 class PreferencesOcrFragment : BasePreferenceFragment() {
@@ -27,24 +29,38 @@ class PreferencesOcrFragment : BasePreferenceFragment() {
         super.onCreatePreferences(savedInstanceState, rootKey)
 
         val locale = Locale.getDefault()
-        if ("" == prefHandler.getString(PrefKey.OCR_TOTAL_INDICATORS, "")) {
-            requirePreference<EditTextPreference>(PrefKey.OCR_TOTAL_INDICATORS).text =
-                getString(R.string.pref_ocr_total_indicators_default)
+        val defaultTotalIndicators =
+            OcrTotalIndicators.forLocale(requireContext().myApplication.userPreferredLocale)
+                .joinToString("\n")
+        val ocrTotalIndicatorsPref =
+            requirePreference<EditTextPreference>(PrefKey.OCR_TOTAL_INDICATORS)
+        ocrTotalIndicatorsPref.setOnBindEditTextListener { editText ->
+            if (editText.text.isNullOrBlank()) {
+                editText.setText(defaultTotalIndicators)
+                editText.setSelection(editText.text.length)
+            }
         }
+        ocrTotalIndicatorsPref.onPreferenceChangeListener =
+            OnPreferenceChangeListener { preference, newValue ->
+                val value = (newValue as String).trim()
+                if (value.isEmpty() || value == defaultTotalIndicators) {
+                    (preference as EditTextPreference).text = null
+                    false
+                } else {
+                    true
+                }
+            }
 
         val ocrDatePref = requirePreference<EditTextPreference>(PrefKey.OCR_DATE_FORMATS)
         ocrDatePref.onPreferenceChangeListener = OnPreferenceChangeListener { _, newValue ->
-            if (TextUtils.isEmpty(newValue as String)) true
-            else {
-                try {
-                    for (line in newValue.lines()) {
-                        LocalDate.now().format(DateTimeFormatter.ofPattern(line))
-                    }
-                    true
-                } catch (_: Exception) {
-                    preferenceActivity.showSnackBar(R.string.date_format_illegal)
-                    false
+            TextUtils.isEmpty(newValue as String) || try {
+                for (line in newValue.lines()) {
+                    LocalDate.now().format(DateTimeFormatter.ofPattern(line))
                 }
+                true
+            } catch (_: Exception) {
+                preferenceActivity.showSnackBar(R.string.date_format_illegal)
+                false
             }
         }
         if ("" == prefHandler.getString(PrefKey.OCR_DATE_FORMATS, "")) {
@@ -65,8 +81,7 @@ class PreferencesOcrFragment : BasePreferenceFragment() {
 
         val ocrTimePref = requirePreference<EditTextPreference>(PrefKey.OCR_TIME_FORMATS)
         ocrTimePref.onPreferenceChangeListener = OnPreferenceChangeListener { _, newValue ->
-            if (TextUtils.isEmpty(newValue as String)) true
-            else try {
+            TextUtils.isEmpty(newValue as String) || try {
                 for (line in newValue.lines()) {
                     LocalTime.now().format(DateTimeFormatter.ofPattern(line))
                 }
@@ -108,7 +123,7 @@ class PreferencesOcrFragment : BasePreferenceFragment() {
     }
 
     override fun onSharedPreferenceChanged(sharedPreferences: SharedPreferences, key: String?) {
-        when(key) {
+        when (key) {
             getKey(PrefKey.OCR_ENGINE) -> configureOcrEnginePrefs()
         }
     }

@@ -35,6 +35,7 @@ import org.totschnig.myexpenses.db2.getGrouping
 import org.totschnig.myexpenses.db2.preDefinedName
 import org.totschnig.myexpenses.db2.updatePlan
 import org.totschnig.myexpenses.dialog.MenuItem
+import org.totschnig.myexpenses.feature.OcrTotalIndicators
 import org.totschnig.myexpenses.model.AccountGrouping
 import org.totschnig.myexpenses.model.CrStatus
 import org.totschnig.myexpenses.model.CurrencyEnum
@@ -827,6 +828,16 @@ class UpgradeHandlerViewModel(application: Application) :
                     }
                     if (hasEncryptedSyncAccount || hasBackupPassword) {
                         migrationInfos.add(MigrationInfo.ENCRYPTION_REMEDIATION_NOTICE)
+                    }
+                    val storedTotalIndicators =
+                        prefHandler.getString(PrefKey.OCR_TOTAL_INDICATORS, null)?.trim()
+                    if (storedTotalIndicators != null &&
+                        (
+                            storedTotalIndicators.isEmpty() ||
+                                storedTotalIndicators in OcrTotalIndicators.LEGACY_DEFAULTS
+                            )
+                    ) {
+                        prefHandler.remove(PrefKey.OCR_TOTAL_INDICATORS)
                     }
                 }
 
