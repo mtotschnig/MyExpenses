@@ -89,6 +89,7 @@ import org.totschnig.myexpenses.compose.conditional
 import org.totschnig.myexpenses.compose.isPhone
 import org.totschnig.myexpenses.compose.isTablet
 import org.totschnig.myexpenses.compose.transactions.Action
+import org.totschnig.myexpenses.compose.transactions.SelectionAction
 import org.totschnig.myexpenses.compose.transactions.TransactionScreen
 import org.totschnig.myexpenses.dialog.MenuItem
 import org.totschnig.myexpenses.model.AccountFlag
@@ -140,7 +141,7 @@ sealed class AppEvent {
     data class SetTransactionGrouping(val grouping: Grouping) : AppEvent()
     data class SetTransactionSort(val transactionSort: TransactionSort) : AppEvent()
     object PrintBalanceSheet : AppEvent()
-    data class ContextMenuItemClicked(@param:IdRes val itemId: Int) : AppEvent()
+    data class ContextMenuItemClicked(val action: SelectionAction) : AppEvent()
     data class MenuItemClicked(@param:IdRes val itemId: Int, val tag: Any? = null) : AppEvent()
     object Sort : AppEvent()
     data class CopyToClipBoard(val text: String) : AppEvent()
@@ -173,7 +174,6 @@ fun MainScreenAdaptive(
     selectedAccountId: Long,
     onAppEvent: AppEventHandler,
     onAccountEvent: AccountEventHandler,
-    onPrepareContextMenuItem: (itemId: Int) -> Boolean,
     onPrepareMenuItem: (itemId: Int) -> Boolean,
     flags: List<AccountFlag> = emptyList(),
     bankIcon: (@Composable (Modifier, Long) -> Unit)? = null,
@@ -564,7 +564,6 @@ fun MainScreenAdaptive(
                                 viewModel = viewModel,
                                 onEvent = onAppEvent,
                                 onAccountEvent = onAccountEvent,
-                                onPrepareContextMenuItem = onPrepareContextMenuItem,
                                 onPrepareMenuItem = onPrepareMenuItem,
                                 pageContent = pageContent,
                                 bankIcon = bankIcon,

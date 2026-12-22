@@ -25,6 +25,7 @@ import org.totschnig.myexpenses.model.AccountGrouping
 import org.totschnig.myexpenses.model.CrStatus
 import org.totschnig.myexpenses.model.CurrencyUnit
 import org.totschnig.myexpenses.model.Money
+import org.totschnig.myexpenses.model.PREDEFINED_NAME_BANK
 import org.totschnig.myexpenses.model.PREDEFINED_NAME_CASH
 import org.totschnig.myexpenses.model.generateUuid
 import org.totschnig.myexpenses.model2.Account
@@ -545,6 +546,125 @@ class MyExpensesViewModelTest : BaseViewModelTest() {
         // -1200 (expense) + 0 + 0 (same-currency internal) - 2000 (to excluded)
         // + 0 (foreign internal, rate=1) = -3200
         assertThat(viewModel.selectedTransactionSum).isEqualTo(-3200L)
+    }
+
+    @Test
+    fun testSetCrStatus() = runTest {
+        val bankAccount = Account(
+            label = "Bank",
+            openingBalance = 0L,
+            currency = CurrencyUnit.DebugInstance.code,
+            type = repository.findAccountType(PREDEFINED_NAME_BANK)!!
+        ).createIn(repository)
+
+        fun insert(amount: Long, status: CrStatus) = repository.insertTransaction(
+            accountId = bankAccount.id,
+            amount = amount,
+            crStatus = status
+        ).id
+
+        val unreconciled1 = insert(-100L, CrStatus.UNRECONCILED)
+        val unreconciled2 = insert(-200L, CrStatus.UNRECONCILED)
+        val cleared1 = insert(-300L, CrStatus.CLEARED)
+        val reconciled1 = insert(-400L, CrStatus.RECONCILED)
+        val void1 = insert(-500L, CrStatus.VOID)
+        val split = insertUnreconciledSplit(bankAccount.id)
+
+        assertThat(viewModel.setCrStatus(emptyList(), CrStatus.CLEARED)).isEqualTo(0)
+
+        val clearedCount = viewModel.setCrStatus(
+            listOf(unreconciled1, unreconciled2, cleared1, reconciled1, void1, split),
+            CrStatus.CLEARED
+        )
+        assertThat(clearedCount).isEqualTo(3)
+        assertCrStatuses(
+            split,
+            unreconciled1 to CrStatus.CLEARED,
+            unreconciled2 to CrStatus.CLEARED,
+            cleared1 to CrStatus.CLEARED,
+            reconciled1 to CrStatus.RECONCILED,
+            void1 to CrStatus.VOID,
+            split to CrStatus.CLEARED
+        )
+
+        val unreconciledCount = viewModel.setCrStatus(
+            listOf(unreconciled1, cleared1, reconciled1, void1, split),
+            CrStatus.UNRECONCILED
+        )
+        assertThat(unreconciledCount).isEqualTo(3)
+        assertCrStatuses(
+            split,
+            unreconciled1 to CrStatus.UNRECONCILED,
+            unreconciled2 to CrStatus.CLEARED,
+            cleared1 to CrStatus.UNRECONCILED,
+            reconciled1 to CrStatus.RECONCILED,
+            void1 to CrStatus.VOID,
+            split to CrStatus.UNRECONCILED
+        )
+    }
+
+    private fun insertUnreconciledSplit(accountId: Long): Long {
+        fun tx(amount: Long, catId: Long? = null) = Transaction(
+            accountId = accountId,
+            amount = amount,
+            categoryId = catId,
+            crStatus = CrStatus.UNRECONCILED,
+            uuid = generateUuid()
+        )
+        return repository.createSplitTransaction(
+            tx(-600L, SPLIT_CATID),
+            listOf(tx(-400L), tx(-200L))
+        ).id
+    }
+
+    private fun assertCrStatuses(splitId: Long, vararg expected: Pair<Long, CrStatus>) {
+        expected.forEach { (id, status) ->
+            val loaded = repository.loadTransaction(id)
+            assertThat(loaded.data.crStatus).isEqualTo(status)
+            if (id == splitId) {
+                assertThat(loaded.splitParts!!.map { it.data.crStatus })
+                    .containsExactly(status, status)
+            }
+        }
+    }
+
+    @Test
+    fun testCanLinkSelection() {
+        fun info(
+            id: Long,
+            accountId: Long,
+            amountMinor: Long,
+            isSplit: Boolean = false,
+            transferAccount: Long? = null,
+            crStatus: CrStatus = CrStatus.UNRECONCILED
+        ) = MyExpensesViewModel.SelectionInfo(
+            id = id,
+            accountId = accountId,
+            amount = Money(CurrencyUnit.DebugInstance, amountMinor),
+            transferAccount = transferAccount,
+            isSplit = isSplit,
+            crStatus = crStatus,
+            accountType = 1L,
+            isPortfolio = false
+        )
+
+        viewModel.selectionState.value = listOf(info(1L, 1L, -100L))
+        assertThat(viewModel.canLinkSelection()).isFalse()
+
+        viewModel.selectionState.value = listOf(info(1L, 1L, -100L), info(2L, 2L, 100L))
+        assertThat(viewModel.canLinkSelection()).isTrue()
+
+        viewModel.selectionState.value =
+            listOf(info(1L, 1L, -100L, isSplit = true), info(2L, 2L, 100L))
+        assertThat(viewModel.canLinkSelection()).isFalse()
+
+        viewModel.selectionState.value =
+            listOf(info(1L, 1L, -100L, transferAccount = 3L), info(2L, 2L, 100L))
+        assertThat(viewModel.canLinkSelection()).isFalse()
+
+        viewModel.selectionState.value =
+            listOf(info(1L, 1L, -100L, crStatus = CrStatus.VOID), info(2L, 2L, 100L))
+        assertThat(viewModel.canLinkSelection()).isFalse()
     }
 
     companion object {

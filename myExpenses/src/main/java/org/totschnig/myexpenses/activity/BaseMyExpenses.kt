@@ -8,7 +8,6 @@ import android.os.Parcelable
 import android.view.View
 import android.widget.Toast
 import androidx.activity.viewModels
-import androidx.annotation.IdRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
@@ -57,6 +56,7 @@ import org.totschnig.myexpenses.compose.transactions.HeaderEventHandler
 import org.totschnig.myexpenses.compose.transactions.ItemRenderer
 import org.totschnig.myexpenses.compose.transactions.NewTransactionRenderer
 import org.totschnig.myexpenses.compose.transactions.RenderType
+import org.totschnig.myexpenses.compose.transactions.SelectionAction
 import org.totschnig.myexpenses.compose.transactions.TransactionEvent
 import org.totschnig.myexpenses.compose.transactions.TransactionEventHandler
 import org.totschnig.myexpenses.compose.transactions.TransactionList
@@ -856,6 +856,16 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> :
         }
     }
 
+    protected fun setCrStatus(itemIds: List<Long>, status: CrStatus) {
+        if (itemIds.isEmpty()) return
+        lifecycleScope.launch {
+            if (checkSealed(itemIds, withTransfer = false)) {
+                viewModel.setCrStatus(itemIds, status)
+                finishActionMode()
+            }
+        }
+    }
+
     suspend fun checkSealed(itemIds: List<Long>, withTransfer: Boolean = true) =
         viewModel.checkSealedStatus(itemIds, withTransfer).fold(
             onSuccess = {
@@ -1213,33 +1223,6 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> :
         }
     }
 
-    fun isContextMenuItemVisible(itemId: Int): Boolean {
-        val hasTransfer = selectionState.any { it.isTransfer }
-        val hasSplit = selectionState.any { it.isSplit }
-        val hasVoid = selectionState.any { it.crStatus == CrStatus.VOID }
-        val hasTrade = selectionState.any { it.isPortfolio }
-        return when (itemId) {
-            R.id.REMAP_ACCOUNT_COMMAND -> accountCount > 1 && !hasTrade
-
-            R.id.REMAP_PAYEE_COMMAND -> !hasTransfer && !hasTrade
-
-            R.id.REMAP_CATEGORY_COMMAND -> !hasSplit
-
-            R.id.REMAP_METHOD_COMMAND -> !hasTransfer && !hasTrade
-
-            R.id.SPLIT_TRANSACTION_COMMAND -> !hasSplit && !hasVoid
-
-            R.id.LINK_TRANSFER_COMMAND ->
-                selectionState.count() == 2 &&
-                    !hasSplit && !hasTransfer && !hasVoid &&
-                    viewModel.canLinkSelection()
-
-            R.id.UNDELETE_COMMAND -> hasVoid
-
-            else -> true
-        }
-    }
-
     fun BaseAccount?.isMenuItemVisible(itemId: Int): Boolean = when (itemId) {
         R.id.SEARCH_COMMAND -> hasItems
 
@@ -1281,18 +1264,40 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> :
         }
     }
 
-    fun onContextItemClicked(@IdRes itemId: Int): Boolean {
-        if (remapHandler.handleActionItemClick(itemId)) return true
-        when (itemId) {
-            R.id.DELETE_COMMAND -> delete(selectionState.map { it.id to it.crStatus })
-            R.id.MAP_TAG_COMMAND -> tagHandler.tag()
-            R.id.SPLIT_TRANSACTION_COMMAND -> split(selectionState.map { it.id })
-            R.id.LINK_TRANSFER_COMMAND -> linkTransfer()
-            R.id.SELECT_ALL_COMMAND -> selectAll()
-            R.id.UNDELETE_COMMAND -> undelete(selectionState.map { it.id })
-            else -> return false
+    fun onContextItemClicked(action: SelectionAction) {
+        when (action) {
+            SelectionAction.Delete -> delete(selectionState.map { it.id to it.crStatus })
+
+            SelectionAction.MapTag -> tagHandler.tag()
+
+            SelectionAction.Split -> split(selectionState.map { it.id })
+
+            SelectionAction.LinkTransfer -> linkTransfer()
+
+            SelectionAction.SelectAll -> selectAll()
+
+            SelectionAction.UnDelete -> undelete(selectionState.map { it.id })
+
+            SelectionAction.MarkCleared -> setCrStatus(
+                selectionState.filter { it.crStatus == CrStatus.UNRECONCILED }.map { it.id },
+                CrStatus.CLEARED
+            )
+
+            SelectionAction.MarkUnreconciled -> setCrStatus(
+                selectionState.filter { it.crStatus == CrStatus.CLEARED }.map { it.id },
+                CrStatus.UNRECONCILED
+            )
+
+            SelectionAction.RemapAccount -> remapHandler.remapAccount()
+
+            SelectionAction.RemapMethod -> remapHandler.remapMethod()
+
+            SelectionAction.RemapPayee -> remapHandler.remapPayee()
+
+            SelectionAction.RemapCategory -> remapHandler.remapCategory()
+
+            SelectionAction.RemapDate -> remapHandler.remapDate()
         }
-        return true
     }
 
     private fun split(itemIds: List<Long>) {

@@ -112,7 +112,6 @@ import org.totschnig.myexpenses.compose.main.FloatingActionButtonMenu
 import org.totschnig.myexpenses.compose.main.balanceForType
 import org.totschnig.myexpenses.compose.main.getBalanceContentDescription
 import org.totschnig.myexpenses.compose.main.icon
-import org.totschnig.myexpenses.compose.main.parseMenu
 import org.totschnig.myexpenses.compose.main.rememberCollapsingTabRowState
 import org.totschnig.myexpenses.compose.main.validatedBalanceType
 import org.totschnig.myexpenses.compose.optional
@@ -149,7 +148,6 @@ fun TransactionScreen(
     bottomBar: @Composable () -> Unit = {},
     visibleActionItems: Int,
     onEvent: AppEventHandler,
-    onPrepareContextMenuItem: (Int) -> Boolean,
     onPrepareMenuItem: (Int) -> Boolean,
     bankIcon: (@Composable (Modifier, Long) -> Unit)? = null,
     pageContent: @Composable (PageAccount, Boolean) -> Unit,
@@ -222,7 +220,6 @@ fun TransactionScreen(
                     BackHandler {
                         viewModel.clearSelection()
                     }
-                    val context = LocalContext.current
                     TopAppBar(
                         windowInsets = windowInsets.only(
                             WindowInsetsSides.Horizontal + WindowInsetsSides.Top
@@ -246,12 +243,14 @@ fun TransactionScreen(
                             )
                         },
                         actions = {
+                            val selection = viewModel.selectionState.value
                             OverFlowMenu(
-                                menu = remember(viewModel.selectionState.value.size) {
-                                    parseMenu(
-                                        context = context,
-                                        menuRes = R.menu.transactionlist_context,
-                                        onPrepareMenuItem = onPrepareContextMenuItem
+                                menu = remember(selection, currentAccount, accounts.size) {
+                                    selectionMenu(
+                                        selectionState = selection,
+                                        currentAccount = currentAccount,
+                                        accountCount = accounts.size,
+                                        canLinkSelection = viewModel::canLinkSelection
                                     ) {
                                         onEvent(AppEvent.ContextMenuItemClicked(it))
                                     }

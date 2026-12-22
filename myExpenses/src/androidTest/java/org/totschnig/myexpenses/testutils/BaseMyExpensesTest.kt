@@ -24,6 +24,7 @@ import org.junit.After
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.activity.MyExpensesV2
 import org.totschnig.myexpenses.compose.TestTags
+import org.totschnig.myexpenses.compose.transactions.SelectionAction
 import org.totschnig.myexpenses.dialog.MenuItem
 import org.totschnig.myexpenses.model.CurrencyUnit
 import org.totschnig.myexpenses.model.Money
@@ -64,13 +65,15 @@ abstract class BaseMyExpensesTest : BaseComposeTest<MyExpensesV2>() {
         )
     }
 
-    fun openCab(command: Int?) {
+    fun openCab(command: String? = null) {
         listNode.onChildren().onFirst()
             .performTouchInput { longClick() }
         command?.let {
             clickMenuItemOverflowCompose(command)
         }
     }
+
+    fun openCab(action: SelectionAction) = openCab(action.testTag)
 
     fun selectNavigationItem(tag: String) {
         // Check if the item is already present in the tree
@@ -89,8 +92,16 @@ abstract class BaseMyExpensesTest : BaseComposeTest<MyExpensesV2>() {
         clickMenuItemOverflowCompose(targetContext.resources.getResourceName(menuItemId))
     }
 
+    fun clickMenuItemOverflowCompose(action: SelectionAction) {
+        clickMenuItemOverflowCompose(action.testTag)
+    }
+
     fun clickMenuItemCompose(@IdRes menuItemId: Int) {
         clickMenuItemCompose(targetContext.resources.getResourceName(menuItemId))
+    }
+
+    fun clickMenuItemCompose(action: SelectionAction) {
+        clickMenuItemCompose(action.testTag)
     }
 
     fun clickMenuItemCompose(testTag: String) {

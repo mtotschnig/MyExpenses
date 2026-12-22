@@ -6,6 +6,7 @@ import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onChildAt
 import androidx.compose.ui.test.onChildren
 import androidx.compose.ui.test.onFirst
@@ -27,6 +28,7 @@ import org.junit.BeforeClass
 import org.junit.Test
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.compose.TestTags
+import org.totschnig.myexpenses.compose.transactions.SelectionAction
 import org.totschnig.myexpenses.db2.FLAG_INCOME
 import org.totschnig.myexpenses.db2.createParty
 import org.totschnig.myexpenses.db2.createSplitTransaction
@@ -38,7 +40,9 @@ import org.totschnig.myexpenses.db2.loadTransaction
 import org.totschnig.myexpenses.db2.loadTransactions
 import org.totschnig.myexpenses.db2.saveTagsForTransaction
 import org.totschnig.myexpenses.db2.writeTag
+import org.totschnig.myexpenses.model.AccountType
 import org.totschnig.myexpenses.model.ContribFeature
+import org.totschnig.myexpenses.model.CrStatus
 import org.totschnig.myexpenses.model.generateUuid
 import org.totschnig.myexpenses.model2.Account
 import org.totschnig.myexpenses.model2.Party
@@ -289,7 +293,7 @@ class MyExpensesCabTest : BaseMyExpensesTest() {
 
     private fun triggerDelete(useCab: Boolean) {
         if (useCab) {
-            openCab(R.id.DELETE_COMMAND)
+            openCab(SelectionAction.Delete)
         } else {
             clickContextItem(R.string.menu_delete)
         }
@@ -320,8 +324,8 @@ class MyExpensesCabTest : BaseMyExpensesTest() {
     private fun doSplitCommandTest(excludeFromTotals: Boolean) = runTest {
         val partCount = 5
         doLaunch(excludeFromTotals, initialOpCount = partCount)
-        openCab(R.id.SELECT_ALL_COMMAND)
-        clickMenuItemOverflowCompose(R.id.SPLIT_TRANSACTION_COMMAND)
+        openCab(SelectionAction.SelectAll)
+        clickMenuItemOverflowCompose(SelectionAction.Split)
         handleContribDialog(ContribFeature.SPLIT_TRANSACTION)
         onView(withText(R.string.menu_split_transaction))
             .perform(click())
@@ -438,7 +442,7 @@ class MyExpensesCabTest : BaseMyExpensesTest() {
         assertListSize(2)
         openCab(null)
         listNode.onChildren()[1].performClick()
-        clickMenuItemOverflowCompose(R.id.LINK_TRANSFER_COMMAND)
+        clickMenuItemOverflowCompose(SelectionAction.LinkTransfer)
         composeTestRule.waitForIdle()
         onView(withId(android.R.id.button1))
             .inRoot(isDialog())
@@ -450,5 +454,76 @@ class MyExpensesCabTest : BaseMyExpensesTest() {
         cleanup {
             repository.deleteAccount(transferAccount.id)
         }
+    }
+
+    @Test
+    fun toggleCrStatusForMultipleTransactions() {
+        account = buildAccount("Bank account", type = AccountType.BANK)
+        val tx1 = repository.insertTransaction(
+            accountId = account.id,
+            amount = -100L,
+            crStatus = CrStatus.UNRECONCILED
+        ).id
+        val tx2 = repository.insertTransaction(
+            accountId = account.id,
+            amount = -200L,
+            crStatus = CrStatus.UNRECONCILED
+        ).id
+        val tx3 = repository.insertTransaction(
+            accountId = account.id,
+            amount = -300L,
+            crStatus = CrStatus.CLEARED
+        ).id
+
+        launch(account.id)
+        assertListSize(3)
+
+        // Mixed selection (UNRECONCILED + CLEARED): both options visible
+        openCab(SelectionAction.SelectAll)
+        composeTestRule.onNodeWithTag(TestTags.OVERFLOW_MENU).performClick()
+        composeTestRule.onNodeWithTag(SelectionAction.MarkUnreconciled.testTag).assertExists()
+        composeTestRule.onNodeWithTag(SelectionAction.MarkCleared.testTag).performClick()
+
+        composeTestRule.waitUntil {
+            composeTestRule.onAllNodesWithTag(TestTags.CAB).fetchSemanticsNodes().isEmpty()
+        }
+        assertThat(repository.loadTransaction(tx1).data.crStatus).isEqualTo(CrStatus.CLEARED)
+        assertThat(repository.loadTransaction(tx2).data.crStatus).isEqualTo(CrStatus.CLEARED)
+        assertThat(repository.loadTransaction(tx3).data.crStatus).isEqualTo(CrStatus.CLEARED)
+
+        // All CLEARED: only Mark as unreconciled visible
+        openCab(SelectionAction.SelectAll)
+        composeTestRule.onNodeWithTag(TestTags.OVERFLOW_MENU).performClick()
+        composeTestRule.onNodeWithTag(SelectionAction.MarkCleared.testTag).assertDoesNotExist()
+        composeTestRule.onNodeWithTag(SelectionAction.MarkUnreconciled.testTag).performClick()
+
+        composeTestRule.waitUntil {
+            composeTestRule.onAllNodesWithTag(TestTags.CAB).fetchSemanticsNodes().isEmpty()
+        }
+        assertThat(repository.loadTransaction(tx1).data.crStatus).isEqualTo(CrStatus.UNRECONCILED)
+        assertThat(repository.loadTransaction(tx2).data.crStatus).isEqualTo(CrStatus.UNRECONCILED)
+        assertThat(repository.loadTransaction(tx3).data.crStatus).isEqualTo(CrStatus.UNRECONCILED)
+    }
+
+    @Test
+    fun toggleCrStatusHiddenWhenReconciledSelected() {
+        account = buildAccount("Bank account", type = AccountType.BANK)
+        repository.insertTransaction(
+            accountId = account.id,
+            amount = -100L,
+            crStatus = CrStatus.UNRECONCILED
+        )
+        repository.insertTransaction(
+            accountId = account.id,
+            amount = -200L,
+            crStatus = CrStatus.RECONCILED
+        )
+
+        launch(account.id)
+        assertListSize(2)
+        openCab(SelectionAction.SelectAll)
+        composeTestRule.onNodeWithTag(TestTags.OVERFLOW_MENU).performClick()
+        composeTestRule.onNodeWithTag(SelectionAction.MarkCleared.testTag).assertDoesNotExist()
+        composeTestRule.onNodeWithTag(SelectionAction.MarkUnreconciled.testTag).assertDoesNotExist()
     }
 }
