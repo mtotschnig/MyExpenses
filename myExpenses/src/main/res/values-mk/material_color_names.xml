@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="material_color_names">
+        <item>црвена</item>
+        <item>магента</item>
+        <item>виолетова</item>
+        <item>темновиолетова</item>
+        <item>индиго</item>
+        <item>сина</item>
+        <item>светлосина</item>
+        <item>цијан</item>
+        <item>синозелена</item>
+        <item>зелена</item>
+        <item>светлозелена</item>
+        <item>лимета</item>
+        <item>жолта</item>
+        <item>килибарна</item>
+        <item>портокалова</item>
+        <item>темнопортокалова</item>
+        <item>кафеава</item>
+        <item>сива</item>
+        <item>синосива</item>
+    </string-array>
+</resources>

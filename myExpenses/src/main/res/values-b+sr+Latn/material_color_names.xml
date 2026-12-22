@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="material_color_names">
+        <item>crvena</item>
+        <item>magenta</item>
+        <item>ljubičasta</item>
+        <item>tamnoljubičasta</item>
+        <item>indigo</item>
+        <item>plava</item>
+        <item>svetloplava</item>
+        <item>cijan</item>
+        <item>plavozelena</item>
+        <item>zelena</item>
+        <item>svetlozelena</item>
+        <item>limeta</item>
+        <item>žuta</item>
+        <item>ćilibarna</item>
+        <item>narandžasta</item>
+        <item>tamnonarandžasta</item>
+        <item>braon</item>
+        <item>siva</item>
+        <item>plavosiva</item>
+    </string-array>
+</resources>

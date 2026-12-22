@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="material_color_names">
+        <item>чырвоны</item>
+        <item>пурпурны</item>
+        <item>фіялетавы</item>
+        <item>цёмна-фіялетавы</item>
+        <item>індыга</item>
+        <item>сіні</item>
+        <item>блакітны</item>
+        <item>цыян</item>
+        <item>сіне-зялёны</item>
+        <item>зялёны</item>
+        <item>светла-зялёны</item>
+        <item>лаймавы</item>
+        <item>жоўты</item>
+        <item>бурштынавы</item>
+        <item>аранжавы</item>
+        <item>цёмна-аранжавы</item>
+        <item>карычневы</item>
+        <item>шэры</item>
+        <item>сіне-шэры</item>
+    </string-array>
+</resources>

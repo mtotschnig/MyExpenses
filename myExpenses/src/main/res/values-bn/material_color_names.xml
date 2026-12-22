@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="material_color_names">
+        <item>লাল</item>
+        <item>ম্যাজেন্টা</item>
+        <item>বেগুনি</item>
+        <item>গাঢ় বেগুনি</item>
+        <item>ইন্ডিগো</item>
+        <item>নীল</item>
+        <item>হালকা নীল</item>
+        <item>সায়ান</item>
+        <item>সবুজাভ নীল</item>
+        <item>সবুজ</item>
+        <item>হালকা সবুজ</item>
+        <item>লেবু সবুজ</item>
+        <item>হলুদ</item>
+        <item>অ্যাম্বার</item>
+        <item>কমলা</item>
+        <item>গাঢ় কমলা</item>
+        <item>বাদামী</item>
+        <item>ধূসর</item>
+        <item>নীলাভ ধূসর</item>
+    </string-array>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="material_color_names">
+        <item>قرمز</item>
+        <item>سرخابی</item>
+        <item>بنفش</item>
+        <item>بنفش تیره</item>
+        <item>نیلی</item>
+        <item>آبی</item>
+        <item>آبی روشن</item>
+        <item>فیروزه‌ای</item>
+        <item>سبز آبی</item>
+        <item>سبز</item>
+        <item>سبز روشن</item>
+        <item>سبز لیمویی</item>
+        <item>زرد</item>
+        <item>کهربایی</item>
+        <item>نارنجی</item>
+        <item>نارنجی تیره</item>
+        <item>قهوه‌ای</item>
+        <item>خاکستری</item>
+        <item>آبی خاکستری</item>
+    </string-array>
+</resources>

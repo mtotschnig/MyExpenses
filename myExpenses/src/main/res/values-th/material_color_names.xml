@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="material_color_names">
+        <item>แดง</item>
+        <item>ม่วงแดง</item>
+        <item>ม่วง</item>
+        <item>ม่วงเข้ม</item>
+        <item>คราม</item>
+        <item>น้ำเงิน</item>
+        <item>ฟ้า</item>
+        <item>ฟ้าอมเขียว</item>
+        <item>เขียวน้ำทะเล</item>
+        <item>เขียว</item>
+        <item>เขียวอ่อน</item>
+        <item>เขียวมะนาว</item>
+        <item>เหลือง</item>
+        <item>เหลืองอำพัน</item>
+        <item>ส้ม</item>
+        <item>ส้มเข้ม</item>
+        <item>น้ำตาล</item>
+        <item>เทา</item>
+        <item>เทาอมฟ้า</item>
+    </string-array>
+</resources>
