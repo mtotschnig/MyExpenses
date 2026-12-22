@@ -228,7 +228,7 @@ fun TransactionScreen(
                             WindowInsetsSides.Horizontal + WindowInsetsSides.Top
                         ),
                         scrollBehavior = scrollBehavior,
-                        modifier = Modifier.height(height),
+                        expandedHeight = height,
                         navigationIcon = {
                             TooltipIconButton(
                                 tooltip = stringResource(R.string.menu_close),
@@ -278,7 +278,7 @@ fun TransactionScreen(
                             WindowInsetsSides.Horizontal + WindowInsetsSides.Top
                         ),
                         scrollBehavior = scrollBehavior,
-                        modifier = Modifier.height(height),
+                        expandedHeight = height,
                         navigationIcon = navigationIcon,
                         title = {
                             val isPortfolio = (currentAccount as? FullAccount)?.isPortfolio == true
