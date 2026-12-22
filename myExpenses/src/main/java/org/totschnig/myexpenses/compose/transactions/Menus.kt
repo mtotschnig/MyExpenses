@@ -178,6 +178,7 @@ enum class SelectionAction(
     RemapMethod(R.string.method),
     RemapAccount(R.string.account),
     RemapDate(R.string.date),
+    RemapAmount(R.string.amount),
     MarkCleared(R.string.mark_as_cleared, Icons.Filled.Check),
     MarkUnreconciled(R.string.mark_as_unreconciled, Icons.AutoMirrored.Filled.Undo),
     SelectAll(android.R.string.selectAll, Icons.Filled.SelectAll);
@@ -211,13 +212,14 @@ fun selectionMenu(
     add(SelectionAction.MapTag.toMenuEntry(onAction))
     if (!hasSplit && !hasVoid) add(SelectionAction.Split.toMenuEntry(onAction))
     if (hasVoid) add(SelectionAction.UnDelete.toMenuEntry(onAction))
-    add(remapSubMenu(selectionState, accountCount, onAction))
+    add(remapSubMenu(selectionState, currentAccount, accountCount, onAction))
     addAll(crStatusMenuEntries(selectionState, currentAccount, onAction))
     add(SelectionAction.SelectAll.toMenuEntry(onAction))
 }
 
 private fun remapSubMenu(
     selectionState: List<MyExpensesViewModel.SelectionInfo>,
+    currentAccount: BaseAccount,
     accountCount: Int,
     onAction: (SelectionAction) -> Unit
 ): SubMenuEntry {
@@ -232,6 +234,9 @@ private fun remapSubMenu(
         }
         if (accountCount > 1 && !hasTrade) add(SelectionAction.RemapAccount.toMenuEntry(onAction))
         add(SelectionAction.RemapDate.toMenuEntry(onAction))
+        if (selectionState.canRemapAmount(currentAccount, hasSplit, hasTrade, hasTransfer)) {
+            add(SelectionAction.RemapAmount.toMenuEntry(onAction))
+        }
     }
     return SubMenuEntry(
         label = R.string.menu_remap,
@@ -239,6 +244,28 @@ private fun remapSubMenu(
         command = SelectionAction.REMAP_TEST_TAG,
         icon = Icons.AutoMirrored.Filled.Redo
     )
+}
+
+private fun List<MyExpensesViewModel.SelectionInfo>.canRemapAmount(
+    currentAccount: BaseAccount,
+    hasSplit: Boolean,
+    hasTrade: Boolean,
+    hasTransfer: Boolean
+): Boolean {
+    if (hasSplit || hasTrade) return false
+    val hasPositive = any { it.amount.amountMinor > 0 }
+    val hasNegative = any { it.amount.amountMinor < 0 }
+    return !(hasPositive && hasNegative) &&
+        map { it.currency }.distinct().size == 1 &&
+        (
+            !hasTransfer || (
+                !currentAccount.isAggregate &&
+                    all {
+                        !it.isTransfer ||
+                            (it.isSameCurrency && it.isTransferPeerRemappable)
+                    }
+                )
+            )
 }
 
 private fun crStatusMenuEntries(

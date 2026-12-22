@@ -1264,6 +1264,7 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> :
         }
     }
 
+    @Suppress("CyclomaticComplexMethod")
     fun onContextItemClicked(action: SelectionAction) {
         when (action) {
             SelectionAction.Delete -> delete(selectionState.map { it.id to it.crStatus })
@@ -1297,6 +1298,8 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> :
             SelectionAction.RemapCategory -> remapHandler.remapCategory()
 
             SelectionAction.RemapDate -> remapHandler.remapDate()
+
+            SelectionAction.RemapAmount -> remapHandler.remapAmount()
         }
     }
 
@@ -1957,6 +1960,11 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> :
                             }
                         }
                     }
+                    true
+                }
+
+                RemapHandler.DIALOG_TAG_REMAP_AMOUNT -> {
+                    remapHandler.onAmountResult(extras)
                     true
                 }
 

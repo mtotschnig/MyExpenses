@@ -233,7 +233,8 @@ data class Transaction2(
                         KEY_TRANSFER_PEER_PARENT,
                         KEY_TRANSFER_PEER_IS_ARCHIVED,
                         KEY_TRANSFER_PEER_IS_PORTFOLIO,
-                        KEY_ATTACHMENT_COUNT
+                        KEY_ATTACHMENT_COUNT,
+                        "$IS_SAME_CURRENCY AS $KEY_IS_SAME_CURRENCY"
                     )
                 } else {
                     it
@@ -244,8 +245,7 @@ data class Transaction2(
             KEY_COLOR,
             KEY_ACCOUNT_LABEL,
             KEY_ACCOUNT_TYPE,
-            KEY_IS_PORTFOLIO,
-            "$IS_SAME_CURRENCY AS $KEY_IS_SAME_CURRENCY"
+            KEY_IS_PORTFOLIO
         )
 
         fun fromCursor(
