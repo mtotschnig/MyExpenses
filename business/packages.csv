@@ -1,13 +1,14 @@
 id,description,price
-Contrib,My Expenses Contrib Licence,"15,4"
-History,History Chart,"5,9"
-Budget,Budgeting,"5,9"
-Ocr,Scan receipt,"5,9"
-Banking,Banking,"5,9"
-CategoryTree,Category Tree,"5,9"
-SplitTemplate,Split Template,"5,9"
-WebUi,Web User Interface,"5,9"
-Extended,My Expenses Extended Licence,"19,9"
-Professional,My Expenses Professional Licence,0
-Portfolio,Portfolio Tracking,"5,9"
-Distribution,Pie chart,"5,9"
+Contrib,My Expenses Contrib Licence,15.40
+History,History Chart,5.90
+Budget,Budgeting,5.90
+Ocr,Scan receipt,5.90
+Banking,Banking,5.90
+CategoryTree,Category Tree,5.90
+SplitTemplate,Split Template,5.90
+WebUi,Web User Interface,5.90
+Extended,My Expenses Extended Licence,19.90
+Professional,My Expenses Professional Licence,0.00
+Portfolio,Portfolio Tracking,5.90
+Distribution,Pie chart,5.90
+Upgrade,Upgrade Contrib -> Extended,7.90
