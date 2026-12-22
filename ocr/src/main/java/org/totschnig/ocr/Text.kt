@@ -7,16 +7,16 @@ import kotlinx.parcelize.Parcelize
 
 @Parcelize
 @Keep
-data class Text(val textBlocks: List<TextBlock>): Parcelable
+data class Text(val textBlocks: List<TextBlock>) : Parcelable
 
 @Parcelize
 @Keep
-data class TextBlock(val lines: List<Line>): Parcelable
+data class TextBlock(val lines: List<Line>) : Parcelable
 
 @Parcelize
 @Keep
-data class Line(val text: String, val boundingBox: Rect?, val elements: List<Element>): Parcelable
+data class Line(val text: String, val boundingBox: Rect?, val elements: List<Element>) : Parcelable
 
 @Parcelize
 @Keep
-data class Element(val text: String, val boundingBox: Rect?): Parcelable
+data class Element(val text: String, val boundingBox: Rect?) : Parcelable
