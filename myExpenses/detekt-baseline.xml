@@ -31,7 +31,6 @@
     <ID>CyclomaticComplexMethod:BaseActivity.kt:BaseActivity$override fun onCreate</ID>
     <ID>CyclomaticComplexMethod:BaseMyExpenses.kt:BaseMyExpenses$@Composable fun Page</ID>
     <ID>CyclomaticComplexMethod:BaseMyExpenses.kt:BaseMyExpenses$fun BaseAccount?.isMenuItemVisible: Boolean</ID>
-    <ID>CyclomaticComplexMethod:BaseMyExpenses.kt:BaseMyExpenses$fun isContextMenuItemVisible: Boolean</ID>
     <ID>CyclomaticComplexMethod:BaseMyExpenses.kt:BaseMyExpenses$override fun contribFeatureCalled</ID>
     <ID>CyclomaticComplexMethod:BaseMyExpenses.kt:BaseMyExpenses$override fun dispatchCommand: Boolean</ID>
     <ID>CyclomaticComplexMethod:BaseMyExpenses.kt:BaseMyExpenses$override fun onCreate</ID>
@@ -1162,7 +1161,6 @@
     <ID>ReturnCount:AmountInputViewHolder.kt:AmountInputViewHolder$override fun validate: Boolean</ID>
     <ID>ReturnCount:BackupSourcesDialogFragment.kt:BackupSourcesDialogFragment$override fun checkTypeParts: Boolean</ID>
     <ID>ReturnCount:BalanceSheet.kt:fun lookup: Int</ID>
-    <ID>ReturnCount:BaseMyExpenses.kt:BaseMyExpenses$fun onContextItemClicked: Boolean</ID>
     <ID>ReturnCount:BaseMyExpenses.kt:BaseMyExpenses$override fun dispatchCommand: Boolean</ID>
     <ID>ReturnCount:BasePreferenceFragment.kt:BasePreferenceFragment$override fun onDisplayPreferenceDialog</ID>
     <ID>ReturnCount:BasePreferenceIOBRFragment.kt:BasePreferenceIOBRFragment.Companion$fun isHttpUrlWithoutCredentials: Boolean</ID>
