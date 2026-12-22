@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="material_color_names">
+        <item>röd</item>
+        <item>magenta</item>
+        <item>lila</item>
+        <item>mörklila</item>
+        <item>indigo</item>
+        <item>blå</item>
+        <item>ljusblå</item>
+        <item>cyan</item>
+        <item>blågrön</item>
+        <item>grön</item>
+        <item>ljusgrön</item>
+        <item>lime</item>
+        <item>gul</item>
+        <item>bärnsten</item>
+        <item>orange</item>
+        <item>mörkorange</item>
+        <item>brun</item>
+        <item>grå</item>
+        <item>blågrå</item>
+    </string-array>
+</resources>

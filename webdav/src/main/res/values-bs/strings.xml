@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hint_url">URL</string>
+    <string name="description_webdav_url">Unesite URL posebnog foldera na svom WebDAV serveru. {app_name} će pohranjivati svoje podatke unutar tog foldera i neće dirati ništa izvan njega.</string>
+    <string name="description_webdav_trust_certificate">Web stranica koristi certifikat kojem Android ne vjeruje.</string>
+    <string name="label_trust_certificate">Vjeruj ovom certifikatu</string>
+    <string name="label_client_certificate">Klijentski certifikat (mTLS)</string>
+    <string name="label_client_certificate_selected">Certifikat: %s</string>
+    <string name="label_client_certificate_not_selected">Nije odabran klijentski certifikat</string>
+    <string name="label_select_certificate">Odaberi certifikat</string>
+    <string name="error_client_cert_missing">Podešeni klijentski certifikat više nije dostupan na ovom uređaju. Ponovo podesite WebDAV i odaberite novi certifikat.</string>
+    <string name="validate_error_webdav_invalid_certificate">Certifikatu se ne može vjerovati. Čini se da nije valjan.</string>
+    <string name="validate_error_webdav_not_compliant">URL ne upućuje na WebDAV resurs.</string>
+    <string name="validate_error_webdav_404">URL ne postoji na serveru.</string>
+    <string name="url_not_valid">URL nije valjan</string>
+    <string name="no_client_cert_available">Nema dostupnog klijentskog certifikata. Instalirajte ga u sistemske akreditive.</string>
+</resources>

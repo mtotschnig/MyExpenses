@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="material_color_names">
+        <item>červená</item>
+        <item>purpurová</item>
+        <item>fialová</item>
+        <item>tmavofialová</item>
+        <item>indigo</item>
+        <item>modrá</item>
+        <item>svetlomodrá</item>
+        <item>azúrová</item>
+        <item>modrozelená</item>
+        <item>zelená</item>
+        <item>svetlozelená</item>
+        <item>limetková</item>
+        <item>žltá</item>
+        <item>jantárová</item>
+        <item>oranžová</item>
+        <item>tmavooranžová</item>
+        <item>hnedá</item>
+        <item>sivá</item>
+        <item>modrosivá</item>
+    </string-array>
+</resources>

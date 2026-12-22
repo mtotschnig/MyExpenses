@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="material_color_names">
+        <item>merah</item>
+        <item>magenta</item>
+        <item>ungu</item>
+        <item>ungu tua</item>
+        <item>indigo</item>
+        <item>biru</item>
+        <item>biru muda</item>
+        <item>sian</item>
+        <item>hijau kebiruan</item>
+        <item>hijau</item>
+        <item>hijau muda</item>
+        <item>hijau limau</item>
+        <item>kuning</item>
+        <item>amber</item>
+        <item>oranye</item>
+        <item>oranye tua</item>
+        <item>cokelat</item>
+        <item>abu-abu</item>
+        <item>abu-abu kebiruan</item>
+    </string-array>
+</resources>

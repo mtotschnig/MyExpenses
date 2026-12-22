@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  This file is part of My Expenses.
+  My Expenses is free software: you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation, either version 3 of the License, or
+  (at your option) any later version.
+
+  My Expenses is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License
+  along with My Expenses.  If not, see <http://www.gnu.org/licenses/>.
+ -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="UnusedResources">
+    <string name="help_menu_commands">Komande menija</string>
+    <string name="help_contextual_actions">Kontekstualne akcije</string>
+    <string name="help_contextual_actions_help">Meni za kontekstualne akcije prikazuje se dugim dodirom na stavku liste.</string>
+    <string name="help_form_fields">Polja obrasca</string>
+    <string name="cab_delete_help_text">Izbriši odabrane stavke.</string>
+    <string name="cab_edit_help_text">Uredi odabranu stavku.</string>
+    <string name="help_MyExpenses_title">Lista transakcija</string>
+    <string name="help_MyExpensesV2_accounts_info"><![CDATA[Upravljajte svojim računima i pratite svoju neto vrijednost. Prebacujte se između liste računa i bilansa stanja pomoću padajućeg menija na alatnoj traci. Koristite meni <img src="tune"> <b>%1$s</b> za grupisanje i sortiranje računa, a meni <img src="data"> <b>%2$s</b> za konfiguriranje vrsta, zastavica i valuta. Dodirnite račun da vidite njegov pregled ili ikonu <img src="ic_chevron_end"> za prikaz njegovih transakcija. Ikona <img src="more"> pruža dodatne akcije za svaki račun.]]></string>
+    <string name="help_MyExpensesV2_transactions_info">Pregledajte i upravljajte transakcijama za odabrani račun. Koristite plutajuće dugme akcije za dodavanje novih transakcija.</string>
+    <string name="help_MyExpensesV2_portfolio_info">Pratite svoje investicije u ovom portfoliju. Možete uvoziti trgovine i pregledati raspodjelu sredstava. Pregled računa vodi do ekrana s cijenama, gdje se može postaviti trenutna cijena sredstva.</string>
+    <string name="menu_import_trades_help_text">Uvezite investicione trgovine iz CSV datoteke u svoj portfolio.</string>
+    <string name="menu_sync_help_text">Pokrenite trenutnu sinhronizaciju sa servisom u oblaku konfiguriranim za trenutni račun.</string>
+    <string name="popup_MyExpenses_toolbar_intro">Dodirom na alatnu traku (naziv računa ili trenutno stanje) otvara se detaljan pregled računa i meni sa sljedećim stavkama:</string>
+    <string name="popup_MyExpenses_toolbar_copy_text">Kopiraj trenutno stanje u međumemoriju.</string>
+    <string name="popup_MyExpenses_toolbar_new_balance">Izračunaj razliku između trenutnog stanja i nove vrijednosti.</string>
+    <string name="menu_status_handle_help_text">Status transakcije označen je obojenim pravougaonikom: siva za neusklađeno, plava za proknjiženo, zelena za usklađeno. Dodirom na pravougaonik mijenja se status.</string>
+    <string name="menu_reset_help_text">Ova komanda izvozi sve transakcije trenutnog računa u datoteku na SD kartici u QIF ili CSV formatu. Možete odlučiti izbrisati izvezene transakcije, u kom slučaju se početno stanje automatski prilagođava. Alternativno, ako transakcije nisu izbrisane, bit će označene kao izvezene. Aplikacija Moji troškovi može odmah nakon izvoza podijeliti datoteku putem FTP-a, e-pošte ili bilo koje druge aplikacije za dijeljenje datoteka, ako to konfigurirate u Postavkama. Ako je aktivan filter pretrage, uzet će se u obzir samo transakcije obuhvaćene tim filterom.</string>
+    <string name="menu_grouping_help_text">Transakcije možete grupisati po danu, sedmici, mjesecu ili godini. Za svaku grupu izračunava se i prikazuje zbir prihoda, rashoda i prijenosa. Kada dodirnete zaglavlje grupe, grupa transakcija se sužava i prikazuje se samo zaglavlje. Dodirnite ponovo da je proširite.</string>
+    <string name="menu_sort_direction_help_text">Transakcije se mogu sortirati u rastućem (najstarije na vrhu) ili opadajućem (najnovije na vrhu) redoslijedu.</string>
+    <string name="menu_distribution_help_text">Prikazuje raspodjelu vaših rashoda po kategorijama. Također možete dugo dodirnuti zaglavlje grupe kako biste pregledali raspodjelu za određeni vremenski period.</string>
+    <string name="menu_budget_help_text">Upravljajte dnevnim, sedmičnim, mjesečnim ili godišnjim budžetima za trenutno prikazani račun.</string>
+    <string name="menu_history_help_text">Prikazuje dijagram novčanog toka: kako su se vaši rashodi i prihodi mijenjali tokom proteklih dana, sedmica, mjeseci ili godina.</string>
+    <string name="menu_manage_plans_help_text">Otvara listu šablona i planova, gdje ih možete primijeniti, urediti ili izbrisati, te definirati planove za buduće i ponavljajuće transakcije.</string>
+    <string name="menu_balance_help_text">Ova komanda otvara dijalog koji prikazuje posljednje usklađeno stanje i proknjiženo stanje. Proknjiženo stanje možete uporediti s izvodom banke i označiti sve proknjižene transakcije kao usklađene. Opciono možete odlučiti izbrisati usklađene transakcije.</string>
+    <string name="menu_print_help_text">Generira prikaz za štampanje trenutno prikazanih transakcija.</string>
+    <string name="menu_search_help_text">Ova stavka otvara podmeni koji vam omogućava definirati kriterije pretrage na osnovu kategorije, iznosa, bilješke, statusa, platioca/primaoca i načina plaćanja.</string>
+    <string name="cab_create_template_from_transaction_help_text">Definira novi šablon na osnovu odabrane transakcije. Zatražit će od vas naslov šablona.</string>
+    <string name="cab_clone_transaction_help_text">Odabrane transakcije bit će klonirane s trenutnim datumom i vremenom. Možete napraviti izmjene prije čuvanja kopije.</string>
+    <string name="cab_split_help_text">Kasnije možete urediti transakciju kako biste po potrebi dodali još stavki podjele.</string>
+    <string name="menu_scan_mode_help_text">Aktivirajte režim skeniranja radi brzog skeniranja računa.</string>
+    <string name="cab_link_help_text">Rashod na jednom računu može se povezati s prihodom na drugom računu. Ako računi imaju istu valutu, dvije transakcije moraju imati jednake iznose.</string>
+    <string name="help_ManageMethods_info">Ovaj ekran prikazuje unaprijed definirane načine plaćanja (Ček, Kreditna kartica, Depozit, Direktno zaduženje) i omogućava definiranje novih. Koristite plutajuće dugme akcije za otvaranje obrasca za kreiranje novog načina plaćanja.</string>
+    <string name="help_ManageParties_manage_info">Ovaj ekran prikazuje listu učesnika koji se koriste za automatsko dovršavanje polja Platilac/Primalac.</string>
+    <string name="help_ManageParties_select_mapping_info">Odaberite učesnika dodirom na njega.</string>
+    <string name="help_ManageParties_select_filter_info">Odaberite sve učesnike koje želite koristiti za filtriranje liste transakcija.</string>
+    <string name="help_ManageParties_floating_action_button">Koristite plutajuće dugme akcije za dodavanje nove stavke.</string>
+    <string name="help_fab_confirm_selection">Koristite plutajuće dugme akcije za potvrdu odabira.</string>
+    <string name="help_ManageParties_mergeMode_info_1">Odaberite duplirane učesnike koje želite spojiti.</string>
+    <string name="help_ManageParties_mergeMode_info_2">Bit će vam ponuđeno da odaberete koju varijantu želite zadržati.</string>
+    <string name="menu_merge_help_text">Ako se isti učesnik pojavljuje više puta na listi s različitim varijantama pisanja, možete ih spojiti u jednog.</string>
+    <string name="help_ManageTemplates_plans_title">Kalendarski prikaz plana</string>
+    <string name="help_ManageTemplates_planner_title">Predstojeća ponavljanja</string>
+    <string name="help_ManageTemplates_templates_info"><![CDATA[<img src="ic_menu_template">Iako se šabloni mogu kreirati iz transakcija putem njihovog kontekstualnog menija, ovdje možete kreirati nove šablone od početka (za transakcije ili prijenose) dodirom na plutajuće dugme akcije. Dodirom na šablon kreira se transakcija iz njega.<br><img src="ic_event">Plan je šablon za koji ste kreirali događaj (jednokratni ili ponavljajući) u kalendaru planera. Dodirom na plan otvara se kalendarski prikaz koji prikazuje prošle i predstojeće stavke plana.]]></string>
+    <string name="help_ManageTemplates_planner_intro">Dugim dodirom na otvorenu stavku pokreće se višestruki odabir. Dodirom na početak ili kraj raspona datuma možete proširiti raspon u prošlost ili budućnost.</string>
+    <string name="help_ManageTemplates_plans_intro">Svaki istaknuti datum predstavlja jedno izvršenje plana.</string>
+    <string name="help_ManageTemplates_plans_info_header">Stanje stavke označeno je sljedećim ikonama:</string>
+    <string name="help_ManageTemplates_plans_info_open">Stavka još nije primijenjena.</string>
+    <string name="help_ManageTemplates_plans_info_applied">Stavka je primijenjena.</string>
+    <string name="help_ManageTemplates_plans_info_cancelled">Stavka je otkazana, odnosno označili ste je za preskakanje. Za ovu stavku neće biti kreirana transakcija.</string>
+    <string name="cab_ManageTemplates_templates_create_instance_save_help_text">Primijeni odabrane šablone i odmah ih sačuvaj.</string>
+    <string name="cab_ManageTemplates_templates_create_instance_edit_help_text">Primijeni odabrani šablon i otvori obrazac za uređivanje gdje ga možete izmijeniti prije čuvanja.</string>
+    <string name="cab_ManageTemplates_delete_help_text">Izbriši odabrane šablone i sve povezane planove.</string>
+    <string name="cab_ManageTemplates_edit_help_text">Uredi odabrani šablon i kreiraj ili uredi povezani plan.</string>
+    <string name="cab_ManageTemplates_plans_create_instance_save_help_text">Kreiraj transakcije u vrijeme odabranih događaja i odmah ih sačuvaj.</string>
+    <string name="cab_ManageTemplates_plans_create_instance_edit_help_text">Kreiraj transakciju u vrijeme odabranog događaja i otvori obrazac za uređivanje gdje je možete izmijeniti prije čuvanja.</string>
+    <string name="cab_ManageTemplates_plans_cancel_plan_instance_help_text">Označi da za odabrane događaje ne treba kreirati transakcije. Ako su transakcije već kreirane za odabrane događaje, bit će izbrisane.</string>
+    <string name="cab_ManageTemplates_plans_reset_plan_instance_help_text">Ako su transakcije kreirane za odabrane događaje, bit će izbrisane; ako su označeni kao otkazani, oznake će biti uklonjene.</string>
+    <string name="cab_ManageTemplates_plans_edit_plan_instance_help_text">Uredi transakciju koja je kreirana za odabranu stavku plana.</string>
+    <string name="menu_ManageTemplates_templates_sort_help_text">Lista šablona može se sortirati po naslovu (abecedno), po iznosu, po učestalosti korištenja ili po vremenu posljednje primjene.</string>
+    <string name="help_ManageCategories_distribution_info">Ovaj ekran prikazuje raspodjelu vaših rashoda i prihoda po kategorijama, za sve transakcije na računu ili za određenu grupu. Ako proširite glavnu kategoriju na listi, kružni grafikon će prikazati raspodjelu njenih potkategorija. Ako odaberete kategoriju na listi, bit će istaknuta na grafikonu i obrnuto. Dugim dodirom na kategoriju prikazuje se zbirna lista transakcija dodijeljenih toj kategoriji.</string>
+    <string name="help_ManageCategories_select_mapping_info">Pored akcija koje možete izvršiti pri upravljanju kategorijama sa ekrana Postavke (kreiranje, uređivanje, brisanje), na ovom ekranu dodjeljujete transakciju odabranoj kategoriji jednostavnim dodirom na nju.</string>
+    <string name="help_ManageCategories_select_filter_info">Dodirnite stavku kako biste pokrenuli višestruki odabir.</string>
+    <string name="help_ManageCategories_manage_info">Ovaj ekran omogućava kreiranje, uređivanje i brisanje kategorija. Zadani primarni kriterij sortiranja na listi kategorija je broj korištenja kategorije (sekundarni je abecedni redoslijed). To vam omogućava brz pristup kategorijama koje najčešće koristite.</string>
+    <string name="help_ManageCategories_expand_collapse"><![CDATA[Dodirnite ikonu <img src="ic_expand_more">/<img src="ic_expand_less"> da proširite ili suzite kategoriju.]]></string>
+    <string name="help_ManageCategories_manage_context">Dodirnite stavku za prikaz kontekstualnog menija. Dugim dodirom pokrećete višestruki odabir.</string>
+    <string name="menu_ManageCategories_distribution_grouping_help_text">Postavite način grupisanja i prikažite raspodjelu po danu, sedmici, mjesecu ili godini.</string>
+    <string name="menu_back_help_text">Pređi na prethodnu grupu. Može se izvršiti i prevlačenjem slijeva nadesno.</string>
+    <string name="menu_forward_help_text">Pređi na sljedeću grupu. Može se izvršiti i prevlačenjem zdesna nalijevo.</string>
+    <string name="cab_ManageCategories_create_sub_cat_help_text">Otvara dijalog za kreiranje nove potkategorije ispod odabrane kategorije. Potkategorije se mogu ugnježdavati do proizvoljne dubine.</string>
+    <string name="cab_ManageCategories_move_help_text">Svaka kategorija (zajedno sa svojim potkategorijama) može se premjestiti u novu nadređenu kategoriju. Potkategorije se mogu pretvoriti u glavne kategorije.</string>
+    <string name="cab_ManageCategories_merge_help_text">Kategorije iste vrste mogu se spojiti.</string>
+    <string name="menu_categories_setup_default_help_text">Bit će uvezen skup zadanih kategorija.</string>
+    <string name="menu_categories_export_help_text">Kategorije će biti izvezene u QIF datoteku.</string>
+    <string name="menu_chart_help_text">Uključi ili isključi prikaz grafikona.</string>
+    <string name="cab_ManageCategories_select_filter_select_help_text">Odabrane kategorije koristit će se za filtriranje liste transakcija.</string>
+    <string name="menu_ManageCategories_search_help_text">Bit će prikazane samo glavne i potkategorije koje odgovaraju vašem upitu.</string>
+    <string name="menu_ManageCategories_sort_help_text">Lista kategorija može se sortirati po nazivu (abecedno), po učestalosti korištenja ili po vremenu posljednjeg dodjeljivanja transakcije.</string>
+    <string name="cab_ManageCategories_color_help_text">Glavnim kategorijama možete dodijeliti boju. Ta boja će se koristiti za prikaz kategorije na grafikonima. Potkategorije će koristiti nijanse boje svoje glavne kategorije.</string>
+    <string name="help_ExpenseEdit_transaction_title">Obrazac za transakcije</string>
+    <string name="help_ExpenseEdit_transfer_title">Obrazac za prijenose</string>
+    <string name="help_ExpenseEdit_split_title">Obrazac za podijeljene transakcije</string>
+    <string name="help_ExpenseEdit_splitPartCategory_title">Obrazac za stavke kategorije</string>
+    <string name="help_ExpenseEdit_splitPartTransfer_title">Obrazac za stavke prijenosa</string>
+    <string name="help_ExpenseEdit_templateCategory_title">Obrazac za šablone transakcija</string>
+    <string name="help_ExpenseEdit_templateTransfer_title">Obrazac za šablone prijenosa</string>
+    <string name="help_ExpenseEdit_templateSplit_title">Obrazac za šablone podijeljenih transakcija</string>
+    <string name="help_ExpenseEdit_transaction_info">Koristite ovaj obrazac za unos nove transakcije ili uređivanje postojeće. Koristite padajući meni na traci akcija za prebacivanje na obrazac za dodavanje novog prijenosa ili podijeljene transakcije.</string>
+    <string name="help_ExpenseEdit_templateCategory_info">Koristite ovaj obrazac za unos novog šablona ili uređivanje postojećeg. Koristite padajući meni na traci akcija za prebacivanje između šablona za transakcije, prijenose i podijeljene transakcije.</string>
+    <string name="help_ExpenseEdit_split_info">Podijeljena transakcija je jedna transakcija podijeljena na stavke, pri čemu svaka stavka može biti dodijeljena drugoj kategoriji ili prenesena na drugi račun.</string>
+    <string name="form_account_help_text">Odaberite račun kojem transakcija pripada.</string>
+    <string name="form_date_time_help_text">Unesite datum i vrijeme kada je transakcija izvršena.</string>
+    <string name="form_date_time_help_text_configuration">U postavkama možete isključiti unos vremena i omogućiti razlikovanje datuma knjiženja i datuma valute.</string>
+    <string name="form_date_time_help_text_link"><![CDATA[Ako je prekidač <img src="ic_hchain">/<img src="ic_hchain_broken"> u povezanom stanju, promjena datuma valute ili datuma knjiženja automatski ažurira i drugi datum.]]></string>
+    <string name="form_amount_switch_help_text">Koristite prekidač za prebacivanje između rashoda i prihoda.</string>
+    <string name="form_calculator_help_text"><![CDATA[Dugme <img src="?calcIcon"> otvara kalkulator.]]></string>
+    <string name="form_crstatus_help_text">Za transakcije na bankovnim računima možete promijeniti status transakcije u proknjiženo. Da biste ga postavili na usklađeno, morate koristiti komandu \"Uskladi račun\" iz liste transakcija. Ako je status postavljen na poništeno, transakcija se neće računati.</string>
+    <string name="form_comment_help_text">Unesite bilo kakvu bilješku o stavci.</string>
+    <string name="form_method_help_text">Ovo polje je dostupno samo ako je trenutni račun vrste koja je povezana s nekim načinom plaćanja. Zadano su samo bankovni računi povezani s načinima plaćanja (ček, kreditna kartica, depozit, direktno zaduženje). Idite na Postavke -&gt; Upravljanje -&gt; Načini plaćanja da konfigurirate vezu između vrsta računa i načina plaćanja. Kada odaberete način plaćanja koji je definiran kao numeriran, postaje dostupno dodatno polje za unos poziva na broj.</string>
+    <string name="form_attach_image_help_text"><![CDATA[Dugme <img src="android:ic_menu_camera"> omogućava vam priložiti sliku (npr. iz galerije ili kamere) uz stavku.]]></string>
+    <string name="form_default_action_help_text">Za svaki šablon možete konfigurirati hoće li kratak dodir na njega na listi šablona odmah sačuvati transakciju ili otvoriti obrazac za uređivanje gdje je možete izmijeniti prije čuvanja. Obje akcije su uvijek dostupne dugim dodirom.</string>
+    <string name="form_category_help_text">Ovo dugme otvara listu kategorija, gdje možete odabrati kategoriju koju želite dodijeliti transakciji.</string>
+    <string name="form_split_parts_heading_help_text_1">Koristite ikonu + za unos onoliko stavki podjele koliko je potrebno.</string>
+    <string name="form_split_parts_heading_help_text_2">Polje iznosa bit će automatski ažurirano zbirom stavki, osim ako ručno ne unesete iznos — u tom slučaju bit će prikazana razlika između zbira stavki i unesenog iznosa (neraspoređeni iznos).</string>
+    <string name="form_split_parts_heading_help_text_3">Podijeljenu transakciju možete sačuvati samo ako je cijeli iznos transakcije tačno raspoređen.</string>
+    <string name="form_ExpenseEdit_splitPartCategory_category_help_text">Odaberite kategoriju za ovu stavku podjele.</string>
+    <string name="form_transfer_from_account_transfer_to_account_help_text">Odaberite račune s kojeg i na koji se vrši prijenos.</string>
+    <string name="form_exchange_rate_help_text">Kurs možete unijeti u bilo kojem od oba smjera prijenosa. Inverzni kurs i iznos koji odgovara zavisnoj strani kursa izračunavaju se automatski.</string>
+    <string name="form_title_help_text">Unesite naslov koji jedinstveno određuje šablon.</string>
+    <string name="form_plan_help_text">Kada kreirate plan za šablon, on se dodaje u privatni kalendar kojim upravlja vaša aplikacija Kalendar. Plan možete definirati kao jednokratni događaj ili s dnevnim, sedmičnim, mjesečnim ili godišnjim ponavljanjem.</string>
+    <string name="form_plan_help_text_advanced">Nakon što sačuvate šablon, možete konfigurirati naprednije vrste ponavljanja koristeći svoju aplikaciju kalendara.</string>
+    <string name="form_plan_help_text_mode">Plan može biti postavljen kao automatski ili ručni. Kada nastupi termin automatskog plana, transakcija se kreira i dobijate obavještenje. Kada je plan ručni, također dobijate obavještenje koje vam ostavlja izbor da otkažete, izmijenite ili primijenite šablon.</string>
+    <string name="menu_save_help_text">Sačuvaj podatke i zatvori obrazac.</string>
+    <string name="menu_save_and_new_help_text">Ako je ovo označeno, nakon čuvanja podataka obrazac ostaje otvoren za kreiranje nove transakcije s istim podacima.</string>
+    <string name="menu_original_amount_help_text">Prikazuje polje za unos dodatnog iznosa. Na primjer, ako plaćate kreditnom karticom u stranoj valuti, možete zabilježiti originalnu cijenu pored iznosa zaduženog na kartici. Originalni iznos se zanemaruje pri izračunavanju zbirova.</string>
+    <string name="menu_equivalent_amount_help_text">Za izračunavanje sveukupnog zbira svih računa, transakcije na deviznim računima množe se kursom koji ste postavili za račun.</string>
+    <string name="menu_invert_transfer_help_text">Obrće smjer prijenosa zamjenom računa \'Sa računa\' i \'Na račun\'.</string>
+    <string name="form_ExpenseEdit_templateTransfer_foreign_currency_help_text">Ako se valute računa \'Sa računa\' i \'Na račun\' razlikuju, unosite iznos samo za jedan od njih. Drugi će biti izračunat kada primijenite šablon.</string>
+    <string name="form_goal_or_limit_help_text">Ovo polje omogućava unos pozitivnog cilja štednje ili negativnog kreditnog limita. U oba slučaja, na listi računa indikator napretka prikazuje udaljenost između trenutnog stanja i cilja ili limita.</string>
+    <string name="menu_templates_help_text">Otvara meni s listom svih šablona radi njihovog brzog učitavanja u obrazac.</string>
+    <string name="menu_create_template_from_transaction_help_text">Ako je ovo označeno, transakcija će biti sačuvana i kao šablon. Možete zadati njen naslov i opciono postaviti plan za automatsko ponavljanje.</string>
+    <string name="help_AccountEdit_title">Obrazac za račune</string>
+    <string name="form_AccountEdit_label_help_text">Naziv identificira račun na listi računa.</string>
+    <string name="form_description_help_text">Opis ima isključivo informativnu svrhu.</string>
+    <string name="form_AccountEdit_amount_switch_help_text">Koristite prekidač da započnete s negativnim početnim stanjem.</string>
+    <string name="form_currency_help_text">Odaberite valutu s ponuđene liste svih važećih valuta.</string>
+    <string name="form_AccountEdit_type_help_text">Možete definirati vrstu računa kao Gotovina, Banka, Ostala sredstva, Ostale obaveze ili Kreditna kartica. Vrsta određuje dostupne načine plaćanja koje možete konfigurirati u Postavke -&gt; Upravljanje -&gt; Načini plaćanja.</string>
+    <string name="form_AccountEdit_type_help_text_reconciliation">Funkcija usklađivanja dostupna je za sve račune osim gotovinskih: omogućava postavljanje statusa transakcije na proknjiženo kada je potvrđena i usklađivanje cijelog računa s izvodom banke pomoću komande \"Uskladi račun\".</string>
+    <string name="form_color_help_text">Na listi transakcija za račun, njegova boja koristit će se kao primarna boja korisničkog interfejsa.</string>
+    <string name="form_synchronization_help_text_select">Odaberite servis za sinhronizaciju u oblaku.</string>
+    <string name="form_synchronization_help_text_add">Servisi se mogu dodati sa ekrana Postavke.</string>
+    <string name="form_AccountEdit_active_tags_help_text">Svakom računu možete pridružiti jednu ili više aktivnih oznaka. Kada kreirate novu transakciju, ona se automatski označava tim oznakama na osnovu odabranog računa.</string>
+    <string name="menu_exclude_from_totals_help_text">Ako označite ovu opciju, ovaj račun neće biti uključen u zbirove po valutama.</string>
+    <string name="help_MethodEdit_title">Obrazac za načine plaćanja</string>
+    <string name="form_MethodEdit_label_help_text">Naziv identificira način plaćanja kada ga dodjeljujete transakciji.</string>
+    <string name="form_MethodEdit_type_help_text">Vrstom načina plaćanja određujete primjenjuje li se za rashode (isplata), prihode (uplata) ili oboje (neutralno).</string>
+    <string name="form_MethodEdit_numbered_help_text">Kada je način plaćanja numeriran, transakcije kojima je dodijeljen imat će dodatno polje za unos poziva na broj.</string>
+    <string name="form_MethodEdit_account_types_help_text">Odaberite vrste računa na koje se ovaj način plaćanja primjenjuje.</string>
+    <string name="help_ManageCurrencies_info">Za svaku valutu možete promijeniti broj decimalnih mjesta. Na primjer, ako za euro trebate računati 1/10 centa, odnosno 1/1000 eura, postavite broj na tri. Postojeći računi koji koriste tu valutu preći će na novu postavku.</string>
+    <string name="help_ManageCurrencies_symbol">Također možete konfigurirati simbol valute koji se koristi pri formatiranju iznosa u određenoj valuti.</string>
+    <string name="help_ManageCurrencies_new">Za prilagođene valute dodatno definirate naziv, koji se prikazuje u menijima za odabir valute, i slovnu oznaku, koja se po pravilu sastoji od tri znaka.</string>
+    <string name="help_ManageStaleImages_info">Ovaj ekran vam omogućava upravljanje datotekama slika preostalim od izbrisanih transakcija. Dugim dodirom na stavke možete ih izbrisati ili premjestiti iz (možda interne) pohrane u folder za sigurnosne kopije (%s) na vanjskoj pohrani.</string>
+    <string name="help_CsvImportActivity_info"><![CDATA[Nakon što odaberete datoteku koju želite uvesti, potrebno je konfigurirati kodiranje datoteke (UTF-8 ili ISO-8859-1), znak koji razdvaja polja (zarez, tačka-zarez ili tabulator) i format datuma. Podaci se mogu uvesti u postojeći račun ili u novi, za koji možete konfigurirati valutu i vrstu računa.<br><br>Nakon što dodirnete dugme Obradi na traci akcija, podaci će biti prikazani u tabeli. Prije pokretanja uvoza putem dugmeta na traci akcija, možete odabrati redove koje želite odbaciti i mapirati kolone na odgovarajuća polja podataka.<br><br>Kada odbacite prvi red, bit ćete upitani želite li da se tretira kao zaglavlje — u tom slučaju će <i>Moji troškovi</i> pokušati automatski mapirati kolone na osnovu sadržaja ćelija zaglavlja. Također će zapamtiti vaše mapiranje na osnovu zaglavlja i vratiti ga kada sljedeći put uvezete datoteku s istim formatom zaglavlja.]]></string>
+    <string name="help_ExportDialog_date_format"><![CDATA[Tekst se može staviti pod jednostruke navodnike (\') kako bi se izbjeglo tumačenje. \'\' (dva jednostruka navodnika) predstavljaju jedan jednostruki navodnik. Pogledajte potpunu <a href="%s">specifikaciju</a> za više detalja ili kontaktirajte support@myexpenses.mobi za pomoć.]]></string>
+    <string name="menu_create_account_help_text">Kreirajte novi račun. Besplatna verzija ograničena je na pet računa.</string>
+    <string name="cab_close_reopen_help_text">Zatvaranjem računa sprječavate bilo kakve izmjene (dodavanja, brisanja, uređivanja) njegovih podataka, ali on i dalje učestvuje u svim statističkim proračunima.</string>
+    <string name="help_ManageSyncBackends_intro">Moji troškovi omogućava konfiguriranje različitih servisa za sinhronizaciju za svaki račun. Na primjer, možete sinhronizirati jedan račun s dijeljenim folderom, a drugi s privatnim. Na ovom ekranu dodajete ili uklanjate servise za sinhronizaciju te pokrećete ili zaustavljate sinhronizaciju s udaljenim računima. Iako se sinhronizacija odvija automatski u redovnim intervalima, ovdje je možete pokrenuti i ručno. Imajte na umu da aplikacija Moji troškovi treba potpunu kontrolu nad udaljenim folderom. Ne biste trebali koristiti druge alate ili interfejse za izmjenu njegovog sadržaja, jer će to najvjerovatnije dovesti do grešaka pri sinhronizaciji.</string>
+    <string name="help_ManageSyncBackends_webdav">Ako vaš pružalac pohrane u oblaku podržava ovaj protokol, Moji troškovi može sinhronizirati podatke s njim. Jednostavno unesite URL foldera s vašim korisničkim imenom i lozinkom. Ako koristite https, a vaš web-server koristi samopotpisani certifikat, moći ćete mu izričito ukazati povjerenje.</string>
+    <string name="help_ManageSyncBackends_drive">Odaberite bilo koji folder u vašem vlasništvu ili folder podijeljen s vama.</string>
+    <string name="help_ManageSyncBackends_encryption">Za svaki servis možete postaviti drugu lozinku za šifriranje podataka sinhronizacije. Postojeći servis ne možete prebaciti iz nešifriranog u šifrirani — u tom slučaju morate kreirati novi servis. Ako koristite čuvanje automatskih sigurnosnih kopija na servisu za sinhronizaciju, te datoteke nisu šifrirane lozinkom tog servisa. Umjesto toga, možete postaviti lozinku koja vrijedi za sve sigurnosne kopije u odjeljku Sigurnost na ekranu Postavke.</string>
+    <string name="help_ManageSyncBackends_saf">Ova opcija omogućava odabir foldera putem Androidovog birača datoteka. Najkorisnija je ako imate instaliranu aplikaciju za pohranu u oblaku koja podržava odabir foldera za čuvanje sadržaja, kao što je Nextcloud.</string>
+    <string name="menu_create_sync_backend_help_text">Iz podmenija odaberite vrstu servisa za sinhronizaciju koji želite dodati i unesite detalje specifične za svaki.</string>
+    <string name="cab_sync_now_help_text">Pokrenite trenutnu sinhronizaciju s odabranim servisom.</string>
+    <string name="cab_remove_help_text">Uklonite odabrani servis.</string>
+    <string name="cab_sync_download_help_text">Preuzmite račun koji je dostupan na servisu. Račun će biti kreiran lokalno i konfiguriran za sinhronizaciju sa servisom.</string>
+    <string name="cab_sync_link_help_text">Pokrenite sinhronizaciju za račun koji postoji i lokalno i udaljeno. Prilikom prve sinhronizacije morate odlučiti hoće li se zadržati lokalni ili udaljeni podaci.</string>
+    <string name="cab_sync_unlink_help_text">Odabrani račun više se neće sinhronizirati sa servisom</string>
+    <string name="help_HistoryActivity_info">Ovaj ekran prikazuje vaš novčani tok — kako se vaši rashodi i prihodi mijenjaju kroz godine, mjesece, sedmice ili dane.</string>
+    <string name="menu_HistoryActivity_grouping_help_text">Prebacujte se između dnevnog, sedmičnog, mjesečnog ili godišnjeg grupisanja podataka o novčanom toku.</string>
+    <string name="menu_HistoryActivity_history_show_balance_help_text">Uključi ili isključi prikaz stanja.</string>
+    <string name="menu_HistoryActivity_history_transfers_help_text">Odredite trebaju li se prijenosi tretirati kao redovan prihod ili rashod.</string>
+    <string name="help_BudgetActivity_info" tools:ignore="UnusedResources">Definiranjem budžeta određujete ukupan iznos koji želite potrošiti tokom zadanog perioda. Također možete dodijeliti iznose kategorijama i potkategorijama, a zatim pratiti koliko ste potrošili i koliko vam je preostalo.</string>
+    <string name="help_Budget_amount_click">Dodirom na budžetirane iznose možete ih promijeniti.</string>
+    <string name="help_Budget_amount_click_1">Promjena iznosa nikada ne utiče na prošle periode. Osim ako ne odlučite postaviti ga samo za trenutni period, uticat će i na buduće periode.</string>
+    <string name="help_Budget_spent_click">Dodirom na potrošene iznose prikazuju se sve transakcije relevantne za trenutni budžet i odgovarajuću kategoriju.</string>
+    <string name="cab_show_transactions_help_text">Otvara dijalog s listom svih transakcija dodijeljenih odabranoj kategoriji na trenutnom računu.</string>
+    <string name="menu_BudgetActivity_back_forward_help_text">Uporedite budžet s potrošnjom u prošlim i budućim periodima.</string>
+    <string name="menu_BudgetActivity_edit_help_text">Izmijenite definiciju budžeta.</string>
+    <string name="menu_budget_allocated_only_help_text">Aktiviranjem ove opcije prikazuju se samo kategorije kojima je dodijeljen neki iznos.</string>
+    <string name="menu_BudgetActivity_delete_help_text">Trenutno prikazani budžet bit će izbrisan.</string>
+    <string name="menu_BudgetActivity_rollover_help_text">Ako potrošite manje ili više od budžeta, razliku možete prenijeti u sljedeći period, čime se iznos koji tamo možete rasporediti povećava ili smanjuje. Postoje tri opcije:</string>
+    <string name="menu_BudgetActivity_rollover_total">Prenosi se samo ostatak ukupnog budžeta, tako da se povećava ili smanjuje samo ukupan budžet za sljedeći period.</string>
+    <string name="menu_BudgetActivity_rollover_categories">Prenosi se ostatak za svaku kategoriju, što utiče na odgovarajuću raspodjelu u sljedećem periodu.</string>
+    <string name="menu_BudgetActivity_rollover_edit">Ova opcija omogućava precizno konfiguriranje prijenosa ostatka. Na primjer, možete postaviti djelimičan prijenos samo za neke kategorije ili potkategorije, a preostali dio prenijeti na ukupan budžet.</string>
+    <string name="help_ManageBudgets_title">Lista svih budžeta</string>
+    <string name="help_ManageBudgets_info">Ovaj ekran prikazuje pregled svih budžeta koje ste kreirali. Koristite plutajuće dugme akcije za kreiranje novog budžeta. Dodirom na stavku liste prikazuje se pojedinačni budžet.</string>
+    <string name="help_BudgetEdit_title">Obrazac za budžete</string>
+    <string name="help_BudgetEdit_info">Koristite ovaj obrazac za kreiranje novog budžeta ili uređivanje postojećeg.</string>
+    <string name="form_BudgetEdit_title_help_text">Naslov budžeta pomaže u njegovom prepoznavanju na listi budžeta.</string>
+    <string name="form_BudgetEdit_amount_help_text">Koliko novca je na raspolaganju u okviru ovog budžeta.</string>
+    <string name="form_BudgetEdit_accounts_help_text">Budžet može biti ograničen na jedan račun, obuhvatati sve račune u istoj valuti ili se odnositi na ukupan zbir svih valuta.</string>
+    <string name="form_BudgetEdit_filter_help_text">Budžeti se mogu filtrirati po kategorijama, učesnicima, načinima plaćanja ili statusima. U obzir se uzimaju samo transakcije koje odgovaraju tim filterima.</string>
+    <string name="form_BudgetEdit_type_help_text">Budžet može biti redovan (dnevni, sedmični, mjesečni, godišnji) ili jednokratan. Za jednokratne budžete navodite početak i kraj trajanja. Redovan budžet (koji nije filtriran) može se postaviti kao zadani: tada lista transakcija (ako je konfigurirana da grupiše podatke po danu, sedmici, mjesecu ili godini) prikazuje napredak tog budžeta za svaki period.</string>
+    <string name="cab_remap_help_text">Koristite komande u ovom podmeniju ako želite promijeniti odabrano svojstvo (račun, kategoriju, platioca/primaoca ili način plaćanja) za sve odabrane transakcije.</string>
+    <string name="form_tags_help_text">Ikona + omogućava odabir postojećih i kreiranje novih oznaka. Ikona x na svakoj oznaci uklanja vezu između transakcije i te oznake.</string>
+    <string name="help_ManageTags_select_filter_info">Odaberite ili uklonite oznake za filtriranje liste transakcija dodirom na njih.</string>
+    <string name="help_ManageTags_manage_info">Kreirajte nove oznake unosom u tekstualno polje.</string>
+    <string name="help_ManageTags_select_mapping_info">Dodijelite ili uklonite oznake dodirom na njih. Koristite plutajuće dugme akcije za potvrdu dodjele.</string>
+    <string name="help_ManageTags_context_menu_info">Dodirnite ikonu &lt;img src=more&gt; za uređivanje, dodjelu boje ili brisanje oznake.</string>
+    <string name="help_debt_managment">Povežite dugove s učesnicima, pregledajte listu transakcija i izračunajte preostalo stanje.</string>
+    <string name="cab_debts_help_text">Ovaj podmeni omogućava definiranje novih dugova povezanih s odabranim učesnikom i upravljanje postojećim dugovima: pregled historije transakcija i preostalog stanja, te njihovo uređivanje, zatvaranje ili brisanje.</string>
+    <string name="form_DebtEdit_label_help_text">Naziv omogućava odabir duga na obrascu za transakcije kako biste označili transakciju kao otplatu.</string>
+    <string name="form_DebtEdit_amount_help_text">Unesite početni iznos duga. Transakcije povezane s dugom smanjivat će ili povećavati stanje. Koristite prekidač za razlikovanje dugova koje vi dugujete od onih koji se duguju vama. Ako odaberete valutu različitu od vaše domaće valute, dug će biti vidljiv samo na računima u istoj valuti.</string>
+    <string name="form_DebtEdit_date_help_text">Unesite datum kada je dug nastao.</string>
+    <string name="help_SetupSync_info">Ovaj ekran vam omogućava odabir podataka koje želite sinhronizirati između uređaja i servisa. Prikazuje sve račune na vašem uređaju koji još nisu sinhronizirani s drugim servisima, kao i sve račune pohranjene na servisu. Dodirom na &lt;img src=ic_hchain_broken&gt; / &lt;img src=ic_hchain&gt; birate ili uklanjate račun iz sinhronizacije. Ako odaberete račun koji već postoji i lokalno i udaljeno, morate odlučiti trebaju li na početku podaci s uređaja zamijeniti postojeće podatke na servisu ili obrnuto.</string>
+    <string name="menu_parent_category_selection_help_text">Ovom opcijom prilagođavate dodir na kategoriju koja ima potkategorije: ako je označena, kratak dodir bira kategoriju; ako nije označena, kratak dodir proširuje ili sužava kategoriju. U drugom slučaju, odabir je dostupan iz kontekstualnog menija.</string>
+    <string name="cab_ManageCategories_select_help_text">Dodijelite odabranu kategoriju transakciji i vratite se na obrazac transakcije.</string>
+    <string name="help_WebUI_info_1">Otvorite URL prikazan u podnaslovu u web-pregledniku na vašem računaru.</string>
+    <string name="help_WebUI_info_2">Web korisnički interfejs trenutno ne podržava prijenose niti podijeljene transakcije.</string>
+    <string name="help_WebUI_info_3">Možete postaviti lozinku za zaštitu pristupa. U dijalogu koji prikazuje web-preglednik uzima se u obzir samo lozinka, dok se korisničko ime zanemaruje.</string>
+    <string name="help_WebUI_info_4">Pri prikazivanju transakcija za odabrani račun, web korisnički interfejs koristit će iste filtere koje ste postavili u aplikaciji na Android uređaju.</string>
+    <string name="cab_MyExpenses_select_help_text">Višestruki odabir može se pokrenuti odabirom ove komande ili dugim dodirom na stavku liste.</string>
+    <string name="help_DebtOverview_info">Dodirnite stavku da je proširite ili suzite.</string>
+    <string name="debt_help_overflow">Za svaki dug koristite meni u gornjem desnom uglu da ga uredite, zatvorite, izbrišete ili podijelite. Dugovi u stranim valutama mogu se opciono prikazivati s protuvrijednostima u domaćoj valuti.</string>
+    <string name="menu_show_all_help_text">Dugovi koji su zatvoreni ili otplaćeni (njihovo stanje je 0) bit će prikazani samo ako je ova opcija označena.</string>
+    <string name="menu_type_filter_help_text">Kada je ova opcija aktivirana, možete odabrati prikaz samo kategorija rashoda, prihoda ili prijenosa.</string>
+    <string name="menu_aggregate_neutral_categories_help_text">Transakcije dodijeljene kategorijama prihoda uvijek se računaju kao prihod, a transakcije dodijeljene kategorijama rashoda uvijek kao rashod. Ova opcija omogućava konfiguriranje načina na koji se računaju transakcije dodijeljene neutralnim kategorijama: zadano, ako su pozitivne predstavljaju prihod, a ako su negativne rashod. Međutim, ako je ova opcija aktivirana, uvijek se uključuju i u zbir prihoda i u zbir rashoda.</string>
+    <string name="cab_MyExpenses_filter_help_text">Pretraga transakcija s istim svojstvima.</string>
+    <string name="menu_archive_help_text">Nakon odabira raspona datuma, sve transakcije za taj period bit će objedinjene u jednu zbirnu stavku Arhiva na vašoj listi transakcija. Dodirnite stavku Arhiva da pregledate sadržane transakcije ili koristite njen meni da je raspakujete ili izbrišete.</string>
+    <string name="fab_create_portfolio_help_text">Kreirajte portfolio za praćenje investicija, dionica ili drugih negotovinskih sredstava. Besplatna verzija ograničena je na jedan portfolio.</string>
+    <string name="fab_expense_help_text">Kreiraj novu transakciju rashoda.</string>
+    <string name="fab_income_help_text">Kreiraj novu transakciju prihoda.</string>
+    <string name="fab_transfer_help_text">Kreiraj prijenos između dva računa.</string>
+    <string name="fab_split_help_text">Kreiraj podijeljenu transakciju kako biste zasebno kategorizirali dijelove jednog rashoda ili prihoda.</string>
+    <string name="fab_scan_help_text">Skeniraj račun za automatsko izdvajanje podataka pomoću OCR-a.</string>
+    <string name="fab_trade_buy_help_text">Zabilježite kupovinu sredstva u svom portfoliju.</string>
+    <string name="fab_trade_sell_help_text">Zabilježite prodaju sredstva u svom portfoliju.</string>
+    <string name="fab_trade_deposit_help_text">Dodajte gotovinu na stanje vašeg portfolija.</string>
+    <string name="fab_trade_withdraw_help_text">Povucite gotovinu sa stanja vašeg portfolija.</string>
+    <string name="fab_trade_transfer_help_text">Prenesite sredstva između portfolija.</string>
+    <string name="menu_ManageBudgets_grouping_help_text">Lista budžeta može se grupisati po računu ili po vrsti budžeta.</string>
+    <string name="help_PriceHistory_info">Devizni računi mogu se konfigurirati za korištenje dinamičkih kurseva valuta. Za svaki dan možete preuzeti ili unijeti određeni kurs u odnosu na vašu domaću valutu. Ovaj ekran prikazuje sačuvane kurseve za datu valutu za svaki dan unazad do datuma najstarije transakcije. Izvor kursa označen je na sljedeći način:</string>
+    <string name="cab_PriceHistory_download_help_text">Preuzmite kurs za dati datum od konfiguriranog provajdera. Neki provajderi ne pružaju kurseve za svaki datum (npr. za vikende ili državne praznike), već vraćaju raniji kurs.</string>
+    <string name="cab_PriceHistory_add_help_text">Ručno unesite kurs za dati datum. Kurs koji unese korisnik ima prednost u odnosu na preuzete kurseve.</string>
+    <string name="dynamic_exchange_rate_help_text_1">Ako je devizni račun konfiguriran da koristi dinamičke kurseve, možete postaviti određenu protuvrijednost za svaku transakciju.</string>
+    <string name="dynamic_exchange_rate_help_text_2">Trenutna vrijednost deviznog računa s dinamičkim kursevima izračunava se na osnovu najnovijeg kursa.</string>
+    <string name="dynamic_exchange_rate_help_text_3">Opcija %s omogućava vam praćenje ažurne neto vrijednosti svih vaših računa.</string>
+    <string name="help_user_exchange_rate">Ovaj kurs unio je korisnik prilikom uređivanja protuvrijednosti transakcije.</string>
+    <string name="help_calculated_exchange_rate">Ovaj kurs automatski je izračunat iz postojećih kurseva kada je promijenjena domaća valuta.</string>
+    <string name="help_PrintLayoutConfiguration_info">Širina kolona može se mijenjati prevlačenjem crnog pravougaonika između kolona. Ikone &lt;img src=add_column_start&gt; i &lt;img src=add_column_end&gt; omogućavaju dodavanje novih kolona. Polja se mogu prevlačiti i ispustiti na novu poziciju ili u područje za brisanje. Ako ispustite polje preko drugog polja, kreirate kombinirano polje, odnosno ta dva polja bit će štampana zajedno u istom redu.</string>
+    <string name="account_types_help_v2">Vrste računa razvrstavaju račune kao
+        \n\u2022 <b>Aktivu</b> (ono što posjedujete, poput gotovine, bankovnih računa ili investicija) ili kao
+        \n\u2022 <b>Pasivu</b> (ono što dugujete, poput kreditnih kartica ili kredita).
+        \nMožete dodati prilagođene vrste i postaviti njihov redoslijed, što prvenstveno utiče na način njihovog prikaza u bilansu stanja.</string>
+    <string name="account_flags_help_v2">Zastavice vam omogućavaju konfiguriranje vidljivosti i prioriteta računa:
+        \n\u2022 Sakrijte račune koji se rijetko koriste, pri čemu i dalje možete odabrati hoće li skriveni računi biti uključeni u zbirne račune i bilans stanja.
+        \n\u2022 Dajte prednost omiljenim računima pri odabiru računa na obrascu za transakcije.
+        \nZastavice možete koristiti i za označavanje računa koji pripadaju određenoj namjeni, poput kućnih u odnosu na lične račune, pa naizmjenično prikazivati samo jedne ili druge.</string>
+    <string name="menu_balance_sheet_help_text">"Bilans stanja prikazuje neto vrijednost svih vaših računa kao razliku između Aktive (onoga što posjedujete) i Pasive (onoga što dugujete). On odražava vašu finansijsku poziciju u odabranom trenutku — bilo u prošlosti, sadašnjosti ili čak u budućnosti. Na prikaz bilansa stanja utiču i zastavice (koje mogu promijeniti uključivanje računa u zbirove)."</string>
+    <string name="menu_balance_sheet_help_text_date">Dodirnite datum kako biste odabrali drugi datum.</string>
+    <string name="cab_flag_help_text">Dodijelite zastavicu odabranom računu, npr. Omiljeno ili Neaktivno.</string>
+    <string name="form_payer_or_payee_help_text"><![CDATA[Ovo polje vam omogućava odabrati ili kreirati platioca/primaoca. Počnite kucati ime i pojavit će se prijedlozi. Ako ne odaberete nijedan prijedlog, kreira se novi učesnik. Ako odaberete prijedlog, prikazuje se kao oznaka (čip).
+        <br><img src="ic_menu_edit"> Izmijenite detalje odabranog učesnika.
+        <br><img src="ic_menu_close_clear_cancel"> Uklonite trenutni odabir. Tekstualno polje će se zatim ponovo pojaviti.]]></string>
+</resources>
