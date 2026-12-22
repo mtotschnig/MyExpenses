@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="UnusedResources, InconsistentArrays">
+    <!-- Main category -->
+    <string name="Main_1">Ostali prihodi</string>
+    <!-- Subcategory under "Other income" -->
+    <string name="Sub_1_1">Naknada za nezaposlene</string>
+    <!-- Subcategory under "Other income" -->
+    <string name="Sub_1_2">Porodični dodatak</string>
+    <!-- Subcategory under "Other income" -->
+    <string name="Sub_1_3">Poreski kredit</string>
+    <!-- Subcategory under "Other income" -->
+    <string name="Sub_1_4">Igre na sreću</string>
+    <!-- Subcategory under "Other income" -->
+    <string name="Sub_1_5">Uzajamno osiguranje</string>
+    <!-- Subcategory under "Other income" -->
+    <string name="Sub_1_6">Socijalno osiguranje</string>
+    <!-- Main category -->
+    <string name="Main_2">Penzionisanje</string>
+    <!-- Subcategory under "Retirement" -->
+    <string name="Sub_2_1">Penzioni fond</string>
+    <!-- Subcategory under "Retirement" -->
+    <string name="Sub_2_2">Penzija</string>
+    <!-- Subcategory under "Retirement" -->
+    <string name="Sub_2_3">Dodatna penzija</string>
+    <!-- Main category -->
+    <string name="Main_3">Prihodi od investicija</string>
+    <!-- Subcategory under "Investment income" -->
+    <string name="Sub_3_1">Dividenda</string>
+    <!-- Subcategory under "Investment income" -->
+    <string name="Sub_3_2">Kamata</string>
+    <!-- Subcategory under "Investment income" -->
+    <string name="Sub_3_3">Kapitalni dobitak</string>
+    <!-- Main category -->
+    <string name="Main_4">Plata</string>
+    <!-- Subcategory under "Salary" -->
+    <string name="Sub_4_1">Prekovremeni rad</string>
+    <!-- Subcategory under "Salary" -->
+    <string name="Sub_4_2">Regres</string>
+    <!-- Subcategory under "Salary" -->
+    <string name="Sub_4_3">Razne premije</string>
+    <!-- Subcategory under "Salary" -->
+    <string name="Sub_4_4">Bonus za učinak</string>
+    <!-- Subcategory under "Salary" -->
+    <string name="Sub_4_5">Neto plata</string>
+    <!-- Main category -->
+    <string name="Main_5">Razni prihodi</string>
+    <!-- Subcategory under "Misc. income" -->
+    <string name="Sub_5_1">Pokloni</string>
+    <!-- Subcategory under "Misc. income" -->
+    <string name="Sub_5_2">Povrat novca</string>
+    <!-- Subcategory under "Misc. income" -->
+    <string name="Sub_5_3">Prodaja polovnih stvari</string>
+    <!-- Main category -->
+    <string name="Main_6">Hrana</string>
+    <!-- Subcategory under "Food" -->
+    <string name="Sub_6_1">Bar</string>
+    <!-- Subcategory under "Food" -->
+    <string name="Sub_6_2">Pekara</string>
+    <!-- Subcategory under "Food" -->
+    <string name="Sub_6_3">Kantina</string>
+    <!-- Subcategory under "Food" -->
+    <string name="Sub_6_4">Slatkiši</string>
+    <!-- Subcategory under "Food" -->
+    <string name="Sub_6_5">Namirnice</string>
+    <!-- Subcategory under "Food" -->
+    <string name="Sub_6_6">Restoran</string>
+    <!-- Subcategory under "Food" -->
+    <string name="Sub_6_7">Samoposluga</string>
+    <!-- Subcategory under "Food" -->
+    <string name="Sub_6_8">Supermarket</string>
+    <!-- Main category -->
+    <string name="Main_7">Kućni ljubimci</string>
+    <!-- Subcategory under "Pets" -->
+    <string name="Sub_7_1">Hrana</string>
+    <!-- Subcategory under "Pets" -->
+    <string name="Sub_7_2">Razne potrepštine</string>
+    <!-- Subcategory under "Pets" -->
+    <string name="Sub_7_3">Njega i šišanje</string>
+    <!-- Subcategory under "Pets" -->
+    <string name="Sub_7_4">Veterinar</string>
+    <!-- Main category -->
+    <string name="Main_8">Osiguranje</string>
+    <!-- Subcategory under "Insurance" -->
+    <string name="Sub_8_1">Automobil</string>
+    <!-- Subcategory under "Insurance" -->
+    <string name="Sub_8_2">Zdravlje</string>
+    <!-- Subcategory under "Insurance" -->
+    <string name="Sub_8_3">Kuća</string>
+    <!-- Subcategory under "Insurance" -->
+    <string name="Sub_8_4">Građanska odgovornost</string>
+    <!-- Subcategory under "Insurance" -->
+    <string name="Sub_8_5">Život</string>
+    <!-- Main category -->
+    <string name="Main_9">Automobil</string>
+    <!-- Subcategory under "Car" -->
+    <string name="Sub_9_1">Gorivo</string>
+    <!-- Subcategory under "Car" -->
+    <string name="Sub_9_2">Popravke</string>
+    <!-- Subcategory under "Car" -->
+    <string name="Sub_9_3">Održavanje</string>
+    <!-- Subcategory under "Car" -->
+    <string name="Sub_9_4">Parking</string>
+    <!-- Subcategory under "Car" -->
+    <string name="Sub_9_5">Kazne</string>
+    <!-- Main category -->
+    <string name="Main_10">Pokloni</string>
+    <!-- Main category -->
+    <string name="Main_11">Djeca</string>
+    <!-- Subcategory under "Children" -->
+    <string name="Sub_11_1">Dadilja</string>
+    <!-- Subcategory under "Children" -->
+    <string name="Sub_11_2">Školovanje</string>
+    <!-- Main category -->
+    <string name="Main_12">Obrazovanje</string>
+    <!-- Subcategory under "Studies" -->
+    <string name="Sub_12_1">Časovi</string>
+    <!-- Subcategory under "Studies" -->
+    <string name="Sub_12_2">Školarina</string>
+    <!-- Subcategory under "Studies" -->
+    <string name="Sub_12_3">Knjige</string>
+    <!-- Main category -->
+    <string name="Main_13">Finansijski troškovi</string>
+    <!-- Subcategory under "Financial expenses" -->
+    <string name="Sub_13_1">Bankarske provizije</string>
+    <!-- Subcategory under "Financial expenses" -->
+    <string name="Sub_13_2">Kredit / Hipoteka</string>
+    <!-- Subcategory under "Financial expenses" -->
+    <string name="Sub_13_3">Naknade</string>
+    <!-- Subcategory under "Financial expenses" -->
+    <string name="Sub_13_4">Povrat</string>
+    <!-- Main category -->
+    <string name="Main_14">Poslovni troškovi</string>
+    <!-- Subcategory under "Professional expenses" -->
+    <string name="Sub_14_1">Nepovratni</string>
+    <!-- Subcategory under "Professional expenses" -->
+    <string name="Sub_14_2">Povratni</string>
+    <!-- Main category -->
+    <string name="Main_15">Porezi</string>
+    <!-- Subcategory under "Taxes" -->
+    <string name="Sub_15_1">Porez na dohodak</string>
+    <!-- Subcategory under "Taxes" -->
+    <string name="Sub_15_2">Porez na imovinu</string>
+    <!-- Subcategory under "Taxes" -->
+    <string name="Sub_15_3">Porez na promet</string>
+    <!-- Main category -->
+    <string name="Main_16">Stanovanje</string>
+    <!-- Subcategory under "Housing" -->
+    <string name="Sub_16_1">Hotel</string>
+    <!-- Subcategory under "Housing" -->
+    <string name="Sub_16_2">Kirija</string>
+    <!-- Subcategory under "Housing" -->
+    <string name="Sub_16_3">TV</string>
+    <!-- Subcategory under "Housing" -->
+    <string name="Sub_16_4">Namještaj</string>
+    <!-- Subcategory under "Housing" -->
+    <string name="Sub_16_5">Komunalije</string>
+    <!-- Subcategory under "Housing" -->
+    <string name="Sub_16_6">Grijanje</string>
+    <!-- Subcategory under "Housing" -->
+    <string name="Sub_16_7">Dekoracija</string>
+    <!-- Subcategory under "Housing" -->
+    <string name="Sub_16_8">Voda</string>
+    <!-- Subcategory under "Housing" -->
+    <string name="Sub_16_9">Struja</string>
+    <!-- Subcategory under "Housing" -->
+    <string name="Sub_16_10">Bijela tehnika</string>
+    <!-- Subcategory under "Housing" -->
+    <string name="Sub_16_11">Oprema</string>
+    <!-- Subcategory under "Housing" -->
+    <string name="Sub_16_12">Plin</string>
+    <!-- Subcategory under "Housing" -->
+    <string name="Sub_16_13">Bašta</string>
+    <!-- Subcategory under "Housing" -->
+    <string name="Sub_16_14">Kućna pomoćnica</string>
+    <!-- Subcategory under "Housing" -->
+    <string name="Sub_16_15">Telefon</string>
+    <!-- Subcategory under "Housing" -->
+    <string name="Sub_16_16">Mobilni telefon</string>
+    <!-- Main category -->
+    <string name="Main_17">Slobodno vrijeme</string>
+    <!-- Subcategory under "Leisures" -->
+    <string name="Sub_17_1">Bilijar</string>
+    <!-- Subcategory under "Leisures" -->
+    <string name="Sub_17_2">Kuglanje</string>
+    <!-- Subcategory under "Leisures" -->
+    <string name="Sub_17_3">Filmovi</string>
+    <!-- Subcategory under "Leisures" -->
+    <string name="Sub_17_4">Noćni klub</string>
+    <!-- Subcategory under "Leisures" -->
+    <string name="Sub_17_5">IT</string>
+    <!-- Subcategory under "Leisures" -->
+    <string name="Sub_17_6">Igre</string>
+    <!-- Subcategory under "Leisures" -->
+    <string name="Sub_17_7">Knjige</string>
+    <!-- Subcategory under "Leisures" -->
+    <string name="Sub_17_8">Parkovi</string>
+    <!-- Subcategory under "Leisures" -->
+    <string name="Sub_17_9">Koncerti</string>
+    <!-- Subcategory under "Leisures" -->
+    <string name="Sub_17_10">Sport</string>
+    <!-- Subcategory under "Leisures" -->
+    <string name="Sub_17_11">Video</string>
+    <!-- Subcategory under "Leisures" -->
+    <string name="Sub_17_12">Putovanja</string>
+    <!-- Subcategory under "Leisures" -->
+    <string name="Sub_17_13">Oprema</string>
+    <!-- Subcategory under "Leisures" -->
+    <string name="Sub_17_14">Muzeji / Izložbe</string>
+    <!-- Main category -->
+    <string name="Main_18">Kredit / Hipoteka</string>
+    <!-- Subcategory under "Loan/Mortgage" -->
+    <string name="Sub_18_1">Glavnica</string>
+    <!-- Main category -->
+    <string name="Main_19">Zdravlje</string>
+    <!-- Subcategory under "Health" -->
+    <string name="Sub_19_1">Osiguranje</string>
+    <!-- Subcategory under "Health" -->
+    <string name="Sub_19_2">Stomatolog</string>
+    <!-- Subcategory under "Health" -->
+    <string name="Sub_19_3">Bolnica</string>
+    <!-- Subcategory under "Health" -->
+    <string name="Sub_19_4">Fizioterapeut</string>
+    <!-- Subcategory under "Health" -->
+    <string name="Sub_19_5">Ljekar</string>
+    <!-- Subcategory under "Health" -->
+    <string name="Sub_19_6">Oftalmolog</string>
+    <!-- Subcategory under "Health" -->
+    <string name="Sub_19_7">Osteopat</string>
+    <!-- Subcategory under "Health" -->
+    <string name="Sub_19_8">Apoteka</string>
+    <!-- Subcategory under "Health" -->
+    <string name="Sub_19_9">Socijalno osiguranje</string>
+    <!-- Main category -->
+    <string name="Main_20">Lična njega</string>
+    <!-- Subcategory under "Care" -->
+    <string name="Sub_20_1">Frizer</string>
+    <!-- Subcategory under "Care" -->
+    <string name="Sub_20_2">Odjeća</string>
+    <!-- Main category -->
+    <string name="Main_21">Prijevoz</string>
+    <!-- Subcategory under "Transport" -->
+    <string name="Sub_21_1">Autobus</string>
+    <!-- Subcategory under "Transport" -->
+    <string name="Sub_21_2">Metro</string>
+    <!-- Subcategory under "Transport" -->
+    <string name="Sub_21_3">Putarina</string>
+    <!-- Subcategory under "Transport" -->
+    <string name="Sub_21_4">Voz</string>
+    <!-- Subcategory under "Transport" -->
+    <string name="Sub_21_5">Tramvaj</string>
+    <!-- Subcategory under "Transport" -->
+    <string name="Sub_21_6">Avion</string>
+    <!-- Main category -->
+    <string name="Main_22">Odmor</string>
+    <!-- Subcategory under "Holidays" -->
+    <string name="Sub_22_1">Smještaj</string>
+    <!-- Subcategory under "Holidays" -->
+    <string name="Sub_22_2">Posjete</string>
+    <!-- Subcategory under "Holidays" -->
+    <string name="Sub_22_3">Putovanja</string>
+</resources>
