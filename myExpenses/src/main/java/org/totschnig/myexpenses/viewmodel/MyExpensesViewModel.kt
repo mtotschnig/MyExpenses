@@ -31,6 +31,7 @@ import java.time.LocalDate
 import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -927,6 +928,28 @@ open class MyExpensesViewModel(
         }
     }
 
+    suspend fun setCrStatus(itemIds: List<Long>, status: CrStatus): Int {
+        require(status == CrStatus.CLEARED || status == CrStatus.UNRECONCILED) {
+            "setCrStatus only supports CLEARED and UNRECONCILED, got $status"
+        }
+        if (itemIds.isEmpty()) return 0
+        val sourceStatus = if (status == CrStatus.CLEARED) {
+            CrStatus.UNRECONCILED
+        } else {
+            CrStatus.CLEARED
+        }
+        return viewModelScope.async(coroutineDispatcher) {
+            contentResolver.update(
+                TRANSACTIONS_URI,
+                ContentValues(1).apply {
+                    put(KEY_CR_STATUS, status.name)
+                },
+                "$KEY_ROWID IN (${itemIds.joinToString()}) AND $KEY_CR_STATUS = ?",
+                arrayOf(sourceStatus.name)
+            )
+        }.await()
+    }
+
     fun split(ids: LongArray) = liveData(context = coroutineContext()) {
         emit(repository.groupToSplitTransaction(ids))
     }
@@ -948,10 +971,16 @@ open class MyExpensesViewModel(
         }
     }
 
+    @Suppress("ComplexCondition")
     fun canLinkSelection(): Boolean {
-        check(selectionState.value.size == 2)
-        val transaction1 = selectionState.value[0]
-        val transaction2 = selectionState.value[1]
+        val selection = selectionState.value
+        if (selection.size != 2 || selection.any {
+                it.isSplit || it.isTransfer || it.crStatus == CrStatus.VOID
+            }
+        ) {
+            return false
+        }
+        val (transaction1, transaction2) = selection
         return transaction1.accountId != transaction2.accountId && (
             transaction1.amount.amountMinor == -transaction2.amount.amountMinor ||
                 transaction1.amount.currencyUnit.code !=

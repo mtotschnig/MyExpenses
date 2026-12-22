@@ -411,7 +411,7 @@ class MyExpensesV2 :
                                         AppEvent.PrintBalanceSheet -> printBalanceSheet()
 
                                         is AppEvent.ContextMenuItemClicked -> onContextItemClicked(
-                                            event.itemId
+                                            event.action
                                         )
 
                                         is AppEvent.MenuItemClicked -> when (event.itemId) {
@@ -475,7 +475,6 @@ class MyExpensesV2 :
                                     }
                                 }
                             },
-                            onPrepareContextMenuItem = ::isContextMenuItemVisible,
                             onPrepareMenuItem = { itemId ->
                                 currentAccount.isMenuItemVisible(itemId)
                             },

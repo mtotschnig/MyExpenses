@@ -20,6 +20,7 @@ import org.hamcrest.CoreMatchers.allOf
 import org.junit.Test
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.compose.TestTags
+import org.totschnig.myexpenses.compose.transactions.SelectionAction
 import org.totschnig.myexpenses.db2.deleteAccount
 import org.totschnig.myexpenses.db2.deleteCategory
 import org.totschnig.myexpenses.db2.insertTransaction
@@ -80,8 +81,8 @@ class RemapTest : BaseMyExpensesTest() {
             date = today.atTime(12, 0)
         )
         launch(account1.id)
-        openCab(R.id.REMAP_PARENT)
-        clickMenuItemCompose(R.id.REMAP_DATE_COMMAND)
+        openCab(SelectionAction.REMAP_TEST_TAG)
+        clickMenuItemCompose(SelectionAction.RemapDate)
         setDate(remapDate)
 
         confirmRemap(doClone = false, updateValueDate = false)
@@ -110,8 +111,8 @@ class RemapTest : BaseMyExpensesTest() {
             date = today.atTime(12, 0)
         )
         launch(cashAccount.id)
-        openCab(R.id.REMAP_PARENT)
-        clickMenuItemCompose(R.id.REMAP_DATE_COMMAND)
+        openCab(SelectionAction.REMAP_TEST_TAG)
+        clickMenuItemCompose(SelectionAction.RemapDate)
         setDate(remapDate)
 
         confirmRemap(doClone = false, updateValueDate = false)
@@ -144,8 +145,8 @@ class RemapTest : BaseMyExpensesTest() {
             date = today.atTime(12, 0)
         )
         launch(account1.id)
-        openCab(R.id.REMAP_PARENT)
-        clickMenuItemCompose(R.id.REMAP_DATE_COMMAND)
+        openCab(SelectionAction.REMAP_TEST_TAG)
+        clickMenuItemCompose(SelectionAction.RemapDate)
         setDate(remapDate)
 
         confirmRemap(clone, updateValueDate)
@@ -250,8 +251,8 @@ class RemapTest : BaseMyExpensesTest() {
         val catLabel = "Food"
         val catId = writeCategory(catLabel)
         launch(account1.id)
-        openCab(R.id.REMAP_PARENT)
-        clickMenuItemCompose(R.id.REMAP_CATEGORY_COMMAND)
+        openCab(SelectionAction.REMAP_TEST_TAG)
+        clickMenuItemCompose(SelectionAction.RemapCategory)
         composeTestRule.onNodeWithText(catLabel).performClick()
         confirmRemap(doClone)
         verifyCatIdsForTransfers()
@@ -281,8 +282,8 @@ class RemapTest : BaseMyExpensesTest() {
 
     private fun doRemapAccount(accountId: Long, target: String, doClone: Boolean = false) {
         launch(accountId)
-        openCab(R.id.REMAP_PARENT)
-        clickMenuItemCompose(R.id.REMAP_ACCOUNT_COMMAND)
+        openCab(SelectionAction.REMAP_TEST_TAG)
+        clickMenuItemCompose(SelectionAction.RemapAccount)
         composeTestRule.onAllNodesWithText(target)
             .filterToOne(hasAnyAncestor(hasTestTag(TestTags.Dialog.SELECT)))
             .performClick()

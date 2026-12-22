@@ -255,7 +255,7 @@ class RemapHandler(val activity: BaseMyExpenses<*>) : FragmentResultListener {
         }
     }
 
-    private fun remapAccount() {
+    fun remapAccount() {
         with(activity) {
             val itemIds = selectionState.map { it.id }
             lifecycleScope.launch {
@@ -281,7 +281,7 @@ class RemapHandler(val activity: BaseMyExpenses<*>) : FragmentResultListener {
         }
     }
 
-    private fun remapMethod() {
+    fun remapMethod() {
         with(activity) {
             val itemIds = selectionState.map { it.id }
             lifecycleScope.launch {
@@ -312,7 +312,7 @@ class RemapHandler(val activity: BaseMyExpenses<*>) : FragmentResultListener {
         }
     }
 
-    private fun remapPayee() {
+    fun remapPayee() {
         with(activity) {
             lifecycleScope.launch {
                 if (checkSealed(selectionState.map { it.id })) {
@@ -322,7 +322,7 @@ class RemapHandler(val activity: BaseMyExpenses<*>) : FragmentResultListener {
         }
     }
 
-    private fun remapCategory() {
+    fun remapCategory() {
         with(activity) {
             lifecycleScope.launch {
                 if (checkSealed(selectionState.map { it.id })) {
@@ -332,7 +332,7 @@ class RemapHandler(val activity: BaseMyExpenses<*>) : FragmentResultListener {
         }
     }
 
-    private fun remapDate() {
+    fun remapDate() {
         with(activity) {
             lifecycleScope.launch {
                 if (checkSealed(selectionState.map { it.id })) {
@@ -343,18 +343,6 @@ class RemapHandler(val activity: BaseMyExpenses<*>) : FragmentResultListener {
                 }
             }
         }
-    }
-
-    fun handleActionItemClick(itemId: Int): Boolean {
-        when (itemId) {
-            R.id.REMAP_ACCOUNT_COMMAND -> remapAccount()
-            R.id.REMAP_METHOD_COMMAND -> remapMethod()
-            R.id.REMAP_PAYEE_COMMAND -> remapPayee()
-            R.id.REMAP_CATEGORY_COMMAND -> remapCategory()
-            R.id.REMAP_DATE_COMMAND -> remapDate()
-            else -> return false
-        }
-        return true
     }
 
     companion object {

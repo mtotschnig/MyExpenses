@@ -90,7 +90,6 @@
     <item name="SAVE_COMMAND" type="id" />
     <item name="SEARCH_COMMAND" type="id" />
     <item name="SELECT_COMMAND_MULTIPLE" type="id" />
-    <item name="UNDELETE_COMMAND" type="id" />
     <item name="EXPORT_CATEGORIES_COMMAND_UTF8" type="id" />
     <item name="EXPORT_CATEGORIES_COMMAND_ISO88591" type="id" />
     <item name="IMPORT_COMMAND" type="id" />
@@ -159,13 +158,7 @@
     <item name="ROADMAP_COMMAND" type="id" />
     <item name="ACCOUNT_FLAGS_COMMAND" type="id" />
     <item name="BUDGET_ALLOCATED_ONLY" type="id" />
-    <item name="REMAP_CATEGORY_COMMAND" type="id" />
-    <item name="REMAP_PAYEE_COMMAND" type="id" />
-    <item name="REMAP_METHOD_COMMAND" type="id" />
-    <item name="REMAP_ACCOUNT_COMMAND" type="id" />
-    <item name="REMAP_DATE_COMMAND" type="id" />
     <item name="REMAP_COMMAND" type="id" />
-    <item name="MAP_TAG_COMMAND" type="id" />
     <item name="PLANNER_COMMAND" type="id" />
     <item name="SCAN_MODE_COMMAND" type="id" />
     <item name="OCR_DOWNLOAD_COMMAND" type="id" />
