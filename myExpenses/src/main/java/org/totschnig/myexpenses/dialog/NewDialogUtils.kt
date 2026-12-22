@@ -28,10 +28,12 @@ import org.totschnig.myexpenses.viewmodel.data.Account
 fun Spinner.configureDateFormat(
     context: Context,
     prefHandler: PrefHandler,
-    prefName: String,
+    prefName: String
 ) {
     adapter = ArrayAdapter(
-        context, android.R.layout.simple_spinner_item, QifDateFormat.entries.toTypedArray()
+        context,
+        android.R.layout.simple_spinner_item,
+        QifDateFormat.entries.toTypedArray()
     ).apply {
         setDropDownViewResource(androidx.appcompat.R.layout.support_simple_spinner_dropdown_item)
     }
@@ -48,9 +50,8 @@ fun buildColorDialog(context: Context, color: Int?): SimpleColorDialog = SimpleC
     }
 
 fun ContentResolver.getDisplayName(
-    uri: Uri,
+    uri: Uri
 ): String {
-
     if (!"file".equals(uri.scheme, ignoreCase = true)) {
         // The query, since it only applies to a single document, will only return
         // one row. There's no need to filter, sort, or select fields, since we want
@@ -70,14 +71,15 @@ fun ContentResolver.getDisplayName(
                 }
             }
         } catch (_: SecurityException) {
-            //this can happen if the user has restored a backup and
-            //we do not have a persistable permission
+            // this can happen if the user has restored a backup and
+            // we do not have a persistable permission
         }
     }
     return uri.lastPathSegment ?: "UNKNOWN"
 }
 
-fun Spinner.configureCurrencySpinner(listener: AdapterView.OnItemSelectedListener? = null): CurrencyAdapter {
+fun Spinner.configureCurrencySpinner(listener: AdapterView.OnItemSelectedListener? = null):
+    CurrencyAdapter {
     val curAdapter = CurrencyAdapter(context, android.R.layout.simple_spinner_item)
     setAdapter(curAdapter)
     onItemSelectedListener = listener
@@ -87,19 +89,31 @@ fun Spinner.configureCurrencySpinner(listener: AdapterView.OnItemSelectedListene
 fun Spinner.configureTypeSpinner() = GroupedSpinnerAdapter<Boolean, AccountType>(
     context,
     itemToString = { it.title(context) },
-    headerToString = { context.getString(if(it) R.string.balance_sheet_section_assets else R.string.balance_sheet_section_liabilities) }
+    headerToString = {
+        context.getString(
+            if (it) {
+                R.string.balance_sheet_section_assets
+            } else {
+                R.string.balance_sheet_section_liabilities
+            }
+        )
+    }
 ).also {
     setAdapter(it)
 }
 
 fun GroupedSpinnerAdapter<Boolean, AccountType>.addAllAccountTypes(data: List<AccountType>) {
     clear()
-    addAll(data.groupBy { it.isAsset }.let { map ->
-        listOfNotNull(
-            map[true]?.let { assets -> true to assets.sortedBy { it.title(context) } },
-            map[false]?.let { liabilities -> false to liabilities.sortedBy { it.title(context) } }
-        )
-    })
+    addAll(
+        data.groupBy { it.isAsset }.let { map ->
+            listOfNotNull(
+                map[true]?.let { assets -> true to assets.sortedBy { it.title(context) } },
+                map[false]?.let { liabilities ->
+                    false to liabilities.sortedBy { it.title(context) }
+                }
+            )
+        }
+    )
 }
 
 fun GroupedSpinnerAdapter<AccountFlag, Account>.addAllAccounts(data: List<Account>) {
@@ -107,22 +121,25 @@ fun GroupedSpinnerAdapter<AccountFlag, Account>.addAllAccounts(data: List<Accoun
     addAll(data.groupBy { it.flag }.toList().sortedByDescending { it.first.sortKey })
 }
 
-fun buildPartyEditDialog(partyId: Long?, name:String?, shortName:String?): SimpleFormDialog = SimpleFormDialog.build()
-    .fields(
-        Input.name(KEY_PAYEE_NAME)
-            .inputType(InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES)
-            .required()
-            .hint(R.string.full_name)
-            .text(name),
-        Input.name(KEY_SHORT_NAME)
-            .hint(R.string.nickname)
-            .text(shortName)
-            .inputType(InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES)
-    )
-    .title(if (partyId == null) R.string.menu_create_party else R.string.menu_edit_party)
-    .cancelable(false)
-    .pos(if (partyId == null) R.string.menu_add else R.string.menu_save)
-    .neut()
-    .extra(Bundle().apply {
-        putLong(KEY_ROWID, partyId ?: 0L)
-    })
+fun buildPartyEditDialog(partyId: Long?, name: String?, shortName: String?): SimpleFormDialog =
+    SimpleFormDialog.build()
+        .fields(
+            Input.name(KEY_PAYEE_NAME)
+                .inputType(InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES)
+                .required()
+                .hint(R.string.full_name)
+                .text(name),
+            Input.name(KEY_SHORT_NAME)
+                .hint(R.string.nickname)
+                .text(shortName)
+                .inputType(InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES)
+        )
+        .title(if (partyId == null) R.string.menu_create_party else R.string.menu_edit_party)
+        .cancelable(false)
+        .pos(if (partyId == null) R.string.menu_add else R.string.menu_save)
+        .neut()
+        .extra(
+            Bundle().apply {
+                putLong(KEY_ROWID, partyId ?: 0L)
+            }
+        )

@@ -1,33 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <baseline version="1.0">
-    <file name="src/extern/java/org/totschnig/ocr/OcrFeatureImpl.kt">
-        <error line="3" column="1" source="standard:import-ordering" />
-        <error line="14" column="71" source="standard:colon-spacing" />
-        <error line="15" column="30" source="standard:parameter-list-wrapping" />
-        <error line="15" column="46" source="standard:parameter-list-wrapping" />
-        <error line="15" column="74" source="standard:argument-list-wrapping" />
-        <error line="15" column="83" source="standard:argument-list-wrapping" />
-        <error line="15" column="101" source="standard:max-line-length" />
-        <error line="15" column="135" source="standard:argument-list-wrapping" />
-        <error line="19" column="1" source="standard:indent" />
-        <error line="20" column="1" source="standard:indent" />
-        <error line="21" column="1" source="standard:indent" />
-        <error line="21" column="46" source="standard:argument-list-wrapping" />
-        <error line="21" column="72" source="standard:argument-list-wrapping" />
-        <error line="21" column="99" source="standard:argument-list-wrapping" />
-        <error line="21" column="101" source="standard:max-line-length" />
-        <error line="21" column="103" source="standard:argument-list-wrapping" />
-        <error line="22" column="1" source="standard:indent" />
-        <error line="23" column="1" source="standard:indent" />
-        <error line="23" column="20" source="standard:wrapping" />
-        <error line="23" column="21" source="standard:argument-list-wrapping" />
-        <error line="27" column="44" source="standard:argument-list-wrapping" />
-        <error line="27" column="56" source="standard:argument-list-wrapping" />
-        <error line="27" column="95" source="standard:argument-list-wrapping" />
-        <error line="27" column="101" source="standard:argument-list-wrapping" />
-        <error line="27" column="101" source="standard:max-line-length" />
-        <error line="31" column="1" source="standard:final-newline" />
-    </file>
     <file name="src/extern/java/org/totschnig/ocr/OcrHandlerImpl.kt">
         <error line="3" column="1" source="standard:import-ordering" />
         <error line="14" column="42" source="standard:parameter-list-wrapping" />
@@ -59,20 +31,6 @@
     </file>
     <file name="src/main/java/org/totschnig/ocr/OcrHandler.kt">
         <error line="12" column="1" source="standard:final-newline" />
-    </file>
-    <file name="src/main/java/org/totschnig/ocr/ScanPreviewFragment.kt">
-        <error line="3" column="1" source="standard:import-ordering" />
-        <error line="54" column="31" source="standard:wrapping" />
-        <error line="54" column="32" source="standard:argument-list-wrapping" />
-        <error line="54" column="60" source="standard:argument-list-wrapping" />
-        <error line="91" column="1" source="standard:final-newline" />
-    </file>
-    <file name="src/main/java/org/totschnig/ocr/Text.kt">
-        <error line="10" column="49" source="standard:colon-spacing" />
-        <error line="14" column="44" source="standard:colon-spacing" />
-        <error line="18" column="87" source="standard:colon-spacing" />
-        <error line="22" column="61" source="standard:colon-spacing" />
-        <error line="22" column="72" source="standard:final-newline" />
     </file>
     <file name="src/test/java/org/totschnig/ocr/OcrHandlerImplTest.kt">
         <error line="3" column="1" source="standard:import-ordering" />

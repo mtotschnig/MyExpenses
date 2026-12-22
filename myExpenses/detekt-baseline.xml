@@ -716,7 +716,6 @@
     <ID>MaxLineLength:MoreInfoDialogFragment.kt:MoreInfoDialogFragment$Utils.makeBulletList(context, resources.getStringArray(R.array.additional_credits).toList(), R.drawable.ic_menu_forward)</ID>
     <ID>MaxLineLength:MyExpensesViewModel.kt:MyExpensesViewModel$*</ID>
     <ID>MaxLineLength:NetworkModule.kt:NetworkModule.Companion$fun</ID>
-    <ID>MaxLineLength:NewDialogUtils.kt:headerToString = { context.getString(if(it) R.string.balance_sheet_section_assets else R.string.balance_sheet_section_liabilities) }</ID>
     <ID>MaxLineLength:PartiesList.kt:PartiesList.ViewHolder$setImageResource(if (viewModel.expandedItem == party.id) R.drawable.ic_expand_less else R.drawable.ic_expand_more)</ID>
     <ID>MaxLineLength:Party.kt:Party$get() = id != NULL_ITEM_ID &amp;&amp; !mappedTransactions &amp;&amp; !mappedTemplates &amp;&amp; !mappedDebts &amp;&amp; duplicates.all { it.isUnused }</ID>
     <ID>MaxLineLength:PartyListViewModel.kt:PartyListViewModel$)</ID>
@@ -1006,7 +1005,6 @@
     <ID>NewLineAtEndOfFile:MyTextWatcher.kt:org.totschnig.myexpenses.ui.MyTextWatcher.kt</ID>
     <ID>NewLineAtEndOfFile:NestedScrollableHost.kt:org.totschnig.myexpenses.ui.NestedScrollableHost.kt</ID>
     <ID>NewLineAtEndOfFile:NetworkModule.kt:org.totschnig.myexpenses.di.NetworkModule.kt</ID>
-    <ID>NewLineAtEndOfFile:NewDialogUtils.kt:org.totschnig.myexpenses.dialog.NewDialogUtils.kt</ID>
     <ID>NewLineAtEndOfFile:NewProgressDialogFragment.kt:org.totschnig.myexpenses.dialog.progress.NewProgressDialogFragment.kt</ID>
     <ID>NewLineAtEndOfFile:NonScrollListView.kt:org.totschnig.myexpenses.ui.NonScrollListView.kt</ID>
     <ID>NewLineAtEndOfFile:NotifyingBaseWorker.kt:org.totschnig.myexpenses.service.NotifyingBaseWorker.kt</ID>
@@ -1040,7 +1038,6 @@
     <ID>NewLineAtEndOfFile:PreferencesContribFragment.kt:org.totschnig.myexpenses.fragment.preferences.PreferencesContribFragment.kt</ID>
     <ID>NewLineAtEndOfFile:PreferencesFeedbackFragment.kt:org.totschnig.myexpenses.fragment.preferences.PreferencesFeedbackFragment.kt</ID>
     <ID>NewLineAtEndOfFile:PreferencesIOFragment.kt:org.totschnig.myexpenses.fragment.preferences.PreferencesIOFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:PreferencesOcrFragment.kt:org.totschnig.myexpenses.fragment.preferences.PreferencesOcrFragment.kt</ID>
     <ID>NewLineAtEndOfFile:PreferencesPrintFragment.kt:org.totschnig.myexpenses.fragment.preferences.PreferencesPrintFragment.kt</ID>
     <ID>NewLineAtEndOfFile:PreferencesProtectionFragment.kt:org.totschnig.myexpenses.fragment.preferences.PreferencesProtectionFragment.kt</ID>
     <ID>NewLineAtEndOfFile:PreferencesWebUiFragment.kt:org.totschnig.myexpenses.fragment.preferences.PreferencesWebUiFragment.kt</ID>
