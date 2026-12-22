@@ -208,17 +208,17 @@ class Fixture(inst: Instrumentation) {
         val accountTypeCash = repository.findAccountType(PREDEFINED_NAME_CASH)!!
         val accountTypeBank = repository.findAccountType(PREDEFINED_NAME_BANK)!!
         account1 = Account(
-            label = appContext.getString(R.string.testData_account1Label),
+            label = testContext.getString(RT.string.testData_account1Label),
             currency = defaultCurrency.code,
             openingBalance = 90000,
-            description = appContext.getString(R.string.testData_account1Description),
+            description = testContext.getString(RT.string.testData_account1Description),
             type = accountTypeCash,
             syncAccountName = syncAccount1
         ).createIn(repository)
         repository.setGrouping(account1.id, Grouping.WEEK)
         val formatter = DateTimeFormatter.ofPattern("MMMM yyyy")
         account2 = Account(
-            label = appContext.getString(R.string.testData_account2Label),
+            label = testContext.getString(RT.string.testData_account2Label),
             currency = foreignCurrency.code,
             openingBalance = 50000,
             description = formatter.format(LocalDate.now()),
@@ -233,10 +233,10 @@ class Fixture(inst: Instrumentation) {
             defaultCurrency.code
         )
         account3 = Account(
-            label = appContext.getString(R.string.testData_account3Label),
+            label = testContext.getString(RT.string.testData_account3Label),
             currency = defaultCurrency.code,
             openingBalance = 200000,
-            description = appContext.getString(R.string.testData_account3Description),
+            description = testContext.getString(RT.string.testData_account3Description),
             type = accountTypeBank,
             color = testContext.resources.getColor(RT.color.material_blue),
             grouping = Grouping.DAY,
@@ -376,7 +376,7 @@ class Fixture(inst: Instrumentation) {
             viewModel.saveTrades(portfolioFullAccount, portfolioIntents)
         }
 
-        val johnDoe = appContext.getString(R.string.testData_templatePayee)
+        val johnDoe = testContext.getString(RT.string.testData_templatePayee)
 
         // set up categories
         setUpCategories(appContext.contentResolver)
@@ -428,7 +428,7 @@ class Fixture(inst: Instrumentation) {
                     )
                 )
                 .date(offset.minusHours(3))
-                .comment(appContext.getString(R.string.testData_transaction2Comment))
+                .comment(testContext.getString(RT.string.testData_transaction2Comment))
                 .persist()
 
             TransactionBuilder()
@@ -452,7 +452,7 @@ class Fixture(inst: Instrumentation) {
                         mainCat2
                     )
                 )
-                .payee(appContext.getString(R.string.testData_transaction4Payee))
+                .payee(testContext.getString(RT.string.testData_transaction4Payee))
                 .date(offset.minusHours(9))
                 .persist()
 
@@ -516,7 +516,7 @@ class Fixture(inst: Instrumentation) {
                 )
             )
         )
-        val label = appContext.getString(R.string.testData_tag_project)
+        val label = testContext.getString(RT.string.testData_tag_project)
         repository.saveTagsForTransaction(listOf(saveTag(label)), split.id)
 
         // Template
@@ -559,7 +559,7 @@ class Fixture(inst: Instrumentation) {
         val budget = Budget(
             0L,
             account1.id,
-            appContext.getString(R.string.testData_account1Description),
+            testContext.getString(RT.string.testData_account1Description),
             "DESCRIPTION",
             defaultCurrency.code,
             Grouping.MONTH,
@@ -590,10 +590,10 @@ class Fixture(inst: Instrumentation) {
         if (!::account1.isInitialized) {
             val accountTypeCash = repository.findAccountType(PREDEFINED_NAME_CASH)!!
             account1 = Account(
-                label = appContext.getString(R.string.testData_account1Label),
+                label = testContext.getString(RT.string.testData_account1Label),
                 currency = defaultCurrency.code,
                 openingBalance = 90000,
-                description = appContext.getString(R.string.testData_account1Description),
+                description = testContext.getString(RT.string.testData_account1Description),
                 type = accountTypeCash,
                 syncAccountName = syncAccount1
             ).createIn(repository)
@@ -634,7 +634,7 @@ class Fixture(inst: Instrumentation) {
                 .amount(-4500L)
                 .catId(findCat(RT.string.testData_transaction2SubCat, mainCat2))
                 .date(dateW51_1)
-                .comment(appContext.getString(R.string.testData_transaction2Comment)),
+                .comment(testContext.getString(RT.string.testData_transaction2Comment)),
             TransactionBuilder()
                 .accountId(account1.id)
                 .amount(-3200L)
@@ -666,7 +666,7 @@ class Fixture(inst: Instrumentation) {
                 .accountId(account1.id)
                 .amount(250000L)
                 .date(dateW1_1)
-                .payee(appContext.getString(R.string.testData_templatePayee))
+                .payee(testContext.getString(RT.string.testData_templatePayee))
                 .comment("New Year Bonus"),
             TransactionBuilder()
                 .accountId(account1.id)
@@ -706,10 +706,10 @@ class Fixture(inst: Instrumentation) {
         if (!::account1.isInitialized) {
             val accountTypeCash = repository.findAccountType(PREDEFINED_NAME_CASH)!!
             account1 = Account(
-                label = appContext.getString(R.string.testData_account1Label),
+                label = testContext.getString(RT.string.testData_account1Label),
                 currency = defaultCurrency.code,
                 openingBalance = 90000,
-                description = appContext.getString(R.string.testData_account1Description),
+                description = testContext.getString(RT.string.testData_account1Description),
                 type = accountTypeCash,
                 syncAccountName = syncAccount1
             ).createIn(repository)

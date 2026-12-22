@@ -19,7 +19,7 @@
             android:layout_gravity="center_vertical"
             android:layout_weight="1"
             android:paddingVertical="8dp"
-            android:text="@string/testData_account1Description"
+            android:text="@string/widget_title_budget"
             android:textAppearance="@style/TextAppearance.AppCompat.Caption"
             android:textColor="?colorOnPrimaryContainer" />
 
