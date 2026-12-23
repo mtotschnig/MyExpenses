@@ -1,5 +1,6 @@
 package org.totschnig.myexpenses.compose.transactions
 
+import android.os.Parcelable
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.animateFloatAsState
@@ -94,6 +95,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import java.math.RoundingMode
 import kotlin.math.absoluteValue
 import kotlinx.coroutines.launch
+import kotlinx.parcelize.Parcelize
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.activity.StartScreen
 import org.totschnig.myexpenses.compose.ColoredAmountText
@@ -137,6 +139,12 @@ enum class FabStyle {
     Standard,
     Compact
 }
+
+@Parcelize
+private data class TradeScreenState(
+    val portfolioId: Long,
+    val action: Action
+) : Parcelable
 
 @Composable
 fun TransactionScreen(
@@ -203,7 +211,7 @@ fun TransactionScreen(
     }
 
     val accountColor = Color(currentAccount.color(LocalResources.current))
-    var showTradeScreen by rememberSaveable { mutableStateOf<Action?>(null) }
+    var showTradeScreen by rememberSaveable { mutableStateOf<TradeScreenState?>(null) }
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
@@ -376,28 +384,40 @@ fun TransactionScreen(
                     Icon(Icons.Default.Lock, stringResource(R.string.account_closed))
                 }
             } else {
-                val isPortfolio = (currentAccount as? FullAccount)?.isPortfolio == true
+                val portfolioAccount = (currentAccount as? FullAccount)?.takeIf { it.isPortfolio }
+                val isPortfolio = portfolioAccount != null
                 val fabStyleState = viewModel.fabStyle.collectAsState(null).value
+                val defaultActionPref = viewModel.defaultAction.collectAsState(null).value
+                val lastStandardActionState = viewModel.lastAction.statefulFlow
+                    .collectAsState(PreferenceState.Loading).value
+                val lastPortfolioActionState = viewModel.lastActionPortfolio.statefulFlow
+                    .collectAsState(PreferenceState.Loading).value
 
                 if (fabStyleState != null) {
                     val staticAction = if (isPortfolio) {
                         null
                     } else {
-                        viewModel.defaultAction.collectAsState(null).value
+                        defaultActionPref
                             ?.takeIf { it != "LastVisited" }
                             ?.let {
                                 enumValueOrDefault(it, Action.Expense)
+                                    .takeIf { action -> action in STANDARD_ACTIONS }
+                                    ?: Action.Expense
                             }
                     }
                     val lastAction =
                         if (isPortfolio) viewModel.lastActionPortfolio else viewModel.lastAction
-                    val lastActionLoadingState = lastAction.statefulFlow
-                        .collectAsState(PreferenceState.Loading).value
+                    val lastActionLoadingState = if (isPortfolio) {
+                        lastPortfolioActionState
+                    } else {
+                        lastStandardActionState
+                    }
                     val lastActionState = when (lastActionLoadingState) {
                         is PreferenceState.Loaded -> lastActionLoadingState.value
                         PreferenceState.Loading -> null
                     }
                     val primaryAction = staticAction ?: lastActionState
+                    val expectedActions = if (isPortfolio) PORTFOLIO_ACTIONS else STANDARD_ACTIONS
 
                     if (primaryAction != null) {
                         FloatingActionButtonMenu(
@@ -405,24 +425,25 @@ fun TransactionScreen(
                             primaryAction = primaryAction,
                             isStandard = fabStyleState == FabStyle.Standard,
                             containerColor = accountColor,
-                            actions = if (isPortfolio) PORTFOLIO_ACTIONS else STANDARD_ACTIONS
+                            actions = expectedActions
                         ) { action ->
-
-                            if (staticAction == null) {
-                                scope.launch {
-                                    lastAction.set(action)
+                            if (action in expectedActions) {
+                                if (staticAction == null) {
+                                    scope.launch {
+                                        lastAction.set(action)
+                                    }
                                 }
-                            }
 
-                            if (action in PORTFOLIO_ACTIONS) {
-                                showTradeScreen = action
-                            } else {
-                                onEvent(
-                                    AppEvent.CreateTransaction(
-                                        action = action,
-                                        transferEnabled = accountList.size > 1
+                                if (portfolioAccount != null) {
+                                    showTradeScreen = TradeScreenState(portfolioAccount.id, action)
+                                } else {
+                                    onEvent(
+                                        AppEvent.CreateTransaction(
+                                            action = action,
+                                            transferEnabled = accountList.size > 1
+                                        )
                                     )
-                                )
+                                }
                             }
                         }
                     }
@@ -559,48 +580,56 @@ fun TransactionScreen(
             }
         }
     }
-    showTradeScreen?.let { tradeAction ->
-        TradeScreen(
-            onDismiss = { showTradeScreen = null },
-            onSave = { intent, stayOpen ->
-                onEvent(AppEvent.SaveTrade(intent))
-                if (!stayOpen) showTradeScreen = null
-            },
-            portfolio = currentAccount as FullAccount,
-            roundingMode = viewModel.getRoundingMode(currentAccount.id)
-                .collectAsState(RoundingMode.HALF_UP).value,
-            onRoundingModeChange = { viewModel.setRoundingMode(currentAccount.id, it) },
-            reportingCurrency = currentAccount.currencyUnit,
-            assets = allCurrencies,
-            fundingAccounts = accounts
-                .filter {
-                    !it.isPortfolio && !it.sealed &&
-                        it.currencyUnit.code == currentAccount.currencyUnit.code &&
-                        it.id != currentAccount.id
-                }
-                .map {
-                    it.id to it.labelV2(LocalContext.current)
+    showTradeScreen?.let { (portfolioId, action) ->
+        val portfolio = accounts.find { it.id == portfolioId && it.isPortfolio }
+        if (portfolio != null) {
+            TradeScreen(
+                onDismiss = { showTradeScreen = null },
+                onSave = { intent, stayOpen ->
+                    onEvent(AppEvent.SaveTrade(portfolio, intent))
+                    if (!stayOpen) showTradeScreen = null
                 },
-            targetPortfolios = accounts
-                .filter { it.isPortfolio && it.id != currentAccount.id }
-                .map { it.id to it.labelV2(LocalContext.current) },
-            initialAction = tradeAction,
-            initialCostCategoryRefs = viewModel.lastTradeFeeCategories.collectAsStateWithLifecycle()
-                .value,
-            canAddMultipleCostLegs = viewModel.canAddMultipleCostLegs,
-            onShowUpgrade = { onEvent(AppEvent.ShowUpgrade(ContribFeature.PORTFOLIO)) },
-            onCreateAsset = onCreateAsset,
-            isCurrencyUsed = isCurrencyUsed,
-            onLookupMatchingTransactions = { accountId, total, date, isBuy ->
-                viewModel.findMatchingTransactions(
-                    accountId,
-                    total,
-                    date,
-                    currentAccount.currencyUnit,
-                    isBuy
-                )
+                portfolio = portfolio,
+                roundingMode = viewModel.getRoundingMode(portfolio.id)
+                    .collectAsState(RoundingMode.HALF_UP).value,
+                onRoundingModeChange = { viewModel.setRoundingMode(portfolio.id, it) },
+                reportingCurrency = portfolio.currencyUnit,
+                assets = allCurrencies,
+                fundingAccounts = accounts
+                    .filter {
+                        !it.isPortfolio && !it.sealed &&
+                            it.currencyUnit.code == portfolio.currencyUnit.code &&
+                            it.id != portfolio.id
+                    }
+                    .map {
+                        it.id to it.labelV2(LocalContext.current)
+                    },
+                targetPortfolios = accounts
+                    .filter { it.isPortfolio && it.id != portfolio.id }
+                    .map { it.id to it.labelV2(LocalContext.current) },
+                initialAction = action,
+                initialCostCategoryRefs = viewModel.lastTradeFeeCategories
+                    .collectAsStateWithLifecycle()
+                    .value,
+                canAddMultipleCostLegs = viewModel.canAddMultipleCostLegs,
+                onShowUpgrade = { onEvent(AppEvent.ShowUpgrade(ContribFeature.PORTFOLIO)) },
+                onCreateAsset = onCreateAsset,
+                isCurrencyUsed = isCurrencyUsed,
+                onLookupMatchingTransactions = { accountId, total, date, isBuy ->
+                    viewModel.findMatchingTransactions(
+                        accountId,
+                        total,
+                        date,
+                        portfolio.currencyUnit,
+                        isBuy
+                    )
+                }
+            )
+        } else {
+            LaunchedEffect(portfolioId) {
+                showTradeScreen = null
             }
-        )
+        }
     }
 }
 

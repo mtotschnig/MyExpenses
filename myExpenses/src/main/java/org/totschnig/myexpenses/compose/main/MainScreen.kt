@@ -146,7 +146,7 @@ sealed class AppEvent {
     object Sort : AppEvent()
     data class CopyToClipBoard(val text: String) : AppEvent()
     object ToggleNavigation : AppEvent()
-    data class SaveTrade(val intent: TradeIntent) : AppEvent()
+    data class SaveTrade(val portfolio: FullAccount, val intent: TradeIntent) : AppEvent()
     data class ShowUpgrade(val feature: ContribFeature) : AppEvent()
 }
 

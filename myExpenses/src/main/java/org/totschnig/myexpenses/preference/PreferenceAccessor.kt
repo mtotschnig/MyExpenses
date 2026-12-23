@@ -140,12 +140,15 @@ fun <T> PreferenceAccessor(
 inline fun <reified E : Enum<E>> EnumPreferenceAccessor(
     dataStore: DataStore<Preferences>,
     key: Preferences.Key<String>,
-    defaultValue: E
+    defaultValue: E,
+    allowedValues: Collection<E>? = null
 ): PreferenceAccessor<E, String> {
     val enumMapper = object : Mapper<E, String> {
         override fun toPreference(userValue: E): String = userValue.name
         override fun fromPreference(persistedValue: String) =
-            enumValueOrDefault(persistedValue, defaultValue)
+            enumValueOrDefault(persistedValue, defaultValue).takeIf {
+                allowedValues == null || it in allowedValues
+            } ?: defaultValue
     }
     return PreferenceAccessor(dataStore, key, defaultValue, enumMapper)
 }

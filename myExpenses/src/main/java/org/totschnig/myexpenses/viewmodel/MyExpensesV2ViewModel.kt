@@ -206,7 +206,8 @@ open class MyExpensesV2ViewModel(
         EnumPreferenceAccessor(
             dataStore,
             stringPreferencesKey("lastAction"),
-            Action.Expense
+            Action.Expense,
+            Action.STANDARD_ACTIONS
         )
     }
 
@@ -214,7 +215,8 @@ open class MyExpensesV2ViewModel(
         EnumPreferenceAccessor(
             dataStore,
             stringPreferencesKey("lastActionPortfolio"),
-            Action.Buy
+            Action.Buy,
+            Action.PORTFOLIO_ACTIONS
         )
     }
 

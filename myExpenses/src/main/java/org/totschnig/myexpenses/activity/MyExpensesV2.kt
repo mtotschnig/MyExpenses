@@ -428,9 +428,7 @@ class MyExpensesV2 :
                                                 !isNavigationVisible
 
                                         is AppEvent.SaveTrade -> {
-                                            (currentAccount as? FullAccount)?.let {
-                                                viewModel.saveTrade(it, event.intent)
-                                            }
+                                            viewModel.saveTrade(event.portfolio, event.intent)
                                         }
 
                                         is AppEvent.ShowUpgrade -> contribFeatureRequested(
