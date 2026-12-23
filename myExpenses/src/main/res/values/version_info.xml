@@ -126,6 +126,7 @@
     <string name="project_board_416">202</string>
     <string name="project_board_417">203</string>
     <string name="project_board_418">204</string>
+    <string name="project_board_419">205</string>
 
     <string-array name="whats_new_380">
         <item>@string/merge_categories_dialog_title</item>

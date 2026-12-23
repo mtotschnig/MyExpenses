@@ -1,0 +1,380 @@
+<root>
+    <en-US>
+        New: Faster bulk editing
+
+        Save time updating multiple transactions at once:
+        • Bulk status updates: Mark selected transactions as cleared or unreconciled in one step from the selection toolbar.
+        • Bulk remap amount: Change the amount of selected transactions via the Remap menu (with optional cloning) — ideal for price changes on future recurring transactions.
+    </en-US>
+    <ar>
+        جديد: تعديل جماعي أسرع
+
+        وفّر الوقت بتحديث عدة معاملات دفعة واحدة:
+        • تحديث جماعي للحالة: حدّد المعاملات المختارة كـ«تمت تصفيته» أو «لم تتم تسويتها» بخطوة واحدة من شريط التحديد.
+        • إعادة تعيين المبلغ جماعيًا: غيّر مبلغ المعاملات المختارة عبر قائمة «إعادة تخطيط» (مع خيار الاستنساخ) — مثالي لتغييرات الأسعار في المعاملات المتكررة المستقبلية.
+    </ar>
+    <be>
+        Новае: Хутчэйшае групавое рэдагаванне
+
+        Эканомце час, абнаўляючы некалькі транзакцый адразу:
+        • Групавое абнаўленне статусу: пазначайце выбраныя транзакцыі як ачышчаныя або неўзгодненыя адным дзеяннем з панэлі выбару.
+        • Групавая змена сумы: змяняйце суму выбраных транзакцый праз меню «Пераафармленні» (з магчымасцю кланавання) — ідэальна пры змене цэн для будучых перыядычных транзакцый.
+    </be>
+    <bg>
+        Ново: По-бързо групово редактиране
+
+        Спестете време, като актуализирате няколко транзакции наведнъж:
+        • Групова промяна на статуса: Маркирайте избраните транзакции като изчистени или несъгласувани с една стъпка от лентата за избор.
+        • Групова промяна на сумата: Променете сумата на избраните транзакции чрез менюто „Групово редактиране“ (с опция за клониране) — идеално при промени в цените на бъдещи повтарящи се транзакции.
+    </bg>
+    <bn-BD>
+        নতুন: আরও দ্রুত বাল্ক সম্পাদনা
+
+        একসাথে একাধিক লেনদেন আপডেট করে সময় বাঁচান:
+        • বাল্ক স্ট্যাটাস আপডেট: নির্বাচন টুলবার থেকে এক ধাপে নির্বাচিত লেনদেনগুলোকে পরিষ্কার বা মিলে যায়নি হিসেবে চিহ্নিত করুন।
+        • বাল্ক পরিমাণ পরিবর্তন: পুনরায় ম্যাপ করুন মেনু দিয়ে (ঐচ্ছিক ক্লোনিংসহ) নির্বাচিত লেনদেনের পরিমাণ পরিবর্তন করুন — ভবিষ্যতের পুনরাবৃত্ত লেনদেনের মূল্য পরিবর্তনের জন্য উপযুক্ত।
+    </bn-BD>
+    <ca>
+        Nou: Edició massiva més ràpida
+
+        Estalvieu temps actualitzant diverses transaccions alhora:
+        • Canvi massiu d'estat: marqueu les transaccions seleccionades com a aprovades o sense reconciliar en un sol pas des de la barra de selecció.
+        • Reassignació massiva de l'import: canvieu l'import de les transaccions seleccionades des del menú Reasignar (amb clonació opcional), ideal per a canvis de preu en transaccions recurrents futures.
+    </ca>
+    <cs-CZ>
+        Novinka: Rychlejší hromadné úpravy
+
+        Ušetřete čas aktualizací více transakcí najednou:
+        • Hromadná změna stavu: Označte vybrané transakce jako zaúčtované nebo neodsouhlasené jedním krokem z panelu výběru.
+        • Hromadné přemapování částky: Změňte částku vybraných transakcí přes nabídku Přemapovat (s možností klonování) — ideální při změně cen u budoucích opakovaných transakcí.
+    </cs-CZ>
+    <da-DK>
+        Nyhed: Hurtigere masseredigering
+
+        Spar tid ved at opdatere flere transaktioner på én gang:
+        • Masseopdatering af status: Markér valgte transaktioner som afklaret eller ikke afstemt i ét trin fra valgsværktøjslinjen.
+        • Masseændring af beløb: Skift beløbet for valgte transaktioner via menuen Omlæg (med valgfri kloning) — ideelt ved prisændringer på fremtidige tilbagevendende transaktioner.
+    </da-DK>
+    <de-DE>
+        Neu: Schnellere Massenbearbeitung
+
+        Sparen Sie Zeit, indem Sie mehrere Buchungen gleichzeitig aktualisieren:
+        • Status gesammelt ändern: Markieren Sie ausgewählte Buchungen in einem Schritt über die Auswahlleiste als verrechnet oder nicht abgestimmt.
+        • Betrag neu zuordnen: Ändern Sie den Betrag ausgewählter Buchungen über „Neu zuordnen“ (optional mit Klonen) – ideal bei Preisänderungen zukünftiger wiederkehrender Buchungen.
+    </de-DE>
+    <el-GR>
+        Νέο: Ταχύτερη μαζική επεξεργασία
+
+        Εξοικονομήστε χρόνο ενημερώνοντας πολλές συναλλαγές ταυτόχρονα:
+        • Μαζική αλλαγή κατάστασης: Επισημάνετε επιλεγμένες συναλλαγές ως εκκαθαρισμένες ή μη διακανονισμένες με ένα βήμα από τη γραμμή επιλογής.
+        • Μαζική αλλαγή ποσού: Αλλάξτε το ποσό επιλεγμένων συναλλαγών μέσω του μενού «Αναδιατύπωση» (με προαιρετική κλωνοποίηση) — ιδανικό για αλλαγές τιμών σε μελλοντικές επαναλαμβανόμενες συναλλαγές.
+    </el-GR>
+    <en-AU>
+        New: Faster bulk editing
+
+        Save time updating multiple transactions at once:
+        • Bulk status updates: Mark selected transactions as cleared or unreconciled in one step from the selection toolbar.
+        • Bulk remap amount: Change the amount of selected transactions via the Remap menu (with optional cloning) — ideal for price changes on future recurring transactions.
+    </en-AU>
+    <en-CA>
+        New: Faster bulk editing
+
+        Save time updating multiple transactions at once:
+        • Bulk status updates: Mark selected transactions as cleared or unreconciled in one step from the selection toolbar.
+        • Bulk remap amount: Change the amount of selected transactions via the Remap menu (with optional cloning) — ideal for price changes on future recurring transactions.
+    </en-CA>
+    <en-GB>
+        New: Faster bulk editing
+
+        Save time updating multiple transactions at once:
+        • Bulk status updates: Mark selected transactions as cleared or unreconciled in one step from the selection toolbar.
+        • Bulk remap amount: Change the amount of selected transactions via the Remap menu (with optional cloning) — ideal for price changes on future recurring transactions.
+    </en-GB>
+    <en-IN>
+        New: Faster bulk editing
+
+        Save time updating multiple transactions at once:
+        • Bulk status updates: Mark selected transactions as cleared or unreconciled in one step from the selection toolbar.
+        • Bulk remap amount: Change the amount of selected transactions via the Remap menu (with optional cloning) — ideal for price changes on future recurring transactions.
+    </en-IN>
+    <en-SG>
+        New: Faster bulk editing
+
+        Save time updating multiple transactions at once:
+        • Bulk status updates: Mark selected transactions as cleared or unreconciled in one step from the selection toolbar.
+        • Bulk remap amount: Change the amount of selected transactions via the Remap menu (with optional cloning) — ideal for price changes on future recurring transactions.
+    </en-SG>
+    <en-ZA>
+        New: Faster bulk editing
+
+        Save time updating multiple transactions at once:
+        • Bulk status updates: Mark selected transactions as cleared or unreconciled in one step from the selection toolbar.
+        • Bulk remap amount: Change the amount of selected transactions via the Remap menu (with optional cloning) — ideal for price changes on future recurring transactions.
+    </en-ZA>
+    <es-419>
+        Nuevo: Edición masiva más rápida
+
+        Ahorra tiempo actualizando varias transacciones a la vez:
+        • Cambio masivo de estado: marca las transacciones seleccionadas como despejadas o no reconciliadas en un solo paso desde la barra de selección.
+        • Reasignar importe en lote: cambia el importe de las transacciones seleccionadas desde el menú Reasignar (con clonación opcional), ideal para cambios de precio en transacciones recurrentes futuras.
+    </es-419>
+    <es-ES>
+        Nuevo: Edición masiva más rápida
+
+        Ahorra tiempo actualizando varias transacciones a la vez:
+        • Cambio masivo de estado: marca las transacciones seleccionadas como despejadas o no reconciliadas en un solo paso desde la barra de selección.
+        • Reasignar importe en lote: cambia el importe de las transacciones seleccionadas desde el menú Reasignar (con clonación opcional), ideal para cambios de precio en transacciones recurrentes futuras.
+    </es-ES>
+    <es-US>
+        Nuevo: Edición masiva más rápida
+
+        Ahorra tiempo actualizando varias transacciones a la vez:
+        • Cambio masivo de estado: marca las transacciones seleccionadas como despejadas o no reconciliadas en un solo paso desde la barra de selección.
+        • Reasignar importe en lote: cambia el importe de las transacciones seleccionadas desde el menú Reasignar (con clonación opcional), ideal para cambios de precio en transacciones recurrentes futuras.
+    </es-US>
+    <eu-ES>
+        Berria: Edizio masibo azkarragoa
+
+        Aurreztu denbora hainbat transakzio aldi berean eguneratuz:
+        • Egoeraren aldaketa masiboa: markatu hautatutako transakzioak kitatuta edo berdinkatu gabe urrats bakarrean hautapen-barratik.
+        • Zenbatekoaren aldaketa masiboa: aldatu hautatutako transakzioen zenbatekoa birlotze-menutik (aukerako klonazioarekin) — aproposa etorkizuneko transakzio errepikakorren prezio-aldaketetarako.
+    </eu-ES>
+    <fa>
+        جدید: ویرایش گروهی سریع‌تر
+
+        با به‌روزرسانی هم‌زمان چند تراکنش در زمان صرفه‌جویی کنید:
+        • تغییر گروهی وضعیت: تراکنش‌های انتخاب‌شده را در یک مرحله از نوار انتخاب به‌عنوان «پاک شد» یا «غیر قابل تطبیق» علامت‌گذاری کنید.
+        • نگاشت مجدد گروهی مبلغ: مبلغ تراکنش‌های انتخاب‌شده را از منوی «نگاشت مجدد» (با امکان تکثیر اختیاری) تغییر دهید — عالی برای تغییر قیمت در تراکنش‌های تکرارشونده آینده.
+    </fa>
+    <fr-CA>
+        Nouveau : Édition groupée plus rapide
+
+        Gagnez du temps en mettant à jour plusieurs opérations à la fois :
+        • Statut groupé : marquez les opérations sélectionnées comme pointées ou non-rapprochées en une étape depuis la barre de sélection.
+        • Réaffectation groupée du montant : modifiez le montant des opérations sélectionnées via le menu Réaffecter (avec clonage optionnel), idéal pour les changements de tarif des opérations récurrentes futures.
+    </fr-CA>
+    <fr-FR>
+        Nouveau : Édition groupée plus rapide
+
+        Gagnez du temps en mettant à jour plusieurs opérations à la fois :
+        • Statut groupé : marquez les opérations sélectionnées comme pointées ou non-rapprochées en une étape depuis la barre de sélection.
+        • Réaffectation groupée du montant : modifiez le montant des opérations sélectionnées via le menu Réaffecter (avec clonage optionnel), idéal pour les changements de tarif des opérations récurrentes futures.
+    </fr-FR>
+    <hr>
+        Novo: Brže skupno uređivanje
+
+        Uštedite vrijeme ažuriranjem više transakcija odjednom:
+        • Skupna promjena statusa: označite odabrane transakcije kao odobrene ili neusklađene u jednom koraku s alatne trake za odabir.
+        • Skupna promjena iznosa: promijenite iznos odabranih transakcija putem izbornika „Promijeni vezu“ (uz neobavezno kloniranje) — idealno za promjene cijena budućih ponavljajućih transakcija.
+    </hr>
+    <hu-HU>
+        Újdonság: Gyorsabb tömeges szerkesztés
+
+        Takarítson meg időt több tranzakció egyidejű frissítésével:
+        • Tömeges állapotfrissítés: jelölje a kijelölt tranzakciókat rendezettnek vagy nem egyeztetettnek egy lépésben a kijelölési eszköztárról.
+        • Összeg tömeges módosítása: módosítsa a kijelölt tranzakciók összegét az Újratársítás menüből (opcionális klónozással) — ideális a jövőbeli ismétlődő tranzakciók árváltozásaihoz.
+    </hu-HU>
+    <id>
+        Baru: Pengeditan massal lebih cepat
+
+        Hemat waktu dengan memperbarui beberapa transaksi sekaligus:
+        • Pembaruan status massal: Tandai transaksi terpilih sebagai dikliring atau belum direkonsiliasi dalam satu langkah dari bilah alat pilihan.
+        • Petakan ulang jumlah secara massal: Ubah jumlah transaksi terpilih melalui menu Petakan ulang (dengan opsi kloning) — ideal untuk perubahan harga pada transaksi berulang mendatang.
+    </id>
+    <it-IT>
+        Novità: Modifica in blocco più veloce
+
+        Risparmia tempo aggiornando più transazioni contemporaneamente:
+        • Aggiornamento stato in blocco: contrassegna le transazioni selezionate come liquidate o non riconciliate in un solo passaggio dalla barra di selezione.
+        • Riassegnazione importo in blocco: modifica l'importo delle transazioni selezionate dal menu Riassegna (con clonazione opzionale), ideale per variazioni di prezzo su transazioni ricorrenti future.
+    </it-IT>
+    <iw-IL>
+        חדש: עריכה קבוצתית מהירה יותר
+
+        חסוך זמן בעדכון מספר עסקאות בבת אחת:
+        • עדכון סטטוס קבוצתי: סמן עסקאות נבחרות כ"בוצע" או "לא מתאים לדף הבנק" בצעד אחד מסרגל הבחירה.
+        • מיפוי מחדש של סכום בקבוצה: שנה את הסכום של עסקאות נבחרות דרך תפריט "מיפוי מחדש" (עם אפשרות שכפול) — אידיאלי לשינויי מחיר בעסקאות חוזרות עתידיות.
+    </iw-IL>
+    <ja-JP>
+        新機能: より速くなった一括編集
+
+        複数の取引をまとめて更新して時間を節約できます:
+        • ステータスの一括更新: 選択ツールバーから1ステップで選択した取引を「消込済」または「未照合」に設定できます。
+        • 金額の一括再配置: 「再配置」メニューから選択した取引の金額を変更できます（複製も可能）。今後の定期取引の料金変更に最適です。
+    </ja-JP>
+    <km-KH>
+        ថ្មី៖ ការកែសម្រួលជាក្រុមកាន់តែរហ័ស
+
+        សន្សំសំចៃពេលវេលាដោយធ្វើបច្ចុប្បន្នភាពប្រតិបត្តិការច្រើនព្រមគ្នា៖
+        • ធ្វើបច្ចុប្បន្នភាពស្ថានភាពជាក្រុម៖ សម្គាល់ប្រតិបត្តិការដែលបានជ្រើសជា «ជម្រះ» ឬ «មិនស្រុះស្រួល» ក្នុងជំហានតែមួយពីរបារឧបករណ៍ជ្រើសរើស។
+        • ប្តូរចំនួនទឹកប្រាក់ជាក្រុម៖ កែប្រែចំនួនទឹកប្រាក់តាមម៉ឺនុយ «ភ្ជាប់ឡើងវិញ» (អាចចម្លងបាន) — ល្អសម្រាប់ការផ្លាស់ប្តូរតម្លៃលើប្រតិបត្តិការកើតឡើងវិញនាពេលអនាគត។
+    </km-KH>
+    <kn-IN>
+        ಹೊಸದು: ವೇಗವಾದ ಸಾಮೂಹಿಕ ಸಂಪಾದನೆ
+
+        ಒಂದೇ ಬಾರಿಗೆ ಹಲವು ವಹಿವಾಟುಗಳನ್ನು ನವೀಕರಿಸಿ ಸಮಯ ಉಳಿಸಿ:
+        • ಸಾಮೂಹಿಕ ಸ್ಥಿತಿ ನವೀಕರಣ: ಆಯ್ಕೆ ಟೂಲ್‌ಬಾರ್‌ನಿಂದ ಒಂದೇ ಹಂತದಲ್ಲಿ ಆಯ್ದ ವಹಿವಾಟುಗಳನ್ನು ತೆರವುಗೊಳಿಸಲಾಗಿದೆ ಅಥವಾ ಹೊಂದಾಣಿಕೆ ಮಾಡಿಕೊಂಡಿಲ್ಲ ಎಂದು ಗುರುತಿಸಿ.
+        • ಸಾಮೂಹಿಕ ಮೊತ್ತ ರೀಮ್ಯಾಪ್: ರೀಮ್ಯಾಪ್ ಮೆನು ಮೂಲಕ ಆಯ್ದ ವಹಿವಾಟುಗಳ ಮೊತ್ತವನ್ನು ಬದಲಾಯಿಸಿ (ಐಚ್ಛಿಕ ಕ್ಲೋನಿಂಗ್ ಜೊತೆಗೆ) — ಭವಿಷ್ಯದ ಪುನರಾವರ್ತಿತ ವಹಿವಾಟುಗಳ ಬೆಲೆ ಬದಲಾವಣೆಗಳಿಗೆ ಸೂಕ್ತ.
+    </kn-IN>
+    <ko-KR>
+        신기능: 더 빨라진 일괄 편집
+
+        여러 거래를 한 번에 업데이트하여 시간을 절약하세요:
+        • 일괄 상태 변경: 선택 도구 모음에서 한 번에 선택한 거래를 '지불 완료' 또는 '수지 결산 맞추지 않음'으로 표시할 수 있습니다.
+        • 일괄 금액 다시 매핑: '다시 매핑' 메뉴에서 선택한 거래의 금액을 변경할 수 있으며(복제 선택 가능), 향후 반복 거래의 요금 변경에 이상적입니다.
+    </ko-KR>
+    <mk-MK>
+        Ново: Побрзо групно уредување
+
+        Заштедете време со ажурирање на повеќе трансакции одеднаш:
+        • Групна промена на статус: означете ги избраните трансакции како потврдени или неусогласени во еден чекор од лентата за избор.
+        • Групна промена на износ: променете го износот на избраните трансакции преку менито „Промени доделување“ (со опционално клонирање) — идеално при промени на цени за идни повторливи трансакции.
+    </mk-MK>
+    <ms>
+        Baharu: Penyuntingan pukal lebih pantas
+
+        Jimat masa dengan mengemas kini berbilang transaksi sekaligus:
+        • Kemas kini status pukal: Tandakan transaksi dipilih sebagai selesai atau belum disesuaikan dalam satu langkah daripada bar alat pilihan.
+        • Peta semula amaun pukal: Tukar amaun transaksi dipilih melalui menu Peta semula (dengan pilihan pengklonan) — sesuai untuk perubahan harga bagi transaksi berulang akan datang.
+    </ms>
+    <nl-NL>
+        Nieuw: Sneller in bulk bewerken
+
+        Bespaar tijd door meerdere transacties tegelijk bij te werken:
+        • Bulkstatus bijwerken: markeer geselecteerde transacties in één stap als bevestigd of niet afgestemd via de selectiebalk.
+        • Bedrag opnieuw toewijzen: wijzig het bedrag van geselecteerde transacties via het menu Opnieuw toewijzen (met optioneel klonen) — ideaal bij prijswijzigingen van toekomstige terugkerende transacties.
+    </nl-NL>
+    <pl-PL>
+        Nowość: Szybsza edycja zbiorcza
+
+        Oszczędzaj czas, aktualizując wiele transakcji naraz:
+        • Zbiorcza zmiana statusu: oznacz wybrane transakcje jako oczyszczone lub nieuzgodnione jednym krokiem z paska zaznaczenia.
+        • Zbiorcze ponowne mapowanie kwoty: zmień kwotę wybranych transakcji przez menu Ponowne mapowanie (z opcjonalnym klonowaniem) — idealne przy zmianie cen przyszłych transakcji cyklicznych.
+    </pl-PL>
+    <pt-BR>
+        Novo: Edição em massa mais rápida
+
+        Economize tempo atualizando várias transações de uma só vez:
+        • Atualização de status em massa: marque transações selecionadas como compensadas ou não conciliadas em um passo na barra de seleção.
+        • Remapear valor em massa: altere o valor das transações selecionadas pelo menu Remapear (com clonagem opcional) — ideal para reajustes de preço em transações recorrentes futuras.
+    </pt-BR>
+    <pt-PT>
+        Novo: Edição em massa mais rápida
+
+        Poupe tempo ao atualizar várias transações de uma só vez:
+        • Atualização de estado em massa: marque as transações selecionadas como compensadas ou não reconciliadas num só passo a partir da barra de seleção.
+        • Remapear montante em massa: altere o montante das transações selecionadas através do menu Remapear (com clonagem opcional) — ideal para alterações de preço em transações recorrentes futuras.
+    </pt-PT>
+    <ro>
+        Nou: Editare în bloc mai rapidă
+
+        Economisiți timp actualizând mai multe tranzacții odată:
+        • Actualizare stare în bloc: marcați tranzacțiile selectate ca procesate sau nedecontate într-un singur pas din bara de selecție.
+        • Remapare sumă în bloc: modificați suma tranzacțiilor selectate din meniul Remapează (cu clonare opțională) — ideal pentru modificări de preț la tranzacțiile recurente viitoare.
+    </ro>
+    <ru-RU>
+        Новое: Ускоренное массовое редактирование
+
+        Экономьте время, обновляя сразу несколько транзакций:
+        • Массовая смена статуса: отмечайте выбранные транзакции как очищенные или несогласованные в один шаг с панели выбора.
+        • Массовое изменение суммы: меняйте сумму выбранных транзакций через меню «Переоформления» (с опцией клонирования) — удобно при изменении цен будущих повторяющихся транзакций.
+    </ru-RU>
+    <si-LK>
+        නව: වේගවත් සමූහ සංස්කරණය
+
+        එකවර ගනුදෙනු කිහිපයක් යාවත්කාලීන කර කාලය ඉතිරි කරන්න:
+        • සමූහ තත්ත්ව යාවත්කාලීන: තේරීම් මෙවලම් තීරුවෙන් තනි පියවරකින් තෝරාගත් ගනුදෙනු හිස් කරා හෝ අසමගි ලෙස සලකුණු කරන්න.
+        • සමූහ මුදල වෙනස් කිරීම: නැවත සිතියම්ගත කරන්න මෙනුව හරහා තෝරාගත් ගනුදෙනු වල මුදල වෙනස් කරන්න (විකල්ප ක්ලෝන කිරීම සමඟ) — අනාගත පුනරාවර්තන ගනුදෙනු වල මිල වෙනස්වීම් සඳහා ඉතා සුදුසුයි.
+    </si-LK>
+    <sk>
+        Novinka: Rýchlejšie hromadné úpravy
+
+        Ušetrite čas aktualizáciou viacerých transakcií naraz:
+        • Hromadná zmena stavu: označte vybrané transakcie ako zaúčtované alebo neodsúhlasené v jednom kroku z panela výberu.
+        • Hromadná zmena sumy: zmeňte sumu vybraných transakcií cez ponuku Zmeniť priradenie (s možnosťou klonovania) — ideálne pri zmenách cien budúcich opakovaných transakcií.
+    </sk>
+    <sr>
+        Ново: Брже групно уређивање
+
+        Уштедите време ажурирањем више трансакција одједном:
+        • Групна промена статуса: означите изабране трансакције као прокњижене или неусклађене у једном кораку са траке за избор.
+        • Групна промена износа: промените износ изабраних трансакција преко менија „Промени доделу“ (уз опционо клонирање) — идеално за промене цена будућих понављајућих трансакција.
+    </sr>
+    <sv-SE>
+        Nytt: Snabbare massredigering
+
+        Spara tid genom att uppdatera flera transaktioner samtidigt:
+        • Massuppdatering av status: markera valda transaktioner som avstämda eller ej kontrollerade i ett steg från markeringsfältet.
+        • Ändra belopp i grupp: ändra beloppet för valda transaktioner via menyn Ändra koppling (med valfri kloning) — perfekt vid prisändringar på framtida återkommande transaktioner.
+    </sv-SE>
+    <ta-IN>
+        புதியது: வேகமான மொத்தத் திருத்தம்
+
+        ஒரே நேரத்தில் பல பரிவர்த்தனைகளைப் புதுப்பித்து நேரத்தைச் சேமிக்கவும்:
+        • மொத்த நிலை மாற்றம்: தேர்வு கருவிப்பட்டியில் இருந்து ஒரே படியில் தேர்ந்தெடுக்கப்பட்ட பரிவர்த்தனைகளை ஒப்புக்கொள்ளப்பட்டது அல்லது நல்லிணக்கம் செய்யப்படாதது எனக் குறிக்கவும்.
+        • மொத்த தொகை மாற்றம்: மறு தொடற்புப்படுத்து மெனு வழியாக தேர்ந்தெடுக்கப்பட்ட பரிவர்த்தனைகளின் தொகையை மாற்றவும் (விருப்ப நகலெடுப்புடன்) — எதிர்கால தொடர் பரிவர்த்தனைகளின் விலை மாற்றங்களுக்கு ஏற்றது.
+    </ta-IN>
+    <te-IN>
+        కొత్తది: వేగవంతమైన బల్క్ ఎడిటింగ్
+
+        ఒకేసారి పలు లావాదేవీలను అప్‌డేట్ చేసి సమయాన్ని ఆదా చేయండి:
+        • బల్క్ స్టేటస్ అప్‌డేట్లు: ఎంపిక టూల్‌బార్ నుండి ఒకే దశలో ఎంచుకున్న లావాదేవీలను క్లియర్ చేయబడింది లేదా రాజీపడలేదు అని గుర్తించండి.
+        • బల్క్ మొత్తం రీమాప్: రీమాప్ మెను ద్వారా ఎంచుకున్న లావాదేవీల మొత్తాన్ని మార్చండి (ఐచ్ఛిక క్లోనింగ్‌తో) — భవిష్యత్ పునరావృత లావాదేవీల ధర మార్పులకు అనువైనది.
+    </te-IN>
+    <th>
+        ใหม่: แก้ไขหลายรายการได้เร็วขึ้น
+
+        ประหยัดเวลาด้วยการอัปเดตหลายรายการพร้อมกัน:
+        • อัปเดตสถานะเป็นกลุ่ม: ทำเครื่องหมายรายการที่เลือกเป็นเคลียร์แล้วหรือยังไม่ได้กระทบยอดได้ในขั้นตอนเดียวจากแถบเครื่องมือเลือก
+        • แมปยอดเงินใหม่เป็นกลุ่ม: เปลี่ยนยอดเงินของรายการที่เลือกผ่านเมนูแมปใหม่ (พร้อมตัวเลือกโคลน) — เหมาะสำหรับการปรับราคาของรายการที่เกิดซ้ำในอนาคต
+    </th>
+    <tr-TR>
+        Yeni: Daha hızlı toplu düzenleme
+
+        Birden fazla işlemi tek seferde güncelleyerek zamandan tasarruf edin:
+        • Toplu durum güncelleme: Seçili işlemleri seçim araç çubuğundan tek adımda temizlendi veya uzlaşmamış olarak işaretleyin.
+        • Toplu tutar yeniden eşleme: Seçili işlemlerin tutarını Yeniden eşleme menüsünden değiştirin (isteğe bağlı klonlama ile) — gelecekteki yinelenen işlemlerin fiyat değişiklikleri için idealdir.
+    </tr-TR>
+    <uk>
+        Нове: Швидше групове редагування
+
+        Заощаджуйте час, оновлюючи кілька транзакцій одночасно:
+        • Групова зміна статусу: позначайте вибрані транзакції як підтверджені або неузгоджені за один крок на панелі вибору.
+        • Групова зміна суми: змінюйте суму вибраних транзакцій через меню «Перепризначити» (з опцією клонування) — ідеально для зміни цін у майбутніх повторюваних транзакціях.
+    </uk>
+    <ur>
+        نیا: تیز تر اجتماعی ترمیم
+
+        ایک ساتھ متعدد لین دین اپ ڈیٹ کر کے وقت بچائیں:
+        • اجتماعی اسٹیٹس اپ ڈیٹ: سلیکشن ٹول بار سے ایک ہی مرحلے میں منتخب لین دین کو صاف کیا یا غیر متفق کے طور پر نشان زد کریں۔
+        • اجتماعی رقم ری میپ: ری میپ مینو کے ذریعے (اختیاری کلوننگ کے ساتھ) منتخب لین دین کی رقم تبدیل کریں — مستقبل کے بار بار ہونے والے لین دین میں قیمت کی تبدیلیوں کے لیے بہترین۔
+    </ur>
+    <vi>
+        Mới: Chỉnh sửa hàng loạt nhanh hơn
+
+        Tiết kiệm thời gian khi cập nhật nhiều giao dịch cùng lúc:
+        • Cập nhật trạng thái hàng loạt: Đánh dấu các giao dịch đã chọn là đã thanh toán hoặc chưa khớp chỉ trong một bước từ thanh công cụ chọn.
+        • Đổi số tiền hàng loạt: Thay đổi số tiền của các giao dịch đã chọn qua menu Bản đồ lại (có tùy chọn nhân bản) — lý tưởng khi thay đổi giá cho các giao dịch định kỳ trong tương lai.
+    </vi>
+    <zh-CN>
+        新增：更快捷的批量编辑
+
+        一次更新多笔交易，节省时间：
+        • 批量更新状态：在多选工具栏中一步即可将所选交易标记为“已入帐/已结算”或“未入帐”。
+        • 批量修改金额：通过“重新分配映射”菜单修改所选交易的金额（支持可选克隆）——非常适合处理未来周期性交易的价格变动。
+    </zh-CN>
+    <zh-HK>
+        新增：更快捷的批量編輯
+
+        一次更新多筆交易，節省時間：
+        • 批量更新狀態：在多選工具欄中一步即可將所選交易標記為「已結清」或「未對賬」。
+        • 批量修改金額：透過「重新分配映射」選單修改所選交易的金額（支援可選複製）——非常適合處理未來週期性交易的價格變動。
+    </zh-HK>
+    <zh-TW>
+        新增：更快速的批次編輯
+
+        一次更新多筆交易，節省時間：
+        • 批次更新狀態：在多選工具列中一步即可將所選交易標記為「已入帳/已結算」或「未入帳」。
+        • 批次修改金額：透過「重新分配對應」選單修改所選交易的金額（支援可選複製）——非常適合處理未來週期性交易的價格變動。
+    </zh-TW>
+</root>
