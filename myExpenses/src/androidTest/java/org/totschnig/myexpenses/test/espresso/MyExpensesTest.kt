@@ -6,7 +6,9 @@ import android.widget.Button
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.filter
 import androidx.compose.ui.test.filterToOne
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasAnyDescendant
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onChildren
@@ -68,7 +70,20 @@ class MyExpensesTest : BaseMyExpensesTest() {
         account2 = buildAccount("Test account 2")
         account3 = buildAccount("Test account 3")
         launch(account2.id)
+        composeTestRule.waitUntilAtLeastOneExists(
+            hasText(getString(R.string.no_expenses)),
+            timeoutMillis = 5_000
+        )
         Intents.init()
+    }
+
+    private fun waitForTitle(label: String) {
+        composeTestRule.waitUntil(timeoutMillis = 5_000) {
+            composeTestRule.onAllNodes(
+                hasTestTag(TestTags.Accounts.LABEL) and hasText(label),
+                useUnmergedTree = true
+            ).fetchSemanticsNodes().isNotEmpty()
+        }
     }
 
     @After
@@ -166,6 +181,7 @@ class MyExpensesTest : BaseMyExpensesTest() {
         )
         super.clickFab()
         navigateToTransactions()
+        waitForTitle("A")
         checkTitle("A")
         cleanup {
             deleteAccount("A")
@@ -200,6 +216,11 @@ class MyExpensesTest : BaseMyExpensesTest() {
             )
         ).perform(click())
         navigateToTransactions()
+        composeTestRule.waitUntilNodeCount(
+            hasTestTag(TestTags.PAGER) and hasColumnCount(3),
+            count = 1,
+            timeoutMillis = 5_000
+        )
         assertDataSize(3)
         // after deletion of Account 1, Account 2 should still be selected
         checkTitle("Test account 2")
@@ -243,6 +264,8 @@ class MyExpensesTest : BaseMyExpensesTest() {
         val account2 = buildAccount(label2)
 
         navigateToAccounts()
+        composeTestRule.waitUntilAtLeastOneExists(hasText(label1), timeoutMillis = 5_000)
+        composeTestRule.waitUntilAtLeastOneExists(hasText(label2), timeoutMillis = 5_000)
 
         composeTestRule.onNodeWithTag(TestTags.Accounts.ROOT)
             .onChildren()
@@ -270,6 +293,12 @@ class MyExpensesTest : BaseMyExpensesTest() {
                 withText(R.string.menu_delete)
             )
         ).perform(click())
+        composeTestRule.waitUntil(timeoutMillis = 5_000) {
+            composeTestRule.onAllNodes(
+                hasAnyAncestor(hasTestTag(TestTags.Accounts.ROOT)) and hasText(label1),
+                useUnmergedTree = true
+            ).fetchSemanticsNodes().isEmpty()
+        }
         assertThat(repository.loadAccount(account1.id)).isNull()
         assertThat(repository.loadAccount(account2.id)).isNotNull()
         cleanup {
@@ -289,6 +318,7 @@ class MyExpensesTest : BaseMyExpensesTest() {
     fun titleAndSubtitleAreSetAndSurviveOrientationChange() {
         checkTitle("Test account 2")
         doWithRotation {
+            waitForTitle("Test account 2")
             checkTitle("Test account 2")
         }
     }

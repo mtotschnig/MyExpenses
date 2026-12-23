@@ -47,6 +47,7 @@ class GroupedHeaderTest : BaseMyExpensesTest() {
 
     @Test
     fun testCalculatedHeaderAmounts() {
+        assertListSize(2)
         testGroupHeader(Grouping.groupId(2023, 11), 1000, 0, -200, 0)
         testGroupHeader(Grouping.groupId(2024, 0), 800, 0, -100, 0)
     }

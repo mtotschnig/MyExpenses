@@ -324,11 +324,13 @@ class MyExpensesCabTest : BaseMyExpensesTest() {
     private fun doSplitCommandTest(excludeFromTotals: Boolean) = runTest {
         val partCount = 5
         doLaunch(excludeFromTotals, initialOpCount = partCount)
+        assertListSize(partCount)
         openCab(SelectionAction.SelectAll)
         clickMenuItemOverflowCompose(SelectionAction.Split)
         handleContribDialog(ContribFeature.SPLIT_TRANSACTION)
         onView(withText(R.string.menu_split_transaction))
             .perform(click())
+        assertListSize(1)
         assertTransaction(
             repository.loadTransactions(account.id).first().id,
             TransactionData(
@@ -354,17 +356,27 @@ class MyExpensesCabTest : BaseMyExpensesTest() {
     @Test
     fun cabIsRestoredAfterOrientationChange() {
         doLaunch()
+        assertListSize(origListSize)
         openCab(null)
         doWithRotation {
-            composeTestRule.onNodeWithTag(TestTags.CAB).assertExists()
+            composeTestRule.waitUntil {
+                composeTestRule.onAllNodesWithTag(TestTags.CAB).fetchSemanticsNodes().size == 1
+            }
         }
     }
 
     @Test
     fun contextForSealedAccount() {
         doLaunch()
+        assertListSize(origListSize)
         testScenario.onActivity {
             it.viewModel.setSealed(account.id, true)
+        }
+        composeTestRule.waitUntil {
+            composeTestRule.onAllNodes(
+                hasTestTag(TestTags.Transactions.FAB) and
+                    hasContentDescription(getString(R.string.account_closed))
+            ).fetchSemanticsNodes().isNotEmpty()
         }
         openCab(null)
         composeTestRule.onNodeWithTag(TestTags.CAB).assertDoesNotExist()
@@ -378,6 +390,7 @@ class MyExpensesCabTest : BaseMyExpensesTest() {
     fun transformToTransfer() {
         doLaunch()
         val transferAccount = buildAccount("Test account 2")
+        assertListSize(origListSize)
         clickContextItem(R.string.menu_transform_to_transfer)
         composeTestRule.onNode(
             hasAnyAncestor(hasTestTag(TestTags.Dialog.SELECT)) and hasText("Test account 2")
@@ -403,6 +416,7 @@ class MyExpensesCabTest : BaseMyExpensesTest() {
             amount = -100L
         )
         launch(account.id)
+        assertListSize(1)
         clickContextItem(R.string.menu_unlink_transfer)
         onView(withId(android.R.id.button1)).perform(click())
         assertThat(

@@ -1,6 +1,7 @@
 package org.totschnig.myexpenses.test.espresso
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -15,6 +16,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.activity.ManageCurrencies
+import org.totschnig.myexpenses.compose.TestTags
 import org.totschnig.myexpenses.db2.createAccount
 import org.totschnig.myexpenses.db2.deleteAccount
 import org.totschnig.myexpenses.db2.findAccountType
@@ -85,6 +87,10 @@ class ManageCurrenciesTest : BaseComposeTest<ManageCurrencies>() {
         val expectedBefore = "${getString(R.string.number_of_fraction_digits)}: 2"
         val expectedAfter = "${getString(R.string.number_of_fraction_digits)}: 3"
 
+        composeTestRule.waitUntilAtLeastOneExists(
+            hasTestTag(TestTags.LIST),
+            timeoutMillis = 5_000
+        )
         listNode.performScrollToNode(
             hasText(CURRENCY_CODE) and hasText(expectedBefore)
         )
@@ -104,6 +110,10 @@ class ManageCurrenciesTest : BaseComposeTest<ManageCurrencies>() {
 
         composeTestRule.onNodeWithText(getString(android.R.string.ok)).performClick()
 
+        composeTestRule.waitUntilAtLeastOneExists(
+            hasText(CURRENCY_CODE) and hasText(expectedAfter),
+            timeoutMillis = 5_000
+        )
         listNode.performScrollToNode(
             hasText(CURRENCY_CODE) and hasText(expectedAfter)
         )

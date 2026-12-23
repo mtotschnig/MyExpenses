@@ -57,11 +57,11 @@ abstract class BaseMyExpensesTest : BaseComposeTest<MyExpensesV2>() {
         it.children.size == expectedChildCount
     }
 
-    @OptIn(ExperimentalTestApi::class)
-    fun assertListSize(expectedSize: Int) {
+    fun assertListSize(expectedSize: Int, timeoutMillis: Long = 1_500) {
         composeTestRule.waitUntilNodeCount(
             hasTestTag(TestTags.LIST) and hasRowCount(expectedSize),
-            count = 1
+            count = 1,
+            timeoutMillis = timeoutMillis
         )
     }
 

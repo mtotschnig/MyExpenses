@@ -1,5 +1,6 @@
 package org.totschnig.myexpenses.test.espresso
 
+import androidx.compose.ui.test.hasText
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
@@ -43,6 +44,11 @@ class MyExpensesTagsTest : BaseMyExpensesTest() {
 
     @Test
     fun tagIsDisplayed() {
+        assertListSize(1)
+        composeTestRule.waitUntilAtLeastOneExists(
+            hasText("Good Tag", substring = true),
+            timeoutMillis = 1_500
+        )
         assertTextAtPosition("Good Tag", 0)
     }
 }

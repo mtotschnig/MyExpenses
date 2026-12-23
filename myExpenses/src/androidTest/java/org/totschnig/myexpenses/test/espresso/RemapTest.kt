@@ -3,6 +3,7 @@ package org.totschnig.myexpenses.test.espresso
 import androidx.compose.ui.test.filterToOne
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -87,6 +88,7 @@ class RemapTest : BaseMyExpensesTest() {
             date = today.atTime(12, 0)
         )
         launch(account1.id)
+        assertListSize(1)
         openCab(SelectionAction.REMAP_TEST_TAG)
         clickMenuItemCompose(SelectionAction.RemapDate)
         setDate(remapDate)
@@ -117,6 +119,7 @@ class RemapTest : BaseMyExpensesTest() {
             date = today.atTime(12, 0)
         )
         launch(cashAccount.id)
+        assertListSize(1)
         openCab(SelectionAction.REMAP_TEST_TAG)
         clickMenuItemCompose(SelectionAction.RemapDate)
         setDate(remapDate)
@@ -151,6 +154,7 @@ class RemapTest : BaseMyExpensesTest() {
             date = today.atTime(12, 0)
         )
         launch(account1.id)
+        assertListSize(1)
         openCab(SelectionAction.REMAP_TEST_TAG)
         clickMenuItemCompose(SelectionAction.RemapDate)
         setDate(remapDate)
@@ -158,6 +162,7 @@ class RemapTest : BaseMyExpensesTest() {
         confirmRemap(clone, updateValueDate)
         // 5. Assertions
         if (clone) {
+            assertListSize(2)
             runBlocking {
                 val transactions = repository.loadTransactions(account1.id)
                 assertThat(transactions.size).isEqualTo(2)
@@ -196,7 +201,7 @@ class RemapTest : BaseMyExpensesTest() {
         )
         val transfer = repository.insertTransfer(account1.id, account2.id, amount)
 
-        doRemapAccount(account1.id, "K3")
+        doRemapAccount(account1.id, "K3", expectedListSize = 2)
         val self = getTransactionFromDb(transfer.data.id)
         assertThat(self.accountId).isEqualTo(account3.id)
         assertThat(self.transferAccountId).isEqualTo(account2.id)
@@ -215,7 +220,7 @@ class RemapTest : BaseMyExpensesTest() {
         val account1 = buildAccount("K1")
         val account2 = buildAccount("K2")
         prepareSplit(account1.id)
-        doRemapAccount(account1.id, "K2", true)
+        doRemapAccount(account1.id, "K2", doClone = true, expectedListSize = 1)
         contentResolver.query(
             TRANSACTIONS_URI,
             arrayOf(
@@ -257,10 +262,15 @@ class RemapTest : BaseMyExpensesTest() {
         val catLabel = "Food"
         val catId = writeCategory(catLabel)
         launch(account1.id)
+        assertListSize(1)
         openCab(SelectionAction.REMAP_TEST_TAG)
         clickMenuItemCompose(SelectionAction.RemapCategory)
+        composeTestRule.waitUntilAtLeastOneExists(hasText(catLabel), timeoutMillis = 5_000)
         composeTestRule.onNodeWithText(catLabel).performClick()
         confirmRemap(doClone)
+        if (doClone) {
+            assertListSize(2)
+        }
         verifyCatIdsForTransfers()
         cleanup {
             repository.deleteAccount(account1.id)
@@ -286,10 +296,21 @@ class RemapTest : BaseMyExpensesTest() {
         }
     }
 
-    private fun doRemapAccount(accountId: Long, target: String, doClone: Boolean = false) {
+    private fun doRemapAccount(
+        accountId: Long,
+        target: String,
+        doClone: Boolean = false,
+        expectedListSize: Int = 1
+    ) {
         launch(accountId)
+        assertListSize(expectedListSize)
         openCab(SelectionAction.REMAP_TEST_TAG)
         clickMenuItemCompose(SelectionAction.RemapAccount)
+        composeTestRule.waitUntil(timeoutMillis = 5_000) {
+            composeTestRule.onAllNodes(
+                hasAnyAncestor(hasTestTag(TestTags.Dialog.SELECT)) and hasText(target)
+            ).fetchSemanticsNodes().isNotEmpty()
+        }
         composeTestRule.onAllNodesWithText(target)
             .filterToOne(hasAnyAncestor(hasTestTag(TestTags.Dialog.SELECT)))
             .performClick()
@@ -302,6 +323,9 @@ class RemapTest : BaseMyExpensesTest() {
             )
         ).perform(ViewActions.scrollTo(), click())
         confirmRemap(doClone)
+        if (!doClone && expectedListSize > 1) {
+            assertListSize(expectedListSize - 1)
+        }
     }
 
     @Test
@@ -320,6 +344,7 @@ class RemapTest : BaseMyExpensesTest() {
         val account2 = buildAccount("K2")
         val transfer = repository.insertTransfer(account1.id, account2.id, -amount)
         launch(account1.id)
+        assertListSize(1)
         openCab(SelectionAction.REMAP_TEST_TAG)
         clickMenuItemCompose(SelectionAction.RemapAmount)
         enterRemapAmount("75")
@@ -343,6 +368,7 @@ class RemapTest : BaseMyExpensesTest() {
             amount = 0L
         )
         launch(account1.id)
+        assertListSize(1)
         openCab(SelectionAction.REMAP_TEST_TAG)
         clickMenuItemCompose(SelectionAction.RemapAmount)
         enterRemapAmount("60", toggleTypeSwitch = true)
@@ -361,12 +387,14 @@ class RemapTest : BaseMyExpensesTest() {
             amount = -amount
         )
         launch(account1.id)
+        assertListSize(1)
         openCab(SelectionAction.REMAP_TEST_TAG)
         clickMenuItemCompose(SelectionAction.RemapAmount)
         enterRemapAmount("50", expectTypeSwitchVisible = false)
         confirmRemap(doClone)
 
         if (doClone) {
+            assertListSize(2)
             runBlocking {
                 val transactions = repository.loadTransactions(account1.id)
                 assertThat(transactions).hasSize(2)

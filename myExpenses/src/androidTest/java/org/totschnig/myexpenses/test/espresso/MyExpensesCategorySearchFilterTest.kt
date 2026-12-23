@@ -1,6 +1,7 @@
 package org.totschnig.myexpenses.test.espresso
 
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
@@ -72,6 +73,7 @@ class MyExpensesCategorySearchFilterTest : BaseMyExpensesTest() {
     }
 
     private fun allLabelsAreDisplayed() {
+        assertListSize(3)
         catIsDisplayed(catLabel1, 0)
         catIsDisplayed(catLabel2, 1)
         catIsDisplayed(catLabel1Sub, 2, true)
@@ -84,6 +86,7 @@ class MyExpensesCategorySearchFilterTest : BaseMyExpensesTest() {
     }
 
     private fun select(label: String) {
+        composeTestRule.waitUntilAtLeastOneExists(hasText(label), timeoutMillis = 5_000)
         composeTestRule.onNodeWithText(label).performClick()
         clickMenuItem(R.id.SELECT_COMMAND, true)
     }
@@ -91,6 +94,7 @@ class MyExpensesCategorySearchFilterTest : BaseMyExpensesTest() {
     @Test
     fun catFilterChildShouldHideTransaction() {
         selectFilter(R.string.category) {
+            composeTestRule.waitUntilAtLeastOneExists(hasText(catLabel1), timeoutMillis = 5_000)
             composeTestRule.onNodeWithText(catLabel1)
                 .performSemanticsAction(SemanticsActions.Expand)
             select(catLabel1Sub)

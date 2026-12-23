@@ -85,11 +85,19 @@ abstract class TestMain(locale: String?) : BaseMyExpensesTest() {
                 }
                 takeScreenshot("7_export")
                 pressBack()
+                composeTestRule.waitUntilAtLeastOneExists(
+                    hasTestTag(TestTags.LIST),
+                    timeoutMillis = 5_000
+                )
                 clickContextItem(R.string.details)
                 if (Build.VERSION.SDK_INT == Build.VERSION_CODES.Q) {
                     // https://github.com/android/android-test/issues/444
                     Thread.sleep(500)
                 }
+                composeTestRule.waitUntilAtLeastOneExists(
+                    hasText(getString(R.string.menu_edit)),
+                    timeoutMillis = 5_000
+                )
                 composeTestRule.onNodeWithText(getString(R.string.menu_edit)).performClick()
                 closeSoftKeyboard()
                 takeScreenshot("6_split")
@@ -110,6 +118,9 @@ abstract class TestMain(locale: String?) : BaseMyExpensesTest() {
                 takeScreenshot("4_history")
                 pressBack()
                 selectNavigationItem(MenuItem.Budget.testTag)
+                composeTestRule.waitUntil(timeoutMillis = 5_000) {
+                    listNode.onChildren().fetchSemanticsNodes().isNotEmpty()
+                }
                 listNode.onChildren()[0].performClick()
                 if (isLarge) {
                     takeScreenshot("5_budget")
@@ -166,6 +177,10 @@ abstract class TestMain(locale: String?) : BaseMyExpensesTest() {
                 clickMenuItem(R.id.TOGGLE_INCLUDE_TRANSFERS_COMMAND)
                 takeScreenshot("4_history")
                 pressBack()
+                composeTestRule.waitUntilAtLeastOneExists(
+                    hasTestTag(TestTags.LIST),
+                    timeoutMillis = 5_000
+                )
                 listNode.onChildren()
                     .filter(
                         hasText(
@@ -220,6 +235,10 @@ abstract class TestMain(locale: String?) : BaseMyExpensesTest() {
         prefHandler.putInt(PrefKey.CURRENT_VERSION, versionNumber)
         prefHandler.putInt(PrefKey.FIRST_INSTALL_VERSION, versionNumber)
         launch(app.fixture.account1.id)
+        composeTestRule.waitUntilAtLeastOneExists(
+            hasTestTag(TestTags.LIST),
+            timeoutMillis = 5_000
+        )
     }
 
     private fun takeScreenshot(fileName: String) {
