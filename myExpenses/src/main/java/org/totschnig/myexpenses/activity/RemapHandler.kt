@@ -7,10 +7,14 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.result.contract.ActivityResultContract
 import androidx.annotation.StringRes
+import androidx.core.os.BundleCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentResultListener
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.datepicker.MaterialDatePicker
+import eltos.simpledialogfragment.form.AmountInput
+import eltos.simpledialogfragment.form.AmountInputHostDialog
+import java.math.BigDecimal
 import java.time.LocalTime
 import java.time.ZoneId
 import java.time.ZonedDateTime
@@ -23,10 +27,14 @@ import org.totschnig.myexpenses.dialog.ProgressDialogFragment
 import org.totschnig.myexpenses.dialog.RemapDialogFragment
 import org.totschnig.myexpenses.dialog.select.SelectSingleAccountDialogFragment
 import org.totschnig.myexpenses.dialog.select.SelectSingleMethodDialogFragment
+import org.totschnig.myexpenses.model.CurrencyUnit
+import org.totschnig.myexpenses.model.Money
 import org.totschnig.myexpenses.model.PREDEFINED_NAME_CASH
 import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.provider.KEY_ACCOUNTID
+import org.totschnig.myexpenses.provider.KEY_AMOUNT
 import org.totschnig.myexpenses.provider.KEY_CATID
+import org.totschnig.myexpenses.provider.KEY_CURRENCY
 import org.totschnig.myexpenses.provider.KEY_DATE
 import org.totschnig.myexpenses.provider.KEY_LABEL
 import org.totschnig.myexpenses.provider.KEY_METHODID
@@ -34,6 +42,7 @@ import org.totschnig.myexpenses.provider.KEY_PAYEEID
 import org.totschnig.myexpenses.provider.KEY_ROWID
 import org.totschnig.myexpenses.provider.filter.NULL_ITEM_ID
 import org.totschnig.myexpenses.util.epochMillis2LocalDate
+import org.totschnig.myexpenses.util.formatMoney
 import org.totschnig.myexpenses.util.getDateTimeFormatter
 import org.totschnig.myexpenses.util.safeMessage
 import org.totschnig.myexpenses.util.ui.preferredDatePickerBuilder
@@ -345,13 +354,84 @@ class RemapHandler(val activity: BaseMyExpenses<*>) : FragmentResultListener {
         }
     }
 
+    fun remapAmount() {
+        with(activity) {
+            val selection = selectionState
+            if (selection.isEmpty()) return
+            val currencyUnit = currencyContext[selection.first().currency]
+            val hasPositive = selection.any { it.amount.amountMinor > 0 }
+            val hasNegative = selection.any { it.amount.amountMinor < 0 }
+            val sign = when {
+                hasPositive -> 1
+                hasNegative -> -1
+                else -> 0
+            }
+            lifecycleScope.launch {
+                if (checkSealed(selection.map { it.id })) {
+                    AmountInputHostDialog.build()
+                        .title(R.string.menu_remap)
+                        .neg()
+                        .extra(
+                            Bundle(2).apply {
+                                putParcelable(KEY_CURRENCY, currencyUnit)
+                                putInt(KEY_AMOUNT_SIGN, sign)
+                            }
+                        )
+                        .fields(
+                            AmountInput.plain(KEY_AMOUNT)
+                                .label(R.string.amount)
+                                .fractionDigits(currencyUnit.fractionDigits)
+                                .required()
+                                .apply {
+                                    if (sign == 0) {
+                                        withTypeSwitch(false)
+                                    }
+                                }
+                        )
+                        .show(activity, DIALOG_TAG_REMAP_AMOUNT)
+                }
+            }
+        }
+    }
+
+    fun onAmountResult(extras: Bundle) {
+        val currencyUnit = BundleCompat.getParcelable(
+            extras,
+            KEY_CURRENCY,
+            CurrencyUnit::class.java
+        ) ?: return
+        val amountMajor = BundleCompat.getSerializable(
+            extras,
+            KEY_AMOUNT,
+            BigDecimal::class.java
+        ) ?: return
+        val signedAmount = when (extras.getInt(KEY_AMOUNT_SIGN, 0)) {
+            1 -> amountMajor.abs()
+            -1 -> amountMajor.abs().negate()
+            else -> amountMajor
+        }
+        Money.buildWithMajor(currencyUnit, signedAmount).onSuccess { money ->
+            showRemapConfirmationDialog(
+                message = getString(
+                    R.string.remap_amount,
+                    activity.currencyFormatter.formatMoney(money)
+                ),
+                column = KEY_AMOUNT,
+                columnStringResId = R.string.amount,
+                value = money.amountMinor
+            )
+        }
+    }
+
     companion object {
         const val KEY_COLUMN = "column"
         const val KEY_UPDATE_VALUE_DATE = "updateValueDate"
+        const val KEY_AMOUNT_SIGN = "amountSign"
         const val MAP_CATEGORY_REQUEST = "mapCategory"
         const val MAP_PAYEE_REQUEST = "mapPayee"
         const val MAP_METHOD_REQUEST = "mapMethod"
         const val MAP_ACCOUNT_REQUEST = "mapAccount"
         const val SELECT_DATE_TAG = "mapDate"
+        const val DIALOG_TAG_REMAP_AMOUNT = "mapAmount"
     }
 }

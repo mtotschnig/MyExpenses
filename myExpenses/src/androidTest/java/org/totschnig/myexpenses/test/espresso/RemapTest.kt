@@ -6,10 +6,14 @@ import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.test.espresso.Espresso
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.action.ViewActions
 import androidx.test.espresso.action.ViewActions.click
+import androidx.test.espresso.action.ViewActions.replaceText
+import androidx.test.espresso.assertion.ViewAssertions.matches
 import androidx.test.espresso.matcher.RootMatchers.isDialog
+import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
 import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.espresso.matcher.ViewMatchers.withText
 import com.google.common.truth.Truth.assertThat
@@ -17,6 +21,7 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 import kotlinx.coroutines.runBlocking
 import org.hamcrest.CoreMatchers.allOf
+import org.hamcrest.CoreMatchers.not
 import org.junit.Test
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.compose.TestTags
@@ -39,6 +44,7 @@ import org.totschnig.myexpenses.provider.asSequence
 import org.totschnig.myexpenses.testutils.BaseMyExpensesTest
 import org.totschnig.myexpenses.testutils.TestShard4
 import org.totschnig.myexpenses.testutils.cleanup
+import org.totschnig.myexpenses.testutils.withIdAndParent
 import org.totschnig.myexpenses.util.epoch2LocalDate
 
 @TestShard4
@@ -296,6 +302,108 @@ class RemapTest : BaseMyExpensesTest() {
             )
         ).perform(ViewActions.scrollTo(), click())
         confirmRemap(doClone)
+    }
+
+    @Test
+    fun remapAmount() {
+        doRemapAmount(doClone = false)
+    }
+
+    @Test
+    fun remapAmountAndClone() {
+        doRemapAmount(doClone = true)
+    }
+
+    @Test
+    fun remapAmountTransferShouldUpdatePeer() {
+        val account1 = buildAccount("K1")
+        val account2 = buildAccount("K2")
+        val transfer = repository.insertTransfer(account1.id, account2.id, -amount)
+        launch(account1.id)
+        openCab(SelectionAction.REMAP_TEST_TAG)
+        clickMenuItemCompose(SelectionAction.RemapAmount)
+        enterRemapAmount("75")
+        confirmRemap(doClone = false)
+
+        val self = repository.loadTransaction(transfer.data.id)
+        val peer = repository.loadTransaction(transfer.transferPeer!!.id)
+        assertThat(self.data.amount).isEqualTo(-7500L)
+        assertThat(peer.data.amount).isEqualTo(7500L)
+        cleanup {
+            repository.deleteAccount(account1.id)
+            repository.deleteAccount(account2.id)
+        }
+    }
+
+    @Test
+    fun remapAmountZeroShowsTypeSwitch() {
+        val account1 = buildAccount("K1")
+        val zeroTx = repository.insertTransaction(
+            accountId = account1.id,
+            amount = 0L
+        )
+        launch(account1.id)
+        openCab(SelectionAction.REMAP_TEST_TAG)
+        clickMenuItemCompose(SelectionAction.RemapAmount)
+        enterRemapAmount("60", toggleTypeSwitch = true)
+        confirmRemap(doClone = false)
+
+        assertThat(repository.loadTransaction(zeroTx.id).data.amount).isEqualTo(6000L)
+        cleanup {
+            repository.deleteAccount(account1.id)
+        }
+    }
+
+    private fun doRemapAmount(doClone: Boolean) {
+        val account1 = buildAccount("K1")
+        val expense = repository.insertTransaction(
+            accountId = account1.id,
+            amount = -amount
+        )
+        launch(account1.id)
+        openCab(SelectionAction.REMAP_TEST_TAG)
+        clickMenuItemCompose(SelectionAction.RemapAmount)
+        enterRemapAmount("50", expectTypeSwitchVisible = false)
+        confirmRemap(doClone)
+
+        if (doClone) {
+            runBlocking {
+                val transactions = repository.loadTransactions(account1.id)
+                assertThat(transactions).hasSize(2)
+                assertThat(transactions.first { it.id == expense.id }.amount).isEqualTo(-amount)
+                assertThat(transactions.first { it.id != expense.id }.amount).isEqualTo(-5000L)
+            }
+        } else {
+            assertThat(repository.loadTransaction(expense.id).data.amount).isEqualTo(-5000L)
+        }
+        cleanup {
+            repository.deleteAccount(account1.id)
+        }
+    }
+
+    private fun enterRemapAmount(
+        amountText: String,
+        expectTypeSwitchVisible: Boolean = false,
+        toggleTypeSwitch: Boolean = false
+    ) {
+        val typeSwitch = onView(withIdAndParent(R.id.TaType, R.id.amount)).inRoot(isDialog())
+        if (expectTypeSwitchVisible || toggleTypeSwitch) {
+            typeSwitch.check(matches(isDisplayed()))
+            if (toggleTypeSwitch) {
+                typeSwitch.perform(click())
+            }
+        } else {
+            typeSwitch.check(matches(not(isDisplayed())))
+        }
+        onView(
+            withIdAndParent(
+                R.id.AmountEditText,
+                R.id.amount
+            )
+        ).inRoot(isDialog())
+            .perform(click(), replaceText(amountText))
+        Espresso.closeSoftKeyboard()
+        onView(withId(android.R.id.button1)).inRoot(isDialog()).perform(click())
     }
 
     private fun confirmRemap(doClone: Boolean, updateValueDate: Boolean = false) {

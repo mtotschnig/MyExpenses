@@ -414,6 +414,8 @@ public class TransactionProvider extends BaseTransactionProvider {
 
   public static final String METHOD_RECALCULATE_EQUIVALENT_AMOUNTS = "recalculateEquivalentAmounts";
   public static final String METHOD_RECALCULATE_EQUIVALENT_AMOUNTS_FOR_DATE = "recalculateEquivalentAmountsForDate";
+  public static final String METHOD_REMAP_AMOUNT = "remapAmount";
+  public static final String KEY_TRANSACTION_IDS = "transactionIds";
 
   public static final String METHOD_CLEANUP_UNUSED_PAYEES = "cleanupUnusedPayees";
 
@@ -1815,6 +1817,19 @@ public class TransactionProvider extends BaseTransactionProvider {
         result.putInt(KEY_RESULT, recalculateEquivalentAmountsForDate(getHelper().getWritableDatabase(), Objects.requireNonNull(extras)));
         notifyChange(TRANSACTIONS_URI, true);
         notifyChange(ACCOUNTS_URI, false);
+        return result;
+      }
+      case METHOD_REMAP_AMOUNT -> {
+        Bundle result = new Bundle(1);
+        int updated = remapAmount(getHelper().getWritableDatabase(), Objects.requireNonNull(extras));
+        result.putInt(KEY_RESULT, updated);
+        if (updated > 0) {
+          setDirty(true);
+          notifyChange(TRANSACTIONS_URI, true);
+          notifyChange(ACCOUNTS_URI, false);
+          notifyChange(DEBTS_URI, false);
+          notifyChange(CATEGORIES_URI, false);
+        }
         return result;
       }
       case METHOD_FLAG_SORT -> {

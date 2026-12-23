@@ -14,6 +14,7 @@ import android.database.sqlite.SQLiteDatabase.CONFLICT_NONE
 import android.database.sqlite.SQLiteDatabase.CONFLICT_REPLACE
 import android.net.Uri
 import android.os.Bundle
+import androidx.core.database.getDoubleOrNull
 import androidx.core.database.getIntOrNull
 import androidx.core.database.getLongOrNull
 import androidx.core.database.getStringOrNull
@@ -38,6 +39,7 @@ import javax.inject.Named
 import javax.inject.Provider
 import kotlin.math.abs
 import kotlin.math.pow
+import kotlin.math.roundToLong
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
@@ -2701,6 +2703,102 @@ abstract class BaseTransactionProvider : ContentProvider() {
                 )
             )
             it.executeUpdateDelete()
+        }
+    }
+
+    private class RemapAmountDynamicRow(
+        val id: Long,
+        val oldAmount: Long,
+        val oldEquivalent: Long?,
+        val price: Double?
+    ) {
+        fun calculateEquivalent(newAmount: Long): Long? = when {
+            price != null -> (newAmount * price).roundToLong()
+
+            oldEquivalent != null && oldAmount != 0L ->
+                (oldEquivalent.toDouble() * newAmount / oldAmount).roundToLong()
+
+            else -> null
+        }
+    }
+
+    private fun SupportSQLiteDatabase.loadRemapAmountDynamicRows(
+        idList: String
+    ): List<RemapAmountDynamicRow> {
+        val allWhere =
+            "$VIEW_WITH_ACCOUNT.$KEY_ROWID IN ($idList) OR $VIEW_WITH_ACCOUNT.$KEY_TRANSFER_PEER IN ($idList)"
+        return query(
+            """
+            SELECT $VIEW_WITH_ACCOUNT.$KEY_ROWID,
+                   $VIEW_WITH_ACCOUNT.$KEY_AMOUNT,
+                   $TABLE_EQUIVALENT_AMOUNTS.$KEY_EQUIVALENT_AMOUNT,
+                   (SELECT $KEY_VALUE FROM $TABLE_PRICES
+                    WHERE $TABLE_PRICES.$KEY_CURRENCY = ?
+                      AND $TABLE_PRICES.$KEY_COMMODITY = $VIEW_WITH_ACCOUNT.$KEY_CURRENCY
+                      AND $TABLE_PRICES.$KEY_DATE <= strftime('%Y-%m-%d', $VIEW_WITH_ACCOUNT.$KEY_DATE, 'unixepoch', 'localtime')
+                    ORDER BY $KEY_DATE DESC, ${priceSort()} LIMIT 1)
+            FROM $VIEW_WITH_ACCOUNT
+            LEFT JOIN $TABLE_EQUIVALENT_AMOUNTS
+              ON $VIEW_WITH_ACCOUNT.$KEY_ROWID = $TABLE_EQUIVALENT_AMOUNTS.$KEY_TRANSACTIONID
+              AND $TABLE_EQUIVALENT_AMOUNTS.$KEY_CURRENCY = ?
+            WHERE ($allWhere)
+              AND $dynamicExchangeRatesDefault
+              AND $VIEW_WITH_ACCOUNT.$KEY_CURRENCY != ?
+              AND $VIEW_WITH_ACCOUNT.$KEY_PARENTID IS NULL
+            """.trimIndent(),
+            arrayOf(homeCurrency, homeCurrency, homeCurrency)
+        ).useAndMapToList { cursor ->
+            RemapAmountDynamicRow(
+                id = cursor.getLong(0),
+                oldAmount = cursor.getLong(1),
+                oldEquivalent = cursor.getLongOrNull(2),
+                price = cursor.getDoubleOrNull(3)
+            )
+        }
+    }
+
+    fun SupportSQLiteDatabase.remapAmount(extras: Bundle): Int {
+        val transactionIds = extras.getLongArray(TransactionProvider.KEY_TRANSACTION_IDS)
+            ?.takeIf { it.isNotEmpty() } ?: return 0
+        val amount = extras.getLong(KEY_AMOUNT)
+        val list = transactionIds.joinToString()
+        val primaryWhere = "$KEY_ROWID IN ($list)"
+        val peerWhere = "$KEY_TRANSFER_PEER IN ($list) AND $KEY_ROWID NOT IN ($list)"
+
+        beginTransaction()
+        return try {
+            val dynamicRows = loadRemapAmountDynamicRows(list)
+            val primaryUpdate = update(
+                TABLE_TRANSACTIONS,
+                ContentValues(1).apply {
+                    put(KEY_AMOUNT, amount)
+                },
+                primaryWhere,
+                null
+            )
+            val peerUpdate = update(
+                TABLE_TRANSACTIONS,
+                ContentValues(1).apply {
+                    put(KEY_AMOUNT, -amount)
+                },
+                peerWhere,
+                null
+            )
+            val updated = primaryUpdate + peerUpdate
+            if (updated > 0) {
+                val primaryIdSet = transactionIds.toHashSet()
+                for (row in dynamicRows) {
+                    val newAmount = if (row.id in primaryIdSet) amount else -amount
+                    val newEquivalent = row.calculateEquivalent(newAmount)
+                    if (newEquivalent != null || row.oldEquivalent != null) {
+                        insertOrReplaceEquivalentAmount(row.id, newEquivalent)
+                    }
+                }
+            }
+            setTransactionSuccessful()
+            updated
+        } finally {
+            endTransaction()
         }
     }
 

@@ -103,6 +103,7 @@ import org.totschnig.myexpenses.provider.DataBaseAccount.Companion.GROUPING_AGGR
 import org.totschnig.myexpenses.provider.DataBaseAccount.Companion.SORT_BY_AGGREGATE
 import org.totschnig.myexpenses.provider.DataBaseAccount.Companion.SORT_DIRECTION_AGGREGATE
 import org.totschnig.myexpenses.provider.KEY_ACCOUNTID
+import org.totschnig.myexpenses.provider.KEY_AMOUNT
 import org.totschnig.myexpenses.provider.KEY_BUDGET
 import org.totschnig.myexpenses.provider.KEY_BUDGETID
 import org.totschnig.myexpenses.provider.KEY_BUDGET_ROLLOVER_PREVIOUS
@@ -130,7 +131,10 @@ import org.totschnig.myexpenses.provider.KEY_YEAR
 import org.totschnig.myexpenses.provider.TABLE_ACCOUNTS
 import org.totschnig.myexpenses.provider.TransactionProvider.DUAL_URI
 import org.totschnig.myexpenses.provider.TransactionProvider.KEY_REPLACE
+import org.totschnig.myexpenses.provider.TransactionProvider.KEY_RESULT
+import org.totschnig.myexpenses.provider.TransactionProvider.KEY_TRANSACTION_IDS
 import org.totschnig.myexpenses.provider.TransactionProvider.LATEST_PRICES_URI
+import org.totschnig.myexpenses.provider.TransactionProvider.METHOD_REMAP_AMOUNT
 import org.totschnig.myexpenses.provider.TransactionProvider.METHOD_SAVE_TRANSACTION_TAGS
 import org.totschnig.myexpenses.provider.TransactionProvider.QUERY_PARAMETER_MAPPED_OBJECTS
 import org.totschnig.myexpenses.provider.TransactionProvider.TRANSACTIONS_URI
@@ -277,7 +281,10 @@ open class MyExpensesViewModel(
         val crStatus: CrStatus,
         val accountType: Long?,
         val isPortfolio: Boolean,
-        val sumAmount: Long = amount.amountMinor
+        val sumAmount: Long = amount.amountMinor,
+        val currency: String = amount.currencyUnit.code,
+        val isSameCurrency: Boolean = true,
+        val isTransferPeerRemappable: Boolean = true
     ) : Parcelable {
         constructor(transaction: Transaction2) : this(
             transaction.id,
@@ -288,7 +295,12 @@ open class MyExpensesViewModel(
             transaction.crStatus,
             transaction.accountType,
             transaction.isPortfolio,
-            transaction.sumAmount
+            transaction.sumAmount,
+            transaction.currency ?: transaction.displayAmount.currencyUnit.code,
+            transaction.isSameCurrency,
+            transaction.transferPeerParent == null &&
+                transaction.transferPeerIsArchived != true &&
+                transaction.transferPeerIsPortfolio != true
         )
 
         val isTransfer: Boolean
@@ -844,6 +856,24 @@ open class MyExpensesViewModel(
         value: Long,
         updateValueDate: Boolean = false
     ): Int {
+        if (transactionIds.isEmpty()) return 0
+        return when (column) {
+            KEY_AMOUNT -> remapAmount(transactionIds, value)
+
+            KEY_DATE if !updateValueDate -> remapDateWithoutValueDate(
+                buildRemapSelection(transactionIds, column),
+                value
+            )
+
+            else -> remapColumn(
+                buildRemapSelection(transactionIds, column),
+                column,
+                value
+            )
+        }
+    }
+
+    private fun buildRemapSelection(transactionIds: List<Long>, column: String): String {
         val list = transactionIds.joinToString()
         var selection = "$KEY_ROWID IN ($list)"
         if (column == KEY_ACCOUNTID) {
@@ -852,47 +882,61 @@ open class MyExpensesViewModel(
         if (column == KEY_CATID || column == KEY_DATE) {
             selection += " OR $KEY_TRANSFER_PEER IN ($list)"
         }
-        return if (column == KEY_DATE && !updateValueDate) {
-            val cashAccountType = repository.findAccountType(PREDEFINED_NAME_CASH)
-            val cashTypeId = cashAccountType?.id ?: -1L
-            val dateValue = value.takeIf { it != NULL_ITEM_ID }
-
-            val cashSelection =
-                """($selection) AND $KEY_ACCOUNTID IN (SELECT $KEY_ROWID FROM $TABLE_ACCOUNTS WHERE $KEY_TYPE = $cashTypeId)"""
-            val cashUpdate = contentResolver.update(
-                TRANSACTIONS_URI,
-                ContentValues().apply {
-                    put(KEY_DATE, dateValue)
-                    put(KEY_VALUE_DATE, dateValue)
-                },
-                cashSelection,
-                null
-            )
-            val nonCashSelection =
-                """($selection) AND $KEY_ACCOUNTID NOT IN (SELECT $KEY_ROWID FROM $TABLE_ACCOUNTS WHERE $KEY_TYPE = $cashTypeId)"""
-            val nonCashUpdate = contentResolver.update(
-                TRANSACTIONS_URI,
-                ContentValues().apply {
-                    put(KEY_DATE, dateValue)
-                },
-                nonCashSelection,
-                null
-            )
-            cashUpdate + nonCashUpdate
-        } else {
-            contentResolver.update(
-                TRANSACTIONS_URI,
-                ContentValues().apply {
-                    put(column, value.takeIf { it != NULL_ITEM_ID })
-                    if (column == KEY_DATE) {
-                        put(KEY_VALUE_DATE, value.takeIf { it != NULL_ITEM_ID })
-                    }
-                },
-                selection,
-                null
-            )
-        }
+        return selection
     }
+
+    private fun remapAmount(transactionIds: List<Long>, value: Long): Int =
+        contentResolver.call(
+            DUAL_URI,
+            METHOD_REMAP_AMOUNT,
+            null,
+            Bundle(2).apply {
+                putLongArray(KEY_TRANSACTION_IDS, transactionIds.toLongArray())
+                putLong(KEY_AMOUNT, value)
+            }
+        )!!.getInt(KEY_RESULT)
+
+    private fun remapDateWithoutValueDate(selection: String, value: Long): Int {
+        val cashAccountType = repository.findAccountType(PREDEFINED_NAME_CASH)
+        val cashTypeId = cashAccountType?.id ?: -1L
+        val dateValue = value.takeIf { it != NULL_ITEM_ID }
+
+        val cashSelection =
+            """($selection) AND $KEY_ACCOUNTID IN (SELECT $KEY_ROWID FROM $TABLE_ACCOUNTS WHERE $KEY_TYPE = $cashTypeId)"""
+        val cashUpdate = contentResolver.update(
+            TRANSACTIONS_URI,
+            ContentValues().apply {
+                put(KEY_DATE, dateValue)
+                put(KEY_VALUE_DATE, dateValue)
+            },
+            cashSelection,
+            null
+        )
+        val nonCashSelection =
+            """($selection) AND $KEY_ACCOUNTID NOT IN (SELECT $KEY_ROWID FROM $TABLE_ACCOUNTS WHERE $KEY_TYPE = $cashTypeId)"""
+        val nonCashUpdate = contentResolver.update(
+            TRANSACTIONS_URI,
+            ContentValues().apply {
+                put(KEY_DATE, dateValue)
+            },
+            nonCashSelection,
+            null
+        )
+        return cashUpdate + nonCashUpdate
+    }
+
+    private fun remapColumn(selection: String, column: String, value: Long): Int =
+        contentResolver.update(
+            TRANSACTIONS_URI,
+            ContentValues().apply {
+                put(column, value.takeIf { it != NULL_ITEM_ID })
+                if (column == KEY_DATE) {
+                    put(KEY_VALUE_DATE, value.takeIf { it != NULL_ITEM_ID })
+                }
+            },
+            selection,
+            null
+        )
 
     fun tag(transactionIds: List<Long>, tagList: ArrayList<Tag>, replace: Boolean) {
         val tagIds = tagList.map { tag -> tag.id }

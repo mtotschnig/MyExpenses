@@ -55,16 +55,23 @@ class SelectionMenuTest {
         crStatus: CrStatus = CrStatus.UNRECONCILED,
         transferAccount: Long? = null,
         isSplit: Boolean = false,
-        isPortfolio: Boolean = false
+        isPortfolio: Boolean = false,
+        currency: String = CurrencyUnit.DebugInstance.code,
+        isSameCurrency: Boolean = true,
+        amountMinor: Long = -100L,
+        isTransferPeerRemappable: Boolean = true
     ) = SelectionInfo(
         id = id,
         accountId = 1L,
-        amount = Money(CurrencyUnit.DebugInstance, -100L),
+        amount = Money(CurrencyUnit.DebugInstance, amountMinor),
         transferAccount = transferAccount,
         isSplit = isSplit,
         crStatus = crStatus,
         accountType = 1L,
-        isPortfolio = isPortfolio
+        isPortfolio = isPortfolio,
+        currency = currency,
+        isSameCurrency = isSameCurrency,
+        isTransferPeerRemappable = isTransferPeerRemappable
     )
 
     private fun commands(
@@ -169,6 +176,19 @@ class SelectionMenuTest {
         }
     }
 
+    private fun assertRemapAmount(
+        vararg selection: SelectionInfo,
+        account: BaseAccount = bankAccount,
+        visible: Boolean
+    ) {
+        val commands = remapCommands(selection.toList(), account = account)
+        if (visible) {
+            assertThat(commands).contains(SelectionAction.RemapAmount.testTag)
+        } else {
+            assertThat(commands).doesNotContain(SelectionAction.RemapAmount.testTag)
+        }
+    }
+
     @Test
     fun remapSubmenuRespectsSelectionAndAccountCount() {
         assertThat(remapCommands(listOf(selectionInfo(1L)), accountCount = 2)).containsExactly(
@@ -176,19 +196,78 @@ class SelectionMenuTest {
             SelectionAction.RemapPayee.testTag,
             SelectionAction.RemapMethod.testTag,
             SelectionAction.RemapAccount.testTag,
-            SelectionAction.RemapDate.testTag
+            SelectionAction.RemapDate.testTag,
+            SelectionAction.RemapAmount.testTag
         ).inOrder()
 
         assertThat(remapCommands(listOf(selectionInfo(1L)), accountCount = 1))
             .doesNotContain(SelectionAction.RemapAccount.testTag)
 
-        assertThat(remapCommands(listOf(selectionInfo(1L, isSplit = true))))
-            .doesNotContain(SelectionAction.RemapCategory.testTag)
+        val splitRemap = remapCommands(listOf(selectionInfo(1L, isSplit = true)))
+        assertThat(splitRemap).doesNotContain(SelectionAction.RemapCategory.testTag)
+        assertThat(splitRemap).doesNotContain(SelectionAction.RemapAmount.testTag)
 
-        val transferRemap = remapCommands(listOf(selectionInfo(1L, transferAccount = 2L)))
-        assertThat(transferRemap).doesNotContain(SelectionAction.RemapPayee.testTag)
-        assertThat(transferRemap).doesNotContain(SelectionAction.RemapMethod.testTag)
-        assertThat(transferRemap).contains(SelectionAction.RemapCategory.testTag)
+        val tradeRemap = remapCommands(listOf(selectionInfo(1L, isPortfolio = true)))
+        assertThat(tradeRemap).doesNotContain(SelectionAction.RemapAmount.testTag)
+
+        val sameCurrencyTransferRemap = remapCommands(
+            listOf(selectionInfo(1L, transferAccount = 2L, isSameCurrency = true))
+        )
+        assertThat(sameCurrencyTransferRemap).doesNotContain(SelectionAction.RemapPayee.testTag)
+        assertThat(sameCurrencyTransferRemap).doesNotContain(SelectionAction.RemapMethod.testTag)
+        assertThat(sameCurrencyTransferRemap).contains(SelectionAction.RemapCategory.testTag)
+        assertThat(sameCurrencyTransferRemap).contains(SelectionAction.RemapAmount.testTag)
+    }
+
+    @Test
+    fun remapAmountRespectsTransferCurrencyAndSignRules() {
+        assertRemapAmount(
+            selectionInfo(1L, transferAccount = 2L, isSameCurrency = false),
+            visible = false
+        )
+        assertRemapAmount(
+            selectionInfo(1L, transferAccount = 2L, isTransferPeerRemappable = false),
+            visible = false
+        )
+        assertRemapAmount(
+            selectionInfo(1L, transferAccount = 2L, isSameCurrency = true),
+            account = aggregateAccount,
+            visible = false
+        )
+        assertRemapAmount(
+            selectionInfo(1L, currency = "EUR"),
+            selectionInfo(2L, currency = "EUR"),
+            account = aggregateAccount,
+            visible = true
+        )
+        assertRemapAmount(
+            selectionInfo(1L, currency = "EUR"),
+            selectionInfo(2L, currency = "USD"),
+            account = aggregateAccount,
+            visible = false
+        )
+
+        // Sign homogeneity: allow 0 alongside expenses or incomes, or all 0; hide when mixing + and -
+        assertRemapAmount(
+            selectionInfo(1L, amountMinor = -100L),
+            selectionInfo(2L, amountMinor = 0L),
+            visible = true
+        )
+        assertRemapAmount(
+            selectionInfo(1L, amountMinor = 100L),
+            selectionInfo(2L, amountMinor = 0L),
+            visible = true
+        )
+        assertRemapAmount(
+            selectionInfo(1L, amountMinor = 0L),
+            selectionInfo(2L, amountMinor = 0L),
+            visible = true
+        )
+        assertRemapAmount(
+            selectionInfo(1L, amountMinor = -100L),
+            selectionInfo(2L, amountMinor = 100L),
+            visible = false
+        )
     }
 
     @Test
