@@ -1,6 +1,11 @@
 package org.totschnig.webui
 
 import androidx.annotation.Keep
+import java.math.BigDecimal
+import java.text.DateFormat
+import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.LocalTime
 import org.totschnig.myexpenses.db2.entities.Transaction
 import org.totschnig.myexpenses.model.CrStatus
 import org.totschnig.myexpenses.model.CurrencyUnit
@@ -11,11 +16,6 @@ import org.totschnig.myexpenses.util.epoch2LocalDate
 import org.totschnig.myexpenses.util.epoch2ZonedDateTime
 import org.totschnig.myexpenses.util.formatMoney
 import org.totschnig.myexpenses.util.toEpoch
-import java.math.BigDecimal
-import java.text.DateFormat
-import java.time.LocalDate
-import java.time.LocalDateTime
-import java.time.LocalTime
 
 @Keep
 data class TransactionDTO(
@@ -38,14 +38,15 @@ data class TransactionDTO(
     val number: String,
     val transferPeer: Long? = null
 ) {
-    fun toEntity(currencyUnit: CurrencyUnit)  = Transaction(
+    fun toEntity(currencyUnit: CurrencyUnit) = Transaction(
         id = id ?: 0,
         comment = comment,
-        date =  time?.let {
+        date = time?.let {
             LocalDateTime.of(date, time).toEpoch()
         } ?: date.toEpoch(),
         valueDate = valueDate.toEpoch(),
-        amount = Money.buildWithMajor(currencyUnit, BigDecimal(amount.toString())).getOrThrow().amountMinor,
+        amount = Money.buildWithMajor(currencyUnit, BigDecimal(amount.toString()))
+            .getOrThrow().amountMinor,
         categoryId = category,
         accountId = account,
         payeeId = party,

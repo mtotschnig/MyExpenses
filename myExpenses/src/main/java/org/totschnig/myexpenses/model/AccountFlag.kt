@@ -31,7 +31,7 @@ data class AccountFlag(
     val icon: String? = null,
     val isVisible: Boolean = true,
     val count: Int? = null
-): AccountGroupingKey {
+) : AccountGroupingKey {
 
     val asContentValues: ContentValues
         get() = contentValuesOf(
@@ -59,7 +59,7 @@ data class AccountFlag(
             isVisible = true
         )
         val initialFlags = listOf(
-           DEFAULT,
+            DEFAULT,
             AccountFlag(
                 label = PREDEFINED_NAME_FAVORITE,
                 sortKey = 1,

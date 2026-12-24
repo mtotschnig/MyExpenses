@@ -25,7 +25,8 @@ sealed interface ContribPayload : Parcelable {
     data class Budget(val budgetId: Long, val headerId: Int) : ContribPayload
 
     @Parcelize
-    data class Banking(val bankId: Long, val accountId: Long, val accountTypeId: Long) : ContribPayload
+    data class Banking(val bankId: Long, val accountId: Long, val accountTypeId: Long) :
+        ContribPayload
 
     @Parcelize
     data class GroupToSplit(val rowIds: LongArray? = null) : ContribPayload {

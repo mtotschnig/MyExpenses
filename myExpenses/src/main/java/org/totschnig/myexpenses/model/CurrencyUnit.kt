@@ -4,16 +4,15 @@ import android.content.Context
 import android.content.res.Resources
 import android.os.Parcelable
 import androidx.annotation.StringRes
-import androidx.annotation.VisibleForTesting
 import androidx.compose.runtime.Immutable
+import java.util.Currency
 import kotlinx.parcelize.IgnoredOnParcel
 import kotlinx.parcelize.Parcelize
 import org.totschnig.myexpenses.R
-import java.util.Currency
 
 enum class CommodityType(
     @param:StringRes val labelSingular: Int,
-    @param:StringRes val labelPlural: Int,
+    @param:StringRes val labelPlural: Int
 ) {
     FIAT(R.string.currency, R.string.asset_type_fiat_plural),
     SECURITY(R.string.asset_type_security, R.string.asset_type_security_plural),
@@ -21,7 +20,8 @@ enum class CommodityType(
     COMMODITY(R.string.asset_type_commodity, R.string.asset_type_commodity_plural);
 
     companion object {
-        fun title(resources: Resources) = entries.joinToString(" · ") { resources.getString(it.labelPlural) }
+        fun title(resources: Resources) =
+            entries.joinToString(" · ") { resources.getString(it.labelPlural) }
     }
 }
 
@@ -33,10 +33,12 @@ data class CurrencyUnit(
     val fractionDigits: Int,
     val description: String,
     val commodityType: CommodityType = CommodityType.FIAT,
-    val databaseId: Long = -1,
+    val databaseId: Long = -1
 ) : Parcelable, AccountGroupingKey {
     constructor(currency: Currency) : this(
-        currency.currencyCode, currency.symbol, currency.defaultFractionDigits,
+        currency.currencyCode,
+        currency.symbol,
+        currency.defaultFractionDigits,
         currency.displayName
     )
 

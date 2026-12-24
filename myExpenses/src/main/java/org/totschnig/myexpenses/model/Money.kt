@@ -16,18 +16,25 @@ package org.totschnig.myexpenses.model
 
 import android.os.Parcelable
 import androidx.compose.runtime.Immutable
-import kotlinx.parcelize.Parcelize
 import java.math.BigDecimal
 import java.math.RoundingMode
 import kotlin.math.pow
+import kotlinx.parcelize.Parcelize
 
 @Parcelize
 @Immutable
 data class Money(val currencyUnit: CurrencyUnit, val amountMinor: Long) : Parcelable {
 
     @Throws(ArithmeticException::class)
-    private constructor(currencyUnit: CurrencyUnit, amountMajor: BigDecimal, roundingMode: RoundingMode = RoundingMode.HALF_EVEN) :
-            this(currencyUnit, convertBigDecimal(amountMajor, currencyUnit.fractionDigits, roundingMode))
+    private constructor(
+        currencyUnit: CurrencyUnit,
+        amountMajor: BigDecimal,
+        roundingMode: RoundingMode = RoundingMode.HALF_EVEN
+    ) :
+        this(
+            currencyUnit,
+            convertBigDecimal(amountMajor, currencyUnit.fractionDigits, roundingMode)
+        )
 
     operator fun unaryMinus() = Money(currencyUnit, Math.negateExact(amountMinor))
 
@@ -43,16 +50,20 @@ data class Money(val currencyUnit: CurrencyUnit, val amountMinor: Long) : Parcel
         return Money(currencyUnit, Math.subtractExact(amountMinor, other.amountMinor))
     }
 
-
     val amountMajor: BigDecimal
         get() = BigDecimal(amountMinor).movePointLeft(currencyUnit.fractionDigits)
 
     companion object {
 
-        fun convertBigDecimal(input: BigDecimal, fractionDigits: Int, roundingMode: RoundingMode = RoundingMode.HALF_EVEN) = input
+        fun convertBigDecimal(
+            input: BigDecimal,
+            fractionDigits: Int,
+            roundingMode: RoundingMode = RoundingMode.HALF_EVEN
+        ) = input
             .movePointRight(fractionDigits)
             .setScale(0, roundingMode)
             .longValueExact()
+
         /**
          * Builds a Money instance where amount is provided in micro units (=1/1000000 of the main unit)
          *
@@ -65,7 +76,11 @@ data class Money(val currencyUnit: CurrencyUnit, val amountMinor: Long) : Parcel
             return Money(currency, amountMinor)
         }
 
-        fun buildWithMajor(currency: CurrencyUnit, amountMajor: BigDecimal, roundingMode: RoundingMode = RoundingMode.HALF_EVEN) = runCatching {
+        fun buildWithMajor(
+            currency: CurrencyUnit,
+            amountMajor: BigDecimal,
+            roundingMode: RoundingMode = RoundingMode.HALF_EVEN
+        ) = runCatching {
             Money(currency, amountMajor, roundingMode)
         }
     }

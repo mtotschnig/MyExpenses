@@ -5,9 +5,9 @@ import androidx.annotation.ColorRes
 import androidx.annotation.StringRes
 import androidx.core.content.ContextCompat
 import com.google.android.material.color.MaterialColors
+import java.util.Locale
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.util.TextUtils.joinEnum
-import java.util.Locale
 
 enum class CrStatus(@ColorRes val color: Int, val symbol: Char?) {
     UNRECONCILED(R.color.UNRECONCILED, null),
@@ -34,7 +34,7 @@ enum class CrStatus(@ColorRes val color: Int, val symbol: Char?) {
 
         @JvmStatic
         fun fromQifName(qifName: String?) =
-            when(qifName?.uppercase(Locale.getDefault())) {
+            when (qifName?.uppercase(Locale.getDefault())) {
                 "*", "C" -> CLEARED
                 "X", "R" -> RECONCILED
                 "V" -> VOID

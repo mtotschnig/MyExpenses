@@ -1,5 +1,6 @@
 package org.totschnig.myexpenses.model.sort
 
+import java.lang.IllegalArgumentException
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.preference.PrefHandler
 import org.totschnig.myexpenses.preference.PrefKey
@@ -12,7 +13,6 @@ import org.totschnig.myexpenses.provider.KEY_SORT_KEY
 import org.totschnig.myexpenses.provider.KEY_TITLE
 import org.totschnig.myexpenses.provider.KEY_USAGES
 import org.totschnig.myexpenses.util.enumValueOrNull
-import java.lang.IllegalArgumentException
 
 enum class Sort(val commandId: Int, val isDescending: Boolean = true) {
     USAGES(R.id.SORT_USAGES_COMMAND),
@@ -41,22 +41,35 @@ enum class Sort(val commandId: Int, val isDescending: Boolean = true) {
         else -> null
     }
 
-    fun toOrderBy(collate: String, isDescending: Boolean = this.isDescending, tableName: String? = null) =
+    fun toOrderBy(
+        collate: String,
+        isDescending: Boolean = this.isDescending,
+        tableName: String? = null
+    ) =
         toDatabaseColumn(collate)?.let { column ->
             "${tableName?.let { "$it." } ?: ""}$column${if (isDescending) " DESC" else ""}"
-    }
+        }
 
     fun toOrderByWithDefault(defaultSort: Sort, collate: String): String? {
         val orderBy = toOrderBy(collate)
-        return if (orderBy == null || this == defaultSort) orderBy else
+        return if (orderBy == null || this == defaultSort) {
+            orderBy
+        } else {
             orderBy + ", " + defaultSort.toOrderBy(collate)
+        }
     }
 
     companion object {
         private val templateSort = arrayOf(TITLE, USAGES, LAST_USED, AMOUNT, ACCOUNT)
-        private val templateWithPlansSort = arrayOf(TITLE, USAGES, LAST_USED, AMOUNT, ACCOUNT, NEXT_INSTANCE)
+        private val templateWithPlansSort =
+            arrayOf(TITLE, USAGES, LAST_USED, AMOUNT, ACCOUNT, NEXT_INSTANCE)
         val accountSort = arrayOf(LABEL, USAGES, LAST_USED, CUSTOM)
-        val accountSortLabels = listOf(R.string.label, R.string.pref_sort_order_usages, R.string.pref_sort_order_last_used, R.string.pref_sort_order_custom)
+        val accountSortLabels = listOf(
+            R.string.label,
+            R.string.pref_sort_order_usages,
+            R.string.pref_sort_order_last_used,
+            R.string.pref_sort_order_custom
+        )
 
         @JvmStatic
         fun fromCommandId(id: Int): Sort? = entries.find { it.commandId == id }
@@ -94,9 +107,16 @@ enum class Sort(val commandId: Int, val isDescending: Boolean = true) {
             collate: String,
             tableName: String?
         ) =
-            preferredOrderByRestricted(prefKey, prefHandler, defaultSort, accountSort, collate, tableName)
+            preferredOrderByRestricted(
+                prefKey,
+                prefHandler,
+                defaultSort,
+                accountSort,
+                collate,
+                tableName
+            )
 
-        //returns null if the preferred Sort has null toOrderBy, otherwise the preferred Sort (with defaultOrderBy as secondary sort), otherwise the defaultOrderBy
+        // returns null if the preferred Sort has null toOrderBy, otherwise the preferred Sort (with defaultOrderBy as secondary sort), otherwise the defaultOrderBy
         private fun preferredOrderByRestricted(
             prefKey: PrefKey,
             prefHandler: PrefHandler,
@@ -105,9 +125,11 @@ enum class Sort(val commandId: Int, val isDescending: Boolean = true) {
             collate: String,
             tableName: String? = null
         ): String? {
-            if (!restrictedSet.contains(defaultSort)) throw IllegalArgumentException(
-                "%s is not part of %s".format(defaultSort, restrictedSet)
-            )
+            if (!restrictedSet.contains(defaultSort)) {
+                throw IllegalArgumentException(
+                    "%s is not part of %s".format(defaultSort, restrictedSet)
+                )
+            }
             val configuredOrDefault = enumValueOrNull<Sort>(
                 prefHandler.requireString(
                     prefKey,
@@ -117,8 +139,11 @@ enum class Sort(val commandId: Int, val isDescending: Boolean = true) {
                 restrictedSet.contains(it)
             } ?: defaultSort
             val orderBy = configuredOrDefault.toOrderBy(collate, tableName = tableName)
-            return if (orderBy == null || configuredOrDefault == defaultSort) orderBy else
+            return if (orderBy == null || configuredOrDefault == defaultSort) {
+                orderBy
+            } else {
                 orderBy + ", " + defaultSort.toOrderBy(collate, tableName = tableName)
+            }
         }
     }
 }

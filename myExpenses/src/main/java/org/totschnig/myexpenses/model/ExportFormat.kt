@@ -1,7 +1,7 @@
 package org.totschnig.myexpenses.model
 
-import org.totschnig.myexpenses.R
 import java.util.*
+import org.totschnig.myexpenses.R
 
 enum class ExportFormat(val mimeType: String, val resId: Int) {
     QIF("application/qif", R.id.qif),

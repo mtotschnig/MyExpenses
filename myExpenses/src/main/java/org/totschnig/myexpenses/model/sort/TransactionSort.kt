@@ -31,6 +31,7 @@ enum class TransactionSort(val commandId: Int) {
         }
 
     companion object {
-        fun fromCommandId(id: Int): TransactionSort? = TransactionSort.entries.find { it.commandId == id }
+        fun fromCommandId(id: Int): TransactionSort? =
+            TransactionSort.entries.find { it.commandId == id }
     }
 }
