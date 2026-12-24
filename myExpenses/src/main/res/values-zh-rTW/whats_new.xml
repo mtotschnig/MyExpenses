@@ -19,4 +19,6 @@
     <string name="whats_new_417_2">PDF 匯出現在採用 Android 原生 PDF 引擎，完整支援各類字型、複雜文字與表情符號。</string>
     <string name="encryption_remediation_notice_title">加密安全更新</string>
     <string name="encryption_remediation_notice_summary">4.1.7 版本強化了受密碼保護的備份與雲端同步的加密強度。現有的備份與同步後端仍可無縫繼續使用，只需確保所有同步裝置皆使用 4.1.7 或更新版本即可。如果您有更高的安全需求，或先前曾使用較弱的密碼，可以選擇先替換 4.1.7 之前的舊備份並設定新的加密同步後端，再移除舊的項目。</string>
+    <string name="whats_new_419_1">批次更新狀態：一次將多個選取的交易標記為已結算或未入帳。</string>
+    <string name="whats_new_419_2">批次重設金額：一次更新多個選取交易的金額，並可選擇複製交易。</string>
 </resources>

@@ -1065,4 +1065,8 @@
     <string name="feature_download_requested">قابلیت %s از پلی استور درخواست شده است.</string>
     <string name="feature_downloaded">قابلیت %s نصب شده است.</string>
     <string name="inactive_accounts_tooltip_text">حساب‌های علامت‌گذاری‌شده به عنوان غیرفعال از فهرست حساب‌ها پنهان هستند. می‌توانید آن‌ها را در %1$s &gt; %2$s مدیریت یا دوباره آشکار کنید.</string>
+    <string name="remap_amount">در تمام تراکنش‌های انتخاب‌شده، مقدار روی %s تنظیم خواهد شد.</string>
+    <string name="dialog_title_remap_amount">تنظیم مقدار جدید</string>
+    <string name="pref_ocr_crop_title">برش تصویر</string>
+    <string name="pref_ocr_crop_summary">برش یا چرخش تصویر ثبت‌شده پیش از تشخیص متن</string>
 </resources>

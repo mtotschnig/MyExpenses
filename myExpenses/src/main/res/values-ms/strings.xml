@@ -1054,4 +1054,8 @@
     <string name="single_pane_view">Tetingkap tunggal</string>
     <string name="split_pane_view">Pandangan terbahagi</string>
     <string name="inactive_accounts_tooltip_text">Akaun yang ditandakan sebagai tidak aktif disembunyikan daripada senarai akaun. Anda boleh mengurus atau memaparkannya semula di bawah %1$s &gt; %2$s.</string>
+    <string name="remap_amount">Pada semua transaksi yang dipilih, amaun akan ditetapkan kepada %s.</string>
+    <string name="dialog_title_remap_amount">Tetapkan amaun baharu</string>
+    <string name="pref_ocr_crop_title">Pangkas imej</string>
+    <string name="pref_ocr_crop_summary">Pangkas atau putar imej yang diambil sebelum pengecaman teks</string>
 </resources>

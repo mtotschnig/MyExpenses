@@ -1135,4 +1135,8 @@
     <string name="pick_image_intent_chooser_title">הצע תמיד בחירת אפליקציה</string>
     <string name="pref_title_gms_document_scanner">שימוש בסורק מסמכים</string>
     <string name="inactive_accounts_tooltip_text">חשבונות שסומנו כבלתי פעילים מוסתרים מרשימת החשבונות. ניתן לנהל או להציג אותם מחדש תחת %1$s &gt; %2$s.</string>
+    <string name="remap_amount">בכל העסקאות הנבחרות, הסכום יוגדר ל-%s.</string>
+    <string name="dialog_title_remap_amount">הגדרת סכום חדש</string>
+    <string name="pref_ocr_crop_title">חיתוך תמונה</string>
+    <string name="pref_ocr_crop_summary">חיתוך או סיבוב התמונה שצולמה לפני זיהוי טקסט</string>
 </resources>

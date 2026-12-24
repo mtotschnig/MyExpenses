@@ -799,4 +799,8 @@
     <string name="search_fts_help_column">تلاش کو کسی مخصوص کالم تک محدود کرنے کے لیے سابقہ شامل کریں (مثلاً payee:امتیاز, category:کھانا, tag:کام)۔ دستیاب: \'comment\' (نوٹس), \'payee\' (دوسرا فریق), \'category\' (زمرہ), \'tag\' (ٹیگز), \'ref\' (حوالہ نمبر)</string>
     <string name="search_fts_error_malformed">نامکمل تلاش کا آپریٹر یا غیر مطابق اقتباسات</string>
     <string name="inactive_accounts_tooltip_text">غیر فعال کے طور پر نشان زد اکاؤنٹس اکاؤنٹ کی فہرست سے چھپے ہوئے ہیں۔ آپ %1$s &gt; %2$s کے تحت ان کا انتظام کر سکتے ہیں یا انہیں دوبارہ ظاہر کر سکتے ہیں۔</string>
+    <string name="remap_amount">تمام منتخب کردہ لین دین پر، رقم %s پر سیٹ کی جائے گی۔</string>
+    <string name="dialog_title_remap_amount">نئی رقم سیٹ کریں</string>
+    <string name="pref_ocr_crop_title">تصویر کراپ کریں</string>
+    <string name="pref_ocr_crop_summary">متن کی شناخت سے پہلے لی گئی تصویر کو کراپ یا گھمائیں</string>
 </resources>

@@ -11,4 +11,6 @@
     <string name="whats_new_417_2">PDF esportazioak Android-en jatorrizko PDF motorra erabiltzen du orain, letra-tipo, idazkera konplexu eta emojientzako euskarri osoa emateko.</string>
     <string name="encryption_remediation_notice_title">Enkriptazioaren segurtasun-eguneratzea</string>
     <string name="encryption_remediation_notice_summary">Pasahitzaz babestutako babeskopien eta hodeiko sinkronizazioaren enkriptazioa indartu egin zen 4.1.7 bertsioan. Lehendik dauden babeskopiek eta sinkronizazio-zerbitzuek arazorik gabe funtzionatzen jarraitzen dute — ziurtatu soilik sinkronizatutako gailu guztiek 4.1.7 bertsioa edo berriagoa darabiltela. Segurtasun-eskakizun handiagoak badituzu edo lehenago pasahitz ahul bat erabili baduzu, aukeran 4.1.7 aurreko babeskopiak ordezkatu eta enkriptatutako sinkronizazio-zerbitzu berri bat konfigura dezakezu zaharrak ezabatu aurretik.</string>
+    <string name="whats_new_419_1">Egoera-eguneratze masiboak: markatu hautatutako hainbat transakzio aldi berean kitatuta edo berdinkatu gabe gisa.</string>
+    <string name="whats_new_419_2">Kopurua multzoka berriro esleitzea: eguneratu hautatutako hainbat transakzioren kopurua aldi berean, aukerako klonazioarekin.</string>
 </resources>

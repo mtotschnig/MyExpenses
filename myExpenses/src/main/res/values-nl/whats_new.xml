@@ -23,4 +23,6 @@
     <string name="whats_new_417_2">PDF-export gebruikt nu de ingebouwde PDF-engine van Android voor volledige ondersteuning van lettertypen, complexe schriften en emoji\'s.</string>
     <string name="encryption_remediation_notice_title">Beveiligingsupdate voor versleuteling</string>
     <string name="encryption_remediation_notice_summary">De versleuteling voor met een wachtwoord beveiligde back-ups en cloudsynchronisatie is versterkt in versie 4.1.7. Bestaande back-ups en synchronisatie-backends blijven naadloos werken — zorg er alleen voor dat alle gesynchroniseerde apparaten versie 4.1.7 of nieuwer gebruiken. Als je hogere beveiligingseisen hebt of eerder een zwak wachtwoord gebruikte, kun je optioneel back-ups van vóór 4.1.7 vervangen en een nieuwe versleutelde synchronisatie-backend instellen voordat je de oude verwijdert.</string>
+    <string name="whats_new_419_1">Status in bulk bijwerken: markeer meerdere geselecteerde transacties tegelijk als bevestigd of niet afgestemd.</string>
+    <string name="whats_new_419_2">Bedrag in bulk opnieuw toewijzen: werk het bedrag van meerdere geselecteerde transacties tegelijk bij, met optioneel klonen.</string>
 </resources>

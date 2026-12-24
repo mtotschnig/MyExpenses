@@ -1119,4 +1119,8 @@
     <string name="pick_image_intent_chooser_title">Zawsze oferuj wybór aplikacji</string>
     <string name="pref_title_gms_document_scanner">Użyj skanera dokumentów</string>
     <string name="inactive_accounts_tooltip_text">Konta oznaczone jako nieaktywne są ukryte na liście kont. Możesz nimi zarządzać lub przywrócić ich widoczność w %1$s &gt; %2$s.</string>
+    <string name="remap_amount">We wszystkich wybranych transakcjach kwota zostanie ustawiona na %s.</string>
+    <string name="dialog_title_remap_amount">Ustaw nową kwotę</string>
+    <string name="pref_ocr_crop_title">Przytnij obraz</string>
+    <string name="pref_ocr_crop_summary">Przytnij lub obróć zrobiony obraz przed rozpoznawaniem tekstu</string>
 </resources>

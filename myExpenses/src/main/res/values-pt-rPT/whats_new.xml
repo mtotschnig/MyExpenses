@@ -20,4 +20,6 @@
     <string name="whats_new_417_2">A exportação em PDF utiliza agora o motor PDF nativo do Android para suporte completo a tipos de letra, escritas complexas e emojis.</string>
     <string name="encryption_remediation_notice_title">Atualização de segurança da encriptação</string>
     <string name="encryption_remediation_notice_summary">A encriptação de cópias de segurança protegidas por palavra-passe e da sincronização na nuvem foi reforçada na versão 4.1.7. As cópias de segurança e serviços de sincronização existentes continuam a funcionar sem problemas — apenas garanta que todos os dispositivos sincronizados utilizam a versão 4.1.7 ou posterior. Se tiver requisitos de segurança elevados ou tiver utilizado anteriormente uma palavra-passe fraca, pode opcionalmente substituir as cópias de segurança anteriores à 4.1.7 e configurar um novo serviço de sincronização encriptado antes de remover os antigos.</string>
+    <string name="whats_new_419_1">Atualização de estado em massa: marque várias transações selecionadas como compensadas ou não reconciliadas de uma só vez.</string>
+    <string name="whats_new_419_2">Remapeamento de quantia em massa: atualize a quantia de várias transações selecionadas de uma só vez, com clonagem opcional.</string>
 </resources>

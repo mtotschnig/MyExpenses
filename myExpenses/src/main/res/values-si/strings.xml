@@ -1046,4 +1046,8 @@
     <string name="important_upgrade_information_heading">වැදගත් තොරතුරු</string>
     <string name="single_pane_view">තනි පැනලය</string>
     <string name="split_pane_view">බෙදූ දසුන</string>
+    <string name="remap_amount">තෝරාගත් සියලුම ගනුදෙනු වල ප්‍රමාණය %s ලෙස සකසනු ලැබේ.</string>
+    <string name="dialog_title_remap_amount">නව ප්‍රමාණය සකසන්න</string>
+    <string name="pref_ocr_crop_title">රූපය කපන්න</string>
+    <string name="pref_ocr_crop_summary">පෙළ හඳුනාගැනීමට පෙර ගත් රූපය කපන්න හෝ කරකවන්න</string>
 </resources>

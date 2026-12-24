@@ -23,4 +23,6 @@
     <string name="whats_new_417_2">PDF 내보내기가 이제 Android 기본 PDF 엔진을 사용하여 글꼴, 복합 문자 및 이모지를 완벽하게 지원합니다.</string>
     <string name="encryption_remediation_notice_title">암호화 보안 업데이트</string>
     <string name="encryption_remediation_notice_summary">버전 4.1.7에서 비밀번호로 보호되는 백업 및 클라우드 동기화의 암호화가 강화되었습니다. 기존 백업과 동기화 백엔드는 계속 문제없이 작동하며, 동기화하는 모든 기기가 4.1.7 이상인지 확인하기만 하면 됩니다. 더 높은 보안 요구 사항이 있거나 이전에 약한 비밀번호를 사용했던 경우, 기존 항목을 제거하기 전에 4.1.7 이전 백업을 교체하고 새 암호화 동기화 백엔드를 설정할 수 있습니다.</string>
+    <string name="whats_new_419_1">상태 일괄 업데이트: 선택한 여러 거래를 한 번에 지불 완료 또는 수지 결산 맞추지 않음으로 표시할 수 있습니다.</string>
+    <string name="whats_new_419_2">금액 일괄 다시 매핑: 선택한 여러 거래의 금액을 한 번에 업데이트하며, 선택적으로 복제할 수 있습니다.</string>
 </resources>

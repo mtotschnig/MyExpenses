@@ -993,4 +993,8 @@
     <string name="split_pane_view">Tampilan terpisah</string>
     <string name="trade_add_cost">Tambah biaya</string>
     <string name="inactive_accounts_tooltip_text">Akun yang ditandai sebagai tidak aktif disembunyikan dari daftar akun. Anda dapat mengelola atau menampilkan kembali akun tersebut di %1$s &gt; %2$s.</string>
+    <string name="remap_amount">Pada semua transaksi yang dipilih, jumlah akan diatur ke %s.</string>
+    <string name="dialog_title_remap_amount">Atur jumlah baru</string>
+    <string name="pref_ocr_crop_title">Potong gambar</string>
+    <string name="pref_ocr_crop_summary">Potong atau putar gambar yang diambil sebelum pengenalan teks</string>
 </resources>

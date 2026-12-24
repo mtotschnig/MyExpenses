@@ -1118,4 +1118,8 @@
     <string name="search_fts_error_malformed">Неповний оператор пошуку або незакриті лапки</string>
     <string name="parent_category">Батьківська категорія</string>
     <string name="inactive_accounts_tooltip_text">Облікові записи, позначені як неактивні, приховані зі списку облікових записів. Ви можете керувати ними або знову відобразити їх у %1$s &gt; %2$s.</string>
+    <string name="remap_amount">Для всіх вибраних транзакцій буде встановлено суму %s.</string>
+    <string name="dialog_title_remap_amount">Встановити нову суму</string>
+    <string name="pref_ocr_crop_title">Обрізати зображення</string>
+    <string name="pref_ocr_crop_summary">Обрізати або повернути зняте зображення перед розпізнаванням тексту</string>
 </resources>

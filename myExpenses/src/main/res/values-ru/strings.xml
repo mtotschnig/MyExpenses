@@ -1129,4 +1129,8 @@
     <string name="pick_image_intent_chooser_title">Всегда предлагать выбор приложения</string>
     <string name="pref_title_gms_document_scanner">Использовать сканер документов</string>
     <string name="inactive_accounts_tooltip_text">Счета, отмеченные как неактивные, скрыты из списка счетов. Вы можете управлять ими или снова показать их в меню %1$s &gt; %2$s.</string>
+    <string name="remap_amount">Сумма всех выбранных транзакций будет изменена на %s.</string>
+    <string name="dialog_title_remap_amount">Задать новую сумму</string>
+    <string name="pref_ocr_crop_title">Обрезать изображение</string>
+    <string name="pref_ocr_crop_summary">Обрезать или повернуть снятое изображение перед распознаванием текста</string>
 </resources>

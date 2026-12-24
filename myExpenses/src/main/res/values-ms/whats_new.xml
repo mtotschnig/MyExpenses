@@ -23,4 +23,6 @@
     <string name="whats_new_417_2">Eksport PDF kini menggunakan enjin PDF natif Android untuk sokongan penuh fon, aksara kompleks dan emoji.</string>
     <string name="encryption_remediation_notice_title">Kemas Kini Keselamatan Penyulitan</string>
     <string name="encryption_remediation_notice_summary">Penyulitan untuk sandaran yang dilindungi kata laluan dan penyegerakan awan telah diperkukuh dalam versi 4.1.7. Sandaran dan bahagian belakang penyegerakan sedia ada terus berfungsi dengan lancar — cuma pastikan semua peranti yang disegerakkan menjalankan versi 4.1.7 atau lebih baharu. Jika anda mempunyai keperluan keselamatan yang lebih tinggi atau sebelum ini menggunakan kata laluan yang lemah, anda boleh memilih untuk menggantikan sandaran sebelum 4.1.7 dan menyediakan bahagian belakang penyegerakan tersulit yang baharu sebelum membuang yang lama.</string>
+    <string name="whats_new_419_1">Kemas kini status pukal: tandakan beberapa transaksi yang dipilih sebagai selesai atau belum disesuaikan sekali gus.</string>
+    <string name="whats_new_419_2">Pemetaan semula amaun pukal: kemas kini amaun beberapa transaksi yang dipilih sekali gus, dengan pengklonan pilihan.</string>
 </resources>

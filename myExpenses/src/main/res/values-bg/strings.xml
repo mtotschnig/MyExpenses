@@ -1117,4 +1117,8 @@
     <string name="pref_title_gms_document_scanner">Използвай скенер на документи</string>
     <string name="pick_image_intent_chooser_title">Винаги предлагай избор на приложение</string>
     <string name="inactive_accounts_tooltip_text">Сметките, маркирани като неактивни, са скрити от списъка със сметки. Можете да ги управлявате или да ги покажете отново в %1$s &gt; %2$s.</string>
+    <string name="remap_amount">Сумата на всички избрани транзакции ще бъде зададена на %s.</string>
+    <string name="dialog_title_remap_amount">Задаване на нова сума</string>
+    <string name="pref_ocr_crop_title">Изрязване на изображението</string>
+    <string name="pref_ocr_crop_summary">Изрежете или завъртете заснетото изображение преди разпознаване на текст</string>
 </resources>

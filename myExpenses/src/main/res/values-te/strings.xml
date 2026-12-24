@@ -788,4 +788,8 @@
     <string name="search_fts_help_column">నిర్దిష్ట కాలమ్‌కు శోధనను పరిమితం చేయడానికి ప్రిఫిక్స్‌ను జోడించండి (ఉదా. payee:విజేత, category:ఆహారం, tag:పని). అందుబాటులో ఉన్నవి: \'comment\' (గమనికలు), \'payee\' (ప్రత్యర్థి పార్టీ), \'category\' (వర్గం), \'tag\' (ట్యాగ్‌లు), \'ref\' (సూచన సంఖ్య)</string>
     <string name="search_fts_error_malformed">అసంపూర్ణ శోధన ఆపరేటర్ లేదా సరిపోలని కోట్‌లు</string>
     <string name="inactive_accounts_tooltip_text">నిష్క్రియాత్మకంగా గుర్తించబడిన ఖాతాలు ఖాతాల జాబితా నుండి దాచబడతాయి. మీరు %1$s &gt; %2$s క్రింద వాటిని నిర్వహించవచ్చు లేదా దాచడం రద్దు చేయవచ్చు.</string>
+    <string name="remap_amount">ఎంచుకున్న అన్ని లావాదేవీలలో, మొత్తం %s గా సెట్ చేయబడుతుంది.</string>
+    <string name="dialog_title_remap_amount">కొత్త మొత్తాన్ని సెట్ చేయండి</string>
+    <string name="pref_ocr_crop_title">చిత్రాన్ని క్రాప్ చేయండి</string>
+    <string name="pref_ocr_crop_summary">టెక్స్ట్ గుర్తింపునకు ముందు తీసిన చిత్రాన్ని క్రాప్ చేయండి లేదా తిప్పండి</string>
 </resources>

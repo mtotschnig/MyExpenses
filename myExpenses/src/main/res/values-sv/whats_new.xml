@@ -20,4 +20,6 @@
     <string name="whats_new_417_2">PDF-export använder nu Androids inbyggda PDF-motor för fullt stöd för teckensnitt, komplexa skriftsystem och emojis.</string>
     <string name="encryption_remediation_notice_title">Säkerhetsuppdatering för kryptering</string>
     <string name="encryption_remediation_notice_summary">Krypteringen för lösenordsskyddade säkerhetskopior och molnsynkronisering förstärktes i version 4.1.7. Befintliga säkerhetskopior och synkroniseringstjänster fortsätter att fungera smidigt — se bara till att alla synkroniserade enheter kör version 4.1.7 eller senare. Om du har förhöjda säkerhetskrav eller tidigare använt ett svagt lösenord kan du valfritt ersätta säkerhetskopior från före 4.1.7 och konfigurera en ny krypterad synkroniseringstjänst innan du tar bort de gamla.</string>
+    <string name="whats_new_419_1">Massuppdatering av status: markera flera valda transaktioner som avstämda eller ej kontrollerade på en gång.</string>
+    <string name="whats_new_419_2">Massändring av summa: uppdatera summan för flera valda transaktioner på en gång, med valfri kloning.</string>
 </resources>

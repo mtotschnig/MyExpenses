@@ -1133,4 +1133,8 @@
     <string name="pick_image_intent_chooser_title">Ofrecer siempre el selector de aplicaciones</string>
     <string name="pref_title_gms_document_scanner">Usar escáner de documentos</string>
     <string name="inactive_accounts_tooltip_text">Las cuentas marcadas como inactivas están ocultas en la lista de cuentas. Puede gestionarlas o mostrarlas de nuevo en %1$s &gt; %2$s.</string>
+    <string name="remap_amount">En todas las transacciones seleccionadas, el importe se establecerá en %s.</string>
+    <string name="dialog_title_remap_amount">Establecer nuevo importe</string>
+    <string name="pref_ocr_crop_title">Recortar imagen</string>
+    <string name="pref_ocr_crop_summary">Recortar o rotar la imagen capturada antes del reconocimiento de texto</string>
 </resources>

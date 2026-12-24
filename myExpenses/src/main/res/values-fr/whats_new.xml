@@ -23,4 +23,6 @@
     <string name="whats_new_417_2">L\'exportation PDF utilise désormais le moteur PDF natif d\'Android pour une prise en charge complète des polices, des écritures complexes et des émojis.</string>
     <string name="encryption_remediation_notice_title">Mise à jour de sécurité du chiffrement</string>
     <string name="encryption_remediation_notice_summary">Le chiffrement des sauvegardes protégées par mot de passe et de la synchronisation dans le cloud a été renforcé dans la version 4.1.7. Les sauvegardes et services de synchronisation existants continuent de fonctionner sans interruption — assurez-vous simplement que tous les appareils synchronisés utilisent la version 4.1.7 ou ultérieure. Si vous avez des exigences de sécurité élevées ou avez précédemment utilisé un mot de passe faible, vous pouvez remplacer en option les sauvegardes antérieures à 4.1.7 et configurer un nouveau service de synchronisation chiffré avant de supprimer les anciens.</string>
+    <string name="whats_new_419_1">Mise à jour groupée du statut : marquez plusieurs opérations sélectionnées comme pointées ou non-rapprochées en une seule fois.</string>
+    <string name="whats_new_419_2">Réaffectation groupée du montant : mettez à jour le montant de plusieurs opérations sélectionnées en une seule fois, avec clonage en option.</string>
 </resources>

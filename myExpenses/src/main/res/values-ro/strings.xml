@@ -1081,4 +1081,8 @@
     <string name="pick_image_intent_chooser_title">Oferă întotdeauna selectorul de aplicații</string>
     <string name="pref_title_gms_document_scanner">Utilizați scanerul de documente</string>
     <string name="inactive_accounts_tooltip_text">Conturile marcate ca inactive sunt ascunse din lista de conturi. Le puteți gestiona sau afișa din nou în %1$s &gt; %2$s.</string>
+    <string name="remap_amount">Pentru toate tranzacțiile selectate, valoarea va fi setată la %s.</string>
+    <string name="dialog_title_remap_amount">Setați o valoare nouă</string>
+    <string name="pref_ocr_crop_title">Decupați imaginea</string>
+    <string name="pref_ocr_crop_summary">Decupați sau rotiți imaginea capturată înainte de recunoașterea textului</string>
 </resources>

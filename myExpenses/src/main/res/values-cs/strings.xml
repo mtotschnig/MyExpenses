@@ -1150,4 +1150,8 @@
     <string name="pick_image_intent_chooser_title">Vždy nabídnout výběr aplikace</string>
     <string name="pref_title_gms_document_scanner">Použít skener dokumentů</string>
     <string name="inactive_accounts_tooltip_text">Účty označené jako neaktivní jsou skryty ze seznamu účtů. Můžete je spravovat nebo znovu zobrazit v %1$s &gt; %2$s.</string>
+    <string name="remap_amount">U všech vybraných transakcí bude částka nastavena na %s.</string>
+    <string name="dialog_title_remap_amount">Nastavit novou částku</string>
+    <string name="pref_ocr_crop_title">Oříznout obrázek</string>
+    <string name="pref_ocr_crop_summary">Oříznout nebo otočit pořízený obrázek před rozpoznáváním textu</string>
 </resources>

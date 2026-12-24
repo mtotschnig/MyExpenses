@@ -22,4 +22,6 @@
     <string name="whats_new_417_2">Eksport do PDF korzysta teraz z natywnego silnika PDF systemu Android, zapewniając pełną obsługę czcionek, złożonych pism i emoji.</string>
     <string name="encryption_remediation_notice_title">Aktualizacja zabezpieczeń szyfrowania</string>
     <string name="encryption_remediation_notice_summary">Szyfrowanie kopii zapasowych chronionych hasłem oraz synchronizacji w chmurze zostało wzmocnione w wersji 4.1.7. Istniejące kopie zapasowe i usługi synchronizacji nadal działają bezproblemowo — wystarczy upewnić się, że wszystkie synchronizowane urządzenia korzystają z wersji 4.1.7 lub nowszej. Jeśli masz podwyższone wymagania dotyczące bezpieczeństwa lub wcześniej używałeś słabego hasła, możesz opcjonalnie zastąpić kopie zapasowe sprzed wersji 4.1.7 i skonfigurować nową zaszyfrowaną usługę synchronizacji przed usunięciem starych.</string>
+    <string name="whats_new_419_1">Zbiorcza aktualizacja statusu: oznacz wiele wybranych transakcji jednocześnie jako oczyszczone lub nieuzgodnione.</string>
+    <string name="whats_new_419_2">Zbiorcze ponowne mapowanie kwoty: zaktualizuj kwotę wielu wybranych transakcji jednocześnie, z opcjonalnym klonowaniem.</string>
 </resources>

@@ -1069,4 +1069,8 @@
     <string name="pick_image_intent_chooser_title">常にアプリ選択を表示</string>
     <string name="pref_title_gms_document_scanner">ドキュメントスキャナーを使用</string>
     <string name="inactive_accounts_tooltip_text">非アクティブとしてフラグが立てられた口座は口座リストから非表示になります。%1$s &gt; %2$s で管理または再表示できます。</string>
+    <string name="remap_amount">選択したすべての取引の金額が %s に設定されます。</string>
+    <string name="dialog_title_remap_amount">新しい金額を設定</string>
+    <string name="pref_ocr_crop_title">画像をトリミング</string>
+    <string name="pref_ocr_crop_summary">文字認識の前に撮影した画像をトリミングまたは回転する</string>
 </resources>

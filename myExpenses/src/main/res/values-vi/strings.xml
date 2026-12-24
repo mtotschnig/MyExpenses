@@ -1054,4 +1054,8 @@
     <string name="pick_image_intent_chooser_title">Luôn đề xuất bộ chọn ứng dụng</string>
     <string name="pref_title_gms_document_scanner">Sử dụng Trình quét tài liệu</string>
     <string name="inactive_accounts_tooltip_text">Các tài khoản được đánh dấu là không hoạt động sẽ bị ẩn khỏi danh sách tài khoản. Bạn có thể quản lý hoặc hiển thị lại chúng trong %1$s &gt; %2$s.</string>
+    <string name="remap_amount">Trên tất cả các giao dịch đã chọn, số tiền sẽ được đặt thành %s.</string>
+    <string name="dialog_title_remap_amount">Đặt số tiền mới</string>
+    <string name="pref_ocr_crop_title">Cắt ảnh</string>
+    <string name="pref_ocr_crop_summary">Cắt hoặc xoay ảnh đã chụp trước khi nhận dạng văn bản</string>
 </resources>

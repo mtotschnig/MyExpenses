@@ -18,4 +18,6 @@
     <string name="whats_new_417_2">Xuất PDF hiện sử dụng công cụ PDF gốc của Android để hỗ trợ đầy đủ phông chữ, chữ viết phức tạp và biểu tượng cảm xúc.</string>
     <string name="encryption_remediation_notice_title">Cập nhật bảo mật mã hóa</string>
     <string name="encryption_remediation_notice_summary">Mã hóa cho các bản sao lưu có mật khẩu và đồng bộ đám mây đã được tăng cường trong phiên bản 4.1.7. Các bản sao lưu và dịch vụ đồng bộ hiện có vẫn tiếp tục hoạt động bình thường — bạn chỉ cần đảm bảo mọi thiết bị đồng bộ đều chạy phiên bản 4.1.7 trở lên. Nếu bạn có yêu cầu bảo mật cao hơn hoặc trước đây đã sử dụng mật khẩu yếu, bạn có thể tùy chọn thay thế các bản sao lưu trước phiên bản 4.1.7 và thiết lập một dịch vụ đồng bộ được mã hóa mới trước khi xóa bản cũ.</string>
+    <string name="whats_new_419_1">Cập nhật trạng thái hàng loạt: đánh dấu nhiều giao dịch đã chọn là đã thanh toán hoặc chưa khớp cùng một lúc.</string>
+    <string name="whats_new_419_2">Đặt lại số tiền hàng loạt: cập nhật số tiền của nhiều giao dịch đã chọn cùng một lúc, có tùy chọn sao y.</string>
 </resources>

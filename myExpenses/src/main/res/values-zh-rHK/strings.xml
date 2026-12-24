@@ -996,4 +996,8 @@
     <string name="search_fts_help_column">在搜尋詞前加上前綴以限定搜尋特定欄位（例如 payee:百佳, category:餐飲, tag:工作）。可用欄位：\'comment\'（備註）、\'payee\'（交易對象）、\'category\'（類別）、\'tag\'（標籤）、\'ref\'（參考編號）</string>
     <string name="search_fts_error_malformed">搜尋運算子不完整或未配對的引號</string>
     <string name="inactive_accounts_tooltip_text">標記為未啟用的帳戶會在帳戶清單中隱藏。您可以在 %1$s &gt; %2$s 中管理或重新顯示它們。</string>
+    <string name="remap_amount">在所有選取的交易中，金額將設定為 %s。</string>
+    <string name="dialog_title_remap_amount">設定新金額</string>
+    <string name="pref_ocr_crop_title">剪裁圖像</string>
+    <string name="pref_ocr_crop_summary">在文字辨識前剪裁或旋轉拍攝的圖像</string>
 </resources>

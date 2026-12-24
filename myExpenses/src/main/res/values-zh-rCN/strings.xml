@@ -997,4 +997,8 @@
     <string name="search_fts_help_column">在搜索词前加上前缀以限定搜索特定字段（例如 payee:盒马, category:餐饮, tag:工作）。可用字段：\'comment\'（备注）、\'payee\'（交易对手）、\'category\'（类别）、\'tag\'（标签）、\'ref\'（参考编号）</string>
     <string name="search_fts_error_malformed">搜索运算符不完整或未配对的引号</string>
     <string name="inactive_accounts_tooltip_text">标记为未使用的账户在账户列表中会被隐藏。您可以在 %1$s &gt; %2$s 中管理或重新显示它们。</string>
+    <string name="remap_amount">在所有选中的交易中，金额将设置为 %s。</string>
+    <string name="dialog_title_remap_amount">设置新金额</string>
+    <string name="pref_ocr_crop_title">裁剪图像</string>
+    <string name="pref_ocr_crop_summary">在文字识别前裁剪或旋转拍摄的图像</string>
 </resources>

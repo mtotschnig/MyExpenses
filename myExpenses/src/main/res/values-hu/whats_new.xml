@@ -19,4 +19,6 @@
     <string name="whats_new_417_2">A PDF-exportálás mostantól az Android natív PDF-motorját használja a betűtípusok, összetett írásrendszerek és emojik teljes támogatásához.</string>
     <string name="encryption_remediation_notice_title">Titkosítási biztonsági frissítés</string>
     <string name="encryption_remediation_notice_summary">A jelszóval védett biztonsági mentések és a felhőszinkronizálás titkosítása a 4.1.7-es verzióban megerősítésre került. A meglévő biztonsági mentések és szinkronizálási háttérrendszerek zavartalanul működnek tovább — csak győződjön meg róla, hogy minden szinkronizált eszközön a 4.1.7-es vagy újabb verzió fut. Ha magasabb biztonsági követelményei vannak, vagy korábban gyenge jelszót használt, opcionálisan lecserélheti a 4.1.7 előtti biztonsági mentéseket, és létrehozhat egy új titkosított szinkronizálási háttérrendszert a régiek eltávolítása előtt.</string>
+    <string name="whats_new_419_1">Tömeges állapotfrissítés: több kijelölt tranzakció megjelölése egyszerre rendezettként vagy nem egyeztetettként.</string>
+    <string name="whats_new_419_2">Összeg tömeges újratársítása: több kijelölt tranzakció összegének egyidejű frissítése, opcionális másolással.</string>
 </resources>

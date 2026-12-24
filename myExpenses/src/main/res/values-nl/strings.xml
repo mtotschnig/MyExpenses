@@ -1029,4 +1029,8 @@
     <string name="pick_image_intent_chooser_title">Altijd app-kiezer aanbieden</string>
     <string name="pref_title_gms_document_scanner">Gebruik documentenscanner</string>
     <string name="inactive_accounts_tooltip_text">Accounts die als inactief zijn gemarkeerd, zijn verborgen in de accountlijst. U kunt ze beheren of weer zichtbaar maken onder %1$s &gt; %2$s.</string>
+    <string name="remap_amount">Bij alle geselecteerde transacties wordt het bedrag ingesteld op %s.</string>
+    <string name="dialog_title_remap_amount">Nieuw bedrag instellen</string>
+    <string name="pref_ocr_crop_title">Afbeelding bijsnijden</string>
+    <string name="pref_ocr_crop_summary">Snijd de gemaakte afbeelding bij of draai deze vóór de tekstherkenning</string>
 </resources>

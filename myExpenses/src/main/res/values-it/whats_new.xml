@@ -23,4 +23,6 @@
     <string name="whats_new_417_2">L\'esportazione PDF ora utilizza il motore PDF nativo di Android per il supporto completo di font, scritture complesse ed emoji.</string>
     <string name="encryption_remediation_notice_title">Aggiornamento sicurezza crittografia</string>
     <string name="encryption_remediation_notice_summary">La crittografia per i backup protetti da password e la sincronizzazione cloud è stata rafforzata nella versione 4.1.7. I backup e i backend di sincronizzazione esistenti continuano a funzionare senza problemi — assicurati solo che tutti i dispositivi sincronizzati eseguano la versione 4.1.7 o successiva. Se hai requisiti di sicurezza elevati o in precedenza hai usato una password debole, puoi facoltativamente sostituire i backup precedenti alla 4.1.7 e configurare un nuovo backend di sincronizzazione crittografato prima di rimuovere i vecchi.</string>
+    <string name="whats_new_419_1">Aggiornamento stato in blocco: contrassegna più transazioni selezionate come liquidate o non riconciliate contemporaneamente.</string>
+    <string name="whats_new_419_2">Riassegnazione importo in blocco: aggiorna contemporaneamente l\'importo di più transazioni selezionate, con clonazione facoltativa.</string>
 </resources>

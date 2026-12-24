@@ -4,4 +4,6 @@
     <string name="whats_new_417_2">Export do PDF teraz využíva natívny PDF engine systému Android pre plnú podporu fontov, zložitých písiem a emodži.</string>
     <string name="encryption_remediation_notice_title">Aktualizácia zabezpečenia šifrovania</string>
     <string name="encryption_remediation_notice_summary">Šifrovanie pre zálohy chránené heslom a cloudovú synchronizáciu bolo vo verzii 4.1.7 posilnené. Existujúce zálohy a synchronizačné úložiská fungujú bez problémov ďalej — len sa uistite, že všetky synchronizované zariadenia používajú verziu 4.1.7 alebo novšiu. Ak máte zvýšené nároky na bezpečnosť alebo ste predtým používali slabé heslo, môžete voliteľne nahradiť zálohy vytvorené pred verziou 4.1.7 a pred odstránením starých nastaviť nové šifrované synchronizačné úložisko.</string>
+    <string name="whats_new_419_1">Hromadná aktualizácia stavu: označte viac vybraných transakcií naraz ako zaúčtované alebo neodsúhlasené.</string>
+    <string name="whats_new_419_2">Hromadná zmena sumy: aktualizujte sumu viacerých vybraných transakcií naraz s voliteľným klonovaním.</string>
 </resources>

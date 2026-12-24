@@ -20,4 +20,6 @@
     <string name="whats_new_417_2">PDF-eksport bruger nu Androids indbyggede PDF-motor til fuld understøttelse af skrifttyper, komplekse skriftsystemer og emojis.</string>
     <string name="encryption_remediation_notice_title">Sikkerhedsopdatering til kryptering</string>
     <string name="encryption_remediation_notice_summary">Krypteringen for adgangskodebeskyttede sikkerhedskopier og skysynkronisering blev styrket i version 4.1.7. Eksisterende sikkerhedskopier og synkroniseringsbackends fungerer fortsat problemfrit — sørg blot for, at alle synkroniserede enheder kører 4.1.7 eller nyere. Hvis du har skærpede sikkerhedskrav eller tidligere har brugt en svag adgangskode, kan du valgfrit erstatte sikkerhedskopier fra før 4.1.7 og opsætte en ny krypteret synkroniseringsbackend, før du fjerner de gamle.</string>
+    <string name="whats_new_419_1">Masseopdatering af status: markér flere valgte transaktioner som afklarede eller ikke afstemte på én gang.</string>
+    <string name="whats_new_419_2">Masseomlægning af beløb: opdatér beløbet for flere valgte transaktioner på én gang med valgfri kloning.</string>
 </resources>

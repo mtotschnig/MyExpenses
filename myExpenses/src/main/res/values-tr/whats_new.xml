@@ -23,4 +23,6 @@
     <string name="whats_new_417_2">PDF dışa aktarma, tam yazı tipi, karmaşık alfabe ve emoji desteği için artık Android\'in yerel PDF motorunu kullanıyor.</string>
     <string name="encryption_remediation_notice_title">Şifreleme Güvenliği Güncellemesi</string>
     <string name="encryption_remediation_notice_summary">Parola korumalı yedeklemeler ve bulut senkronizasyonu için şifreleme 4.1.7 sürümünde güçlendirildi. Mevcut yedeklemeler ve senkronizasyon arka uçları sorunsuz çalışmaya devam eder — yalnızca senkronize edilen tüm cihazların 4.1.7 veya daha yeni bir sürüm kullandığından emin olun. Yüksek güvenlik gereksinimleriniz varsa veya daha önce zayıf bir parola kullandıysanız, isteğe bağlı olarak 4.1.7 öncesi yedeklemeleri değiştirebilir ve eskilerini kaldırmadan önce yeni bir şifreli senkronizasyon arka ucu kurabilirsiniz.</string>
+    <string name="whats_new_419_1">Toplu durum güncellemeleri: seçilen birden fazla işlemi tek seferde temizlendi veya uzlaşmamış olarak işaretleyin.</string>
+    <string name="whats_new_419_2">Toplu miktar yeniden eşleme: isteğe bağlı klonlama ile seçilen birden fazla işlemin miktarını tek seferde güncelleyin.</string>
 </resources>

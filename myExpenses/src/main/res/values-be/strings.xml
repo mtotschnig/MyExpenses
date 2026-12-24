@@ -1025,4 +1025,8 @@
     <string name="search_fts_help_column">Дадайце прэфікс, каб абмежаваць пошук пэўным слупком (напрыклад payee:еўраопт, category:ежа, tag:праца). Даступныя: \'comment\' (нататкі), \'payee\' (кантрагент), \'category\' (катэгорыя), \'tag\' (тэгі), \'ref\' (нумар спасылкі)</string>
     <string name="search_fts_error_malformed">Няпоўны оператар пошуку або незакрытыя кавычкі</string>
     <string name="inactive_accounts_tooltip_text">Уліковыя запісы, пазначаныя як неактыўныя, схаваны са спісу ўліковых запісаў. Вы можаце кіраваць імі або зноў адлюстраваць іх у %1$s &gt; %2$s.</string>
+    <string name="remap_amount">Для ўсіх выбраных транзакцый будзе ўсталявана сума %s.</string>
+    <string name="dialog_title_remap_amount">Усталяваць новую суму</string>
+    <string name="pref_ocr_crop_title">Абрэзаць выяву</string>
+    <string name="pref_ocr_crop_summary">Абрэзаць або павярнуць знятую выяву перад распазнаваннем тэксту</string>
 </resources>

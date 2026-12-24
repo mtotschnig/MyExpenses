@@ -1028,4 +1028,8 @@
     <string name="pick_image_intent_chooser_title">Tilbyd altid app-vælger</string>
     <string name="pref_title_gms_document_scanner">Brug dokumentscanner</string>
     <string name="inactive_accounts_tooltip_text">Konti markeret som inaktive er skjult fra kontolisten. Du kan administrere eller vise dem igen under %1$s &gt; %2$s.</string>
+    <string name="remap_amount">På alle valgte transaktioner sættes beløbet til %s.</string>
+    <string name="dialog_title_remap_amount">Angiv nyt beløb</string>
+    <string name="pref_ocr_crop_title">Beskær billede</string>
+    <string name="pref_ocr_crop_summary">Beskær eller roter det optagne billede før tekstgenkendelse</string>
 </resources>

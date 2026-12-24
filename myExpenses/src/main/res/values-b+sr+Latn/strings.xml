@@ -1050,4 +1050,8 @@
     <string name="single_pane_view">Jednostruki prikaz</string>
     <string name="split_pane_view">Podeljeni prikaz</string>
     <string name="inactive_accounts_tooltip_text">Računi označeni kao neaktivni sakriveni su sa liste računa. Možete upravljati njima ili ih ponovo prikazati u %1$s &gt; %2$s.</string>
+    <string name="remap_amount">Na svim izabranim transakcijama iznos će biti postavljen na %s.</string>
+    <string name="dialog_title_remap_amount">Postavi novi iznos</string>
+    <string name="pref_ocr_crop_title">Iseci sliku</string>
+    <string name="pref_ocr_crop_summary">Isecite ili rotirajte snimljenu sliku pre prepoznavanja teksta</string>
 </resources>

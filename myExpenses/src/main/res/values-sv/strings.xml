@@ -1014,4 +1014,8 @@
     <string name="trade_transfer">Överföring</string>
     <string name="trade_withdraw">Uttag</string>
     <string name="inactive_accounts_tooltip_text">Konton som markerats som inaktiva är dolda från kontolistan. Du kan hantera eller visa dem igen under %1$s &gt; %2$s.</string>
+    <string name="remap_amount">På alla valda transaktioner sätts summan till %s.</string>
+    <string name="dialog_title_remap_amount">Ange ny summa</string>
+    <string name="pref_ocr_crop_title">Beskär bild</string>
+    <string name="pref_ocr_crop_summary">Beskär eller rotera den tagna bilden före textigenkänning</string>
 </resources>

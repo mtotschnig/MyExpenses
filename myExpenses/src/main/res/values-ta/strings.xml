@@ -1117,4 +1117,8 @@
     <string name="search_fts_help_column">குறிப்பிட்ட நெடுவரிசைக்கு தேடலைக் கட்டுப்படுத்த முன்னொட்டைச் சேர்க்கவும் (எ.கா. payee:சரவணா, category:உணவு, tag:வேலை). கிடைக்கக்கூடியவை: \'comment\' (குறிப்புகள்), \'payee\' (எதிர்தரப்பினர்), \'category\' (வகை), \'tag\' (குறிச்சொற்கள்), \'ref\' (குறிப்பு எண்)</string>
     <string name="search_fts_error_malformed">முழுமையற்ற தேடல் இயக்கி அல்லது பொருந்தாத மேற்கோள் குறிகள்</string>
     <string name="inactive_accounts_tooltip_text">செயலற்றவை எனக் குறிக்கப்பட்ட கணக்குகள் கணக்குப் பட்டியலிலிருந்து மறைக்கப்படும். %1$s &gt; %2$s இன் கீழ் அவற்றை நிர்வகிக்கலாம் அல்லது மீண்டும் காட்டலாம்.</string>
+    <string name="remap_amount">தேர்ந்தெடுக்கப்பட்ட அனைத்து பரிவர்த்தனைகளிலும், தொகை %s என அமைக்கப்படும்.</string>
+    <string name="dialog_title_remap_amount">புதிய தொகையை அமைக்கவும்</string>
+    <string name="pref_ocr_crop_title">படத்தைச் செதுக்கு</string>
+    <string name="pref_ocr_crop_summary">உரை அறிதலுக்கு முன் எடுக்கப்பட்ட படத்தைச் செதுக்கவும் அல்லது சுழற்றவும்</string>
 </resources>

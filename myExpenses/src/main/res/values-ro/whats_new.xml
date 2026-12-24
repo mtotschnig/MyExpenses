@@ -19,4 +19,6 @@
     <string name="whats_new_417_2">Exportul PDF utilizează acum motorul PDF nativ al Android pentru suport complet pentru fonturi, scrieri complexe și emojiuri.</string>
     <string name="encryption_remediation_notice_title">Actualizare de securitate a criptării</string>
     <string name="encryption_remediation_notice_summary">Criptarea pentru copiile de rezervă protejate cu parolă și sincronizarea în cloud a fost consolidată în versiunea 4.1.7. Copiile de rezervă și serviciile de sincronizare existente continuă să funcționeze fără probleme — asigurați-vă doar că toate dispozitivele sincronizate rulează versiunea 4.1.7 sau o versiune ulterioară. Dacă aveți cerințe ridicate de securitate sau ați folosit anterior o parolă slabă, puteți înlocui opțional copiile de rezervă create înainte de 4.1.7 și puteți configura un nou serviciu de sincronizare criptat înainte de a le elimina pe cele vechi.</string>
+    <string name="whats_new_419_1">Actualizare în bloc a stării: marcați simultan mai multe tranzacții selectate ca procesate sau nedecontate.</string>
+    <string name="whats_new_419_2">Remapare în bloc a valorii: actualizați simultan valoarea mai multor tranzacții selectate, cu clonare opțională.</string>
 </resources>

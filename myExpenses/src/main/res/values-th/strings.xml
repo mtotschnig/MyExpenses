@@ -993,4 +993,8 @@
     <string name="warning_expense_category_credit">คุณกำลังกำหนดหมวดหมู่รายจ่ายให้กับรายการรายรับ ส่งผลให้รายการนี้จะลดผลรวมของรายจ่ายของคุณ และจะแสดงเป็นสีแดงตามค่าเริ่มต้น</string>
     <string name="warning_income_category_debit">คุณกำลังกำหนดหมวดหมู่รายรับให้กับรายการรายจ่าย ส่งผลให้รายการนี้จะลดผลรวมของรายรับของคุณ และจะแสดงเป็นสีเขียวตามค่าเริ่มต้น</string>
     <string name="inactive_accounts_tooltip_text">บัญชีที่ทำเครื่องหมายว่าไม่ใช้งานจะถูกซ่อนจากรายการบัญชี คุณสามารถจัดการหรือยกเลิกการซ่อนได้ที่ %1$s &gt; %2$s</string>
+    <string name="remap_amount">ในรายการที่เลือกทั้งหมด จำนวนเงินจะถูกตั้งเป็น %s</string>
+    <string name="dialog_title_remap_amount">ตั้งจำนวนเงินใหม่</string>
+    <string name="pref_ocr_crop_title">ครอบตัดรูปภาพ</string>
+    <string name="pref_ocr_crop_summary">ครอบตัดหรือหมุนรูปภาพที่ถ่ายก่อนการจดจำข้อความ</string>
 </resources>

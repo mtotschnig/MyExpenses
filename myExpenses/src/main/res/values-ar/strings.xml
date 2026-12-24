@@ -1192,4 +1192,8 @@
     <string name="pick_image_intent_chooser_title">عرض أداة اختيار التطبيقات دائمًا</string>
     <string name="pref_title_gms_document_scanner">استخدام ماسح المستندات</string>
     <string name="inactive_accounts_tooltip_text">الحسابات المحددة كغير نشطة تكون مخفية من قائمة الحسابات. يمكنك إدارتها أو إظهارها ضمن %1$s &gt; %2$s.</string>
+    <string name="remap_amount">في جميع المعاملات المحددة، سيتم تعيين المبلغ على %s.</string>
+    <string name="dialog_title_remap_amount">تعيين مبلغ جديد</string>
+    <string name="pref_ocr_crop_title">قص الصورة</string>
+    <string name="pref_ocr_crop_summary">قص أو تدوير الصورة الملتقطة قبل التعرف على النص</string>
 </resources>

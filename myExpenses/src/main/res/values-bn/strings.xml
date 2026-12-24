@@ -1174,4 +1174,8 @@
     <string name="pick_image_intent_chooser_title">সর্বদা অ্যাপ চয়নকারী প্রদান করুন</string>
     <string name="pref_title_gms_document_scanner">ডকুমেন্ট স্ক্যানার ব্যবহার করুন</string>
     <string name="inactive_accounts_tooltip_text">নিষ্ক্রিয় হিসাবে চিহ্নিত অ্যাকাউন্টগুলি অ্যাকাউন্ট তালিকা থেকে লুকানো থাকে। আপনি %1$s &gt; %2$s এর অধীনে সেগুলি পরিচালনা করতে বা পুনরায় দৃশ্যমান করতে পারেন।</string>
+    <string name="remap_amount">সমস্ত নির্বাচিত লেনদেনে, পরিমাণ %s তে সেট করা হবে।</string>
+    <string name="dialog_title_remap_amount">নতুন পরিমাণ সেট করুন</string>
+    <string name="pref_ocr_crop_title">ছবি ক্রপ করুন</string>
+    <string name="pref_ocr_crop_summary">টেক্সট শনাক্তকরণের আগে তোলা ছবিটি ক্রপ বা ঘোরান</string>
 </resources>

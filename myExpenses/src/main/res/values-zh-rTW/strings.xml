@@ -998,4 +998,8 @@
     <string name="pick_image_intent_chooser_title">總是提供應用程式選擇器</string>
     <string name="pref_title_gms_document_scanner">使用文件掃描器</string>
     <string name="inactive_accounts_tooltip_text">標記為未啟用的帳戶會在帳戶清單中隱藏。您可以在 %1$s &gt; %2$s 中管理或重新顯示它們。</string>
+    <string name="remap_amount">在所有選取的交易中，金額將設定為 %s。</string>
+    <string name="dialog_title_remap_amount">設定新金額</string>
+    <string name="pref_ocr_crop_title">裁切圖片</string>
+    <string name="pref_ocr_crop_summary">在文字辨識前裁切或旋轉拍攝的圖片</string>
 </resources>

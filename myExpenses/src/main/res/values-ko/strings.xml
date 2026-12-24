@@ -993,4 +993,8 @@
     <string name="pick_image_intent_chooser_title">항상 앱 선택기 제공</string>
     <string name="pref_title_gms_document_scanner">문서 스캐너 사용</string>
     <string name="inactive_accounts_tooltip_text">비활성으로 표시된 계정은 계정 목록에서 숨겨집니다. %1$s &gt; %2$s에서 관리하거나 다시 표시할 수 있습니다.</string>
+    <string name="remap_amount">선택한 모든 거래의 금액이 %s(으)로 설정됩니다.</string>
+    <string name="dialog_title_remap_amount">새 금액 설정</string>
+    <string name="pref_ocr_crop_title">이미지 자르기</string>
+    <string name="pref_ocr_crop_summary">텍스트 인식 전에 촬영한 이미지를 자르거나 회전합니다</string>
 </resources>

@@ -1006,4 +1006,8 @@
     <string name="search_fts_help_column">បន្ថែមបុព្វបទដើម្បីកម្រិតការស្វែងរកទៅកាន់ជួរឈរជាក់លាក់ (ឧ. payee:ឡាក់គី, category:អាហារ, tag:ការងារ)។ អាចប្រើបាន៖ \'comment\' (កំណត់ហេតុ), \'payee\' (ភាគីផ្ទុយ), \'category\' (ចំណាត់ថ្នាក់), \'tag\' (ស្លាក), \'ref\' (លេខ​យោង)</string>
     <string name="search_fts_error_malformed">ប្រតិបត្តិករស្វែងរកមិនពេញលេញ ឬសញ្ញាសម្រង់មិនស៊ីគ្នា</string>
     <string name="inactive_accounts_tooltip_text">គណនីដែលបានសម្គាល់ថាអសកម្មត្រូវបានលាក់ពីបញ្ជីគណនី។ អ្នកអាចគ្រប់គ្រង ឬបង្ហាញពួកវាឡើងវិញនៅក្រោម %1$s &gt; %2$s។</string>
+    <string name="remap_amount">នៅលើប្រតិបត្តិការដែលបានជ្រើសរើសទាំងអស់ ចំនួនទឹកប្រាក់នឹងត្រូវកំណត់ទៅ %s។</string>
+    <string name="dialog_title_remap_amount">កំណត់ចំនួនទឹកប្រាក់ថ្មី</string>
+    <string name="pref_ocr_crop_title">កាត់រូបភាព</string>
+    <string name="pref_ocr_crop_summary">កាត់ ឬបង្វិលរូបភាពដែលបានថត មុនពេលការទទួលស្គាល់អត្ថបទ</string>
 </resources>

@@ -1117,4 +1117,8 @@
     <string name="pref_title_gms_document_scanner">Dokumentenscanner verwenden</string>
     <string name="preferences_year_start_date_title">Jahr beginnt am</string>
     <string name="inactive_accounts_tooltip_text">Als inaktiv gekennzeichnete Konten werden in der Kontoliste ausgeblendet. Sie können diese unter %1$s &gt; %2$s verwalten oder wieder einblenden.</string>
+    <string name="remap_amount">Bei allen ausgewählten Buchungen wird der Betrag auf %s gesetzt.</string>
+    <string name="dialog_title_remap_amount">Neuen Betrag festlegen</string>
+    <string name="pref_ocr_crop_title">Bild zuschneiden</string>
+    <string name="pref_ocr_crop_summary">Aufgenommenes Bild vor der Texterkennung zuschneiden oder drehen</string>
 </resources>

@@ -14,4 +14,6 @@
     <string name="whats_new_417_2">L\'exportació a PDF ara utilitza el motor PDF natiu d\'Android per a una compatibilitat completa amb tipus de lletra, escriptures complexes i emojis.</string>
     <string name="encryption_remediation_notice_title">Actualització de seguretat del xifratge</string>
     <string name="encryption_remediation_notice_summary">El xifratge de les còpies de seguretat protegides amb contrasenya i la sincronització al núvol es va reforçar a la versió 4.1.7. Les còpies de seguretat i els serveis de sincronització existents continuen funcionant sense problemes — només assegureu-vos que tots els dispositius sincronitzats executin la versió 4.1.7 o posterior. Si teniu requisits de seguretat elevats o anteriorment vau utilitzar una contrasenya feble, podeu substituir opcionalment les còpies de seguretat anteriors a la 4.1.7 i configurar un nou servei de sincronització xifrat abans d\'eliminar els antics.</string>
+    <string name="whats_new_419_1">Actualitzacions d\'estat en bloc: marqueu diverses transaccions seleccionades com a aprovades o sense reconciliar alhora.</string>
+    <string name="whats_new_419_2">Reassignació d\'import en bloc: actualitzeu l\'import de diverses transaccions seleccionades alhora, amb clonació opcional.</string>
 </resources>

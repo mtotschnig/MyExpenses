@@ -1072,4 +1072,8 @@
     <string name="pick_image_intent_chooser_title">Uvijek ponudi odabir aplikacije</string>
     <string name="pref_title_gms_document_scanner">Upotrijebite skener dokumenata</string>
     <string name="inactive_accounts_tooltip_text">Računi označeni kao neaktivni skriveni su s popisa računa. Možete upravljati njima ili ih ponovno prikazati u %1$s &gt; %2$s.</string>
+    <string name="remap_amount">Za sve odabrane transakcije će se iznos postaviti na %s.</string>
+    <string name="dialog_title_remap_amount">Postavi novi iznos</string>
+    <string name="pref_ocr_crop_title">Obreži sliku</string>
+    <string name="pref_ocr_crop_summary">Obrežite ili zakrenite snimljenu sliku prije prepoznavanja teksta</string>
 </resources>

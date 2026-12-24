@@ -1085,4 +1085,8 @@
     <string name="pick_image_intent_chooser_title">Να προτείνεται πάντα ο επιλογέας εφαρμογής</string>
     <string name="pref_title_gms_document_scanner">Χρήση σαρωτή εγγράφων</string>
     <string name="inactive_accounts_tooltip_text">Οι λογαριασμοί που έχουν επισημανθεί ως ανενεργοί είναι κρυμμένοι από τη λίστα λογαριασμών. Μπορείτε να τους διαχειριστείτε ή να τους εμφανίσετε ξανά στο %1$s &gt; %2$s.</string>
+    <string name="remap_amount">Σε όλες τις επιλεγμένες συναλλαγές, το ποσό θα οριστεί σε %s.</string>
+    <string name="dialog_title_remap_amount">Ορισμός νέου ποσού</string>
+    <string name="pref_ocr_crop_title">Περικοπή εικόνας</string>
+    <string name="pref_ocr_crop_summary">Περικοπή ή περιστροφή της ληφθείσας εικόνας πριν από την αναγνώριση κειμένου</string>
 </resources>

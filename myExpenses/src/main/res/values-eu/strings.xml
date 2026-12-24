@@ -620,4 +620,8 @@
     <string name="search_fts_error_malformed">Bilaketa-operadore osatugabea edo parekatu gabeko komatxoak</string>
     <string name="inactive_accounts_tooltip_text">Inaktibo gisa markatutako kontuak kontuen zerrendatik ezkutatuta daude. %1$s &gt; %2$s atalean kudeatu edo berriro bistaratu ditzakezu.</string>
     <string name="backup_error_passphrase_decryption">Ezin da gordetako babeskopiaren pasa-esaldia desenkriptatu. Mesedez, berrezarri zure pasa-esaldia Ezarpenak atalean.</string>
+    <string name="remap_amount">Hautatutako transakzio guztietan, kopurua %s gisa ezarriko da.</string>
+    <string name="dialog_title_remap_amount">Ezarri kopuru berria</string>
+    <string name="pref_ocr_crop_title">Moztu irudia</string>
+    <string name="pref_ocr_crop_summary">Moztu edo biratu ateratako irudia testu-ezagutza baino lehen</string>
 </resources>

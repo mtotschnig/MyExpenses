@@ -1070,4 +1070,8 @@
     <string name="single_pane_view">Jednoduchý panel</string>
     <string name="split_pane_view">Rozdelené zobrazenie</string>
     <string name="inactive_accounts_tooltip_text">Účty označené ako neaktívne sú skryté zo zoznamu účtov. Môžete ich spravovať alebo znova zobraziť v časti %1$s &gt; %2$s.</string>
+    <string name="remap_amount">Pri všetkých vybraných transakciách bude suma nastavená na %s.</string>
+    <string name="dialog_title_remap_amount">Nastaviť novú sumu</string>
+    <string name="pref_ocr_crop_title">Orezať obrázok</string>
+    <string name="pref_ocr_crop_summary">Orezať alebo otočiť nasnímaný obrázok pred rozpoznávaním textu</string>
 </resources>

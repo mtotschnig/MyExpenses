@@ -1117,4 +1117,8 @@
     <string name="pick_image_intent_chooser_title">Her zaman uygulama seçicisini sun</string>
     <string name="pref_title_gms_document_scanner">Belge tarayıcısını kullan</string>
     <string name="inactive_accounts_tooltip_text">Devre dışı olarak işaretlenen hesaplar hesap listesinden gizlenir. Bunları %1$s &gt; %2$s altından yönetebilir veya tekrar görünür yapabilirsiniz.</string>
+    <string name="remap_amount">Seçilen tüm muamelelerde miktar %s olarak ayarlanacak.</string>
+    <string name="dialog_title_remap_amount">Yeni miktarı ayarla</string>
+    <string name="pref_ocr_crop_title">Resmi kırp</string>
+    <string name="pref_ocr_crop_summary">Metin tanımadan önce çekilen resmi kırpın veya döndürün</string>
 </resources>

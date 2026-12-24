@@ -23,4 +23,6 @@
     <string name="whats_new_417_2">Der PDF-Export nutzt jetzt die native PDF-Engine von Android für volle Unterstützung von Schriftarten, komplexen Schriftsystemen und Emojis.</string>
     <string name="encryption_remediation_notice_title">Sicherheitsupdate für die Verschlüsselung</string>
     <string name="encryption_remediation_notice_summary">Die Verschlüsselung für passwortgeschützte Backups und Cloud-Synchronisierung wurde in Version 4.1.7 verstärkt. Bestehende Backups und Synchronisierungs-Backends funktionieren nahtlos weiter — stellen Sie lediglich sicher, dass auf allen synchronisierten Geräten Version 4.1.7 oder neuer installiert ist. Wenn Sie erhöhte Sicherheitsanforderungen haben oder zuvor ein schwaches Passwort verwendet haben, können Sie optional Backups aus Versionen vor 4.1.7 ersetzen und ein neues verschlüsseltes Synchronisierungs-Backend einrichten, bevor Sie die alten entfernen.</string>
+    <string name="whats_new_419_1">Massenaktualisierung des Status: Mehrere ausgewählte Buchungen gleichzeitig als verrechnet oder nicht abgestimmt markieren.</string>
+    <string name="whats_new_419_2">Betrag für mehrere Buchungen neu zuordnen: Den Betrag mehrerer ausgewählter Buchungen gleichzeitig aktualisieren, optional mit Klonen.</string>
 </resources>

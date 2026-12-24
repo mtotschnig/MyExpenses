@@ -20,4 +20,6 @@
     <string name="whats_new_417_2">Ekspor PDF kini menggunakan mesin PDF bawaan Android untuk dukungan penuh font, aksara kompleks, dan emoji.</string>
     <string name="encryption_remediation_notice_title">Pembaruan Keamanan Enkripsi</string>
     <string name="encryption_remediation_notice_summary">Enkripsi untuk cadangan yang dilindungi kata sandi dan sinkronisasi cloud telah diperkuat pada versi 4.1.7. Cadangan dan backend sinkronisasi yang ada tetap berfungsi dengan lancar — cukup pastikan semua perangkat yang disinkronkan menjalankan versi 4.1.7 atau yang lebih baru. Jika Anda memiliki kebutuhan keamanan yang lebih tinggi atau sebelumnya menggunakan kata sandi yang lemah, Anda dapat secara opsional mengganti cadangan sebelum versi 4.1.7 dan menyiapkan backend sinkronisasi terenkripsi yang baru sebelum menghapus yang lama.</string>
+    <string name="whats_new_419_1">Pembaruan status massal: tandai beberapa transaksi yang dipilih sebagai dikliring atau belum direkonsiliasi sekaligus.</string>
+    <string name="whats_new_419_2">Pemetaan ulang jumlah massal: perbarui jumlah beberapa transaksi yang dipilih sekaligus, dengan pengklonan opsional.</string>
 </resources>

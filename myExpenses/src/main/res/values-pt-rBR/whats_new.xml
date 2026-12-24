@@ -23,4 +23,6 @@
     <string name="whats_new_417_2">A exportação em PDF agora usa o mecanismo PDF nativo do Android para suporte completo a fontes, escritas complexas e emojis.</string>
     <string name="encryption_remediation_notice_title">Atualização de segurança da criptografia</string>
     <string name="encryption_remediation_notice_summary">A criptografia de backups protegidos por senha e da sincronização na nuvem foi reforçada na versão 4.1.7. Os backups e backends de sincronização existentes continuam funcionando normalmente — apenas certifique-se de que todos os dispositivos sincronizados usem a versão 4.1.7 ou posterior. Se você tiver requisitos de segurança elevados ou usou anteriormente uma senha fraca, pode opcionalmente substituir backups anteriores à 4.1.7 e configurar um novo backend de sincronização criptografado antes de remover os antigos.</string>
+    <string name="whats_new_419_1">Atualização de status em massa: marque várias transações selecionadas como compensadas ou não conciliadas de uma só vez.</string>
+    <string name="whats_new_419_2">Remapeamento de quantia em massa: atualize a quantia de várias transações selecionadas de uma só vez, com clonagem opcional.</string>
 </resources>
