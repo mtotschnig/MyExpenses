@@ -4,6 +4,7 @@ import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.test.espresso.intent.Intents
@@ -30,6 +31,10 @@ class MyExpensesClosedAccountTest : BaseMyExpensesTest() {
         account1 = buildAccount("Test account 1")
         repository.setAccountProperty(account1.id, KEY_SEALED, true)
         launch(account1.id)
+        composeTestRule.waitUntilAtLeastOneExists(
+            hasTestTag(TestTags.Transactions.FAB),
+            timeoutMillis = 5_000
+        )
     }
 
     @After

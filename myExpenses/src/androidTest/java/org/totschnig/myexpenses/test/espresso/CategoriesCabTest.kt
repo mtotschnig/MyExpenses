@@ -6,6 +6,9 @@ import android.content.Intent
 import android.widget.Button
 import androidx.annotation.StringRes
 import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.hasAnyDescendant
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onChildren
 import androidx.compose.ui.test.onFirst
@@ -90,6 +93,14 @@ class CategoriesCabTest : BaseComposeTest<ManageCategories>() {
             testScenario = it
         }
 
+    private fun waitForListSize(expectedSize: Int) {
+        composeTestRule.waitUntilNodeCount(
+            hasTestTag(TestTags.LIST) and hasRowCount(expectedSize),
+            count = 1,
+            timeoutMillis = 5_000
+        )
+    }
+
     private fun fixtureWithMappedTransaction(): Long {
         baseFixture()
         return repository.insertTransaction(account.id, -1200L, categoryId = categoryId).id
@@ -152,13 +163,19 @@ class CategoriesCabTest : BaseComposeTest<ManageCategories>() {
     fun shouldDeleteCategoryAfterDataReload() {
         baseFixture()
         launch().use {
+            waitForListSize(2)
             assertTextAtPosition("TestCategory", 0, anyDescendant = true)
             clickMenuItem(R.id.SORT_COMMAND)
             onData(HelperMatchers.menuIdMatcher(R.id.SORT_LABEL_COMMAND))
                 .inRoot(RootMatchers.isPlatformPopup())
                 .perform(click())
+            composeTestRule.waitUntil(timeoutMillis = 5_000) {
+                hasAnyDescendant(hasText("Control Category", substring = true))
+                    .matches(listNode.onChildren()[0].fetchSemanticsNode())
+            }
             assertTextAtPosition("Control Category", 0, anyDescendant = true)
             callDelete(position = 1)
+            waitForListSize(1)
             assertTextAtPosition("Control Category", 0, anyDescendant = true)
             listNode.assert(hasRowCount(1))
         }
@@ -171,6 +188,7 @@ class CategoriesCabTest : BaseComposeTest<ManageCategories>() {
     fun shouldNotDeleteCategoryMappedToTransaction() {
         val transactionId = fixtureWithMappedTransaction()
         launch().use {
+            waitForListSize(2)
             assertTextAtPosition("TestCategory", 0, anyDescendant = true)
             callDelete()
             onView(withId(com.google.android.material.R.id.snackbar_text))
@@ -196,6 +214,7 @@ class CategoriesCabTest : BaseComposeTest<ManageCategories>() {
     fun shouldNotDeleteCategoryMappedToTemplate() {
         val templateId = fixtureWithMappedTemplate()
         launch().use {
+            waitForListSize(2)
             callDelete()
             onView(withId(com.google.android.material.R.id.snackbar_text))
                 .check(
@@ -220,6 +239,7 @@ class CategoriesCabTest : BaseComposeTest<ManageCategories>() {
     fun shouldNotDeleteCategoryMappedToBudget() {
         val budgetId = fixtureWithMappedBudget()
         launch().use {
+            waitForListSize(2)
             callDelete(false)
             onView(
                 withText(containsString(getString(R.string.warning_delete_category_with_budget)))
@@ -250,11 +270,16 @@ class CategoriesCabTest : BaseComposeTest<ManageCategories>() {
     fun shouldCreateSubCategory() {
         baseFixture()
         launch().use {
+            waitForListSize(2)
             composeTestRule.onNodeWithText("TestCategory").performClick()
             onContextMenu(R.string.subcategory)
             composeTestRule.onNodeWithTag(TestTags.EDIT_TEXT)
                 .performTextInput("Subcategory")
             composeTestRule.onNodeWithTag(TestTags.POSITIVE_BUTTON).performClick()
+            composeTestRule.waitUntilDoesNotExist(
+                hasTestTag(TestTags.EDIT_TEXT),
+                timeoutMillis = 5_000
+            )
             assertThat(
                 repository.count(
                     TransactionProvider.CATEGORIES_URI,
@@ -269,11 +294,13 @@ class CategoriesCabTest : BaseComposeTest<ManageCategories>() {
     fun shouldMergeCategories() {
         baseFixture()
         launch().use {
+            waitForListSize(2)
             listNode.onChildren().onFirst()
                 .performTouchInput { longClick() }
             listNode.onChildren()[1].performClick()
             clickMenuItem(R.id.MERGE_COMMAND, true)
             composeTestRule.onNodeWithText(getString(R.string.menu_merge)).performClick()
+            waitForListSize(1)
             assertTextAtPosition("TestCategory", 0, anyDescendant = true)
             listNode.assert(hasRowCount(1))
         }

@@ -1,6 +1,8 @@
 package org.totschnig.myexpenses.test.espresso
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -62,6 +64,10 @@ class TradeEndToEndTest : BaseMyExpensesTest() {
             portfolioRole = PORTFOLIO_CONTAINER
         ).createIn(repository)
         launch(portfolio.id)
+        composeTestRule.waitUntilAtLeastOneExists(
+            hasTestTag(TestTags.Transactions.FAB),
+            timeoutMillis = 5_000
+        )
     }
 
     @After
@@ -85,6 +91,10 @@ class TradeEndToEndTest : BaseMyExpensesTest() {
 
         // Select AAPL asset
         composeTestRule.onNodeWithText(getString(R.string.trade_target_asset)).performClick()
+        composeTestRule.waitUntilAtLeastOneExists(
+            hasText("Apple Inc. (AAPL)"),
+            timeoutMillis = 5_000
+        )
         composeTestRule.onNodeWithText("Apple Inc. (AAPL)").performClick()
 
         // Enter quantity, price, and an additional cost with category picked from ManageCategories
@@ -132,6 +142,10 @@ class TradeEndToEndTest : BaseMyExpensesTest() {
         assertThat(created.comment).isEqualTo("Initial E2E buy")
 
         // Reopen trade from TradeList for editing and update comment
+        composeTestRule.waitUntilAtLeastOneExists(
+            hasText("Apple Inc."),
+            timeoutMillis = 5_000
+        )
         composeTestRule.onNodeWithText("Apple Inc.").performClick()
         composeTestRule.onNodeWithText(getString(R.string.menu_edit)).performClick()
         composeTestRule.waitUntil(timeoutMillis = 5_000) {

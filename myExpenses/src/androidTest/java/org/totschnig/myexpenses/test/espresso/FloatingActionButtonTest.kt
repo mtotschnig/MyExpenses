@@ -45,6 +45,10 @@ class FloatingActionButtonTest : BaseMyExpensesTest() {
             ).set(Expense)
         }
         launch(account2.id)
+        composeTestRule.waitUntilAtLeastOneExists(
+            hasTestTag(TestTags.Transactions.FAB),
+            timeoutMillis = 5_000
+        )
         Intents.init()
     }
 

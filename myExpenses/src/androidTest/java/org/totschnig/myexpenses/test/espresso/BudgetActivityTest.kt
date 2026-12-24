@@ -7,6 +7,7 @@ import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.filter
 import androidx.compose.ui.test.filterToOne
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.onChildren
 import androidx.compose.ui.test.onFirst
@@ -152,6 +153,16 @@ class BudgetActivityTest : BaseComposeTest<BudgetActivity>() {
     }
 
     private fun doTheTest(allocation: Long) {
+        composeTestRule.waitUntilAtLeastOneExists(
+            hasTestTag(TestTags.Budget.ROOT),
+            timeoutMillis = 5_000
+        )
+        composeTestRule.waitUntilAtLeastOneExists(
+            hasAnyAncestor(hasTestTag(TestTags.HEADER)) and
+                hasTestTag(TestTags.Budget.SPENT) and
+                hasAmount(0L).not(),
+            timeoutMillis = 5_000
+        )
         val onChildren = listNode.onChildren()
         testBudgetNumbers(
             onChildren.filterToOne(hasTestTag(TestTags.HEADER)),

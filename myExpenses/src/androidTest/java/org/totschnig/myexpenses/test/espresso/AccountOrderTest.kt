@@ -1,6 +1,7 @@
 package org.totschnig.myexpenses.test.espresso
 
 import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performScrollToIndex
 import kotlin.test.Test
@@ -92,6 +93,11 @@ class AccountOrderTest : BaseMyExpensesTest() {
     private fun doTheTest(sort: Sort, expectedOrder: List<TestAccount>) {
         prefHandler.putString(PrefKey.SORT_ORDER_ACCOUNTS, sort.name)
         launch()
+        composeTestRule.waitUntilNodeCount(
+            hasTestTag(TestTags.PAGER) and hasColumnCount(accounts.size + 1),
+            count = 1,
+            timeoutMillis = 5_000
+        )
         expectedOrder.forEachIndexed { index, account ->
             composeTestRule.onNodeWithTag(TestTags.PAGER)
                 .performScrollToIndex(index)
