@@ -369,7 +369,7 @@ class RemapHandler(val activity: BaseMyExpenses<*>) : FragmentResultListener {
             lifecycleScope.launch {
                 if (checkSealed(selection.map { it.id })) {
                     AmountInputHostDialog.build()
-                        .title(R.string.menu_remap)
+                        .title(R.string.dialog_title_remap_amount)
                         .neg()
                         .extra(
                             Bundle(2).apply {
