@@ -10,6 +10,8 @@ import java.time.LocalDate
 import java.util.Locale
 import javax.xml.parsers.DocumentBuilderFactory
 import kotlin.io.path.exists
+import kotlin.io.path.listDirectoryEntries
+import kotlin.io.path.nameWithoutExtension
 import org.junit.Ignore
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -28,8 +30,11 @@ class ChangeLogGenerator {
     val context: Application
         get() = ApplicationProvider.getApplicationContext()
 
+    private val allVersions: List<VersionInfo>
+        get() = context.resources.getStringArray(R.array.versions).map(::VersionInfo)
+
     private val versionInfo: VersionInfo
-        get() = VersionInfo(context.resources.getStringArray(R.array.versions).first())
+        get() = allVersions.first()
 
     private val rootDir: Path
         get() = Paths.get(System.getProperty("user.dir")).let {
@@ -122,22 +127,54 @@ class ChangeLogGenerator {
         )
     }
 
-    @Test
-    fun generateChangeLogFdroid() {
+    private data class VersionChangelog(
+        val version: VersionInfo,
+        val publishXmlPath: Path,
+        val publishMap: Map<String, String>
+    )
+
+    private fun lastFdroidChangelogCode(): Int? {
+        val enChangelogsDir = rootDir.resolve(Path.of("metadata", "en-US", "changelogs"))
+        if (!enChangelogsDir.exists()) return null
+        return enChangelogsDir.listDirectoryEntries("*.txt")
+            .asSequence()
+            .mapNotNull { it.nameWithoutExtension.toIntOrNull() }
+            .maxOrNull()
+    }
+
+    private fun resolvePublishXmlPath(version: VersionInfo): Path {
         val fdroidXmlPath = rootDir.resolve(
-            Path.of("doc", "publish", "${versionInfo.nameCondensed}_fdroid.xml")
+            Path.of("doc", "publish", "${version.nameCondensed}_fdroid.xml")
         )
-        val publishXmlPath = if (fdroidXmlPath.exists()) {
+        return if (fdroidXmlPath.exists()) {
             fdroidXmlPath
         } else {
             rootDir.resolve(
-                Path.of("doc", "publish", "${versionInfo.nameCondensed}.xml")
+                Path.of("doc", "publish", "${version.nameCondensed}.xml")
             )
         }
-        assertWithMessage("Publish XML file $publishXmlPath exists")
-            .that(publishXmlPath.exists()).isTrue()
+    }
 
-        val publishMap = parsePublishXml(publishXmlPath)
+    @Test
+    fun generateChangeLogFdroid() {
+        val lastChangelogCode = lastFdroidChangelogCode()
+        val versions = if (lastChangelogCode != null) {
+            allVersions.takeWhile { it.code > lastChangelogCode }
+        } else {
+            listOf(versionInfo)
+        }
+        assertWithMessage("No versions newer than existing changelog $lastChangelogCode")
+            .that(versions).isNotEmpty()
+        generateChangeLogFdroid(versions)
+    }
+
+    private fun generateChangeLogFdroid(versions: List<VersionInfo>) {
+        val versionChangelogs = versions.map { version ->
+            val publishXmlPath = resolvePublishXmlPath(version)
+            assertWithMessage("Publish XML file $publishXmlPath exists")
+                .that(publishXmlPath.exists()).isTrue()
+            VersionChangelog(version, publishXmlPath, parsePublishXml(publishXmlPath))
+        }
 
         val fdroidLanguages = arrayOf(
             "ar", "bg-BG", "ca", "cs-CZ", "de-DE", "es-ES", "eu-ES", "fr-FR",
@@ -146,34 +183,46 @@ class ChangeLogGenerator {
             "zh-Hans", "zh-Hant", "en-US"
         )
         fdroidLanguages.forEach { language ->
-            writeChangelogForLanguage(language, publishMap, publishXmlPath)
+            writeChangelogForLanguage(language, versionChangelogs)
         }
     }
 
     private fun writeChangelogForLanguage(
         language: String,
-        publishMap: Map<String, String>,
-        publishXmlPath: Path
+        versionChangelogs: List<VersionChangelog>
     ) {
-        val changelogText = getChangelogForLanguage(publishMap, language)
-            ?: throw IllegalStateException(
-                "No changelog entry found in $publishXmlPath for language $language"
-            )
-
+        val targetVersion = versionChangelogs.first().version
         val path = rootDir.resolve(
-            Path.of("metadata", language, "changelogs", "${versionInfo.code}.txt")
+            Path.of("metadata", language, "changelogs", "${targetVersion.code}.txt")
         )
-        assertWithMessage("Changelog language $language, version ${versionInfo.code} exists")
+        assertWithMessage("Changelog language $language, version ${targetVersion.code} exists")
             .that(path.exists()).isFalse()
         Files.newOutputStream(path).bufferedWriter().use { writer ->
-            writer.write(
-                buildString {
-                    appendLine(changelogText)
-                    appendLine()
-                    versionInfo.githubUrl(context)?.let { appendLine(it) }
-                    versionInfo.mastodonUrl(context)?.let { appendLine(it) }
-                }
-            )
+            writer.write(formatChangelogForLanguage(language, versionChangelogs))
+        }
+    }
+
+    private fun formatChangelogForLanguage(
+        language: String,
+        versionChangelogs: List<VersionChangelog>
+    ): String = buildString {
+        versionChangelogs.forEachIndexed { index, (version, publishXmlPath, publishMap) ->
+            val changelogText = getChangelogForLanguage(publishMap, language)
+                ?: throw IllegalStateException(
+                    "No changelog entry found in $publishXmlPath for language $language"
+                )
+            if (index > 0) {
+                appendLine()
+            }
+            if (versionChangelogs.size > 1) {
+                appendLine("${version.name}:")
+            }
+            appendLine(changelogText)
+            val urls = listOfNotNull(version.githubUrl(context), version.mastodonUrl(context))
+            if (urls.isNotEmpty()) {
+                appendLine()
+                urls.forEach { appendLine(it) }
+            }
         }
     }
 
