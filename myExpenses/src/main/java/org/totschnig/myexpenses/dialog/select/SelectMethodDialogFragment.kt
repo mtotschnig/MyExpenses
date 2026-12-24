@@ -22,22 +22,30 @@ import org.totschnig.myexpenses.provider.filter.NULL_ITEM_ID
 import org.totschnig.myexpenses.viewmodel.data.PageAccount
 
 class SelectMethodDialogFragment : SelectFromMappedTableDialogFragment<MethodCriterion>(
-    true, MethodCriterion::class.java
+    true,
+    MethodCriterion::class.java
 ) {
     override val dialogTitle: Int
         get() = R.string.search_method
     override val uri: Uri
         get() = TransactionProvider.MAPPED_METHODS_URI
 
-    override fun makeCriteria(label: String, vararg ids: Long): MethodCriterion {
-        return if (ids.size == 1 && ids[0] == NULL_ITEM_ID) MethodCriterion() else MethodCriterion(
-            label,
-            *ids
-        )
-    }
+    override fun makeCriteria(label: String, vararg ids: Long) =
+        if (ids.size == 1 && ids[0] == NULL_ITEM_ID) {
+            MethodCriterion()
+        } else {
+            MethodCriterion(
+                label,
+                *ids
+            )
+        }
 
     companion object {
-        fun newInstance(requestKey: String, account: PageAccount, methodCriterion: MethodCriterion?) =
+        fun newInstance(
+            requestKey: String,
+            account: PageAccount,
+            methodCriterion: MethodCriterion?
+        ) =
             SelectMethodDialogFragment().apply {
                 arguments = configureArguments(requestKey, account, methodCriterion)
             }

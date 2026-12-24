@@ -8,8 +8,10 @@ const val KEY_REQUEST_KEY = "requestKey"
 const val KEY_RESULT_FILTER = "result"
 
 fun FragmentManager.confirmFilter(requestKey: String, criterion: SimpleCriterion<*>?) {
-    setFragmentResult(requestKey, Bundle().apply {
-        putParcelable(KEY_RESULT_FILTER, criterion)
-    }
+    setFragmentResult(
+        requestKey,
+        Bundle().apply {
+            putParcelable(KEY_RESULT_FILTER, criterion)
+        }
     )
 }

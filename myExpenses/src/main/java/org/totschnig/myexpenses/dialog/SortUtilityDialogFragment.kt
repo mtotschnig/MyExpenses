@@ -8,15 +8,17 @@ import androidx.core.os.BundleCompat
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import java.util.*
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.adapter.RecyclerListAdapter
 import org.totschnig.myexpenses.adapter.SortableItem
 import org.totschnig.myexpenses.adapter.helper.OnStartDragListener
 import org.totschnig.myexpenses.adapter.helper.SimpleItemTouchHelperCallback
-import java.util.*
 
 @Deprecated("Migrate to Compose based sort")
-class SortUtilityDialogFragment : BaseDialogFragment(), OnStartDragListener,
+class SortUtilityDialogFragment :
+    BaseDialogFragment(),
+    OnStartDragListener,
     DialogInterface.OnClickListener {
     private lateinit var mItemTouchHelper: ItemTouchHelper
     private lateinit var callback: OnConfirmListener
@@ -32,8 +34,8 @@ class SortUtilityDialogFragment : BaseDialogFragment(), OnStartDragListener,
             context as OnConfirmListener
         } catch (_: ClassCastException) {
             throw ClassCastException(
-                context.toString()
-                        + " must implement OnConfirmListener"
+                context.toString() +
+                    " must implement OnConfirmListener"
             )
         }
     }
@@ -74,13 +76,12 @@ class SortUtilityDialogFragment : BaseDialogFragment(), OnStartDragListener,
 
     companion object {
         private const val KEY_ITEMS = "items"
+
         @JvmStatic
-        fun newInstance(items: ArrayList<SortableItem>): SortUtilityDialogFragment {
-            val fragment = SortUtilityDialogFragment()
-            val args = Bundle(1)
-            args.putParcelableArrayList(KEY_ITEMS, items)
-            fragment.arguments = args
-            return fragment
+        fun newInstance(items: ArrayList<SortableItem>) = SortUtilityDialogFragment().apply {
+            this.arguments = Bundle(1).apply {
+                putParcelableArrayList(KEY_ITEMS, items)
+            }
         }
     }
 }

@@ -14,6 +14,7 @@
  */
 package org.totschnig.myexpenses.dialog.select
 
+import kotlin.math.abs
 import org.totschnig.myexpenses.model.AccountGrouping
 import org.totschnig.myexpenses.model.KEY_ACCOUNT_GROUPING
 import org.totschnig.myexpenses.model.KEY_ACCOUNT_GROUPING_GROUP
@@ -30,11 +31,10 @@ import org.totschnig.myexpenses.provider.TABLE_CURRENCIES
 import org.totschnig.myexpenses.provider.filter.IdCriterion
 import org.totschnig.myexpenses.provider.filter.KEY_CRITERION
 import org.totschnig.myexpenses.viewmodel.data.PageAccount
-import kotlin.math.abs
 
 abstract class SelectFromMappedTableDialogFragment<T : IdCriterion>(
     withNullItem: Boolean,
-    typeParameterClass: Class<T>,
+    typeParameterClass: Class<T>
 ) : SelectFilterDialog<T>(withNullItem, typeParameterClass) {
     override val column: String
         get() = KEY_LABEL
@@ -44,7 +44,9 @@ abstract class SelectFromMappedTableDialogFragment<T : IdCriterion>(
             val accountID = args.getLong(KEY_ROWID)
             return if (accountID == 0L) {
                 accountSelectionV2(AccountGrouping.valueOf(args.getString(KEY_ACCOUNT_GROUPING)!!))
-            } else accountSelection(accountID).takeIf { it.isNotEmpty() }
+            } else {
+                accountSelection(accountID).takeIf { it.isNotEmpty() }
+            }
         }
     override val selectionArgs: Array<String>?
         get() {
@@ -54,8 +56,10 @@ abstract class SelectFromMappedTableDialogFragment<T : IdCriterion>(
                 accountSelectionArgsV2(
                     AccountGrouping.valueOf(args.getString(KEY_ACCOUNT_GROUPING)!!),
                     args.getString(KEY_ACCOUNT_GROUPING_GROUP)!!
-                    )
-            } else accountSelectionArgs(requireArguments().getLong(KEY_ROWID))
+                )
+            } else {
+                accountSelectionArgs(requireArguments().getLong(KEY_ROWID))
+            }
         }
 
     protected fun configureArguments(requestKey: String, account: PageAccount, criterion: T?) =
@@ -79,28 +83,39 @@ abstract class SelectFromMappedTableDialogFragment<T : IdCriterion>(
 
     companion object {
         fun accountSelection(accountId: Long) =
-            if (accountId > 0) "$KEY_ACCOUNTID = ?"
-            else if (accountId != HOME_AGGREGATE_ID) {
+            if (accountId > 0) {
+                "$KEY_ACCOUNTID = ?"
+            } else if (accountId != HOME_AGGREGATE_ID) {
                 "$KEY_ACCOUNTID IN (SELECT $KEY_ROWID FROM $TABLE_ACCOUNTS WHERE $KEY_CURRENCY = (SELECT $KEY_CODE FROM $TABLE_CURRENCIES WHERE $KEY_ROWID = ?))"
-            } else ""
+            } else {
+                ""
+            }
 
         fun accountSelectionV2(accountGrouping: AccountGrouping<*>) =
-            if (accountGrouping == AccountGrouping.NONE) null
-            else "$KEY_ACCOUNTID IN (SELECT $KEY_ROWID FROM $TABLE_ACCOUNTS WHERE " +
-            when(accountGrouping) {
-                AccountGrouping.CURRENCY -> KEY_CURRENCY
-                AccountGrouping.FLAG -> KEY_FLAG
-               AccountGrouping.TYPE -> KEY_TYPE
-            } + " = ?)"
+            if (accountGrouping == AccountGrouping.NONE) {
+                null
+            } else {
+                "$KEY_ACCOUNTID IN (SELECT $KEY_ROWID FROM $TABLE_ACCOUNTS WHERE " +
+                    when (accountGrouping) {
+                        AccountGrouping.CURRENCY -> KEY_CURRENCY
+                        AccountGrouping.FLAG -> KEY_FLAG
+                        AccountGrouping.TYPE -> KEY_TYPE
+                    } + " = ?)"
+            }
 
-        fun accountSelectionArgs(accountId: Long): Array<String>? {
-            return if (accountId == HOME_AGGREGATE_ID) null else arrayOf(
+        fun accountSelectionArgs(accountId: Long): Array<String>? = if (accountId ==
+            HOME_AGGREGATE_ID
+        ) {
+            null
+        } else {
+            arrayOf(
                 abs(accountId).toString()
             )
         }
 
-        fun accountSelectionArgsV2(accountGrouping: AccountGrouping<*>, group: String): Array<String>? {
-            return if (accountGrouping == AccountGrouping.NONE) null else arrayOf(group)
-        }
+        fun accountSelectionArgsV2(
+            accountGrouping: AccountGrouping<*>,
+            group: String
+        ): Array<String>? = if (accountGrouping == AccountGrouping.NONE) null else arrayOf(group)
     }
 }

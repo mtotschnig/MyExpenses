@@ -27,8 +27,10 @@ import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import org.totschnig.myexpenses.util.safeMessage
 import org.totschnig.myexpenses.viewmodel.ImportSourceViewModel
 
-abstract class ImportSourceDialogFragment : BaseDialogFragment(),
-    DialogInterface.OnClickListener, FileNameHostFragment {
+abstract class ImportSourceDialogFragment :
+    BaseDialogFragment(),
+    DialogInterface.OnClickListener,
+    FileNameHostFragment {
     private val viewModel: ImportSourceViewModel by viewModels()
     private var mFilename: EditText? = null
 
@@ -41,15 +43,16 @@ abstract class ImportSourceDialogFragment : BaseDialogFragment(),
     abstract val layoutTitle: String?
     open val withSelectFromAppFolder = false
 
-    override fun checkTypeParts(mimeType: String, extension: String): Boolean {
-        return ImportFileResultHandler.checkTypePartsDefault(mimeType)
-    }
+    override fun checkTypeParts(mimeType: String, extension: String): Boolean =
+        ImportFileResultHandler.checkTypePartsDefault(
+            mimeType
+        )
 
     override fun onCancel(dialog: DialogInterface) {
         if (activity == null) {
             return
         }
-        //TODO: we should not depend on activity implementing MessageDialogListener
+        // TODO: we should not depend on activity implementing MessageDialogListener
         (activity as MessageDialogListener?)!!.onMessageDialogDismissOrCancel()
     }
 
@@ -140,7 +143,7 @@ abstract class ImportSourceDialogFragment : BaseDialogFragment(),
         setButtonState()
     }
 
-    //we cannot persist document Uris because we use ACTION_GET_CONTENT instead of ACTION_OPEN_DOCUMENT
+    // we cannot persist document Uris because we use ACTION_GET_CONTENT instead of ACTION_OPEN_DOCUMENT
     protected fun maybePersistUri() {
         ImportFileResultHandler.maybePersistUri(this, prefHandler)
     }

@@ -7,7 +7,7 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.unit.dp
 import org.totschnig.myexpenses.compose.AppTheme
 
-abstract class ComposeBaseDialogFragment: BaseDialogFragment() {
+abstract class ComposeBaseDialogFragment : BaseDialogFragment() {
 
     val dialogPadding = 24.dp
 
@@ -16,13 +16,15 @@ abstract class ComposeBaseDialogFragment: BaseDialogFragment() {
 
     override fun initBuilder(): AlertDialog.Builder =
         super.initBuilder().apply {
-            setView(ComposeView(context).apply {
-                setContent {
-                    AppTheme {
-                        BuildContent()
+            setView(
+                ComposeView(context).apply {
+                    setContent {
+                        AppTheme {
+                            BuildContent()
+                        }
                     }
                 }
-            })
+            )
         }
 
     override fun onCreateDialog(savedInstanceState: Bundle?) = initBuilder().create()

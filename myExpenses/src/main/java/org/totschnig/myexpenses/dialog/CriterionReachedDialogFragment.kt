@@ -9,7 +9,6 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
-import androidx.compose.animation.graphics.ExperimentalAnimationGraphicsApi
 import androidx.compose.animation.graphics.res.animatedVectorResource
 import androidx.compose.animation.graphics.res.rememberAnimatedVectorPainter
 import androidx.compose.animation.graphics.vector.AnimatedImageVector
@@ -70,6 +69,11 @@ import app.futured.donut.compose.data.DonutModel
 import eltos.simpledialogfragment.SimpleDialog.OnDialogResultListener
 import eltos.simpledialogfragment.form.AmountInput
 import eltos.simpledialogfragment.form.AmountInputHostDialog
+import java.math.BigDecimal
+import java.text.NumberFormat
+import kotlin.math.absoluteValue
+import kotlin.math.sign
+import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -91,10 +95,6 @@ import org.totschnig.myexpenses.util.getLocale
 import org.totschnig.myexpenses.util.ui.DisplayProgress
 import org.totschnig.myexpenses.viewmodel.CriterionViewModel
 import timber.log.Timber
-import java.math.BigDecimal
-import java.text.NumberFormat
-import kotlin.math.absoluteValue
-import kotlin.math.sign
 
 interface OnCriterionDialogDismissedListener {
     fun onCriterionDialogDismissed()
@@ -109,7 +109,7 @@ data class CriterionInfo(
     val accountColor: Int,
     val currency: CurrencyUnit,
     val accountLabel: String,
-    val isSealed: Boolean,
+    val isSealed: Boolean
 ) : Parcelable {
 
     @IgnoredOnParcel
@@ -135,7 +135,7 @@ data class CriterionInfo(
      */
     fun hasReached(onlyWhenChanged: Boolean = true) =
         criterion.sign == newBalance.sign && newBalance.absoluteValue >= criterion.absoluteValue &&
-                (!onlyWhenChanged || (startBalance * criterion.sign < criterion * criterion.sign))
+            (!onlyWhenChanged || (startBalance * criterion.sign < criterion * criterion.sign))
 
     @IgnoredOnParcel
     val isSavingGoal = criterion.sign > 0
@@ -144,18 +144,22 @@ data class CriterionInfo(
     val label: Int = if (isSavingGoal) R.string.saving_goal else R.string.credit_limit
 
     @IgnoredOnParcel
-    val dialogTitle: Int = if (isSavingGoal) when {
-        newBalance < criterion -> R.string.saving_goal
-        newBalance == criterion -> R.string.saving_goal_reached
-        else -> R.string.saving_goal_exceeded
-    } else when {
-        newBalance > criterion -> R.string.credit_limit
-        newBalance == criterion -> R.string.credit_limit_reached
-        else -> R.string.credit_limit_exceeded
+    val dialogTitle: Int = if (isSavingGoal) {
+        when {
+            newBalance < criterion -> R.string.saving_goal
+            newBalance == criterion -> R.string.saving_goal_reached
+            else -> R.string.saving_goal_exceeded
+        }
+    } else {
+        when {
+            newBalance > criterion -> R.string.credit_limit
+            newBalance == criterion -> R.string.credit_limit_reached
+            else -> R.string.credit_limit_exceeded
+        }
     }
 }
 
-class CriterionReachedDialogFragment() : ComposeBaseDialogFragment3(), OnDialogResultListener {
+class CriterionReachedDialogFragment : ComposeBaseDialogFragment3(), OnDialogResultListener {
 
     val viewModel: CriterionViewModel by viewModels()
 
@@ -181,7 +185,9 @@ class CriterionReachedDialogFragment() : ComposeBaseDialogFragment3(), OnDialogR
                 overageColor = overageColor,
                 withProgressAnimation = withProgressAnimation,
                 onEdit = with(info) {
-                    if (isSealed) null else {
+                    if (isSealed) {
+                        null
+                    } else {
                         {
                             AmountInputHostDialog.build().title(label)
                                 .fields(
@@ -225,7 +231,7 @@ class CriterionReachedDialogFragment() : ComposeBaseDialogFragment3(), OnDialogR
         fun newInstance(
             criterionInfo: CriterionInfo,
             additionalMessage: String? = null,
-            withAnimation: Boolean = true,
+            withAnimation: Boolean = true
         ) =
             CriterionReachedDialogFragment().apply {
                 arguments = Bundle().apply {
@@ -249,7 +255,7 @@ class CriterionReachedDialogFragment() : ComposeBaseDialogFragment3(), OnDialogR
     override fun onResult(
         dialogTag: String,
         which: Int,
-        extras: Bundle,
+        extras: Bundle
     ) = if (dialogTag == DIALOG_TAG_NEW_CRITERION) {
         BundleCompat.getSerializable(extras, KEY_AMOUNT, BigDecimal::class.java)?.let {
             with(viewModel.info) {
@@ -279,7 +285,9 @@ class CriterionReachedDialogFragment() : ComposeBaseDialogFragment3(), OnDialogR
             }
         }
         true
-    } else false
+    } else {
+        false
+    }
 }
 
 @Composable
@@ -288,7 +296,7 @@ fun GraphInternal(
     progress: Float,
     progressColor: Color,
     overageColor: Color,
-    remainderColor: Color,
+    remainderColor: Color
 ) {
     Timber.i("progress: %f", progress)
     DonutProgress(
@@ -314,7 +322,6 @@ fun GraphInternal(
     )
 }
 
-
 @Composable
 fun CriterionReachedGraph(
     info: CriterionInfo,
@@ -323,7 +330,7 @@ fun CriterionReachedGraph(
     overageColor: Color = Color.Red,
     withProgressAnimation: MutableState<Boolean>,
     onEdit: (() -> Unit)? = {},
-    onDismiss: () -> Unit = {},
+    onDismiss: () -> Unit = {}
 ) {
     var progress by remember(info) { mutableFloatStateOf(info.startProgress) }
     var showData by remember { mutableStateOf(showDataInitially) }
@@ -333,7 +340,6 @@ fun CriterionReachedGraph(
         LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
     val remainderColor = MaterialTheme.colorScheme.outline
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-
         Text(
             text = stringResource(info.dialogTitle),
             style = MaterialTheme.typography.titleMedium
@@ -349,7 +355,10 @@ fun CriterionReachedGraph(
                     Modifier
                         .weight(1f)
                         .aspectRatio(1f),
-                    progress, progressColor, overageColor, remainderColor
+                    progress,
+                    progressColor,
+                    overageColor,
+                    remainderColor
                 )
                 Column(
                     modifier = Modifier
@@ -379,7 +388,11 @@ fun CriterionReachedGraph(
                     .align(Alignment.CenterHorizontally)
             ) {
                 GraphInternal(
-                    Modifier.fillMaxSize(), progress, progressColor, overageColor, remainderColor
+                    Modifier.fillMaxSize(),
+                    progress,
+                    progressColor,
+                    overageColor,
+                    remainderColor
                 )
                 DataOverview(
                     info,
@@ -398,21 +411,21 @@ fun CriterionReachedGraph(
     }
     LaunchedEffect(Unit) {
         if (withProgressAnimation.value) {
-            delay(ANIMATION_DURATION_L / 2)
+            delay((ANIMATION_DURATION_L / 2).milliseconds)
             if (progress < 100F) {
                 progress = 100F
-                delay(ANIMATION_DURATION_L + 50) // extra time to make sure Donut's internal animation has finished
+                // extra time to make sure Donut's internal animation has finished
+                delay((ANIMATION_DURATION_L + 50).milliseconds)
             }
             progress = info.endProgress
         }
         showData = true
-        delay(ANIMATION_DURATION_L)
+        delay(ANIMATION_DURATION_L.milliseconds)
         iconAnimation.value = true
         withProgressAnimation.value = false
     }
 }
 
-@OptIn(ExperimentalAnimationGraphicsApi::class)
 @Composable
 fun DataOverview(
     info: CriterionInfo,
@@ -421,7 +434,7 @@ fun DataOverview(
     progressColor: Color,
     overageColor: Color,
     remainderColor: Color,
-    iconAnimation: Boolean,
+    iconAnimation: Boolean
 ) {
     AnimatedVisibility(
         modifier = modifier,
@@ -443,7 +456,9 @@ fun DataOverview(
                             .align(Alignment.CenterHorizontally)
                             .padding(bottom = 12.dp),
                         painter = rememberAnimatedVectorPainter(image, iconAnimation),
-                        tint = colorResource(if (savingGoal) R.color.colorIncome else R.color.colorExpense),
+                        tint = colorResource(
+                            if (savingGoal) R.color.colorIncome else R.color.colorExpense
+                        ),
                         contentDescription = null // decorative element
                     )
                 }
@@ -501,9 +516,8 @@ fun ValueRow(
     color: Color?,
     label: String,
     amount: Money,
-    percent: Float? = null,
+    percent: Float? = null
 ) {
-
     val currencyFormatter = LocalCurrencyFormatter.current
     Row(verticalAlignment = Alignment.CenterVertically) {
         color?.let { Circle(radius = 4.dp, color = it) }
@@ -541,13 +555,14 @@ fun Circle(radius: Dp, color: Color, modifier: Modifier = Modifier) {
             .size(radius, radius)
             .drawBehind {
                 drawCircle(color, radius.toPx(), size.center)
-            })
+            }
+    )
 }
 
 @Composable
 fun Buttons(
     onEdit: (() -> Unit)?,
-    onDismiss: () -> Unit,
+    onDismiss: () -> Unit
 ) {
     ButtonRow {
         if (onEdit != null) {
@@ -565,7 +580,6 @@ fun Buttons(
 @Preview(name = "portrait", device = "spec:width=360dp,height=640dp,dpi=480")
 @Composable
 fun Demo() {
-
     Column {
         CriterionReachedGraph(
             CriterionInfo(

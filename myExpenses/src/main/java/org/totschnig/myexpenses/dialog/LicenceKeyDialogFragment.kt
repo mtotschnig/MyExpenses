@@ -60,10 +60,7 @@ class LicenceKeyDialogFragment : ComposeBaseDialogFragment2() {
             var showProgressIndicator by rememberSaveable {
                 mutableStateOf(false)
             }
-            // lifecycleOwner argument should be removed once we upgrade to Compose 1.7
-            val result = viewModel.result.collectAsStateWithLifecycle(
-                lifecycleOwner = androidx.compose.ui.platform.LocalLifecycleOwner.current
-            )
+            val result = viewModel.result.collectAsStateWithLifecycle()
             LaunchedEffect(result.value) {
                 if (result.value != null) {
                     showProgressIndicator = false
@@ -73,7 +70,11 @@ class LicenceKeyDialogFragment : ComposeBaseDialogFragment2() {
                 value = licenceEmail,
                 onValueChange = { licenceEmail = it },
                 label = {
-                    Text(text = stringResource(id = eltos.simpledialogfragment.R.string.email_address))
+                    Text(
+                        text = stringResource(
+                            id = eltos.simpledialogfragment.R.string.email_address
+                        )
+                    )
                 }
             )
             OutlinedTextField(
@@ -105,7 +106,6 @@ class LicenceKeyDialogFragment : ComposeBaseDialogFragment2() {
                     }
                 }
 
-
                 if (!success) {
                     if (showProgressIndicator) {
                         CircularProgressIndicator()
@@ -118,7 +118,8 @@ class LicenceKeyDialogFragment : ComposeBaseDialogFragment2() {
                             prefHandler.putString(PrefKey.LICENCE_EMAIL, licenceEmail.trim())
                             showProgressIndicator = true
                             viewModel.validateLicence()
-                        }) {
+                        }
+                    ) {
                         Text(stringResource(id = R.string.button_validate))
                     }
                 }

@@ -37,10 +37,9 @@ open class SelectSingleAccountDialogFragment : SelectSingleDialogFragment() {
             dialogTitle: Int,
             emptyMessage: Int? = null,
             requestKey: String,
-            excludedIds: List<Long>,
+            excludedIds: List<Long>
         ) = buildArguments(dialogTitle, emptyMessage, requestKey).apply {
             putLongArray(KEY_EXCLUDED_IDS, excludedIds.toLongArray())
         }
-
     }
 }

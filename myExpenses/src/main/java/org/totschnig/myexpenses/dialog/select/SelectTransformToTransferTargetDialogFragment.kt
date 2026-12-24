@@ -31,7 +31,7 @@ class SelectTransformToTransferTargetDialogFragment : SelectSingleAccountDialogF
     override fun buildExtras() = super.buildExtras()?.apply {
         putLong(KEY_TRANSACTIONID, transactionId)
         putBoolean(KEY_IS_INCOME, isIncome)
-        putString(KEY_SOURCE,  requireArguments().getString(KEY_SOURCE))
+        putString(KEY_SOURCE, requireArguments().getString(KEY_SOURCE))
     }
 
     companion object {
@@ -42,8 +42,10 @@ class SelectTransformToTransferTargetDialogFragment : SelectSingleAccountDialogF
             SelectTransformToTransferTargetDialogFragment().apply {
                 arguments =
                     buildArguments(
-                        R.string.menu_transform_to_transfer, 0,
-                        TRANSFORM_TO_TRANSFER_REQUEST, listOf(transaction.accountId)
+                        R.string.menu_transform_to_transfer,
+                        0,
+                        TRANSFORM_TO_TRANSFER_REQUEST,
+                        listOf(transaction.accountId)
                     ).apply {
                         putLong(KEY_TRANSACTIONID, transaction.id)
                         putBoolean(KEY_IS_INCOME, transaction.displayAmount.amountMinor > 0)

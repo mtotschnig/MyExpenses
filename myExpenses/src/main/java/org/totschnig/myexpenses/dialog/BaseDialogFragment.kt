@@ -16,6 +16,7 @@ import androidx.fragment.app.DialogFragment
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
+import javax.inject.Inject
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.injector
 import org.totschnig.myexpenses.preference.PrefHandler
@@ -24,8 +25,6 @@ import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import org.totschnig.myexpenses.util.linkInputsWithLabels
 import org.totschnig.myexpenses.util.ui.UiUtils
 import timber.log.Timber
-import javax.inject.Inject
-
 
 abstract class BaseDialogFragment : DialogFragment() {
     protected lateinit var dialogView: View
@@ -38,7 +37,6 @@ abstract class BaseDialogFragment : DialogFragment() {
 
     @Inject
     lateinit var dataStore: DataStore<Preferences>
-
 
     open val fullScreenIfNotLarge = false
 
@@ -90,12 +88,15 @@ abstract class BaseDialogFragment : DialogFragment() {
     }
 
     @SuppressLint("UseGetLayoutInflater")
-    open fun initBuilder(): AlertDialog.Builder = (if (fullScreen)
-        AlertDialog.Builder(requireContext(), R.style.FullscreenDialog)
-    else MaterialAlertDialogBuilder(requireContext())
-            ).also {
-            materialLayoutInflater = LayoutInflater.from(it.context)
+    open fun initBuilder(): AlertDialog.Builder = (
+        if (fullScreen) {
+            AlertDialog.Builder(requireContext(), R.style.FullscreenDialog)
+        } else {
+            MaterialAlertDialogBuilder(requireContext())
         }
+        ).also {
+        materialLayoutInflater = LayoutInflater.from(it.context)
+    }
 
     protected fun initBuilderWithLayoutResource(layoutResourceId: Int) =
         initBuilderWithView {
@@ -136,7 +137,7 @@ abstract class BaseDialogFragment : DialogFragment() {
     fun showSnackBar(
         message: CharSequence,
         duration: Int = Snackbar.LENGTH_LONG,
-        snackBarAction: SnackbarAction? = null,
+        snackBarAction: SnackbarAction? = null
     ) {
         snackBarContainer?.also { snackBarContainer ->
             snackBar = Snackbar.make(snackBarContainer, message, duration).also {
@@ -163,7 +164,9 @@ abstract class BaseDialogFragment : DialogFragment() {
     }
 
     protected val snackBarContainer
-        get() = if (::dialogView.isInitialized) dialogView else {
+        get() = if (::dialogView.isInitialized) {
+            dialogView
+        } else {
             CrashHandler.report(Exception("lateinit property dialogView has not been initialized"))
             dialog?.window?.decorView
         }

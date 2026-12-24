@@ -107,9 +107,7 @@ class NewProgressDialogFragment : ComposeBaseDialogFragment3() {
         }
     }
 
-    override fun initBuilder(): AlertDialog.Builder {
-        return super.initBuilder().setCancelable(false)
-    }
+    override fun initBuilder(): AlertDialog.Builder = super.initBuilder().setCancelable(false)
 
     override val title: CharSequence
         get() = requireArguments().getCharSequence(KEY_TITLE) ?: ""
@@ -122,6 +120,5 @@ class NewProgressDialogFragment : ComposeBaseDialogFragment3() {
                 putCharSequence(KEY_TITLE, title)
             }
         }
-
     }
 }

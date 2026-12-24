@@ -2,7 +2,6 @@ package org.totschnig.myexpenses.dialog
 
 import android.os.Bundle
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
@@ -10,6 +9,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.core.os.BundleCompat
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.activity.ManageTemplates
 import org.totschnig.myexpenses.compose.LocalDateFormatter
@@ -19,11 +19,14 @@ import org.totschnig.myexpenses.viewmodel.PlanInstanceInfo
 
 class OrphanedTransactionDialog : ComposeBaseDialogFragment() {
 
-    @OptIn(ExperimentalLayoutApi::class)
     @Composable
     override fun BuildContent() {
         val transactionId = requireArguments().getLong(KEY_TRANSACTIONID)
-        val relinkCandidate = requireArguments().getParcelable<PlanInstanceInfo?>(KEY_RELINK_TARGET)
+        val relinkCandidate = BundleCompat.getParcelable(
+            requireArguments(),
+            KEY_RELINK_TARGET,
+            PlanInstanceInfo::class.java
+        )
         val host = requireActivity() as ManageTemplates
         Column(
             modifier = Modifier.padding(
@@ -84,5 +87,4 @@ class OrphanedTransactionDialog : ComposeBaseDialogFragment() {
                 }
             }
     }
-
 }

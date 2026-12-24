@@ -69,7 +69,7 @@ class SetupSyncDialogFragment : ComposeBaseDialogFragment(), SimpleDialog.OnDial
         val uuid: String,
         val isLocal: Boolean,
         val isRemote: Boolean,
-        val isSealed: Boolean,
+        val isSealed: Boolean
     ) : Parcelable
 
     private val viewModel: SetupSyncViewModel by viewModels()
@@ -83,8 +83,11 @@ class SetupSyncDialogFragment : ComposeBaseDialogFragment(), SimpleDialog.OnDial
                 add(
                     AccountRow(
                         label = remoteAccount?.let {
-                            if (it.label == local.label) local.label else
+                            if (it.label == local.label) {
+                                local.label
+                            } else {
                                 local.label.take(15) + "/" + it.label.take(15)
+                            }
                         } ?: local.label,
                         uuid = local.uuid,
                         isLocal = true,
@@ -94,7 +97,9 @@ class SetupSyncDialogFragment : ComposeBaseDialogFragment(), SimpleDialog.OnDial
                 )
             }
             remoteAccounts
-                .filter { remote -> !localAccountsNotSynced.any { local -> local.uuid == remote.uuid } }
+                .filter { remote ->
+                    !localAccountsNotSynced.any { local -> local.uuid == remote.uuid }
+                }
                 .forEach {
                     add(
                         AccountRow(
@@ -109,7 +114,9 @@ class SetupSyncDialogFragment : ComposeBaseDialogFragment(), SimpleDialog.OnDial
         }
 
     enum class SetupProgress {
-        NOT_STARTED, RUNNING, COMPLETED
+        NOT_STARTED,
+        RUNNING,
+        COMPLETED
     }
 
     val data: SyncViewModel.SyncAccountData by lazy {
@@ -166,7 +173,8 @@ class SetupSyncDialogFragment : ComposeBaseDialogFragment(), SimpleDialog.OnDial
                                                 )
                                             }"
                                         )
-                                    })
+                                    }
+                                )
                             }
                         )
                     )
@@ -198,9 +206,11 @@ class SetupSyncDialogFragment : ComposeBaseDialogFragment(), SimpleDialog.OnDial
                     if (linkState == null) {
                         if (item.isLocal && item.isRemote) {
                             SimpleDialog.build()
-                                .extra(Bundle().apply {
-                                    putParcelable(KEY_DATA, item)
-                                })
+                                .extra(
+                                    Bundle().apply {
+                                        putParcelable(KEY_DATA, item)
+                                    }
+                                )
                                 .msg(
                                     getString(R.string.dialog_sync_link, item.uuid)
                                 )
@@ -233,28 +243,40 @@ class SetupSyncDialogFragment : ComposeBaseDialogFragment(), SimpleDialog.OnDial
                                     progress.value = SetupProgress.RUNNING
                                     viewModel.setupSynchronization(
                                         accountName = data.accountName,
-                                        localAccounts = data.localAccountsNotSynced.filter { account ->
+                                        localAccounts = data.localAccountsNotSynced.filter { a ->
                                             viewModel.dialogState.any {
-                                                it.key == account.uuid && it.value == SyncSource.DEFAULT
+                                                it.key == a.uuid &&
+                                                    it.value == SyncSource.DEFAULT
                                             }
                                         },
                                         remoteAccounts = data.remoteAccounts.filter { account ->
                                             viewModel.dialogState.any {
-                                                it.key == account.uuid && it.value == SyncSource.DEFAULT
+                                                it.key == account.uuid &&
+                                                    it.value == SyncSource.DEFAULT
                                             }
                                         },
                                         conflicts = viewModel.dialogState.entries.filter {
-                                            it.value == SyncSource.LOCAL || it.value == SyncSource.REMOTE
+                                            it.value == SyncSource.LOCAL ||
+                                                it.value == SyncSource.REMOTE
                                         }.map { entry ->
                                             Triple(
-                                                data.localAccountsNotSynced.first { it.uuid == entry.key },
+                                                data.localAccountsNotSynced.first {
+                                                    it.uuid ==
+                                                        entry.key
+                                                },
                                                 data.remoteAccounts.first { it.uuid == entry.key },
                                                 entry.value!!
                                             )
                                         }
                                     ).observe(this@SetupSyncDialogFragment) { result ->
                                         result.onSuccess {
-                                            if (!it) CrashHandler.report(IllegalStateException("setupSynchronization returned false "))
+                                            if (!it) {
+                                                CrashHandler.report(
+                                                    IllegalStateException(
+                                                        "setupSynchronization returned false "
+                                                    )
+                                                )
+                                            }
                                             progress.value = SetupProgress.COMPLETED
                                         }
                                     }
@@ -275,7 +297,8 @@ class SetupSyncDialogFragment : ComposeBaseDialogFragment(), SimpleDialog.OnDial
                                 .padding(top = 8.dp)
                                 .fillMaxWidth()
                                 .wrapContentWidth(align = Alignment.End),
-                            onClick = { dismiss() }) {
+                            onClick = { dismiss() }
+                        ) {
                             Text(stringResource(id = android.R.string.ok))
                         }
                     }
@@ -322,10 +345,9 @@ class SetupSyncDialogFragment : ComposeBaseDialogFragment(), SimpleDialog.OnDial
 private fun Account(
     item: AccountRow,
     linkState: SyncSource?,
-    onLinkClick: (() -> Unit),
+    onLinkClick: (() -> Unit)
 ) {
     Column {
-
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(modifier = Modifier.weight(LABEL_WEIGHT)) {
                 Text(text = item.label, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -346,8 +368,11 @@ private fun Account(
                             else -> R.drawable.ic_menu_done
                         }
                     ),
-                    tint = if (linkState == SyncSource.LOCAL) Color.Green else
-                        LocalContentColor.current,
+                    tint = if (linkState == SyncSource.LOCAL) {
+                        Color.Green
+                    } else {
+                        LocalContentColor.current
+                    },
                     contentDescription = "Local"
                 )
             } else {
@@ -360,7 +385,13 @@ private fun Account(
                             clickable(onClick = onLinkClick)
                         },
 
-                        imageVector = if (linkState != null) Icons.Filled.Link else Icons.Filled.LinkOff,
+                        imageVector = if (linkState !=
+                            null
+                        ) {
+                            Icons.Filled.Link
+                        } else {
+                            Icons.Filled.LinkOff
+                        },
                         contentDescription = stringResource(id = R.string.menu_sync_link)
                     )
                 }
@@ -370,9 +401,20 @@ private fun Account(
             if (item.isRemote) {
                 Icon(
                     modifier = Modifier.weight(SOURCE_WEIGHT),
-                    painter = painterResource(id = if (linkState == SyncSource.LOCAL) R.drawable.ic_menu_delete else R.drawable.ic_menu_done),
-                    tint = if (linkState == SyncSource.REMOTE) Color.Green else
-                        LocalContentColor.current,
+                    painter = painterResource(
+                        id = if (linkState ==
+                            SyncSource.LOCAL
+                        ) {
+                            R.drawable.ic_menu_delete
+                        } else {
+                            R.drawable.ic_menu_done
+                        }
+                    ),
+                    tint = if (linkState == SyncSource.REMOTE) {
+                        Color.Green
+                    } else {
+                        LocalContentColor.current
+                    },
                     contentDescription = "Remote"
                 )
             } else {
@@ -410,11 +452,13 @@ private fun Account(
 fun AccountPreview() {
     Account(
         AccountRow(
-            "Test-Level-${Build.VERSION.SDK_INT}", "Test-UUID",
+            "Test-Level-${Build.VERSION.SDK_INT}",
+            "Test-UUID",
             isLocal = true,
             isRemote = true,
             isSealed = false
-        ), null
+        ),
+        null
     ) { }
 }
 

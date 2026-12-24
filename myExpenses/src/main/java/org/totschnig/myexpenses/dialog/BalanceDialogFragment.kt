@@ -44,16 +44,24 @@ class BalanceDialogFragment : DialogViewBinding<BalanceBinding>(), DialogInterfa
             }
         }
         return builder
-                .setTitle(getString(R.string.dialog_title_balance_account, requireArguments().getString(KEY_LABEL)))
-                .setView(dialogView)
-                .setNegativeButton(android.R.string.cancel, null)
-                .setPositiveButton(android.R.string.ok, this)
-                .create()
+            .setTitle(
+                getString(
+                    R.string.dialog_title_balance_account,
+                    requireArguments().getString(KEY_LABEL)
+                )
+            )
+            .setView(dialogView)
+            .setNegativeButton(android.R.string.cancel, null)
+            .setPositiveButton(android.R.string.ok, this)
+            .create()
     }
 
     override fun onClick(dialog: DialogInterface, which: Int) {
         val ctx = activity as? BaseMyExpenses<*> ?: return
-        requireArguments().putInt(ConfirmationDialogFragment.KEY_COMMAND_POSITIVE, R.id.BALANCE_COMMAND_DO)
+        requireArguments().putInt(
+            ConfirmationDialogFragment.KEY_COMMAND_POSITIVE,
+            R.id.BALANCE_COMMAND_DO
+        )
         ctx.onPositive(requireArguments(), binding.balanceDelete.isChecked)
     }
 

@@ -18,12 +18,16 @@ import org.totschnig.myexpenses.model.AccountType
 import org.totschnig.myexpenses.sync.json.AccountMetaData
 import org.totschnig.myexpenses.viewmodel.ContentResolvingAndroidViewModel
 
-class AccountMetaDataDialogFragment: ComposeBaseDialogFragment3() {
+class AccountMetaDataDialogFragment : ComposeBaseDialogFragment3() {
 
     val viewModel: ContentResolvingAndroidViewModel by viewModels()
 
     val data: AccountMetaData
-        get() = BundleCompat.getParcelable(requireArguments(), KEY_DATA, AccountMetaData::class.java)!!
+        get() = BundleCompat.getParcelable(
+            requireArguments(),
+            KEY_DATA,
+            AccountMetaData::class.java
+        )!!
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -38,12 +42,11 @@ class AccountMetaDataDialogFragment: ComposeBaseDialogFragment3() {
     override val title: CharSequence
         get() = data.label
 
-
     @Composable
     private fun AccountMetaData(data: AccountMetaData) {
         val type = AccountType.initialAccountTypes.firstOrNull {
-                it.name == data.type|| it.nameForSyncLegacy == data.type
-            }?.title(LocalContext.current)
+            it.name == data.type || it.nameForSyncLegacy == data.type
+        }?.title(LocalContext.current)
             ?: data.type
 
         data.description.takeIf { it.isNotEmpty() }?.let {

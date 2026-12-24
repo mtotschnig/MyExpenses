@@ -34,7 +34,7 @@ sealed class MenuItem(
     @param:DrawableRes val icon: Int,
     @param:MenuRes val subMenu: Int? = null,
     val isCheckable: Boolean = false,
-    val isEnabledByDefault: Boolean = true,
+    val isEnabledByDefault: Boolean = true
 ) : Parcelable {
 
     val testTag: String get() = this::class.java.simpleName
@@ -78,7 +78,10 @@ sealed class MenuItem(
         R.drawable.ic_group
     ) {
         override fun getLabel(context: Context) = TextUtils.concatResStrings(
-            context, " / ", R.string.pref_manage_parties_title, R.string.debts
+            context,
+            " / ",
+            R.string.pref_manage_parties_title,
+            R.string.debts
         )
     }
 
@@ -146,7 +149,7 @@ sealed class MenuItem(
     data object Archive : MenuItem(
         R.id.ARCHIVE_COMMAND,
         R.string.action_archive,
-        R.drawable.ic_archive,
+        R.drawable.ic_archive
     )
 
     data object Settings : MenuItem(
@@ -189,7 +192,7 @@ sealed class MenuItem(
         isEnabledByDefault = false
     )
 
-    //V2
+    // V2
     data object Tune : MenuItem(
         R.id.TUNE_COMMAND,
         R.string.options,
@@ -197,19 +200,19 @@ sealed class MenuItem(
     )
 
     open val painter: Painter
-        @Composable get() = if (icon != 0)
+        @Composable get() = if (icon != 0) {
             painterResource(id = icon)
-        else
+        } else {
             rememberVectorPainter(
                 when (this) {
                     Tune -> Icons.Filled.Tune
                     else -> throw IllegalArgumentException()
                 }
             )
-
+        }
 
     @Parcelize
-    sealed class MenuContext(private val _prefKey: String): Parcelable {
+    sealed class MenuContext(private val _prefKey: String) : Parcelable {
 
         fun title(context: Context) = when (this) {
             V2Navigation -> context.getString(R.string.main_navigation)
@@ -224,28 +227,34 @@ sealed class MenuItem(
     }
 
     enum class NavigationMode {
-        DEFAULT,   // = Fixed_bottom on phone, Always rail on tablet
-        FIXED_BOTTOM,     // Traditional
-        TOGGLEABLE_RAIL,   // Data-first / Maximize vertical space
-        ALWAYS_RAIL,      // Consistent sidebar
-        ADAPTIVE;    // Rail in Landscape, BottomBar in Portrait
+        DEFAULT, // = Fixed_bottom on phone, Always rail on tablet
+        FIXED_BOTTOM, // Traditional
+        TOGGLEABLE_RAIL, // Data-first / Maximize vertical space
+        ALWAYS_RAIL, // Consistent sidebar
+        ADAPTIVE; // Rail in Landscape, BottomBar in Portrait
 
         val label: String
             @Composable get() = when (this) {
                 DEFAULT -> ""
+
                 FIXED_BOTTOM -> stringResource(R.string.bottom)
+
                 TOGGLEABLE_RAIL, ALWAYS_RAIL -> railPosition()
+
                 ADAPTIVE -> railPosition() +
-                        " (" + stringResource(R.string.landscape) + "), " +
-                        stringResource(R.string.bottom) +
-                        " (" + stringResource(R.string.portrait) + ")"
+                    " (" + stringResource(R.string.landscape) + "), " +
+                    stringResource(R.string.bottom) +
+                    " (" + stringResource(R.string.portrait) + ")"
             }
 
         @Composable
         private fun railPosition() =
             stringResource(
-                if (LocalConfiguration.current.layoutDirection == LAYOUT_DIRECTION_RTL)
-                    R.string.right else R.string.left
+                if (LocalConfiguration.current.layoutDirection == LAYOUT_DIRECTION_RTL) {
+                    R.string.right
+                } else {
+                    R.string.left
+                }
             )
 
         fun validate(isTablet: Boolean) = if (isTablet) {
@@ -279,7 +288,6 @@ sealed class MenuItem(
         }
 
         fun all(menuContext: MenuContext) = when (menuContext) {
-
             MenuContext.V2Navigation -> listOf(
                 Templates,
                 Budget,
@@ -303,7 +311,7 @@ sealed class MenuItem(
                 Tune,
                 Archive,
                 ShowStatusHandle,
-                ImportTrades,
+                ImportTrades
             )
         }
 

@@ -1,13 +1,14 @@
 package org.totschnig.myexpenses.dialog
 
 import android.os.Bundle
+import androidx.core.os.BundleCompat
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.viewmodel.data.Category
 
-class SelectCategoryMoveTargetDialogFragment: SelectCategoryBaseDialogFragment() {
+class SelectCategoryMoveTargetDialogFragment : SelectCategoryBaseDialogFragment() {
 
     val source: Category
-        get() = requireArguments().getParcelable(KEY_SOURCE)!!
+        get() = BundleCompat.getParcelable(requireArguments(), KEY_SOURCE, Category::class.java)!!
 
     override val withRoot: Int?
         get() = if (source.parentId != null) R.string.transform_subcategory_to_main else null
@@ -18,10 +19,11 @@ class SelectCategoryMoveTargetDialogFragment: SelectCategoryBaseDialogFragment()
         get() = source.id
 
     override fun isSelectable(id: Long) = id != source.parentId
-    override fun actionButtonLabel(selection: Category?) = if (selection?.id == 0L)
-         selection.label
-     else
-         "${getString(R.string.menu_move)} (${source.label} -> ${selection?.label ?: "?"})"
+    override fun actionButtonLabel(selection: Category?) = if (selection?.id == 0L) {
+        selection.label
+    } else {
+        "${getString(R.string.menu_move)} (${source.label} -> ${selection?.label ?: "?"})"
+    }
 
     override fun onActionButtonClick(value: Category) {
         viewModel.moveCategory(
@@ -38,5 +40,4 @@ class SelectCategoryMoveTargetDialogFragment: SelectCategoryBaseDialogFragment()
             }
         }
     }
-
 }

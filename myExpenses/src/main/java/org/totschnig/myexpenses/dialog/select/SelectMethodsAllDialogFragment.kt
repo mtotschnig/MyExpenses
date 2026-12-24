@@ -11,11 +11,15 @@ import org.totschnig.myexpenses.provider.filter.NULL_ITEM_ID
 
 class SelectMethodsAllDialogFragment :
     SelectFilterDialog<MethodCriterion>(true, MethodCriterion::class.java) {
-    override fun makeCriteria(label: String, vararg ids: Long): MethodCriterion =
-        if (ids.size == 1 && ids[0] == NULL_ITEM_ID) MethodCriterion() else MethodCriterion(
-            label,
-            *ids
-        )
+    override fun makeCriteria(label: String, vararg ids: Long) =
+        if (ids.size == 1 && ids[0] == NULL_ITEM_ID) {
+            MethodCriterion()
+        } else {
+            MethodCriterion(
+                label,
+                *ids
+            )
+        }
 
     override val uri: Uri = TransactionProvider.METHODS_URI
 

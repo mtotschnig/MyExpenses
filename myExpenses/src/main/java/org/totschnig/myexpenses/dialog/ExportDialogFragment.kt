@@ -27,8 +27,17 @@ import android.widget.CompoundButton
 import android.widget.EditText
 import androidx.annotation.IdRes
 import androidx.appcompat.app.AlertDialog
+import androidx.core.os.BundleCompat
 import androidx.core.text.HtmlCompat
 import androidx.core.view.isVisible
+import java.io.Serializable
+import java.text.SimpleDateFormat
+import java.time.chrono.IsoChronology
+import java.time.format.DateTimeFormatter
+import java.time.format.DateTimeFormatterBuilder
+import java.time.format.FormatStyle
+import java.util.Date
+import java.util.Locale
 import org.totschnig.myexpenses.MyApplication
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.activity.BaseMyExpenses
@@ -63,16 +72,9 @@ import org.totschnig.myexpenses.viewmodel.ExportViewModel.Companion.KEY_FORMAT
 import org.totschnig.myexpenses.viewmodel.ExportViewModel.Companion.KEY_MERGE_P
 import org.totschnig.myexpenses.viewmodel.ExportViewModel.Companion.KEY_NOT_YET_EXPORTED_P
 import org.totschnig.myexpenses.viewmodel.ExportViewModel.Companion.KEY_TIME_FORMAT
-import java.io.Serializable
-import java.text.SimpleDateFormat
-import java.time.chrono.IsoChronology
-import java.time.format.DateTimeFormatter
-import java.time.format.DateTimeFormatterBuilder
-import java.time.format.FormatStyle
-import java.util.Date
-import java.util.Locale
 
-class ExportDialogFragment : DialogViewBinding<ExportDialogBinding>(),
+class ExportDialogFragment :
+    DialogViewBinding<ExportDialogBinding>(),
     DialogInterface.OnClickListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -80,8 +82,11 @@ class ExportDialogFragment : DialogViewBinding<ExportDialogBinding>(),
         (requireActivity().application as MyApplication).appComponent.inject(this)
     }
 
+    fun getAccountInfo() =
+        BundleCompat.getSerializable(requireArguments(), KEY_DATA, AccountInfo::class.java)!!
+
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
-        val accountInfo = requireArguments().getSerializable(KEY_DATA) as AccountInfo
+        val accountInfo = getAccountInfo()
         var allP = false
         var warningText: String
         val fileName: String
@@ -97,24 +102,31 @@ class ExportDialogFragment : DialogViewBinding<ExportDialogBinding>(),
                 warningText = getString(R.string.warning_reset_account_all, "")
                 fileName = "export-$now"
             }
+
             0L -> {
                 allP = true
-                when(AccountGrouping.valueOf(accountInfo.aggregate!!.first)) {
+                when (AccountGrouping.valueOf(accountInfo.aggregate!!.first)) {
                     AccountGrouping.CURRENCY -> {
                         fileName = "export-${accountInfo.currency}-$now"
                         warningText =
-                            getString(R.string.warning_reset_account_all, " (${accountInfo.currency})")
+                            getString(
+                                R.string.warning_reset_account_all,
+                                " (${accountInfo.currency})"
+                            )
                     }
+
                     AccountGrouping.FLAG -> {
                         val (flag, id) = accountInfo.aggregate.second!!
                         fileName = "export-FLAG-$id-$now"
                         warningText =
                             getString(R.string.warning_reset_account_all, " ($flag)")
                     }
+
                     AccountGrouping.NONE -> {
                         warningText = getString(R.string.warning_reset_account_all, "")
                         fileName = "export-$now"
                     }
+
                     AccountGrouping.TYPE -> {
                         val (type, id) = accountInfo.aggregate.second!!
                         fileName = "export-TYPE-$id-$now"
@@ -122,8 +134,8 @@ class ExportDialogFragment : DialogViewBinding<ExportDialogBinding>(),
                             getString(R.string.warning_reset_account_all, " ($type)")
                     }
                 }
-
             }
+
             else -> {
                 if (accountInfo.id < 0L) {
                     allP = true
@@ -172,26 +184,31 @@ class ExportDialogFragment : DialogViewBinding<ExportDialogBinding>(),
 
         val dateFormat = prefHandler.getString(PREF_KEY_EXPORT_DATE_FORMAT, "")
             ?.takeIf {
-                it.isNotEmpty() && (try {
-                    DateTimeFormatter.ofPattern(it)
-                } catch (_: IllegalArgumentException) {
-                    null
-                }) != null
+                it.isNotEmpty() && (
+                    try {
+                        DateTimeFormatter.ofPattern(it)
+                    } catch (_: IllegalArgumentException) {
+                        null
+                    }
+                    ) != null
             } ?: DateTimeFormatterBuilder.getLocalizedDateTimePattern(
             FormatStyle.SHORT,
             null,
-            IsoChronology.INSTANCE, Locale.getDefault()
+            IsoChronology.INSTANCE,
+            Locale.getDefault()
         )
         binding.dateFormat.setText(dateFormat)
         binding.dateFormat.addTextChangedListener(DateFormatWatcher(binding.dateFormat))
 
         val timeFormat = prefHandler.getString(PREF_KEY_EXPORT_TIME_FORMAT, "")
             ?.takeIf {
-                it.isNotEmpty() && (try {
-                    DateTimeFormatter.ofPattern(it)
-                } catch (_: IllegalArgumentException) {
-                    null
-                }) != null
+                it.isNotEmpty() && (
+                    try {
+                        DateTimeFormatter.ofPattern(it)
+                    } catch (_: IllegalArgumentException) {
+                        null
+                    }
+                    ) != null
             } ?: requireContext().timeFormatterPattern
         binding.timeFormat.setText(timeFormat)
         binding.timeFormat.addTextChangedListener(DateFormatWatcher(binding.timeFormat))
@@ -228,7 +245,9 @@ class ExportDialogFragment : DialogViewBinding<ExportDialogBinding>(),
                 for (i in start until end) {
                     val c = source[i]
                     val type = Character.getType(c)
-                    if (type != Character.SURROGATE.toInt() && type != Character.OTHER_SYMBOL.toInt()) {
+                    if (type != Character.SURROGATE.toInt() &&
+                        type != Character.OTHER_SYMBOL.toInt()
+                    ) {
                         sb.append(c)
                     }
                 }
@@ -247,6 +266,7 @@ class ExportDialogFragment : DialogViewBinding<ExportDialogBinding>(),
 
         val delimiter = prefHandler.getInt(KEY_DELIMITER, ','.code)
             .toChar()
+
         @IdRes val delimiterButtonResId = when (delimiter) {
             ';' -> R.id.delimiter_semicolon
             '\t' -> R.id.delimiter_tab
@@ -255,18 +275,23 @@ class ExportDialogFragment : DialogViewBinding<ExportDialogBinding>(),
         }
         binding.Delimiter.check(delimiterButtonResId)
         val separator = prefHandler.getInt(
-            KEY_DECIMAL_SEPARATOR, Utils.getDefaultDecimalSeparator().code
+            KEY_DECIMAL_SEPARATOR,
+            Utils.getDefaultDecimalSeparator().code
         )
             .toChar()
         binding.separator.check(if (separator == ',') R.id.comma else R.id.dot)
 
         if (savedInstanceState == null) {
-            when (prefHandler.getInt(
-                KEY_EXPORT_HANDLE_DELETED, EXPORT_HANDLE_DELETED_CREATE_HELPER
-            )) {
+            when (
+                prefHandler.getInt(
+                    KEY_EXPORT_HANDLE_DELETED,
+                    EXPORT_HANDLE_DELETED_CREATE_HELPER
+                )
+            ) {
                 EXPORT_HANDLE_DELETED_UPDATE_BALANCE -> {
                     binding.handleDeleted.check(R.id.update_balance)
                 }
+
                 EXPORT_HANDLE_DELETED_CREATE_HELPER -> {
                     binding.handleDeleted.check(R.id.create_helper)
                 }
@@ -298,7 +323,10 @@ class ExportDialogFragment : DialogViewBinding<ExportDialogBinding>(),
             val mergeAccounts = prefHandler.getBoolean(KEY_MERGE_P, false)
             setFileNameLabel(false)
             binding.mergeAccounts.isVisible = true
-            binding.mergeAccounts.setOnCheckedChangeListener { _: CompoundButton?, isChecked: Boolean ->
+            binding.mergeAccounts.setOnCheckedChangeListener {
+                    _: CompoundButton?,
+                    isChecked: Boolean
+                ->
                 setFileNameLabel(
                     isChecked
                 )
@@ -307,7 +335,10 @@ class ExportDialogFragment : DialogViewBinding<ExportDialogBinding>(),
         }
 
         binding.DateFormatHelp.configurePopupAnchor(
-            infoText = this.buildDateFormatHelpText(dateFormat = true, timeFormat = !splitDateTimeConfigured)
+            infoText = this.buildDateFormatHelpText(
+                dateFormat = true,
+                timeFormat = !splitDateTimeConfigured
+            )
         )
         if (splitDateTimeConfigured) {
             binding.TimeFormatHelp.configurePopupAnchor(
@@ -337,16 +368,20 @@ class ExportDialogFragment : DialogViewBinding<ExportDialogBinding>(),
 
     private fun buildDateFormatHelpText(dateFormat: Boolean, timeFormat: Boolean): CharSequence {
         val letters = buildList {
-            if (dateFormat)
+            if (dateFormat) {
                 addAll(resources.getStringArray(R.array.help_ExportDialog_date_format_letters))
-            if (timeFormat)
+            }
+            if (timeFormat) {
                 addAll(resources.getStringArray(R.array.help_ExportDialog_time_format_letters))
+            }
         }
         val components = buildList {
-            if (dateFormat)
+            if (dateFormat) {
                 addAll(resources.getStringArray(R.array.help_ExportDialog_date_format_components))
-            if (timeFormat)
+            }
+            if (timeFormat) {
                 addAll(resources.getStringArray(R.array.help_ExportDialog_time_format_components))
+            }
         }
         val sb = StringBuilder()
         for (i in letters.indices) {
@@ -358,7 +393,10 @@ class ExportDialogFragment : DialogViewBinding<ExportDialogBinding>(),
         return TextUtils.concat(
             sb,
             HtmlCompat.fromHtml(
-                getString(R.string.help_ExportDialog_date_format, "https://developer.android.com/reference/java/time/format/DateTimeFormatter"),
+                getString(
+                    R.string.help_ExportDialog_date_format,
+                    "https://developer.android.com/reference/java/time/format/DateTimeFormatter"
+                ),
                 HtmlCompat.FROM_HTML_MODE_LEGACY
             )
         )
@@ -368,7 +406,7 @@ class ExportDialogFragment : DialogViewBinding<ExportDialogBinding>(),
         if (activity == null) {
             return
         }
-        val accountInfo = requireArguments().getSerializable(KEY_DATA) as AccountInfo
+        val accountInfo = getAccountInfo()
         val format = ExportFormat.entries.find { it.resId == binding.format.checkedButtonId }
             ?: ExportFormat.QIF
         val dateFormat = binding.dateFormat.text.toString()
@@ -378,9 +416,11 @@ class ExportDialogFragment : DialogViewBinding<ExportDialogBinding>(),
             R.id.delimiter_tab -> {
                 '\t'
             }
+
             R.id.delimiter_semicolon -> {
                 ';'
             }
+
             else -> {
                 ','
             }
@@ -389,9 +429,11 @@ class ExportDialogFragment : DialogViewBinding<ExportDialogBinding>(),
             R.id.update_balance -> {
                 EXPORT_HANDLE_DELETED_UPDATE_BALANCE
             }
+
             R.id.create_helper -> {
                 EXPORT_HANDLE_DELETED_CREATE_HELPER
             }
+
             else -> {
                 EXPORT_HANDLE_DELETED_DO_NOTHING
             }
@@ -412,58 +454,63 @@ class ExportDialogFragment : DialogViewBinding<ExportDialogBinding>(),
             putInt(KEY_DELIMITER, delimiter.code)
             putInt(KEY_EXPORT_HANDLE_DELETED, handleDeleted)
         }
-        (requireActivity() as BaseMyExpenses<*>).startExport(Bundle().apply {
-            putInt(
-                ConfirmationDialogFragment.KEY_COMMAND_POSITIVE,
-                R.id.START_EXPORT_COMMAND
-            )
-            if (accountInfo.id > 0) {
-                putLong(KEY_ROWID, accountInfo.id)
-            } else {
-                if (accountInfo.id != HOME_AGGREGATE_ID) {
-                    if (accountInfo.id < 0) {
-                        putString(KEY_CURRENCY, accountInfo.currency)
-                    } else {
-                        when(AccountGrouping.valueOf(accountInfo.aggregate!!.first)) {
-                            AccountGrouping.CURRENCY -> {
-                                putString(KEY_CURRENCY, accountInfo.currency)
-                            }
-                            AccountGrouping.FLAG -> {
-                                putLong(KEY_FLAG, accountInfo.aggregate.second!!.second!!)
-                            }
-                            AccountGrouping.NONE -> {}
-                            AccountGrouping.TYPE -> {
-                                putLong(KEY_TYPE, accountInfo.aggregate.second!!.second!!)
+        (requireActivity() as BaseMyExpenses<*>).startExport(
+            Bundle().apply {
+                putInt(
+                    ConfirmationDialogFragment.KEY_COMMAND_POSITIVE,
+                    R.id.START_EXPORT_COMMAND
+                )
+                if (accountInfo.id > 0) {
+                    putLong(KEY_ROWID, accountInfo.id)
+                } else {
+                    if (accountInfo.id != HOME_AGGREGATE_ID) {
+                        if (accountInfo.id < 0) {
+                            putString(KEY_CURRENCY, accountInfo.currency)
+                        } else {
+                            when (AccountGrouping.valueOf(accountInfo.aggregate!!.first)) {
+                                AccountGrouping.CURRENCY -> {
+                                    putString(KEY_CURRENCY, accountInfo.currency)
+                                }
+
+                                AccountGrouping.FLAG -> {
+                                    putLong(KEY_FLAG, accountInfo.aggregate.second!!.second!!)
+                                }
+
+                                AccountGrouping.NONE -> {}
+
+                                AccountGrouping.TYPE -> {
+                                    putLong(KEY_TYPE, accountInfo.aggregate.second!!.second!!)
+                                }
                             }
                         }
                     }
+                    val mergeAccounts = binding.mergeAccounts.isChecked
+                    putBoolean(KEY_MERGE_P, mergeAccounts)
+                    prefHandler.putBoolean(KEY_MERGE_P, mergeAccounts)
                 }
-                val mergeAccounts = binding.mergeAccounts.isChecked
-                putBoolean(KEY_MERGE_P, mergeAccounts)
-                prefHandler.putBoolean(KEY_MERGE_P, mergeAccounts)
+                putSerializable(KEY_FORMAT, format)
+                putBoolean(KEY_DELETE_P, binding.exportDelete.isChecked)
+                putBoolean(KEY_NOT_YET_EXPORTED_P, binding.exportNotYetExported.isChecked)
+                putString(KEY_DATE_FORMAT, dateFormat)
+                if (splitDateTimeActive) {
+                    putString(KEY_TIME_FORMAT, timeFormat)
+                }
+                putChar(KEY_DECIMAL_SEPARATOR, decimalSeparator)
+                putString(KEY_ENCODING, encoding)
+                putInt(KEY_EXPORT_HANDLE_DELETED, handleDeleted)
+                putString(KEY_FILE_NAME, binding.fileName.text.toString())
+                putChar(KEY_DELIMITER, delimiter)
             }
-            putSerializable(KEY_FORMAT, format)
-            putBoolean(KEY_DELETE_P, binding.exportDelete.isChecked)
-            putBoolean(KEY_NOT_YET_EXPORTED_P, binding.exportNotYetExported.isChecked)
-            putString(KEY_DATE_FORMAT, dateFormat)
-            if (splitDateTimeActive) {
-                putString(KEY_TIME_FORMAT, timeFormat)
-            }
-            putChar(KEY_DECIMAL_SEPARATOR, decimalSeparator)
-            putString(KEY_ENCODING, encoding)
-            putInt(KEY_EXPORT_HANDLE_DELETED, handleDeleted)
-            putString(KEY_FILE_NAME, binding.fileName.text.toString())
-            putChar(KEY_DELIMITER, delimiter)
-        })
+        )
     }
 
     /*
-   * if we are in the situation, where there are already exported transactions
-   * we suggest to the user the default of again exporting without deleting
-   * but if the user now changes to deleting, we enforce a complete export/reset
-   * since a partial deletion of only transactions not yet exported would
-   * lead to an inconsistent state
-   */
+     * if we are in the situation, where there are already exported transactions
+     * we suggest to the user the default of again exporting without deleting
+     * but if the user now changes to deleting, we enforce a complete export/reset
+     * since a partial deletion of only transactions not yet exported would
+     * lead to an inconsistent state
+     */
     private fun configure(delete: Boolean) {
         binding.exportNotYetExported.isEnabled = !delete
         binding.exportNotYetExported.isChecked = !delete
@@ -474,7 +521,7 @@ class ExportDialogFragment : DialogViewBinding<ExportDialogBinding>(),
     private fun configureButton() {
         (dialog as AlertDialog).getButton(AlertDialog.BUTTON_POSITIVE).isEnabled =
             binding.dateFormat.error == null && binding.timeFormat.error == null &&
-                    binding.fileName.error == null
+            binding.fileName.error == null
     }
 
     override fun onStart() {

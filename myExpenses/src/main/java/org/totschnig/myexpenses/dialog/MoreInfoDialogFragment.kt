@@ -30,18 +30,31 @@ class MoreInfoDialogFragment : DialogViewBinding<MoreInfoBinding>() {
             Utils.getProjectDependencies(context)
                 .map { project: Map<String, String> ->
                     val name = project["name"]
-                    "${if (project.containsKey("extra_info")) "$name (${project["extra_info"]})" else name}, from ${project["url"]}, licenced under ${project["licence"]}"
-                }.toList(), R.drawable.ic_menu_forward
+                    val info = if (project.containsKey("extra_info")) {
+                        "$name (${project["extra_info"]})"
+                    } else {
+                        name
+                    }
+                    "$info, from ${project["url"]}, licenced under ${project["licence"]}"
+                }.toList(),
+            R.drawable.ic_menu_forward
         )
         binding.additionalContainer.text =
-            Utils.makeBulletList(context, resources.getStringArray(R.array.additional_credits).toList(), R.drawable.ic_menu_forward)
+            Utils.makeBulletList(
+                context,
+                resources.getStringArray(R.array.additional_credits).toList(),
+                R.drawable.ic_menu_forward
+            )
 
         binding.translatorsContainer.text =
-            Utils.makeBulletList(context, context.buildTranslationCredits(), R.drawable.ic_menu_forward)
-
+            Utils.makeBulletList(
+                context,
+                context.buildTranslationCredits(),
+                R.drawable.ic_menu_forward
+            )
 
         val nounIcons = listOf<CharSequence>(*resources.getStringArray(R.array.noun_icon_credits))
-        //Warning TypedArray.close is API 31 -> We can not use use (tryWithResources)
+        // Warning TypedArray.close is API 31 -> We can not use (tryWithResources)
         resources.obtainTypedArray(R.array.noun_icon_credits_keys).let {
             val drawablePadding = UiUtils.dp2Px(8f, resources)
             val verticalMargin = UiUtils.dp2Px(2f, resources)
@@ -50,7 +63,10 @@ class MoreInfoDialogFragment : DialogViewBinding<MoreInfoBinding>() {
                 val textView = TextView(context)
                 textView.gravity = Gravity.CENTER_VERTICAL
                 val layoutParams =
-                    LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+                    LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT,
+                        ViewGroup.LayoutParams.WRAP_CONTENT
+                    )
                 layoutParams.topMargin = verticalMargin
                 layoutParams.bottomMargin = verticalMargin
                 textView.layoutParams = layoutParams
@@ -78,7 +94,7 @@ class MoreInfoDialogFragment : DialogViewBinding<MoreInfoBinding>() {
     private fun ImageView.startAnimation() {
         (background as? AnimatedVectorDrawable)?.apply {
             start()
-            registerAnimationCallback( object: AnimationCallback() {
+            registerAnimationCallback(object : AnimationCallback() {
                 override fun onAnimationEnd(drawable: Drawable) {
                     start()
                 }
@@ -91,6 +107,4 @@ class MoreInfoDialogFragment : DialogViewBinding<MoreInfoBinding>() {
         binding.useanimationsHeart.startAnimation()
         binding.useanimationsNotificationv4.startAnimation()
     }
-
-
 }

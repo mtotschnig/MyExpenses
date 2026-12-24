@@ -37,6 +37,7 @@ class QifImportDialogFragment : TextSourceDialogFragment(), AdapterView.OnItemSe
     private lateinit var encodingSpinner: Spinner
     private lateinit var autoFillRow: TableRow
     private lateinit var autoFillCategories: CheckBox
+
     @Suppress("UNCHECKED_CAST")
     private val accountsAdapter: IdAdapter<AccountMinimal>
         get() = accountSpinner.adapter as IdAdapter<AccountMinimal>
@@ -115,7 +116,11 @@ class QifImportDialogFragment : TextSourceDialogFragment(), AdapterView.OnItemSe
         accountSpinner.adapter = IdAdapter<AccountMinimal>(requireContext())
         accountSpinner.onItemSelectedListener = this
         dateFormatSpinner = view.findViewById(R.id.DateFormat)
-        dateFormatSpinner.configureDateFormat(requireContext(), prefHandler, PREF_KEY_IMPORT_DATE_FORMAT)
+        dateFormatSpinner.configureDateFormat(
+            requireContext(),
+            prefHandler,
+            PREF_KEY_IMPORT_DATE_FORMAT
+        )
         encodingSpinner = view.findViewById(R.id.Encoding)
         DialogUtils.configureEncoding(
             encodingSpinner,
@@ -151,7 +156,9 @@ class QifImportDialogFragment : TextSourceDialogFragment(), AdapterView.OnItemSe
     }
 
     override fun onItemSelected(
-        parent: AdapterView<*>, view: View, position: Int,
+        parent: AdapterView<*>,
+        view: View,
+        position: Int,
         id: Long
     ) {
         if (parent.id == R.id.Currency) {

@@ -34,8 +34,11 @@ class BatchPriceDownloadDialogFragment : ComposeBaseDialogFragment2() {
     override fun BuildContent() {
         DateRangePickerScaffold(
             confirmButtonText = stringResource(R.string.batch_download),
-            warning = if (source == ExchangeRateApi.Frankfurter) null else
-                getString(R.string.warning_batch_download_quota, source.host),
+            warning = if (source == ExchangeRateApi.Frankfurter) {
+                null
+            } else {
+                getString(R.string.warning_batch_download_quota, source.host)
+            }
         ) { (start, end) ->
             try {
                 viewmodel.loadTimeSeries(source, start, end)
@@ -48,7 +51,6 @@ class BatchPriceDownloadDialogFragment : ComposeBaseDialogFragment2() {
                     ).safeMessage
                 )
             }
-
         }
     }
 

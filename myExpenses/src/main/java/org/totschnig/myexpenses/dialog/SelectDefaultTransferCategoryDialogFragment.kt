@@ -6,7 +6,7 @@ import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.provider.KEY_PATH
 import org.totschnig.myexpenses.viewmodel.data.Category
 
-class SelectDefaultTransferCategoryDialogFragment: SelectCategoryBaseDialogFragment() {
+class SelectDefaultTransferCategoryDialogFragment : SelectCategoryBaseDialogFragment() {
     override val titleResId: Int
         get() = R.string.default_transfer_category
 
@@ -17,9 +17,12 @@ class SelectDefaultTransferCategoryDialogFragment: SelectCategoryBaseDialogFragm
 
     override fun onActionButtonClick(value: Category) {
         prefHandler.defaultTransferCategory = value.id
-        setFragmentResult(SELECT_CATEGORY_REQUEST, bundleOf(
-            KEY_PATH to if (value.id > 0) value.path else getString(withRoot)
-        ))
+        setFragmentResult(
+            SELECT_CATEGORY_REQUEST,
+            bundleOf(
+                KEY_PATH to if (value.id > 0) value.path else getString(withRoot)
+            )
+        )
     }
 
     companion object {

@@ -6,6 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.lifecycle.ViewModelProvider
+import javax.inject.Inject
 import org.totschnig.myexpenses.activity.DebtActivity
 import org.totschnig.myexpenses.compose.DebtRenderer
 import org.totschnig.myexpenses.injector
@@ -13,7 +14,6 @@ import org.totschnig.myexpenses.model.CurrencyContext
 import org.totschnig.myexpenses.provider.KEY_DEBT_ID
 import org.totschnig.myexpenses.util.ICurrencyFormatter
 import org.totschnig.myexpenses.viewmodel.DebtViewModel
-import javax.inject.Inject
 
 class DebtDetailsDialogFragment : ComposeBaseDialogFragment() {
 
@@ -30,18 +30,24 @@ class DebtDetailsDialogFragment : ComposeBaseDialogFragment() {
     @Composable
     override fun BuildContent() {
         debt.collectAsState(null).value?.let { debt ->
-                val debtActivity = requireActivity() as DebtActivity
-                DebtRenderer(
-                    debt = debt,
-                    transactions = viewModel.loadTransactions(debt).observeAsState(emptyList()).value,
-                    expanded = true,
-                    onEdit = { debtActivity.editDebt(debt) },
-                    onDelete = { count -> debtActivity.deleteDebt(debt, count) },
-                    onToggle = { debtActivity.toggleDebt(debt) },
-                    onShare = { exportFormat -> debtActivity.shareDebt(debt, exportFormat, snackBarContainer) },
-                    onTransactionClick = { showDetails(it) }
-                )
-            }
+            val debtActivity = requireActivity() as DebtActivity
+            DebtRenderer(
+                debt = debt,
+                transactions = viewModel.loadTransactions(debt).observeAsState(emptyList()).value,
+                expanded = true,
+                onEdit = { debtActivity.editDebt(debt) },
+                onDelete = { count -> debtActivity.deleteDebt(debt, count) },
+                onToggle = { debtActivity.toggleDebt(debt) },
+                onShare = { exportFormat ->
+                    debtActivity.shareDebt(
+                        debt,
+                        exportFormat,
+                        snackBarContainer
+                    )
+                },
+                onTransactionClick = { showDetails(it) }
+            )
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

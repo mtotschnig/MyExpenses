@@ -29,9 +29,8 @@ class SelectTransferAccountDialogFragment : SelectFromMappedTableDialogFragment<
     override val uri: Uri
         get() = TransactionProvider.MAPPED_TRANSFER_ACCOUNTS_URI
 
-    override fun makeCriteria(label: String, vararg ids: Long): TransferCriterion {
-        return TransferCriterion(label, *ids)
-    }
+    override fun makeCriteria(label: String, vararg ids: Long) =
+        TransferCriterion(label, *ids)
 
     companion object {
         fun newInstance(requestKey: String, account: PageAccount, criterion: TransferCriterion?) =

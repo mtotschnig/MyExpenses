@@ -38,8 +38,6 @@ class GrisbiSourcesDialogFragment : TextSourceDialogFragment(), DialogInterface.
 
     companion object {
         @JvmStatic
-        fun newInstance(): GrisbiSourcesDialogFragment {
-            return GrisbiSourcesDialogFragment()
-        }
+        fun newInstance(): GrisbiSourcesDialogFragment = GrisbiSourcesDialogFragment()
     }
 }

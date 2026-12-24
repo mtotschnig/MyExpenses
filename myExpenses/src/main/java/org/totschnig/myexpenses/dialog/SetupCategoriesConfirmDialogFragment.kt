@@ -28,7 +28,6 @@ class SetupCategoriesConfirmDialogFragment : ComposeBaseDialogFragment3() {
 
     @Composable
     override fun ColumnScope.MainContent() {
-
         Category(
             modifier = Modifier.weight(1f),
             category = BundleCompat.getParcelable(
@@ -47,7 +46,7 @@ class SetupCategoriesConfirmDialogFragment : ComposeBaseDialogFragment3() {
                 onClick = {
                     setFragmentResult(IMPORT_OK, Bundle())
                     dismiss()
-                },
+                }
             ) {
                 Text(getString(R.string.menu_import))
             }

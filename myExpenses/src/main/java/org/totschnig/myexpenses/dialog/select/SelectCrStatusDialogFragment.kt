@@ -61,7 +61,7 @@ class SelectCrStatusDialogFragment : BaseDialogFragment(), DialogInterface.OnCli
 
     override fun onDismiss(dialog: DialogInterface) {
         super.onDismiss(dialog)
-        parentFragmentManager.confirmFilter(requestKey,null)
+        parentFragmentManager.confirmFilter(requestKey, null)
     }
 
     companion object {
@@ -69,7 +69,7 @@ class SelectCrStatusDialogFragment : BaseDialogFragment(), DialogInterface.OnCli
         fun newInstance(
             requestKey: String,
             criterion: CrStatusCriterion?,
-            withVoid: Boolean = true,
+            withVoid: Boolean = true
         ) = SelectCrStatusDialogFragment().apply {
             arguments = configureArguments(requestKey).apply {
                 putBoolean(KEY_WITH_VOID, withVoid)

@@ -8,13 +8,13 @@ import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.DatePicker
 import androidx.core.view.isVisible
+import java.time.LocalDate
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.databinding.FilterDateBinding
 import org.totschnig.myexpenses.provider.filter.DateCriterion
 import org.totschnig.myexpenses.provider.filter.KEY_CRITERION
 import org.totschnig.myexpenses.provider.filter.Operation
 import org.totschnig.myexpenses.provider.filter.criterion
-import java.time.LocalDate
 
 class DateFilterDialog : DialogViewBinding<FilterDateBinding>(), DialogInterface.OnClickListener {
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
@@ -23,11 +23,14 @@ class DateFilterDialog : DialogViewBinding<FilterDateBinding>(), DialogInterface
         }
         binding.Operator.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(
-                parent: AdapterView<*>?, view: View?,
-                position: Int, id: Long
+                parent: AdapterView<*>?,
+                view: View?,
+                position: Int,
+                id: Long
             ) {
                 val isRange =
-                    resources.getStringArray(R.array.comparison_operator_date_values)[position] == "BTW"
+                    resources.getStringArray(R.array.comparison_operator_date_values)[position] ==
+                        "BTW"
                 binding.Date2And.isVisible = isRange
                 binding.date2.isVisible = isRange
             }
@@ -35,7 +38,9 @@ class DateFilterDialog : DialogViewBinding<FilterDateBinding>(), DialogInterface
             override fun onNothingSelected(parent: AdapterView<*>?) {}
         }
         (binding.Operator.adapter as ArrayAdapter<*>)
-            .setDropDownViewResource(androidx.appcompat.R.layout.support_simple_spinner_dropdown_item)
+            .setDropDownViewResource(
+                androidx.appcompat.R.layout.support_simple_spinner_dropdown_item
+            )
 
         requireArguments().criterion(DateCriterion::class.java)?.let { criterion ->
             binding.Operator.setSelection(operations.indexOf(criterion.operation.name))
@@ -64,7 +69,8 @@ class DateFilterDialog : DialogViewBinding<FilterDateBinding>(), DialogInterface
     override fun onClick(dialog: DialogInterface, which: Int) {
         val selectedOp = operations[binding.Operator.selectedItemPosition]
         val date1: LocalDate = binding.date1.selectedDate
-        parentFragmentManager.confirmFilter(requestKey,
+        parentFragmentManager.confirmFilter(
+            requestKey,
             if (selectedOp == "BTW") {
                 DateCriterion(date1, binding.date2.selectedDate)
             } else {
@@ -82,10 +88,11 @@ class DateFilterDialog : DialogViewBinding<FilterDateBinding>(), DialogInterface
     }
 
     companion object {
-        fun newInstance(requestKey: String, dateCriterion: DateCriterion?) = DateFilterDialog().apply {
-            arguments = configureArguments(requestKey).apply {
-                putParcelable(KEY_CRITERION, dateCriterion)
+        fun newInstance(requestKey: String, dateCriterion: DateCriterion?) =
+            DateFilterDialog().apply {
+                arguments = configureArguments(requestKey).apply {
+                    putParcelable(KEY_CRITERION, dateCriterion)
+                }
             }
-        }
     }
 }
