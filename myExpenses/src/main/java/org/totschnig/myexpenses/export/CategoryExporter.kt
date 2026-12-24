@@ -3,6 +3,8 @@ package org.totschnig.myexpenses.export
 import android.content.Context
 import androidx.annotation.StringRes
 import androidx.documentfile.provider.DocumentFile
+import java.io.IOException
+import java.io.OutputStreamWriter
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.db2.FLAG_EXPENSE
 import org.totschnig.myexpenses.db2.FLAG_INCOME
@@ -12,8 +14,6 @@ import org.totschnig.myexpenses.provider.KEY_PATH
 import org.totschnig.myexpenses.provider.KEY_TYPE
 import org.totschnig.myexpenses.provider.TransactionProvider
 import org.totschnig.myexpenses.util.failure
-import java.io.IOException
-import java.io.OutputStreamWriter
 
 object CategoryExporter {
     @Throws(IOException::class)
@@ -32,8 +32,11 @@ object CategoryExporter {
                 .appendQueryParameter(
                     TransactionProvider.QUERY_PARAMETER_CATEGORY_SEPARATOR,
                     ":"
-                ).build(), arrayOf(KEY_PATH, KEY_TYPE, KEY_LEVEL),
-            null, null, null
+                ).build(),
+            arrayOf(KEY_PATH, KEY_TYPE, KEY_LEVEL),
+            null,
+            null,
+            null
         )?.use { c ->
             if (c.count == 0) {
                 failure(R.string.no_categories)
@@ -48,7 +51,7 @@ object CategoryExporter {
                                     append("\nN")
                                     append(c.getString(0))
                                     val level = c.getInt(2)
-                                    //we only manage type at root level, so we only export it there
+                                    // we only manage type at root level, so we only export it there
                                     if (level == 1) {
                                         val type = c.getInt(1).toByte()
                                         if (type == FLAG_EXPENSE) {

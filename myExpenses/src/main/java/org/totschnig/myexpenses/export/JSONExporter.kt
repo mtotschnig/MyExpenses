@@ -64,11 +64,15 @@ class JSONExporter(
     override val useCategoryOfFirstPartForParent = false
 
     override fun header(context: Context): String {
-        val uuid = gson.toJson(account.uuid)
-        val label = gson.toJson(account.label)
-        val currency = gson.toJson(account.currency)
-        val openingBalance = gson.toJson(openingBalance)
-        return """$preamble{"uuid":$uuid,"label":$label,"currency":$currency,"openingBalance":$openingBalance,"transactions": ["""
+        val fields = mapOf(
+            "uuid" to account.uuid,
+            "label" to account.label,
+            "currency" to account.currency,
+            "openingBalance" to openingBalance
+        ).entries.joinToString(",") { (key, value) ->
+            """"$key":${gson.toJson(value)}"""
+        }
+        return """$preamble{$fields,"transactions": ["""
     }
 
     override fun TransactionDTO.marshall(categoryPaths: Map<Long, List<String>>): String =

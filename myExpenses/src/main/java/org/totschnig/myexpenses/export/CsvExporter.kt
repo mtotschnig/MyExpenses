@@ -2,15 +2,14 @@ package org.totschnig.myexpenses.export
 
 import android.content.Context
 import androidx.documentfile.provider.DocumentFile
+import java.time.format.DateTimeFormatter
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.model.CurrencyContext
 import org.totschnig.myexpenses.model.ExportFormat
 import org.totschnig.myexpenses.model.TransactionDTO
 import org.totschnig.myexpenses.model2.Account
 import org.totschnig.myexpenses.provider.BaseTransactionProvider
-import org.totschnig.myexpenses.provider.KEY_LEVEL
 import org.totschnig.myexpenses.provider.filter.Criterion
-import java.time.format.DateTimeFormatter
 
 const val CSV_INDICATOR = "*"
 const val CSV_PART_INDICATOR = "-"
@@ -43,24 +42,33 @@ class CsvExporter(
     private val withEquivalentAmountHeader: Boolean = false,
     override val withEquivalentAmount: Boolean = false,
     override val categoryPathSeparator: String = " > ",
-    private val withCurrencyColumn: Boolean = false,
+    private val withCurrencyColumn: Boolean = false
 ) :
     AbstractExporter(
-        account, currencyContext, filter, notYetExportedP, dateFormat,
-        decimalSeparator, encoding
+        account,
+        currencyContext,
+        filter,
+        notYetExportedP,
+        dateFormat,
+        decimalSeparator,
+        encoding
     ) {
-    private val timeFormatter: DateTimeFormatter? = timeFormat?.let { DateTimeFormatter.ofPattern(it)  }
+    private val timeFormatter: DateTimeFormatter? =
+        timeFormat?.let { DateTimeFormatter.ofPattern(it) }
 
     private var numberOfCategoryColumns = 2
 
     override fun export(
         context: Context,
         outputStream: Lazy<Result<DocumentFile>>,
-        append: Boolean,
+        append: Boolean
     ): Result<DocumentFile> {
         numberOfCategoryColumns = context.contentResolver.query(
             BaseTransactionProvider.CATEGORY_DEPTH_URI,
-            null, null, null, null
+            null,
+            null,
+            null,
+            null
         )?.use {
             it.moveToFirst()
             it.getInt(0)
@@ -91,7 +99,7 @@ class CsvExporter(
             }
             if (splitCategoryLevels) {
                 repeat(numberOfCategoryColumns) {
-                    add(context.getString(R.string.category) + " " + (it +1))
+                    add(context.getString(R.string.category) + " " + (it + 1))
                 }
             } else {
                 add(context.getString(R.string.category))
@@ -104,7 +112,11 @@ class CsvExporter(
             add(context.getString(R.string.tags))
             if (withOriginalAmount) {
                 add(context.getString(R.string.menu_original_amount))
-                add(context.getString(R.string.menu_original_amount) + " (" + context.getString(R.string.currency) + ")")
+                add(
+                    context.getString(R.string.menu_original_amount) + " (" +
+                        context.getString(R.string.currency) +
+                        ")"
+                )
             }
             if (withEquivalentAmountHeader) {
                 add(context.getString(R.string.menu_equivalent_amount))
@@ -124,7 +136,9 @@ class CsvExporter(
             }
             append("\n")
         }.toString()
-    } else null
+    } else {
+        null
+    }
 
     private fun TransactionDTO.handleLabel(stringBuilder: StringBuilder) {
         with(stringBuilder) {
@@ -176,7 +190,7 @@ class CsvExporter(
 
     override val useCategoryOfFirstPartForParent = false
 
-    private fun StringBuilder.appendQ(s: String?) : StringBuilder {
+    private fun StringBuilder.appendQ(s: String?): StringBuilder {
         append('"')
         s?.let { append(s.replace("\"", "\"\"")) }
         append('"')
@@ -261,7 +275,8 @@ class CsvExporter(
                     append(delimiter)
                     if (it.originalCurrency != null) {
                         appendQ(
-                            nfFormats.getValue(currencyContext[it.originalCurrency]).format(it.originalAmount)
+                            nfFormats.getValue(currencyContext[it.originalCurrency])
+                                .format(it.originalAmount)
                         )
                     }
                     append(delimiter)

@@ -5,17 +5,17 @@
  * which accompanies this distribution, and is available at
  * http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
  */
-//adapted to My Expenses by Michael Totschnig
+// adapted to My Expenses by Michael Totschnig
 package org.totschnig.myexpenses.export.qif
 
+import java.io.IOException
+import java.math.BigDecimal
 import org.totschnig.myexpenses.export.CategoryInfo
 import org.totschnig.myexpenses.export.qif.QifUtils.trimFirstChar
 import org.totschnig.myexpenses.io.ImportAccount
 import org.totschnig.myexpenses.io.ImportAccount.Builder
 import org.totschnig.myexpenses.io.ImportTransaction
 import org.totschnig.myexpenses.model.CurrencyUnit
-import java.io.IOException
-import java.math.BigDecimal
 
 /**
  * Created by IntelliJ IDEA.
@@ -32,12 +32,14 @@ class QifParser(
     private val categoriesFromTransactions: MutableSet<CategoryInfo> = mutableSetOf()
     val payees: MutableSet<String> = mutableSetOf()
     val classes: MutableSet<String> = mutableSetOf()
+
     @Throws(IOException::class)
     fun parse() {
         var peek: String?
         while (r.peekLine().also { peek = it } != null) {
             if (peek!!.startsWith("!Option:AutoSwitch")) {
-                @Suppress("VARIABLE_WITH_REDUNDANT_INITIALIZER") var line = r.readLine()
+                @Suppress("VariableInitializerIsRedundant")
+                var line = r.readLine()
                 outer@ while (true) {
                     line = r.readLine()
                     if (line == null) {
@@ -117,11 +119,15 @@ class QifParser(
         accounts.add(account.build())
     }
 
-    private fun readTransaction(r: QifBufferedReader, dateFormat: QifDateFormat, currency: CurrencyUnit): ImportTransaction.Builder {
+    private fun readTransaction(
+        r: QifBufferedReader,
+        dateFormat: QifDateFormat,
+        currency: CurrencyUnit
+    ): ImportTransaction.Builder {
         val builder = ImportTransaction.Builder()
         var split: ImportTransaction.Builder? = null
         val splits = mutableListOf<ImportTransaction.Builder>()
-        var line : String?
+        var line: String?
         do {
             line = r.readLine() ?: break
             if (line.startsWith("^")) {
@@ -188,7 +194,6 @@ class QifParser(
             } else if (line.startsWith("D")) {
                 builder.desc(trimFirstChar(line))
             }
-
         } while (true)
         return builder
     }

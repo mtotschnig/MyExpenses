@@ -5,20 +5,20 @@
  * which accompanies this distribution, and is available at
  * http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
  */
-//adapted to My Expenses by Michael Totschnig
+// adapted to My Expenses by Michael Totschnig
 package org.totschnig.myexpenses.export.qif
 
-import timber.log.Timber
 import java.io.BufferedReader
 import java.io.Closeable
 import java.io.IOException
+import timber.log.Timber
 
 /**
  * Created by IntelliJ IDEA.
  * User: Denis Solonenko
  * Date: 9/26/11 7:50 PM
  */
-class QifBufferedReader(private val r: BufferedReader): Closeable {
+class QifBufferedReader(private val r: BufferedReader) : Closeable {
     @Throws(IOException::class)
     fun readLine(): String? {
         while (true) {
