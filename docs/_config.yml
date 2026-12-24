@@ -842,7 +842,7 @@ versions:
       - github2: '187'
         mastodon: '116633341553126335'
   -   - 4.0.8
-      - '2026-05-27'
+      - '2026-05-11'
       - ar: 'الترجمة : السويدية (تمت المساهمة بواسطة Kristoffer Grundström, Joel A)'
         bg: 'Превод : шведски (Принос чрез Kristoffer Grundström, Joel A)'
         ca: 'Traducció : suec (Contribució de Kristoffer Grundström, Joel A)'
