@@ -136,6 +136,127 @@ amazon:
   en: "www.amazon.com"
   pt: "www.amazon.com.br"
 versions:
+  -   - 4.1.9
+      - '2026-12-24'
+      - ar: 'تحديثات الحالة الجماعية: تحديد عدة معاملات محددة كتمت تصفيتها أو لم تتم
+          تسويتها دفعة واحدة. إعادة تعيين المبلغ جماعيًا: تحديث مبلغ عدة معاملات محددة
+          دفعة واحدة، مع إمكانية الاستنساخ الاختياري. الترجمة : البوسنية'
+        bg: 'Групова промяна на статуса: маркирайте няколко избрани транзакции като
+          изчистени или несъгласувани наведнъж. Групова промяна на сумата: актуализирайте
+          сумата на няколко избрани транзакции наведнъж, с опционално клониране. Превод
+          : босненски'
+        ca: 'Actualitzacions d''estat en bloc: marqueu diverses transaccions seleccionades
+          com a aprovades o sense reconciliar alhora. Reassignació d''import en bloc:
+          actualitzeu l''import de diverses transaccions seleccionades alhora, amb
+          clonació opcional. Traducció : bosnià'
+        cs: 'Hromadná aktualizace stavu: označte více vybraných transakcí najednou
+          jako zaúčtované nebo neodsouhlasené. Hromadné přemapování částky: aktualizujte
+          částku více vybraných transakcí najednou s volitelným klonováním. Překlad
+          : bosenština'
+        da: 'Masseopdatering af status: markér flere valgte transaktioner som afklarede
+          eller ikke afstemte på én gang. Masseomlægning af beløb: opdatér beløbet
+          for flere valgte transaktioner på én gang med valgfri kloning. Oversættelse
+          : bosnisk'
+        de: 'Massenaktualisierung des Status: Mehrere ausgewählte Buchungen gleichzeitig
+          als verrechnet oder nicht abgestimmt markieren. Betrag für mehrere Buchungen
+          neu zuordnen: Den Betrag mehrerer ausgewählter Buchungen gleichzeitig aktualisieren,
+          optional mit Klonen. Übersetzung : Bosnisch'
+        el: 'Μαζικές ενημερώσεις κατάστασης: επισημάνετε πολλές επιλεγμένες συναλλαγές
+          ως εκκαθαρισμένες ή μη διακανονισμένες ταυτόχρονα. Μαζική αλλαγή ποσού:
+          ενημερώστε το ποσό πολλών επιλεγμένων συναλλαγών ταυτόχρονα, με προαιρετική
+          κλωνοποίηση. Μετάφραση : Βοσνιακά'
+        es: 'Actualizaciones masivas de estado: marque varias transacciones seleccionadas
+          como despejadas o no reconciliadas a la vez. Reasignación masiva de importe:
+          actualice el importe de varias transacciones seleccionadas a la vez, con
+          clonación opcional. Traducción : bosnio'
+        eu: 'Egoera-eguneratze masiboak: markatu hautatutako hainbat transakzio aldi
+          berean kitatuta edo berdinkatu gabe gisa. Kopurua multzoka berriro esleitzea:
+          eguneratu hautatutako hainbat transakzioren kopurua aldi berean, aukerako
+          klonazioarekin. Itzulpena : bosniera'
+        fr: 'Mise à jour groupée du statut : marquez plusieurs opérations sélectionnées
+          comme pointées ou non-rapprochées en une seule fois. Réaffectation groupée
+          du montant : mettez à jour le montant de plusieurs opérations sélectionnées
+          en une seule fois, avec clonage en option. Traduction : bosniaque'
+        hr: 'Grupno ažuriranje statusa: označite više odabranih transakcija kao odobrene
+          ili neusklađene odjednom. Grupna promjena iznosa: ažurirajte iznos više
+          odabranih transakcija odjednom, uz opcionalno dupliciranje. Prijevod : bosanski'
+        hu: 'Tömeges állapotfrissítés: több kijelölt tranzakció megjelölése egyszerre
+          rendezettként vagy nem egyeztetettként. Összeg tömeges újratársítása: több
+          kijelölt tranzakció összegének egyidejű frissítése, opcionális másolással.
+          Fordítás : bosnyák'
+        it: 'Aggiornamento stato in blocco: contrassegna più transazioni selezionate
+          come liquidate o non riconciliate contemporaneamente. Riassegnazione importo
+          in blocco: aggiorna contemporaneamente l''importo di più transazioni selezionate,
+          con clonazione facoltativa. Traduzione : bosniaco'
+        iw: 'עדכון סטטוס קבוצתי: סמנו מספר עסקאות נבחרות כבוצע (Cleared) או כלא מותאמות
+          (Unreconciled) בבת אחת. מיפוי מחדש קבוצתי של סכום: עדכנו את הסכום של מספר
+          עסקאות נבחרות בבת אחת, עם אפשרות לשכפול. תרגום : בוסנית'
+        ja: 'ステータスの一括更新：選択した複数の取引をまとめて消込済または未照合としてマークできます。 金額の一括再設定：選択した複数の取引の金額をまとめて更新できます（オプションで複製も可能）。
+          翻訳 : ボスニア語'
+        km: 'ធ្វើបច្ចុប្បន្នភាពស្ថានភាពជាក្រុម៖ សម្គាល់ប្រតិបត្តិការដែលបានជ្រើសរើសច្រើនថាបានជម្រះ
+          ឬមិនស្រុះស្រួលក្នុងពេលតែមួយ។ កំណត់ចំនួនទឹកប្រាក់ឡើងវិញជាក្រុម៖ ធ្វើបច្ចុប្បន្នភាពចំនួនទឹកប្រាក់នៃប្រតិបត្តិការដែលបានជ្រើសរើសច្រើនក្នុងពេលតែមួយ
+          ដោយមានជម្រើសក្លូន។ ការបកប្រែ : បូស្នី'
+        kn: 'ಸಾಮೂಹಿಕ ಸ್ಥಿತಿ ನವೀಕರಣಗಳು: ಆಯ್ದ ಬಹು ವಹಿವಾಟುಗಳನ್ನು ಒಂದೇ ಬಾರಿಗೆ ತೆರವುಗೊಳಿಸಲಾಗಿದೆ
+          ಅಥವಾ ಹೊಂದಾಣಿಕೆ ಮಾಡಿಕೊಂಡಿಲ್ಲ ಎಂದು ಗುರುತಿಸಿ. ಸಾಮೂಹಿಕ ಮೊತ್ತ ರೀಮ್ಯಾಪ್: ಐಚ್ಛಿಕ
+          ಕ್ಲೋನಿಂಗ್‌ನೊಂದಿಗೆ ಆಯ್ದ ಬಹು ವಹಿವಾಟುಗಳ ಮೊತ್ತವನ್ನು ಒಂದೇ ಬಾರಿಗೆ ನವೀಕರಿಸಿ. ಅನುವಾದ
+          : ಬೋಸ್ನಿಯನ್'
+        ko: '상태 일괄 업데이트: 선택한 여러 거래를 한 번에 지불 완료 또는 수지 결산 맞추지 않음으로 표시할 수 있습니다. 금액 일괄
+          다시 매핑: 선택한 여러 거래의 금액을 한 번에 업데이트하며, 선택적으로 복제할 수 있습니다. 번역 : 보스니아어'
+        ms: 'Kemas kini status pukal: tandakan beberapa transaksi yang dipilih sebagai
+          selesai atau belum disesuaikan sekali gus. Pemetaan semula amaun pukal:
+          kemas kini amaun beberapa transaksi yang dipilih sekali gus, dengan pengklonan
+          pilihan. Terjemahan : Bosnia'
+        nl: 'Status in bulk bijwerken: markeer meerdere geselecteerde transacties
+          tegelijk als bevestigd of niet afgestemd. Bedrag in bulk opnieuw toewijzen:
+          werk het bedrag van meerdere geselecteerde transacties tegelijk bij, met
+          optioneel klonen. Vertaling : Bosnisch'
+        pl: 'Zbiorcza aktualizacja statusu: oznacz wiele wybranych transakcji jednocześnie
+          jako oczyszczone lub nieuzgodnione. Zbiorcze ponowne mapowanie kwoty: zaktualizuj
+          kwotę wielu wybranych transakcji jednocześnie, z opcjonalnym klonowaniem.
+          Tłumaczenie : bośniacki'
+        pt: 'Atualização de status em massa: marque várias transações selecionadas
+          como compensadas ou não conciliadas de uma só vez. Remapeamento de quantia
+          em massa: atualize a quantia de várias transações selecionadas de uma só
+          vez, com clonagem opcional. Tradução : bósnio'
+        ro: 'Actualizare în bloc a stării: marcați simultan mai multe tranzacții selectate
+          ca procesate sau nedecontate. Remapare în bloc a valorii: actualizați simultan
+          valoarea mai multor tranzacții selectate, cu clonare opțională. Traducere
+          : bosniacă'
+        ru: 'Массовое обновление статуса: отмечайте сразу несколько выбранных транзакций
+          как очищенные или несогласованные. Массовое изменение суммы: обновляйте
+          сумму сразу нескольких выбранных транзакций с возможностью дублирования.
+          Перевод : боснийский'
+        si: 'තොග තත්ත්ව යාවත්කාලීන කිරීම්: තෝරාගත් ගනුදෙනු කිහිපයක් එකවර නිරවුල් කළ
+          හෝ නොගැළපූ ලෙස සලකුණු කරන්න. තොග ප්‍රමාණය නැවත සිතියම්ගත කිරීම: විකල්ප ක්ලෝන
+          කිරීම සමඟ තෝරාගත් ගනුදෙනු කිහිපයක ප්‍රමාණය එකවර යාවත්කාලීන කරන්න. පරිවර්තනය
+          : බොස්නියානු'
+        ta: 'மொத்த நிலைப் புதுப்பிப்புகள்: தேர்ந்தெடுக்கப்பட்ட பல பரிவர்த்தனைகளை ஒரே
+          நேரத்தில் ஒப்புக்கொள்ளப்பட்டவை அல்லது நல்லிணக்கம் செய்யப்படாதவை எனக் குறிக்கவும்.
+          மொத்த தொகை மறுஅமைப்பு: விருப்ப நகலெடுப்புடன் தேர்ந்தெடுக்கப்பட்ட பல பரிவர்த்தனைகளின்
+          தொகையை ஒரே நேரத்தில் புதுப்பிக்கவும். மொழிபெயர்ப்பு : போஸ்னியன்'
+        te: 'బల్క్ స్థితి అప్‌డేట్‌లు: ఎంచుకున్న బహుళ లావాదేవీలను ఒకేసారి క్లియర్
+          చేయబడినవిగా లేదా రాజీపడనివిగా గుర్తించండి. బల్క్ మొత్తం రీమాప్: ఐచ్ఛిక క్లోనింగ్‌తో
+          ఎంచుకున్న బహుళ లావాదేవీల మొత్తాన్ని ఒకేసారి అప్‌డేట్ చేయండి. అనువాదం : బోస్నియన్'
+        tr: 'Toplu durum güncellemeleri: seçilen birden fazla işlemi tek seferde temizlendi
+          veya uzlaşmamış olarak işaretleyin. Toplu miktar yeniden eşleme: isteğe
+          bağlı klonlama ile seçilen birden fazla işlemin miktarını tek seferde güncelleyin.
+          Çeviri : Boşnakça'
+        uk: 'Масове оновлення статусу: позначайте кілька вибраних транзакцій як підтверджені
+          або неузгоджені за один раз. Масове перепризначення суми: оновлюйте суму
+          кількох вибраних транзакцій за один раз із можливістю клонування. Переклад
+          : боснійська'
+        vi: 'Cập nhật trạng thái hàng loạt: đánh dấu nhiều giao dịch đã chọn là đã
+          thanh toán hoặc chưa khớp cùng một lúc. Đặt lại số tiền hàng loạt: cập nhật
+          số tiền của nhiều giao dịch đã chọn cùng một lúc, có tùy chọn sao y. Dịch
+          thuật : Tiếng Bosnia'
+        zh-CN: '批量更新状态：一次性将多个选中的交易标记为已结算或未入账。 批量重设金额：一次性更新多个选中交易的金额，并可选择复制交易。 翻译 :
+          波斯尼亚语'
+        zh-TW: '批次更新狀態：一次將多個選取的交易標記為已結算或未入帳。 批次重設金額：一次更新多個選取交易的金額，並可選擇複製交易。 翻譯 : 波士尼亞文'
+        en: 'Bulk status updates: mark multiple selected transactions as cleared or
+          unreconciled at once. Bulk remap amount: update the amount of multiple selected
+          transactions at once, with optional cloning. Translation : Bosnian'
+      - github2: '205'
+        mastodon: '117840558185539945'
   -   - 4.1.8
       - '2026-12-16'
       - ar: 'الترجمة : الصربية'
