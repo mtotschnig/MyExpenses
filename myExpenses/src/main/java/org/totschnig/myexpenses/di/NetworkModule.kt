@@ -7,6 +7,16 @@ import com.google.gson.GsonBuilder
 import com.squareup.picasso.Picasso
 import dagger.Module
 import dagger.Provides
+import java.io.IOException
+import java.net.InetSocketAddress
+import java.net.Proxy
+import java.net.Socket
+import java.time.LocalDate
+import java.time.LocalTime
+import java.time.ZonedDateTime
+import java.util.concurrent.TimeUnit
+import javax.inject.Singleton
+import javax.net.SocketFactory
 import okhttp3.Call
 import okhttp3.EventListener
 import okhttp3.OkHttpClient
@@ -23,16 +33,6 @@ import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import org.totschnig.myexpenses.viewmodel.repository.RoadmapRepository.Companion.ROADMAP_URL
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
-import java.io.IOException
-import java.net.InetSocketAddress
-import java.net.Proxy
-import java.net.Socket
-import java.time.LocalDate
-import java.time.LocalTime
-import java.time.ZonedDateTime
-import java.util.concurrent.TimeUnit
-import javax.inject.Singleton
-import javax.net.SocketFactory
 
 @Module
 open class NetworkModule {
@@ -89,7 +89,9 @@ open class NetworkModule {
             HttpLoggingInterceptor().apply {
                 setLevel(HttpLoggingInterceptor.Level.BODY)
             }
-        } else null
+        } else {
+            null
+        }
 
         @JvmStatic
         @Provides
@@ -137,7 +139,6 @@ open class NetworkModule {
             return retrofit.create(OpenExchangeRates::class.java)
         }
 
-
         @JvmStatic
         @Provides
         @Singleton
@@ -153,8 +154,6 @@ open class NetworkModule {
             return retrofit.create(CoinApi::class.java)
         }
 
-
-
         @JvmStatic
         @Provides
         @Singleton
@@ -167,7 +166,10 @@ open class NetworkModule {
         @JvmStatic
         @Provides
         @Singleton
-        fun provideRoadmapService(builder: OkHttpClient.Builder, converterFactory: GsonConverterFactory): RoadmapService {
+        fun provideRoadmapService(
+            builder: OkHttpClient.Builder,
+            converterFactory: GsonConverterFactory
+        ): RoadmapService {
             val okHttpClient: OkHttpClient = builder
                 .connectTimeout(20, TimeUnit.SECONDS)
                 .writeTimeout(20, TimeUnit.SECONDS)

@@ -12,50 +12,44 @@ import java.time.LocalTime
 import java.time.ZonedDateTime
 import java.time.temporal.ChronoUnit
 
-object LocalDateAdapter: JsonSerializer<LocalDate>, JsonDeserializer<LocalDate> {
+object LocalDateAdapter : JsonSerializer<LocalDate>, JsonDeserializer<LocalDate> {
     override fun serialize(
         localDate: LocalDate,
         typeOfSrc: Type?,
         context: JsonSerializationContext?
-    ): JsonElement {
-        return JsonPrimitive(localDate.toString())
-    }
+    ): JsonElement = JsonPrimitive(localDate.toString())
 
     override fun deserialize(
         json: JsonElement,
         typeOfT: Type?,
         context: JsonDeserializationContext?
-    ) = LocalDate.parse(json.asJsonPrimitive.asString)
+    ): LocalDate = LocalDate.parse(json.asJsonPrimitive.asString)
 }
 
-object LocalTimeAdapter: JsonSerializer<LocalTime>, JsonDeserializer<LocalTime> {
+object LocalTimeAdapter : JsonSerializer<LocalTime>, JsonDeserializer<LocalTime> {
     override fun serialize(
         localTime: LocalTime,
         typeOfSrc: Type?,
         context: JsonSerializationContext?
-    ): JsonElement {
-        return JsonPrimitive(localTime.truncatedTo(ChronoUnit.MINUTES).toString())
-    }
+    ): JsonElement = JsonPrimitive(localTime.truncatedTo(ChronoUnit.MINUTES).toString())
 
     override fun deserialize(
         json: JsonElement,
         typeOfT: Type?,
         context: JsonDeserializationContext?
-    ) = LocalTime.parse(json.asJsonPrimitive.asString)
+    ): LocalTime = LocalTime.parse(json.asJsonPrimitive.asString)
 }
 
-object ZonedDateTimeAdapter: JsonSerializer<ZonedDateTime>, JsonDeserializer<ZonedDateTime> {
+object ZonedDateTimeAdapter : JsonSerializer<ZonedDateTime>, JsonDeserializer<ZonedDateTime> {
     override fun serialize(
         zonedDateTime: ZonedDateTime,
         typeOfSrc: Type?,
         context: JsonSerializationContext?
-    ): JsonElement {
-        return JsonPrimitive(zonedDateTime.toString())
-    }
+    ): JsonElement = JsonPrimitive(zonedDateTime.toString())
 
     override fun deserialize(
         json: JsonElement,
         typeOfT: Type?,
         context: JsonDeserializationContext?
-    ) = ZonedDateTime.parse(json.asJsonPrimitive.asString)
+    ): ZonedDateTime = ZonedDateTime.parse(json.asJsonPrimitive.asString)
 }

@@ -7,14 +7,14 @@ import com.google.android.vending.licensing.Obfuscator
 import com.google.android.vending.licensing.PreferenceObfuscator
 import dagger.Module
 import dagger.Provides
+import javax.inject.Named
+import javax.inject.Singleton
 import org.totschnig.myexpenses.MyApplication
 import org.totschnig.myexpenses.db2.Repository
 import org.totschnig.myexpenses.preference.PrefHandler
 import org.totschnig.myexpenses.util.ICurrencyFormatter
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import org.totschnig.myexpenses.util.licence.LicenceHandler
-import javax.inject.Named
-import javax.inject.Singleton
 
 @Module
 open class LicenceModule {
@@ -79,6 +79,8 @@ open class LicenceModule {
             -49,
             65,
             -25
-        ), application.packageName, deviceId
+        ),
+        application.packageName,
+        deviceId
     )
 }

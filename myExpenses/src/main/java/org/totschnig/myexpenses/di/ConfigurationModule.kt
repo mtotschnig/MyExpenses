@@ -2,9 +2,9 @@ package org.totschnig.myexpenses.di
 
 import dagger.Module
 import dagger.Provides
+import javax.inject.Singleton
 import org.totschnig.myexpenses.preference.PrefHandler
 import org.totschnig.myexpenses.util.config.Configurator
-import javax.inject.Singleton
 
 @Module
 open class ConfigurationModule {
@@ -14,7 +14,7 @@ open class ConfigurationModule {
         try {
             Class.forName("org.totschnig.myexpenses.util.config.FirebaseRemoteConfigurator")
                 .getConstructor().newInstance() as Configurator
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             Configurator.NO_OP
         }
 }

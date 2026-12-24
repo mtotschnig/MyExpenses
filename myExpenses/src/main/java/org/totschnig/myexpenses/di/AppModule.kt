@@ -4,6 +4,9 @@ import android.content.Context
 import android.os.Bundle
 import dagger.Module
 import dagger.Provides
+import java.util.Locale
+import javax.inject.Named
+import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineDispatcher
 import org.totschnig.myexpenses.BuildConfig
 import org.totschnig.myexpenses.MyApplication
@@ -14,13 +17,10 @@ import org.totschnig.myexpenses.util.Utils
 import org.totschnig.myexpenses.util.licence.LicenceStatus
 import org.totschnig.myexpenses.util.tracking.Tracker
 import timber.log.Timber
-import java.util.Locale
-import javax.inject.Named
-import javax.inject.Singleton
 
 object NoOpTracker : Tracker {
     override fun init(context: Context, licenceStatus: LicenceStatus?) {
-        //noop
+        // noop
     }
 
     override fun logEvent(eventName: String, params: Bundle?) {
@@ -28,7 +28,7 @@ object NoOpTracker : Tracker {
     }
 
     override fun setEnabled(enabled: Boolean) {
-        //noop
+        // noop
     }
 }
 
@@ -36,16 +36,14 @@ object NoOpTracker : Tracker {
 open class AppModule {
     @Provides
     @Singleton
-    fun provideContext(myApplication: MyApplication): Context {
-        return myApplication
-    }
+    fun provideContext(myApplication: MyApplication): Context = myApplication
 
     @Provides
     @Singleton
     open fun provideTracker(): Tracker = try {
         Class.forName(
             "org.totschnig.myexpenses.util.tracking.PlatformTracker"
-        ).newInstance() as Tracker
+        ).getDeclaredConstructor().newInstance() as Tracker
     } catch (_: Exception) {
         NoOpTracker
     }
