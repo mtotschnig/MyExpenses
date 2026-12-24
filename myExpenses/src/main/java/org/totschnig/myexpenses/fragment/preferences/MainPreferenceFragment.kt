@@ -6,21 +6,26 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.res.ResourcesCompat
-import androidx.preference.*
+import androidx.preference.MultiSelectListPreference
+import androidx.preference.MultiSelectListPreferenceDialogFragment2
+import androidx.preference.Preference
+import androidx.preference.PreferenceGroupAdapter
+import androidx.preference.PreferenceScreen
+import androidx.preference.PreferenceViewHolder
 import com.evernote.android.state.State
 import com.evernote.android.state.StateSaver
+import java.util.Locale
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.dialog.ConfirmationDialogFragment
 import org.totschnig.myexpenses.dialog.MoreInfoDialogFragment
-import org.totschnig.myexpenses.feature.BankingFeature
 import org.totschnig.myexpenses.model.ContribFeature
 import org.totschnig.myexpenses.preference.PopupMenuPreference
 import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.util.AppDirHelper
 import org.totschnig.myexpenses.viewmodel.SettingsViewModel
-import java.util.Locale
 
-class MainPreferenceFragment : BasePreferenceFragment(),
+class MainPreferenceFragment :
+    BasePreferenceFragment(),
     MultiSelectListPreferenceDialogFragment2.OnClickListener {
 
     lateinit var adapter: PreferenceGroupAdapter
@@ -104,14 +109,14 @@ class MainPreferenceFragment : BasePreferenceFragment(),
             summary = "FinTS (${Locale.GERMANY.displayCountry})"
         }
 
-        viewModel.appData.observe(this) {
+        viewModel.appData.observe(this) { fileInfos ->
             with(requirePreference<MultiSelectListPreference>(PrefKey.MANAGE_APP_DIR_FILES)) {
-                if (it.isEmpty()) {
+                if (fileInfos.isEmpty()) {
                     isVisible = false
                 } else {
                     isVisible = true
-                    entries = it.map { it.format(requireContext()) }.toTypedArray()
-                    entryValues = it.map { it.name }.toTypedArray()
+                    entries = fileInfos.map { it.format(requireContext()) }.toTypedArray()
+                    entryValues = fileInfos.map { it.name }.toTypedArray()
                 }
             }
         }
@@ -119,50 +124,54 @@ class MainPreferenceFragment : BasePreferenceFragment(),
         loadAppDirSummary()
     }
 
-
-    //MultiSelectListPreferenceDialogFragmentWithNeutralAction
+    // MultiSelectListPreferenceDialogFragmentWithNeutralAction
     override fun onClick(preference: String, values: Set<String>, which: Int) {
         if (values.isNotEmpty() && preference == prefHandler.getKey(PrefKey.MANAGE_APP_DIR_FILES)) {
             if (which == DialogInterface.BUTTON_NEGATIVE) {
-                ConfirmationDialogFragment.newInstance(Bundle().apply {
-                    putStringArray(
-                        PreferencesBackupRestoreFragment.KEY_CHECKED_FILES,
-                        values.toTypedArray()
-                    )
-                    putString(
-                        ConfirmationDialogFragment.KEY_MESSAGE,
-                        resources.getQuantityString(
-                            R.plurals.delete_files_confirmation_message,
-                            values.size,
-                            values.size
+                ConfirmationDialogFragment.newInstance(
+                    Bundle().apply {
+                        putStringArray(
+                            PreferencesBackupRestoreFragment.KEY_CHECKED_FILES,
+                            values.toTypedArray()
                         )
-                    )
-                    putInt(
-                        ConfirmationDialogFragment.KEY_COMMAND_POSITIVE,
-                        R.id.DELETE_FILES_COMMAND
-                    )
-                    putInt(
-                        ConfirmationDialogFragment.KEY_POSITIVE_BUTTON_LABEL,
-                        R.string.menu_delete
-                    )
-                })
+                        putString(
+                            ConfirmationDialogFragment.KEY_MESSAGE,
+                            resources.getQuantityString(
+                                R.plurals.delete_files_confirmation_message,
+                                values.size,
+                                values.size
+                            )
+                        )
+                        putInt(
+                            ConfirmationDialogFragment.KEY_COMMAND_POSITIVE,
+                            R.id.DELETE_FILES_COMMAND
+                        )
+                        putInt(
+                            ConfirmationDialogFragment.KEY_POSITIVE_BUTTON_LABEL,
+                            R.string.menu_delete
+                        )
+                    }
+                )
                     .show(parentFragmentManager, "CONFIRM_DELETE")
             } else if (which == DialogInterface.BUTTON_POSITIVE) {
                 val appDir = viewModel.appDirInfo.value?.getOrThrow()!!
-                startActivity(Intent(Intent.ACTION_SEND_MULTIPLE).apply {
-                    type = "text/plain"
-                    val arrayList = ArrayList(
-                        values.mapNotNull { file ->
-                            appDir.documentFile.findFile(file)?.uri?.let {
-                                AppDirHelper.ensureContentUri(it, requireContext())
+                startActivity(
+                    Intent(Intent.ACTION_SEND_MULTIPLE).apply {
+                        type = "text/plain"
+                        val arrayList = ArrayList(
+                            values.mapNotNull { file ->
+                                appDir.documentFile.findFile(file)?.uri?.let {
+                                    AppDirHelper.ensureContentUri(it, requireContext())
+                                }
                             }
-                        })
-                    putParcelableArrayListExtra(
-                        Intent.EXTRA_STREAM,
-                        arrayList
-                    )
-                    flags = Intent.FLAG_GRANT_READ_URI_PERMISSION
-                })
+                        )
+                        putParcelableArrayListExtra(
+                            Intent.EXTRA_STREAM,
+                            arrayList
+                        )
+                        flags = Intent.FLAG_GRANT_READ_URI_PERMISSION
+                    }
+                )
             }
         }
     }
@@ -227,6 +236,7 @@ class MainPreferenceFragment : BasePreferenceFragment(),
         super.onPreferenceTreeClick(preference) -> true
 
         handleContrib(PrefKey.BANKING_FINTS, ContribFeature.BANKING, preference) -> true
+
         else -> false
     }
 
@@ -250,7 +260,7 @@ class MainPreferenceFragment : BasePreferenceFragment(),
             pickFolder.launch(appDirInfo?.documentFile?.uri)
         } catch (_: ActivityNotFoundException) {
             preferenceActivity.showSnackBar(
-                "Could not open directory picker. This feature may not be supported on your device.",
+                "Could not open directory picker. This feature may not be supported on your device."
             )
         }
     }

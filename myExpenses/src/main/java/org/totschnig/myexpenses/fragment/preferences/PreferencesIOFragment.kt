@@ -8,7 +8,7 @@ import org.totschnig.myexpenses.model.ContribFeature
 import org.totschnig.myexpenses.preference.PrefKey
 
 @Keep
-class PreferencesIOFragment: BasePreferenceIOBRFragment() {
+class PreferencesIOFragment : BasePreferenceIOBRFragment() {
 
     override val preferencesResId = R.xml.preferences_io
 
@@ -35,7 +35,8 @@ class PreferencesIOFragment: BasePreferenceIOBRFragment() {
             getString(R.string.export_to_format, "CSV")
 
         requirePreference<Preference>(PrefKey.CSV_EXPORT_ORIGINAL_EQUIVALENT_AMOUNTS).summary =
-            getString(R.string.menu_original_amount) + " / " + getString(R.string.menu_equivalent_amount)
+            getString(R.string.menu_original_amount) + " / " +
+            getString(R.string.menu_equivalent_amount)
 
         configureShareTargetPreference()
     }

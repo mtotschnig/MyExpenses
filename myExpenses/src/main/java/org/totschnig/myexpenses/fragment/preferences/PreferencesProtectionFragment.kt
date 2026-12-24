@@ -13,7 +13,6 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
-import com.google.android.material.color.MaterialColors
 import kotlinx.coroutines.launch
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.model.ContribFeature
@@ -35,17 +34,24 @@ class PreferencesProtectionFragment : BasePreferenceFragment() {
         super.onCreatePreferences(savedInstanceState, rootKey)
         setProtectionDependentsState()
 
-        requirePreference<Preference>(PrefKey.PROTECTION_DEVICE_LOCK_SCREEN).onPreferenceChangeListener =
+        requirePreference<Preference>(
+            PrefKey.PROTECTION_DEVICE_LOCK_SCREEN
+        ).onPreferenceChangeListener =
             Preference.OnPreferenceChangeListener { _, newValue ->
-                if (newValue as Boolean) {
-                    if (!(requireContext().getSystemService(Context.KEYGUARD_SERVICE) as KeyguardManager).isKeyguardSecure) {
-                        preferenceActivity.showDeviceLockScreenWarning()
-                        false
-                    } else if (prefHandler.getBoolean(PrefKey.PROTECTION_LEGACY, false)) {
-                        showOnlyOneProtectionWarning(true)
-                        false
-                    } else true
-                } else true
+                !(newValue as Boolean) || if (!(
+                        requireContext().getSystemService(
+                            Context.KEYGUARD_SERVICE
+                        ) as KeyguardManager
+                        ).isKeyguardSecure
+                ) {
+                    preferenceActivity.showDeviceLockScreenWarning()
+                    false
+                } else if (prefHandler.getBoolean(PrefKey.PROTECTION_LEGACY, false)) {
+                    showOnlyOneProtectionWarning(true)
+                    false
+                } else {
+                    true
+                }
             }
 
         requirePreference<Preference>(PrefKey.CRASHREPORT_ENABLED).summary =
@@ -58,7 +64,7 @@ class PreferencesProtectionFragment : BasePreferenceFragment() {
             DistributionHelper.distribution.supportsTrackingAndCrashReporting
 
         with(requirePreference<PreferenceCategory>(PrefKey.CATEGORY_ADS)) {
-            if (adHandlerFactory.isAdDisabled)  {
+            if (adHandlerFactory.isAdDisabled) {
                 isVisible = false
             } else {
                 lifecycleScope.launch {
@@ -83,10 +89,16 @@ class PreferencesProtectionFragment : BasePreferenceFragment() {
                         encryptInfoPref.summary =
                             getString(R.string.database_info_format, sqliteVersion, cipherVersion)
                     } else {
-                        val errorColor = ContextCompat.getColor(requireContext(), R.color.colorErrorDialog)
+                        val errorColor =
+                            ContextCompat.getColor(requireContext(), R.color.colorErrorDialog)
                         encryptInfoPref.setIcon(R.drawable.ic_warning)
                         encryptInfoPref.title = SpannableString("Database is not encrypted").apply {
-                            setSpan(ForegroundColorSpan(errorColor), 0, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                            setSpan(
+                                ForegroundColorSpan(errorColor),
+                                0,
+                                length,
+                                Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                            )
                         }
                     }
                 }
@@ -113,15 +125,16 @@ class PreferencesProtectionFragment : BasePreferenceFragment() {
 
     private fun setEnabled(prefKey: PrefKey, enabled: Boolean) {
         requirePreference<Preference>(prefKey).isEnabled = enabled
-
     }
 
     override fun onPreferenceTreeClick(preference: Preference) = when {
         super.onPreferenceTreeClick(preference) -> true
+
         matches(preference, PrefKey.PERSONALIZED_AD_CONSENT) -> {
             preferenceActivity.checkGdprConsent(true)
             true
         }
+
         matches(preference, PrefKey.NO_ADS) -> {
             preferenceActivity.contribFeatureRequested(ContribFeature.AD_FREE)
             true

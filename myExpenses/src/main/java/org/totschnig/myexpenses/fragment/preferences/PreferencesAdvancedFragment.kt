@@ -11,6 +11,8 @@ import androidx.preference.Preference
 import eltos.simpledialogfragment.SimpleDialog
 import eltos.simpledialogfragment.list.CustomListDialog
 import eltos.simpledialogfragment.list.SimpleListDialog
+import java.io.File
+import java.util.Locale
 import kotlinx.coroutines.launch
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.dialog.ConfirmationDialogFragment
@@ -25,11 +27,10 @@ import org.totschnig.myexpenses.provider.KEY_PATH
 import org.totschnig.myexpenses.util.AppDirHelper
 import org.totschnig.myexpenses.viewmodel.ManageCategoriesViewModel
 import timber.log.Timber
-import java.io.File
-import java.util.Locale
 
 @Keep
-class PreferencesAdvancedFragment : BasePreferenceFragment(),
+class PreferencesAdvancedFragment :
+    BasePreferenceFragment(),
     LocalizedFormatEditTextPreference.OnValidationErrorListener,
     SimpleDialog.OnDialogResultListener {
 
@@ -81,7 +82,8 @@ class PreferencesAdvancedFragment : BasePreferenceFragment(),
         }
 
         requirePreference<ListPreference>(PrefKey.CUSTOM_DATE_FORMAT_NEW_TRANSACTION_LIST)
-            .title = "${getString(R.string.date_format)} (${getString(R.string.help_MyExpenses_title)})"
+            .title =
+            "${getString(R.string.date_format)} (${getString(R.string.help_MyExpenses_title)})"
     }
 
     private fun setDefaultTransferCategoryPath(path: String) {
@@ -94,6 +96,7 @@ class PreferencesAdvancedFragment : BasePreferenceFragment(),
 
     override fun onPreferenceTreeClick(preference: Preference) = when {
         super.onPreferenceTreeClick(preference) -> true
+
         matches(preference, PrefKey.DEBUG_REPAIR_987) -> {
             viewModel.prettyPrintCorruptedData(currencyFormatter).observe(this) { message ->
                 MessageDialogFragment.newInstance(
@@ -127,20 +130,22 @@ class PreferencesAdvancedFragment : BasePreferenceFragment(),
         }
 
         matches(preference, PrefKey.REMOVE_LOCAL_CALENDAR) -> {
-            ConfirmationDialogFragment.newInstance(Bundle().apply {
-                putString(
-                    ConfirmationDialogFragment.KEY_MESSAGE,
-                    getString(R.string.preferences_calendar_delete_message)
-                )
-                putInt(
-                    ConfirmationDialogFragment.KEY_POSITIVE_BUTTON_LABEL,
-                    R.string.calendar_delete
-                )
-                putInt(
-                    ConfirmationDialogFragment.KEY_COMMAND_POSITIVE,
-                    R.id.DELETE_CALENDAR_COMMAND
-                )
-            }).show(parentFragmentManager, "CONFIRM_CALENDAR_DELETE")
+            ConfirmationDialogFragment.newInstance(
+                Bundle().apply {
+                    putString(
+                        ConfirmationDialogFragment.KEY_MESSAGE,
+                        getString(R.string.preferences_calendar_delete_message)
+                    )
+                    putInt(
+                        ConfirmationDialogFragment.KEY_POSITIVE_BUTTON_LABEL,
+                        R.string.calendar_delete
+                    )
+                    putInt(
+                        ConfirmationDialogFragment.KEY_COMMAND_POSITIVE,
+                        R.id.DELETE_CALENDAR_COMMAND
+                    )
+                }
+            ).show(parentFragmentManager, "CONFIRM_CALENDAR_DELETE")
             true
         }
 
@@ -189,28 +194,36 @@ class PreferencesAdvancedFragment : BasePreferenceFragment(),
 
     override fun onResult(dialogTag: String, which: Int, extras: Bundle): Boolean {
         when (dialogTag) {
-
             DIALOG_SHARE_LOGS -> {
                 if (which == SimpleDialog.OnDialogResultListener.BUTTON_POSITIVE) {
                     val logDir = File(requireContext().getExternalFilesDir(null), "logs")
-                    startActivity(Intent(Intent.ACTION_SEND_MULTIPLE).apply {
-                        putExtra(Intent.EXTRA_EMAIL, arrayOf(getString(R.string.support_email)))
-                        putExtra(Intent.EXTRA_SUBJECT, "[${getString(R.string.app_name)}]: Logs")
-                        type = "text/plain"
-                        val arrayList = ArrayList(
-                            extras.getStringArrayList(SimpleListDialog.SELECTED_LABELS)!!.map {
-                                AppDirHelper.getContentUriForFile(
-                                    requireContext(),
-                                    File(logDir, it)
+                    startActivity(
+                        Intent(Intent.ACTION_SEND_MULTIPLE).apply {
+                            putExtra(Intent.EXTRA_EMAIL, arrayOf(getString(R.string.support_email)))
+                            putExtra(
+                                Intent.EXTRA_SUBJECT,
+                                "[${getString(R.string.app_name)}]: Logs"
+                            )
+                            type = "text/plain"
+                            val arrayList =
+                                ArrayList(
+                                    extras.getStringArrayList(
+                                        SimpleListDialog.SELECTED_LABELS
+                                    )!!.map {
+                                        AppDirHelper.getContentUriForFile(
+                                            requireContext(),
+                                            File(logDir, it)
+                                        )
+                                    }
                                 )
-                            })
-                        Timber.d("ATTACHMENTS: %s", arrayList.joinToString())
-                        putParcelableArrayListExtra(
-                            Intent.EXTRA_STREAM,
-                            arrayList
-                        )
-                        flags = Intent.FLAG_GRANT_READ_URI_PERMISSION
-                    })
+                            Timber.d("ATTACHMENTS: %s", arrayList.joinToString())
+                            putParcelableArrayListExtra(
+                                Intent.EXTRA_STREAM,
+                                arrayList
+                            )
+                            flags = Intent.FLAG_GRANT_READ_URI_PERMISSION
+                        }
+                    )
                 }
             }
         }

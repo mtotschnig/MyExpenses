@@ -15,16 +15,18 @@ abstract class BasePreferenceIOBRFragment : BasePreferenceFragment() {
         requirePreference<Preference>(PrefKey.PERFORM_SHARE).onPreferenceChangeListener =
             Preference.OnPreferenceChangeListener { _, newValue ->
                 updateShareTargetCredentialsEnabled(
-                    performShare = newValue as Boolean,
+                    performShare = newValue as Boolean
                 )
                 true
             }
 
         with(requirePreference<Preference>(PrefKey.SHARE_TARGET)) {
             summary = getString(R.string.pref_share_target_summary) + " " +
-                    BaseFunctionalityViewModel.Scheme.entries.joinToString(
-                        separator = ", ", prefix = "(", postfix = ")"
-                    ) { it.name.lowercase() }
+                BaseFunctionalityViewModel.Scheme.entries.joinToString(
+                    separator = ", ",
+                    prefix = "(",
+                    postfix = ")"
+                ) { it.name.lowercase() }
             onPreferenceChangeListener = Preference.OnPreferenceChangeListener { _, newValue ->
                 val target = newValue as String
                 if (target != "") {
@@ -39,7 +41,9 @@ abstract class BasePreferenceIOBRFragment : BasePreferenceFragment() {
                         return@OnPreferenceChangeListener false
                     }
                     val scheme = uri.scheme
-                    if (enumValueOrNull<BaseFunctionalityViewModel.Scheme>(scheme.uppercase()) == null) {
+                    if (enumValueOrNull<BaseFunctionalityViewModel.Scheme>(scheme.uppercase()) ==
+                        null
+                    ) {
                         preferenceActivity.showSnackBar(
                             getString(
                                 R.string.share_scheme_not_supported,
@@ -72,8 +76,10 @@ abstract class BasePreferenceIOBRFragment : BasePreferenceFragment() {
             val uri = BaseFunctionalityViewModel.parseUri(target) ?: return false
             val scheme = uri.scheme ?: return false
             val schemeEnum = enumValueOrNull<BaseFunctionalityViewModel.Scheme>(scheme.uppercase())
-            val isHttp = (schemeEnum == BaseFunctionalityViewModel.Scheme.HTTP ||
-                    schemeEnum == BaseFunctionalityViewModel.Scheme.HTTPS)
+            val isHttp = (
+                schemeEnum == BaseFunctionalityViewModel.Scheme.HTTP ||
+                    schemeEnum == BaseFunctionalityViewModel.Scheme.HTTPS
+                )
             return isHttp && uri.userInfo.isNullOrEmpty()
         }
     }

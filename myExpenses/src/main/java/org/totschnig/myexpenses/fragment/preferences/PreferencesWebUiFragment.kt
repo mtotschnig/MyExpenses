@@ -39,7 +39,13 @@ class PreferencesWebUiFragment : BasePreferenceFragment() {
                     with(requirePreference<Preference>(PrefKey.UI_WEB)) {
                         result.onSuccess { serverAddress ->
                             summary = serverAddress
-                            title = getString(if(serverAddress == null) R.string.start else R.string.stop)
+                            title = getString(
+                                if (serverAddress == null) {
+                                    R.string.start
+                                } else {
+                                    R.string.stop
+                                }
+                            )
                             serverIsRunning = serverAddress != null
                         }.onFailure {
                             serverIsRunning = false
@@ -66,36 +72,50 @@ class PreferencesWebUiFragment : BasePreferenceFragment() {
         }
     }
 
-    override fun onPreferenceTreeClick(preference: Preference)= when {
+    override fun onPreferenceTreeClick(preference: Preference) = when {
         super.onPreferenceTreeClick(preference) -> true
+
         matches(preference, PrefKey.UI_WEB) -> {
             if (serverIsRunning) {
                 preferenceActivity.baseViewModel.toggleWebUi(false)
                 preferenceActivity.resultCode = BaseActivity.RESULT_INVALIDATE_OPTIONS_MENU
             } else {
                 val prefKey = "wifi_not_connected_warning_shown"
-                if (!(isConnectedWifi(requireContext()) || prefHandler.getBoolean(prefKey, false))) {
-                    ConfirmationDialogFragment.newInstance(Bundle().apply {
-                        putInt(
-                            ConfirmationDialogFragment.KEY_TITLE,
-                            R.string.title_webui
+                if (!(
+                        isConnectedWifi(requireContext()) || prefHandler.getBoolean(
+                            prefKey,
+                            false
                         )
-                        putString(
-                            ConfirmationDialogFragment.KEY_MESSAGE,
-                            TextUtils.concatResStrings(requireContext(), R.string.wifi_not_connected, R.string.continue_confirmation)
                         )
-                        putInt(
-                            ConfirmationDialogFragment.KEY_COMMAND_POSITIVE,
-                            R.id.WEB_UI_COMMAND
-                        )
-                        putString(ConfirmationDialogFragment.KEY_PREFKEY, prefKey)
-                    }).show(parentFragmentManager, "NO_WIFI")
+                ) {
+                    ConfirmationDialogFragment.newInstance(
+                        Bundle().apply {
+                            putInt(
+                                ConfirmationDialogFragment.KEY_TITLE,
+                                R.string.title_webui
+                            )
+                            putString(
+                                ConfirmationDialogFragment.KEY_MESSAGE,
+                                TextUtils.concatResStrings(
+                                    requireContext(),
+                                    R.string.wifi_not_connected,
+                                    R.string.continue_confirmation
+                                )
+                            )
+                            putInt(
+                                ConfirmationDialogFragment.KEY_COMMAND_POSITIVE,
+                                R.id.WEB_UI_COMMAND
+                            )
+                            putString(ConfirmationDialogFragment.KEY_PREFKEY, prefKey)
+                        }
+                    ).show(parentFragmentManager, "NO_WIFI")
                 } else {
                     preferenceActivity.onStartWebUi()
                 }
             }
             true
         }
+
         else -> false
     }
 

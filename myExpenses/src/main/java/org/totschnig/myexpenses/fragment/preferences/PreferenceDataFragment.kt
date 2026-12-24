@@ -56,17 +56,20 @@ class PreferenceDataFragment : BasePreferenceFragment() {
                 val newHomeCurrency = newValue as String
                 if (newHomeCurrency != prefHandler.getString(PrefKey.HOME_CURRENCY, null)) {
                     MessageDialogFragment.newInstance(
-                        getString(R.string.pref_home_currency_title) + ": " + viewModel.currencyContext[newHomeCurrency].description ,
+                        getString(R.string.pref_home_currency_title) + ": " +
+                            viewModel.currencyContext[newHomeCurrency].description,
                         TextUtils.concatResStrings(
                             requireContext(),
                             R.string.recalculate_equivalent_amounts_warning,
                             R.string.continue_confirmation
                         ),
                         MessageDialogFragment.Button(
-                            android.R.string.ok, R.id.CHANGE_COMMAND,
+                            android.R.string.ok,
+                            R.id.CHANGE_COMMAND,
                             newHomeCurrency
                         ),
-                        null, MessageDialogFragment.noButton()
+                        null,
+                        MessageDialogFragment.noButton()
                     ).show(parentFragmentManager, "CONFIRM")
                 }
                 false
@@ -105,10 +108,20 @@ class PreferenceDataFragment : BasePreferenceFragment() {
                         pairs.forEach { (commodity, base) ->
                             Preference(requireContext()).apply {
                                 // Show "BTC (USD)" or similar if not home currency
-                                title = if (base.code == homeCurrency) commodity.description else "${commodity.description} (${base.code})"
+                                title =
+                                    if (base.code ==
+                                        homeCurrency
+                                    ) {
+                                        commodity.description
+                                    } else {
+                                        "${commodity.description} (${base.code})"
+                                    }
                                 intent = Intent(requireContext(), PriceHistory::class.java).apply {
                                     putExtra(KEY_COMMODITY, commodity.code)
-                                    putExtra(KEY_CURRENCY, base.code) // Explicitly pass the base currency
+                                    putExtra(
+                                        KEY_CURRENCY,
+                                        base.code
+                                    ) // Explicitly pass the base currency
                                 }
                                 addPreference(this)
                             }
@@ -130,8 +143,14 @@ class PreferenceDataFragment : BasePreferenceFragment() {
 
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
-                preferenceDataStore.handleList(findPreference(DYNAMIC_EXCHANGE_RATES_DEFAULT_KEY)!!) {
-                    requireContext().contentResolver.notifyChange(DYNAMIC_CURRENCIES_URI, null, false)
+                preferenceDataStore.handleList(
+                    findPreference(DYNAMIC_EXCHANGE_RATES_DEFAULT_KEY)!!
+                ) {
+                    requireContext().contentResolver.notifyChange(
+                        DYNAMIC_CURRENCIES_URI,
+                        null,
+                        false
+                    )
                     requireContext().contentResolver.notifyChange(ACCOUNTS_URI, null, false)
                 }
             }
@@ -140,7 +159,7 @@ class PreferenceDataFragment : BasePreferenceFragment() {
 
     private fun configureCurrenciesForAutomaticFXDownload(
         providers: Set<ExchangeRateApi>,
-        currencies: List<CurrencyUnit>,
+        currencies: List<CurrencyUnit>
     ) {
         with(requirePreference<TwoStatePreference>(PrefKey.AUTOMATIC_EXCHANGE_RATE_DOWNLOAD)) {
             isVisible = currencies.isNotEmpty()
@@ -150,7 +169,9 @@ class PreferenceDataFragment : BasePreferenceFragment() {
                 if (newValue as Boolean) {
                     preferenceActivity.contribFeatureRequested(ContribFeature.AUTOMATIC_FX_DOWNLOAD)
                     false
-                } else true
+                } else {
+                    true
+                }
             }
         }
         with(requirePreference<PreferenceCategory>(PrefKey.CATEGORY_CURRENCIES)) {
@@ -158,7 +179,8 @@ class PreferenceDataFragment : BasePreferenceFragment() {
                 for (i in 0 until preferenceCount) {
                     getPreference(i)
                         .takeIf {
-                            it.key?.startsWith(AUTOMATIC_EXCHANGE_RATE_DOWNLOAD_PREF_KEY_PREFIX) == true
+                            it.key?.startsWith(AUTOMATIC_EXCHANGE_RATE_DOWNLOAD_PREF_KEY_PREFIX) ==
+                                true
                         }
                         ?.let { add(it) }
                 }
@@ -171,7 +193,8 @@ class PreferenceDataFragment : BasePreferenceFragment() {
                     title = viewModel.currencyContext[it.code].description
                     entries = arrayOf(getString(R.string.disabled)) + providers.map { it.host }
                         .toTypedArray()
-                    entryValues = arrayOf(SERVICE_DEACTIVATED) + providers.map { it.name }.toTypedArray()
+                    entryValues =
+                        arrayOf(SERVICE_DEACTIVATED) + providers.map { it.name }.toTypedArray()
                     setDefaultValue(SERVICE_DEACTIVATED)
                     setSummaryProvider(SimpleSummaryProvider.getInstance())
                     addPreference(this)
@@ -190,8 +213,15 @@ class PreferenceDataFragment : BasePreferenceFragment() {
         OnPreferenceChangeListener { preference, newValue ->
             if (newValue == SERVICE_DEACTIVATED) return@OnPreferenceChangeListener true
             val source = ExchangeRateApi.getByName(newValue as String)
-            if (source is ExchangeRateApi.SourceWithApiKey && source.getApiKey(prefHandler).isNullOrEmpty()) {
-                preferenceActivity.showSnackBar(getString(R.string.pref_exchange_rates_api_key_summary, source.host))
+            if (source is ExchangeRateApi.SourceWithApiKey && source.getApiKey(prefHandler)
+                    .isNullOrEmpty()
+            ) {
+                preferenceActivity.showSnackBar(
+                    getString(
+                        R.string.pref_exchange_rates_api_key_summary,
+                        source.host
+                    )
+                )
                 return@OnPreferenceChangeListener false
             }
             val currency = preference.key.substringAfterLast("_")
@@ -200,7 +230,13 @@ class PreferenceDataFragment : BasePreferenceFragment() {
                 currency
             ).also {
                 if (!it) {
-                    preferenceActivity.showSnackBar(getString(R.string.exchange_rate_not_supported, currency, homeCurrency))
+                    preferenceActivity.showSnackBar(
+                        getString(
+                            R.string.exchange_rate_not_supported,
+                            currency,
+                            homeCurrency
+                        )
+                    )
                 }
             }
         }
@@ -219,7 +255,8 @@ class PreferenceDataFragment : BasePreferenceFragment() {
     }
 
     fun activateAutomaticDownload() {
-        requirePreference<TwoStatePreference>(PrefKey.AUTOMATIC_EXCHANGE_RATE_DOWNLOAD).isChecked = true
+        requirePreference<TwoStatePreference>(PrefKey.AUTOMATIC_EXCHANGE_RATE_DOWNLOAD).isChecked =
+            true
     }
 
     override fun onSharedPreferenceChanged(sharedPreferences: SharedPreferences, key: String?) {

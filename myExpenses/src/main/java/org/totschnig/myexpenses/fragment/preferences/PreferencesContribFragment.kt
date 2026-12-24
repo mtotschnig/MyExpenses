@@ -9,14 +9,13 @@ import androidx.annotation.Keep
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.fragment.app.Fragment
+import javax.inject.Inject
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.activity.ContribInfoDialogActivity
 import org.totschnig.myexpenses.activity.PreferenceActivity
 import org.totschnig.myexpenses.dialog.ConfirmationDialogFragment
 import org.totschnig.myexpenses.injector
 import org.totschnig.myexpenses.util.licence.LicenceHandler
-import javax.inject.Inject
-
 
 @Keep
 class PreferencesContribFragment : Fragment() {
@@ -26,7 +25,6 @@ class PreferencesContribFragment : Fragment() {
     @Inject
     lateinit var licenceHandler: LicenceHandler
 
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.inject(this)
@@ -35,25 +33,26 @@ class PreferencesContribFragment : Fragment() {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?,
-    ): View {
-        return ComposeView(requireContext()).apply {
-            setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
-            setContent {
-                licenceHandler.ManageLicence(
-                    contribBuyDo = {
-                        startActivity(
-                            if (it == null)
-                                ContribInfoDialogActivity.getIntentFor(requireActivity(), null)
-                            else
-                                ContribInfoDialogActivity.getIntentFor(requireActivity(), it, true)
-                        )
-                    },
-                    validateLicence = {
-                        preferenceActivity.validateLicence()
-                    },
-                    removeLicence = {
-                        ConfirmationDialogFragment.newInstance(Bundle().apply {
+        savedInstanceState: Bundle?
+    ): View = ComposeView(requireContext()).apply {
+        setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
+        setContent {
+            licenceHandler.ManageLicence(
+                contribBuyDo = {
+                    startActivity(
+                        if (it == null) {
+                            ContribInfoDialogActivity.getIntentFor(requireActivity(), null)
+                        } else {
+                            ContribInfoDialogActivity.getIntentFor(requireActivity(), it, true)
+                        }
+                    )
+                },
+                validateLicence = {
+                    preferenceActivity.validateLicence()
+                },
+                removeLicence = {
+                    ConfirmationDialogFragment.newInstance(
+                        Bundle().apply {
                             putInt(
                                 ConfirmationDialogFragment.KEY_TITLE,
                                 R.string.information
@@ -70,16 +69,17 @@ class PreferencesContribFragment : Fragment() {
                                 ConfirmationDialogFragment.KEY_COMMAND_POSITIVE,
                                 R.id.REMOVE_LICENCE_COMMAND
                             )
-                        })
-                            .show(parentFragmentManager, "REMOVE_LICENCE")
-                    },
-                    manageSubscription = {
-                        preferenceActivity.startActivity(
-                            Intent(Intent.ACTION_VIEW).apply { data = it },
-                            R.string.error_accessing_market)
-                    }
-                )
-            }
+                        }
+                    )
+                        .show(parentFragmentManager, "REMOVE_LICENCE")
+                },
+                manageSubscription = {
+                    preferenceActivity.startActivity(
+                        Intent(Intent.ACTION_VIEW).apply { data = it },
+                        R.string.error_accessing_market
+                    )
+                }
+            )
         }
     }
 }

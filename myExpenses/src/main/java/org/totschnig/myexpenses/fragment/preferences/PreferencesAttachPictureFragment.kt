@@ -38,7 +38,7 @@ class PreferencesAttachPictureFragment : BasePreferenceFragment() {
     }
 
     override fun onSharedPreferenceChanged(sharedPreferences: SharedPreferences, key: String?) {
-        when(key) {
+        when (key) {
             getKey(PrefKey.OPTIMIZE_PICTURE_FORMAT) -> configureQualityPreference()
             getKey(PrefKey.GMS_DOCUMENT_SCANNER) -> configureGmsScannerPreferences()
         }

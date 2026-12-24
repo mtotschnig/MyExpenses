@@ -19,28 +19,36 @@ class PreferencesFeedbackFragment : BasePreferenceFragment() {
             "${getString(R.string.pref_news_title)} (Mastodon)"
     }
 
-
-    override fun onPreferenceTreeClick(preference: Preference)= when {
+    override fun onPreferenceTreeClick(preference: Preference) = when {
         super.onPreferenceTreeClick(preference) -> true
+
         matches(preference, PrefKey.RATE) -> {
             prefHandler.putLong(PrefKey.NEXT_REMINDER_RATE, -1)
             preferenceActivity.dispatchCommand(R.id.RATE_COMMAND, null)
             true
         }
+
         matches(preference, PrefKey.SEND_FEEDBACK) -> {
             preferenceActivity.dispatchCommand(R.id.FEEDBACK_COMMAND, null)
             true
         }
+
         matches(preference, PrefKey.TELL_A_FRIEND) -> {
-            startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply {
-                putExtra(
-                    Intent.EXTRA_TEXT,
-                    Utils.getTellAFriendMessage(requireContext()).toString()
+            startActivity(
+                Intent.createChooser(
+                    Intent(Intent.ACTION_SEND).apply {
+                        putExtra(
+                            Intent.EXTRA_TEXT,
+                            Utils.getTellAFriendMessage(requireContext()).toString()
+                        )
+                        type = "text/plain"
+                    },
+                    getString(R.string.menu_share)
                 )
-                type = "text/plain"
-            }, getString(R.string.menu_share)))
+            )
             true
         }
+
         else -> false
     }
 }
