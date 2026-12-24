@@ -1,0 +1,16 @@
+4.1.9:
+Baru: Pengeditan massal lebih cepat
+
+Hemat waktu dengan memperbarui beberapa transaksi sekaligus:
+• Pembaruan status massal: Tandai transaksi terpilih sebagai dikliring atau belum direkonsiliasi dalam satu langkah dari bilah alat pilihan.
+• Petakan ulang jumlah secara massal: Ubah jumlah transaksi terpilih melalui menu Petakan ulang (dengan opsi kloning) — ideal untuk perubahan harga pada transaksi berulang mendatang.
+
+https://github.com/users/mtotschnig/projects/205
+https://mastodon.social/@myexpenses/117840558185539945
+
+4.1.8:
+• Bahasa Serbia kini didukung dalam aksara Kiril dan Latin.
+• Memperbaiki widget Akun dan Templat yang tidak merespons di Android 17 (QPR2) dengan peluncur pihak ketiga.
+
+https://github.com/users/mtotschnig/projects/204
+https://mastodon.social/@myexpenses/117795309270694728

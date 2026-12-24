@@ -1,0 +1,16 @@
+4.1.9:
+Újdonság: Gyorsabb tömeges szerkesztés
+
+Takarítson meg időt több tranzakció egyidejű frissítésével:
+• Tömeges állapotfrissítés: jelölje a kijelölt tranzakciókat rendezettnek vagy nem egyeztetettnek egy lépésben a kijelölési eszköztárról.
+• Összeg tömeges módosítása: módosítsa a kijelölt tranzakciók összegét az Újratársítás menüből (opcionális klónozással) — ideális a jövőbeli ismétlődő tranzakciók árváltozásaihoz.
+
+https://github.com/users/mtotschnig/projects/205
+https://mastodon.social/@myexpenses/117840558185539945
+
+4.1.8:
+• A szerb nyelv mostantól cirill és latin írással is támogatott.
+• Javítva a fiók- és sablonwidgetek nem válaszoló viselkedése Android 17 (QPR2) rendszeren, harmadik féltől származó indítókkal.
+
+https://github.com/users/mtotschnig/projects/204
+https://mastodon.social/@myexpenses/117795309270694728

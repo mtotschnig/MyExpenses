@@ -1,0 +1,16 @@
+4.1.9:
+New: Faster bulk editing
+
+Save time updating multiple transactions at once:
+• Bulk status updates: Mark selected transactions as cleared or unreconciled in one step from the selection toolbar.
+• Bulk remap amount: Change the amount of selected transactions via the Remap menu (with optional cloning) — ideal for price changes on future recurring transactions.
+
+https://github.com/users/mtotschnig/projects/205
+https://mastodon.social/@myexpenses/117840558185539945
+
+4.1.8:
+• Serbian is now supported in both Cyrillic and Latin scripts.
+• Fixed unresponsive Account and Template widgets on Android 17 (QPR2) with third-party launchers.
+
+https://github.com/users/mtotschnig/projects/204
+https://mastodon.social/@myexpenses/117795309270694728

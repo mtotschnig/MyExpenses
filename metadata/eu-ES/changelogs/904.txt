@@ -1,0 +1,16 @@
+4.1.9:
+Berria: Edizio masibo azkarragoa
+
+Aurreztu denbora hainbat transakzio aldi berean eguneratuz:
+• Egoeraren aldaketa masiboa: markatu hautatutako transakzioak kitatuta edo berdinkatu gabe urrats bakarrean hautapen-barratik.
+• Zenbatekoaren aldaketa masiboa: aldatu hautatutako transakzioen zenbatekoa birlotze-menutik (aukerako klonazioarekin) — aproposa etorkizuneko transakzio errepikakorren prezio-aldaketetarako.
+
+https://github.com/users/mtotschnig/projects/205
+https://mastodon.social/@myexpenses/117840558185539945
+
+4.1.8:
+• Serbiera orain alfabeto zirilikoan zein latinoan onartzen da.
+• Hirugarrenen abiarazleekin Android 17 (QPR2) sisteman kontuen eta txantiloien widgetek ez erantzuteko arazoa konpondu da.
+
+https://github.com/users/mtotschnig/projects/204
+https://mastodon.social/@myexpenses/117795309270694728

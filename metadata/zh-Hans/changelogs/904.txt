@@ -1,0 +1,16 @@
+4.1.9:
+新增：更快捷的批量编辑
+
+一次更新多笔交易，节省时间：
+• 批量更新状态：在多选工具栏中一步即可将所选交易标记为“已入帐/已结算”或“未入帐”。
+• 批量修改金额：通过“重新分配映射”菜单修改所选交易的金额（支持可选克隆）——非常适合处理未来周期性交易的价格变动。
+
+https://github.com/users/mtotschnig/projects/205
+https://mastodon.social/@myexpenses/117840558185539945
+
+4.1.8:
+• 现已支持塞尔维亚语（西里尔字母和拉丁字母）。
+• 修复了在 Android 17 (QPR2) 上使用第三方启动器时，账户和模板微件无响应的问题。
+
+https://github.com/users/mtotschnig/projects/204
+https://mastodon.social/@myexpenses/117795309270694728

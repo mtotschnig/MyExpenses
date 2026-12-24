@@ -1,0 +1,16 @@
+4.1.9:
+Nowość: Szybsza edycja zbiorcza
+
+Oszczędzaj czas, aktualizując wiele transakcji naraz:
+• Zbiorcza zmiana statusu: oznacz wybrane transakcje jako oczyszczone lub nieuzgodnione jednym krokiem z paska zaznaczenia.
+• Zbiorcze ponowne mapowanie kwoty: zmień kwotę wybranych transakcji przez menu Ponowne mapowanie (z opcjonalnym klonowaniem) — idealne przy zmianie cen przyszłych transakcji cyklicznych.
+
+https://github.com/users/mtotschnig/projects/205
+https://mastodon.social/@myexpenses/117840558185539945
+
+4.1.8:
+• Język serbski jest teraz obsługiwany zarówno w cyrylicy, jak i w alfabecie łacińskim.
+• Naprawiono brak reakcji widżetów kont i szablonów w systemie Android 17 (QPR2) w launcherach innych firm.
+
+https://github.com/users/mtotschnig/projects/204
+https://mastodon.social/@myexpenses/117795309270694728

@@ -1,0 +1,16 @@
+4.1.9:
+Nou: Editare în bloc mai rapidă
+
+Economisiți timp actualizând mai multe tranzacții odată:
+• Actualizare stare în bloc: marcați tranzacțiile selectate ca procesate sau nedecontate într-un singur pas din bara de selecție.
+• Remapare sumă în bloc: modificați suma tranzacțiilor selectate din meniul Remapează (cu clonare opțională) — ideal pentru modificări de preț la tranzacțiile recurente viitoare.
+
+https://github.com/users/mtotschnig/projects/205
+https://mastodon.social/@myexpenses/117840558185539945
+
+4.1.8:
+• Limba sârbă este acum acceptată atât în alfabetul chirilic, cât și în cel latin.
+• S-a remediat problema în care widgeturile pentru conturi și șabloane nu răspundeau pe Android 17 (QPR2) cu lansatoare terțe.
+
+https://github.com/users/mtotschnig/projects/204
+https://mastodon.social/@myexpenses/117795309270694728

@@ -1,0 +1,16 @@
+4.1.9:
+Novo: Edição em massa mais rápida
+
+Economize tempo atualizando várias transações de uma só vez:
+• Atualização de status em massa: marque transações selecionadas como compensadas ou não conciliadas em um passo na barra de seleção.
+• Remapear valor em massa: altere o valor das transações selecionadas pelo menu Remapear (com clonagem opcional) — ideal para reajustes de preço em transações recorrentes futuras.
+
+https://github.com/users/mtotschnig/projects/205
+https://mastodon.social/@myexpenses/117840558185539945
+
+4.1.8:
+• O sérvio agora é suportado nos alfabetos cirílico e latino.
+• Corrigido o problema em que os widgets de contas e modelos não respondiam no Android 17 (QPR2) com launchers de terceiros.
+
+https://github.com/users/mtotschnig/projects/204
+https://mastodon.social/@myexpenses/117795309270694728

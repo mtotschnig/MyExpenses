@@ -1,0 +1,16 @@
+4.1.9:
+Novità: Modifica in blocco più veloce
+
+Risparmia tempo aggiornando più transazioni contemporaneamente:
+• Aggiornamento stato in blocco: contrassegna le transazioni selezionate come liquidate o non riconciliate in un solo passaggio dalla barra di selezione.
+• Riassegnazione importo in blocco: modifica l'importo delle transazioni selezionate dal menu Riassegna (con clonazione opzionale), ideale per variazioni di prezzo su transazioni ricorrenti future.
+
+https://github.com/users/mtotschnig/projects/205
+https://mastodon.social/@myexpenses/117840558185539945
+
+4.1.8:
+• Il serbo è ora supportato sia in alfabeto cirillico che latino.
+• Risolto il problema per cui i widget di conti e modelli non rispondevano su Android 17 (QPR2) con launcher di terze parti.
+
+https://github.com/users/mtotschnig/projects/204
+https://mastodon.social/@myexpenses/117795309270694728

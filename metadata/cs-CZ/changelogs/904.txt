@@ -1,0 +1,16 @@
+4.1.9:
+Novinka: Rychlejší hromadné úpravy
+
+Ušetřete čas aktualizací více transakcí najednou:
+• Hromadná změna stavu: Označte vybrané transakce jako zaúčtované nebo neodsouhlasené jedním krokem z panelu výběru.
+• Hromadné přemapování částky: Změňte částku vybraných transakcí přes nabídku Přemapovat (s možností klonování) — ideální při změně cen u budoucích opakovaných transakcí.
+
+https://github.com/users/mtotschnig/projects/205
+https://mastodon.social/@myexpenses/117840558185539945
+
+4.1.8:
+• Srbština je nyní podporována v cyrilici i latince.
+• Opraven problém s nereagujícími widgety účtů a šablon v systému Android 17 (QPR2) se spouštěči třetích stran.
+
+https://github.com/users/mtotschnig/projects/204
+https://mastodon.social/@myexpenses/117795309270694728

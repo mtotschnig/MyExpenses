@@ -1,0 +1,16 @@
+4.1.9:
+Neu: Schnellere Massenbearbeitung
+
+Sparen Sie Zeit, indem Sie mehrere Buchungen gleichzeitig aktualisieren:
+• Status gesammelt ändern: Markieren Sie ausgewählte Buchungen in einem Schritt über die Auswahlleiste als verrechnet oder nicht abgestimmt.
+• Betrag neu zuordnen: Ändern Sie den Betrag ausgewählter Buchungen über „Neu zuordnen“ (optional mit Klonen) – ideal bei Preisänderungen zukünftiger wiederkehrender Buchungen.
+
+https://github.com/users/mtotschnig/projects/205
+https://mastodon.social/@myexpenses/117840558185539945
+
+4.1.8:
+• Serbisch wird jetzt sowohl in kyrillischer als auch in lateinischer Schrift unterstützt.
+• Problem behoben, bei dem Konto- und Vorlagen-Widgets unter Android 17 (QPR2) mit Drittanbieter-Launchern nicht reagierten.
+
+https://github.com/users/mtotschnig/projects/204
+https://mastodon.social/@myexpenses/117795309270694728

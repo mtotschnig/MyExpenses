@@ -1,0 +1,16 @@
+4.1.9:
+Baharu: Penyuntingan pukal lebih pantas
+
+Jimat masa dengan mengemas kini berbilang transaksi sekaligus:
+• Kemas kini status pukal: Tandakan transaksi dipilih sebagai selesai atau belum disesuaikan dalam satu langkah daripada bar alat pilihan.
+• Peta semula amaun pukal: Tukar amaun transaksi dipilih melalui menu Peta semula (dengan pilihan pengklonan) — sesuai untuk perubahan harga bagi transaksi berulang akan datang.
+
+https://github.com/users/mtotschnig/projects/205
+https://mastodon.social/@myexpenses/117840558185539945
+
+4.1.8:
+• Bahasa Serbia kini disokong dalam tulisan Cyrillic dan Latin.
+• Membaiki widget Akaun dan Templat yang tidak bertindak balas pada Android 17 (QPR2) dengan pelancar pihak ketiga.
+
+https://github.com/users/mtotschnig/projects/204
+https://mastodon.social/@myexpenses/117795309270694728

@@ -1,0 +1,16 @@
+4.1.9:
+Novo: Brže skupno uređivanje
+
+Uštedite vrijeme ažuriranjem više transakcija odjednom:
+• Skupna promjena statusa: označite odabrane transakcije kao odobrene ili neusklađene u jednom koraku s alatne trake za odabir.
+• Skupna promjena iznosa: promijenite iznos odabranih transakcija putem izbornika „Promijeni vezu“ (uz neobavezno kloniranje) — idealno za promjene cijena budućih ponavljajućih transakcija.
+
+https://github.com/users/mtotschnig/projects/205
+https://mastodon.social/@myexpenses/117840558185539945
+
+4.1.8:
+• Srpski jezik sada je podržan na ćirilici i latinici.
+• Ispravljen problem zbog kojeg widgeti za račune i predloške nisu reagirali na Androidu 17 (QPR2) s pokretačima trećih strana.
+
+https://github.com/users/mtotschnig/projects/204
+https://mastodon.social/@myexpenses/117795309270694728

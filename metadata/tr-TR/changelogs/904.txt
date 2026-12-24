@@ -1,0 +1,16 @@
+4.1.9:
+Yeni: Daha hızlı toplu düzenleme
+
+Birden fazla işlemi tek seferde güncelleyerek zamandan tasarruf edin:
+• Toplu durum güncelleme: Seçili işlemleri seçim araç çubuğundan tek adımda temizlendi veya uzlaşmamış olarak işaretleyin.
+• Toplu tutar yeniden eşleme: Seçili işlemlerin tutarını Yeniden eşleme menüsünden değiştirin (isteğe bağlı klonlama ile) — gelecekteki yinelenen işlemlerin fiyat değişiklikleri için idealdir.
+
+https://github.com/users/mtotschnig/projects/205
+https://mastodon.social/@myexpenses/117840558185539945
+
+4.1.8:
+• Sırpça artık hem Kiril hem de Latin alfabesiyle destekleniyor.
+• Üçüncü taraf başlatıcılarla Android 17 (QPR2) üzerinde yanıt vermeyen Hesap ve Şablon widget'ları düzeltildi.
+
+https://github.com/users/mtotschnig/projects/204
+https://mastodon.social/@myexpenses/117795309270694728

@@ -1,0 +1,16 @@
+4.1.9:
+Nou: Edició massiva més ràpida
+
+Estalvieu temps actualitzant diverses transaccions alhora:
+• Canvi massiu d'estat: marqueu les transaccions seleccionades com a aprovades o sense reconciliar en un sol pas des de la barra de selecció.
+• Reassignació massiva de l'import: canvieu l'import de les transaccions seleccionades des del menú Reasignar (amb clonació opcional), ideal per a canvis de preu en transaccions recurrents futures.
+
+https://github.com/users/mtotschnig/projects/205
+https://mastodon.social/@myexpenses/117840558185539945
+
+4.1.8:
+• Ara el serbi és compatible tant en alfabet ciríl·lic com en llatí.
+• S'ha corregit un problema que feia que els ginys de comptes i plantilles no responguessin a Android 17 (QPR2) amb llançadors de tercers.
+
+https://github.com/users/mtotschnig/projects/204
+https://mastodon.social/@myexpenses/117795309270694728

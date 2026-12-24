@@ -1,0 +1,16 @@
+4.1.9:
+Nuevo: Edición masiva más rápida
+
+Ahorra tiempo actualizando varias transacciones a la vez:
+• Cambio masivo de estado: marca las transacciones seleccionadas como despejadas o no reconciliadas en un solo paso desde la barra de selección.
+• Reasignar importe en lote: cambia el importe de las transacciones seleccionadas desde el menú Reasignar (con clonación opcional), ideal para cambios de precio en transacciones recurrentes futuras.
+
+https://github.com/users/mtotschnig/projects/205
+https://mastodon.social/@myexpenses/117840558185539945
+
+4.1.8:
+• Ahora el serbio es compatible tanto en alfabeto cirílico como latino.
+• Se ha corregido un problema por el que los widgets de cuentas y plantillas no respondían en Android 17 (QPR2) con lanzadores de terceros.
+
+https://github.com/users/mtotschnig/projects/204
+https://mastodon.social/@myexpenses/117795309270694728

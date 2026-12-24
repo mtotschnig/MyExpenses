@@ -1,0 +1,16 @@
+4.1.9:
+新增：更快速的批次編輯
+
+一次更新多筆交易，節省時間：
+• 批次更新狀態：在多選工具列中一步即可將所選交易標記為「已入帳/已結算」或「未入帳」。
+• 批次修改金額：透過「重新分配對應」選單修改所選交易的金額（支援可選複製）——非常適合處理未來週期性交易的價格變動。
+
+https://github.com/users/mtotschnig/projects/205
+https://mastodon.social/@myexpenses/117840558185539945
+
+4.1.8:
+• 現已支援塞爾維亞文（西里爾字母與拉丁字母）。
+• 修正了在 Android 17 (QPR2) 上使用第三方啟動器時，帳戶與範本小工具無回應的問題。
+
+https://github.com/users/mtotschnig/projects/204
+https://mastodon.social/@myexpenses/117795309270694728

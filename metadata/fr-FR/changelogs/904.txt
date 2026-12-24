@@ -1,0 +1,16 @@
+4.1.9:
+Nouveau : Édition groupée plus rapide
+
+Gagnez du temps en mettant à jour plusieurs opérations à la fois :
+• Statut groupé : marquez les opérations sélectionnées comme pointées ou non-rapprochées en une étape depuis la barre de sélection.
+• Réaffectation groupée du montant : modifiez le montant des opérations sélectionnées via le menu Réaffecter (avec clonage optionnel), idéal pour les changements de tarif des opérations récurrentes futures.
+
+https://github.com/users/mtotschnig/projects/205
+https://mastodon.social/@myexpenses/117840558185539945
+
+4.1.8:
+• Le serbe est désormais pris en charge en écritures cyrillique et latine.
+• Correction des widgets de comptes et de modèles qui ne répondaient plus sous Android 17 (QPR2) avec des lanceurs tiers.
+
+https://github.com/users/mtotschnig/projects/204
+https://mastodon.social/@myexpenses/117795309270694728
