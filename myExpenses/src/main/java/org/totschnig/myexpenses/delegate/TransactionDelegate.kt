@@ -13,6 +13,13 @@ import android.widget.TextView
 import androidx.core.view.isVisible
 import com.evernote.android.state.State
 import com.evernote.android.state.StateSaver
+import java.math.BigDecimal
+import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.LocalTime
+import java.util.Locale
+import javax.inject.Inject
+import kotlin.math.absoluteValue
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.activity.ExpenseEdit
 import org.totschnig.myexpenses.activity.HELP_VARIANT_SPLIT_PART_CATEGORY
@@ -74,19 +81,12 @@ import org.totschnig.myexpenses.viewmodel.data.Tag
 import org.totschnig.myexpenses.viewmodel.data.TemplateEditData
 import org.totschnig.myexpenses.viewmodel.data.TransactionEditData
 import org.totschnig.myexpenses.viewmodel.data.TransferEditData
-import java.math.BigDecimal
-import java.time.LocalDate
-import java.time.LocalDateTime
-import java.time.LocalTime
-import java.util.Locale
-import javax.inject.Inject
-import kotlin.math.absoluteValue
 
 abstract class TransactionDelegate(
     val viewBinding: OneExpenseBinding,
     private val dateEditBinding: DateEditBinding,
     private val methodRowBinding: MethodRowBinding,
-    val isTemplate: Boolean,
+    val isTemplate: Boolean
 ) : AdapterView.OnItemSelectedListener {
 
     @State
@@ -132,7 +132,8 @@ abstract class TransactionDelegate(
     open val createNewOverride
         // when we edit a split part and the amount equals the remaining unsplit amount,
         // we finish activity even when createNew is set, and we want to reflect this on the FAB icon
-        get() = !isSplitPart || lastFilledAmount?.compareTo(viewBinding.Amount.typedValue)?.absoluteValue == 1
+        get() = !isSplitPart ||
+            lastFilledAmount?.compareTo(viewBinding.Amount.typedValue)?.absoluteValue == 1
 
     private val methodSpinner = SpinnerHelper(methodRowBinding.Method.MethodSpinner)
     val accountSpinner = SpinnerHelper(viewBinding.Account)
@@ -148,7 +149,8 @@ abstract class TransactionDelegate(
         viewBinding.advanceExecutionSeek.setOnSeekBarChangeListener(object :
             SeekBar.OnSeekBarChangeListener {
             override fun onProgressChanged(seekBar: SeekBar, progress: Int, fromUser: Boolean) {
-                seekBar.requestFocusFromTouch() //prevent jump to first EditText https://stackoverflow.com/a/6177270/1199911
+                // prevent jump to first EditText https://stackoverflow.com/a/6177270/1199911
+                seekBar.requestFocusFromTouch()
                 viewBinding.advanceExecutionValue.text =
                     String.format(Locale.getDefault(), "%d", progress)
             }
@@ -158,7 +160,6 @@ abstract class TransactionDelegate(
 
             override fun onStopTrackingTouch(seekBar: SeekBar?) {
             }
-
         })
     }
 
@@ -174,8 +175,11 @@ abstract class TransactionDelegate(
             labelForNewInstance(operationType)
         } else {
             when {
-                isTemplate -> getString(R.string.menu_edit_template) + " (" + getString(typeResId) + ")"
+                isTemplate -> getString(R.string.menu_edit_template) + " (" + getString(typeResId) +
+                    ")"
+
                 isSplitPart -> getString(editPartResId)
+
                 else -> getString(editResId)
             }
         }
@@ -246,7 +250,7 @@ abstract class TransactionDelegate(
         withTypeSpinner: Boolean,
         savedInstanceState: Bundle?,
         recurrence: Recurrence?,
-        withAutoFill: Boolean,
+        withAutoFill: Boolean
     ) {
         viewBinding.Category.setOnClickListener { host.startSelectCategory() }
         if (transaction != null) {
@@ -264,9 +268,9 @@ abstract class TransactionDelegate(
             crStatus = transaction.crStatus
             uuid = transaction.uuid
             debtId = transaction.debtId
-            //Setting this early instead of waiting for call to setAccounts
-            //works around a bug in some legacy virtual keyboards where configuring the
-            //editText too late corrupt inputType
+            // Setting this early instead of waiting for call to setAccounts
+            // works around a bug in some legacy virtual keyboards where configuring the
+            // editText too late corrupt inputType
             viewBinding.Amount.setFractionDigits(transaction.amount.currencyUnit.fractionDigits)
             isSplitPart = transaction.isSplitPart
 
@@ -277,8 +281,8 @@ abstract class TransactionDelegate(
             try {
                 StateSaver.restoreInstanceState(this, savedInstanceState)
             } catch (e: Exception) {
-                //If user rotates device before delegate was initialized, restore crashes,
-                //because AndroidState does not handle enum correctly
+                // If user rotates device before delegate was initialized, restore crashes,
+                // because AndroidState does not handle enum correctly
                 CrashHandler.report(e)
             }
         }
@@ -297,8 +301,8 @@ abstract class TransactionDelegate(
             }
         }
         if (!isSplitPart) {
-            //we set adapter even if spinner is not immediately visible, since it might become visible
-            //after SAVE_AND_NEW action
+            // we set adapter even if spinner is not immediately visible, since it might become visible
+            // after SAVE_AND_NEW action
             val recurrenceAdapter = RecurrenceAdapter(context)
             recurrenceSpinner.adapter = recurrenceAdapter
             recurrence?.let {
@@ -317,7 +321,7 @@ abstract class TransactionDelegate(
 
         createAdapters(withTypeSpinner, withAutoFill)
 
-        //when we have a savedInstance, fields have already been populated
+        // when we have a savedInstance, fields have already been populated
         if (savedInstanceState == null) {
             isProcessingLinkedAmountInputs = true
             populateFields(transaction!!, withAutoFill)
@@ -329,8 +333,8 @@ abstract class TransactionDelegate(
             populateStatusSpinner()
         }
         viewBinding.Amount.visibility = View.VISIBLE
-        //}
-        //after setLocalDateTime, so that the plan info can override the date
+        // }
+        // after setLocalDateTime, so that the plan info can override the date
         transaction?.templateEditData?.plan?.let { configurePlan(it, false) }
         configureLastDayButton()
 
@@ -370,7 +374,6 @@ abstract class TransactionDelegate(
         } else {
             viewBinding.Category.text = label
             viewBinding.ClearCategory.visibility = View.VISIBLE
-
         }
         val startDrawable = categoryIcon?.let {
             IIconInfo.resolveIcon(it)?.asDrawable(context, androidx.appcompat.R.attr.colorPrimary)
@@ -387,7 +390,7 @@ abstract class TransactionDelegate(
         label: String?,
         categoryIcon: String?,
         catId: Long?,
-        catType: Byte = FLAG_NEUTRAL,
+        catType: Byte = FLAG_NEUTRAL
     ) {
         this.label = label
         this.categoryIcon = categoryIcon
@@ -475,7 +478,7 @@ abstract class TransactionDelegate(
         label: TextView,
         amountInput: AmountInput,
         currencyUnit: CurrencyUnit,
-        textResId: Int,
+        textResId: Int
     ) {
         val text = appendCurrencySymbol(label.context, textResId, currencyUnit)
         label.text = text
@@ -534,7 +537,7 @@ abstract class TransactionDelegate(
 
     private fun setReferenceNumberVisibility() {
         if (isTemplate) return
-        //ignore first row "select" merged in
+        // ignore first row "select" merged in
         val position = methodSpinner.selectedItemPosition
         val visibility = if (position > 0) {
             val pm = methodsAdapter.getItem(position - 1)
@@ -561,9 +564,28 @@ abstract class TransactionDelegate(
 
     private fun labelForNewInstance(type: Int) = context.getString(
         when (type) {
-            TYPE_SPLIT -> if (isTemplate) R.string.menu_create_template_for_split else R.string.menu_create_split
-            TYPE_TRANSFER -> if (isSplitPart) R.string.menu_create_split_part_transfer else if (isTemplate) R.string.menu_create_template_for_transfer else R.string.menu_create_transfer
-            TYPE_TRANSACTION -> if (isSplitPart) R.string.menu_create_split_part_category else if (isTemplate) R.string.menu_create_template_for_transaction else R.string.menu_create_transaction
+            TYPE_SPLIT -> if (isTemplate) {
+                R.string.menu_create_template_for_split
+            } else {
+                R.string.menu_create_split
+            }
+
+            TYPE_TRANSFER -> if (isSplitPart) {
+                R.string.menu_create_split_part_transfer
+            } else if (isTemplate) {
+                R.string.menu_create_template_for_transfer
+            } else {
+                R.string.menu_create_transfer
+            }
+
+            TYPE_TRANSACTION -> if (isSplitPart) {
+                R.string.menu_create_split_part_category
+            } else if (isTemplate) {
+                R.string.menu_create_template_for_transaction
+            } else {
+                R.string.menu_create_transaction
+            }
+
             else -> throw IllegalStateException("Unknown operationType $type")
         }
     )
@@ -582,7 +604,9 @@ abstract class TransactionDelegate(
         }
         operationTypeAdapter =
             ArrayAdapter<OperationType>(context, android.R.layout.simple_spinner_item, objects)
-        operationTypeAdapter.setDropDownViewResource(androidx.appcompat.R.layout.support_simple_spinner_dropdown_item)
+        operationTypeAdapter.setDropDownViewResource(
+            androidx.appcompat.R.layout.support_simple_spinner_dropdown_item
+        )
         operationTypeSpinner.adapter = operationTypeAdapter
         resetOperationType()
         operationTypeSpinner.setOnItemSelectedListener(this)
@@ -601,16 +625,16 @@ abstract class TransactionDelegate(
 
     private fun createMethodAdapter() {
         methodsAdapter =
-                //TODO Use IdAdapter
+            // TODO Use IdAdapter
             object : ArrayAdapter<PaymentMethod>(context, android.R.layout.simple_spinner_item) {
-                override fun getItemId(position: Int): Long {
-                    return getItem(position)?.id ?: 0L
-                }
+                override fun getItemId(position: Int): Long = getItem(position)?.id ?: 0L
             }
-        methodsAdapter.setDropDownViewResource(androidx.appcompat.R.layout.support_simple_spinner_dropdown_item)
+        methodsAdapter.setDropDownViewResource(
+            androidx.appcompat.R.layout.support_simple_spinner_dropdown_item
+        )
         methodSpinner.adapter = NothingSelectedSpinnerAdapter(
             methodsAdapter,
-            android.R.layout.simple_spinner_item,  // R.layout.contact_spinner_nothing_selected_dropdown, // Optional
+            android.R.layout.simple_spinner_item,
             context
         )
     }
@@ -642,7 +666,11 @@ abstract class TransactionDelegate(
             PrefKey.NEW_PLAN_ENABLED,
             true
         )
-    ) null else ContribFeature.PLANS_UNLIMITED
+    ) {
+        null
+    } else {
+        ContribFeature.PLANS_UNLIMITED
+    }
 
     override fun onNothingSelected(parent: AdapterView<*>?) {}
 
@@ -735,9 +763,8 @@ abstract class TransactionDelegate(
     }
 
     private fun restartWithTypeInternal(@Transactions.TransactionType newType: Int) {
-        //sanitize instance state
+        // sanitize instance state
         when (newType) {
-
             TYPE_SPLIT -> {
                 catId = SPLIT_CATID
             }
@@ -799,20 +826,28 @@ abstract class TransactionDelegate(
         get() = viewBinding.Amount.type
 
     val shouldShowCategoryWarning: Byte?
-        get() = catType.takeIf { (it == FLAG_EXPENSE || it == FLAG_INCOME) && it != isIncome.asCategoryType }
+        get() = catType.takeIf {
+            (it == FLAG_EXPENSE || it == FLAG_INCOME) &&
+                it != isIncome.asCategoryType
+        }
 
-    private fun readLocalDateTime(dateEdit: DateButton): LocalDateTime {
-        return LocalDateTime.of(
-            dateEdit.date,
-            if (dateEditBinding.TimeButton.isVisible) dateEditBinding.TimeButton.time else LocalTime.NOON
-        )
-    }
+    private fun readLocalDateTime(dateEdit: DateButton): LocalDateTime = LocalDateTime.of(
+        dateEdit.date,
+        if (dateEditBinding.TimeButton.isVisible) {
+            dateEditBinding.TimeButton.time
+        } else {
+            LocalTime.NOON
+        }
+    )
 
     fun currentAccount() = getAccountFromSpinner(accountSpinner)
 
     protected fun getAccountFromSpinner(spinner: SpinnerHelper) =
-        if (spinner.selectedItemPosition == AdapterView.INVALID_POSITION)
-            null else mAccounts.find { it.id == spinner.selectedItemId }
+        if (spinner.selectedItemPosition == AdapterView.INVALID_POSITION) {
+            null
+        } else {
+            mAccounts.find { it.id == spinner.selectedItemId }
+        }
 
     protected fun buildTemplate(account: Account, transferAccount: Account?) = TransactionEditData(
         templateEditData = TemplateEditData(),
@@ -831,7 +866,7 @@ abstract class TransactionDelegate(
 
     abstract fun buildTransaction(
         forSave: Boolean,
-        account: Account,
+        account: Account
     ): TransactionEditData?
 
     abstract val operationType: Int
@@ -845,7 +880,13 @@ abstract class TransactionDelegate(
                 )
             }?.let { transaction ->
                 val date =
-                    if (isMainTransaction) readLocalDateTime(dateEditBinding.DateButton) else transaction.date
+                    if (isMainTransaction) {
+                        readLocalDateTime(
+                            dateEditBinding.DateButton
+                        )
+                    } else {
+                        transaction.date
+                    }
                 transaction.copy(
                     isSplitPart = isSplitPart,
                     categoryId = this@TransactionDelegate.catId,
@@ -855,7 +896,11 @@ abstract class TransactionDelegate(
                     id = rowId,
                     comment = viewBinding.Comment.text.toString(),
                     date = date,
-                    valueDate = if (dateEditBinding.Date2Button.isVisible) dateEditBinding.Date2Button.date else date.toLocalDate(),
+                    valueDate = if (dateEditBinding.Date2Button.isVisible) {
+                        dateEditBinding.Date2Button.date
+                    } else {
+                        date.toLocalDate()
+                    },
                     crStatus = this@TransactionDelegate.crStatus,
                     parentId = parentId,
                     planId = this@TransactionDelegate.planId
@@ -866,68 +911,108 @@ abstract class TransactionDelegate(
                             viewBinding.Title.error = context.getString(R.string.required)
                             null
                         } else {
-                            val defaultAction =
-                                Template.Action.entries[viewBinding.DefaultAction.selectedItemPosition]
+                            val defaultActionPos = viewBinding.DefaultAction.selectedItemPosition
+                            val defaultAction = Template.Action.entries[defaultActionPos]
                             transaction.copy(
-                                initialPlan = if (recurrenceSpinner.selectedItemPosition > 0 && this@TransactionDelegate.planId == null) {
+                                initialPlan = if (recurrenceSpinner.selectedItemPosition > 0 &&
+                                    this@TransactionDelegate.planId == null
+                                ) {
                                     InitialPlanData(
                                         title,
                                         selectedRecurrence,
                                         planButton.date,
                                         uuid
                                     )
-                                } else null,
+                                } else {
+                                    null
+                                },
                                 templateEditData = TemplateEditData(
                                     title = title,
                                     defaultAction = defaultAction,
-                                    planEditData = if (recurrenceSpinner.selectedItemPosition > 0 || this@TransactionDelegate.planId != null) {
+                                    planEditData = if (recurrenceSpinner.selectedItemPosition > 0 ||
+                                        this@TransactionDelegate.planId != null
+                                    ) {
                                         PlanEditData(
-                                            isPlanExecutionAutomatic = planExecutionButton.isChecked,
-                                            planExecutionAdvance = viewBinding.advanceExecutionSeek.progress,
+                                            planExecutionButton.isChecked,
+                                            viewBinding.advanceExecutionSeek.progress
                                         )
-                                    } else null,
-                                ),
+                                    } else {
+                                        null
+                                    }
+                                )
                             ).let {
                                 if (it.amount.amountMinor == 0L &&
-                                    (it.transferEditData?.transferAmount?.amountMinor
-                                        ?: 0L) == 0L &&
+                                    (
+                                        it.transferEditData?.transferAmount?.amountMinor
+                                            ?: 0L
+                                        ) == 0L &&
                                     forSave
                                 ) {
-                                    if (it.templateEditData?.planEditData == null && defaultAction == Template.Action.SAVE) {
-                                        host.showSnackBar(context.getString(R.string.template_default_action_without_amount_hint))
+                                    if (it.templateEditData?.planEditData == null &&
+                                        defaultAction == Template.Action.SAVE
+                                    ) {
+                                        host.showSnackBar(
+                                            context.getString(
+                                                R.string.template_default_action_without_amount_hint
+                                            )
+                                        )
                                         null
-                                    } else if (it.templateEditData?.planEditData != null && it.templateEditData.planEditData.isPlanExecutionAutomatic) {
-                                        host.showSnackBar(context.getString(R.string.plan_automatic_without_amount_hint))
+                                    } else if (it.templateEditData?.planEditData != null &&
+                                        it.templateEditData.planEditData.isPlanExecutionAutomatic
+                                    ) {
+                                        host.showSnackBar(
+                                            context.getString(
+                                                R.string.plan_automatic_without_amount_hint
+                                            )
+                                        )
                                         null
-                                    } else it
-                                } else it
+                                    } else {
+                                        it
+                                    }
+                                } else {
+                                    it
+                                }
                             }?.also {
-                                prefHandler.putString(PrefKey.TEMPLATE_CLICK_DEFAULT, defaultAction.name)
+                                prefHandler.putString(
+                                    PrefKey.TEMPLATE_CLICK_DEFAULT,
+                                    defaultAction.name
+                                )
                             }
                         }
                     } else {
                         transaction.copy(
                             referenceNumber = methodRowBinding.Number.text.toString(),
-                            initialPlan = if (forSave && !isSplitPart && host.createTemplate)
+                            initialPlan = if (forSave && !isSplitPart && host.createTemplate) {
                                 InitialPlanData(
                                     title.takeIf { it.isNotEmpty() },
                                     selectedRecurrence,
                                     dateEditBinding.DateButton.date,
-                                    generateUuid() // Template UUID must be different from transaction UUID
-                                ) else null
+                                    // Template UUID must be different from transaction UUID
+                                    generateUuid()
+                                )
+                            } else {
+                                null
+                            }
                         )
                     }
                 }
             }
         } else {
-            CrashHandler.report(IllegalStateException("lateinit property uuid has not been initialized"))
+            CrashHandler.report(
+                IllegalStateException("lateinit property uuid has not been initialized")
+            )
             null
         }
 
     private val selectedRecurrence
         get() = (recurrenceSpinner.selectedItem as? Recurrence)?.let {
-            if (it == Recurrence.MONTHLY && configuredDate.dayOfMonth > 28 && viewBinding.LastDay.isChecked)
-                Recurrence.LAST_DAY_OF_MONTH else it
+            if (it == Recurrence.MONTHLY && configuredDate.dayOfMonth > 28 &&
+                viewBinding.LastDay.isChecked
+            ) {
+                Recurrence.LAST_DAY_OF_MONTH
+            } else {
+                it
+            }
         } ?: Recurrence.NONE
 
     protected fun validateAmountInput(): BigDecimal? =
@@ -953,9 +1038,7 @@ abstract class TransactionDelegate(
         host.updateContentColor(account.color)
     }
 
-    protected fun hasHomeCurrency(account: Account): Boolean {
-        return account.currency == homeCurrency
-    }
+    protected fun hasHomeCurrency(account: Account): Boolean = account.currency == homeCurrency
 
     private fun configureDateInput(account: Account) {
         val dateMode = getDateMode(account.type, prefHandler)
@@ -964,20 +1047,22 @@ abstract class TransactionDelegate(
         dateEditBinding.DateLink.isVisible = dateMode == UiUtils.DateMode.BOOKING_VALUE
 
         viewBinding.DateTimeLabel.text = when (dateMode) {
-            UiUtils.DateMode.BOOKING_VALUE -> context.getString(R.string.booking_date) + "/" + context.getString(
-                R.string.value_date
-            )
+            UiUtils.DateMode.BOOKING_VALUE -> context.getString(R.string.booking_date) + "/" +
+                context.getString(
+                    R.string.value_date
+                )
 
-            UiUtils.DateMode.DATE_TIME -> context.getString(R.string.date) + " / " + context.getString(
-                R.string.time
-            )
+            UiUtils.DateMode.DATE_TIME -> context.getString(R.string.date) + " / " +
+                context.getString(
+                    R.string.time
+                )
 
             UiUtils.DateMode.DATE -> context.getString(R.string.date)
         }
     }
 
     open fun setAccount(isInitialSetup: Boolean) {
-        //if the accountId we have been passed does not exist, we select the first entry
+        // if the accountId we have been passed does not exist, we select the first entry
         val selected = mAccounts.find { it.id == accountId } ?: mAccounts.first()
         accountSpinner.setSelection(accountAdapter.getPosition(selected.id))
         updateAccount(selected, isInitialSetup)
@@ -1003,7 +1088,8 @@ abstract class TransactionDelegate(
     private fun configureStatusSpinner() {
         currentAccount()?.let {
             statusSpinner.spinner.isVisible =
-                !isSplitPart && !isTemplate && it.type.supportsReconciliation && crStatus != CrStatus.RECONCILED
+                !isSplitPart && !isTemplate && it.type.supportsReconciliation &&
+                crStatus != CrStatus.RECONCILED
         }
     }
 
@@ -1020,7 +1106,9 @@ abstract class TransactionDelegate(
     }
 
     open fun configureType() {
-        viewBinding.PayeeLabel.setText(if (viewBinding.Amount.type) R.string.payer else R.string.payee)
+        viewBinding.PayeeLabel.setText(
+            if (viewBinding.Amount.type) R.string.payer else R.string.payee
+        )
     }
 
     private fun updatePlanButton(plan: PlanLoadedData) {
@@ -1029,7 +1117,7 @@ abstract class TransactionDelegate(
 
     fun configurePlan(plan: PlanLoadedData, fromObserver: Boolean) {
         updatePlanButton(plan)
-        //if (viewBinding.Title.text.toString() == "") viewBinding.Title.setText(it.title)
+        // if (viewBinding.Title.text.toString() == "") viewBinding.Title.setText(it.title)
         if (!fromObserver) {
             recurrenceSpinner.spinner.visibility = View.GONE
             configurePlanDependents(true)
@@ -1084,7 +1172,9 @@ abstract class TransactionDelegate(
         resetRecurrence()
         populateStatusSpinner()
         true
-    } else false
+    } else {
+        false
+    }
 
     open fun onDestroy() {
     }
@@ -1131,7 +1221,7 @@ abstract class TransactionDelegate(
     }
 
     fun setCreateTemplate(
-        createTemplate: Boolean,
+        createTemplate: Boolean
     ) {
         viewBinding.TitleRow.isVisible = createTemplate
         setPlannerRowVisibility(createTemplate)
@@ -1140,9 +1230,7 @@ abstract class TransactionDelegate(
     data class OperationType(@param:Transactions.TransactionType val type: Int) {
         var label: String = ""
 
-        override fun toString(): String {
-            return label
-        }
+        override fun toString(): String = label
     }
 
     companion object {
@@ -1151,7 +1239,7 @@ abstract class TransactionDelegate(
             viewBinding: OneExpenseBinding,
             dateEditBinding: DateEditBinding,
             methodRowBinding: MethodRowBinding,
-            injector: AppComponent,
+            injector: AppComponent
         ) =
             with(transaction) {
                 when {
@@ -1185,9 +1273,12 @@ abstract class TransactionDelegate(
             }
 
         fun create(
-            operationType: Int, isTemplate: Boolean, viewBinding: OneExpenseBinding,
-            dateEditBinding: DateEditBinding, methodRowBinding: MethodRowBinding,
-            injector: AppComponent,
+            operationType: Int,
+            isTemplate: Boolean,
+            viewBinding: OneExpenseBinding,
+            dateEditBinding: DateEditBinding,
+            methodRowBinding: MethodRowBinding,
+            injector: AppComponent
         ) = when (operationType) {
             TYPE_TRANSFER -> TransferDelegate(
                 viewBinding,

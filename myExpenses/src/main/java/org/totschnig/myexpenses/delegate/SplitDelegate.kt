@@ -232,10 +232,8 @@ class SplitDelegate(
                     amount = part.amount,
                     comment = part.comment,
                     categoryPath = part.categoryPath,
-                    transferAccount = part.transferEditData?.transferAccountId?.let {
-                            transferAccountId
-                        ->
-                        mAccounts.find { it.id == transferAccountId }
+                    transferAccount = part.transferEditData?.transferAccountId?.let { id ->
+                        mAccounts.find { it.id == id }
                     }?.label,
                     debtLabel = debts.find { it.id == part.debtId }?.label,
                     tags = part.tags,
