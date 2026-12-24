@@ -23,6 +23,7 @@ import androidx.lifecycle.lifecycleScope
 import com.evernote.android.state.State
 import com.evernote.android.state.StateSaver
 import com.google.android.material.snackbar.Snackbar
+import javax.inject.Inject
 import org.totschnig.myexpenses.MyApplication
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.activity.ManageSyncBackends
@@ -45,9 +46,10 @@ import org.totschnig.myexpenses.sync.SyncBackendProvider
 import org.totschnig.myexpenses.util.licence.LicenceHandler
 import org.totschnig.myexpenses.util.safeMessage
 import org.totschnig.myexpenses.viewmodel.AbstractSyncBackendViewModel
-import javax.inject.Inject
 
-class SyncBackendList : Fragment(), OnGroupExpandListener,
+class SyncBackendList :
+    Fragment(),
+    OnGroupExpandListener,
     OnChildClickListener {
     private var _binding: SyncBackendsListBinding? = null
     private val binding get() = _binding!!
@@ -98,7 +100,8 @@ class SyncBackendList : Fragment(), OnGroupExpandListener,
         savedInstanceState: Bundle?
     ): View {
         _binding = SyncBackendsListBinding.inflate(inflater, container, false)
-        syncBackendAdapter = SyncBackendAdapter(requireContext(), currencyContext.homeCurrencyString, accountList)
+        syncBackendAdapter =
+            SyncBackendAdapter(requireContext(), currencyContext.homeCurrencyString, accountList)
         binding.list.setAdapter(syncBackendAdapter)
         binding.list.emptyView = binding.empty
         binding.list.setOnGroupExpandListener(this)
@@ -124,18 +127,22 @@ class SyncBackendList : Fragment(), OnGroupExpandListener,
                         commandId = R.id.SYNC_UNLINK_COMMAND
                         titleId = R.string.menu_sync_unlink
                     }
+
                     SyncBackendAdapter.SyncState.UNSYNCED -> {
                         commandId = R.id.SYNC_LINK_COMMAND
                         titleId = R.string.menu_sync_link
                     }
+
                     SyncBackendAdapter.SyncState.SYNCED_TO_OTHER -> {
                         commandId = R.id.SYNCED_TO_OTHER_COMMAND
                         titleId = R.string.menu_sync_link
                     }
+
                     SyncBackendAdapter.SyncState.UNKNOWN -> {
                         commandId = R.id.SYNC_DOWNLOAD_COMMAND
                         titleId = R.string.menu_sync_download
                     }
+
                     else -> {
                         commandId = 0
                         titleId = 0
@@ -176,16 +183,19 @@ class SyncBackendList : Fragment(), OnGroupExpandListener,
                 requestSync(packedPosition)
                 return true
             }
+
             R.id.SYNC_UNLINK_COMMAND -> {
                 val accountForSync = getAccountForSync(packedPosition)
                 if (accountForSync != null) {
                     DialogUtils.showSyncUnlinkConfirmationDialog(
                         manageSyncBackends,
-                        accountForSync.syncAccountName, accountForSync.uuid
+                        accountForSync.syncAccountName,
+                        accountForSync.uuid
                     )
                 }
                 return true
             }
+
             R.id.SYNCED_TO_OTHER_COMMAND -> {
                 val account = getAccountForSync(packedPosition)
                 if (account != null) {
@@ -195,6 +205,7 @@ class SyncBackendList : Fragment(), OnGroupExpandListener,
                 }
                 return true
             }
+
             R.id.SYNC_LINK_COMMAND -> {
                 val account = getAccountForSync(packedPosition)
                 if (account != null) {
@@ -217,27 +228,36 @@ class SyncBackendList : Fragment(), OnGroupExpandListener,
                 }
                 return true
             }
+
             R.id.SYNC_REMOVE_BACKEND_COMMAND -> {
                 val syncAccountName = syncBackendAdapter.getSyncAccountName(packedPosition)
-                ConfirmationDialogFragment.newInstance(Bundle().apply {
-                    putString(
-                        ConfirmationDialogFragment.KEY_MESSAGE,
-                        (getString(R.string.dialog_confirm_sync_remove_backend, syncAccountName)
-                                + " " + getString(R.string.continue_confirmation))
-                    )
-                    putInt(
-                        ConfirmationDialogFragment.KEY_COMMAND_POSITIVE,
-                        R.id.SYNC_REMOVE_BACKEND_COMMAND
-                    )
-                    putInt(
-                        ConfirmationDialogFragment.KEY_POSITIVE_BUTTON_LABEL,
-                        R.string.remove
-                    )
-                    putString(KEY_SYNC_ACCOUNT_NAME, syncAccountName)
-                })
+                ConfirmationDialogFragment.newInstance(
+                    Bundle().apply {
+                        putString(
+                            ConfirmationDialogFragment.KEY_MESSAGE,
+                            (
+                                getString(
+                                    R.string.dialog_confirm_sync_remove_backend,
+                                    syncAccountName
+                                ) +
+                                    " " + getString(R.string.continue_confirmation)
+                                )
+                        )
+                        putInt(
+                            ConfirmationDialogFragment.KEY_COMMAND_POSITIVE,
+                            R.id.SYNC_REMOVE_BACKEND_COMMAND
+                        )
+                        putInt(
+                            ConfirmationDialogFragment.KEY_POSITIVE_BUTTON_LABEL,
+                            R.string.remove
+                        )
+                        putString(KEY_SYNC_ACCOUNT_NAME, syncAccountName)
+                    }
+                )
                     .show(parentFragmentManager, "SYNC_REMOVE_BACKEND")
                 return true
             }
+
             R.id.SHOW_PASSWORD_COMMAND -> {
                 viewModel.loadPassword(syncBackendAdapter.getSyncAccountName(packedPosition))
                     .observe(this) {
@@ -247,8 +267,11 @@ class SyncBackendList : Fragment(), OnGroupExpandListener,
                     }
                 return true
             }
+
             R.id.RECONFIGURE_COMMAND -> {
-                manageSyncBackends.reconfigure(syncBackendAdapter.getSyncAccountName(packedPosition))
+                manageSyncBackends.reconfigure(
+                    syncBackendAdapter.getSyncAccountName(packedPosition)
+                )
                 return true
             }
         }
@@ -275,9 +298,12 @@ class SyncBackendList : Fragment(), OnGroupExpandListener,
             metadataLoadingCount++
             (requireActivity() as SyncBackendSetupActivity).showLoadingSnackBar()
             val backendLabel = syncBackendAdapter.getBackendLabel(groupPosition)
-            viewModel.accountMetadata(backendLabel, featureForAccount(backendLabel)?.let {
-                manageSyncBackends.isFeatureAvailable(it)
-            } != false)?.observe(viewLifecycleOwner) { result ->
+            viewModel.accountMetadata(
+                backendLabel,
+                featureForAccount(backendLabel)?.let {
+                    manageSyncBackends.isFeatureAvailable(it)
+                } != false
+            )?.observe(viewLifecycleOwner) { result ->
                 metadataLoadingCount--
                 if (metadataLoadingCount == 0) {
                     (requireActivity() as SyncBackendSetupActivity).dismissSnackBar()
@@ -309,9 +335,9 @@ class SyncBackendList : Fragment(), OnGroupExpandListener,
         StateSaver.saveInstanceState(this, outState)
     }
 
-    fun getAccountForSync(packedPosition: Long): Account? {
-        return syncBackendAdapter.getAccountForSync(packedPosition)
-    }
+    fun getAccountForSync(packedPosition: Long): Account? = syncBackendAdapter.getAccountForSync(
+        packedPosition
+    )
 
     fun syncUnlink(uuid: String) {
         viewModel.syncUnlink(uuid).observe(this) { result ->

@@ -27,6 +27,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.view.menu.MenuBuilder
 import androidx.appcompat.widget.PopupMenu
+import androidx.core.os.BundleCompat
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
@@ -40,6 +41,8 @@ import com.evernote.android.state.State
 import com.evernote.android.state.StateSaver
 import eltos.simpledialogfragment.SimpleDialog.OnDialogResultListener
 import eltos.simpledialogfragment.SimpleDialog.OnDialogResultListener.BUTTON_POSITIVE
+import javax.inject.Inject
+import kotlin.math.sign
 import kotlinx.coroutines.launch
 import org.totschnig.myexpenses.MyApplication
 import org.totschnig.myexpenses.R
@@ -60,7 +63,6 @@ import org.totschnig.myexpenses.dialog.MergePartiesDialogFragment.Companion.KEY_
 import org.totschnig.myexpenses.dialog.buildPartyEditDialog
 import org.totschnig.myexpenses.model.CurrencyContext
 import org.totschnig.myexpenses.model.Money
-import org.totschnig.myexpenses.provider.KEY_ACCOUNTID
 import org.totschnig.myexpenses.provider.KEY_LABEL
 import org.totschnig.myexpenses.provider.KEY_PAYEEID
 import org.totschnig.myexpenses.provider.KEY_PAYEE_NAME
@@ -79,8 +81,6 @@ import org.totschnig.myexpenses.util.setEnabledAndVisible
 import org.totschnig.myexpenses.viewmodel.MergeStrategy
 import org.totschnig.myexpenses.viewmodel.PartyListViewModel
 import org.totschnig.myexpenses.viewmodel.data.Party
-import javax.inject.Inject
-import kotlin.math.sign
 
 class PartiesList : Fragment(), OnDialogResultListener {
 
@@ -104,7 +104,10 @@ class PartiesList : Fragment(), OnDialogResultListener {
         fun bind(party: Party, isChecked: Boolean) {
             binding.Payee.text = party.name
             binding.Payee.setCompoundDrawablesRelativeWithIntrinsicBounds(
-                if (party.isDuplicate) R.drawable.ic_group else 0, 0, 0, 0
+                if (party.isDuplicate) R.drawable.ic_group else 0,
+                0,
+                0,
+                0
             )
             with(binding.checkBox) {
                 visibility = if (hasSelectMultiple()) View.VISIBLE else View.INVISIBLE
@@ -123,9 +126,23 @@ class PartiesList : Fragment(), OnDialogResultListener {
                     isVisible = false
                 } else {
                     isVisible = true
-                    setImageResource(if (viewModel.expandedItem == party.id) R.drawable.ic_expand_less else R.drawable.ic_expand_more)
+                    setImageResource(
+                        if (viewModel.expandedItem ==
+                            party.id
+                        ) {
+                            R.drawable.ic_expand_less
+                        } else {
+                            R.drawable.ic_expand_more
+                        }
+                    )
                     contentDescription = getString(
-                        if (viewModel.expandedItem == party.id) R.string.collapse else R.string.show_duplicates
+                        if (viewModel.expandedItem ==
+                            party.id
+                        ) {
+                            R.string.collapse
+                        } else {
+                            R.string.show_duplicates
+                        }
                     )
                     setOnClickListener {
                         toggleShowDuplicates(party.id)
@@ -209,16 +226,21 @@ class PartiesList : Fragment(), OnDialogResultListener {
                 }
                 if (party.isDuplicate) {
                     menu.add(
-                        Menu.NONE, REMOVE_FROM_GROUP_COMMAND, Menu.NONE,
+                        Menu.NONE,
+                        REMOVE_FROM_GROUP_COMMAND,
+                        Menu.NONE,
                         getString(R.string.remove_from_group)
                     )
                         .setIcon(R.drawable.ic_group_remove)
                 }
                 if (action == Action.MANAGE) {
                     val debts = viewModel.getDebts(party.id)
-                    val subMenu = if ((debts?.size ?: 0) > 0)
+                    val subMenu = if ((debts?.size ?: 0) > 0) {
                         menu.addSubMenu(Menu.NONE, DEBT_SUB_MENU, Menu.NONE, R.string.debts)
-                            .setIcon(R.drawable.balance_scale) else menu
+                            .setIcon(R.drawable.balance_scale)
+                    } else {
+                        menu
+                    }
                     debts?.forEachIndexed { index, debt ->
                         index2IdMap[index] = debt.id
                         val menuTitle = TextUtils.concat(
@@ -239,17 +261,22 @@ class PartiesList : Fragment(), OnDialogResultListener {
                 setOnMenuItemClickListener { item ->
                     when (item.itemId) {
                         EDIT_COMMAND -> showEditDialog(party)
+
                         DELETE_COMMAND -> {
                             if (party.mappedTransactions || party.mappedTemplates) {
                                 var message = ""
                                 if (party.mappedTransactions) {
                                     message += resources.getQuantityString(
-                                        R.plurals.not_deletable_mapped_transactions, 1, 1
+                                        R.plurals.not_deletable_mapped_transactions,
+                                        1,
+                                        1
                                     )
                                 }
                                 if (party.mappedTemplates) {
                                     message += resources.getQuantityString(
-                                        R.plurals.not_deletable_mapped_templates, 1, 1
+                                        R.plurals.not_deletable_mapped_templates,
+                                        1,
+                                        1
                                     )
                                 }
                                 manageParties.showSnackBar(message)
@@ -273,14 +300,18 @@ class PartiesList : Fragment(), OnDialogResultListener {
                         }
 
                         SELECT_COMMAND -> doSingleSelection(party)
-                        DEBT_SUB_MENU -> { /*submenu*/
+
+                        DEBT_SUB_MENU -> {
+                            /*submenu*/
                         }
 
                         NEW_DEBT_COMMAND -> {
-                            startActivity(Intent(context, DebtEdit::class.java).apply {
-                                putExtra(KEY_PAYEEID, party.id)
-                                putExtra(KEY_PAYEE_NAME, party.name)
-                            })
+                            startActivity(
+                                Intent(context, DebtEdit::class.java).apply {
+                                    putExtra(KEY_PAYEEID, party.id)
+                                    putExtra(KEY_PAYEE_NAME, party.name)
+                                }
+                            )
                         }
 
                         REMOVE_FROM_GROUP_COMMAND -> {
@@ -290,10 +321,13 @@ class PartiesList : Fragment(), OnDialogResultListener {
                         else -> {
                             index2IdMap[item.itemId]?.also {
                                 DebtDetailsDialogFragment.newInstance(it).show(
-                                    parentFragmentManager, DIALOG_DEBT_DETAILS
+                                    parentFragmentManager,
+                                    DIALOG_DEBT_DETAILS
                                 )
                             } ?: run {
-                                CrashHandler.report(IllegalStateException("debtId not found in map"))
+                                CrashHandler.report(
+                                    IllegalStateException("debtId not found in map")
+                                )
                             }
                         }
                     }
@@ -340,7 +374,13 @@ class PartiesList : Fragment(), OnDialogResultListener {
     private fun updateFabEnabled() {
         (activity as? ManageParties)?.setFabEnabled(
             adapter.checkedCount >=
-                    if (mergeMode) 2 else if (action == Action.SELECT_FILTER) 1 else 0
+                if (mergeMode) {
+                    2
+                } else if (action == Action.SELECT_FILTER) {
+                    1
+                } else {
+                    0
+                }
         )
     }
 
@@ -387,7 +427,7 @@ class PartiesList : Fragment(), OnDialogResultListener {
             viewModel.mergeParties(
                 selectedItemIds.subtract(setOf(idToKeep)),
                 idToKeep,
-                bundle.getSerializable(KEY_STRATEGY) as MergeStrategy
+                BundleCompat.getSerializable(bundle, KEY_STRATEGY, MergeStrategy::class.java)!!
             )
             adapter.clearSelection()
             resetAdapter()
@@ -457,8 +497,8 @@ class PartiesList : Fragment(), OnDialogResultListener {
                             unusedCount,
                             unusedCount
                         ) +
-                                " " + getString(R.string.continue_confirmation),
-                    commandPositive = R.id.CLEANUP_COMMAND_DO,
+                            " " + getString(R.string.continue_confirmation),
+                    commandPositive = R.id.CLEANUP_COMMAND_DO
                 )
                 true
             }
@@ -506,10 +546,13 @@ class PartiesList : Fragment(), OnDialogResultListener {
 
     private fun doSingleSelection(party: Party) {
         requireActivity().apply {
-            setResult(Activity.RESULT_OK, Intent().apply {
-                putExtra(KEY_ROWID, party.id)
-                putExtra(KEY_LABEL, party.name)
-            })
+            setResult(
+                Activity.RESULT_OK,
+                Intent().apply {
+                    putExtra(KEY_ROWID, party.id)
+                    putExtra(KEY_LABEL, party.name)
+                }
+            )
             finish()
         }
     }
@@ -540,12 +583,13 @@ class PartiesList : Fragment(), OnDialogResultListener {
                                     if (parties.isEmpty()) View.GONE else View.VISIBLE
                             }
                             adapter.submitList(
-                                if (action != Action.MANAGE)
+                                if (action != Action.MANAGE) {
                                     listOf(Party(NULL_ITEM_ID, getString(R.string.unmapped))).plus(
                                         parties
                                     )
-                                else
+                                } else {
                                     parties
+                                }
                             ) {
                                 if (viewModel.filter.isNullOrEmpty()) {
                                     activity?.invalidateOptionsMenu()
@@ -558,9 +602,7 @@ class PartiesList : Fragment(), OnDialogResultListener {
         return binding.root
     }
 
-    private fun hasSelectMultiple(): Boolean {
-        return action == Action.SELECT_FILTER || mergeMode
-    }
+    private fun hasSelectMultiple(): Boolean = action == Action.SELECT_FILTER || mergeMode
 
     companion object {
         const val DIALOG_DEBT_DETAILS = "DEBT_DETAILS"
@@ -575,13 +617,13 @@ class PartiesList : Fragment(), OnDialogResultListener {
         const val STATE_CHECK_STATES = "checkStates"
 
         val DIFF_CALLBACK = object : DiffUtil.ItemCallback<Party>() {
-            override fun areItemsTheSame(oldItem: Party, newItem: Party): Boolean {
-                return oldItem.id == newItem.id
-            }
+            override fun areItemsTheSame(
+                oldItem: Party,
+                newItem: Party
+            ): Boolean = oldItem.id == newItem.id
 
-            override fun areContentsTheSame(oldItem: Party, newItem: Party): Boolean {
-                return oldItem == newItem
-            }
+            override fun areContentsTheSame(oldItem: Party, newItem: Party): Boolean =
+                oldItem == newItem
         }
     }
 
@@ -595,13 +637,14 @@ class PartiesList : Fragment(), OnDialogResultListener {
                         name,
                         extras.getString(KEY_SHORT_NAME)
                     ).observe(this) {
-                        if (!it)
+                        if (!it) {
                             manageParties.showSnackBar(
                                 getString(
                                     R.string.already_defined,
                                     name
                                 )
                             )
+                        }
                     }
                     return true
                 }
@@ -619,10 +662,13 @@ class PartiesList : Fragment(), OnDialogResultListener {
                 manageParties.showSnackBar(R.string.unmapped_filter_only_single)
             } else {
                 requireActivity().apply {
-                    setResult(Activity.RESULT_FIRST_USER, Intent().apply {
-                        putExtra(KEY_ROWID, itemIds.toLongArray())
-                        putExtra(KEY_LABEL, labels.joinToString(separator = ","))
-                    })
+                    setResult(
+                        Activity.RESULT_FIRST_USER,
+                        Intent().apply {
+                            putExtra(KEY_ROWID, itemIds.toLongArray())
+                            putExtra(KEY_LABEL, labels.joinToString(separator = ","))
+                        }
+                    )
                     finish()
                 }
             }

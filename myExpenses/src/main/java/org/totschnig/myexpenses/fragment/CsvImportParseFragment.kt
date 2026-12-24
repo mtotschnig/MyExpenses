@@ -12,6 +12,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.AdapterView
 import android.widget.EditText
+import androidx.core.net.toUri
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
@@ -19,6 +20,7 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import javax.inject.Inject
 import kotlinx.coroutines.launch
 import org.totschnig.myexpenses.MyApplication
 import org.totschnig.myexpenses.R
@@ -26,15 +28,23 @@ import org.totschnig.myexpenses.activity.CsvImportActivity
 import org.totschnig.myexpenses.activity.IMPORT_FILENAME_REQUEST_CODE
 import org.totschnig.myexpenses.activity.ProtectedFragmentActivity
 import org.totschnig.myexpenses.adapter.CurrencyAdapter
+import org.totschnig.myexpenses.adapter.GroupedSpinnerAdapter
 import org.totschnig.myexpenses.adapter.IdAdapter
+import org.totschnig.myexpenses.adapter.SpinnerItem
 import org.totschnig.myexpenses.databinding.FilenameBinding
 import org.totschnig.myexpenses.databinding.ImportCsvParseBinding
 import org.totschnig.myexpenses.dialog.DialogUtils
+import org.totschnig.myexpenses.dialog.addAllAccountTypes
+import org.totschnig.myexpenses.dialog.configureCurrencySpinner
 import org.totschnig.myexpenses.dialog.configureDateFormat
+import org.totschnig.myexpenses.dialog.configureTypeSpinner
 import org.totschnig.myexpenses.dialog.getDisplayName
 import org.totschnig.myexpenses.export.qif.QifDateFormat
+import org.totschnig.myexpenses.model.AccountType
 import org.totschnig.myexpenses.preference.PrefHandler
 import org.totschnig.myexpenses.preference.PrefKey
+import org.totschnig.myexpenses.provider.KEY_CURRENCY
+import org.totschnig.myexpenses.ui.SpinnerHelper
 import org.totschnig.myexpenses.util.ImportFileResultHandler
 import org.totschnig.myexpenses.util.ImportFileResultHandler.FileNameHostFragment
 import org.totschnig.myexpenses.util.linkInputsWithLabels
@@ -44,18 +54,11 @@ import org.totschnig.myexpenses.viewmodel.ImportConfigurationViewModel
 import org.totschnig.myexpenses.viewmodel.data.AccountMinimal
 import org.totschnig.myexpenses.viewmodel.data.Currency
 import org.totschnig.myexpenses.viewmodel.data.Currency.Companion.create
-import javax.inject.Inject
-import androidx.core.net.toUri
-import org.totschnig.myexpenses.adapter.GroupedSpinnerAdapter
-import org.totschnig.myexpenses.adapter.SpinnerItem
-import org.totschnig.myexpenses.dialog.addAllAccountTypes
-import org.totschnig.myexpenses.dialog.configureCurrencySpinner
-import org.totschnig.myexpenses.dialog.configureTypeSpinner
-import org.totschnig.myexpenses.model.AccountType
-import org.totschnig.myexpenses.provider.KEY_CURRENCY
-import org.totschnig.myexpenses.ui.SpinnerHelper
 
-class CsvImportParseFragment : Fragment(), View.OnClickListener, AdapterView.OnItemSelectedListener,
+class CsvImportParseFragment :
+    Fragment(),
+    View.OnClickListener,
+    AdapterView.OnItemSelectedListener,
     FileNameHostFragment {
 
     private var _binding: ImportCsvParseBinding? = null
@@ -88,7 +91,8 @@ class CsvImportParseFragment : Fragment(), View.OnClickListener, AdapterView.OnI
 
     @Suppress("UNCHECKED_CAST")
     private val typeAdapter: GroupedSpinnerAdapter<Boolean, AccountType>
-        get() = binding.AccountTable.AccountType.adapter as GroupedSpinnerAdapter<Boolean, AccountType>
+        get() = binding.AccountTable.AccountType.adapter
+            as GroupedSpinnerAdapter<Boolean, AccountType>
 
     private lateinit var accountTypeSpinner: SpinnerHelper
 
@@ -146,7 +150,9 @@ class CsvImportParseFragment : Fragment(), View.OnClickListener, AdapterView.OnI
                 viewModel.accounts.collect {
                     accountsAdapter.clear()
                     accountsAdapter.addAll(it)
-                    binding.AccountTable.Account.setSelection(accountsAdapter.getPosition(viewModel.accountId))
+                    binding.AccountTable.Account.setSelection(
+                        accountsAdapter.getPosition(viewModel.accountId)
+                    )
                 }
             }
         }
@@ -161,7 +167,11 @@ class CsvImportParseFragment : Fragment(), View.OnClickListener, AdapterView.OnI
                     viewModel.accountTypes.collect { accountTypes ->
                         accountTypeAdapter.addAllAccountTypes(accountTypes)
                         accountTypes.find { it.isCashAccount }?.let {
-                            binding.AccountTable.AccountType.setSelection(accountTypeAdapter.getPosition(it.id))
+                            binding.AccountTable.AccountType.setSelection(
+                                accountTypeAdapter.getPosition(
+                                    it.id
+                                )
+                            )
                         }
                     }
                 }
@@ -189,7 +199,6 @@ class CsvImportParseFragment : Fragment(), View.OnClickListener, AdapterView.OnI
 
             WindowInsetsCompat.CONSUMED
         })
-
     }
 
     override fun onDestroyView() {
@@ -217,7 +226,9 @@ class CsvImportParseFragment : Fragment(), View.OnClickListener, AdapterView.OnI
                     ImportFileResultHandler.handleFilenameRequestResult(this, uri)
                 } catch (throwable: Throwable) {
                     uri = null
-                    (requireActivity() as ProtectedFragmentActivity).showSnackBar(throwable.message!!)
+                    (requireActivity() as ProtectedFragmentActivity).showSnackBar(
+                        throwable.message!!
+                    )
                 }
             }
         }
@@ -255,7 +266,7 @@ class CsvImportParseFragment : Fragment(), View.OnClickListener, AdapterView.OnI
         val typeParts = mimeType.split('/')
         if (typeParts.isEmpty()) return false
         return (typeParts[0] == "text") ||
-                (typeParts.getOrNull(1)?.contains("csv") == true)
+            (typeParts.getOrNull(1)?.contains("csv") == true)
     }
 
     override val typeName = "CSV"
@@ -270,7 +281,9 @@ class CsvImportParseFragment : Fragment(), View.OnClickListener, AdapterView.OnI
         val format = binding.DateFormatTable.DateFormat.selectedItem as QifDateFormat
         val encoding = binding.EncodingTable.Encoding.selectedItem as String
         val delimiter =
-            resources.getStringArray(R.array.pref_csv_import_delimiter_values)[binding.Delimiter.selectedItemPosition]
+            resources.getStringArray(
+                R.array.pref_csv_import_delimiter_values
+            )[binding.Delimiter.selectedItemPosition]
         with(prefHandler) {
             putString(PREF_KEY_IMPORT_CSV_DELIMITER, delimiter)
             putString(PREF_KEY_IMPORT_CSV_ENCODING, encoding)
@@ -279,17 +292,23 @@ class CsvImportParseFragment : Fragment(), View.OnClickListener, AdapterView.OnI
         ImportFileResultHandler.maybePersistUri(this, prefHandler)
         (activity as? CsvImportActivity)?.parseFile(uri!!, delimiter[0], encoding)
         true
-    } else super.onOptionsItemSelected(item)
+    } else {
+        super.onOptionsItemSelected(item)
+    }
 
     val isReady: Boolean
         get() {
-            return uri != null && (prefHandler.getBoolean(PrefKey.NEW_ACCOUNT_ENABLED, true) ||
-                    binding.AccountTable.Account.selectedItemId != 0L)
+            return uri != null && (
+                prefHandler.getBoolean(PrefKey.NEW_ACCOUNT_ENABLED, true) ||
+                    binding.AccountTable.Account.selectedItemId != 0L
+                )
         }
 
     override fun onItemSelected(
-        parent: AdapterView<*>, view: View?, position: Int,
-        id: Long,
+        parent: AdapterView<*>,
+        view: View?,
+        position: Int,
+        id: Long
     ) {
         when (parent.id) {
             R.id.Currency -> {
@@ -319,7 +338,13 @@ class CsvImportParseFragment : Fragment(), View.OnClickListener, AdapterView.OnI
                     setSelection(
                         currencyAdapter.getPosition(
                             create(
-                                if (selected.id == 0L && currency != null) currency!! else selected.currency,
+                                if (selected.id == 0L &&
+                                    currency != null
+                                ) {
+                                    currency!!
+                                } else {
+                                    selected.currency
+                                },
                                 requireActivity()
                             )
                         )
@@ -338,20 +363,18 @@ class CsvImportParseFragment : Fragment(), View.OnClickListener, AdapterView.OnI
 
     override fun onNothingSelected(parent: AdapterView<*>?) {}
 
-    fun getSelectedAccountId(): Long {
-        return binding.AccountTable.Account.selectedItemId
-    }
+    fun getSelectedAccountId(): Long = binding.AccountTable.Account.selectedItemId
 
-    fun getSelectedCurrency(): String {
-        return (binding.AccountTable.Currency.selectedItem as Currency).code
-    }
+    fun getSelectedCurrency(): String = (binding.AccountTable.Currency.selectedItem as Currency)
+        .code
 
     val dateFormat: QifDateFormat
         get() = binding.DateFormatTable.DateFormat.selectedItem as QifDateFormat
 
     @Suppress("UNCHECKED_CAST")
     val accountType: AccountType
-        get() = (binding.AccountTable.AccountType.selectedItem as SpinnerItem.Item<AccountType>).data
+        get() = (binding.AccountTable.AccountType.selectedItem as SpinnerItem.Item<AccountType>)
+            .data
 
     val autoFillCategories: Boolean
         get() = binding.AutoFillTable.autofillCategories.isChecked
@@ -360,8 +383,6 @@ class CsvImportParseFragment : Fragment(), View.OnClickListener, AdapterView.OnI
         const val PREF_KEY_IMPORT_CSV_DATE_FORMAT = "import_csv_date_format"
         const val PREF_KEY_IMPORT_CSV_ENCODING = "import_csv_encoding"
         const val PREF_KEY_IMPORT_CSV_DELIMITER = "import_csv_delimiter"
-        fun newInstance(): CsvImportParseFragment {
-            return CsvImportParseFragment()
-        }
+        fun newInstance(): CsvImportParseFragment = CsvImportParseFragment()
     }
 }

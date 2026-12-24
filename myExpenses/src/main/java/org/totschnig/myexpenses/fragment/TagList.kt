@@ -11,6 +11,7 @@ import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
+import androidx.core.os.BundleCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
@@ -34,7 +35,6 @@ import org.totschnig.myexpenses.activity.Action
 import org.totschnig.myexpenses.activity.ProtectedFragmentActivity
 import org.totschnig.myexpenses.activity.asAction
 import org.totschnig.myexpenses.databinding.TagListBinding
-import org.totschnig.myexpenses.provider.KEY_ACCOUNTID
 import org.totschnig.myexpenses.provider.KEY_COLOR
 import org.totschnig.myexpenses.provider.KEY_LABEL
 import org.totschnig.myexpenses.provider.filter.KEY_SELECTION
@@ -60,7 +60,7 @@ class TagList : Fragment(), OnDialogResultListener {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?,
+        savedInstanceState: Bundle?
     ): View {
         _binding = TagListBinding.inflate(inflater, container, false)
         return binding.root
@@ -78,7 +78,7 @@ class TagList : Fragment(), OnDialogResultListener {
     override fun onCreateContextMenu(
         menu: ContextMenu,
         v: View,
-        menuInfo: ContextMenu.ContextMenuInfo?,
+        menuInfo: ContextMenu.ContextMenuInfo?
     ) {
         requireActivity().menuInflater.inflate(R.menu.tags, menu)
         menu.findItem(R.id.EDIT_COMMAND).title =
@@ -122,9 +122,11 @@ class TagList : Fragment(), OnDialogResultListener {
     private fun onDelete(tag: Tag) {
         SimpleDialog.build()
             .title(R.string.dialog_title_warning_delete_tag)
-            .extra(Bundle().apply {
-                putParcelable(KEY_TAG, tag)
-            })
+            .extra(
+                Bundle().apply {
+                    putParcelable(KEY_TAG, tag)
+                }
+            )
             .msg(
                 resources.getQuantityString(
                     R.plurals.warning_delete_tag,
@@ -176,7 +178,7 @@ class TagList : Fragment(), OnDialogResultListener {
                 visibility = View.GONE
             }
         }
-        ViewCompat.setOnApplyWindowInsetsListener(binding.recyclerView, { v, insets ->
+        ViewCompat.setOnApplyWindowInsetsListener(binding.recyclerView) { v, insets ->
             val navigationInsets = insets.getInsets(
                 WindowInsetsCompat.Type.navigationBars()
             )
@@ -186,7 +188,7 @@ class TagList : Fragment(), OnDialogResultListener {
             )
 
             WindowInsetsCompat.CONSUMED
-        })
+        }
     }
 
     private fun removeTag(tag: Tag) {
@@ -276,9 +278,7 @@ class TagList : Fragment(), OnDialogResultListener {
 
         fun getPosition(label: String) = currentList.indexOfFirst { it.label == label }
 
-        public override fun getItem(position: Int): Tag {
-            return super.getItem(position)
-        }
+        public override fun getItem(position: Int): Tag = super.getItem(position)
 
         override fun getItemViewType(position: Int) =
             if (getItem(position).color == null) 0 else 1
@@ -320,7 +320,7 @@ class TagList : Fragment(), OnDialogResultListener {
 
     override fun onResult(dialogTag: String, which: Int, extras: Bundle) =
         if (which == BUTTON_POSITIVE) {
-            val tag: Tag = extras.getParcelable(KEY_TAG)!!
+            val tag: Tag = BundleCompat.getParcelable(extras, KEY_TAG, Tag::class.java)!!
             when (dialogTag) {
                 DELETE_TAG_DIALOG -> {
                     removeTag(tag)
@@ -342,7 +342,9 @@ class TagList : Fragment(), OnDialogResultListener {
                 }
             }
             true
-        } else false
+        } else {
+            false
+        }
 
     companion object {
         const val KEY_TAG_LIST = "tagList"
@@ -351,13 +353,13 @@ class TagList : Fragment(), OnDialogResultListener {
         const val EDIT_TAG_DIALOG = "EDIT_TAG"
 
         val DIFF_CALLBACK = object : DiffUtil.ItemCallback<Tag>() {
-            override fun areItemsTheSame(oldItem: Tag, newItem: Tag): Boolean {
-                return oldItem.id == newItem.id
-            }
+            override fun areItemsTheSame(
+                oldItem: Tag,
+                newItem: Tag
+            ): Boolean = oldItem.id == newItem.id
 
-            override fun areContentsTheSame(oldItem: Tag, newItem: Tag): Boolean {
-                return oldItem == newItem
-            }
+            override fun areContentsTheSame(oldItem: Tag, newItem: Tag): Boolean =
+                oldItem == newItem
         }
     }
 }

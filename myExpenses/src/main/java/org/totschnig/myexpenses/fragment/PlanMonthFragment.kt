@@ -28,6 +28,10 @@ import com.roomorama.caldroid.CaldroidListener
 import com.roomorama.caldroid.CalendarHelper
 import com.roomorama.caldroid.CellView
 import hirondelle.date4j.DateTime
+import java.util.Calendar
+import java.util.Locale
+import java.util.TimeZone
+import kotlin.math.abs
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.activity.HELP_VARIANT_PLANS
 import org.totschnig.myexpenses.activity.ProtectedFragmentActivity
@@ -46,10 +50,6 @@ import org.totschnig.myexpenses.util.Utils
 import org.totschnig.myexpenses.util.ui.UiUtils
 import org.totschnig.myexpenses.viewmodel.PlanInstanceInfo
 import org.totschnig.myexpenses.viewmodel.data.PlanInstanceState
-import java.util.Calendar
-import java.util.Locale
-import java.util.TimeZone
-import kotlin.math.abs
 
 class PlanMonthFragment : CaldroidFragment(), LoaderManager.LoaderCallbacks<Cursor?> {
     private var mManager: LoaderManager? = null
@@ -59,8 +59,8 @@ class PlanMonthFragment : CaldroidFragment(), LoaderManager.LoaderCallbacks<Curs
     @State
     var instance2TransactionMap = HashMap<Long, Long>()
 
-    //caldroid fragment operates on Dates set to Midnight. We want to store the exact timestamp in order
-    //create the transactions with the exact date provided by the calendar
+    // caldroid fragment operates on Dates set to Midnight. We want to store the exact timestamp in order
+    // create the transactions with the exact date provided by the calendar
     @State
     var dateTime2TimeStampMap = HashMap<DateTime, Long>()
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -150,9 +150,14 @@ class PlanMonthFragment : CaldroidFragment(), LoaderManager.LoaderCallbacks<Curs
         StateSaver.saveInstanceState(this, outState)
     }
 
-    override fun getNewDatesGridAdapter(month: Int, year: Int): CaldroidGridAdapter {
-        return CaldroidCustomAdapter(activity, month, year, getCaldroidData(), extraData)
-    }
+    override fun getNewDatesGridAdapter(month: Int, year: Int): CaldroidGridAdapter =
+        CaldroidCustomAdapter(
+            activity,
+            month,
+            year,
+            getCaldroidData(),
+            extraData
+        )
 
     override fun onCreateLoader(id: Int, args: Bundle?): Loader<Cursor?> {
         when (id) {
@@ -169,8 +174,10 @@ class PlanMonthFragment : CaldroidFragment(), LoaderManager.LoaderCallbacks<Curs
                 return CursorLoader(
                     requireActivity(),
                     builder.build(),
-                    null, String.format(
-                        Locale.US, CalendarContract.Instances.EVENT_ID + " = %d",
+                    null,
+                    String.format(
+                        Locale.US,
+                        CalendarContract.Instances.EVENT_ID + " = %d",
                         requireArguments().getLong(KEY_PLANID)
                     ),
                     null,
@@ -180,12 +187,14 @@ class PlanMonthFragment : CaldroidFragment(), LoaderManager.LoaderCallbacks<Curs
 
             INSTANCE_STATUS_CURSOR -> return CursorLoader(
                 requireActivity(),
-                TransactionProvider.PLAN_INSTANCE_STATUS_URI, arrayOf(
+                TransactionProvider.PLAN_INSTANCE_STATUS_URI,
+                arrayOf(
                     KEY_TEMPLATEID,
                     KEY_INSTANCEID,
                     KEY_TRANSACTIONID
                 ),
-                "$KEY_TEMPLATEID = ?", arrayOf(templateId.toString()),
+                "$KEY_TEMPLATEID = ?",
+                arrayOf(templateId.toString()),
                 null
             )
         }
@@ -221,11 +230,13 @@ class PlanMonthFragment : CaldroidFragment(), LoaderManager.LoaderCallbacks<Curs
                 data.moveToFirst()
                 instance2TransactionMap.clear()
                 while (!data.isAfterLast) {
-                    instance2TransactionMap[data.getLong(
-                        data.getColumnIndexOrThrow(
-                            KEY_INSTANCEID
+                    instance2TransactionMap[
+                        data.getLong(
+                            data.getColumnIndexOrThrow(
+                                KEY_INSTANCEID
+                            )
                         )
-                    )] =
+                    ] =
                         data.getLong(data.getColumnIndexOrThrow(KEY_TRANSACTIONID))
                     data.moveToNext()
                 }
@@ -248,16 +259,26 @@ class PlanMonthFragment : CaldroidFragment(), LoaderManager.LoaderCallbacks<Curs
     }
 
     private inner class CaldroidCustomAdapter(
-        context: Context?, month: Int, year: Int,
+        context: Context?,
+        month: Int,
+        year: Int,
         caldroidData: Map<String?, Any?>?,
         extraData: Map<String?, Any?>?
     ) : CaldroidGridAdapter(
-        context, month, year, caldroidData,
+        context,
+        month,
+        year,
+        caldroidData,
         extraData
     ) {
         override fun getView(position: Int, convertView: View?, parent: ViewGroup?): View {
             //noinspection InflateParams
-            val frameLayout = (convertView ?: localInflater.inflate(R.layout.plan_calendar_cell, null)) as CellView
+            val frameLayout = (
+                convertView ?: localInflater.inflate(
+                    R.layout.plan_calendar_cell,
+                    null
+                )
+                ) as CellView
             val state = frameLayout.findViewById<ImageView>(R.id.state)
             val text = frameLayout.findViewById<TextView>(R.id.calendar_tv)
             customizeCell(position, frameLayout, text)
@@ -309,7 +330,11 @@ class PlanMonthFragment : CaldroidFragment(), LoaderManager.LoaderCallbacks<Curs
                 text.setTextColor(
                     ResourcesCompat.getColor(
                         resources,
-                        if (brightColor) com.caldroid.R.color.cell_text_color else com.caldroid.R.color.cell_text_color_dark,
+                        if (brightColor) {
+                            com.caldroid.R.color.cell_text_color
+                        } else {
+                            com.caldroid.R.color.cell_text_color_dark
+                        },
                         null
                     )
                 )
@@ -323,7 +348,9 @@ class PlanMonthFragment : CaldroidFragment(), LoaderManager.LoaderCallbacks<Curs
                             getDateForPosition(position),
                             transactionId,
                             planInstanceState
-                        ), null, null
+                        ),
+                        null,
+                        null
                     )
                 }
             } else if (planInstanceState === PlanInstanceState.APPLIED) {
@@ -365,9 +392,9 @@ class PlanMonthFragment : CaldroidFragment(), LoaderManager.LoaderCallbacks<Curs
             tv.setTextColor(defaultTextColorRes)
         }
 
-        override fun isEnabled(position: Int): Boolean {
-            return selectedDates.contains(datetimeList[position])
-        }
+        override fun isEnabled(position: Int): Boolean = selectedDates.contains(
+            datetimeList[position]
+        )
     }
 
     companion object {
@@ -381,7 +408,7 @@ class PlanMonthFragment : CaldroidFragment(), LoaderManager.LoaderCallbacks<Curs
             planId: Long,
             color: Int,
             readOnly: Boolean,
-            prefHandler: PrefHandler,
+            prefHandler: PrefHandler
         ): PlanMonthFragment {
             val f = PlanMonthFragment()
             val args = Bundle()

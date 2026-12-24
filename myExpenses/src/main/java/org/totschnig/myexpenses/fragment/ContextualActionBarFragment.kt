@@ -23,6 +23,8 @@ import android.widget.ExpandableListView.getPackedPositionGroup
 import android.widget.ExpandableListView.getPackedPositionType
 import android.widget.HeaderViewListAdapter
 import android.widget.ListView
+import androidx.core.util.size
+import androidx.core.view.get
 import androidx.fragment.app.Fragment
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.activity.ProtectedFragmentActivity
@@ -32,16 +34,23 @@ import org.totschnig.myexpenses.activity.ProtectedFragmentActivity
  * provide helper functionality to create a CAB for a ListView
  */
 @Deprecated("")
-abstract class ContextualActionBarFragment : Fragment(), OnGroupClickListener, OnChildClickListener {
+abstract class ContextualActionBarFragment :
+    Fragment(),
+    OnGroupClickListener,
+    OnChildClickListener {
     @JvmField
     var mActionMode: ActionMode? = null
 
     @JvmField
     var expandableListSelectionType = PACKED_POSITION_TYPE_NULL
 
-    private val menuSingleIds = intArrayOf(R.id.EDIT_COMMAND,
-            R.id.CREATE_PLAN_INSTANCE_EDIT_COMMAND,
-            R.id.SELECT_COMMAND, R.id.VIEW_COMMAND, R.id.CREATE_INSTANCE_EDIT_COMMAND)
+    private val menuSingleIds = intArrayOf(
+        R.id.EDIT_COMMAND,
+        R.id.CREATE_PLAN_INSTANCE_EDIT_COMMAND,
+        R.id.SELECT_COMMAND,
+        R.id.VIEW_COMMAND,
+        R.id.CREATE_INSTANCE_EDIT_COMMAND
+    )
     private val menuSingleGroupIds = intArrayOf(R.id.CREATE_SUB_COMMAND, R.id.COLOR_COMMAND)
 
     open fun dispatchCommandSingle(command: Int, info: ContextMenuInfo?): Boolean {
@@ -56,12 +65,17 @@ abstract class ContextualActionBarFragment : Fragment(), OnGroupClickListener, O
     /**
      * dispatch a bulk command with the provided information about checked positions and itemIds
      * subclasses that override this method should not assume that the count and order of positions
-     * is in parallel with the itemIds, it should do its work either based on positions or based on itemIds
+     * is in parallel with the itemIds. It should do its work either based on positions or based on
+     * itemIds
      */
-    open fun dispatchCommandMultiple(command: Int, positions: SparseBooleanArray, itemIds: LongArray): Boolean {
+    open fun dispatchCommandMultiple(
+        command: Int,
+        positions: SparseBooleanArray,
+        itemIds: LongArray
+    ): Boolean {
         val ctx = requireActivity() as ProtectedFragmentActivity
-        //we send only the positions to the default dispatch command mechanism,
-        //but subclasses can provide a method that handles the itemIds
+        // we send only the positions to the default dispatch command mechanism,
+        // but subclasses can provide a method that handles the itemIds
         val handled = ctx.dispatchCommand(command, positions)
         if (handled) {
             finishActionMode()
@@ -71,9 +85,7 @@ abstract class ContextualActionBarFragment : Fragment(), OnGroupClickListener, O
 
     protected open val menuResource = 0
 
-    protected open fun withCommonContext(): Boolean {
-        return true
-    }
+    protected open fun withCommonContext(): Boolean = true
 
     protected open fun inflateContextualActionBar(menu: Menu, listId: Int) {
         val inflater = requireActivity().menuInflater
@@ -97,12 +109,17 @@ abstract class ContextualActionBarFragment : Fragment(), OnGroupClickListener, O
     fun registerForContextualActionBar(lv: AbsListView) {
         lv.choiceMode = ListView.CHOICE_MODE_MULTIPLE_MODAL
         lv.setMultiChoiceModeListener(object : MultiChoiceModeListener {
-            override fun onItemCheckedStateChanged(mode: ActionMode, position: Int,
-                                                   id: Long, checked: Boolean) {
+            override fun onItemCheckedStateChanged(
+                mode: ActionMode,
+                position: Int,
+                id: Long,
+                checked: Boolean
+            ) {
                 val count = lv.checkedItemCount
                 if (lv is ExpandableListView && count == 1 && checked) {
                     expandableListSelectionType = getPackedPositionType(
-                            lv.getExpandableListPosition(position))
+                        lv.getExpandableListPosition(position)
+                    )
                 }
                 onSelectionChanged(position, checked)
                 setTitle(mode, lv)
@@ -110,15 +127,20 @@ abstract class ContextualActionBarFragment : Fragment(), OnGroupClickListener, O
             }
 
             override fun onCreateActionMode(mode: ActionMode, menu: Menu): Boolean {
-                //After orientation change,
-                //setting expandableListSelectionType, as tried in setExpandableListSelectionType
-                //does not work, because getExpandableListPosition does not return the correct value
-                //probably because the adapter has not yet been set up correctly
-                //thus we default to PACKED_POSITION_TYPE_GROUP
-                //this workaround works because orientation change collapses the groups
-                //so we never restore the CAB for PACKED_POSITION_TYPE_CHILD
+                // After orientation change,
+                // setting expandableListSelectionType, as tried in setExpandableListSelectionType
+                // does not work, because getExpandableListPosition does not return the correct value
+                // probably because the adapter has not yet been set up correctly
+                // thus we default to PACKED_POSITION_TYPE_GROUP
+                // this workaround works because orientation change collapses the groups
+                // so we never restore the CAB for PACKED_POSITION_TYPE_CHILD
                 if (!shouldStartActionMode()) return false
-                expandableListSelectionType = if (lv is ExpandableListView) PACKED_POSITION_TYPE_GROUP else PACKED_POSITION_TYPE_NULL
+                expandableListSelectionType =
+                    if (lv is ExpandableListView) {
+                        PACKED_POSITION_TYPE_GROUP
+                    } else {
+                        PACKED_POSITION_TYPE_NULL
+                    }
                 inflateContextualActionBar(menu, lv.id)
                 setTitle(mode, lv)
                 mActionMode = mode
@@ -132,7 +154,7 @@ abstract class ContextualActionBarFragment : Fragment(), OnGroupClickListener, O
 
             override fun onActionItemClicked(mode: ActionMode, item: MenuItem): Boolean {
                 val itemId = item.itemId
-                //this allows us to have main menu entries without id that just open the submenu
+                // this allows us to have main menu entries without id that just open the submenu
                 if (itemId == 0) return false
                 if (itemId == R.id.SELECT_ALL_COMMAND) {
                     val adapter = lv.adapter.let {
@@ -140,14 +162,20 @@ abstract class ContextualActionBarFragment : Fragment(), OnGroupClickListener, O
                     }
                     for (i in 0 until adapter.count) {
                         if (!lv.isItemChecked(i)) {
-                            lv.setItemChecked(i, (lv as? ExpandableListView)?.getExpandableListPosition(i)?.let { expandableListSelectionType == getPackedPositionType(it) }
-                                    ?: true)
+                            lv.setItemChecked(
+                                i,
+                                (lv as? ExpandableListView)?.getExpandableListPosition(i)
+                                    ?.let {
+                                        expandableListSelectionType == getPackedPositionType(it)
+                                    }
+                                    ?: true
+                            )
                         }
                     }
                     return true
                 }
                 val checkedItemPositions = lv.checkedItemPositions
-                val checkedItemCount = checkedItemPositions.size()
+                val checkedItemCount = checkedItemPositions.size
                 var result = false
                 if (isSingleCommand(item) || isSingleGroupCommand(item)) {
                     for (i in 0 until checkedItemCount) {
@@ -164,8 +192,8 @@ abstract class ContextualActionBarFragment : Fragment(), OnGroupClickListener, O
                                     val childPos = getPackedPositionChild(pos)
                                     lv.expandableListAdapter.getChildId(groupPos, childPos)
                                 }
-                                //getChildAt returned null in some cases
-                                //thus we decide to not rely on it
+                                // getChildAt returned null in some cases
+                                // thus we decide to not rely on it
                                 info = ExpandableListContextMenuInfo(null, pos, id)
                             } else {
                                 val v = lv.getChildAt(position)
@@ -178,32 +206,39 @@ abstract class ContextualActionBarFragment : Fragment(), OnGroupClickListener, O
                     }
                 } else {
                     val itemIdsObj: LongArray =
-                    if (lv is ExpandableListView) {
-                        val list = mutableListOf<Long>()
-                        for (i in 0 until checkedItemCount) {
-                            if (checkedItemPositions.valueAt(i)) {
-                                val position = checkedItemPositions.keyAt(i)
-                                val pos = lv.getExpandableListPosition(position)
-                                val groupPos = getPackedPositionGroup(pos)
-                                list.add(
-                                        if (getPackedPositionType(pos) == PACKED_POSITION_TYPE_GROUP) {
+                        if (lv is ExpandableListView) {
+                            val list = mutableListOf<Long>()
+                            for (i in 0 until checkedItemCount) {
+                                if (checkedItemPositions.valueAt(i)) {
+                                    val position = checkedItemPositions.keyAt(i)
+                                    val pos = lv.getExpandableListPosition(position)
+                                    val groupPos = getPackedPositionGroup(pos)
+                                    list.add(
+                                        if (getPackedPositionType(pos) ==
+                                            PACKED_POSITION_TYPE_GROUP
+                                        ) {
                                             lv.expandableListAdapter.getGroupId(groupPos)
                                         } else {
-                                            lv.expandableListAdapter.getChildId(groupPos, getPackedPositionChild(pos))
-                                        })
+                                            lv.expandableListAdapter.getChildId(
+                                                groupPos,
+                                                getPackedPositionChild(pos)
+                                            )
+                                        }
+                                    )
+                                }
                             }
+                            list.toLongArray()
+                        } else {
+                            lv.checkedItemIds
                         }
-                        list.toLongArray()
-                    } else {
-                        lv.checkedItemIds
-                    }
-                    //TODO:should we convert the flat positions here?
+                    // TODO:should we convert the flat positions here?
                     result = dispatchCommandMultiple(
-                            itemId,
-                            checkedItemPositions,
-                            itemIdsObj)
+                        itemId,
+                        checkedItemPositions,
+                        itemIdsObj
+                    )
                 }
-                //mode.finish();
+                // mode.finish();
                 return result
             }
 
@@ -218,28 +253,42 @@ abstract class ContextualActionBarFragment : Fragment(), OnGroupClickListener, O
         }
     }
 
-    override fun onGroupClick(parent: ExpandableListView, v: View, groupPosition: Int, id: Long): Boolean {
+    override fun onGroupClick(
+        parent: ExpandableListView,
+        v: View,
+        groupPosition: Int,
+        id: Long
+    ): Boolean {
         if (mActionMode != null) {
             if (expandableListSelectionType == PACKED_POSITION_TYPE_GROUP) {
-                val flatPosition = parent.getFlatListPosition(getPackedPositionForGroup(groupPosition))
+                val flatPosition =
+                    parent.getFlatListPosition(getPackedPositionForGroup(groupPosition))
                 parent.setItemChecked(
-                        flatPosition,
-                        !parent.isItemChecked(flatPosition))
+                    flatPosition,
+                    !parent.isItemChecked(flatPosition)
+                )
                 return true
             }
         }
         return false
     }
 
-    override fun onChildClick(parent: ExpandableListView, v: View,
-                              groupPosition: Int, childPosition: Int, id: Long): Boolean {
+    override fun onChildClick(
+        parent: ExpandableListView,
+        v: View,
+        groupPosition: Int,
+        childPosition: Int,
+        id: Long
+    ): Boolean {
         if (mActionMode != null) {
             if (expandableListSelectionType == PACKED_POSITION_TYPE_CHILD) {
                 val flatPosition = parent.getFlatListPosition(
-                        getPackedPositionForChild(groupPosition, childPosition))
+                    getPackedPositionForChild(groupPosition, childPosition)
+                )
                 parent.setItemChecked(
-                        flatPosition,
-                        !parent.isItemChecked(flatPosition))
+                    flatPosition,
+                    !parent.isItemChecked(flatPosition)
+                )
             }
             return true
         }
@@ -249,7 +298,7 @@ abstract class ContextualActionBarFragment : Fragment(), OnGroupClickListener, O
     protected open fun configureMenu(menu: Menu, lv: AbsListView) {
         val inGroup = expandableListSelectionType == PACKED_POSITION_TYPE_GROUP
         for (i in 0 until menu.size()) {
-            with(menu.getItem(i)) {
+            with(menu[i]) {
                 if (isSingleCommand(this)) {
                     isVisible = lv.checkedItemCount == 1
                 }

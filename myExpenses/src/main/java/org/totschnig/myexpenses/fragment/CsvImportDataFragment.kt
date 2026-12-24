@@ -30,6 +30,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.RecyclerView
+import javax.inject.Inject
 import kotlinx.coroutines.launch
 import org.apache.commons.csv.CSVRecord
 import org.json.JSONException
@@ -48,7 +49,6 @@ import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import org.totschnig.myexpenses.viewmodel.CsvImportViewModel
 import org.totschnig.myexpenses.viewmodel.CsvImportViewModel.Companion.KEY_HEADER_LINE_POSITION
 import timber.log.Timber
-import javax.inject.Inject
 
 class CsvImportDataFragment : Fragment() {
 
@@ -116,7 +116,7 @@ class CsvImportDataFragment : Fragment() {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?,
+        savedInstanceState: Bundle?
     ): View {
         val displayMetrics = resources.displayMetrics
         windowWidth = displayMetrics.widthPixels
@@ -145,7 +145,7 @@ class CsvImportDataFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        ViewCompat.setOnApplyWindowInsetsListener(binding.scrollViewContainer, { v, insets ->
+        ViewCompat.setOnApplyWindowInsetsListener(binding.scrollViewContainer) { v, insets ->
             val systemBarsAndCutouts = insets.getInsets(
                 WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
             )
@@ -155,9 +155,9 @@ class CsvImportDataFragment : Fragment() {
                 right = systemBarsAndCutouts.right
             )
 
-           insets
-        })
-        ViewCompat.setOnApplyWindowInsetsListener(binding.myRecyclerView, { v, insets ->
+            insets
+        }
+        ViewCompat.setOnApplyWindowInsetsListener(binding.myRecyclerView) { v, insets ->
             val navigationInsets = insets.getInsets(
                 WindowInsetsCompat.Type.navigationBars()
             )
@@ -167,7 +167,7 @@ class CsvImportDataFragment : Fragment() {
             )
 
             WindowInsetsCompat.CONSUMED
-        })
+        }
     }
 
     private fun setData(data: List<CSVRecord>) {
@@ -186,7 +186,10 @@ class CsvImportDataFragment : Fragment() {
             }
         }
         val fieldAdapter = object : ArrayAdapter<Pair<Int, String?>>(
-            requireActivity(), R.layout.spinner_item_narrow, 0, fields
+            requireActivity(),
+            R.layout.spinner_item_narrow,
+            0,
+            fields
         ) {
             override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
                 val tv = super.getView(position, convertView, parent) as TextView
@@ -197,14 +200,16 @@ class CsvImportDataFragment : Fragment() {
             override fun getDropDownView(
                 position: Int,
                 convertView: View?,
-                parent: ViewGroup,
+                parent: ViewGroup
             ): View {
                 val tv = super.getDropDownView(position, convertView, parent) as TextView
                 tv.text = getString(fields[position].first)
                 return tv
             }
         }.also {
-            it.setDropDownViewResource(androidx.appcompat.R.layout.support_simple_spinner_dropdown_item)
+            it.setDropDownViewResource(
+                androidx.appcompat.R.layout.support_simple_spinner_dropdown_item
+            )
         }
         nrOfColumns = data.maxOf { it.size() }
         val availableCellWidth =
@@ -229,7 +234,7 @@ class CsvImportDataFragment : Fragment() {
             adapter = MyAdapter()
         }
 
-        //set up header
+        // set up header
         with(binding.headerLine) {
             removeViews(1, childCount - 1)
             for (i in 0 until nrOfColumns) {
@@ -246,7 +251,7 @@ class CsvImportDataFragment : Fragment() {
     fun setHeader(rowPosition: Int) {
         viewModel.headerLine = rowPosition
         binding.myRecyclerView.adapter?.notifyItemChanged(rowPosition)
-        //autoMap
+        // autoMap
         val record = dataSet[rowPosition]
         outer@ for (j in 0 until record.size()) {
             val headerLabel = Utils.normalize(record[j])
@@ -264,11 +269,11 @@ class CsvImportDataFragment : Fragment() {
                             continue@outer
                         }
                     } catch (_: JSONException) {
-                        //ignore
+                        // ignore
                     }
                 }
             }
-            for (i in 1 /* 0=Select ignored  */ until fields.size) {
+            for (i in 1 until fields.size) {
                 val fieldLabel = Utils.normalize(getString(fields[i].first))
                 if (fieldLabel == headerLabel) {
                     (binding.headerLine.getChildAt(j + 1) as Spinner).setSelection(i)
@@ -278,7 +283,8 @@ class CsvImportDataFragment : Fragment() {
         }
     }
 
-    private inner class MyAdapter : RecyclerView.Adapter<MyAdapter.ViewHolder>(),
+    private inner class MyAdapter :
+        RecyclerView.Adapter<MyAdapter.ViewHolder>(),
         CompoundButton.OnCheckedChangeListener {
         override fun onCheckedChanged(buttonView: CompoundButton, isChecked: Boolean) {
             val position = buttonView.tag as Int
@@ -294,30 +300,33 @@ class CsvImportDataFragment : Fragment() {
                 }
             } else {
                 if (viewModel.headerLine == -1 && position == firstSelectedRow()) {
-                    ConfirmationDialogFragment.newInstance(Bundle().apply {
-                        putInt(
-                            ConfirmationDialogFragment.KEY_TITLE,
-                            R.string.information
-                        )
-                        putString(
-                            ConfirmationDialogFragment.KEY_MESSAGE,
-                            getString(R.string.cvs_import_set_first_line_as_header)
-                        )
-                        putInt(
-                            ConfirmationDialogFragment.KEY_COMMAND_POSITIVE,
-                            R.id.SET_HEADER_COMMAND
-                        )
-                        putInt(KEY_HEADER_LINE_POSITION, position)
-                        putInt(
-                            ConfirmationDialogFragment.KEY_POSITIVE_BUTTON_LABEL,
-                            R.string.response_yes
-                        )
-                        putInt(
-                            ConfirmationDialogFragment.KEY_NEGATIVE_BUTTON_LABEL,
-                            R.string.response_no
-                        )
-                    }).show(
-                        parentFragmentManager, "SET_HEADER_CONFIRMATION"
+                    ConfirmationDialogFragment.newInstance(
+                        Bundle().apply {
+                            putInt(
+                                ConfirmationDialogFragment.KEY_TITLE,
+                                R.string.information
+                            )
+                            putString(
+                                ConfirmationDialogFragment.KEY_MESSAGE,
+                                getString(R.string.cvs_import_set_first_line_as_header)
+                            )
+                            putInt(
+                                ConfirmationDialogFragment.KEY_COMMAND_POSITIVE,
+                                R.id.SET_HEADER_COMMAND
+                            )
+                            putInt(KEY_HEADER_LINE_POSITION, position)
+                            putInt(
+                                ConfirmationDialogFragment.KEY_POSITIVE_BUTTON_LABEL,
+                                R.string.response_yes
+                            )
+                            putInt(
+                                ConfirmationDialogFragment.KEY_NEGATIVE_BUTTON_LABEL,
+                                R.string.response_no
+                            )
+                        }
+                    ).show(
+                        parentFragmentManager,
+                        "SET_HEADER_CONFIRMATION"
                     )
                 }
                 viewModel.unselectRow(position)
@@ -330,7 +339,7 @@ class CsvImportDataFragment : Fragment() {
 
         override fun onCreateViewHolder(
             parent: ViewGroup,
-            viewType: Int,
+            viewType: Int
         ): ViewHolder {
             val itemBinding =
                 ImportCsvDataRowBinding.inflate(LayoutInflater.from(parent.context), parent, false)
@@ -460,9 +469,11 @@ class CsvImportDataFragment : Fragment() {
             activity.showSnackBar(R.string.csv_import_subcategory_requires_category)
             return false
         }
-        if (!(foundFields[R.string.amount, false] ||
+        if (!(
+                foundFields[R.string.amount, false] ||
                     foundFields[R.string.expense, false] ||
-                    foundFields[R.string.income, false])
+                    foundFields[R.string.income, false]
+                )
         ) {
             activity.showSnackBar(R.string.csv_import_no_mapping_found_for_amount)
             return false

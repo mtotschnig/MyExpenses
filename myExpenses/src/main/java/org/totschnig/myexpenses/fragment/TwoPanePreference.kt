@@ -5,7 +5,10 @@ import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.view.doOnLayout
-import androidx.preference.*
+import androidx.preference.Preference
+import androidx.preference.PreferenceFragmentCompat
+import androidx.preference.PreferenceHeaderFragmentCompat
+import androidx.preference.R
 import androidx.slidingpanelayout.widget.SlidingPaneLayout
 import org.totschnig.myexpenses.activity.PreferenceActivity
 import org.totschnig.myexpenses.fragment.preferences.BasePreferenceFragment
@@ -20,11 +23,16 @@ class TwoPanePreference : PreferenceHeaderFragmentCompat() {
         get() = arguments?.getString(KEY_INITIAL_SCREEN)
 
     override fun selectInitialDetailPreference(headerFragment: PreferenceFragmentCompat) =
-        if ((requireActivity() as PreferenceActivity).calledFromSystemSettings) null else
-            (initialScreen?.let {
-                headerFragment.preferenceScreen.findPreference<Preference>(it)
-            } ?: super.selectInitialDetailPreference(headerFragment))
+        if ((requireActivity() as PreferenceActivity).calledFromSystemSettings) {
+            null
+        } else {
+            (
+                initialScreen?.let {
+                    headerFragment.preferenceScreen.findPreference(it)
+                } ?: super.selectInitialDetailPreference(headerFragment)
+                )
                 ?.also { (headerFragment as MainPreferenceFragment).highlightedKey = it.key }
+        }
 
     @SuppressLint("MissingSuperCall")
     override fun onPreferenceStartFragment(
@@ -40,7 +48,9 @@ class TwoPanePreference : PreferenceHeaderFragmentCompat() {
             }
         } else if (caller !is MainPreferenceFragment || headerFragment.highlightedKey != pref.key) {
             startFragment(caller, pref)
-        } else false
+        } else {
+            false
+        }
         if (started && caller is MainPreferenceFragment) {
             caller.onLoadPreference(pref.key)
         }
@@ -55,9 +65,12 @@ class TwoPanePreference : PreferenceHeaderFragmentCompat() {
     private fun startFragment(
         caller: PreferenceFragmentCompat,
         pref: Preference
-    ) = if ((requireActivity() as PreferenceActivity).protectionCheck(pref)) {
-        super.onPreferenceStartFragment(caller, pref)
-    } else false
+    ) =
+        (requireActivity() as PreferenceActivity).protectionCheck(pref) &&
+            super.onPreferenceStartFragment(
+                caller,
+                pref
+            )
 
     fun startPerformProtection() {
         val pref = headerFragment.requirePreference<Preference>(PrefKey.CATEGORY_SECURITY)
@@ -70,7 +83,9 @@ class TwoPanePreference : PreferenceHeaderFragmentCompat() {
     }
 
     val headerFragment: MainPreferenceFragment
-        get() = childFragmentManager.findFragmentById(R.id.preferences_header) as MainPreferenceFragment
+        get() = childFragmentManager.findFragmentById(
+            R.id.preferences_header
+        ) as MainPreferenceFragment
 
     inline fun <reified F : BasePreferenceFragment?> getDetailFragment(): F? = childFragmentManager
         .findFragmentById(R.id.preferences_detail) as? F
@@ -83,7 +98,6 @@ class TwoPanePreference : PreferenceHeaderFragmentCompat() {
             override fun onPanelClosed(panel: View) {
                 activity?.setTitle(org.totschnig.myexpenses.R.string.settings_label)
             }
-
         })
 
         slidingPaneLayout.doOnLayout {
@@ -108,19 +122,17 @@ class TwoPanePreference : PreferenceHeaderFragmentCompat() {
     }
 
     fun doHome(): Boolean =
-        if (slidingPaneLayout.isSlideable) {
-            if (childFragmentManager.backStackEntryCount > 0) {
-                childFragmentManager.popBackStackImmediate()
-                ensureTitle()
-                true
-            } else {
-                slidingPaneLayout.closePane().also {
-                    if (it) {
-                        setHeaderFocusable(true)
-                    }
+        slidingPaneLayout.isSlideable && if (childFragmentManager.backStackEntryCount > 0) {
+            childFragmentManager.popBackStackImmediate()
+            ensureTitle()
+            true
+        } else {
+            slidingPaneLayout.closePane().also {
+                if (it) {
+                    setHeaderFocusable(true)
                 }
             }
-        } else false
+        }
 
     companion object {
         const val KEY_INITIAL_SCREEN = "initialScreen"

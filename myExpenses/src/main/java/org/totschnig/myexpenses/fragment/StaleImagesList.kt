@@ -28,6 +28,7 @@ import android.view.ViewGroup
 import android.widget.AdapterView
 import android.widget.ImageView
 import android.widget.SimpleCursorAdapter
+import androidx.core.net.toUri
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -37,6 +38,7 @@ import androidx.loader.content.CursorLoader
 import androidx.loader.content.Loader
 import com.evernote.android.state.State
 import com.evernote.android.state.StateSaver
+import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -53,7 +55,6 @@ import org.totschnig.myexpenses.util.ui.attachmentInfoMap
 import org.totschnig.myexpenses.util.ui.setAttachmentInfo
 import org.totschnig.myexpenses.viewmodel.StaleImagesViewModel
 import org.totschnig.myexpenses.viewmodel.data.AttachmentInfo
-import javax.inject.Inject
 
 class StaleImagesList : ContextualActionBarFragment(), LoaderManager.LoaderCallbacks<Cursor> {
     private lateinit var adapter: SimpleCursorAdapter
@@ -90,7 +91,7 @@ class StaleImagesList : ContextualActionBarFragment(), LoaderManager.LoaderCallb
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         StateSaver.saveInstanceState(this, outState)
-     }
+    }
 
     override fun onDestroyView() {
         super.onDestroyView()
@@ -100,7 +101,8 @@ class StaleImagesList : ContextualActionBarFragment(), LoaderManager.LoaderCallb
 
     override fun dispatchCommandMultiple(
         command: Int,
-        positions: SparseBooleanArray, itemIds: LongArray
+        positions: SparseBooleanArray,
+        itemIds: LongArray
     ): Boolean {
         if (super.dispatchCommandMultiple(command, positions, itemIds)) {
             return true
@@ -166,7 +168,7 @@ class StaleImagesList : ContextualActionBarFragment(), LoaderManager.LoaderCallb
         // Create an array to specify the fields we want to display in the list
         val from = arrayOf(KEY_URI)
 
-        // and an array of the fields we want to bind those fields to 
+        // and an array of the fields we want to bind those fields to
         val to = intArrayOf(R.id.image)
 
         // Now create a simple cursor adapter and set it to display
@@ -180,22 +182,29 @@ class StaleImagesList : ContextualActionBarFragment(), LoaderManager.LoaderCallb
         ) {
             override fun setViewImage(v: ImageView, value: String) {
                 if (v.tag != null && v.tag == value) {
-                    //already dealing with value; nothing to do
+                    // already dealing with value; nothing to do
                     return
                 }
                 lifecycleScope.launch {
-                    v.setAttachmentInfo(withContext(Dispatchers.IO) {
-                        attachmentInfoMap!!.getValue(
-                            Uri.parse(value)
-                        )
-                    })
+                    v.setAttachmentInfo(
+                        withContext(Dispatchers.IO) {
+                            attachmentInfoMap!!.getValue(
+                                value.toUri()
+                            )
+                        }
+                    )
                 }
                 v.tag = value
                 v.contentDescription = value
             }
         }
         binding.grid.onItemClickListener =
-            AdapterView.OnItemClickListener { _: AdapterView<*>?, _: View?, position: Int, _: Long ->
+            AdapterView.OnItemClickListener {
+                    _: AdapterView<*>?,
+                    _: View?,
+                    position: Int,
+                    _: Long
+                ->
                 (requireActivity() as ProtectedFragmentActivity).showSnackBar(
                     uriAtPosition(position).let {
                         attachmentInfoMap!!.getValue(it).file?.path ?: it.toString()
@@ -208,12 +217,14 @@ class StaleImagesList : ContextualActionBarFragment(), LoaderManager.LoaderCallb
         return binding.root
     }
 
-    override fun onCreateLoader(arg0: Int, arg1: Bundle?): Loader<Cursor> {
-        return CursorLoader(
-            requireActivity(),
-            TransactionProvider.STALE_IMAGES_URI, null, null, null, null
-        )
-    }
+    override fun onCreateLoader(arg0: Int, arg1: Bundle?): Loader<Cursor> = CursorLoader(
+        requireActivity(),
+        TransactionProvider.STALE_IMAGES_URI,
+        null,
+        null,
+        null,
+        null
+    )
 
     override fun onLoadFinished(arg0: Loader<Cursor>, c: Cursor) {
         imagesCursor = c
