@@ -7,7 +7,7 @@ import timber.log.Timber
 const val START_ACTION = "START_ACTION"
 const val RESTART_ACTION = "RESTART_ACTION"
 
-abstract class WebUiBinder: Binder() {
+abstract class WebUiBinder : Binder() {
     abstract fun getService(): IWebInputService?
 }
 
@@ -20,6 +20,7 @@ interface IWebInputService {
         fun log(message: String) {
             Timber.tag(TAG).w(message)
         }
+
         fun report(throwable: Throwable) {
             CrashHandler.report(throwable, TAG)
         }
