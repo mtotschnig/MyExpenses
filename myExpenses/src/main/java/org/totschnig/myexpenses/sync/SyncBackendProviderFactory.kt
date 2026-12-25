@@ -28,6 +28,7 @@ abstract class SyncBackendProviderFactory {
 
     companion object {
         const val ACTION_RECONFIGURE = "reconfigure"
+
         @JvmStatic
         suspend fun get(
             context: Context,

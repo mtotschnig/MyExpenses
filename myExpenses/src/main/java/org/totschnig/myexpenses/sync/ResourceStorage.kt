@@ -1,12 +1,12 @@
 package org.totschnig.myexpenses.sync
 
-import org.totschnig.myexpenses.util.io.getFileExtension
-import org.totschnig.myexpenses.util.io.getNameWithoutExtension
-import timber.log.Timber
 import java.io.FileNotFoundException
 import java.io.IOException
 import java.io.InputStream
 import java.util.regex.Pattern
+import org.totschnig.myexpenses.util.io.getFileExtension
+import org.totschnig.myexpenses.util.io.getNameWithoutExtension
+import timber.log.Timber
 
 interface ResourceStorage<Res> {
     companion object {
@@ -18,7 +18,9 @@ interface ResourceStorage<Res> {
     fun getCollection(collectionName: String, require: Boolean = false): Res?
 
     fun requireCollection(collectionName: String): Res = getCollection(collectionName, true)
-        ?: throw FileNotFoundException("${this::class.java}.getCollection(require = true) returned null")
+        ?: throw FileNotFoundException(
+            "${this::class.java}.getCollection(require = true) returned null"
+        )
 
     fun getInputStream(resource: Res): InputStream
 
@@ -38,16 +40,14 @@ interface ResourceStorage<Res> {
         return "_$shardNumber"
     }
 
-    fun getSequenceFromFileName(fileName: String?): Int {
-        return fileName?.let {
-            try {
-                getNameWithoutExtension(fileName).takeIf { it.isNotEmpty() && it.startsWith("_") }
-                    ?.substring(1)?.toInt()
-            } catch (e: NumberFormatException) {
-                null
-            }
-        } ?: 0
-    }
+    fun getSequenceFromFileName(fileName: String?): Int = fileName?.let {
+        try {
+            getNameWithoutExtension(fileName).takeIf { it.isNotEmpty() && it.startsWith("_") }
+                ?.substring(1)?.toInt()
+        } catch (_: NumberFormatException) {
+            null
+        }
+    } ?: 0
 
     fun isNewerJsonFile(sequenceNumber: Int, name: String): Boolean {
         val fileName = getNameWithoutExtension(name)
@@ -56,10 +56,10 @@ interface ResourceStorage<Res> {
             .matches() && fileName.substring(1).toInt() > sequenceNumber
     }
 
-    fun isAtLeastShardDir(shardNumber: Int, name: String): Boolean {
-        return FILE_PATTERN.matcher(name).matches() &&
-                name.substring(1).toInt() >= shardNumber
-    }
+    fun isAtLeastShardDir(shardNumber: Int, name: String): Boolean = FILE_PATTERN.matcher(
+        name
+    ).matches() &&
+        name.substring(1).toInt() >= shardNumber
 
     /**
      * return a list of pairs (shardNumber to resource) that were written after sequenceNumber
@@ -71,9 +71,13 @@ interface ResourceStorage<Res> {
             while (true) {
                 val nextShardResource = collectionForShard(nextShard)
                 if (nextShardResource != null) {
-                    log().i("Retrieving data for $nextShard (${nameForResource(nextShardResource)})")
+                    log().i(
+                        "Retrieving data for $nextShard (${nameForResource(nextShardResource)})"
+                    )
                     childrenForCollection(nextShardResource)
-                        .sortedBy { nameForResource(it)?.let { name -> getSequenceFromFileName(name) } }
+                        .sortedBy {
+                            nameForResource(it)?.let { name -> getSequenceFromFileName(name) }
+                        }
                         .filter {
                             nameForResource(it)?.let { name ->
                                 isNewerJsonFile(
@@ -91,7 +95,6 @@ interface ResourceStorage<Res> {
                 }
             }
         }
-
 
     /**
      * calculates the last sequence written to this storage
@@ -146,6 +149,6 @@ interface ResourceStorage<Res> {
                 )
             } ?: start
     }
-    fun log() = Timber.tag(SyncAdapter.TAG)
 
+    fun log() = Timber.tag(SyncAdapter.TAG)
 }

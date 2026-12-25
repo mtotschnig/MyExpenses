@@ -610,8 +610,8 @@ fun cacheSyncState(context: Context) {
             do {
                 val accountId = it.getLong(0)
                 val accountName = it.getString(1)
-                val localKey = SyncAdapter.KEY_LAST_SYNCED_LOCAL(accountId)
-                val remoteKey = SyncAdapter.KEY_LAST_SYNCED_REMOTE(accountId)
+                val localKey = SyncAdapter.keyLastSyncedLocal(accountId)
+                val remoteKey = SyncAdapter.keyLastSyncedRemote(accountId)
                 val account = getAccount(accountName)
                 try {
                     val localValue = accountManager.getUserData(account, localKey)

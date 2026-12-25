@@ -3,12 +3,13 @@ package org.totschnig.myexpenses.sync
 import android.content.Context
 import android.net.Uri
 import androidx.documentfile.provider.DocumentFile
+import java.io.FileNotFoundException
+import java.io.IOException
 import org.acra.util.StreamReader
 import org.totschnig.myexpenses.model2.Account
 import org.totschnig.myexpenses.sync.json.AccountMetaData
 import org.totschnig.myexpenses.util.io.FileCopyUtils
 import org.totschnig.myexpenses.util.io.getMimeType
-import java.io.*
 
 class StorageAccessFrameworkBackendProvider internal constructor(context: Context, uri: Uri) :
     AbstractSyncBackendProvider<DocumentFile>(context) {
@@ -63,7 +64,7 @@ class StorageAccessFrameworkBackendProvider internal constructor(context: Contex
 
     @Throws(IOException::class)
     override fun resetAccountData(uuid: String) {
-        //we do not set the member, this needs to be done through withAccount
+        // we do not set the member, this needs to be done through withAccount
         baseDir.findFile(uuid)?.takeIf { it.isDirectory }?.let { dir ->
             dir.listFiles().forEach {
                 it.delete()
@@ -74,9 +75,14 @@ class StorageAccessFrameworkBackendProvider internal constructor(context: Contex
     // currently not used
     override val sharedPreferencesName = "saf" // currently not used
 
-    override fun readFileContents(fromAccountDir: Boolean, fileName: String, maybeDecrypt: Boolean) =
+    override fun readFileContents(
+        fromAccountDir: Boolean,
+        fileName: String,
+        maybeDecrypt: Boolean
+    ) =
         (if (fromAccountDir) accountDir else baseDir).findFile(fileName)?.let { documentFile ->
-            contentResolver.openInputStream(documentFile.uri)?.use { StreamReader(maybeDecrypt(it, maybeDecrypt)).read() }
+            contentResolver.openInputStream(documentFile.uri)
+                ?.use { StreamReader(maybeDecrypt(it, maybeDecrypt)).read() }
         }
 
     @Throws(IOException::class)
@@ -116,7 +122,8 @@ class StorageAccessFrameworkBackendProvider internal constructor(context: Contex
 
     override fun isCollection(resource: DocumentFile) = resource.isDirectory
 
-    override fun getInputStream(resource: DocumentFile) = contentResolver.openInputStream(resource.uri) ?: throw IOException()
+    override fun getInputStream(resource: DocumentFile) =
+        contentResolver.openInputStream(resource.uri) ?: throw IOException()
 
     private fun getAccountMetaData(file: DocumentFile) = try {
         getAccountMetaDataFromInputStream(
@@ -152,15 +159,20 @@ class StorageAccessFrameworkBackendProvider internal constructor(context: Contex
         mimeType: String,
         maybeEncrypt: Boolean
     ) {
-        val file = (folder.findFile(fileName) ?: folder.createFile(mimeType, fileName)
-        ?: throw IOException())
+        val file = (
+            folder.findFile(fileName) ?: folder.createFile(mimeType, fileName)
+                ?: throw IOException()
+            )
         saveFileContents(file, fileContents, maybeEncrypt)
     }
 
     @Throws(IOException::class)
     private fun saveFileContents(file: DocumentFile, fileContents: String, maybeEncrypt: Boolean) {
         try {
-            (contentResolver.openOutputStream(file.uri, "wt") ?: throw IOException("Failed to open output stream")).use { out ->
+            (
+                contentResolver.openOutputStream(file.uri, "wt")
+                    ?: throw IOException("Failed to open output stream")
+                ).use { out ->
                 (if (maybeEncrypt) maybeEncrypt(out) else out).bufferedWriter().use {
                     it.write(fileContents)
                 }

@@ -195,10 +195,8 @@ class GenericAccountService : Service() {
                 CrashHandler.report(it, "Provider", syncAccountName)
             }
 
-        fun getAccountNamesWithEncryption(context: Context): List<Pair<String, Boolean>> = getAccounts(
-            context
-        )
-            .map { account: Account ->
+        fun getAccountNamesWithEncryption(context: Context): List<Pair<String, Boolean>> =
+            getAccounts(context).map { account: Account ->
                 account.name to (
                     AccountManager.get(context)
                         .getUserData(account, KEY_ENCRYPTED) != null

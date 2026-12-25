@@ -68,9 +68,7 @@ class SyncService : Service() {
      * @param intent Calling intent
      * @return Binder handle for [SyncAdapter]
      */
-    override fun onBind(intent: Intent): IBinder? {
-        return sSyncAdapter!!.syncAdapterBinder
-    }
+    override fun onBind(intent: Intent): IBinder? = sSyncAdapter!!.syncAdapterBinder
 
     companion object {
         private val sSyncAdapterLock = Any()

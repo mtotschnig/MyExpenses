@@ -47,12 +47,12 @@ abstract class AbstractSyncBackendViewModel(application: Application) :
                     val syncAccount = getAccount(syncAccountName)
                     accountManager.setUserData(
                         syncAccount,
-                        SyncAdapter.KEY_LAST_SYNCED_LOCAL(account.first),
+                        SyncAdapter.keyLastSyncedLocal(account.first),
                         null
                     )
                     accountManager.setUserData(
                         syncAccount,
-                        SyncAdapter.KEY_LAST_SYNCED_REMOTE(account.first),
+                        SyncAdapter.keyLastSyncedRemote(account.first),
                         null
                     )
 

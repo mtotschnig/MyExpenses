@@ -29,7 +29,10 @@ class SyncDelegate(
     val featureManager: FeatureManager,
     val repository: Repository,
     val homeCurrency: CurrencyUnit,
-    val resolver: (accountId: Long, transactionUUid: String) -> Long = repository.contentResolver::findByAccountAndUuid,
+    val resolver: (
+        accountId: Long,
+        transactionUUid: String
+    ) -> Long = repository.contentResolver::findByAccountAndUuid
 ) {
 
     lateinit var account: Account
@@ -40,17 +43,20 @@ class SyncDelegate(
     fun writeRemoteChangesToDb(
         context: Context,
         provider: ContentProviderClient,
-        remoteChanges: List<TransactionChange>,
+        remoteChanges: List<TransactionChange>
     ) {
         if (remoteChanges.isNotEmpty()) {
             SyncContract.getSyncFile(context).writer().use { writer ->
-                writer.write(json.encodeToString(remoteChanges).also {
-                    Timber.d("Remote changes :\n%s", it)
-                })
+                writer.write(
+                    json.encodeToString(remoteChanges).also {
+                        Timber.d("Remote changes :\n%s", it)
+                    }
+                )
             }
             val result = provider.call(
                 METHOD_APPLY_CHANGES,
-                null, Bundle(3).apply {
+                null,
+                Bundle(3).apply {
                     putLong(KEY_ACCOUNTID, account.id)
                     putString(KEY_CURRENCY, account.currency)
                     putLong(KEY_TYPE, account.type!!.id)
@@ -78,8 +84,8 @@ class SyncDelegate(
             }
         }
 
-        //When a split transaction is changed, we do not necessarily have an entry for the parent, so we
-        //create one here
+        // When a split transaction is changed, we do not necessarily have an entry for the parent, so we
+        // create one here
         splitsPerUuid.keys.forEach { uuid: String ->
             if (!changeList.any { change: TransactionChange -> change.uuid == uuid }) {
                 splitsPerUuid[uuid]?.let { list ->
@@ -94,7 +100,9 @@ class SyncDelegate(
             }
         }
         return changeList.map { change: TransactionChange ->
-            if (change.type == TransactionChange.Type.unsplit) change else
+            if (change.type == TransactionChange.Type.unsplit) {
+                change
+            } else {
                 splitsPerUuid[change.uuid]?.let { parts ->
                     if (parts.all { it.parentUuid == change.uuid }) {
                         change.copy(splitParts = parts)
@@ -102,20 +110,20 @@ class SyncDelegate(
                         throw IllegalStateException("parts parentUuid does not match parents uuid")
                     }
                 } ?: change
+            }
         }
     }
 
-
     fun mergeChangeSets(
-        first: List<TransactionChange>, second: List<TransactionChange>,
+        first: List<TransactionChange>,
+        second: List<TransactionChange>
     ): Pair<List<TransactionChange>, List<TransactionChange>> {
-
-        //filter out changes made obsolete by later delete
+        // filter out changes made obsolete by later delete
         val deletedUuids = findDeletedUuids(first + second)
         var firstResult: List<TransactionChange> = filterDeleted(first, deletedUuids)
         var secondResult: List<TransactionChange> = filterDeleted(second, deletedUuids)
 
-        //merge update changes
+        // merge update changes
         val updatesPerUuid = HashMap<String, MutableList<TransactionChange>>()
         val mergesPerUuid = HashMap<String, TransactionChange>()
         (firstResult + secondResult)
@@ -137,7 +145,7 @@ class SyncDelegate(
 
     private fun ensureList(
         map: HashMap<String, MutableList<TransactionChange>>,
-        uuid: String,
+        uuid: String
     ): MutableList<TransactionChange> {
         var changesForUuid = map[uuid]
         if (changesForUuid == null) {
@@ -149,13 +157,11 @@ class SyncDelegate(
 
     private fun replaceByMerged(
         input: List<TransactionChange>,
-        mergedMap: HashMap<String, TransactionChange>,
-    ): List<TransactionChange> {
-        return input.map { change ->
-            change.takeIf { it.isCreateOrUpdate }?.nullifyIfNeeded(mergedMap[change.uuid])
-                ?: change
-        }.distinct()
-    }
+        mergedMap: HashMap<String, TransactionChange>
+    ): List<TransactionChange> = input.map { change ->
+        change.takeIf { it.isCreateOrUpdate }?.nullifyIfNeeded(mergedMap[change.uuid])
+            ?: change
+    }.distinct()
 
     /**
      * For all fields in a give change log entry, we compare if the final merged change has a different
@@ -165,39 +171,139 @@ class SyncDelegate(
     private fun TransactionChange.nullifyIfNeeded(merged: TransactionChange?): TransactionChange {
         if (merged == null) return this
         return this.copy(
-            comment = if (comment != null && merged.comment != null && merged.comment != comment) null else comment,
+            comment = if (comment != null && merged.comment != null &&
+                merged.comment != comment
+            ) {
+                null
+            } else {
+                comment
+            },
             date = if (date != null && merged.date != null && merged.date != date) null else date,
-            valueDate = if (valueDate != null && merged.valueDate != null && merged.valueDate != valueDate) null else valueDate,
-            amount = if (amount != null && merged.amount != null && merged.amount != amount) null else amount,
-            label = if ((label != null || categoryInfo != null) && (merged.label != null || merged.categoryInfo != null) && (merged.label != label || merged.categoryInfo != categoryInfo)) null else label,
-            categoryInfo = if ((label != null || categoryInfo != null) && (merged.label != null || merged.categoryInfo != null) && (merged.label != label || merged.categoryInfo != categoryInfo)) null else categoryInfo,
-            payeeName = if (payeeName != null && merged.payeeName != null && merged.payeeName != payeeName) null else payeeName,
-            transferAccount = if (transferAccount != null && merged.transferAccount != null && merged.transferAccount != transferAccount) null else transferAccount,
-            methodLabel = if (methodLabel != null && merged.methodLabel != null && merged.methodLabel != methodLabel) null else methodLabel,
-            crStatus = if (crStatus != null && merged.crStatus != null && merged.crStatus != crStatus) null else crStatus,
-            status = if (status != null && merged.status != null && merged.status != status) null else status,
-            referenceNumber = if (referenceNumber != null && merged.referenceNumber != null && merged.referenceNumber != referenceNumber) null else referenceNumber,
-            pictureUri = if ((pictureUri != null || attachments != null) && (merged.pictureUri != null || merged.attachments != null) && (merged.pictureUri != pictureUri || merged.attachments != attachments)) null else pictureUri,
-            attachments = if ((pictureUri != null || attachments != null) && (merged.pictureUri != null || merged.attachments != null) && (merged.pictureUri != pictureUri || merged.attachments != attachments)) null else attachments,
+            valueDate = if (valueDate != null && merged.valueDate != null &&
+                merged.valueDate != valueDate
+            ) {
+                null
+            } else {
+                valueDate
+            },
+            amount = if (amount != null && merged.amount != null &&
+                merged.amount != amount
+            ) {
+                null
+            } else {
+                amount
+            },
+            label = if ((label != null || categoryInfo != null) &&
+                (merged.label != null || merged.categoryInfo != null) &&
+                (merged.label != label || merged.categoryInfo != categoryInfo)
+            ) {
+                null
+            } else {
+                label
+            },
+            categoryInfo = if ((label != null || categoryInfo != null) &&
+                (merged.label != null || merged.categoryInfo != null) &&
+                (merged.label != label || merged.categoryInfo != categoryInfo)
+            ) {
+                null
+            } else {
+                categoryInfo
+            },
+            payeeName = if (payeeName != null && merged.payeeName != null &&
+                merged.payeeName != payeeName
+            ) {
+                null
+            } else {
+                payeeName
+            },
+            transferAccount = if (transferAccount != null && merged.transferAccount != null &&
+                merged.transferAccount != transferAccount
+            ) {
+                null
+            } else {
+                transferAccount
+            },
+            methodLabel = if (methodLabel != null && merged.methodLabel != null &&
+                merged.methodLabel != methodLabel
+            ) {
+                null
+            } else {
+                methodLabel
+            },
+            crStatus = if (crStatus != null && merged.crStatus != null &&
+                merged.crStatus != crStatus
+            ) {
+                null
+            } else {
+                crStatus
+            },
+            status = if (status != null && merged.status != null &&
+                merged.status != status
+            ) {
+                null
+            } else {
+                status
+            },
+            referenceNumber = if (referenceNumber != null && merged.referenceNumber != null &&
+                merged.referenceNumber != referenceNumber
+            ) {
+                null
+            } else {
+                referenceNumber
+            },
+            pictureUri = if ((pictureUri != null || attachments != null) &&
+                (merged.pictureUri != null || merged.attachments != null) &&
+                (merged.pictureUri != pictureUri || merged.attachments != attachments)
+            ) {
+                null
+            } else {
+                pictureUri
+            },
+            attachments = if ((pictureUri != null || attachments != null) &&
+                (merged.pictureUri != null || merged.attachments != null) &&
+                (merged.pictureUri != pictureUri || merged.attachments != attachments)
+            ) {
+                null
+            } else {
+                attachments
+            },
             splitParts = if (splitParts != null && merged.splitParts != null) {
                 splitParts.map { part ->
                     merged.splitParts.find { it.uuid == part.uuid }?.let { mergedPart ->
                         part.nullifyIfNeeded(mergedPart)
                     } ?: part
                 }
-            } else splitParts,
-            tags = if ((tags != null || tagsV2 != null) && (merged.tags != null || merged.tagsV2 != null) && (merged.tags != tags || merged.tagsV2 != tagsV2)) null else tags,
-            tagsV2 = if ((tags != null || tagsV2 != null) && (merged.tags != null || merged.tagsV2 != null) && (merged.tags != tags || merged.tagsV2 != tagsV2)) null else tagsV2
+            } else {
+                splitParts
+            },
+            tags = if ((tags != null || tagsV2 != null) &&
+                (merged.tags != null || merged.tagsV2 != null) &&
+                (merged.tags != tags || merged.tagsV2 != tagsV2)
+            ) {
+                null
+            } else {
+                tags
+            },
+            tagsV2 = if ((tags != null || tagsV2 != null) &&
+                (merged.tags != null || merged.tagsV2 != null) &&
+                (merged.tags != tags || merged.tagsV2 != tagsV2)
+            ) {
+                null
+            } else {
+                tagsV2
+            }
         )
     }
 
     private fun mergeChanges(input: List<TransactionChange>): List<TransactionChange> =
         input.groupBy(TransactionChange::uuid).flatMap { entry ->
             val (cudItems, specials) = entry.value.partition { it.isCUD }
-            if (cudItems.isEmpty()) specials else
+            if (cudItems.isEmpty()) {
+                specials
+            } else {
                 listOf(mergeUpdates(cudItems)) + specials
+            }
         }
-
 
     @VisibleForTesting
     fun mergeUpdates(changeList: List<TransactionChange>): TransactionChange {
@@ -214,7 +320,7 @@ class SyncDelegate(
 
     private fun mergeUpdate(
         initial: TransactionChange,
-        change: TransactionChange,
+        change: TransactionChange
     ): TransactionChange {
         check(initial.uuid == change.uuid) { "Can only merge changes with same uuid" }
         if (initial.isDelete) return initial
@@ -228,13 +334,17 @@ class SyncDelegate(
         if (change.amount != null) result = result.copy(amount = change.amount)
         if (change.label != null) result = result.copy(label = change.label)
         if (change.payeeName != null) result = result.copy(payeeName = change.payeeName)
-        if (change.transferAccount != null) result =
-            result.copy(transferAccount = change.transferAccount)
+        if (change.transferAccount != null) {
+            result =
+                result.copy(transferAccount = change.transferAccount)
+        }
         if (change.methodLabel != null) result = result.copy(methodLabel = change.methodLabel)
         if (change.crStatus != null) result = result.copy(crStatus = change.crStatus)
         if (change.status != null) result = result.copy(status = change.status)
-        if (change.referenceNumber != null) result =
-            result.copy(referenceNumber = change.referenceNumber)
+        if (change.referenceNumber != null) {
+            result =
+                result.copy(referenceNumber = change.referenceNumber)
+        }
         if (change.pictureUri != null) result = result.copy(pictureUri = change.pictureUri)
         if (change.splitParts != null) {
             val merged = mergeChanges((initial.splitParts ?: emptyList()) + change.splitParts)
@@ -244,7 +354,10 @@ class SyncDelegate(
         if (change.tagsV2 != null) result = result.copy(tagsV2 = change.tagsV2)
         if (change.attachments != null) result = result.copy(attachments = change.attachments)
         if (change.categoryInfo != null) result = result.copy(categoryInfo = change.categoryInfo)
-        if (change.equivalentAmount != null) result = result.copy(equivalentAmount = change.equivalentAmount)
+        if (change.equivalentAmount != null) {
+            result =
+                result.copy(equivalentAmount = change.equivalentAmount)
+        }
 
         return result.withCurrentTimeStamp()
     }
@@ -254,11 +367,9 @@ class SyncDelegate(
 
     private fun filterDeleted(
         input: List<TransactionChange>,
-        deletedUuids: List<String>,
-    ): List<TransactionChange> {
-        return input.filter { change: TransactionChange ->
-            change.isDelete || !deletedUuids.contains(change.uuid)
-        }
+        deletedUuids: List<String>
+    ): List<TransactionChange> = input.filter { change: TransactionChange ->
+        change.isDelete || !deletedUuids.contains(change.uuid)
     }
 
     fun findMetadataChange(input: List<TransactionChange>) =

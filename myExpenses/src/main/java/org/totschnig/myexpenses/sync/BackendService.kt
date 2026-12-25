@@ -45,13 +45,12 @@ enum class BackendService(
         true
     );
 
-
-    open fun isAvailable(context: Context) = if (DistributionHelper.isGithub) try {
+    open fun isAvailable(context: Context) = !DistributionHelper.isGithub || try {
         Class.forName(className, false, this::class.java.classLoader)
         true
     } catch (_: Exception) {
         false
-    } else true
+    }
 
     fun instantiate(): Result<SyncBackendProviderFactory> = kotlin.runCatching {
         Class.forName(className).getDeclaredConstructor()
@@ -60,9 +59,7 @@ enum class BackendService(
         CrashHandler.report(it)
     }
 
-    fun buildAccountName(extra: String): String {
-        return "$label - $extra"
-    }
+    fun buildAccountName(extra: String): String = "$label - $extra"
 
     companion object {
         fun forAccount(account: String) = kotlin.runCatching {
@@ -71,6 +68,5 @@ enum class BackendService(
         }
 
         fun allAvailable(context: Context) = entries.filter { it.isAvailable(context) }
-
     }
 }

@@ -4,16 +4,16 @@ import android.accounts.AccountManager
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import org.totschnig.myexpenses.R
-import org.totschnig.myexpenses.model2.Account
-import org.totschnig.myexpenses.model2.BudgetExport
-import org.totschnig.myexpenses.sync.json.AccountMetaData
-import org.totschnig.myexpenses.model2.CategoryExport
-import org.totschnig.myexpenses.sync.json.ChangeSet
-import org.totschnig.myexpenses.sync.json.TransactionChange
 import java.io.IOException
 import java.io.InputStream
 import java.security.GeneralSecurityException
+import org.totschnig.myexpenses.R
+import org.totschnig.myexpenses.model2.Account
+import org.totschnig.myexpenses.model2.BudgetExport
+import org.totschnig.myexpenses.model2.CategoryExport
+import org.totschnig.myexpenses.sync.json.AccountMetaData
+import org.totschnig.myexpenses.sync.json.ChangeSet
+import org.totschnig.myexpenses.sync.json.TransactionChange
 
 interface SyncBackendProvider {
     @Throws(IOException::class)
@@ -39,7 +39,8 @@ interface SyncBackendProvider {
     ): SequenceNumber
 
     val remoteAccountList: List<Result<AccountMetaData>>
-        @Throws(IOException::class) get
+        @Throws(IOException::class)
+        get
 
     @Throws(Exception::class)
     suspend fun setUp(
@@ -89,19 +90,25 @@ interface SyncBackendProvider {
     class EncryptionException private constructor(message: String) : Exception(message) {
         companion object {
             @JvmStatic
-            fun notEncrypted(context: Context): EncryptionException {
-                return EncryptionException(context.getString(R.string.sync_backend_is_not_encrypted))
-            }
+            fun notEncrypted(
+                context: Context
+            ): EncryptionException = EncryptionException(
+                context.getString(R.string.sync_backend_is_not_encrypted)
+            )
 
             @JvmStatic
-            fun encrypted(context: Context): EncryptionException {
-                return EncryptionException(context.getString(R.string.sync_backend_is_encrypted))
-            }
+            fun encrypted(
+                context: Context
+            ): EncryptionException = EncryptionException(
+                context.getString(R.string.sync_backend_is_encrypted)
+            )
 
             @JvmStatic
-            fun wrongPassphrase(context: Context): EncryptionException {
-                return EncryptionException(context.getString(R.string.sync_backend_wrong_passphrase))
-            }
+            fun wrongPassphrase(
+                context: Context
+            ): EncryptionException = EncryptionException(
+                context.getString(R.string.sync_backend_wrong_passphrase)
+            )
         }
     }
 }

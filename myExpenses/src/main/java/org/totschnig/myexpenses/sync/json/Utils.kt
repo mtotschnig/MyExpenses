@@ -1,7 +1,7 @@
 package org.totschnig.myexpenses.sync.json
 
-import kotlinx.serialization.json.Json
 import java.io.InputStream
+import kotlinx.serialization.json.Json
 
 object Utils {
     fun getChanges(inputStream: InputStream) =

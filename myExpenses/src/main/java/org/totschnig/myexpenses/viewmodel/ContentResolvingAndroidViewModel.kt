@@ -319,12 +319,12 @@ open class ContentResolvingAndroidViewModel(application: Application) :
                         val syncAccount = GenericAccountService.getAccount(it)
                         accountManager.setUserData(
                             syncAccount,
-                            SyncAdapter.KEY_LAST_SYNCED_LOCAL(accountId),
+                            SyncAdapter.keyLastSyncedLocal(accountId),
                             null
                         )
                         accountManager.setUserData(
                             syncAccount,
-                            SyncAdapter.KEY_LAST_SYNCED_REMOTE(accountId),
+                            SyncAdapter.keyLastSyncedRemote(accountId),
                             null
                         )
                     }
