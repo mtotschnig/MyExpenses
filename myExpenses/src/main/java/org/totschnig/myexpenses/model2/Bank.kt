@@ -2,6 +2,7 @@ package org.totschnig.myexpenses.model2
 
 import android.database.Cursor
 import android.os.Parcelable
+import java.io.Serializable
 import kotlinx.parcelize.Parcelize
 import org.totschnig.myexpenses.provider.KEY_BANK_NAME
 import org.totschnig.myexpenses.provider.KEY_BIC
@@ -13,7 +14,6 @@ import org.totschnig.myexpenses.provider.KEY_VERSION
 import org.totschnig.myexpenses.provider.getInt
 import org.totschnig.myexpenses.provider.getLong
 import org.totschnig.myexpenses.provider.getString
-import java.io.Serializable
 
 const val CURRENT_VERSION = 2
 
@@ -29,10 +29,8 @@ data class Bank(
      * holds the number of accounts linked to this bank
      */
     val count: Int = 0
-): Parcelable, Serializable {
-    override fun toString(): String {
-        return "$bankName ($userId)"
-    }
+) : Parcelable, Serializable {
+    override fun toString(): String = "$bankName ($userId)"
 
     companion object {
         fun fromCursor(cursor: Cursor) = Bank(

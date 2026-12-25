@@ -19,7 +19,7 @@ data class BudgetExport(
     val statusFilter: List<String>? = null,
     val tagFilter: List<String>? = null,
     val accountFilter: List<String>? = null,
-    val allocations: List<BudgetAllocationExport>  = emptyList()
+    val allocations: List<BudgetAllocationExport> = emptyList()
 )
 
 @Serializable

@@ -35,7 +35,7 @@ data class Category(
     val label: String = "",
     val icon: String? = null,
     val color: Int? = null,
-    val type: Byte? = null,
+    val type: Byte? = null
 ) : Parcelable
 
 @Keep
@@ -46,7 +46,7 @@ data class CategoryInfo(
     override val label: String,
     override val icon: String? = null,
     override val color: Int? = null,
-    override val type: Int? = null,
+    override val type: Int? = null
 ) : ICategoryInfo {
     companion object {
         fun fromCursor(cursor: Cursor): CategoryPath =
@@ -56,8 +56,11 @@ data class CategoryInfo(
                     it.getString(KEY_LABEL),
                     it.getStringOrNull(KEY_ICON),
                     it.getIntOrNull(KEY_COLOR),
-                    if (it.getLongOrNull(KEY_PARENTID) == null)
-                        it.getInt(KEY_TYPE) else null
+                    if (it.getLongOrNull(KEY_PARENTID) == null) {
+                        it.getInt(KEY_TYPE)
+                    } else {
+                        null
+                    }
                 )
             }.toList().asReversed()
     }
@@ -73,5 +76,5 @@ data class CategoryExport(
     override val icon: String? = null,
     override val color: Int? = null,
     override val type: Int? = null,
-    val children: List<CategoryExport>,
+    val children: List<CategoryExport>
 ) : ICategoryInfo

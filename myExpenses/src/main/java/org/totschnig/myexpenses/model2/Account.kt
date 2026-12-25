@@ -2,6 +2,7 @@ package org.totschnig.myexpenses.model2
 
 import android.content.Context
 import android.database.Cursor
+import java.io.Serializable
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.db2.Repository
 import org.totschnig.myexpenses.db2.createAccount
@@ -55,7 +56,6 @@ import org.totschnig.myexpenses.provider.getLongIfExists
 import org.totschnig.myexpenses.provider.getString
 import org.totschnig.myexpenses.provider.getStringOrNull
 import org.totschnig.myexpenses.viewmodel.data.DistributionAccountInfo
-import java.io.Serializable
 
 data class Account(
     override val id: Long = 0L,
@@ -82,7 +82,7 @@ data class Account(
     val dynamicExchangeRates: Boolean = false,
     val parentId: Long? = null,
     val portfolioRole: Int = PORTFOLIO_NONE,
-    override val accountGrouping: AccountGrouping<*>? =  null
+    override val accountGrouping: AccountGrouping<*>? = null
 ) : DataBaseAccount(), Serializable, DistributionAccountInfo {
 
     override val flagId = flag?.id
@@ -94,7 +94,8 @@ data class Account(
     override fun label(context: Context, currencyContext: CurrencyContext) =
         when {
             isHomeAggregate -> context.getString(R.string.grand_total)
-            else -> when(accountGrouping) {
+
+            else -> when (accountGrouping) {
                 AccountGrouping.CURRENCY -> currencyContext[currency].title(context)
                 AccountGrouping.FLAG -> flag!!.title(context)
                 AccountGrouping.NONE -> context.getString(R.string.grand_total)
@@ -181,10 +182,14 @@ data class Account(
                 uuid = cursor.getString(KEY_UUID),
                 isSealed = cursor.getBoolean(KEY_SEALED),
                 exchangeRate = cursor.getDoubleIfExists(KEY_EXCHANGE_RATE) ?: 1.0,
-                grouping = if (sortBy == KEY_DATE) cursor.getEnum(
-                    KEY_GROUPING,
+                grouping = if (sortBy == KEY_DATE) {
+                    cursor.getEnum(
+                        KEY_GROUPING,
+                        Grouping.NONE
+                    )
+                } else {
                     Grouping.NONE
-                ) else Grouping.NONE,
+                },
                 sortBy = sortBy,
                 sortDirection = cursor.getEnum(KEY_SORT_DIRECTION, SortDirection.DESC),
                 bankId = cursor.getLongIfExists(KEY_BANK_ID),
