@@ -26,7 +26,7 @@ class AccountRemovedReceiver : BroadcastReceiver() {
         if (intent.action == AccountManager.ACTION_ACCOUNT_REMOVED &&
             accountType == GenericAccountService.ACCOUNT_TYPE &&
             prefHandler.getInt(PrefKey.CURRENT_VERSION, 0) > 0
-                ) {
+        ) {
             if (prefHandler.cloudStorage == accountName) {
                 prefHandler.cloudStorage = null
             }
@@ -34,10 +34,12 @@ class AccountRemovedReceiver : BroadcastReceiver() {
                 try {
                     val where = "$KEY_SYNC_ACCOUNT_NAME = ? "
                     context.contentResolver.update(
-                        TransactionProvider.ACCOUNTS_URI, ContentValues(1).apply {
+                        TransactionProvider.ACCOUNTS_URI,
+                        ContentValues(1).apply {
                             putNull(KEY_SYNC_ACCOUNT_NAME)
                         },
-                        where, arrayOf(accountName)
+                        where,
+                        arrayOf(accountName)
                     )
                 } catch (e: Exception) {
                     CrashHandler.report(e)

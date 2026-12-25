@@ -12,12 +12,18 @@ class BackupPurgeReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         when (intent.action) {
             AutoBackupWorker.ACTION_BACKUP_PURGE_CANCEL -> {
-                (context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager)?.cancel(
+                (
+                    context.getSystemService(
+                        Context.NOTIFICATION_SERVICE
+                    ) as? NotificationManager
+                    )?.cancel(
                     NOTIFICATION_AUTO_BACKUP
                 )
             }
+
             AutoBackupWorker.ACTION_BACKUP_PURGE -> {
-                WorkManager.getInstance(context).enqueue(OneTimeWorkRequestBuilder<BackupPurgeWorker>().build())
+                WorkManager.getInstance(context)
+                    .enqueue(OneTimeWorkRequestBuilder<BackupPurgeWorker>().build())
             }
         }
     }

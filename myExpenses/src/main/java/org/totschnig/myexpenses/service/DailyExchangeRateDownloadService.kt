@@ -5,10 +5,12 @@ import androidx.work.BackoffPolicy
 import androidx.work.Constraints
 import androidx.work.ExistingWorkPolicy
 import androidx.work.NetworkType
-import androidx.work.OneTimeWorkRequest
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
+import java.math.BigDecimal
+import java.util.concurrent.TimeUnit
+import javax.inject.Inject
 import kotlinx.coroutines.flow.first
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.db2.Repository
@@ -36,9 +38,6 @@ import org.totschnig.myexpenses.util.NotificationBuilderWrapper
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import org.totschnig.myexpenses.util.licence.LicenceHandler
 import timber.log.Timber
-import java.math.BigDecimal
-import java.util.concurrent.TimeUnit
-import javax.inject.Inject
 
 class DailyExchangeRateDownloadService(context: Context, workerParameters: WorkerParameters) :
     NotifyingBaseWorker(context, workerParameters) {
@@ -62,17 +61,18 @@ class DailyExchangeRateDownloadService(context: Context, workerParameters: Worke
     companion object {
         private const val WORK_NAME = "DailyExchangeRateService"
 
-        private fun buildWorkRequest(initialDelayMillis: Long?): OneTimeWorkRequest {
-            return OneTimeWorkRequestBuilder<DailyExchangeRateDownloadService>().apply {
+        private fun buildWorkRequest(initialDelayMillis: Long?) =
+            OneTimeWorkRequestBuilder<DailyExchangeRateDownloadService>().apply {
                 initialDelayMillis?.let {
                     setInitialDelay(it, TimeUnit.MILLISECONDS)
                 }
-                setConstraints(Constraints.Builder()
-                    .setRequiredNetworkType(NetworkType.CONNECTED)
-                    .build())
+                setConstraints(
+                    Constraints.Builder()
+                        .setRequiredNetworkType(NetworkType.CONNECTED)
+                        .build()
+                )
                 setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 40, TimeUnit.MINUTES)
             }.build()
-        }
 
         private fun WorkManager.cancelWork() = cancelUniqueWork(WORK_NAME)
 
@@ -110,10 +110,12 @@ class DailyExchangeRateDownloadService(context: Context, workerParameters: Worke
     override val notificationTitleResId = R.string.pref_category_exchange_rates
 
     override suspend fun doWork(): Result {
-
         if (!licenceHandler.hasTrialAccessTo(ContribFeature.AUTOMATIC_FX_DOWNLOAD)) {
             prefHandler.putBoolean(PrefKey.AUTOMATIC_EXCHANGE_RATE_DOWNLOAD, false)
-            ContribUtils.showContribNotification(applicationContext, ContribFeature.AUTOMATIC_FX_DOWNLOAD)
+            ContribUtils.showContribNotification(
+                applicationContext,
+                ContribFeature.AUTOMATIC_FX_DOWNLOAD
+            )
             return Result.failure()
         }
 
@@ -126,7 +128,9 @@ class DailyExchangeRateDownloadService(context: Context, workerParameters: Worke
         )
             ?.useAndMapToList {
                 val currency = it.getString(0)
-                prefHandler.getString("${AUTOMATIC_EXCHANGE_RATE_DOWNLOAD_PREF_KEY_PREFIX}${currency}")
+                prefHandler.getString(
+                    "${AUTOMATIC_EXCHANGE_RATE_DOWNLOAD_PREF_KEY_PREFIX}$currency"
+                )
                     ?.takeIf { it != SERVICE_DEACTIVATED }
                     ?.let { ExchangeRateApi.getByName(it) to currency }
             }
@@ -134,11 +138,13 @@ class DailyExchangeRateDownloadService(context: Context, workerParameters: Worke
             ?.groupBy({ it.first }, { it.second })
             ?.map { (source, symbols) ->
                 runCatching {
-                    Timber.d("Loading ${symbols.joinToString()} from $source (attempt $runAttemptCount)")
+                    Timber.d(
+                        "Loading ${symbols.joinToString()} from $source (attempt $runAttemptCount)"
+                    )
                     val apiKey =
                         (source as? ExchangeRateApi.SourceWithApiKey)?.requireApiKey(prefHandler)
                     val base = currencyContext.homeCurrencyString
-                    val (date,rates) = exchangeRateService.getLatest(
+                    val (date, rates) = exchangeRateService.getLatest(
                         source,
                         apiKey,
                         base,
@@ -161,7 +167,9 @@ class DailyExchangeRateDownloadService(context: Context, workerParameters: Worke
             if (runAttemptCount == 6) {
                 notify("Download of exchange rates failed five times. Giving up.")
                 Result.failure()
-            } else Result.retry()
+            } else {
+                Result.retry()
+            }
         } else {
             enqueueOrCancel(applicationContext, prefHandler)
             Result.success()

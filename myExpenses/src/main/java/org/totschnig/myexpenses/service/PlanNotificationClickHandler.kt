@@ -5,6 +5,8 @@ import android.app.NotificationManager
 import android.content.ContentValues
 import android.content.Intent
 import android.database.sqlite.SQLiteConstraintException
+import java.time.Instant
+import javax.inject.Inject
 import kotlinx.coroutines.runBlocking
 import org.totschnig.myexpenses.MyApplication
 import org.totschnig.myexpenses.R
@@ -20,10 +22,8 @@ import org.totschnig.myexpenses.provider.TransactionProvider
 import org.totschnig.myexpenses.util.ExchangeRateHandler
 import org.totschnig.myexpenses.util.NotificationBuilderWrapper
 import org.totschnig.myexpenses.viewmodel.PlanInstanceInfo
-import java.time.Instant
-import javax.inject.Inject
 
-//TODO migrate to WorkManager
+// TODO migrate to WorkManager
 class PlanNotificationClickHandler : IntentService("PlanNotificationClickHandler") {
 
     @Inject
@@ -81,7 +81,9 @@ class PlanNotificationClickHandler : IntentService("PlanNotificationClickHandler
                         )
                         builder.setAutoCancel(true)
                         resources.getQuantityString(
-                            R.plurals.save_transaction_from_template_success, 1, 1
+                            R.plurals.save_transaction_from_template_success,
+                            1,
+                            1
                         )
                     },
                     onFailure = {

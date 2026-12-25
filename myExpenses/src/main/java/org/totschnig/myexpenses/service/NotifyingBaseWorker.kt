@@ -16,7 +16,9 @@ import org.totschnig.myexpenses.util.TextUtils
 abstract class NotifyingBaseWorker(context: Context, workerParameters: WorkerParameters) :
     CoroutineWorker(context, workerParameters) {
     val notificationManager: NotificationManager
-        get() = applicationContext.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        get() = applicationContext.getSystemService(
+            Context.NOTIFICATION_SERVICE
+        ) as NotificationManager
     val wrappedContext: Context
     val prefHandler: PrefHandler
     val datastore: DataStore<Preferences>
@@ -40,8 +42,12 @@ abstract class NotifyingBaseWorker(context: Context, workerParameters: WorkerPar
     abstract val notificationId: Int
 
     protected fun buildMessage(message: CharSequence): NotificationBuilderWrapper =
-        NotificationBuilderWrapper.bigTextStyleBuilder(applicationContext,
-            channelId, notificationTitle, message)
+        NotificationBuilderWrapper.bigTextStyleBuilder(
+            applicationContext,
+            channelId,
+            notificationTitle,
+            message
+        )
 
     protected fun notify(notification: Notification) {
         notificationManager.notify(notificationId, notification)

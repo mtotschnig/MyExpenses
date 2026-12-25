@@ -11,10 +11,15 @@ import android.content.Intent
 import android.provider.CalendarContract
 import androidx.annotation.RequiresPermission
 import androidx.work.ExistingWorkPolicy
-import androidx.work.OneTimeWorkRequest
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
+import java.time.LocalDate
+import java.time.LocalTime
+import java.time.ZonedDateTime
+import java.time.temporal.ChronoUnit
+import java.util.concurrent.TimeUnit
+import javax.inject.Inject
 import org.totschnig.myexpenses.BuildConfig
 import org.totschnig.myexpenses.MyApplication
 import org.totschnig.myexpenses.R
@@ -35,9 +40,7 @@ import org.totschnig.myexpenses.provider.CalendarProviderProxy
 import org.totschnig.myexpenses.provider.INVALID_CALENDAR_ID
 import org.totschnig.myexpenses.provider.KEY_DATE
 import org.totschnig.myexpenses.provider.KEY_INSTANCEID
-import org.totschnig.myexpenses.provider.KEY_ROWID
 import org.totschnig.myexpenses.provider.KEY_TEMPLATEID
-import org.totschnig.myexpenses.provider.KEY_TRANSACTIONID
 import org.totschnig.myexpenses.provider.PlannerUtils
 import org.totschnig.myexpenses.util.ExchangeRateHandler
 import org.totschnig.myexpenses.util.ICurrencyFormatter
@@ -51,24 +54,21 @@ import org.totschnig.myexpenses.util.safeMessage
 import org.totschnig.myexpenses.util.toEpochMillis
 import org.totschnig.myexpenses.viewmodel.PlanInstanceInfo
 import timber.log.Timber
-import java.time.LocalDate
-import java.time.LocalTime
-import java.time.ZonedDateTime
-import java.time.temporal.ChronoUnit
-import java.util.concurrent.TimeUnit
-import javax.inject.Inject
-
 
 class PlanExecutor(context: Context, workerParameters: WorkerParameters) :
     NotifyingBaseWorker(context, workerParameters) {
     @Inject
     lateinit var currencyFormatter: ICurrencyFormatter
+
     @Inject
     lateinit var repository: Repository
+
     @Inject
     lateinit var plannerUtils: PlannerUtils
+
     @Inject
     lateinit var currencyContext: CurrencyContext
+
     @Inject
     lateinit var exchangeRateHandler: ExchangeRateHandler
 
@@ -93,13 +93,12 @@ class PlanExecutor(context: Context, workerParameters: WorkerParameters) :
         const val H24 = (24 * 60 * 60 * 1000).toLong()
         const val ADVANCE_DAYS = 30
 
-        private fun buildWorkRequest(initialDelayMillis: Long?): OneTimeWorkRequest {
-            return OneTimeWorkRequestBuilder<PlanExecutor>().apply {
+        private fun buildWorkRequest(initialDelayMillis: Long?) =
+            OneTimeWorkRequestBuilder<PlanExecutor>().apply {
                 initialDelayMillis?.let {
                     setInitialDelay(it, TimeUnit.MILLISECONDS)
                 }
             }.build()
-        }
 
         fun enqueueSelf(
             context: Context,
@@ -109,9 +108,14 @@ class PlanExecutor(context: Context, workerParameters: WorkerParameters) :
             val hasPermission = PermissionGroup.CALENDAR.hasPermission(context)
             val planCount = context.injector.repository().planCount()
             if (hasPermission && planCount > 0) {
-                val scheduledTime = if (forceImmediate) null else TimePreference.getScheduledTime(
-                    prefHandler, PrefKey.PLANNER_EXECUTION_TIME
-                )
+                val scheduledTime = if (forceImmediate) {
+                    null
+                } else {
+                    TimePreference.getScheduledTime(
+                        prefHandler,
+                        PrefKey.PLANNER_EXECUTION_TIME
+                    )
+                }
                 log("enqueueSelf %d", scheduledTime)
                 WorkManager.getInstance(context).enqueueUniqueWork(
                     WORK_NAME,
@@ -119,7 +123,11 @@ class PlanExecutor(context: Context, workerParameters: WorkerParameters) :
                     buildWorkRequest(scheduledTime)
                 )
             } else {
-                log("not enqueueing, has calendar permission: %b, planCount: %d", hasPermission, planCount)
+                log(
+                    "not enqueueing, has calendar permission: %b, planCount: %d",
+                    hasPermission,
+                    planCount
+                )
             }
         }
 
@@ -141,7 +149,9 @@ class PlanExecutor(context: Context, workerParameters: WorkerParameters) :
         notify(message)
     }
 
-    @RequiresPermission(allOf = [Manifest.permission.READ_CALENDAR, Manifest.permission.WRITE_CALENDAR])
+    @RequiresPermission(
+        allOf = [Manifest.permission.READ_CALENDAR, Manifest.permission.WRITE_CALENDAR]
+    )
     @SuppressLint("InlinedApi")
     override suspend fun doWork(): Result {
         val nowZDT = ZonedDateTime.now()
@@ -168,8 +178,8 @@ class PlanExecutor(context: Context, workerParameters: WorkerParameters) :
             logAndNotifyError("no planner set, nothing to do")
             return Result.failure()
         }
-        //we use an overlapping window of 5 minutes to prevent plans that are just created by the user while
-        //we are running from falling through
+        // we use an overlapping window of 5 minutes to prevent plans that are just created by the user while
+        // we are running from falling through
         val instancesFrom =
             (lastExecution - OVERLAPPING_WINDOW).coerceAtMost(beginningOfDay)
         if (nowMillis < instancesFrom) {
@@ -186,38 +196,45 @@ class PlanExecutor(context: Context, workerParameters: WorkerParameters) :
         val eventsUri = eventsUriBuilder.build()
         try {
             contentResolver.query(
-                eventsUri, null,
+                eventsUri,
+                null,
                 CalendarContract.Events.CALENDAR_ID + " = " + plannerCalendarId,
                 null,
                 CalendarContract.Instances.BEGIN + " ASC"
             )
         } catch (e: Exception) {
-            //} catch (SecurityException | IllegalArgumentException e) {
+            // } catch (SecurityException | IllegalArgumentException e) {
             report(e, TAG)
             notify(e.safeMessage)
-            //android.permission.READ_CALENDAR or android.permission.WRITE_CALENDAR missing (SecurityException)
-            //buggy calendar provider implementation on Sony (IllegalArgumentException)
-            //sqlite database not yet available observed on samsung GT-N7100 (SQLiteException)
+            // android.permission.READ_CALENDAR or android.permission.WRITE_CALENDAR missing (SecurityException)
+            // buggy calendar provider implementation on Sony (IllegalArgumentException)
+            // sqlite database not yet available observed on samsung GT-N7100 (SQLiteException)
             return Result.failure()
         }?.use { cursor ->
             if (cursor.moveToFirst()) {
                 val today = LocalDate.now()
                 while (!cursor.isAfterLast && !isStopped) {
                     val planId =
-                        cursor.getLong(cursor.getColumnIndexOrThrow(CalendarContract.Instances.EVENT_ID))
+                        cursor.getLong(
+                            cursor.getColumnIndexOrThrow(CalendarContract.Instances.EVENT_ID)
+                        )
                     val date =
-                        cursor.getLong(cursor.getColumnIndexOrThrow(CalendarContract.Instances.BEGIN))
+                        cursor.getLong(
+                            cursor.getColumnIndexOrThrow(CalendarContract.Instances.BEGIN)
+                        )
                     val localDate = epochMillis2LocalDate(date)
                     val diff = ChronoUnit.DAYS.between(today, localDate)
                     val instanceId = CalendarProviderProxy.calculateId(date)
-                    //2) check if they are part of a plan linked to a template
-                    //3) execute the template
+                    // 2) check if they are part of a plan linked to a template
+                    // 3) execute the template
                     log("found instance %d of plan %d", instanceId, planId)
-                    //TODO if we have multiple Event instances for one plan, we should maybe cache the template objects
-                    val template = repository.loadTemplateForPlanIfInstanceIsOpen(planId, instanceId)
+                    // TODO if we have multiple Event instances for one plan, we should maybe cache the template objects
+                    val template =
+                        repository.loadTemplateForPlanIfInstanceIsOpen(planId, instanceId)
                     if (!(template == null || template.data.sealed)) {
                         if (template.data.planExecutionAdvance >= diff) {
-                            val accountLabel = repository.getLabelForAccount(template.data.accountId)
+                            val accountLabel =
+                                repository.getLabelForAccount(template.data.accountId)
                             if (accountLabel != null) {
                                 log("belongs to template %d", template.id)
                                 var notification: Notification
@@ -232,7 +249,8 @@ class PlanExecutor(context: Context, workerParameters: WorkerParameters) :
                                     .setSmallIcon(R.drawable.ic_stat_notification_sigma)
                                     .setContentTitle(title)
                                 builder.setWhen(date)
-                                var content: String = template.data.categoryPath?.let { "$it : " } ?: ""
+                                var content: String =
+                                    template.data.categoryPath?.let { "$it : " } ?: ""
                                 content += currencyFormatter.formatMoney(
                                     Money(
                                         currencyContext[template.data.currency!!],
@@ -241,12 +259,24 @@ class PlanExecutor(context: Context, workerParameters: WorkerParameters) :
                                 )
                                 builder.setContentText(content)
                                 if (template.data.planExecutionAutomatic) {
-                                    val transaction = repository.createTransaction(template.instantiate(
-                                        currencyContext, exchangeRateHandler, PlanInstanceInfo(template.id, instanceId, date)
-                                    ))
-                                    repository.linkTemplateWithTransaction(template.id, transaction.id, instanceId)
+                                    val transaction = repository.createTransaction(
+                                        template.instantiate(
+                                            currencyContext,
+                                            exchangeRateHandler,
+                                            PlanInstanceInfo(template.id, instanceId, date)
+                                        )
+                                    )
+                                    repository.linkTemplateWithTransaction(
+                                        template.id,
+                                        transaction.id,
+                                        instanceId
+                                    )
 
-                                    resultIntent = prefHandler.createShowDetailsIntent(applicationContext, notificationId, transaction.data)
+                                    resultIntent = prefHandler.createShowDetailsIntent(
+                                        applicationContext,
+                                        notificationId,
+                                        transaction.data
+                                    )
                                     builder.setContentIntent(resultIntent)
                                     builder.setAutoCancel(true)
                                     notification = builder.build()
@@ -268,7 +298,9 @@ class PlanExecutor(context: Context, workerParameters: WorkerParameters) :
                                             .putExtra(
                                                 KEY_INSTANCEID,
                                                 instanceId
-                                            ) //we also put the title in the intent, because we need it while we update the notification
+                                            )
+                                            // we also put the title in the intent, because we need
+                                            // it while we update the notification
                                             .putExtra(KEY_TITLE, title)
                                     builder.addAction(
                                         R.drawable.ic_menu_close_clear_cancel,
@@ -277,7 +309,8 @@ class PlanExecutor(context: Context, workerParameters: WorkerParameters) :
                                             applicationContext,
                                             notificationId,
                                             cancelIntent,
-                                            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                                            PendingIntent.FLAG_UPDATE_CURRENT or
+                                                PendingIntent.FLAG_IMMUTABLE
                                         )
                                     )
                                     val editIntent: Intent =
@@ -303,7 +336,8 @@ class PlanExecutor(context: Context, workerParameters: WorkerParameters) :
                                         applicationContext,
                                         notificationId,
                                         editIntent,
-                                        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                                        PendingIntent.FLAG_UPDATE_CURRENT or
+                                            PendingIntent.FLAG_IMMUTABLE
                                     )
                                     builder.addAction(
                                         R.drawable.ic_menu_edit,
@@ -333,7 +367,8 @@ class PlanExecutor(context: Context, workerParameters: WorkerParameters) :
                                             applicationContext,
                                             notificationId,
                                             applyIntent,
-                                            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                                            PendingIntent.FLAG_UPDATE_CURRENT or
+                                                PendingIntent.FLAG_IMMUTABLE
                                         )
                                     )
                                     builder.setContentIntent(resultIntent)
@@ -353,7 +388,15 @@ class PlanExecutor(context: Context, workerParameters: WorkerParameters) :
                             )
                         }
                     } else {
-                        log(if (template == null) "Template.getInstanceForPlanIfInstanceIsOpen returned null, instance might already have been dealt with" else "Plan refers to a closed account or debt")
+                        log(
+                            if (template ==
+                                null
+                            ) {
+                                "Template.getInstanceForPlanIfInstanceIsOpen returned null, instance might already have been dealt with"
+                            } else {
+                                "Plan refers to a closed account or debt"
+                            }
+                        )
                     }
                     cursor.moveToNext()
                 }
