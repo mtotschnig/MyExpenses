@@ -33,7 +33,7 @@ import org.totschnig.myexpenses.provider.categoryTreeSelect
 @SerialName(KEY_CATID)
 data class CategoryCriterion(
     override val label: String,
-    override val values: List<Long>,
+    override val values: List<Long>
 ) : IdCriterion() {
     constructor(label: String = "", vararg values: Long) : this(label, values.toList())
 
@@ -52,22 +52,27 @@ data class CategoryCriterion(
     override fun getSelection(forExport: Boolean): String =
         if (operation === Operation.IS_NULL) {
             super.getSelection(false)
-        } else "$column IN (" + categoryTreeSelect(
-            sortOrder = null,
-            matches = null,
-            projection = arrayOf(KEY_ROWID),
-            selection = null,
-            rootExpression = "$KEY_ROWID ${Operation.IN.getOp(selectionArgs.size)}",
-            categorySeparator = null
-        ) + ")"
+        } else {
+            "$column IN (" + categoryTreeSelect(
+                sortOrder = null,
+                matches = null,
+                projection = arrayOf(KEY_ROWID),
+                selection = null,
+                rootExpression = "$KEY_ROWID ${Operation.IN.getOp(selectionArgs.size)}",
+                categorySeparator = null
+            ) + ")"
+        }
 
-    companion object: DisplayInfo {
+    companion object : DisplayInfo {
 
         fun fromStringExtra(extra: String) =
-            if (extra == "null") CategoryCriterion() else
+            if (extra == "null") {
+                CategoryCriterion()
+            } else {
                 parseStringExtra(extra)?.let {
                     CategoryCriterion(it.first, *it.second)
                 }
+            }
 
         override val title = R.string.category
         override val extendedTitle = R.string.search_category

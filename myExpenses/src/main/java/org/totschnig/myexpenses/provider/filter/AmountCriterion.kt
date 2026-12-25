@@ -20,6 +20,7 @@ package org.totschnig.myexpenses.provider.filter
 import android.content.Context
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Height
+import kotlin.math.absoluteValue
 import kotlinx.parcelize.IgnoredOnParcel
 import kotlinx.parcelize.Parcelize
 import kotlinx.serialization.SerialName
@@ -30,7 +31,6 @@ import org.totschnig.myexpenses.model.Money
 import org.totschnig.myexpenses.provider.KEY_AMOUNT
 import org.totschnig.myexpenses.provider.KEY_DISPLAY_AMOUNT
 import org.totschnig.myexpenses.util.formatMoney
-import kotlin.math.absoluteValue
 
 @Parcelize
 @Serializable
@@ -39,7 +39,7 @@ data class AmountCriterion(
     override val operation: Operation,
     override val values: List<Long>,
     private val currency: String,
-    val sign: Boolean,
+    val sign: Boolean
 ) : SimpleCriterion<Long>() {
 
     init {
@@ -71,18 +71,21 @@ data class AmountCriterion(
         val transformed = transformForUi()
         val amount1 = currencyFormatter.formatMoney(Money(currencyUnit, transformed.second[0]))
         return context.getString(if (sign) R.string.income else R.string.expense) + " " +
-                when (transformed.first) {
-                    Operation.EQ -> "= $amount1"
-                    Operation.GTE -> "≥ $amount1"
-                    Operation.LTE -> "<= $amount1"
-                    Operation.BTW -> context.getString(
-                        R.string.between_and,
-                        amount1,
-                        currencyFormatter.formatMoney(Money(currencyUnit, transformed.second[1]))
-                    )
+            when (transformed.first) {
+                Operation.EQ -> "= $amount1"
 
-                    else -> throw IllegalArgumentException()
-                }
+                Operation.GTE -> "≥ $amount1"
+
+                Operation.LTE -> "<= $amount1"
+
+                Operation.BTW -> context.getString(
+                    R.string.between_and,
+                    amount1,
+                    currencyFormatter.formatMoney(Money(currencyUnit, transformed.second[1]))
+                )
+
+                else -> throw IllegalArgumentException()
+            }
     }
 
     fun transformForUi(): Pair<Operation, Array<Long>> {
@@ -90,23 +93,33 @@ data class AmountCriterion(
         val value2 = values.getOrNull(1)?.absoluteValue
         return when (operation) {
             Operation.EQ, Operation.GTE -> operation to arrayOf(value1)
-            Operation.LTE -> if (!sign) Operation.GTE to arrayOf(value1)
-            else throw IllegalStateException("LTE for income not expected")
+
+            Operation.LTE -> if (!sign) {
+                Operation.GTE to arrayOf(value1)
+            } else {
+                throw IllegalStateException("LTE for income not expected")
+            }
 
             Operation.BTW -> when {
                 value1 == 0L -> Operation.LTE to arrayOf(value2!!)
+
                 value2 == 0L -> Operation.LTE to arrayOf(value1)
-                else -> operation to if (sign) arrayOf(value1, value2!!) else arrayOf(
-                    value2!!,
-                    value1
-                )
+
+                else -> operation to if (sign) {
+                    arrayOf(value1, value2!!)
+                } else {
+                    arrayOf(
+                        value2!!,
+                        value1
+                    )
+                }
             }
 
             else -> throw IllegalStateException("Operator not expected: " + operation.name)
         }
     }
 
-    companion object: DisplayInfo {
+    companion object : DisplayInfo {
 
         fun create(
             operation: Operation,
@@ -147,7 +160,10 @@ data class AmountCriterion(
                 }
 
                 Operation.EQ -> operation to listOf(longAmount1)
-                else -> throw UnsupportedOperationException("Operator not supported: " + operation.name)
+
+                else -> throw UnsupportedOperationException(
+                    "Operator not supported: " + operation.name
+                )
             }
         }
 
@@ -158,10 +174,11 @@ data class AmountCriterion(
                     operation = Operation.valueOf(values[0]),
                     currency = values[1],
                     sign = values[2] == "1",
-                    values = if (Operation.valueOf(values[0]) == Operation.BTW)
+                    values = if (Operation.valueOf(values[0]) == Operation.BTW) {
                         listOf(values[3].toLong(), values[4].toLong())
-                    else
+                    } else {
                         listOf(values[3].toLong())
+                    }
                 )
             } catch (_: NumberFormatException) {
                 null
@@ -172,6 +189,5 @@ data class AmountCriterion(
         override val extendedTitle = R.string.search_amount
         override val icon = Icons.Default.Height
         override val clazz = AmountCriterion::class
-
     }
 }

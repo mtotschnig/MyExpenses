@@ -304,16 +304,26 @@ abstract class BaseTransactionProvider : ContentProvider() {
             KEY_PAYEE_NAME,
             KEY_SEALED,
             KEY_EQUIVALENT_AMOUNT,
-            if (withSum) "coalesce((SELECT sum($debtSumExpression) FROM $CTE_TRANSACTION_AMOUNTS WHERE $KEY_DEBT_ID = $TABLE_DEBTS.$KEY_ROWID $exclusionClause),0) AS $KEY_SUM" else null,
-            if (withSum) "coalesce((SELECT sum($debtEquivalentSumExpression) FROM $CTE_TRANSACTION_AMOUNTS WHERE $KEY_DEBT_ID = $TABLE_DEBTS.$KEY_ROWID $exclusionClause),0) AS $KEY_EQUIVALENT_SUM" else null
+            if (withSum) {
+                """coalesce((SELECT sum($debtSumExpression) FROM $CTE_TRANSACTION_AMOUNTS WHERE $KEY_DEBT_ID = $TABLE_DEBTS.$KEY_ROWID $exclusionClause),0) AS $KEY_SUM"""
+            } else {
+                null
+            },
+            if (withSum) {
+                "coalesce((SELECT sum($debtEquivalentSumExpression) FROM $CTE_TRANSACTION_AMOUNTS WHERE $KEY_DEBT_ID = $TABLE_DEBTS.$KEY_ROWID $exclusionClause),0) AS $KEY_EQUIVALENT_SUM"
+            } else {
+                null
+            }
         ).toTypedArray()
     }
 
     private val debtSumExpression
-        get() = "CASE WHEN $TABLE_DEBTS.$KEY_CURRENCY == '$homeCurrency' AND $KEY_CURRENCY != '$homeCurrency' THEN $KEY_EQUIVALENT_AMOUNT ELSE $KEY_AMOUNT END"
+        get() =
+            """CASE WHEN $TABLE_DEBTS.$KEY_CURRENCY == '$homeCurrency' AND $KEY_CURRENCY != '$homeCurrency' THEN $KEY_EQUIVALENT_AMOUNT ELSE $KEY_AMOUNT END"""
 
     private val debtEquivalentSumExpression
-        get() = "CASE WHEN $KEY_CURRENCY != '$homeCurrency' THEN $KEY_EQUIVALENT_AMOUNT ELSE $KEY_AMOUNT END"
+        get() =
+            """CASE WHEN $KEY_CURRENCY != '$homeCurrency' THEN $KEY_EQUIVALENT_AMOUNT ELSE $KEY_AMOUNT END"""
 
     fun needsExtendedJoin(
         projection: Array<String>
@@ -332,15 +342,23 @@ abstract class BaseTransactionProvider : ContentProvider() {
         expandDisplayAmount: Boolean
     ) = projectionIn?.map {
         when (it) {
-            KEY_COMMENT -> if (shortenComment) "case when instr($KEY_COMMENT, X'0A') > 0 THEN substr($KEY_COMMENT, 1, instr($KEY_COMMENT, X'0A')-1) else $KEY_COMMENT end AS $it" else it
+            KEY_COMMENT -> if (shortenComment) {
+                "case when instr($KEY_COMMENT, X'0A') > 0 THEN substr($KEY_COMMENT, 1, instr($KEY_COMMENT, X'0A')-1) else $KEY_COMMENT end AS $it"
+            } else {
+                it
+            }
 
-            KEY_TRANSFER_PEER_PARENT -> "(SELECT $KEY_PARENTID FROM $TABLE_TRANSACTIONS peer WHERE peer.$KEY_ROWID = $table.$KEY_TRANSFER_PEER ) AS $it"
+            KEY_TRANSFER_PEER_PARENT ->
+                """(SELECT $KEY_PARENTID FROM $TABLE_TRANSACTIONS peer WHERE peer.$KEY_ROWID = $table.$KEY_TRANSFER_PEER ) AS $it"""
 
-            KEY_TRANSFER_PEER_IS_ARCHIVED -> "(SELECT $KEY_STATUS FROM $TABLE_TRANSACTIONS peer WHERE peer.$KEY_ROWID = $table.$KEY_TRANSFER_PEER ) = $STATUS_ARCHIVED AS $it"
+            KEY_TRANSFER_PEER_IS_ARCHIVED ->
+                """(SELECT $KEY_STATUS FROM $TABLE_TRANSACTIONS peer WHERE peer.$KEY_ROWID = $table.$KEY_TRANSFER_PEER ) = $STATUS_ARCHIVED AS $it"""
 
-            KEY_TRANSFER_PEER_IS_PORTFOLIO -> "(SELECT $KEY_IS_PORTFOLIO FROM $TABLE_ACCOUNTS WHERE $KEY_ROWID = (SELECT $KEY_ACCOUNTID FROM $TABLE_TRANSACTIONS peer WHERE peer.$KEY_ROWID = $table.$KEY_TRANSFER_PEER)) != $PORTFOLIO_NONE AS $it"
+            KEY_TRANSFER_PEER_IS_PORTFOLIO ->
+                """(SELECT $KEY_IS_PORTFOLIO FROM $TABLE_ACCOUNTS WHERE $KEY_ROWID = (SELECT $KEY_ACCOUNTID FROM $TABLE_TRANSACTIONS peer WHERE peer.$KEY_ROWID = $table.$KEY_TRANSFER_PEER)) != $PORTFOLIO_NONE AS $it"""
 
-            KEY_TRANSFER_AMOUNT -> "CASE WHEN $KEY_TRANSFER_PEER THEN (SELECT $KEY_AMOUNT FROM $TABLE_TRANSACTIONS WHERE $KEY_ROWID = $table.$KEY_TRANSFER_PEER) ELSE null END AS $it"
+            KEY_TRANSFER_AMOUNT ->
+                """CASE WHEN $KEY_TRANSFER_PEER THEN (SELECT $KEY_AMOUNT FROM $TABLE_TRANSACTIONS WHERE $KEY_ROWID = $table.$KEY_TRANSFER_PEER) ELSE null END AS $it"""
 
             KEY_SEALED -> checkSealedWithAlias(table)
 
@@ -1280,6 +1298,7 @@ abstract class BaseTransactionProvider : ContentProvider() {
             accountId == HOME_AGGREGATE_ID -> "$KEY_CURRENCY = ?" to AGGREGATE_HOME_CURRENCY_CODE
 
             else -> {
+                @Suppress("ktlint:standard:max-line-length")
                 "$KEY_CURRENCY = (select $KEY_CURRENCY from $TABLE_CURRENCIES where $KEY_ROWID = ?)" to
                     -accountId
             }
@@ -1413,8 +1432,12 @@ abstract class BaseTransactionProvider : ContentProvider() {
             ).map {
             when (it) {
                 KEY_LABEL -> KEY_CODE
-                KEY_OPENING_BALANCE -> "(SELECT $aggregateFunction($KEY_OPENING_BALANCE) $accountSelect)"
+
+                KEY_OPENING_BALANCE ->
+                    "(SELECT $aggregateFunction($KEY_OPENING_BALANCE) $accountSelect)"
+
                 KEY_CURRENCY -> KEY_CODE
+
                 else -> throw IllegalArgumentException("unknown column $it")
             } + " AS $it"
         }.toTypedArray()
@@ -1432,8 +1455,12 @@ abstract class BaseTransactionProvider : ContentProvider() {
             ).map {
             when (it) {
                 KEY_LABEL -> KEY_LABEL
-                KEY_OPENING_BALANCE -> "(SELECT $aggregateFunction($KEY_OPENING_BALANCE) $accountSelect)"
+
+                KEY_OPENING_BALANCE ->
+                    "(SELECT $aggregateFunction($KEY_OPENING_BALANCE) $accountSelect)"
+
                 KEY_CURRENCY -> "'$AGGREGATE_HOME_CURRENCY_CODE'"
+
                 else -> throw IllegalArgumentException("unknown column $it")
             } + " AS $it"
         }.toTypedArray()
@@ -1451,8 +1478,12 @@ abstract class BaseTransactionProvider : ContentProvider() {
             ).map {
             when (it) {
                 KEY_LABEL -> KEY_FLAG_LABEL
-                KEY_OPENING_BALANCE -> "(SELECT $aggregateFunction($KEY_OPENING_BALANCE) $accountSelect)"
+
+                KEY_OPENING_BALANCE ->
+                    "(SELECT $aggregateFunction($KEY_OPENING_BALANCE) $accountSelect)"
+
                 KEY_CURRENCY -> "'$AGGREGATE_HOME_CURRENCY_CODE'"
+
                 else -> throw IllegalArgumentException("unknown column $it")
             } + " AS $it"
         }.toTypedArray()

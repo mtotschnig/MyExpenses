@@ -11,7 +11,7 @@
  *
  *   You should have received a copy of the GNU General Public License
  *   along with My Expenses.  If not, see <http://www.gnu.org/licenses/>.
- *   
+ *
  *   Based on Financisto (c) 2010 Denis Solonenko, made available
  *   under the terms of the GNU Public License v2.0
 */
@@ -25,10 +25,14 @@ import org.totschnig.myexpenses.util.Utils
 @Serializable
 sealed class TextCriterion : SimpleCriterion<String>() {
 
-    abstract val searchString : String?
+    abstract val searchString: String?
 
-    override fun getSelection(forExport: Boolean): String {
-        return if (searchString == null) "IFNULL(TRIM($column), '') = ''" else super.getSelection(forExport)
+    override fun getSelection(forExport: Boolean): String = if (searchString == null) {
+        "IFNULL(TRIM($column), '') = ''"
+    } else {
+        super.getSelection(
+            forExport
+        )
     }
 
     override val values: List<String>

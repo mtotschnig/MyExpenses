@@ -15,13 +15,11 @@ class ProtectedCursorLoader(
     selectionArgs: Array<out String>?,
     sortOrder: String?
 ) : CursorLoader(context, uri, projection, selection, selectionArgs, sortOrder) {
-    override fun loadInBackground(): Cursor? {
-        return try {
-            super.loadInBackground()
-        } catch (e: Exception) {
-            if (e is OperationCanceledException) throw e
-            CrashHandler.report(e)
-            null
-        }
+    override fun loadInBackground(): Cursor? = try {
+        super.loadInBackground()
+    } catch (e: Exception) {
+        if (e is OperationCanceledException) throw e
+        CrashHandler.report(e)
+        null
     }
 }

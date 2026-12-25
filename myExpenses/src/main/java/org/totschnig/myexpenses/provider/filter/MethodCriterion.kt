@@ -11,7 +11,7 @@
  *
  *   You should have received a copy of the GNU General Public License
  *   along with My Expenses.  If not, see <http://www.gnu.org/licenses/>.
- *   
+ *
  *   Based on Financisto (c) 2010 Denis Solonenko, made available
  *   under the terms of the GNU Public License v2.0
 */
@@ -37,6 +37,7 @@ data class MethodCriterion(
 
     @IgnoredOnParcel
     override val id = R.id.FILTER_METHOD_COMMAND
+
     @IgnoredOnParcel
     override val column = KEY_METHODID
 
@@ -45,12 +46,15 @@ data class MethodCriterion(
 
     override val shouldApplyToSplitTransactions get() = false
 
-    companion object: DisplayInfo {
+    companion object : DisplayInfo {
         fun fromStringExtra(extra: String) =
-            if (extra == "null") MethodCriterion() else
+            if (extra == "null") {
+                MethodCriterion()
+            } else {
                 parseStringExtra(extra)?.let {
                     MethodCriterion(it.first, *it.second)
                 }
+            }
 
         override val title = R.string.method
         override val extendedTitle = R.string.search_method

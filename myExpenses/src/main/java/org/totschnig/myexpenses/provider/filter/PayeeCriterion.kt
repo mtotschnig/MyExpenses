@@ -43,21 +43,22 @@ data class PayeeCriterion(
 
     @IgnoredOnParcel
     override val id: Int = R.id.FILTER_PAYEE_COMMAND
+
     @IgnoredOnParcel
     override val column = KEY_PAYEEID
 
     override val displayInfo: DisplayInfo
         get() = PayeeCriterion
 
-    override fun getSelection(forExport: Boolean): String {
-        return if (operation === Operation.IS_NULL) {
-            super.getSelection(false)
-        } else {
-            val selection = Operation.IN.getOp(values.size)
-            (column + " IN (SELECT " + KEY_ROWID + " FROM "
-                    + TABLE_PAYEES + " WHERE " + KEY_PARENTID + " " + selection + " OR "
-                    + KEY_ROWID + " " + selection + ")")
-        }
+    override fun getSelection(forExport: Boolean): String = if (operation === Operation.IS_NULL) {
+        super.getSelection(false)
+    } else {
+        val selection = Operation.IN.getOp(values.size)
+        (
+            column + " IN (SELECT " + KEY_ROWID + " FROM " +
+                TABLE_PAYEES + " WHERE " + KEY_PARENTID + " " + selection + " OR " +
+                KEY_ROWID + " " + selection + ")"
+            )
     }
 
     override val selectionArgs: Array<String>
@@ -65,12 +66,15 @@ data class PayeeCriterion(
 
     override val shouldApplyToSplitTransactions get() = false
 
-    companion object: DisplayInfo {
+    companion object : DisplayInfo {
         fun fromStringExtra(extra: String) =
-            if (extra == "null") PayeeCriterion() else
+            if (extra == "null") {
+                PayeeCriterion()
+            } else {
                 parseStringExtra(extra)?.let {
                     PayeeCriterion(it.first, *it.second)
                 }
+            }
 
         override val title = R.string.payer_or_payee
         override val extendedTitle = R.string.search_payee

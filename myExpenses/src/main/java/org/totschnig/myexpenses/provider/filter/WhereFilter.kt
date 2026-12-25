@@ -33,9 +33,11 @@ data class WhereFilter(val criteria: List<SimpleCriterion<*>> = emptyList()) {
     fun put(criterion: SimpleCriterion<*>): WhereFilter {
         val existing = indexOf(criterion.id)
         return if (existing > -1) {
-            copy(criteria = criteria.toMutableList().also {
-                it[existing] = criterion
-            })
+            copy(
+                criteria = criteria.toMutableList().also {
+                    it[existing] = criterion
+                }
+            )
         } else {
             copy(criteria = criteria + criterion)
         }

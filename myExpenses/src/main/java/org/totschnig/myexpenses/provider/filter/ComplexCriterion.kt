@@ -10,20 +10,32 @@ sealed class ComplexCriterion : Criterion {
     abstract val symbol: Char
     abstract val description: Int
     override fun getSelectionForParts(
-        tableName: String?,
-    ) = if (criteria.isEmpty()) "" else criteria.joinToString(" $operator ", prefix = "(", postfix = ")") {
-        it.getSelectionForParts(tableName)
+        tableName: String?
+    ) = if (criteria.isEmpty()) {
+        ""
+    } else {
+        criteria.joinToString(
+            " $operator ",
+            prefix = "(",
+            postfix = ")"
+        ) {
+            it.getSelectionForParts(tableName)
+        }
     }
 
     override fun getSelectionForParents(
         tableName: String?,
-        forExport: Boolean,
-    ) = if (criteria.isEmpty()) "" else criteria.joinToString(
-        separator = " $operator ",
-        prefix = "(",
-        postfix = ")"
-    ) {
-        it.getSelectionForParents(tableName, forExport)
+        forExport: Boolean
+    ) = if (criteria.isEmpty()) {
+        ""
+    } else {
+        criteria.joinToString(
+            separator = " $operator ",
+            prefix = "(",
+            postfix = ")"
+        ) {
+            it.getSelectionForParents(tableName, forExport)
+        }
     }
 
     override fun getSelectionArgs(queryParts: Boolean) =

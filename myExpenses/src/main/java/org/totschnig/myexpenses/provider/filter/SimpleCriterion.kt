@@ -75,10 +75,14 @@ sealed class SimpleCriterion<T : Any> : Criterion, Parcelable {
     private fun applyToSplitParts(selection: String, tableName: String) = buildList {
         add(selection)
         if (shouldApplyToSplitTransactions) {
-            add("($KEY_CATID = $SPLIT_CATID AND exists(select 1 from $tableName children WHERE  $KEY_PARENTID = $tableName.$KEY_ROWID AND ($selection)))")
+            add(
+                "($KEY_CATID = $SPLIT_CATID AND exists(select 1 from $tableName children WHERE  $KEY_PARENTID = $tableName.$KEY_ROWID AND ($selection)))"
+            )
         }
         if (shouldApplyToArchive) {
-            add("($KEY_STATUS = $STATUS_ARCHIVE AND exists(select 1 from $tableName children WHERE $KEY_PARENTID in ($tableName.$KEY_ROWID, (select $KEY_ROWID from $TABLE_TRANSACTIONS grandchildren where $KEY_PARENTID = $tableName.$KEY_ROWID)) AND ($selection)))")
+            add(
+                "($KEY_STATUS = $STATUS_ARCHIVE AND exists(select 1 from $tableName children WHERE $KEY_PARENTID in ($tableName.$KEY_ROWID, (select $KEY_ROWID from $TABLE_TRANSACTIONS grandchildren where $KEY_PARENTID = $tableName.$KEY_ROWID)) AND ($selection)))"
+            )
         }
     }.joinToString(separator = " OR ", prefix = "(", postfix = ")")
 
@@ -93,13 +97,21 @@ sealed class SimpleCriterion<T : Any> : Criterion, Parcelable {
      * @return selection wrapped in a way that is also finds split parts where parents are
      * matched by the criteria
      */
-    private fun applyToSplitParents(selection: String, tableName: String): String {
-        return "($selection OR exists(select 1 from $TABLE_TRANSACTIONS parents WHERE $KEY_ROWID = $tableName.$KEY_PARENTID AND ($selection)))"
-    }
+    private fun applyToSplitParents(
+        selection: String,
+        tableName: String
+    ): String =
+        """($selection OR exists(select 1 from $TABLE_TRANSACTIONS parents WHERE $KEY_ROWID = $tableName.$KEY_PARENTID AND ($selection)))"""
 
     override fun getSelectionArgs(queryParts: Boolean) = when {
-        queryParts || (shouldApplyToArchive xor shouldApplyToSplitTransactions ) -> selectionArgs + selectionArgs
-        shouldApplyToSplitTransactions && shouldApplyToArchive -> selectionArgs + selectionArgs + selectionArgs
+        queryParts || (shouldApplyToArchive xor shouldApplyToSplitTransactions) ->
+            selectionArgs +
+                selectionArgs
+
+        shouldApplyToSplitTransactions && shouldApplyToArchive ->
+            selectionArgs + selectionArgs +
+                selectionArgs
+
         else -> selectionArgs
     }
 
@@ -117,13 +129,9 @@ sealed class SimpleCriterion<T : Any> : Criterion, Parcelable {
         val EXTRA_SEPARATOR_ESCAPE_SAVE_REGEXP = "(?<!\\\\);".toRegex()
 
         @JvmStatic
-        fun escapeSeparator(`in`: String): String {
-            return `in`.replace(";", "\\;")
-        }
+        fun escapeSeparator(`in`: String): String = `in`.replace(";", "\\;")
 
         @JvmStatic
-        fun unescapeSeparator(`in`: String): String {
-            return `in`.replace("\\;", ";")
-        }
+        fun unescapeSeparator(`in`: String): String = `in`.replace("\\;", ";")
     }
 }

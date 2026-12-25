@@ -5,7 +5,6 @@ import android.os.Parcelable
 import androidx.compose.ui.graphics.vector.ImageVector
 import kotlinx.serialization.Serializable
 import org.totschnig.myexpenses.R
-import org.totschnig.myexpenses.provider.CTE_SEARCH
 
 @Serializable
 sealed interface Criterion : Parcelable {
@@ -33,17 +32,19 @@ sealed interface Criterion : Parcelable {
 
     val displaySymbol: Pair<Char, Int>
         get() = when (this) {
-            is SimpleCriterion<*> -> if (displayInfo.isPartial && !isNull)
+            is SimpleCriterion<*> -> if (displayInfo.isPartial && !isNull) {
                 '∋' to R.string.contains
-            else
+            } else {
                 '=' to R.string.filter_is
+            }
 
             is NotCriterion -> {
                 val base = criterion as? SimpleCriterion<*>
-                if (base?.displayInfo?.isPartial == true && !base.isNull)
+                if (base?.displayInfo?.isPartial == true && !base.isNull) {
                     '∌' to R.string.does_not_contain
-                else
+                } else {
                     '≠' to R.string.filter_is_not
+                }
             }
 
             else -> throw NotImplementedError("Nested complex not supported")

@@ -21,21 +21,23 @@ data class TagCriterion(
 ) : IdCriterion() {
     constructor(label: String, vararg values: Long) : this(label, values.toList())
 
-    override fun getSelection(forExport: Boolean): String =
-        "$KEY_ROWID IN (SELECT $KEY_TRANSACTIONID FROM $TABLE_TRANSACTIONS_TAGS WHERE ${super.getSelection(
-            false
-        )
-        })"
+    override fun getSelection(forExport: Boolean): String {
+        val selection = super.getSelection(false)
+        val result =
+            """$KEY_ROWID IN (SELECT $KEY_TRANSACTIONID FROM $TABLE_TRANSACTIONS_TAGS WHERE $selection)"""
+        return result
+    }
 
     @IgnoredOnParcel
     override val id = R.id.FILTER_TAG_COMMAND
+
     @IgnoredOnParcel
     override val column = KEY_TAGID
 
     override val displayInfo: DisplayInfo
         get() = TagCriterion
 
-    companion object: DisplayInfo {
+    companion object : DisplayInfo {
         fun fromStringExtra(extra: String) = parseStringExtra(extra)?.let {
             TagCriterion(it.first, *it.second)
         }

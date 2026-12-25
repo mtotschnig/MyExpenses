@@ -11,7 +11,7 @@
  *
  *   You should have received a copy of the GNU General Public License
  *   along with My Expenses.  If not, see <http://www.gnu.org/licenses/>.
- *   
+ *
  *   Based on Financisto (c) 2010 Denis Solonenko, made available
  *   under the terms of the GNU Public License v2.0
 */
@@ -25,13 +25,19 @@ import org.totschnig.myexpenses.util.crashreporting.CrashHandler.Companion.repor
 @Serializable
 sealed class IdCriterion : SimpleCriterion<Long>() {
 
-    abstract val label : String
+    abstract val label: String
 
     final override val operation
         get() = if (values.isEmpty()) Operation.IS_NULL else Operation.IN
 
-    override fun prettyPrint(context: Context): String {
-        return if (operation == Operation.IS_NULL) context.getString(R.string.unmapped) else label
+    override fun prettyPrint(context: Context): String = if (operation ==
+        Operation.IS_NULL
+    ) {
+        context.getString(
+            R.string.unmapped
+        )
+    } else {
+        label
     }
 
     companion object {
@@ -51,6 +57,5 @@ sealed class IdCriterion : SimpleCriterion<Long>() {
         private fun reportCannotParse(extra: String) {
             report(Exception("Cannot parse string extra $extra"))
         }
-
     }
 }

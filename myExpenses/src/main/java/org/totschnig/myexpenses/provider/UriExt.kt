@@ -5,7 +5,6 @@ import android.content.ContentResolver
 import android.content.ContentUris
 import android.content.Context
 import android.net.Uri
-import androidx.core.net.toFile
 import androidx.documentfile.provider.DocumentFile
 import org.totschnig.myexpenses.BuildConfig
 
@@ -23,7 +22,8 @@ fun Uri.withLimit(limit: Int, offset: Int? = null): Uri = buildUpon()
         }
     }.build()
 
-fun Uri.fileName(context: Context) = DocumentFile.fromSingleUri(context, this)!!.name ?: lastPathSegment!!
+fun Uri.fileName(context: Context) =
+    DocumentFile.fromSingleUri(context, this)!!.name ?: lastPathSegment!!
 
 fun Uri.fromSyncAdapter(): Uri = buildUpon()
     .appendQueryParameter(TransactionProvider.QUERY_PARAMETER_CALLER_IS_SYNCADAPTER, "1")

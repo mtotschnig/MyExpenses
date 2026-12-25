@@ -25,7 +25,8 @@ import org.totschnig.myexpenses.model.CrStatus
 import org.totschnig.myexpenses.preference.PrefHandler
 
 object DatabaseConstants {
-    private var isLocalized = false
+    @Volatile
+    private var localized: LocalizedConstants? = null
 
     @JvmField
     var weekStartsOn: Int = 0
@@ -41,26 +42,146 @@ object DatabaseConstants {
 
     @JvmField
     var nextWeekEndSqlite: Int = 0
-    lateinit var YEAR_OF_WEEK_START: String
-    lateinit var YEAR_OF_MONTH_START: String
-    lateinit var YEAR_OF_YEAR_START: String
-    lateinit var WEEK: String
-    lateinit var MONTH: String
-    lateinit var THIS_YEAR_OF_WEEK_START: String
-    lateinit var THIS_YEAR_OF_MONTH_START: String
-    lateinit var THIS_YEAR_OF_YEAR_START: String
-    lateinit var THIS_WEEK: String
-    lateinit var THIS_MONTH: String
-    lateinit var WEEK_START: String
-    lateinit var COUNT_FROM_WEEK_START_ZERO: String
-    lateinit var WEEK_START_JULIAN: String
-    lateinit var WEEK_MAX: String
 
     // in sqlite julian days are calculated from noon, in order to make sure that the returned julian day matches the day we need, we set the time to noon.
     private const val JULIAN_DAY_OFFSET = "'start of day','+12 hours'"
 
-    private lateinit var PROJECTION_BASE: Array<String>
-    private lateinit var PROJECTION_EXTENDED: Array<String>
+    private class LocalizedConstants(
+        locale: Locale,
+        context: Context,
+        prefHandler: PrefHandler
+    ) {
+        val weekStartsOn: Int = prefHandler.weekStartWithFallback(locale)
+        val monthStartsOn: Int = prefHandler.monthStart
+        val yearStartsOnMonth: Int
+        val yearStartsOnDay: Int
+        val monthDelta: Int = monthStartsOn - 1
+        val yearModifier: String
+        val pivotDay: String
+        val yearOffset: String
+        val nextWeekEndSqlite: Int
+
+        val yearOfWeekStart: String
+        val yearOfMonthStart: String
+        val yearOfYearStart: String
+        val weekStart: String
+        val thisYearOfWeekStart: String
+        val week: String
+        val month: String
+        val thisWeek: String
+        val thisMonth: String
+        val thisYearOfMonthStart: String
+        val thisYearOfYearStart: String
+        val countFromWeekStartZero: String
+        val weekStartJulian: String
+        val weekMax: String
+
+        val projectionBase: Array<String>
+        val projectionExtended: Array<String>
+
+        init {
+            val yearStart = prefHandler.yearStart
+            yearStartsOnMonth = yearStart.monthValue
+            yearStartsOnDay = yearStart.dayOfMonth
+            val yearMonthDelta = yearStartsOnMonth - 1
+            val yearDayDelta = yearStartsOnDay - 1
+            yearModifier = buildString {
+                if (yearMonthDelta > 0) append(", '-$yearMonthDelta month'")
+                if (yearDayDelta > 0) append(", '-$yearDayDelta day'")
+            }
+            val minimalDaysInFirstWeek = WeekFields.of(locale).minimalDaysInFirstWeek
+            pivotDay = if (minimalDaysInFirstWeek >= 4) "-01-04" else "-01-01"
+            yearOffset = if (minimalDaysInFirstWeek >= 4) "-3 day" else "0 day"
+            val maxDate = if (minimalDaysInFirstWeek >= 4) "%1\$d-12-28" else "%1\$d-12-25"
+
+            nextWeekEndSqlite = if (weekStartsOn == Calendar.SUNDAY) {
+                /*weekStartsOn Sunday*/
+                6
+            } else {
+                /* weekStartsOn Monday or Saturday*/
+                weekStartsOn - 2
+            }
+
+            yearOfWeekStart =
+                "CAST(strftime('%Y',date,'unixepoch','localtime','weekday $nextWeekEndSqlite', '$yearOffset') AS integer)"
+            yearOfMonthStart =
+                "CAST(strftime('%Y',date,'unixepoch','localtime','-$monthDelta day') AS integer)"
+            yearOfYearStart =
+                "CAST(strftime('%Y',date,'unixepoch','localtime'$yearModifier) AS integer)"
+            weekStart =
+                "date(date,'unixepoch','localtime','weekday $nextWeekEndSqlite', '-6 day')"
+            thisYearOfWeekStart =
+                "CAST(strftime('%Y','now','localtime','weekday $nextWeekEndSqlite', '$yearOffset') AS integer)"
+            week =
+                "CAST((julianday(date,'unixepoch','localtime','weekday $nextWeekEndSqlite', '-6 day') - julianday(date($yearOfWeekStart || '$pivotDay','weekday $nextWeekEndSqlite', '-6 day'))) / 7 + 1 AS integer)"
+            // convert to 0 based
+            month =
+                "CAST(strftime('%m',date,'unixepoch','localtime','-$monthDelta day') AS integer) - 1"
+            thisWeek =
+                "CAST((julianday('now','localtime','weekday $nextWeekEndSqlite', '-6 day') - julianday(date($thisYearOfWeekStart || '$pivotDay','weekday $nextWeekEndSqlite', '-6 day'))) / 7 + 1 AS integer)"
+            thisMonth =
+                "CAST(strftime('%m','now','localtime','-$monthDelta day') AS integer) - 1"
+            thisYearOfMonthStart =
+                "CAST(strftime('%Y','now','localtime','-$monthDelta day') AS integer)"
+            thisYearOfYearStart =
+                "CAST(strftime('%Y','now','localtime'$yearModifier) AS integer)"
+            countFromWeekStartZero =
+                "date('%1\$d$pivotDay','weekday $nextWeekEndSqlite', '-6 day', '+%2\$d day')"
+            weekStartJulian =
+                "julianday(date,'unixepoch','localtime',$JULIAN_DAY_OFFSET,'weekday $nextWeekEndSqlite', '-6 day')"
+            weekMax =
+                "CAST((julianday('$maxDate','weekday $nextWeekEndSqlite', '-6 day') - julianday(date('%1\$d$pivotDay','weekday $nextWeekEndSqlite', '-6 day'))) / 7 + 1 AS integer)"
+
+            projectionBase = arrayOf(
+                KEY_ROWID,
+                KEY_ACCOUNTID,
+                KEY_DATE,
+                KEY_VALUE_DATE,
+                "$KEY_AMOUNT AS $KEY_DISPLAY_AMOUNT",
+                KEY_COMMENT,
+                KEY_CATID,
+                KEY_PATH,
+                KEY_PAYEEID,
+                KEY_PAYEE_NAME,
+                KEY_TRANSFER_PEER,
+                KEY_TRANSFER_ACCOUNT,
+                TRANSFER_ACCOUNT_LABEL,
+                KEY_METHODID,
+                localizedLabelForPaymentMethod(
+                    context,
+                    KEY_METHOD_LABEL
+                ) + " AS " + KEY_METHOD_LABEL,
+                KEY_CR_STATUS,
+                KEY_REFERENCE_NUMBER,
+                "$yearOfWeekStart AS $KEY_YEAR_OF_WEEK_START",
+                "$yearOfMonthStart AS $KEY_YEAR_OF_MONTH_START",
+                "$yearOfYearStart AS $KEY_YEAR_OF_YEAR_START",
+                "$YEAR AS $KEY_YEAR",
+                "$month AS $KEY_MONTH",
+                "$week AS $KEY_WEEK",
+                "$DAY AS $KEY_DAY",
+                "$thisYearOfWeekStart AS $KEY_THIS_YEAR_OF_WEEK_START",
+                "$thisYearOfMonthStart AS $KEY_THIS_YEAR_OF_MONTH_START",
+                "$thisYearOfYearStart AS $KEY_THIS_YEAR_OF_YEAR_START",
+                "$THIS_YEAR AS $KEY_THIS_YEAR",
+                "$thisWeek AS $KEY_THIS_WEEK",
+                "$THIS_DAY AS $KEY_THIS_DAY",
+                "$weekStart AS $KEY_WEEK_START"
+            )
+
+            // extended
+            projectionExtended = arrayOf(
+                *projectionBase,
+                KEY_COLOR,
+                KEY_TRANSFER_PEER_PARENT,
+                KEY_STATUS,
+                KEY_ACCOUNT_LABEL,
+                KEY_ACCOUNT_TYPE,
+                KEY_TAGLIST,
+                KEY_PARENTID
+            )
+        }
+    }
 
     @JvmStatic
     fun buildLocalized(locale: Locale, myApplication: MyApplication) {
@@ -72,123 +193,29 @@ object DatabaseConstants {
         )
     }
 
-    private var monthDelta: Int = 0
-    private var yearModifier: String = ""
-    private var pivotDay: String = ""
-    private var yearOffset: String = ""
-
     fun buildLocalized(locale: Locale, context: Context, prefHandler: PrefHandler) {
-        weekStartsOn = prefHandler.weekStartWithFallback(locale)
-        monthStartsOn = prefHandler.monthStart
-        val yearStart = prefHandler.yearStart
-        yearStartsOnMonth = yearStart.monthValue
-        yearStartsOnDay = yearStart.dayOfMonth
-        monthDelta = monthStartsOn - 1
-        val yearMonthDelta = yearStartsOnMonth - 1
-        val yearDayDelta = yearStartsOnDay - 1
-        yearModifier = buildString {
-            if (yearMonthDelta > 0) append(", '-$yearMonthDelta month'")
-            if (yearDayDelta > 0) append(", '-$yearDayDelta day'")
-        }
-        val minimalDaysInFirstWeek = WeekFields.of(locale).minimalDaysInFirstWeek
-        pivotDay = if (minimalDaysInFirstWeek >= 4) "-01-04" else "-01-01"
-        yearOffset = if (minimalDaysInFirstWeek >= 4) "-3 day" else "0 day"
-        val maxDate = if (minimalDaysInFirstWeek >= 4) "%1\$d-12-28" else "%1\$d-12-25"
-
-        nextWeekEndSqlite = if (weekStartsOn == Calendar.SUNDAY) {
-            /*weekStartsOn Sunday*/
-            6
-        } else {
-            /* weekStartsOn Monday or Saturday*/
-            weekStartsOn - 2
-        }
-
-        YEAR_OF_WEEK_START =
-            "CAST(strftime('%Y',date,'unixepoch','localtime','weekday $nextWeekEndSqlite', '$yearOffset') AS integer)"
-        YEAR_OF_MONTH_START =
-            "CAST(strftime('%Y',date,'unixepoch','localtime','-$monthDelta day') AS integer)"
-        YEAR_OF_YEAR_START =
-            "CAST(strftime('%Y',date,'unixepoch','localtime'$yearModifier) AS integer)"
-        WEEK_START =
-            "date(date,'unixepoch','localtime','weekday $nextWeekEndSqlite', '-6 day')"
-        THIS_YEAR_OF_WEEK_START =
-            "CAST(strftime('%Y','now','localtime','weekday $nextWeekEndSqlite', '$yearOffset') AS integer)"
-        WEEK =
-            "CAST((julianday(date,'unixepoch','localtime','weekday $nextWeekEndSqlite', '-6 day') - julianday(date($YEAR_OF_WEEK_START || '$pivotDay','weekday $nextWeekEndSqlite', '-6 day'))) / 7 + 1 AS integer)"
-        // convert to 0 based
-        MONTH =
-            "CAST(strftime('%m',date,'unixepoch','localtime','-$monthDelta day') AS integer) - 1"
-        THIS_WEEK =
-            "CAST((julianday('now','localtime','weekday $nextWeekEndSqlite', '-6 day') - julianday(date($THIS_YEAR_OF_WEEK_START || '$pivotDay','weekday $nextWeekEndSqlite', '-6 day'))) / 7 + 1 AS integer)"
-        THIS_MONTH =
-            "CAST(strftime('%m','now','localtime','-$monthDelta day') AS integer) - 1"
-        THIS_YEAR_OF_MONTH_START =
-            "CAST(strftime('%Y','now','localtime','-$monthDelta day') AS integer)"
-        THIS_YEAR_OF_YEAR_START =
-            "CAST(strftime('%Y','now','localtime'$yearModifier) AS integer)"
-        COUNT_FROM_WEEK_START_ZERO =
-            "date('%1\$d$pivotDay','weekday $nextWeekEndSqlite', '-6 day', '+%2\$d day')"
-        WEEK_START_JULIAN =
-            "julianday(date,'unixepoch','localtime',$JULIAN_DAY_OFFSET,'weekday $nextWeekEndSqlite', '-6 day')"
-        WEEK_MAX =
-            "CAST((julianday('$maxDate','weekday $nextWeekEndSqlite', '-6 day') - julianday(date('%1\$d$pivotDay','weekday $nextWeekEndSqlite', '-6 day'))) / 7 + 1 AS integer)"
-        buildProjection(context)
-        isLocalized = true
+        buildLocalizedInternal(locale, context, prefHandler)
     }
 
-    fun buildProjection(context: Context) {
-        PROJECTION_BASE = arrayOf(
-            KEY_ROWID,
-            KEY_ACCOUNTID,
-            KEY_DATE,
-            KEY_VALUE_DATE,
-            "$KEY_AMOUNT AS $KEY_DISPLAY_AMOUNT",
-            KEY_COMMENT,
-            KEY_CATID,
-            KEY_PATH,
-            KEY_PAYEEID,
-            KEY_PAYEE_NAME,
-            KEY_TRANSFER_PEER,
-            KEY_TRANSFER_ACCOUNT,
-            TRANSFER_ACCOUNT_LABEL,
-            KEY_METHODID,
-            localizedLabelForPaymentMethod(context, KEY_METHOD_LABEL) + " AS " + KEY_METHOD_LABEL,
-            KEY_CR_STATUS,
-            KEY_REFERENCE_NUMBER,
-            "$YEAR_OF_WEEK_START AS $KEY_YEAR_OF_WEEK_START",
-            "$YEAR_OF_MONTH_START AS $KEY_YEAR_OF_MONTH_START",
-            "$YEAR_OF_YEAR_START AS $KEY_YEAR_OF_YEAR_START",
-            "$YEAR AS $KEY_YEAR",
-            "$MONTH AS $KEY_MONTH",
-            "$WEEK AS $KEY_WEEK",
-            "$DAY AS $KEY_DAY",
-            "$THIS_YEAR_OF_WEEK_START AS $KEY_THIS_YEAR_OF_WEEK_START",
-            "$THIS_YEAR_OF_MONTH_START AS $KEY_THIS_YEAR_OF_MONTH_START",
-            "$THIS_YEAR_OF_YEAR_START AS $KEY_THIS_YEAR_OF_YEAR_START",
-            "$THIS_YEAR AS $KEY_THIS_YEAR",
-            "$THIS_WEEK AS $KEY_THIS_WEEK",
-            "$THIS_DAY AS $KEY_THIS_DAY",
-            "$WEEK_START AS $KEY_WEEK_START"
+    private fun buildLocalizedInternal(
+        locale: Locale,
+        context: Context,
+        prefHandler: PrefHandler
+    ): LocalizedConstants = LocalizedConstants(locale, context, prefHandler).also {
+        weekStartsOn = it.weekStartsOn
+        monthStartsOn = it.monthStartsOn
+        yearStartsOnMonth = it.yearStartsOnMonth
+        yearStartsOnDay = it.yearStartsOnDay
+        nextWeekEndSqlite = it.nextWeekEndSqlite
+        localized = it
+    }
+
+    private fun ensureLocalized(): LocalizedConstants =
+        localized ?: buildLocalizedInternal(
+            Locale.getDefault(),
+            instance,
+            instance.appComponent.prefHandler()
         )
-
-        // extended
-        PROJECTION_EXTENDED = arrayOf(
-            *PROJECTION_BASE,
-            KEY_COLOR,
-            KEY_TRANSFER_PEER_PARENT,
-            KEY_STATUS,
-            KEY_ACCOUNT_LABEL,
-            KEY_ACCOUNT_TYPE,
-            KEY_TAGLIST,
-            KEY_PARENTID
-        )
-    }
-
-    private fun ensureLocalized() {
-        if (!isLocalized) {
-            buildLocalized(Locale.getDefault(), instance)
-        }
-    }
 
     // if we do not cast the result to integer, we would need to do the conversion in Java
     const val YEAR: String = "CAST(strftime('%Y',date,'unixepoch','localtime') AS integer)"
@@ -235,11 +262,11 @@ object DatabaseConstants {
 
     @JvmStatic
     fun yearOfWeekStartForColumn(dateColumn: String = KEY_DATE): String {
-        ensureLocalized()
+        val state = ensureLocalized()
         return if (dateColumn == KEY_DATE) {
-            YEAR_OF_WEEK_START
+            state.yearOfWeekStart
         } else {
-            "CAST(strftime('%Y',$dateColumn,'unixepoch','localtime','weekday $nextWeekEndSqlite', '$yearOffset') AS integer)"
+            "CAST(strftime('%Y',$dateColumn,'unixepoch','localtime','weekday ${state.nextWeekEndSqlite}', '${state.yearOffset}') AS integer)"
         }
     }
 
@@ -247,11 +274,11 @@ object DatabaseConstants {
         get() = yearOfMonthStartForColumn()
 
     fun yearOfMonthStartForColumn(dateColumn: String = KEY_DATE): String {
-        ensureLocalized()
+        val state = ensureLocalized()
         return if (dateColumn == KEY_DATE) {
-            YEAR_OF_MONTH_START
+            state.yearOfMonthStart
         } else {
-            "CAST(strftime('%Y',$dateColumn,'unixepoch','localtime','-$monthDelta day') AS integer)"
+            "CAST(strftime('%Y',$dateColumn,'unixepoch','localtime','-${state.monthDelta} day') AS integer)"
         }
     }
 
@@ -259,11 +286,11 @@ object DatabaseConstants {
         get() = yearOfYearStartForColumn()
 
     fun yearOfYearStartForColumn(dateColumn: String = KEY_DATE): String {
-        ensureLocalized()
+        val state = ensureLocalized()
         return if (dateColumn == KEY_DATE) {
-            YEAR_OF_YEAR_START
+            state.yearOfYearStart
         } else {
-            "CAST(strftime('%Y',$dateColumn,'unixepoch','localtime'$yearModifier) AS integer)"
+            "CAST(strftime('%Y',$dateColumn,'unixepoch','localtime'${state.yearModifier}) AS integer)"
         }
     }
 
@@ -273,12 +300,12 @@ object DatabaseConstants {
 
     @JvmStatic
     fun weekForColumn(dateColumn: String = KEY_DATE): String {
-        ensureLocalized()
+        val state = ensureLocalized()
         return if (dateColumn == KEY_DATE) {
-            WEEK
+            state.week
         } else {
             val yearOfWeekStartForColumn = yearOfWeekStartForColumn(dateColumn)
-            "CAST((julianday($dateColumn,'unixepoch','localtime','weekday $nextWeekEndSqlite', '-6 day') - julianday(date($yearOfWeekStartForColumn || '$pivotDay','weekday $nextWeekEndSqlite', '-6 day'))) / 7 + 1 AS integer)"
+            "CAST((julianday($dateColumn,'unixepoch','localtime','weekday ${state.nextWeekEndSqlite}', '-6 day') - julianday(date($yearOfWeekStartForColumn || '${state.pivotDay}','weekday ${state.nextWeekEndSqlite}', '-6 day'))) / 7 + 1 AS integer)"
         }
     }
 
@@ -286,11 +313,11 @@ object DatabaseConstants {
         get() = monthForColumn()
 
     fun monthForColumn(dateColumn: String = KEY_DATE): String {
-        ensureLocalized()
+        val state = ensureLocalized()
         return if (dateColumn == KEY_DATE) {
-            MONTH
+            state.month
         } else {
-            "CAST(strftime('%m',$dateColumn,'unixepoch','localtime','-$monthDelta day') AS integer) - 1"
+            "CAST(strftime('%m',$dateColumn,'unixepoch','localtime','-${state.monthDelta} day') AS integer) - 1"
         }
     }
 
@@ -309,40 +336,22 @@ object DatabaseConstants {
         }
 
     val thisYearOfWeekStart: String
-        get() {
-            ensureLocalized()
-            return THIS_YEAR_OF_WEEK_START
-        }
+        get() = ensureLocalized().thisYearOfWeekStart
 
     val thisYearOfMonthStart: String
-        get() {
-            ensureLocalized()
-            return THIS_YEAR_OF_MONTH_START
-        }
+        get() = ensureLocalized().thisYearOfMonthStart
 
     val thisYearOfYearStart: String
-        get() {
-            ensureLocalized()
-            return THIS_YEAR_OF_YEAR_START
-        }
+        get() = ensureLocalized().thisYearOfYearStart
 
     val weekStartJulian: String
-        get() {
-            ensureLocalized()
-            return WEEK_START_JULIAN
-        }
+        get() = ensureLocalized().weekStartJulian
 
     val thisWeek: String
-        get() {
-            ensureLocalized()
-            return THIS_WEEK
-        }
+        get() = ensureLocalized().thisWeek
 
     val thisMonth: String
-        get() {
-            ensureLocalized()
-            return THIS_MONTH
-        }
+        get() = ensureLocalized().thisMonth
 
     @JvmStatic
     val weekStart: String
@@ -350,20 +359,20 @@ object DatabaseConstants {
 
     @JvmStatic
     fun weekStartForColumn(dateColumn: String = KEY_DATE): String {
-        ensureLocalized()
+        val state = ensureLocalized()
         return if (dateColumn == KEY_DATE) {
-            WEEK_START
+            state.weekStart
         } else {
-            "date($dateColumn,'unixepoch','localtime','weekday $nextWeekEndSqlite', '-6 day')"
+            "date($dateColumn,'unixepoch','localtime','weekday ${state.nextWeekEndSqlite}', '-6 day')"
         }
     }
 
     fun weekStartJulianForColumn(dateColumn: String = KEY_DATE): String {
-        ensureLocalized()
+        val state = ensureLocalized()
         return if (dateColumn == KEY_DATE) {
-            WEEK_START_JULIAN
+            state.weekStartJulian
         } else {
-            "julianday($dateColumn,'unixepoch','localtime',$JULIAN_DAY_OFFSET,'weekday $nextWeekEndSqlite', '-6 day')"
+            "julianday($dateColumn,'unixepoch','localtime',$JULIAN_DAY_OFFSET,'weekday ${state.nextWeekEndSqlite}', '-6 day')"
         }
     }
 
@@ -383,28 +392,16 @@ object DatabaseConstants {
      * add (weekNumber)*7 days to get at the beginning of the week
      */
     val countFromWeekStartZero: String
-        get() {
-            ensureLocalized()
-            return COUNT_FROM_WEEK_START_ZERO
-        }
+        get() = ensureLocalized().countFromWeekStartZero
 
     val weekMax: String
-        get() {
-            ensureLocalized()
-            return WEEK_MAX
-        }
+        get() = ensureLocalized().weekMax
 
     @JvmStatic
     val projectionBase: Array<String>
-        get() {
-            ensureLocalized()
-            return PROJECTION_BASE
-        }
+        get() = ensureLocalized().projectionBase
 
     @JvmStatic
     val projectionExtended: Array<String>
-        get() {
-            ensureLocalized()
-            return PROJECTION_EXTENDED
-        }
+        get() = ensureLocalized().projectionExtended
 }

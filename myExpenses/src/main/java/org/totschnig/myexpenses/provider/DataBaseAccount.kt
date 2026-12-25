@@ -25,7 +25,7 @@ abstract class DataBaseAccount : AccountInfoWithGrouping {
 
     fun uriForTransactionList(
         shortenComment: Boolean = false,
-        extended: Boolean = true,
+        extended: Boolean = true
     ): Uri = uriBuilderForTransactionList(
         id,
         currency,
@@ -60,7 +60,7 @@ abstract class DataBaseAccount : AccountInfoWithGrouping {
             flag: Long? = null,
             accountGrouping: AccountGrouping<*>? = null,
             shortenComment: Boolean = false,
-            extended: Boolean = true,
+            extended: Boolean = true
         ): Uri.Builder = uriBuilderForTransactionList(shortenComment, extended)
             .appendQueryParameter(accountId, currency, type, flag, accountGrouping)
 
@@ -69,16 +69,16 @@ abstract class DataBaseAccount : AccountInfoWithGrouping {
             currency: String?,
             type: Long? = null,
             flag: Long? = null,
-            accountGrouping: AccountGrouping<*>? = null,
-        ): Pair<String, String>? = when (accountGrouping ?: when {
-            isHomeAggregate(accountId) -> AccountGrouping.NONE
-            accountId < 0 -> AccountGrouping.CURRENCY
-            else -> null
-        }) {
+            accountGrouping: AccountGrouping<*>? = null
+        ): Pair<String, String>? = when (
+            accountGrouping ?: when {
+                isHomeAggregate(accountId) -> AccountGrouping.NONE
+                accountId < 0 -> AccountGrouping.CURRENCY
+                else -> null
+            }
+        ) {
             null -> KEY_ACCOUNTID to accountId.toString()
-
             AccountGrouping.CURRENCY -> KEY_CURRENCY to currency!!
-
             AccountGrouping.TYPE -> KEY_ACCOUNT_TYPE to type!!.toString()
             AccountGrouping.FLAG -> KEY_FLAG to flag!!.toString()
             else -> null
@@ -89,7 +89,7 @@ abstract class DataBaseAccount : AccountInfoWithGrouping {
             currency: String?,
             type: Long? = null,
             flag: Long? = null,
-            accountGrouping: AccountGrouping<*>? = null,
+            accountGrouping: AccountGrouping<*>? = null
         ): Uri.Builder {
             queryParameter(accountId, currency, type, flag, accountGrouping)?.let {
                 appendQueryParameter(it.first, it.second)
@@ -97,10 +97,9 @@ abstract class DataBaseAccount : AccountInfoWithGrouping {
             return this
         }
 
-
         fun uriBuilderForTransactionList(
             shortenComment: Boolean,
-            extended: Boolean = true,
+            extended: Boolean = true
         ): Uri.Builder =
             (if (extended) EXTENDED_URI else TRANSACTIONS_URI)
                 .buildUpon().apply {

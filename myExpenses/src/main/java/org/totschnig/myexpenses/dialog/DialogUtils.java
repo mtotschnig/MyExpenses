@@ -16,7 +16,6 @@
 package org.totschnig.myexpenses.dialog;
 
 import android.app.Activity;
-import android.app.Dialog;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.DialogInterface;
@@ -41,7 +40,6 @@ import org.totschnig.myexpenses.activity.ProtectedFragmentActivity;
 import org.totschnig.myexpenses.preference.PrefHandler;
 import org.totschnig.myexpenses.preference.PrefKey;
 import org.totschnig.myexpenses.util.Utils;
-import org.totschnig.myexpenses.util.distrib.DistributionHelper;
 
 import java.util.Arrays;
 

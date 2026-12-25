@@ -35,8 +35,10 @@ data class CrStatusCriterion(override val values: List<CrStatus>) : SimpleCriter
 
     @IgnoredOnParcel
     override val id: Int = R.id.FILTER_STATUS_COMMAND
+
     @IgnoredOnParcel
     override val column = KEY_CR_STATUS
+
     @IgnoredOnParcel
     override val operation = Operation.IN
 
@@ -48,16 +50,18 @@ data class CrStatusCriterion(override val values: List<CrStatus>) : SimpleCriter
 
     override val shouldApplyToSplitTransactions get() = false
 
-    companion object: DisplayInfo {
+    companion object : DisplayInfo {
 
         fun fromStringExtra(extra: String) =
-            CrStatusCriterion(extra.split(EXTRA_SEPARATOR).mapNotNull {
-                try {
-                    CrStatus.valueOf(it)
-                } catch (_: IllegalArgumentException) {
-                    null
-                }
-            }.toList())
+            CrStatusCriterion(
+                extra.split(EXTRA_SEPARATOR).mapNotNull {
+                    try {
+                        CrStatus.valueOf(it)
+                    } catch (_: IllegalArgumentException) {
+                        null
+                    }
+                }.toList()
+            )
 
         override val title = R.string.status
         override val extendedTitle = R.string.search_status

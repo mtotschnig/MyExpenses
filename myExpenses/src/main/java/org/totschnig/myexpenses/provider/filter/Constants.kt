@@ -11,4 +11,5 @@ const val KEY_CRITERION = "criterion"
 val Activity.preSelected: List<Long>?
     get() = intent.getLongArrayExtra(KEY_SELECTION)?.toList()
 
-fun <T> Bundle.criterion(clazz: Class<T>): T? = BundleCompat.getParcelable(this, KEY_CRITERION, clazz)
+fun <T> Bundle.criterion(clazz: Class<T>): T? =
+    BundleCompat.getParcelable(this, KEY_CRITERION, clazz)

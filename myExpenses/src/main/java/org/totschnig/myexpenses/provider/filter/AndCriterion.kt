@@ -12,8 +12,10 @@ import org.totschnig.myexpenses.R
 data class AndCriterion(override val criteria: Set<Criterion>) : ComplexCriterion() {
     @IgnoredOnParcel
     override val operator = "AND"
+
     @IgnoredOnParcel
     override val symbol = '∧'
+
     @IgnoredOnParcel
     override val description = R.string.and
 }

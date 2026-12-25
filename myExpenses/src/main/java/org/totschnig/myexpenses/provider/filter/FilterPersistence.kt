@@ -22,7 +22,7 @@ const val KEY_FILTER = "filter"
 class FilterPersistence(
     val dataStore: DataStore<Preferences>,
     val prefKey: String,
-    scope: CoroutineScope? = null,
+    scope: CoroutineScope? = null
 ) {
 
     private val preferenceKey = stringPreferencesKey(prefKey)
@@ -31,7 +31,6 @@ class FilterPersistence(
         it[preferenceKey]?.let { Json.decodeFromString<Criterion?>(it) }
     }
     private val data = dataStore.data.map(mapper)
-
 
     val whereFilter: StateFlow<Criterion?> by lazy {
         data.stateIn(scope!!, SharingStarted.Lazily, null)
@@ -73,23 +72,32 @@ class FilterPersistence(
         }
     }
 
-
-    private fun Criterion.replaceWith(oldCriterion: SimpleCriterion<*>, newCriterion: SimpleCriterion<*>): Criterion =
+    private fun Criterion.replaceWith(
+        oldCriterion: SimpleCriterion<*>,
+        newCriterion: SimpleCriterion<*>
+    ): Criterion =
         when (this) {
-            is AndCriterion -> AndCriterion(criteria.map {
-                it.replaceWith(oldCriterion, newCriterion)
-            }.toSet())
+            is AndCriterion -> AndCriterion(
+                criteria.map {
+                    it.replaceWith(oldCriterion, newCriterion)
+                }.toSet()
+            )
 
-            is OrCriterion -> OrCriterion(criteria.map {
-                it.replaceWith(oldCriterion, newCriterion)
-            }.toSet())
+            is OrCriterion -> OrCriterion(
+                criteria.map {
+                    it.replaceWith(oldCriterion, newCriterion)
+                }.toSet()
+            )
 
             is NotCriterion -> if (criterion == oldCriterion) NotCriterion(newCriterion) else this
 
             else -> if (this == oldCriterion) newCriterion else this
         }
 
-    suspend fun replaceCriterion(oldCriterion: SimpleCriterion<*>, newCriterion: SimpleCriterion<*>) {
+    suspend fun replaceCriterion(
+        oldCriterion: SimpleCriterion<*>,
+        newCriterion: SimpleCriterion<*>
+    ) {
         update { oldValue -> oldValue?.replaceWith(oldCriterion, newCriterion) }
     }
 
@@ -97,23 +105,40 @@ class FilterPersistence(
         update { oldValue ->
             when (oldValue) {
                 null -> {
-                    CrashHandler.report(IllegalStateException("Criterion $criterion not found in null"))
+                    CrashHandler.report(
+                        IllegalStateException("Criterion $criterion not found in null")
+                    )
                     null
                 }
+
                 is ComplexCriterion -> {
                     val filtered = oldValue.criteria.filter { it != criterion }
                     if (filtered.size == oldValue.criteria.size) {
-                        CrashHandler.report(IllegalStateException("Criterion $criterion not found in $oldValue"))
+                        CrashHandler.report(
+                            IllegalStateException("Criterion $criterion not found in $oldValue")
+                        )
                         oldValue
                     } else {
                         when (filtered.size) {
                             0 -> null
-                            1 -> filtered.first() // Unwrap single criterion
-                            else -> if (oldValue is AndCriterion) AndCriterion(filtered.toSet()) else OrCriterion(filtered.toSet())
+
+                            1 -> filtered.first()
+
+                            // Unwrap single criterion
+                            else -> if (oldValue is AndCriterion) {
+                                AndCriterion(filtered.toSet())
+                            } else {
+                                OrCriterion(
+                                    filtered.toSet()
+                                )
+                            }
                         }
                     }
                 }
-                else -> if (oldValue == criterion) null else {
+
+                else -> if (oldValue == criterion) {
+                    null
+                } else {
                     CrashHandler.report(IllegalStateException("Criterion $criterion !=  $oldValue"))
                     oldValue
                 }

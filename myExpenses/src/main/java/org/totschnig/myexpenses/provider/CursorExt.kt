@@ -5,10 +5,10 @@ import androidx.core.database.getDoubleOrNull
 import androidx.core.database.getIntOrNull
 import androidx.core.database.getLongOrNull
 import androidx.core.database.getStringOrNull
+import java.time.LocalDate
 import org.totschnig.myexpenses.db2.Repository.Companion.RECORD_SEPARATOR
 import org.totschnig.myexpenses.util.enumValueOrDefault
 import org.totschnig.myexpenses.util.enumValueOrNull
-import java.time.LocalDate
 
 fun <T> Cursor.useAndMapToOne(mapper: (Cursor) -> T) = use {
     if (it.moveToFirst()) mapper(it) else null
@@ -59,10 +59,12 @@ fun Cursor.requireLong(column: String) = getLongOrNull(getColumnIndexOrThrow(col
 
 fun Cursor.getIntIfExists(column: String) =
     getColumnIndex(column).takeIf { it != -1 }?.let { getInt(it) }
+
 fun Cursor.getIntIfExistsOr0(column: String) = getIntIfExists(column) ?: 0
 
 fun Cursor.getLongIfExists(column: String) =
     getColumnIndex(column).takeIf { it != -1 }?.let { getLongOrNull(it) }
+
 fun Cursor.getLongIfExistsOr0(column: String) =
     getColumnIndex(column).takeIf { it != -1 }?.let { getLong(it) } ?: 0L
 
@@ -71,8 +73,8 @@ fun Cursor.getStringIfExists(column: String) =
 
 fun Cursor.getDoubleIfExists(column: String) =
     getColumnIndex(column).takeIf { it != -1 }?.let { getDoubleOrNull(it) }
-fun Cursor.getDoubleOrNull(column: String) = getDoubleOrNull(getColumnIndexOrThrow(column))
 
+fun Cursor.getDoubleOrNull(column: String) = getDoubleOrNull(getColumnIndexOrThrow(column))
 
 fun Cursor.getBoolean(column: String) = getInt(column) == 1
 fun Cursor.getBoolean(columnIndex: Int) = getInt(columnIndex) == 1

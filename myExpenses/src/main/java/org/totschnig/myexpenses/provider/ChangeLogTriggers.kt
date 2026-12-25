@@ -37,10 +37,10 @@ private val TRANSACTIONS_DELETE_TRIGGER_CREATE =
         END;"""
 
 /**
- * we ignore setting of exported flag
- * if account is changed, we need to delete transaction from one account, and add it to the other
- * if a new transfer is inserted, the first peer is updated, after second one is added, and we can skip this update here
- * during transfer update, uuid is temporarily set to null, we need to skip this change here, otherwise we run into SQLiteConstraintException
+ * We ignore setting of exported flag.
+ * If account is changed, we need to delete transaction from one account, and add it to the other.
+ * If a new transfer is inserted, the first peer is updated, after second one is added, and we can skip this update here.
+ * During transfer update, uuid is temporarily set to null, we need to skip this change here, otherwise we run into SQLiteConstraintException.
  */
 val TRANSACTIONS_UPDATE_TRIGGER_CREATE =
     """CREATE TRIGGER update_change_log AFTER UPDATE ON $TABLE_TRANSACTIONS WHEN 
@@ -123,7 +123,7 @@ fun SupportSQLiteDatabase.createOrRefreshEquivalentAmountTriggers() {
     execSQL("DROP TRIGGER IF EXISTS insert_equivalent_amount")
     execSQL("DROP TRIGGER IF EXISTS update_equivalent_amount")
 
-    //KEY_STATUS Is set to 0 by default, so we explicitly set it to null
+    // KEY_STATUS Is set to 0 by default, so we explicitly set it to null
     execSQL(
         """
 CREATE TRIGGER insert_equivalent_amount AFTER INSERT ON $TABLE_EQUIVALENT_AMOUNTS
@@ -134,7 +134,8 @@ CREATE TRIGGER insert_equivalent_amount AFTER INSERT ON $TABLE_EQUIVALENT_AMOUNT
         new.$KEY_EQUIVALENT_AMOUNT,
         ${sequenceNumberSelect("new", TABLE_EQUIVALENT_AMOUNTS)},
         null); END
-""")
+"""
+    )
 
     execSQL(
         """
@@ -147,5 +148,6 @@ CREATE TRIGGER update_equivalent_amount AFTER UPDATE ON $TABLE_EQUIVALENT_AMOUNT
         new.$KEY_EQUIVALENT_AMOUNT,
         ${sequenceNumberSelect("old", TABLE_EQUIVALENT_AMOUNTS)},
         null); END
-""")
+"""
+    )
 }

@@ -39,7 +39,9 @@ data class TransferCriterion(
 
     override fun getSelection(forExport: Boolean): String {
         val selection = operation.getOp(values.size)
-        return "$KEY_TRANSFER_PEER IS NOT NULL AND ($column $selection OR $KEY_ACCOUNTID $selection)"
+        val result =
+            """$KEY_TRANSFER_PEER IS NOT NULL AND ($column $selection OR $KEY_ACCOUNTID $selection)"""
+        return result
     }
 
     override val selectionArgs: Array<String>
@@ -47,13 +49,14 @@ data class TransferCriterion(
 
     @IgnoredOnParcel
     override val id = R.id.FILTER_TRANSFER_COMMAND
+
     @IgnoredOnParcel
     override val column = KEY_TRANSFER_ACCOUNT
 
     override val displayInfo: DisplayInfo
         get() = TransferCriterion
 
-    companion object: DisplayInfo{
+    companion object : DisplayInfo {
 
         fun fromStringExtra(extra: String) = parseStringExtra(extra)?.let {
             TransferCriterion(it.first, *it.second)

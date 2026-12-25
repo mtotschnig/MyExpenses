@@ -1,6 +1,7 @@
 package org.totschnig.myexpenses.provider.filter
 
 import androidx.annotation.CheckResult
+import java.time.format.DateTimeParseException
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.totschnig.myexpenses.preference.PrefHandler
 import org.totschnig.myexpenses.provider.KEY_AMOUNT
@@ -13,11 +14,10 @@ import org.totschnig.myexpenses.provider.KEY_PAYEEID
 import org.totschnig.myexpenses.provider.KEY_TAGID
 import org.totschnig.myexpenses.provider.KEY_TRANSFER_ACCOUNT
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
-import java.time.format.DateTimeParseException
 
 class FilterPersistenceLegacy(
     val prefHandler: PrefHandler,
-    private val keyTemplate: String,
+    private val keyTemplate: String
 ) {
     private val _whereFilter: MutableStateFlow<WhereFilter>
     val whereFilter: WhereFilter
@@ -84,5 +84,4 @@ class FilterPersistenceLegacy(
         }
 
     private fun prefNameForCriteria(columnName: String) = keyTemplate.format(columnName)
-
 }
