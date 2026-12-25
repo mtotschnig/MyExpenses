@@ -1,12 +1,12 @@
 package org.totschnig.myexpenses.retrofit
 
 import androidx.annotation.Keep
+import java.time.LocalDate
+import java.time.ZonedDateTime
 import retrofit2.http.GET
 import retrofit2.http.Header
 import retrofit2.http.Path
 import retrofit2.http.Query
-import java.time.LocalDate
-import java.time.ZonedDateTime
 
 interface CoinApi {
 
@@ -38,7 +38,11 @@ interface CoinApi {
     data class AllCurrentResult(val rates: List<ExchangeRateResult>)
 
     @Keep
-    data class ExchangeRateResult(val time: ZonedDateTime, val rate: Double, val asset_id_quote: String)
+    data class ExchangeRateResult(
+        val time: ZonedDateTime,
+        val rate: Double,
+        val asset_id_quote: String
+    )
 
     @Keep
     data class HistoryResult(val time_period_start: ZonedDateTime, val rate_close: Double)
