@@ -1,10 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <baseline version="1.0">
-    <file name="src/main/java/org/totschnig/myexpenses/task/GrisbiImportHelper.kt">
-        <error line="18" column="13" source="standard:property-naming" />
-        <error line="19" column="13" source="standard:property-naming" />
-        <error line="58" column="1" source="standard:final-newline" />
-    </file>
     <file name="src/main/java/org/totschnig/myexpenses/ui/AmountInput.kt">
         <error line="3" column="1" source="standard:import-ordering" />
         <error line="106" column="13" source="standard:multiline-if-else" />

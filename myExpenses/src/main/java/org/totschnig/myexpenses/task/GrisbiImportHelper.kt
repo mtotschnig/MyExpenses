@@ -1,5 +1,6 @@
 package org.totschnig.myexpenses.task
 
+import androidx.core.util.size
 import org.totschnig.myexpenses.db2.Repository
 import org.totschnig.myexpenses.db2.findCategory
 import org.totschnig.myexpenses.db2.saveCategory
@@ -15,19 +16,19 @@ object GrisbiImportHelper {
         var count = 0
         var total = 0
         var label: String
-        var main_id: Long
-        var sub_id: Long
-        val size = catTree.children().size()
+        var mainId: Long
+        var subId: Long
+        val size = catTree.children().size
         for (i in 0 until size) {
             val mainCat = catTree.children().valueAt(i)
             label = mainCat.label
             count++
-            main_id = task.repository.findCategory(label, null)
-            if (main_id != -1L) {
+            mainId = task.repository.findCategory(label, null)
+            if (mainId != -1L) {
                 Timber.i("category with label %s already defined", label)
             } else {
-                main_id = writeCategory(task.repository, label)
-                if (main_id != -1L) {
+                mainId = writeCategory(task.repository, label)
+                if (mainId != -1L) {
                     total++
                     if (count % 10 == 0) {
                         task.publishProgress(count)
@@ -38,12 +39,12 @@ object GrisbiImportHelper {
                     continue
                 }
             }
-            val subSize = mainCat.children().size()
+            val subSize = mainCat.children().size
             for (j in 0 until subSize) {
                 label = mainCat.children().valueAt(j).label
                 count++
-                sub_id = writeCategory(task.repository, label, main_id)
-                if (sub_id != -1L) {
+                subId = writeCategory(task.repository, label, mainId)
+                if (subId != -1L) {
                     total++
                 } else {
                     Timber.i("could not store sub category %s", label)
