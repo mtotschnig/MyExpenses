@@ -81,7 +81,7 @@
     <ID>CyclomaticComplexMethod:MyExpensesV2ViewModel.kt:MyExpensesV2ViewModel$private fun saveTradeInternal</ID>
     <ID>CyclomaticComplexMethod:OnboardingActivity.kt:OnboardingActivity$override fun onCreate</ID>
     <ID>CyclomaticComplexMethod:PartiesList.kt:PartiesList.PayeeAdapter$override fun onItemClick</ID>
-    <ID>CyclomaticComplexMethod:PlanExecutor.kt:PlanExecutor$@RequiresPermission(allOf = [Manifest.permission.READ_CALENDAR, Manifest.permission.WRITE_CALENDAR]) @SuppressLint("InlinedApi") override suspend fun doWork: Result</ID>
+    <ID>CyclomaticComplexMethod:PlanExecutor.kt:PlanExecutor$@RequiresPermission( allOf = [Manifest.permission.READ_CALENDAR, Manifest.permission.WRITE_CALENDAR] ) @SuppressLint("InlinedApi") override suspend fun doWork: Result</ID>
     <ID>CyclomaticComplexMethod:PortfolioSetupDialog.kt:@Composable fun PortfolioSetupDialog</ID>
     <ID>CyclomaticComplexMethod:PreferenceActivity.kt:PreferenceActivity$override fun onSharedPreferenceChanged</ID>
     <ID>CyclomaticComplexMethod:PriceHistory.kt:@Composable fun PriceListScreen</ID>
@@ -129,7 +129,6 @@
     <ID>CyclomaticComplexMethod:TransferDelegate.kt:TransferDelegate$override fun buildTransaction: TransactionEditData?</ID>
     <ID>CyclomaticComplexMethod:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$@Suppress("MagicNumber") fun upgrade</ID>
     <ID>CyclomaticComplexMethod:VersionInfo.kt:VersionInfo$fun getChanges: Array&lt;String&gt;?</ID>
-    <ID>EmptyDefaultConstructor:CriterionReachedDialogFragment.kt:CriterionReachedDialogFragment</ID>
     <ID>EmptyDefaultConstructor:GroupedSpinnerAdapter.kt:SpinnerItem</ID>
     <ID>EmptyFunctionBlock:AbstractRemoteViewsFactory.kt:AbstractRemoteViewsFactory${}</ID>
     <ID>EmptyFunctionBlock:AccountEdit.kt:AccountEdit${}</ID>
@@ -178,15 +177,13 @@
     <ID>ExceptionRaisedInUnexpectedLocation:EventRecurrence.kt:EventRecurrence$override fun hashCode: Int</ID>
     <ID>ExplicitItLambdaParameter:CSVParser.kt:CSVParser${ it -&gt; saveGetFromRecord(record, it).takeIf { it.isNotEmpty() }?.let { tagList -&gt; val tokenizer = StringTokenizer(tagList) tokenizer.quoteMatcher = StringMatcherFactory.INSTANCE.quoteMatcher() tokenizer.delimiterMatcher = StringMatcherFactory.INSTANCE.commaMatcher() with(tokenizer.tokenList.filterNotNull()) { transaction.addTags(this) tags.addAll(this) } } }</ID>
     <ID>ForbiddenComment:CalculatorInputTest.kt:CalculatorInputTest$// TODO: Add more tests:</ID>
-    <ID>ForbiddenComment:CalendarListPreferenceDialogFragmentCompat.kt:CalendarListPreferenceDialogFragmentCompat$//TODO: use Async Task Strict Mode violation</ID>
-    <ID>ForbiddenComment:ContextualActionBarFragment.kt:ContextualActionBarFragment.&lt;no name provided&gt;$//TODO:should we convert the flat positions here?</ID>
+    <ID>ForbiddenComment:CalendarListPreferenceDialogFragmentCompat.kt:CalendarListPreferenceDialogFragmentCompat$// TODO: use Async Task Strict Mode violation</ID>
+    <ID>ForbiddenComment:ContextualActionBarFragment.kt:ContextualActionBarFragment.&lt;no name provided&gt;$// TODO:should we convert the flat positions here?</ID>
     <ID>ForbiddenComment:EventRecurrence.kt:EventRecurrence$/* * From RFC 2445 section 4.3.10: * * recur = "FREQ"=freq *( * ; either UNTIL or COUNT may appear in a 'recur', * ; but UNTIL and COUNT MUST NOT occur in the same 'recur' * * ( ";" "UNTIL" "=" enddate ) / * ( ";" "COUNT" "=" 1*DIGIT ) / * * ; the rest of these keywords are optional, * ; but MUST NOT occur more than once * * ( ";" "INTERVAL" "=" 1*DIGIT ) / * ( ";" "BYSECOND" "=" byseclist ) / * ( ";" "BYMINUTE" "=" byminlist ) / * ( ";" "BYHOUR" "=" byhrlist ) / * ( ";" "BYDAY" "=" bywdaylist ) / * ( ";" "BYMONTHDAY" "=" bymodaylist ) / * ( ";" "BYYEARDAY" "=" byyrdaylist ) / * ( ";" "BYWEEKNO" "=" bywknolist ) / * ( ";" "BYMONTH" "=" bymolist ) / * ( ";" "BYSETPOS" "=" bysplist ) / * ( ";" "WKST" "=" weekday ) / * ( ";" x-name "=" text ) * ) * * The rule parts are not ordered in any particular sequence. * * Examples: * FREQ=MONTHLY;INTERVAL=2;COUNT=10;BYDAY=1SU,-1SU * FREQ=YEARLY;INTERVAL=4;BYMONTH=11;BYDAY=TU;BYMONTHDAY=2,3,4,5,6,7,8 * * Strategy: * (1) Split the string at ';' boundaries to get an array of rule "parts". * (2) For each part, find substrings for left/right sides of '=' (name/value). * (3) Call a &lt;name&gt;-specific parsing function to parse the &lt;value&gt; into an * output field. * * By keeping track of which names we've seen in a bit vector, we can verify the * constraints indicated above (FREQ appears first, none of them appear more than once -- * though x-[name] would require special treatment), and we have either UNTIL or COUNT * but not both. * * In general, RFC 2445 property names (e.g. "FREQ") and enumerations ("TU") must * be handled in a case-insensitive fashion, but case may be significant for other * properties. We don't have any case-sensitive values in RRULE, except possibly * for the custom "X-" properties, but we ignore those anyway. Thus, we can trivially * convert the entire string to upper case and then use simple comparisons. * * Differences from previous version: * - allows lower-case property and enumeration values [optional] * - enforces that FREQ appears first * - enforces that only one of UNTIL and COUNT may be specified * - allows (but ignores) X-* parts * - improved validation on various values (e.g. UNTIL timestamps) * - error messages are more specific * * TODO: enforce additional constraints listed in RFC 5545, notably the "N/A" entries * in section 3.3.10. For example, if FREQ=WEEKLY, we should reject a rule that * includes a BYMONTHDAY part. */</ID>
     <ID>ForbiddenComment:EventRecurrence.kt:EventRecurrence$/* TODO: replace with "if (freq != 0) throw" if nothing requires this */</ID>
     <ID>ForbiddenComment:EventRecurrence.kt:EventRecurrence.Companion$* Determines whether two integer arrays contain identical elements. * * * The native implementation over-allocated the arrays (and may have stuff left over from * a previous run), so we can't just check the arrays -- the separately-maintained count * field also matters. We assume that a null array will have a count of zero, and that the * array can hold as many elements as the associated count indicates. * * * TODO: replace this with Arrays.equals() when the old parser goes away.</ID>
-    <ID>ForbiddenComment:ImportSourceDialogFragment.kt:ImportSourceDialogFragment$//TODO: we should not depend on activity implementing MessageDialogListener</ID>
+    <ID>ForbiddenComment:ImportSourceDialogFragment.kt:ImportSourceDialogFragment$// TODO: we should not depend on activity implementing MessageDialogListener</ID>
     <ID>ForbiddenComment:TemplatesList.kt:TemplatesList.MyAdapter$// TODO: simplify confer TemplateWidget</ID>
-    <ID>FunctionNaming:SyncAdapter.kt:SyncAdapter.Companion$@JvmStatic fun KEY_LAST_SYNCED_LOCAL: String</ID>
-    <ID>FunctionNaming:SyncAdapter.kt:SyncAdapter.Companion$@JvmStatic fun KEY_LAST_SYNCED_REMOTE: String</ID>
     <ID>LargeClass:BaseActivity.kt:BaseActivity : AppCompatActivityMessageDialogListenerConfirmationDialogListenerPermissionCallbacksHostContribIFaceOnDialogResultListenerOnSharedPreferenceChangeListenerOcrHost</ID>
     <ID>LargeClass:BaseMyExpenses.kt:BaseMyExpenses&lt;T : MyExpensesViewModel&gt; : LaunchActivityHost</ID>
     <ID>LargeClass:BaseTransactionDatabase.kt:BaseTransactionDatabase : Callback</ID>
@@ -243,6 +240,7 @@
     <ID>LongMethod:ContribDialogFragment.kt:ContribDialogFragment$override fun onCreateDialog: Dialog</ID>
     <ID>LongMethod:CsvExporter.kt:CsvExporter$override fun TransactionDTO.marshall</ID>
     <ID>LongMethod:CsvImportParseFragment.kt:CsvImportParseFragment$override fun onCreateView: View</ID>
+    <ID>LongMethod:DailyExchangeRateDownloadService.kt:DailyExchangeRateDownloadService$override suspend fun doWork: Result</ID>
     <ID>LongMethod:DbConstants.kt:fun accountQueryCTE: String</ID>
     <ID>LongMethod:DbConstants.kt:fun accountQueryCTEV1: String</ID>
     <ID>LongMethod:DbConstants.kt:fun buildTransactionGroupCte: String</ID>
@@ -272,6 +270,7 @@
     <ID>LongMethod:ManageCurrencies.kt:ManageCurrencies$@OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3Api::class) override fun onCreate</ID>
     <ID>LongMethod:MoreDbUtils.kt:fun parseCategoriesFromXml: List&lt;CategoryTreeItem&gt;</ID>
     <ID>LongMethod:MoreDbUtils.kt:private fun setupCategoriesInternal: Pair&lt;Int, Int&gt;</ID>
+    <ID>LongMethod:MoreInfoDialogFragment.kt:MoreInfoDialogFragment$override fun onCreateDialog: Dialog</ID>
     <ID>LongMethod:MyExpensesV2.kt:MyExpensesV2$override fun onCreate</ID>
     <ID>LongMethod:MyExpensesV2ViewModel.kt:MyExpensesV2ViewModel$private fun saveAssetTransfer</ID>
     <ID>LongMethod:MyExpensesV2ViewModel.kt:MyExpensesV2ViewModel$private fun saveTradeInternal</ID>
@@ -279,7 +278,7 @@
     <ID>LongMethod:OnboardingActivity.kt:OnboardingActivity$override fun onReceiveSyncAccountData</ID>
     <ID>LongMethod:PartiesList.kt:PartiesList.PayeeAdapter$override fun onItemClick</ID>
     <ID>LongMethod:PartyListViewModel.kt:PartyListViewModel$fun mergeParties</ID>
-    <ID>LongMethod:PlanExecutor.kt:PlanExecutor$@RequiresPermission(allOf = [Manifest.permission.READ_CALENDAR, Manifest.permission.WRITE_CALENDAR]) @SuppressLint("InlinedApi") override suspend fun doWork: Result</ID>
+    <ID>LongMethod:PlanExecutor.kt:PlanExecutor$@RequiresPermission( allOf = [Manifest.permission.READ_CALENDAR, Manifest.permission.WRITE_CALENDAR] ) @SuppressLint("InlinedApi") override suspend fun doWork: Result</ID>
     <ID>LongMethod:PlanMonthFragment.kt:PlanMonthFragment.CaldroidCustomAdapter$override fun getView: View</ID>
     <ID>LongMethod:PlanNotificationClickHandler.kt:PlanNotificationClickHandler$@Deprecated("Deprecated in Java") override fun onHandleIntent</ID>
     <ID>LongMethod:PlannerFragment.kt:PlannerFragment.PlanInstanceViewHolder$fun bind</ID>
@@ -314,6 +313,7 @@
     <ID>LongMethod:SyncAdapter.kt:SyncAdapter$@SuppressLint("MissingPermission") override fun onPerformSync</ID>
     <ID>LongMethod:SyncAdapter.kt:SyncAdapter$@Throws(RemoteException::class) private fun getLocalChanges: List&lt;TransactionChange&gt;</ID>
     <ID>LongMethod:SyncBackendList.kt:SyncBackendList$override fun onContextItemSelected: Boolean</ID>
+    <ID>LongMethod:SyncDelegate.kt:SyncDelegate$private fun TransactionChange.nullifyIfNeeded: TransactionChange</ID>
     <ID>LongMethod:SyncHandler.kt:SyncHandler$fun collectOperations: ArrayList&lt;ContentProviderOperation&gt;</ID>
     <ID>LongMethod:SyncHandler.kt:SyncHandler$private fun TransactionChange.toContentValues: ContentValues</ID>
     <ID>LongMethod:SyncViewModel.kt:SyncViewModel$private suspend fun buildResult: Result&lt;SyncAccountData&gt;</ID>
@@ -363,9 +363,8 @@
     <ID>MagicNumber:BudgetActivity.kt:BudgetActivity$9f</ID>
     <ID>MagicNumber:CalendarListPreferenceDialogFragmentCompat.kt:CalendarListPreferenceDialogFragmentCompat$3</ID>
     <ID>MagicNumber:ColorUtils.kt:ColorUtils$0.5</ID>
-    <ID>MagicNumber:ColorUtils.kt:ColorUtils$0.5f</ID>
+    <ID>MagicNumber:ColorUtils.kt:ColorUtils$10</ID>
     <ID>MagicNumber:ColorUtils.kt:ColorUtils$255</ID>
-    <ID>MagicNumber:ColorUtils.kt:ColorUtils$9</ID>
     <ID>MagicNumber:CrashHandler.kt:BaseCrashHandler$500</ID>
     <ID>MagicNumber:CriterionReachedDialogFragment.kt:0.16f</ID>
     <ID>MagicNumber:CriterionReachedDialogFragment.kt:0.18f</ID>
@@ -381,8 +380,8 @@
     <ID>MagicNumber:DataModule.kt:DataModule$132</ID>
     <ID>MagicNumber:DataModule.kt:DataModule$133</ID>
     <ID>MagicNumber:DataModule.kt:DataModule$30</ID>
-    <ID>MagicNumber:DatabaseConstants.kt:DatabaseConstants$4</ID>
-    <ID>MagicNumber:DatabaseConstants.kt:DatabaseConstants$6</ID>
+    <ID>MagicNumber:DatabaseConstants.kt:DatabaseConstants.LocalizedConstants$4</ID>
+    <ID>MagicNumber:DatabaseConstants.kt:DatabaseConstants.LocalizedConstants$6</ID>
     <ID>MagicNumber:DateButton.kt:DateButton$1000</ID>
     <ID>MagicNumber:DateInfo.kt:DateInfoExtra.Companion$11</ID>
     <ID>MagicNumber:DateUtils.kt:1000</ID>
@@ -488,7 +487,6 @@
     <ID>MagicNumber:PriceHistory.kt:PriceHistory$3</ID>
     <ID>MagicNumber:PrintLayoutConfiguration.kt:PrintLayoutConfiguration$0.01f</ID>
     <ID>MagicNumber:PrintLayoutConfiguration.kt:PrintLayoutConfiguration$100</ID>
-    <ID>MagicNumber:PrintLayoutConfigurationViewModel.kt:PrintLayoutConfigurationViewModel$100</ID>
     <ID>MagicNumber:PrintLayoutConfigurationViewModel.kt:PrintLayoutConfigurationViewModel$250f</ID>
     <ID>MagicNumber:QifBufferedReader.kt:QifBufferedReader$2048</ID>
     <ID>MagicNumber:QifParser.kt:QifParser$6</ID>
@@ -535,26 +533,22 @@
     <ID>MatchingDeclarationName:CompositionLocal.kt:Colors</ID>
     <ID>MatchingDeclarationName:FilterHandler.kt:FilterHandlerScope</ID>
     <ID>MatchingDeclarationName:FloatingActionButtonMenu.kt:FabMenuAction</ID>
-    <ID>MatchingDeclarationName:ImportsourceViewModel.kt:ImportSourceViewModel : BaseViewModel</ID>
     <ID>MatchingDeclarationName:MoreUiUtils.kt:Itag</ID>
     <ID>MatchingDeclarationName:RepositoryPlan.kt:CalendarIntegrationNotAvailableException : IllegalStateException</ID>
     <ID>MatchingDeclarationName:TradeList.kt:TradeEvent</ID>
     <ID>MatchingDeclarationName:TransactionScreen.kt:FabStyle</ID>
     <ID>MatchingDeclarationName:prefHandler.kt:MyAbstractClass : PrefHandler</ID>
-    <ID>MaxLineLength:AbstractSyncBackendViewModel.kt:AbstractSyncBackendViewModel$abstract fun accountMetadata: LiveData&lt;Result&lt;List&lt;Result&lt;AccountMetaData&gt;&gt;&gt;&gt;?</ID>
-    <ID>MaxLineLength:AccountMetaData.kt:AccountMetaData.Companion$exchangeRate = if (homeCurrency != null &amp;&amp; homeCurrency != accountCurrency) account.exchangeRate else null</ID>
-    <ID>MaxLineLength:AccountMetaData.kt:AccountMetaData.Companion$exchangeRateOtherCurrency = if (homeCurrency != null &amp;&amp; homeCurrency != accountCurrency) homeCurrency else null</ID>
     <ID>MaxLineLength:AccountSumTest.kt:AccountSumTest$hasLong(KEY_CURRENT_BALANCE, openingBalance + income1 + income2 - expense1 - expense2 + transferP - transferN)</ID>
-    <ID>MaxLineLength:AccountType.kt:AccountType.Companion$val ASSET = AccountType(name = PREDEFINED_NAME_ASSET, isAsset = true, supportsReconciliation = true, sortKey = -1)</ID>
-    <ID>MaxLineLength:AccountType.kt:AccountType.Companion$val CCARD = AccountType(name = PREDEFINED_NAME_CCARD, isAsset = false, supportsReconciliation = true, sortKey = 0)</ID>
-    <ID>MaxLineLength:AccountWidgetConfigurationFragment.kt:AccountWidgetConfigurationFragment$(list.map { it.label } + getString(R.string.budget_filter_all_accounts)).toTypedArray()</ID>
-    <ID>MaxLineLength:AmountInput.kt:AmountInput$throw IllegalArgumentException("alternateLayout cannot be used together with typeSwitch and currencySelection")</ID>
-    <ID>MaxLineLength:Archive.kt: | WHERE </ID>
     <ID>MaxLineLength:Archive.kt:"UPDATE $TABLE_TRANSACTIONS SET $KEY_PARENTID = null, $KEY_STATUS = $STATUS_NONE WHERE $KEY_PARENTID = $rowIdSubSelect "</ID>
-    <ID>MaxLineLength:Archive.kt://If we archive a cash account, where we find multiple states (which can happen when user updates account type),</ID>
-    <ID>MaxLineLength:Archive.kt:query(TABLE_ACCOUNT_TYPES, null, "$KEY_ROWID = (SELECT $KEY_TYPE FROM $TABLE_ACCOUNTS WHERE $KEY_ROWID = ?)", arrayOf(accountId))</ID>
+    <ID>MaxLineLength:Archive.kt:// If we archive a cash account, where we find multiple states (which can happen when user updates account type),</ID>
     <ID>MaxLineLength:BasePreferenceIOBRFragmentTest.kt:BasePreferenceIOBRFragmentTest$assertThat(BasePreferenceIOBRFragment.isHttpUrlWithoutCredentials("http://user:pass@example.com/upload")).isFalse()</ID>
     <ID>MaxLineLength:BaseTransactionDatabase.kt:BaseTransactionDatabase$" LEFT JOIN $TABLE_PLAN_INSTANCE_STATUS ON $tableName.$KEY_ROWID = $TABLE_PLAN_INSTANCE_STATUS.$KEY_TRANSACTIONID"</ID>
+    <ID>MaxLineLength:BaseTransactionDatabase.kt:BaseTransactionDatabase$"""CREATE TABLE changes (account_id integer not null references accounts(_id) ON DELETE CASCADE,type text not null check (type in ('created','updated','deleted','unsplit','metadata','link')), sync_sequence_local integer, uuid text not null, timestamp datetime DEFAULT (strftime('%s','now')), parent_uuid text, comment text, date datetime, value_date datetime, amount integer, original_amount integer, original_currency text, equivalent_amount integer, cat_id integer references categories(_id) ON DELETE SET NULL, payee_id integer references payee(_id) ON DELETE SET NULL, transfer_account integer references accounts(_id) ON DELETE SET NULL,method_id integer references paymentmethods(_id) ON DELETE SET NULL,cr_status text check (cr_status in ('UNRECONCILED','CLEARED','RECONCILED','VOID')),number text)"""</ID>
+    <ID>MaxLineLength:BaseTransactionDatabase.kt:BaseTransactionDatabase$"""CREATE TABLE transactions(_id integer primary key autoincrement, comment text, date datetime not null, value_date datetime not null, amount integer not null, cat_id integer references categories(_id), account_id integer not null references accounts(_id) ON DELETE CASCADE, payee_id integer references payee(_id), transfer_peer integer references transactions(_id), transfer_account integer references accounts(_id),method_id integer references paymentmethods(_id),parent_id integer references transactions(_id) ON DELETE CASCADE, status integer default 0, cr_status text not null check (cr_status in ('UNRECONCILED','CLEARED','RECONCILED','VOID')) default 'RECONCILED', number text, uuid text, original_amount integer, original_currency text, equivalent_amount integer, debt_id integer references debts(_id) ON DELETE SET NULL)"""</ID>
+    <ID>MaxLineLength:BaseTransactionDatabase.kt:BaseTransactionDatabase$"""INSERT INTO changes (account_id,type,sync_sequence_local,uuid,timestamp,parent_uuid,comment,date,value_date,amount,original_amount,original_currency,equivalent_amount,cat_id,payee_id,transfer_account,method_id,cr_status,number) SELECT account_id,type,sync_sequence_local,uuid,timestamp,parent_uuid,comment,date,value_date,amount,original_amount,original_currency,equivalent_amount,cat_id,payee_id,transfer_account,method_id,cr_status,number FROM changes_old"""</ID>
+    <ID>MaxLineLength:BaseTransactionDatabase.kt:BaseTransactionDatabase$"""INSERT INTO changes (account_id,type,sync_sequence_local,uuid,timestamp,parent_uuid,comment,date,value_date,amount,original_amount,original_currency,equivalent_amount,cat_id,payee_id,transfer_account,method_id,cr_status,status,number) SELECT account_id,type,sync_sequence_local,uuid,timestamp,parent_uuid,comment,date,value_date,amount,original_amount,original_currency,equivalent_amount,cat_id,payee_id,transfer_account,method_id,cr_status,0,number FROM changes_old"""</ID>
+    <ID>MaxLineLength:BaseTransactionDatabase.kt:BaseTransactionDatabase$"""INSERT INTO transactions (_id,comment,date,value_date,amount,cat_id,account_id,payee_id,transfer_peer,transfer_account,method_id,parent_id,status,cr_status,number,uuid,original_amount,original_currency,debt_id) SELECT _id,comment,date,value_date,amount,cat_id,account_id,payee_id,transfer_peer,transfer_account,method_id,parent_id,status,cr_status,number,uuid,original_amount,original_currency,debt_id FROM transactions_old"""</ID>
+    <ID>MaxLineLength:BaseTransactionDatabase.kt:BaseTransactionDatabase$"""INSERT INTO transactions (_id,comment,date,value_date,amount,cat_id,account_id,payee_id,transfer_peer,transfer_account,method_id,parent_id,status,cr_status,number,uuid,original_amount,original_currency,equivalent_amount,debt_id) SELECT _id,comment,date,coalesce(value_date,date),amount,cat_id,account_id,payee_id,transfer_peer,transfer_account,method_id,parent_id,status,cr_status,number,uuid,original_amount,original_currency,equivalent_amount,debt_id FROM transactions_old"""</ID>
     <ID>MaxLineLength:BaseTransactionDatabase.kt:BaseTransactionDatabase$", Tree.$KEY_PATH, Tree.$KEY_ICON, Tree.$KEY_TYPE, $KEY_COLOR, $KEY_CURRENCY, $KEY_SEALED, $KEY_EXCLUDE_FROM_TOTALS, $KEY_DYNAMIC, $KEY_IS_PORTFOLIO"</ID>
     <ID>MaxLineLength:BaseTransactionDatabase.kt:BaseTransactionDatabase$"ALTER TABLE $TABLE_ACCOUNTS ADD COLUMN $KEY_PARENTID integer references $TABLE_ACCOUNTS($KEY_ROWID) ON DELETE CASCADE"</ID>
     <ID>MaxLineLength:BaseTransactionDatabase.kt:BaseTransactionDatabase$"ALTER TABLE accounts ADD COLUMN balance_type text not null check (balance_type in ('CURRENT','TOTAL','CLEARED','RECONCILED','DELTA')) default 'CURRENT'"</ID>
@@ -585,11 +579,6 @@
     <ID>MaxLineLength:BaseTransactionDatabase.kt:BaseTransactionDatabase$"INSERT INTO categories (_id, label, label_normalized, parent_id, usages, last_used, color, icon) SELECT _id, label, label_normalized, parent_id, usages, last_used, color, icon FROM categories_old"</ID>
     <ID>MaxLineLength:BaseTransactionDatabase.kt:BaseTransactionDatabase$"INSERT INTO equivalent_amounts (transaction_id, currency, equivalent_amount) SELECT _id, '${context.injector.currencyContext().homeCurrencyString}', equivalent_amount FROM transactions WHERE equivalent_amount IS NOT NULL;"</ID>
     <ID>MaxLineLength:BaseTransactionDatabase.kt:BaseTransactionDatabase$"UPDATE accounts set dynamic = 1 where exists (SELECT 1 from transactions where account_id = accounts._id and equivalent_amount is not null)"</ID>
-    <ID>MaxLineLength:BaseTransactionDatabase.kt:BaseTransactionDatabase$"_id,comment,date,value_date,amount,cat_id,account_id,payee_id,transfer_peer,transfer_account,method_id,parent_id,status,cr_status,number,uuid,original_amount,original_currency,debt_id) "</ID>
-    <ID>MaxLineLength:BaseTransactionDatabase.kt:BaseTransactionDatabase$"_id,comment,date,value_date,amount,cat_id,account_id,payee_id,transfer_peer,transfer_account,method_id,parent_id,status,cr_status,number,uuid,original_amount,original_currency,equivalent_amount,debt_id) "</ID>
-    <ID>MaxLineLength:BaseTransactionDatabase.kt:BaseTransactionDatabase$"account_id,type,sync_sequence_local,uuid,timestamp,parent_uuid,comment,date,value_date,amount,original_amount,original_currency,equivalent_amount,cat_id,payee_id,transfer_account,method_id,cr_status,number) "</ID>
-    <ID>MaxLineLength:BaseTransactionDatabase.kt:BaseTransactionDatabase$"account_id,type,sync_sequence_local,uuid,timestamp,parent_uuid,comment,date,value_date,amount,original_amount,original_currency,equivalent_amount,cat_id,payee_id,transfer_account,method_id,cr_status,status,number) "</ID>
-    <ID>MaxLineLength:BaseTransactionDatabase.kt:BaseTransactionDatabase$"cr_status text not null check (cr_status in ('UNRECONCILED','CLEARED','RECONCILED','VOID')) default 'RECONCILED', "</ID>
     <ID>MaxLineLength:BaseTransactionDatabase.kt:BaseTransactionDatabase$"select _id,account_id from transactions where cat_id = 0 and exists(select 1 from transactions parts where parts.parent_id = transactions._id and parts.account_id != transactions.account_id)"</ID>
     <ID>MaxLineLength:BaseTransactionDatabase.kt:BaseTransactionDatabase$"update prices set value = value * $coefficient where commodity = '$commodity' and currency = '$currency'"</ID>
     <ID>MaxLineLength:BaseTransactionDatabase.kt:BaseTransactionDatabase$"update transactions set payee_id = null where parent_id in (select _id from transactions where cat_id = 0 and status != 4)"</ID>
@@ -619,41 +608,18 @@
     <ID>MaxLineLength:BaseTransactionProvider.kt:BaseTransactionProvider$*</ID>
     <ID>MaxLineLength:BaseTransactionProvider.kt:BaseTransactionProvider$* @param transactionId When we edit a transaction, we want it to not be included into the debt sum, since it can be changed in the UI, and the variable amount will be calculated by the UI</ID>
     <ID>MaxLineLength:BaseTransactionProvider.kt:BaseTransactionProvider$// before the last type, assuming that in many cases the last type will be the Other assetes/liabilities type</ID>
-    <ID>MaxLineLength:BaseTransactionProvider.kt:BaseTransactionProvider$KEY_COMMENT -&gt; if (shortenComment) "case when instr($KEY_COMMENT, X'0A') &gt; 0 THEN substr($KEY_COMMENT, 1, instr($KEY_COMMENT, X'0A')-1) else $KEY_COMMENT end AS $it" else it</ID>
-    <ID>MaxLineLength:BaseTransactionProvider.kt:BaseTransactionProvider$KEY_TRANSFER_AMOUNT -&gt; "CASE WHEN $KEY_TRANSFER_PEER THEN (SELECT $KEY_AMOUNT FROM $TABLE_TRANSACTIONS WHERE $KEY_ROWID = $table.$KEY_TRANSFER_PEER) ELSE null END AS $it"</ID>
-    <ID>MaxLineLength:BaseTransactionProvider.kt:BaseTransactionProvider$KEY_TRANSFER_PEER_IS_ARCHIVED -&gt; "(SELECT $KEY_STATUS FROM $TABLE_TRANSACTIONS peer WHERE peer.$KEY_ROWID = $table.$KEY_TRANSFER_PEER ) = $STATUS_ARCHIVED AS $it"</ID>
-    <ID>MaxLineLength:BaseTransactionProvider.kt:BaseTransactionProvider$KEY_TRANSFER_PEER_IS_PORTFOLIO -&gt; "(SELECT $KEY_IS_PORTFOLIO FROM $TABLE_ACCOUNTS WHERE $KEY_ROWID = (SELECT $KEY_ACCOUNTID FROM $TABLE_TRANSACTIONS peer WHERE peer.$KEY_ROWID = $table.$KEY_TRANSFER_PEER)) != $PORTFOLIO_NONE AS $it"</ID>
-    <ID>MaxLineLength:BaseTransactionProvider.kt:BaseTransactionProvider$KEY_TRANSFER_PEER_PARENT -&gt; "(SELECT $KEY_PARENTID FROM $TABLE_TRANSACTIONS peer WHERE peer.$KEY_ROWID = $table.$KEY_TRANSFER_PEER ) AS $it"</ID>
-    <ID>MaxLineLength:BaseTransactionProvider.kt:BaseTransactionProvider$get() = "CASE WHEN $TABLE_DEBTS.$KEY_CURRENCY == '$homeCurrency' AND $KEY_CURRENCY != '$homeCurrency' THEN $KEY_EQUIVALENT_AMOUNT ELSE $KEY_AMOUNT END"</ID>
-    <ID>MaxLineLength:BaseTransactionProvider.kt:BaseTransactionProvider$if (withSum) "coalesce((SELECT sum($debtEquivalentSumExpression) FROM $CTE_TRANSACTION_AMOUNTS WHERE $KEY_DEBT_ID = $TABLE_DEBTS.$KEY_ROWID $exclusionClause),0) AS $KEY_EQUIVALENT_SUM" else null</ID>
-    <ID>MaxLineLength:BaseTransactionProvider.kt:BaseTransactionProvider$if (withSum) "coalesce((SELECT sum($debtSumExpression) FROM $CTE_TRANSACTION_AMOUNTS WHERE $KEY_DEBT_ID = $TABLE_DEBTS.$KEY_ROWID $exclusionClause),0) AS $KEY_SUM" else null</ID>
     <ID>MaxLineLength:BaseTransactionProvider.kt:BaseTransactionProvider.Companion$"exists (SELECT 1 FROM $TABLE_TRANSACTIONS WHERE $KEY_PAYEEID=$tableName.$KEY_ROWID) AS $KEY_MAPPED_TRANSACTIONS"</ID>
-    <ID>MaxLineLength:BaseViewModel.kt:BaseViewModel$val SharingStarted.Companion.WhileSubscribedWithTimeout: SharingStarted get() = WhileSubscribed(stopTimeoutMillis = 5000)</ID>
-    <ID>MaxLineLength:Budget.kt:Budget$Grouping.NONE -&gt; if (start == null || end == null) throw IllegalArgumentException("start and date are required with Grouping.NONE")</ID>
-    <ID>MaxLineLength:Budget.kt:Budget$else -&gt; if (start != null || end != null) throw IllegalArgumentException("start and date are only allowed with Grouping.NONE")</ID>
-    <ID>MaxLineLength:BudgetLegacy.kt:context.getString(if (level &gt; 1) R.string.sub_budget_exceeded_error_2 else R.string.budget_exceeded_error_2)</ID>
-    <ID>MaxLineLength:BudgetViewModel2.kt:BudgetViewModel2$keepCriterion = if (allocatedOnly) { { !(it.budget == BudgetAllocation.EMPTY &amp;&amp; it.sum == 0L) } } else null</ID>
-    <ID>MaxLineLength:ButtonWithDialog.kt:ButtonWithDialog$context: Context</ID>
     <ID>MaxLineLength:CalculatorInputTest.kt:CalculatorInputTest$testHelper("10", R.id.b1, R.id.b0, R.id.b0, R.id.bMultiply, R.id.b1, R.id.b0, R.id.bPercent)</ID>
     <ID>MaxLineLength:CalculatorInputTest.kt:CalculatorInputTest$testHelper("1000", R.id.b1, R.id.b0, R.id.b0, R.id.bDivide, R.id.b1, R.id.b0, R.id.bPercent)</ID>
     <ID>MaxLineLength:CalculatorInputTest.kt:CalculatorInputTest$testHelper("110", R.id.b1, R.id.b0, R.id.b0, R.id.bAdd, R.id.b1, R.id.b0, R.id.bPercent)</ID>
     <ID>MaxLineLength:CalculatorInputTest.kt:CalculatorInputTest$testHelper("90", R.id.b1, R.id.b0, R.id.b0, R.id.bSubtract, R.id.b1, R.id.b0, R.id.bPercent)</ID>
-    <ID>MaxLineLength:CalendarListPreferenceDialogFragmentCompat.kt:CalendarListPreferenceDialogFragmentCompat$CalendarContract.Calendars.CALENDAR_ACCESS_LEVEL + " &gt;= " + CalendarContract.Calendars.CAL_ACCESS_CONTRIBUTOR</ID>
-    <ID>MaxLineLength:CalendarListPreferenceDialogFragmentCompat.kt:CalendarListPreferenceDialogFragmentCompat$if (success) R.string.planner_create_calendar_success else R.string.planner_create_calendar_failure</ID>
-    <ID>MaxLineLength:CategoryDelegate.kt:CategoryDelegate$if</ID>
     <ID>MaxLineLength:ChangeLogTriggers.kt:*</ID>
-    <ID>MaxLineLength:ContextualActionBarFragment.kt:ContextualActionBarFragment.&lt;no name provided&gt;$expandableListSelectionType = if (lv is ExpandableListView) PACKED_POSITION_TYPE_GROUP else PACKED_POSITION_TYPE_NULL</ID>
-    <ID>MaxLineLength:ContextualActionBarFragment.kt:ContextualActionBarFragment.&lt;no name provided&gt;$lv</ID>
     <ID>MaxLineLength:CriterionReachedDialogFragment.kt:CriterionInfo$* returns true if we are above the criterion, but if [onlyWhenChanged] is true only if startBalance was still below criterion</ID>
-    <ID>MaxLineLength:CsvExporter.kt:CsvExporter$add(context.getString(R.string.menu_original_amount) + " (" + context.getString(R.string.currency) + ")")</ID>
     <ID>MaxLineLength:CurrencyFormatterTest.kt:CurrencyFormatterTest$assertThat(currencyFormatter.formatMoney(Money(eur, 150))).isEqualTo(if (javaVersion &gt;= 10) "1,50 €" else "1,50 €")</ID>
-    <ID>MaxLineLength:CustomizeMenuDialogFragment.kt:CustomizeMenuDialogFragment$(if (isTablet) MenuItem.NavigationMode.forTablet else MenuItem.NavigationMode.forPhone)</ID>
     <ID>MaxLineLength:DailyExchangeRateDownloadService.kt:DailyExchangeRateDownloadService$"${datastore.dynamicExchangeRates.first()} AND $KEY_CURRENCY != ? AND NOT EXISTS(SELECT 1 from $TABLE_PRICES where $KEY_COMMODITY = $TABLE_ACCOUNTS.$KEY_CURRENCY and $KEY_DATE = date('now'))"</ID>
     <ID>MaxLineLength:DataModule.kt:DataModule$"Updating from database schema version 132 or 133 is no longer supported. Please contact support@myexpenses.mobi for assistance."</ID>
     <ID>MaxLineLength:DatabaseConstants.kt:DatabaseConstants$// in sqlite julian days are calculated from noon, in order to make sure that the returned julian day matches the day we need, we set the time to noon.</ID>
     <ID>MaxLineLength:DateCriterion.kt:LocalDateSerializer$// Serial names of descriptors should be unique, so choose app-specific name in case some library also would declare a serializer for Date.</ID>
-    <ID>MaxLineLength:DateCriterion.kt:LocalDateSerializer$override</ID>
-    <ID>MaxLineLength:DateFormatPreference.kt:DateFormatPreference$override fun getDefaultValue: String?</ID>
     <ID>MaxLineLength:DbConstants.kt:" LEFT JOIN $TABLE_PLAN_INSTANCE_STATUS ON $tableName.$KEY_ROWID = $TABLE_PLAN_INSTANCE_STATUS.$KEY_TRANSACTIONID"</ID>
     <ID>MaxLineLength:DbConstants.kt:" SELECT $tableName.*, Tree.$KEY_PATH, Tree.$KEY_ICON, Tree.$KEY_TYPE, $TABLE_PAYEES.$KEY_PAYEE_NAME, $TABLE_PAYEES.$KEY_SHORT_NAME, $TABLE_METHODS.$KEY_LABEL AS $KEY_METHOD_LABEL, $TABLE_METHODS.$KEY_ICON AS $KEY_METHOD_ICON"</ID>
     <ID>MaxLineLength:DbConstants.kt:" WHERE $WHERE_NOT_SPLIT AND ($KEY_PARENTID = $archiveId OR (SELECT $KEY_PARENTID FROM $TABLE_TRANSACTIONS parents WHERE $KEY_ROWID = $VIEW_WITH_ACCOUNT.$KEY_PARENTID) = $archiveId))"</ID>
@@ -664,25 +630,15 @@
     <ID>MaxLineLength:DbConstants.kt:"CASE WHEN $KEY_CURRENCY = '$homeCurrency' THEN $KEY_OPENING_BALANCE ELSE $KEY_OPENING_BALANCE * $KEY_EXCHANGE_RATE END AS $KEY_EQUIVALENT_OPENING_BALANCE"</ID>
     <ID>MaxLineLength:DistributionTest.kt:DistributionTest$@Ignore("For unknown reason, testing for expense works, while testing for income fails. We run this test connected for the moment.")</ID>
     <ID>MaxLineLength:DistributionTest.kt:DistributionTest$assertThat(it.supportFragmentManager.findFragmentByTag(ProtectedFragmentActivity.EDIT_COLOR_DIALOG)).isNotNull()</ID>
-    <ID>MaxLineLength:Event.kt://https://medium.com/androiddevelopers/livedata-with-snackbar-navigation-and-other-events-the-singleliveevent-case-ac2622673150</ID>
-    <ID>MaxLineLength:Exceptions.kt:UnknownPictureSaveException : IllegalStateException</ID>
     <ID>MaxLineLength:ExpenseEdit.kt:ExpenseEdit$// if we are editing the transaction the difference between the new and the old value define the delta, as long as user did not select a different account</ID>
-    <ID>MaxLineLength:ExportDialogFragment.kt:ExportDialogFragment$getString(R.string.help_ExportDialog_date_format, "https://developer.android.com/reference/java/time/format/DateTimeFormatter")</ID>
     <ID>MaxLineLength:ExportTest.kt:ExportTest$"\"\",\"$date\",\"\",\"0,40\",\"0\",\"Main &gt; Sub\",\"Note for myself with \"\"quote\"\"\",\"\",\"\",\"\",\"\",\"\""</ID>
     <ID>MaxLineLength:ExportTest.kt:ExportTest$"\"\";\"$date\";\"\";\"0.40\";\"0\";\"Main &gt; Sub\";\"Note for myself with \"\"quote\"\"\";\"\";\"\";\"\";\"\";\"\""</ID>
-    <ID>MaxLineLength:ExportViewModel.kt:ExportViewModel$val withEquivalentAmount = withOriginalAmountAndEquivalentAmount &amp;&amp; account.currency != homeCurrencyString</ID>
-    <ID>MaxLineLength:ExportViewModel.kt:ExportViewModel$||</ID>
-    <ID>MaxLineLength:ExtendProLicenceDialogFragment.kt:ExtendProLicenceDialogFragment$binding.actSelectLicence.onItemClickListener = AdapterView.OnItemClickListener { _, _, position, _ -&gt; selectedIndex = position }</ID>
-    <ID>MaxLineLength:ExtendProLicenceDialogFragment.kt:ExtendProLicenceDialogFragment$dialog.setOnShowListener { dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener { onExtendClicked() } }</ID>
     <ID>MaxLineLength:FileUtils.kt:FileUtils$*</ID>
-    <ID>MaxLineLength:FilterPersistence.kt:FilterPersistence$else -&gt; if (oldValue is AndCriterion) AndCriterion(filtered.toSet()) else OrCriterion(filtered.toSet())</ID>
     <ID>MaxLineLength:FontAwesomeIcons.kt:"house-flood-water-circle-arrow-right" to IconInfo('\ue50f', R.string.fa_house_flood_water_circle_arrow_right_label, false)</ID>
     <ID>MaxLineLength:FontAwesomeIcons.kt:"person-walking-dashed-line-arrow-right" to IconInfo('\ue553', R.string.fa_person_walking_dashed_line_arrow_right_label, false)</ID>
-    <ID>MaxLineLength:FormAccentUtil.kt:if</ID>
     <ID>MaxLineLength:FullAccount.kt:FullAccount.Companion$// in V2 this is only called for real accounts, in V1 we need to set isSingleCurrency to false for home aggregate</ID>
     <ID>MaxLineLength:GroupQueryBreakdownTest.kt:GroupQueryBreakdownTest$// date(date, 'unixepoch', 'localtime', '-${monthDelta} day', 'start of month', '+1 month', '-1 day', '+${monthDelta} day')</ID>
     <ID>MaxLineLength:HistoryChart.kt:HistoryChart.Companion$// for the x axis we need an Integer for proper rendering, for printing the week range, we add the offset from monday</ID>
-    <ID>MaxLineLength:IDiscoveryHelper.kt:IDiscoveryHelper.NO_OP$override fun discover</ID>
     <ID>MaxLineLength:IconCategory.kt:IconCategory$Buildings : IconCategory</ID>
     <ID>MaxLineLength:IconCategory.kt:IconCategory$Business : IconCategory</ID>
     <ID>MaxLineLength:IconCategory.kt:IconCategory$ChartsDiagrams : IconCategory</ID>
@@ -707,92 +663,25 @@
     <ID>MaxLineLength:IconCategory.kt:IconCategory$Transportation : IconCategory</ID>
     <ID>MaxLineLength:IconCategory.kt:IconCategory$TravelHotel : IconCategory</ID>
     <ID>MaxLineLength:IconCategory.kt:IconCategory$UsersPeople : IconCategory</ID>
-    <ID>MaxLineLength:JSONExporter.kt:JSONExporter$return """$preamble{"uuid":$uuid,"label":$label,"currency":$currency,"openingBalance":$openingBalance,"transactions": ["""</ID>
-    <ID>MaxLineLength:Money.kt:Money$private</ID>
-    <ID>MaxLineLength:Money.kt:Money.Companion$fun</ID>
     <ID>MaxLineLength:MoreDbUtils.kt:"""UPDATE $TABLE_TRANSACTIONS SET $KEY_TRANSFER_ACCOUNT = ?, $KEY_TRANSFER_PEER = ?, $KEY_METHODID = null, $KEY_CATID = coalesce($KEY_CATID, ?) WHERE $KEY_ROWID = ?"""</ID>
     <ID>MaxLineLength:MoreDbUtils.kt:"INSERT INTO $TABLE_CATEGORIES ($KEY_LABEL, $KEY_LABEL_NORMALIZED, $KEY_PARENTID, $KEY_COLOR, $KEY_ICON, $KEY_UUID, $KEY_TYPE) VALUES (?, ?, ?, ?, ?, ?, ?)"</ID>
-    <ID>MaxLineLength:MoreInfoDialogFragment.kt:MoreInfoDialogFragment$Utils.makeBulletList(context, resources.getStringArray(R.array.additional_credits).toList(), R.drawable.ic_menu_forward)</ID>
     <ID>MaxLineLength:MyExpensesViewModel.kt:MyExpensesViewModel$*</ID>
-    <ID>MaxLineLength:NetworkModule.kt:NetworkModule.Companion$fun</ID>
-    <ID>MaxLineLength:PartiesList.kt:PartiesList.ViewHolder$setImageResource(if (viewModel.expandedItem == party.id) R.drawable.ic_expand_less else R.drawable.ic_expand_more)</ID>
-    <ID>MaxLineLength:Party.kt:Party$get() = id != NULL_ITEM_ID &amp;&amp; !mappedTransactions &amp;&amp; !mappedTemplates &amp;&amp; !mappedDebts &amp;&amp; duplicates.all { it.isUnused }</ID>
-    <ID>MaxLineLength:PartyListViewModel.kt:PartyListViewModel$)</ID>
-    <ID>MaxLineLength:PermissionHelper.kt:PermissionHelper$PERMISSIONS_REQUEST_NOTIFICATIONS_AUTO_BACKUP -&gt; context.getString(R.string.notifications_permission_required_auto_backup)</ID>
-    <ID>MaxLineLength:PermissionHelper.kt:PermissionHelper$PERMISSIONS_REQUEST_NOTIFICATIONS_PLANNER -&gt; Utils.getTextWithAppName(context, R.string.notifications_permission_required_planner).toString()</ID>
-    <ID>MaxLineLength:PermissionHelper.kt:PermissionHelper$PERMISSIONS_REQUEST_NOTIFICATIONS_WEBUI -&gt; context.getString(R.string.notifications_permission_required_webui)</ID>
-    <ID>MaxLineLength:PermissionHelper.kt:PermissionHelper$PERMISSIONS_REQUEST_STORAGE -&gt; "In order to save images to external storage you must grant Storage Permission"</ID>
-    <ID>MaxLineLength:PlanExecutor.kt:PlanExecutor$)</ID>
-    <ID>MaxLineLength:PlanExecutor.kt:PlanExecutor$currencyContext</ID>
-    <ID>MaxLineLength:PlanExecutor.kt:PlanExecutor$log(if (template == null) "Template.getInstanceForPlanIfInstanceIsOpen returned null, instance might already have been dealt with" else "Plan refers to a closed account or debt")</ID>
-    <ID>MaxLineLength:PlanExecutor.kt:PlanExecutor$resultIntent = prefHandler.createShowDetailsIntent(applicationContext, notificationId, transaction.data)</ID>
-    <ID>MaxLineLength:PlanInstance.kt:PlanInstance$constructor</ID>
-    <ID>MaxLineLength:PlanInstance.kt:PlanInstanceUpdate</ID>
-    <ID>MaxLineLength:PlanMonthFragment.kt:PlanMonthFragment.CaldroidCustomAdapter$if (brightColor) com.caldroid.R.color.cell_text_color else com.caldroid.R.color.cell_text_color_dark</ID>
-    <ID>MaxLineLength:PreferenceDataFragment.kt:PreferenceDataFragment$getString(R.string.pref_home_currency_title) + ": " + viewModel.currencyContext[newHomeCurrency].description</ID>
-    <ID>MaxLineLength:PreferenceDataFragment.kt:PreferenceDataFragment$preferenceActivity.showSnackBar(getString(R.string.exchange_rate_not_supported, currency, homeCurrency))</ID>
-    <ID>MaxLineLength:PreferenceDataFragment.kt:PreferenceDataFragment$title = if (base.code == homeCurrency) commodity.description else "${commodity.description} (${base.code})"</ID>
-    <ID>MaxLineLength:PreferencesProtectionFragment.kt:PreferencesProtectionFragment$if</ID>
-    <ID>MaxLineLength:PreferencesWebUiFragment.kt:PreferencesWebUiFragment$TextUtils.concatResStrings(requireContext(), R.string.wifi_not_connected, R.string.continue_confirmation)</ID>
     <ID>MaxLineLength:PriceCalculationViewModelTest.kt:PriceCalculationViewModelTest$private suspend</ID>
     <ID>MaxLineLength:PriceCalculationViewModelTest.kt:PriceCalculationViewModelTest$val transactionId = repository.insertTransaction(accountId, 100, date = LocalDateTime.now().minusDays(1), equivalentAmount = 190).id</ID>
-    <ID>MaxLineLength:PriceHistoryViewModel.kt:PriceHistoryViewModel$appendLine(context.resources.getQuantityString(R.plurals.import_prices_failure_message, failedLines, failedLines))</ID>
-    <ID>MaxLineLength:PriceHistoryViewModel.kt:PriceHistoryViewModel$appendLine(context.resources.getQuantityString(R.plurals.import_prices_success_message, importedCount, importedCount))</ID>
-    <ID>MaxLineLength:QifParser.kt:QifParser$private</ID>
     <ID>MaxLineLength:QifUtils.kt:QifUtils$*</ID>
-    <ID>MaxLineLength:RemindRateDialogFragment.kt:RemindRateDialogFragment$binding.ratingHowMany.text = Utils.getTextWithAppName(requireContext(), R.string.dialog_remind_rate_how_many_stars)</ID>
-    <ID>MaxLineLength:RemindRateDialogFragment.kt:RemindRateDialogFragment$class</ID>
-    <ID>MaxLineLength:RemindRateDialogFragment.kt:RemindRateDialogFragment$if (binding.rating.rating &gt;= POSITIVE_RATING) R.id.RATE_COMMAND else R.id.FEEDBACK_COMMAND</ID>
-    <ID>MaxLineLength:RemindRateDialogFragment.kt:RemindRateDialogFragment$setText(if (rating &gt;= POSITIVE_RATING) R.string.dialog_remind_rate_yes else R.string.pref_send_feedback_title)</ID>
-    <ID>MaxLineLength:RemindRateDialogFragment.kt:RemindRateDialogFragment.Companion$val nextReminder = prefHandler.getLong(PrefKey.NEXT_REMINDER_RATE, Utils.getInstallTime(activity) + DateUtils.DAY_IN_MILLIS * 30)</ID>
     <ID>MaxLineLength:RepositoryPaymentMethod.kt:"(select count(*) from $TABLE_TRANSACTIONS WHERE $KEY_METHODID=$TABLE_METHODS.$KEY_ROWID) AS $KEY_MAPPED_TRANSACTIONS"</ID>
     <ID>MaxLineLength:RepositoryTransaction.kt:*</ID>
-    <ID>MaxLineLength:RoadmapViewModel.kt:RoadmapViewModel$it?.compareTo(VOTE_REMINDER_DAYS) == 1 &amp;&amp; TimeUnit.MILLISECONDS.toDays(System.currentTimeMillis() - prefHandler.getLong(PrefKey.VOTE_REMINDER_LAST_CHECK, 0)) &gt; VOTE_REMINDER_DAYS</ID>
-    <ID>MaxLineLength:SelectSingleMethodDialogFragment.kt:SelectSingleMethodDialogFragment.Companion$fun</ID>
-    <ID>MaxLineLength:SetupSyncDialogFragment.kt:SetupSyncDialogFragment$if (!it) CrashHandler.report(IllegalStateException("setupSynchronization returned false "))</ID>
-    <ID>MaxLineLength:SetupSyncDialogFragment.kt:painter = painterResource(id = if (linkState == SyncSource.LOCAL) R.drawable.ic_menu_delete else R.drawable.ic_menu_done)</ID>
-    <ID>MaxLineLength:SetupSyncViewModel.kt:SetupSyncViewModel$(remoteAccounts + syncRemoteList.map { it.second }).map { it.toAccount(currencyContext.homeCurrencyString, accountName) }</ID>
-    <ID>MaxLineLength:SimpleCriterion.kt:SimpleCriterion$add("($KEY_CATID = $SPLIT_CATID AND exists(select 1 from $tableName children WHERE $KEY_PARENTID = $tableName.$KEY_ROWID AND ($selection)))")</ID>
-    <ID>MaxLineLength:SimpleCriterion.kt:SimpleCriterion$add("($KEY_STATUS = $STATUS_ARCHIVE AND exists(select 1 from $tableName children WHERE $KEY_PARENTID in ($tableName.$KEY_ROWID, (select $KEY_ROWID from $TABLE_TRANSACTIONS grandchildren where $KEY_PARENTID = $tableName.$KEY_ROWID)) AND ($selection)))")</ID>
-    <ID>MaxLineLength:SimpleCriterion.kt:SimpleCriterion$return "($selection OR exists(select 1 from $TABLE_TRANSACTIONS parents WHERE $KEY_ROWID = $tableName.$KEY_PARENTID AND ($selection)))"</ID>
-    <ID>MaxLineLength:Sort.kt:Sort.Companion$//returns null if the preferred Sort has null toOrderBy, otherwise the preferred Sort (with defaultOrderBy as secondary sort), otherwise the defaultOrderBy</ID>
-    <ID>MaxLineLength:Sort.kt:Sort.Companion$val accountSortLabels = listOf(R.string.label, R.string.pref_sort_order_usages, R.string.pref_sort_order_last_used, R.string.pref_sort_order_custom)</ID>
+    <ID>MaxLineLength:SimpleCriterion.kt:SimpleCriterion$"($KEY_CATID = $SPLIT_CATID AND exists(select 1 from $tableName children WHERE $KEY_PARENTID = $tableName.$KEY_ROWID AND ($selection)))"</ID>
+    <ID>MaxLineLength:SimpleCriterion.kt:SimpleCriterion$"($KEY_STATUS = $STATUS_ARCHIVE AND exists(select 1 from $tableName children WHERE $KEY_PARENTID in ($tableName.$KEY_ROWID, (select $KEY_ROWID from $TABLE_TRANSACTIONS grandchildren where $KEY_PARENTID = $tableName.$KEY_ROWID)) AND ($selection)))"</ID>
+    <ID>MaxLineLength:Sort.kt:Sort.Companion$// returns null if the preferred Sort has null toOrderBy, otherwise the preferred Sort (with defaultOrderBy as secondary sort), otherwise the defaultOrderBy</ID>
     <ID>MaxLineLength:SplitCalculationBugsTest.kt:SplitCalculationBugsTest$// Should be: splitParentId + archivedSplitParent.id + archivedOrdinaryTrans.id + zeroTrans.id + 2 invalid rows = 6 rows</ID>
-    <ID>MaxLineLength:StorageAccessFrameworkBackendProvider.kt:StorageAccessFrameworkBackendProvider$(contentResolver.openOutputStream(file.uri, "wt") ?: throw IOException("Failed to open output stream"))</ID>
-    <ID>MaxLineLength:StorageAccessFrameworkBackendProvider.kt:StorageAccessFrameworkBackendProvider$contentResolver.openInputStream(documentFile.uri)?.use { StreamReader(maybeDecrypt(it, maybeDecrypt)).read() }</ID>
-    <ID>MaxLineLength:StorageAccessFrameworkBackendProvider.kt:StorageAccessFrameworkBackendProvider$override fun getInputStream</ID>
     <ID>MaxLineLength:SyncAdapter.kt:SyncAdapter$"$KEY_TRANSACTIONID = (SELECT $KEY_ROWID FROM $TABLE_TRANSACTIONS WHERE $KEY_UUID = ?)"</ID>
     <ID>MaxLineLength:SyncAdapter.kt:SyncAdapter$"The backend could not be instantiated. Reason: ${throwable.message}. Please try to delete and recreate it."</ID>
     <ID>MaxLineLength:SyncAdapter.kt:SyncAdapter$// in case of failed syncs due to non-available backends, sequence number might already be higher than nextSequence</ID>
-    <ID>MaxLineLength:SyncDelegate.kt:SyncDelegate$attachments = if ((pictureUri != null || attachments != null) &amp;&amp; (merged.pictureUri != null || merged.attachments != null) &amp;&amp; (merged.pictureUri != pictureUri || merged.attachments != attachments)) null else attachments</ID>
-    <ID>MaxLineLength:SyncDelegate.kt:SyncDelegate$categoryInfo = if ((label != null || categoryInfo != null) &amp;&amp; (merged.label != null || merged.categoryInfo != null) &amp;&amp; (merged.label != label || merged.categoryInfo != categoryInfo)) null else categoryInfo</ID>
-    <ID>MaxLineLength:SyncDelegate.kt:SyncDelegate$crStatus = if (crStatus != null &amp;&amp; merged.crStatus != null &amp;&amp; merged.crStatus != crStatus) null else crStatus</ID>
-    <ID>MaxLineLength:SyncDelegate.kt:SyncDelegate$label = if ((label != null || categoryInfo != null) &amp;&amp; (merged.label != null || merged.categoryInfo != null) &amp;&amp; (merged.label != label || merged.categoryInfo != categoryInfo)) null else label</ID>
-    <ID>MaxLineLength:SyncDelegate.kt:SyncDelegate$methodLabel = if (methodLabel != null &amp;&amp; merged.methodLabel != null &amp;&amp; merged.methodLabel != methodLabel) null else methodLabel</ID>
-    <ID>MaxLineLength:SyncDelegate.kt:SyncDelegate$payeeName = if (payeeName != null &amp;&amp; merged.payeeName != null &amp;&amp; merged.payeeName != payeeName) null else payeeName</ID>
-    <ID>MaxLineLength:SyncDelegate.kt:SyncDelegate$pictureUri = if ((pictureUri != null || attachments != null) &amp;&amp; (merged.pictureUri != null || merged.attachments != null) &amp;&amp; (merged.pictureUri != pictureUri || merged.attachments != attachments)) null else pictureUri</ID>
-    <ID>MaxLineLength:SyncDelegate.kt:SyncDelegate$referenceNumber = if (referenceNumber != null &amp;&amp; merged.referenceNumber != null &amp;&amp; merged.referenceNumber != referenceNumber) null else referenceNumber</ID>
-    <ID>MaxLineLength:SyncDelegate.kt:SyncDelegate$tags = if ((tags != null || tagsV2 != null) &amp;&amp; (merged.tags != null || merged.tagsV2 != null) &amp;&amp; (merged.tags != tags || merged.tagsV2 != tagsV2)) null else tags</ID>
-    <ID>MaxLineLength:SyncDelegate.kt:SyncDelegate$tagsV2 = if ((tags != null || tagsV2 != null) &amp;&amp; (merged.tags != null || merged.tagsV2 != null) &amp;&amp; (merged.tags != tags || merged.tagsV2 != tagsV2)) null else tagsV2</ID>
-    <ID>MaxLineLength:SyncDelegate.kt:SyncDelegate$transferAccount = if (transferAccount != null &amp;&amp; merged.transferAccount != null &amp;&amp; merged.transferAccount != transferAccount) null else transferAccount</ID>
-    <ID>MaxLineLength:SyncDelegate.kt:SyncDelegate$valueDate = if (valueDate != null &amp;&amp; merged.valueDate != null &amp;&amp; merged.valueDate != valueDate) null else valueDate</ID>
     <ID>MaxLineLength:SyncHandler.kt:SyncHandler$"Uuid found in changes already exists locally, likely a transfer implicitly created from its peer"</ID>
     <ID>MaxLineLength:SyncHandler.kt:SyncHandler$// if we find a split part that already exists, we need to assume that it has already been synced</ID>
-    <ID>MaxLineLength:TagStylePreference.kt:color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)</ID>
-    <ID>MaxLineLength:TagStylePreference.kt:color = if (isSelected) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.25f) else MaterialTheme.colorScheme.surface</ID>
     <ID>MaxLineLength:TextUtilsTest.kt:TextUtilsTest$/* @Test fun getDisplayNameForScript() { arrayOf("CN", "HK", "TW").forEach { //arrayOf("ar", "bg", "ca", "cs", "da", "de", "el", "es", "eu", "fr", "hr", "hu", "it", "iw", "ja", "km", "kn", "ko", "ms", "pl", "pt", "ro", "ru", "si", "ta", "te", "tr", "uk", "vi").forEach { val locale= Locale("zh", it) //val locale = Locale(it) println() println(it) println() arrayOf("Latn", "Han", "Deva", "Jpan", "Kore").forEach { println( "&lt;string name=\"title_mlkit_${it.lowercase(Locale.ROOT)}\"&gt;ML Kit ${ getDisplayNameForScript( locale, it ) }&lt;/string&gt;" ) } } }*/</ID>
-    <ID>MaxLineLength:TimePreference.kt:TimePreference.Companion$val</ID>
-    <ID>MaxLineLength:TransactionDelegate.kt:TransactionDelegate$TYPE_TRANSACTION -&gt; if (isSplitPart) R.string.menu_create_split_part_category else if (isTemplate) R.string.menu_create_template_for_transaction else R.string.menu_create_transaction</ID>
-    <ID>MaxLineLength:TransactionDelegate.kt:TransactionDelegate$TYPE_TRANSFER -&gt; if (isSplitPart) R.string.menu_create_split_part_transfer else if (isTemplate) R.string.menu_create_template_for_transfer else R.string.menu_create_transfer</ID>
-    <ID>MaxLineLength:TransactionDelegate.kt:TransactionDelegate$host.showSnackBar(context.getString(R.string.plan_automatic_without_amount_hint))</ID>
-    <ID>MaxLineLength:TransactionDelegate.kt:TransactionDelegate$host.showSnackBar(context.getString(R.string.template_default_action_without_amount_hint))</ID>
-    <ID>MaxLineLength:TransactionDelegate.kt:TransactionDelegate$if</ID>
-    <ID>MaxLineLength:TransactionDelegate.kt:TransactionDelegate$initialPlan</ID>
-    <ID>MaxLineLength:TransactionDelegate.kt:TransactionDelegate$planEditData</ID>
-    <ID>MaxLineLength:TransactionDelegate.kt:TransactionDelegate$valueDate = if (dateEditBinding.Date2Button.isVisible) dateEditBinding.Date2Button.date else date.toLocalDate()</ID>
-    <ID>MaxLineLength:TransactionDelegate.kt:TransactionDelegate$}</ID>
     <ID>MaxLineLength:TransactionList.kt:// paging library requires a stable number of items in order to keep up with refreshes in the middle of the list</ID>
-    <ID>MaxLineLength:TransactionListViewModel.kt:TransactionListViewModel$withTransfers -&gt; effectiveTypeExpressionIncludeTransfers(typeWithFallback) + " = " + type.asCategoryType</ID>
     <ID>MaxLineLength:TransferTest.kt:TransferTest$TransactionProvider.TRANSACTIONS_URI.buildUpon().appendPath(TransactionProvider.URI_SEGMENT_UNLINK_TRANSFER)</ID>
     <ID>MaxLineLength:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$"Expected one budget for ${entry.key} to be updated, but updateCount is $updateCount"</ID>
     <ID>MaxLineLength:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$/* if (fromVersion &lt; 354 &amp;&amp; GenericAccountService.getAccounts(getApplication()) .isNotEmpty() ) { upgradeInfoList.add(getString(R.string.upgrade_information_cloud_sync_storage_format)) }*/</ID>
@@ -800,7 +689,6 @@
     <ID>MaxLineLength:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$// now unset means do Aggregate, on Distribution Screen true means show income, false means show Expenses</ID>
     <ID>MaxLineLength:VersionInfo.kt:VersionInfo$"${t(R.string.menu_print)}: ${t(R.string.configuration)} (${t(R.string.paper_format)}, ${t(R.string.header_footer)})"</ID>
     <ID>MaxLineLength:VersionInfo.kt:VersionInfo$"${t(R.string.menu_print)}: ${t(R.string.configuration)} (${t(R.string.paper_format)}, ${t(R.string.orientation)}, ${t(R.string.title_font_size)})"</ID>
-    <ID>MaxLineLength:ViewModelModule.kt:ViewModelModule$open</ID>
     <ID>NestedBlockDepth:AbstractExporter.kt:AbstractExporter$@Throws(IOException::class) open fun export: Result&lt;DocumentFile&gt;</ID>
     <ID>NestedBlockDepth:BaseTransactionProvider.kt:BaseTransactionProvider$fun SupportSQLiteDatabase.updateCurrency: Bundle</ID>
     <ID>NestedBlockDepth:BudgetActivity.kt:BudgetActivity$override fun onPrepareOptionsMenu: Boolean</ID>
@@ -819,7 +707,7 @@
     <ID>NestedBlockDepth:MoreDbUtils.kt:private fun setupCategoriesInternal: Pair&lt;Int, Int&gt;</ID>
     <ID>NestedBlockDepth:MoreUiUtils.kt:private fun getAttachmentInfoForFileUri: AttachmentInfo?</ID>
     <ID>NestedBlockDepth:NewDialogUtils.kt:fun ContentResolver.getDisplayName: String</ID>
-    <ID>NestedBlockDepth:PlanExecutor.kt:PlanExecutor$@RequiresPermission(allOf = [Manifest.permission.READ_CALENDAR, Manifest.permission.WRITE_CALENDAR]) @SuppressLint("InlinedApi") override suspend fun doWork: Result</ID>
+    <ID>NestedBlockDepth:PlanExecutor.kt:PlanExecutor$@RequiresPermission( allOf = [Manifest.permission.READ_CALENDAR, Manifest.permission.WRITE_CALENDAR] ) @SuppressLint("InlinedApi") override suspend fun doWork: Result</ID>
     <ID>NestedBlockDepth:PlannerUtils.kt:PlannerUtils$@RequiresPermission(Manifest.permission.READ_CALENDAR) private fun checkPlannerInternal</ID>
     <ID>NestedBlockDepth:PlannerUtils.kt:PlannerUtils$@RequiresPermission(Manifest.permission.READ_CALENDAR, conditional = true) fun onPlannerCalendarIdChanged</ID>
     <ID>NestedBlockDepth:QifParser.kt:QifParser$@Throws(IOException::class) fun parse</ID>
@@ -828,334 +716,66 @@
     <ID>NestedBlockDepth:TemplatesList.kt:TemplatesList$override fun onLoadFinished</ID>
     <ID>NestedBlockDepth:TransactionDelegate.kt:TransactionDelegate$open fun syncStateAndValidate: TransactionEditData?</ID>
     <ID>NestedBlockDepth:TransactionDelegate.kt:TransactionDelegate$override fun onItemSelected</ID>
-    <ID>NewLineAtEndOfFile:AbstractExporter.kt:org.totschnig.myexpenses.export.AbstractExporter.kt</ID>
-    <ID>NewLineAtEndOfFile:AbstractSetupViewModel.kt:org.totschnig.myexpenses.viewmodel.AbstractSetupViewModel.kt</ID>
-    <ID>NewLineAtEndOfFile:AbstractSyncBackendViewModel.kt:org.totschnig.myexpenses.viewmodel.AbstractSyncBackendViewModel.kt</ID>
-    <ID>NewLineAtEndOfFile:Account.kt:org.totschnig.myexpenses.model2.Account.kt</ID>
-    <ID>NewLineAtEndOfFile:Account.kt:org.totschnig.myexpenses.viewmodel.data.Account.kt</ID>
-    <ID>NewLineAtEndOfFile:AccountCriterion.kt:org.totschnig.myexpenses.provider.filter.AccountCriterion.kt</ID>
-    <ID>NewLineAtEndOfFile:AccountEditViewModel.kt:org.totschnig.myexpenses.viewmodel.AccountEditViewModel.kt</ID>
-    <ID>NewLineAtEndOfFile:AccountFlag.kt:org.totschnig.myexpenses.model.AccountFlag.kt</ID>
-    <ID>NewLineAtEndOfFile:AccountFlagsViewModel.kt:org.totschnig.myexpenses.viewmodel.AccountFlagsViewModel.kt</ID>
     <ID>NewLineAtEndOfFile:AccountFutureCriterionTest.kt:org.totschnig.myexpenses.provider.AccountFutureCriterionTest.kt</ID>
-    <ID>NewLineAtEndOfFile:AccountGrouping.kt:org.totschnig.myexpenses.model.AccountGrouping.kt</ID>
-    <ID>NewLineAtEndOfFile:AccountMetaDataDialogFragment.kt:org.totschnig.myexpenses.dialog.AccountMetaDataDialogFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:AccountMinimal.kt:org.totschnig.myexpenses.viewmodel.data.AccountMinimal.kt</ID>
-    <ID>NewLineAtEndOfFile:AccountRemovedReceiver.kt:org.totschnig.myexpenses.service.AccountRemovedReceiver.kt</ID>
     <ID>NewLineAtEndOfFile:AccountSumTest.kt:org.totschnig.myexpenses.provider.AccountSumTest.kt</ID>
-    <ID>NewLineAtEndOfFile:AccountType.kt:org.totschnig.myexpenses.model.AccountType.kt</ID>
-    <ID>NewLineAtEndOfFile:AccountWidgetConfigurationFragment.kt:org.totschnig.myexpenses.fragment.AccountWidgetConfigurationFragment.kt</ID>
     <ID>NewLineAtEndOfFile:AccountsMinimalTest.kt:org.totschnig.myexpenses.provider.AccountsMinimalTest.kt</ID>
-    <ID>NewLineAtEndOfFile:AcraCrashHandler.kt:org.totschnig.myexpenses.util.crashreporting.AcraCrashHandler.kt</ID>
     <ID>NewLineAtEndOfFile:AdditionalHelpTest.kt:org.totschnig.myexpenses.util.AdditionalHelpTest.kt</ID>
-    <ID>NewLineAtEndOfFile:AmountCriterion.kt:org.totschnig.myexpenses.provider.filter.AmountCriterion.kt</ID>
     <ID>NewLineAtEndOfFile:AmountCriterionTransformationTest.kt:org.totschnig.myexpenses.provider.filter.AmountCriterionTransformationTest.kt</ID>
-    <ID>NewLineAtEndOfFile:AndCriterion.kt:org.totschnig.myexpenses.provider.filter.AndCriterion.kt</ID>
-    <ID>NewLineAtEndOfFile:AppDirHelper.kt:org.totschnig.myexpenses.util.AppDirHelper.kt</ID>
-    <ID>NewLineAtEndOfFile:AppModule.kt:org.totschnig.myexpenses.di.AppModule.kt</ID>
-    <ID>NewLineAtEndOfFile:Archive.kt:org.totschnig.myexpenses.provider.Archive.kt</ID>
     <ID>NewLineAtEndOfFile:ArchiveTest.kt:org.totschnig.myexpenses.provider.ArchiveTest.kt</ID>
-    <ID>NewLineAtEndOfFile:ArrayUtils.kt:org.totschnig.myexpenses.util.ArrayUtils.kt</ID>
-    <ID>NewLineAtEndOfFile:AttachmentInfo.kt:org.totschnig.myexpenses.viewmodel.data.AttachmentInfo.kt</ID>
-    <ID>NewLineAtEndOfFile:BackendService.kt:org.totschnig.myexpenses.sync.BackendService.kt</ID>
-    <ID>NewLineAtEndOfFile:BackupPurgeReceiver.kt:org.totschnig.myexpenses.service.BackupPurgeReceiver.kt</ID>
-    <ID>NewLineAtEndOfFile:BalanceDialogFragment.kt:org.totschnig.myexpenses.dialog.BalanceDialogFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:BalanceType.kt:org.totschnig.myexpenses.model.BalanceType.kt</ID>
-    <ID>NewLineAtEndOfFile:Bank.kt:org.totschnig.myexpenses.model2.Bank.kt</ID>
-    <ID>NewLineAtEndOfFile:BaseDialogFragment.kt:org.totschnig.myexpenses.dialog.BaseDialogFragment.kt</ID>
     <ID>NewLineAtEndOfFile:BaseHelpTest.kt:org.totschnig.myexpenses.util.BaseHelpTest.kt</ID>
-    <ID>NewLineAtEndOfFile:BasePreferenceIOBRFragment.kt:org.totschnig.myexpenses.fragment.preferences.BasePreferenceIOBRFragment.kt</ID>
     <ID>NewLineAtEndOfFile:BaseTestWithRepository.kt:org.totschnig.myexpenses.BaseTestWithRepository.kt</ID>
-    <ID>NewLineAtEndOfFile:BaseViewModel.kt:org.totschnig.myexpenses.viewmodel.BaseViewModel.kt</ID>
     <ID>NewLineAtEndOfFile:BaseViewModelTest.kt:org.totschnig.myexpenses.viewmodel.BaseViewModelTest.kt</ID>
-    <ID>NewLineAtEndOfFile:BatchPriceDownloadDialogFragment.kt:org.totschnig.myexpenses.dialog.BatchPriceDownloadDialogFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:BillingManager.kt:org.totschnig.myexpenses.util.licence.BillingManager.kt</ID>
-    <ID>NewLineAtEndOfFile:BroadCastReceiverExt.kt:org.totschnig.myexpenses.util.BroadCastReceiverExt.kt</ID>
-    <ID>NewLineAtEndOfFile:Budget.kt:org.totschnig.myexpenses.viewmodel.data.Budget.kt</ID>
-    <ID>NewLineAtEndOfFile:BudgetAllocation.kt:org.totschnig.myexpenses.viewmodel.data.BudgetAllocation.kt</ID>
-    <ID>NewLineAtEndOfFile:BudgetExport.kt:org.totschnig.myexpenses.model2.BudgetExport.kt</ID>
-    <ID>NewLineAtEndOfFile:BudgetLegacy.kt:org.totschnig.myexpenses.util.BudgetLegacy.kt</ID>
-    <ID>NewLineAtEndOfFile:BudgetProgress.kt:org.totschnig.myexpenses.viewmodel.data.BudgetProgress.kt</ID>
-    <ID>NewLineAtEndOfFile:BudgetSyncHelper.kt:org.totschnig.myexpenses.viewmodel.BudgetSyncHelper.kt</ID>
-    <ID>NewLineAtEndOfFile:BudgetViewModel2.kt:org.totschnig.myexpenses.viewmodel.BudgetViewModel2.kt</ID>
-    <ID>NewLineAtEndOfFile:ButtonOnShowDisabler.kt:org.totschnig.myexpenses.dialog.ButtonOnShowDisabler.kt</ID>
-    <ID>NewLineAtEndOfFile:ButtonWithDialog.kt:org.totschnig.myexpenses.ui.ButtonWithDialog.kt</ID>
-    <ID>NewLineAtEndOfFile:Category.kt:org.totschnig.myexpenses.viewmodel.data.Category.kt</ID>
-    <ID>NewLineAtEndOfFile:CategoryCriterion.kt:org.totschnig.myexpenses.provider.filter.CategoryCriterion.kt</ID>
-    <ID>NewLineAtEndOfFile:CategoryDelegate.kt:org.totschnig.myexpenses.delegate.CategoryDelegate.kt</ID>
-    <ID>NewLineAtEndOfFile:CategoryExporter.kt:org.totschnig.myexpenses.export.CategoryExporter.kt</ID>
-    <ID>NewLineAtEndOfFile:CategoryInfo.kt:org.totschnig.myexpenses.export.CategoryInfo.kt</ID>
-    <ID>NewLineAtEndOfFile:CategoryInfo.kt:org.totschnig.myexpenses.model2.CategoryInfo.kt</ID>
     <ID>NewLineAtEndOfFile:CategoryInfoSubject.kt:org.totschnig.myexpenses.CategoryInfoSubject.kt</ID>
     <ID>NewLineAtEndOfFile:CategoryNaturalSortTest.kt:org.totschnig.myexpenses.viewmodel.data.CategoryNaturalSortTest.kt</ID>
     <ID>NewLineAtEndOfFile:CategoryRecursiveSortTest.kt:org.totschnig.myexpenses.viewmodel.data.CategoryRecursiveSortTest.kt</ID>
     <ID>NewLineAtEndOfFile:CategoryTreeTest.kt:org.totschnig.myexpenses.provider.CategoryTreeTest.kt</ID>
     <ID>NewLineAtEndOfFile:CategoryTreeTest.kt:org.totschnig.myexpenses.viewmodel.data.CategoryTreeTest.kt</ID>
     <ID>NewLineAtEndOfFile:CategoryViewModelTest.kt:org.totschnig.myexpenses.viewmodel.CategoryViewModelTest.kt</ID>
-    <ID>NewLineAtEndOfFile:ChangeLogTriggers.kt:org.totschnig.myexpenses.provider.ChangeLogTriggers.kt</ID>
-    <ID>NewLineAtEndOfFile:ChangeSet.kt:org.totschnig.myexpenses.sync.json.ChangeSet.kt</ID>
-    <ID>NewLineAtEndOfFile:CoinApi.kt:org.totschnig.myexpenses.retrofit.CoinApi.kt</ID>
-    <ID>NewLineAtEndOfFile:Collection.kt:org.totschnig.myexpenses.util.Collection.kt</ID>
-    <ID>NewLineAtEndOfFile:CollectionUtils.kt:org.totschnig.myexpenses.util.CollectionUtils.kt</ID>
     <ID>NewLineAtEndOfFile:CollectionUtilsTest.kt:org.totschnig.myexpenses.util.CollectionUtilsTest.kt</ID>
-    <ID>NewLineAtEndOfFile:ColorUtils.kt:org.totschnig.myexpenses.util.ColorUtils.kt</ID>
-    <ID>NewLineAtEndOfFile:CommentCriterion.kt:org.totschnig.myexpenses.provider.filter.CommentCriterion.kt</ID>
-    <ID>NewLineAtEndOfFile:ComplexCriterion.kt:org.totschnig.myexpenses.provider.filter.ComplexCriterion.kt</ID>
-    <ID>NewLineAtEndOfFile:ComposeBaseDialogFragment.kt:org.totschnig.myexpenses.dialog.ComposeBaseDialogFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:ComposeBaseDialogFragment2.kt:org.totschnig.myexpenses.dialog.ComposeBaseDialogFragment2.kt</ID>
-    <ID>NewLineAtEndOfFile:ConfigurationModule.kt:org.totschnig.myexpenses.di.ConfigurationModule.kt</ID>
-    <ID>NewLineAtEndOfFile:Configurator.kt:org.totschnig.myexpenses.util.config.Configurator.kt</ID>
-    <ID>NewLineAtEndOfFile:ConfirmTagDialogFragment.kt:org.totschnig.myexpenses.fragment.ConfirmTagDialogFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:ContentResolverExt.kt:org.totschnig.myexpenses.provider.ContentResolverExt.kt</ID>
-    <ID>NewLineAtEndOfFile:ContextHelper.kt:org.totschnig.myexpenses.ui.ContextHelper.kt</ID>
-    <ID>NewLineAtEndOfFile:ContextualActionBarFragment.kt:org.totschnig.myexpenses.fragment.ContextualActionBarFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:CoroutineModule.kt:org.totschnig.myexpenses.di.CoroutineModule.kt</ID>
-    <ID>NewLineAtEndOfFile:CrStatus.kt:org.totschnig.myexpenses.model.CrStatus.kt</ID>
-    <ID>NewLineAtEndOfFile:CrStatusCriterion.kt:org.totschnig.myexpenses.provider.filter.CrStatusCriterion.kt</ID>
-    <ID>NewLineAtEndOfFile:CrashHandler.kt:org.totschnig.myexpenses.util.crashreporting.CrashHandler.kt</ID>
-    <ID>NewLineAtEndOfFile:CrashHandlerModule.kt:org.totschnig.myexpenses.di.CrashHandlerModule.kt</ID>
     <ID>NewLineAtEndOfFile:CriteriaSerializationTest.kt:org.totschnig.myexpenses.provider.filter.CriteriaSerializationTest.kt</ID>
-    <ID>NewLineAtEndOfFile:Criterion.kt:org.totschnig.myexpenses.provider.filter.Criterion.kt</ID>
-    <ID>NewLineAtEndOfFile:CriterionReachedDialogFragment.kt:org.totschnig.myexpenses.dialog.CriterionReachedDialogFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:CriterionViewModel.kt:org.totschnig.myexpenses.viewmodel.CriterionViewModel.kt</ID>
-    <ID>NewLineAtEndOfFile:CsvExporter.kt:org.totschnig.myexpenses.export.CsvExporter.kt</ID>
-    <ID>NewLineAtEndOfFile:CsvImportDataFragment.kt:org.totschnig.myexpenses.fragment.CsvImportDataFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:CsvImportParseFragment.kt:org.totschnig.myexpenses.fragment.CsvImportParseFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:Currency.kt:org.totschnig.myexpenses.viewmodel.data.Currency.kt</ID>
-    <ID>NewLineAtEndOfFile:CurrencyFormatter.kt:org.totschnig.myexpenses.util.CurrencyFormatter.kt</ID>
     <ID>NewLineAtEndOfFile:CurrencyFormatterTest.kt:org.totschnig.myexpenses.util.CurrencyFormatterTest.kt</ID>
-    <ID>NewLineAtEndOfFile:CurrencyUnit.kt:org.totschnig.myexpenses.model.CurrencyUnit.kt</ID>
-    <ID>NewLineAtEndOfFile:CustomizeMenuDialogFragment.kt:org.totschnig.myexpenses.dialog.CustomizeMenuDialogFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:DailyExchangeRateDownloadService.kt:org.totschnig.myexpenses.service.DailyExchangeRateDownloadService.kt</ID>
-    <ID>NewLineAtEndOfFile:DataBaseAccount.kt:org.totschnig.myexpenses.provider.DataBaseAccount.kt</ID>
-    <ID>NewLineAtEndOfFile:DataHolder.kt:org.totschnig.myexpenses.dialog.select.DataHolder.kt</ID>
-    <ID>NewLineAtEndOfFile:DatabaseVersionPeekHelper.kt:org.totschnig.myexpenses.provider.DatabaseVersionPeekHelper.kt</ID>
-    <ID>NewLineAtEndOfFile:DateCriterion.kt:org.totschnig.myexpenses.provider.filter.DateCriterion.kt</ID>
-    <ID>NewLineAtEndOfFile:DateFormatPreference.kt:org.totschnig.myexpenses.preference.DateFormatPreference.kt</ID>
     <ID>NewLineAtEndOfFile:DateTime.kt:org.totschnig.myexpenses.util.DateTime.kt</ID>
-    <ID>NewLineAtEndOfFile:DateUtils.kt:org.totschnig.myexpenses.util.DateUtils.kt</ID>
-    <ID>NewLineAtEndOfFile:Debt.kt:org.totschnig.myexpenses.viewmodel.data.Debt.kt</ID>
-    <ID>NewLineAtEndOfFile:DefaultAdHandlerFactory.kt:org.totschnig.myexpenses.util.ads.DefaultAdHandlerFactory.kt</ID>
-    <ID>NewLineAtEndOfFile:DialogViewBinding.kt:org.totschnig.myexpenses.dialog.DialogViewBinding.kt</ID>
-    <ID>NewLineAtEndOfFile:DisplayDebt.kt:org.totschnig.myexpenses.viewmodel.data.DisplayDebt.kt</ID>
-    <ID>NewLineAtEndOfFile:DisplayProgress.kt:org.totschnig.myexpenses.util.ui.DisplayProgress.kt</ID>
-    <ID>NewLineAtEndOfFile:DistributionAccountInfo.kt:org.totschnig.myexpenses.viewmodel.data.DistributionAccountInfo.kt</ID>
-    <ID>NewLineAtEndOfFile:DistributionHelper.kt:org.totschnig.myexpenses.util.distrib.DistributionHelper.kt</ID>
     <ID>NewLineAtEndOfFile:DistributionHelperTest.kt:org.totschnig.myexpenses.util.DistributionHelperTest.kt</ID>
     <ID>NewLineAtEndOfFile:DistributionTest.kt:org.totschnig.myexpenses.activity.DistributionTest.kt</ID>
-    <ID>NewLineAtEndOfFile:DocumentFileExtension.kt:org.totschnig.myexpenses.util.io.DocumentFileExtension.kt</ID>
-    <ID>NewLineAtEndOfFile:DonateDialogFragment.kt:org.totschnig.myexpenses.dialog.DonateDialogFragment.kt</ID>
     <ID>NewLineAtEndOfFile:DynamicCurrenciesTest.kt:org.totschnig.myexpenses.provider.DynamicCurrenciesTest.kt</ID>
-    <ID>NewLineAtEndOfFile:EditNumberPreference.kt:org.totschnig.myexpenses.preference.EditNumberPreference.kt</ID>
-    <ID>NewLineAtEndOfFile:Enum.kt:org.totschnig.myexpenses.util.Enum.kt</ID>
-    <ID>NewLineAtEndOfFile:Event.kt:org.totschnig.myexpenses.viewmodel.data.Event.kt</ID>
-    <ID>NewLineAtEndOfFile:EventObserver.kt:org.totschnig.myexpenses.viewmodel.data.EventObserver.kt</ID>
-    <ID>NewLineAtEndOfFile:Exceptions.kt:org.totschnig.myexpenses.exception.Exceptions.kt</ID>
-    <ID>NewLineAtEndOfFile:ExchangeRate.kt:org.totschnig.myexpenses.util.ExchangeRate.kt</ID>
-    <ID>NewLineAtEndOfFile:ExchangeRateHandler.kt:org.totschnig.myexpenses.util.ExchangeRateHandler.kt</ID>
     <ID>NewLineAtEndOfFile:ExchangeRateTest.kt:org.totschnig.myexpenses.util.ExchangeRateTest.kt</ID>
-    <ID>NewLineAtEndOfFile:ExportDialogFragment.kt:org.totschnig.myexpenses.dialog.ExportDialogFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:ExportFormat.kt:org.totschnig.myexpenses.model.ExportFormat.kt</ID>
-    <ID>NewLineAtEndOfFile:ExportHelper.kt:org.totschnig.myexpenses.export.ExportHelper.kt</ID>
-    <ID>NewLineAtEndOfFile:ExportViewModel.kt:org.totschnig.myexpenses.viewmodel.ExportViewModel.kt</ID>
-    <ID>NewLineAtEndOfFile:ExtendProLicenceDialogFragment.kt:org.totschnig.myexpenses.dialog.ExtendProLicenceDialogFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:ExtraIcons.kt:org.totschnig.myexpenses.viewmodel.data.ExtraIcons.kt</ID>
-    <ID>NewLineAtEndOfFile:FeatureScope.kt:org.totschnig.myexpenses.di.FeatureScope.kt</ID>
     <ID>NewLineAtEndOfFile:FeatureTest.kt:org.totschnig.myexpenses.feature.FeatureTest.kt</ID>
-    <ID>NewLineAtEndOfFile:FileUtils.kt:org.totschnig.myexpenses.util.io.FileUtils.kt</ID>
-    <ID>NewLineAtEndOfFile:FilterConstants.kt:org.totschnig.myexpenses.dialog.FilterConstants.kt</ID>
-    <ID>NewLineAtEndOfFile:FilterPersistence.kt:org.totschnig.myexpenses.provider.filter.FilterPersistence.kt</ID>
-    <ID>NewLineAtEndOfFile:FilterPersistenceLegacy.kt:org.totschnig.myexpenses.provider.filter.FilterPersistenceLegacy.kt</ID>
-    <ID>NewLineAtEndOfFile:FloatSeekBarPreference.kt:org.totschnig.myexpenses.preference.FloatSeekBarPreference.kt</ID>
-    <ID>NewLineAtEndOfFile:FormAccentUtil.kt:org.totschnig.myexpenses.util.FormAccentUtil.kt</ID>
-    <ID>NewLineAtEndOfFile:FractionDigitsInputFilter.kt:org.totschnig.myexpenses.ui.FractionDigitsInputFilter.kt</ID>
     <ID>NewLineAtEndOfFile:FractionDigitsInputFilterTest.kt:org.totschnig.myexpenses.ui.FractionDigitsInputFilterTest.kt</ID>
-    <ID>NewLineAtEndOfFile:Frankfurter.kt:org.totschnig.myexpenses.retrofit.Frankfurter.kt</ID>
-    <ID>NewLineAtEndOfFile:GrisbiImportHelper.kt:org.totschnig.myexpenses.task.GrisbiImportHelper.kt</ID>
-    <ID>NewLineAtEndOfFile:GrisbiSourcesDialogFragment.kt:org.totschnig.myexpenses.dialog.GrisbiSourcesDialogFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:HeaderPreference.kt:org.totschnig.myexpenses.preference.HeaderPreference.kt</ID>
     <ID>NewLineAtEndOfFile:HelpDialogHelperTest.kt:org.totschnig.myexpenses.util.HelpDialogHelperTest.kt</ID>
-    <ID>NewLineAtEndOfFile:HistoryAccountInfo.kt:org.totschnig.myexpenses.viewmodel.data.HistoryAccountInfo.kt</ID>
-    <ID>NewLineAtEndOfFile:IAccount.kt:org.totschnig.myexpenses.model2.IAccount.kt</ID>
-    <ID>NewLineAtEndOfFile:IDiscoveryHelper.kt:org.totschnig.myexpenses.ui.IDiscoveryHelper.kt</ID>
-    <ID>NewLineAtEndOfFile:IconInfo.kt:org.totschnig.myexpenses.viewmodel.data.IconInfo.kt</ID>
-    <ID>NewLineAtEndOfFile:IconSelectorDialogFragment.kt:org.totschnig.myexpenses.dialog.IconSelectorDialogFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:IdCriterion.kt:org.totschnig.myexpenses.provider.filter.IdCriterion.kt</ID>
-    <ID>NewLineAtEndOfFile:ImageOptimizer.kt:org.totschnig.myexpenses.util.ImageOptimizer.kt</ID>
-    <ID>NewLineAtEndOfFile:ImportAccount.kt:org.totschnig.myexpenses.io.ImportAccount.kt</ID>
-    <ID>NewLineAtEndOfFile:ImportConfigurationViewModel.kt:org.totschnig.myexpenses.viewmodel.ImportConfigurationViewModel.kt</ID>
-    <ID>NewLineAtEndOfFile:ImportSourceDialogFragment.kt:org.totschnig.myexpenses.dialog.ImportSourceDialogFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:ImportsourceViewModel.kt:org.totschnig.myexpenses.viewmodel.ImportsourceViewModel.kt</ID>
-    <ID>NewLineAtEndOfFile:KotlinResult.kt:org.totschnig.myexpenses.util.KotlinResult.kt</ID>
-    <ID>NewLineAtEndOfFile:LicenceKeyDialogFragment.kt:org.totschnig.myexpenses.dialog.LicenceKeyDialogFragment.kt</ID>
     <ID>NewLineAtEndOfFile:LicenceKeyDialogFragmentTest.kt:org.totschnig.myexpenses.fragment.LicenceKeyDialogFragmentTest.kt</ID>
-    <ID>NewLineAtEndOfFile:LicenceModule.kt:org.totschnig.myexpenses.di.LicenceModule.kt</ID>
-    <ID>NewLineAtEndOfFile:LicenceValidationViewModel.kt:org.totschnig.myexpenses.viewmodel.LicenceValidationViewModel.kt</ID>
-    <ID>NewLineAtEndOfFile:LocalizedFormatEditTextPreference.kt:org.totschnig.myexpenses.preference.LocalizedFormatEditTextPreference.kt</ID>
-    <ID>NewLineAtEndOfFile:MainPreferenceFragment.kt:org.totschnig.myexpenses.fragment.preferences.MainPreferenceFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:ManageCategoriesViewModel.kt:org.totschnig.myexpenses.viewmodel.ManageCategoriesViewModel.kt</ID>
-    <ID>NewLineAtEndOfFile:MenuItem.kt:org.totschnig.myexpenses.dialog.MenuItem.kt</ID>
-    <ID>NewLineAtEndOfFile:MenuUtils.kt:org.totschnig.myexpenses.util.MenuUtils.kt</ID>
-    <ID>NewLineAtEndOfFile:MethodCriterion.kt:org.totschnig.myexpenses.provider.filter.MethodCriterion.kt</ID>
-    <ID>NewLineAtEndOfFile:MethodViewModel.kt:org.totschnig.myexpenses.viewmodel.MethodViewModel.kt</ID>
-    <ID>NewLineAtEndOfFile:ModalProgressViewModel.kt:org.totschnig.myexpenses.viewmodel.ModalProgressViewModel.kt</ID>
-    <ID>NewLineAtEndOfFile:Money.kt:org.totschnig.myexpenses.model.Money.kt</ID>
-    <ID>NewLineAtEndOfFile:MoreInfoDialogFragment.kt:org.totschnig.myexpenses.dialog.MoreInfoDialogFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:MyTextWatcher.kt:org.totschnig.myexpenses.ui.MyTextWatcher.kt</ID>
-    <ID>NewLineAtEndOfFile:NestedScrollableHost.kt:org.totschnig.myexpenses.ui.NestedScrollableHost.kt</ID>
-    <ID>NewLineAtEndOfFile:NetworkModule.kt:org.totschnig.myexpenses.di.NetworkModule.kt</ID>
-    <ID>NewLineAtEndOfFile:NewProgressDialogFragment.kt:org.totschnig.myexpenses.dialog.progress.NewProgressDialogFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:NonScrollListView.kt:org.totschnig.myexpenses.ui.NonScrollListView.kt</ID>
-    <ID>NewLineAtEndOfFile:NotifyingBaseWorker.kt:org.totschnig.myexpenses.service.NotifyingBaseWorker.kt</ID>
-    <ID>NewLineAtEndOfFile:OpenExchangeRates.kt:org.totschnig.myexpenses.retrofit.OpenExchangeRates.kt</ID>
-    <ID>NewLineAtEndOfFile:Operation.kt:org.totschnig.myexpenses.provider.filter.Operation.kt</ID>
     <ID>NewLineAtEndOfFile:OperationTest.kt:org.totschnig.myexpenses.provider.filter.OperationTest.kt</ID>
-    <ID>NewLineAtEndOfFile:OrCriterion.kt:org.totschnig.myexpenses.provider.filter.OrCriterion.kt</ID>
-    <ID>NewLineAtEndOfFile:OrphanedTransactionDialog.kt:org.totschnig.myexpenses.dialog.OrphanedTransactionDialog.kt</ID>
     <ID>NewLineAtEndOfFile:PackageTest.kt:org.totschnig.myexpenses.util.licence.PackageTest.kt</ID>
-    <ID>NewLineAtEndOfFile:PartiesList.kt:org.totschnig.myexpenses.fragment.PartiesList.kt</ID>
-    <ID>NewLineAtEndOfFile:Party.kt:org.totschnig.myexpenses.model2.Party.kt</ID>
-    <ID>NewLineAtEndOfFile:Party.kt:org.totschnig.myexpenses.viewmodel.data.Party.kt</ID>
-    <ID>NewLineAtEndOfFile:PartyListViewModel.kt:org.totschnig.myexpenses.viewmodel.PartyListViewModel.kt</ID>
     <ID>NewLineAtEndOfFile:PartyListViewModelTest.kt:org.totschnig.myexpenses.viewmodel.PartyListViewModelTest.kt</ID>
     <ID>NewLineAtEndOfFile:PartyTest.kt:org.totschnig.myexpenses.repository.PartyTest.kt</ID>
-    <ID>NewLineAtEndOfFile:PassphraseRepository.kt:org.totschnig.myexpenses.util.crypt.PassphraseRepository.kt</ID>
-    <ID>NewLineAtEndOfFile:PayeeCriterion.kt:org.totschnig.myexpenses.provider.filter.PayeeCriterion.kt</ID>
-    <ID>NewLineAtEndOfFile:PaymentMethod.kt:org.totschnig.myexpenses.model2.PaymentMethod.kt</ID>
     <ID>NewLineAtEndOfFile:PaymentMethodTest.kt:org.totschnig.myexpenses.repository.PaymentMethodTest.kt</ID>
-    <ID>NewLineAtEndOfFile:PermissionHelper.kt:org.totschnig.myexpenses.util.PermissionHelper.kt</ID>
-    <ID>NewLineAtEndOfFile:PictureDirHelper.kt:org.totschnig.myexpenses.util.PictureDirHelper.kt</ID>
-    <ID>NewLineAtEndOfFile:PlanExecutor.kt:org.totschnig.myexpenses.service.PlanExecutor.kt</ID>
     <ID>NewLineAtEndOfFile:PlanInfoCursorWrapperTest.kt:org.totschnig.myexpenses.provider.PlanInfoCursorWrapperTest.kt</ID>
-    <ID>NewLineAtEndOfFile:PlanMonthFragment.kt:org.totschnig.myexpenses.fragment.PlanMonthFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:PopupMenuPreference.kt:org.totschnig.myexpenses.preference.PopupMenuPreference.kt</ID>
-    <ID>NewLineAtEndOfFile:PreDefinedPaymentMethod.kt:org.totschnig.myexpenses.model.PreDefinedPaymentMethod.kt</ID>
-    <ID>NewLineAtEndOfFile:PreferenceDataFragment.kt:org.totschnig.myexpenses.fragment.preferences.PreferenceDataFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:PreferenceDataStore.kt:org.totschnig.myexpenses.preference.PreferenceDataStore.kt</ID>
-    <ID>NewLineAtEndOfFile:PreferencesAdvancedFragment.kt:org.totschnig.myexpenses.fragment.preferences.PreferencesAdvancedFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:PreferencesAttachPictureFragment.kt:org.totschnig.myexpenses.fragment.preferences.PreferencesAttachPictureFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:PreferencesContribFragment.kt:org.totschnig.myexpenses.fragment.preferences.PreferencesContribFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:PreferencesFeedbackFragment.kt:org.totschnig.myexpenses.fragment.preferences.PreferencesFeedbackFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:PreferencesIOFragment.kt:org.totschnig.myexpenses.fragment.preferences.PreferencesIOFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:PreferencesPrintFragment.kt:org.totschnig.myexpenses.fragment.preferences.PreferencesPrintFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:PreferencesProtectionFragment.kt:org.totschnig.myexpenses.fragment.preferences.PreferencesProtectionFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:PreferencesWebUiFragment.kt:org.totschnig.myexpenses.fragment.preferences.PreferencesWebUiFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:PriceCalculationViewModel.kt:org.totschnig.myexpenses.viewmodel.PriceCalculationViewModel.kt</ID>
     <ID>NewLineAtEndOfFile:PriceCalculationViewModelTest.kt:org.totschnig.myexpenses.viewmodel.PriceCalculationViewModelTest.kt</ID>
-    <ID>NewLineAtEndOfFile:PriceHistoryViewModel.kt:org.totschnig.myexpenses.viewmodel.PriceHistoryViewModel.kt</ID>
     <ID>NewLineAtEndOfFile:PricesTest.kt:org.totschnig.myexpenses.provider.PricesTest.kt</ID>
-    <ID>NewLineAtEndOfFile:PrintLayoutConfigurationViewModel.kt:org.totschnig.myexpenses.viewmodel.PrintLayoutConfigurationViewModel.kt</ID>
-    <ID>NewLineAtEndOfFile:PrintViewModel.kt:org.totschnig.myexpenses.viewmodel.PrintViewModel.kt</ID>
-    <ID>NewLineAtEndOfFile:ProtectedCursorLoader.kt:org.totschnig.myexpenses.provider.ProtectedCursorLoader.kt</ID>
-    <ID>NewLineAtEndOfFile:ProviderUtils.kt:org.totschnig.myexpenses.provider.ProviderUtils.kt</ID>
     <ID>NewLineAtEndOfFile:ProviderUtilsTest.kt:org.totschnig.myexpenses.provider.ProviderUtilsTest.kt</ID>
-    <ID>NewLineAtEndOfFile:QifBufferedReader.kt:org.totschnig.myexpenses.export.qif.QifBufferedReader.kt</ID>
-    <ID>NewLineAtEndOfFile:QifDateFormat.kt:org.totschnig.myexpenses.export.qif.QifDateFormat.kt</ID>
     <ID>NewLineAtEndOfFile:QifDateFormatTest.kt:org.totschnig.myexpenses.export.qif.QifDateFormatTest.kt</ID>
-    <ID>NewLineAtEndOfFile:QifExporter.kt:org.totschnig.myexpenses.export.QifExporter.kt</ID>
-    <ID>NewLineAtEndOfFile:QifImportDialogFragment.kt:org.totschnig.myexpenses.dialog.QifImportDialogFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:QifImportViewModel.kt:org.totschnig.myexpenses.viewmodel.QifImportViewModel.kt</ID>
-    <ID>NewLineAtEndOfFile:QifParser.kt:org.totschnig.myexpenses.export.qif.QifParser.kt</ID>
     <ID>NewLineAtEndOfFile:QifParserTest.kt:org.totschnig.myexpenses.util.QifParserTest.kt</ID>
     <ID>NewLineAtEndOfFile:QifReduceTransfersTest.kt:org.totschnig.myexpenses.export.qif.QifReduceTransfersTest.kt</ID>
     <ID>NewLineAtEndOfFile:QifUtilTwoSidesOfTheSameTransferTest.kt:org.totschnig.myexpenses.export.qif.QifUtilTwoSidesOfTheSameTransferTest.kt</ID>
-    <ID>NewLineAtEndOfFile:RemindRateDialogFragment.kt:org.totschnig.myexpenses.dialog.RemindRateDialogFragment.kt</ID>
     <ID>NewLineAtEndOfFile:RepositoryBudgetTest.kt:org.totschnig.myexpenses.db2.RepositoryBudgetTest.kt</ID>
     <ID>NewLineAtEndOfFile:RepositoryCategoryTest.kt:org.totschnig.myexpenses.db2.RepositoryCategoryTest.kt</ID>
     <ID>NewLineAtEndOfFile:RepositoryTagsTest.kt:org.totschnig.myexpenses.db2.RepositoryTagsTest.kt</ID>
-    <ID>NewLineAtEndOfFile:ResourceStorage.kt:org.totschnig.myexpenses.sync.ResourceStorage.kt</ID>
     <ID>NewLineAtEndOfFile:ResourceStorageTest.kt:org.totschnig.myexpenses.sync.ResourceStorageTest.kt</ID>
-    <ID>NewLineAtEndOfFile:ReviewManager.kt:org.totschnig.myexpenses.util.distrib.ReviewManager.kt</ID>
-    <ID>NewLineAtEndOfFile:RoadmapRepository.kt:org.totschnig.myexpenses.viewmodel.repository.RoadmapRepository.kt</ID>
-    <ID>NewLineAtEndOfFile:RoadmapService.kt:org.totschnig.myexpenses.retrofit.RoadmapService.kt</ID>
-    <ID>NewLineAtEndOfFile:RoadmapViewModel.kt:org.totschnig.myexpenses.viewmodel.RoadmapViewModel.kt</ID>
-    <ID>NewLineAtEndOfFile:SafePreference.kt:org.totschnig.myexpenses.preference.SafePreference.kt</ID>
-    <ID>NewLineAtEndOfFile:SelectCategoryBaseDialogFragment.kt:org.totschnig.myexpenses.dialog.SelectCategoryBaseDialogFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:SelectCategoryMoveTargetDialogFragment.kt:org.totschnig.myexpenses.dialog.SelectCategoryMoveTargetDialogFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:SelectCrStatusDialogFragment.kt:org.totschnig.myexpenses.dialog.select.SelectCrStatusDialogFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:SelectDefaultTransferCategoryDialogFragment.kt:org.totschnig.myexpenses.dialog.SelectDefaultTransferCategoryDialogFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:SelectFilterDialog.kt:org.totschnig.myexpenses.dialog.select.SelectFilterDialog.kt</ID>
-    <ID>NewLineAtEndOfFile:SelectFromMappedTableDialogFragment.kt:org.totschnig.myexpenses.dialog.select.SelectFromMappedTableDialogFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:SelectFromTableViewModel.kt:org.totschnig.myexpenses.viewmodel.SelectFromTableViewModel.kt</ID>
-    <ID>NewLineAtEndOfFile:SelectMethodDialogFragment.kt:org.totschnig.myexpenses.dialog.select.SelectMethodDialogFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:SelectMethodsAllDialogFragment.kt:org.totschnig.myexpenses.dialog.select.SelectMethodsAllDialogFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:SelectMultipleAccountDialogFragment.kt:org.totschnig.myexpenses.dialog.select.SelectMultipleAccountDialogFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:SelectMultipleDialogFragment.kt:org.totschnig.myexpenses.dialog.select.SelectMultipleDialogFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:SelectSingleAccountDialogFragment.kt:org.totschnig.myexpenses.dialog.select.SelectSingleAccountDialogFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:SelectSingleDialogFragment.kt:org.totschnig.myexpenses.dialog.select.SelectSingleDialogFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:SelectSingleMethodDialogFragment.kt:org.totschnig.myexpenses.dialog.select.SelectSingleMethodDialogFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:SelectTransferAccountDialogFragment.kt:org.totschnig.myexpenses.dialog.select.SelectTransferAccountDialogFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:SelectTransformToTransferTargetDialogFragment.kt:org.totschnig.myexpenses.dialog.select.SelectTransformToTransferTargetDialogFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:SequenceNumber.kt:org.totschnig.myexpenses.sync.SequenceNumber.kt</ID>
-    <ID>NewLineAtEndOfFile:SettingsViewModel.kt:org.totschnig.myexpenses.viewmodel.SettingsViewModel.kt</ID>
-    <ID>NewLineAtEndOfFile:SetupCategoriesConfirmDialogFragment.kt:org.totschnig.myexpenses.dialog.SetupCategoriesConfirmDialogFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:SetupSyncDialogFragment.kt:org.totschnig.myexpenses.dialog.SetupSyncDialogFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:SetupSyncViewModel.kt:org.totschnig.myexpenses.viewmodel.SetupSyncViewModel.kt</ID>
     <ID>NewLineAtEndOfFile:ShareUtilsTest.kt:org.totschnig.myexpenses.util.ShareUtilsTest.kt</ID>
-    <ID>NewLineAtEndOfFile:ShortcutHelper.kt:org.totschnig.myexpenses.util.ShortcutHelper.kt</ID>
-    <ID>NewLineAtEndOfFile:SimpleCriterion.kt:org.totschnig.myexpenses.provider.filter.SimpleCriterion.kt</ID>
-    <ID>NewLineAtEndOfFile:SimpleValuePreference.kt:org.totschnig.myexpenses.preference.SimpleValuePreference.kt</ID>
-    <ID>NewLineAtEndOfFile:SnackbarAction.kt:org.totschnig.myexpenses.ui.SnackbarAction.kt</ID>
-    <ID>NewLineAtEndOfFile:Sort.kt:org.totschnig.myexpenses.model.sort.Sort.kt</ID>
-    <ID>NewLineAtEndOfFile:SortDirection.kt:org.totschnig.myexpenses.model.sort.SortDirection.kt</ID>
     <ID>NewLineAtEndOfFile:SortTest.kt:org.totschnig.myexpenses.model.SortTest.kt</ID>
-    <ID>NewLineAtEndOfFile:SortUtilityDialogFragment.kt:org.totschnig.myexpenses.dialog.SortUtilityDialogFragment.kt</ID>
-    <ID>NewLineAtEndOfFile:SpinnerHelper.kt:org.totschnig.myexpenses.ui.SpinnerHelper.kt</ID>
     <ID>NewLineAtEndOfFile:SplitInfoTest.kt:org.totschnig.myexpenses.provider.SplitInfoTest.kt</ID>
-    <ID>NewLineAtEndOfFile:StaleImagesViewModel.kt:org.totschnig.myexpenses.viewmodel.StaleImagesViewModel.kt</ID>
-    <ID>NewLineAtEndOfFile:StorageAccessFrameworkBackendProvider.kt:org.totschnig.myexpenses.sync.StorageAccessFrameworkBackendProvider.kt</ID>
-    <ID>NewLineAtEndOfFile:StorageAccessFrameworkBackendProviderFactory.kt:org.totschnig.myexpenses.sync.StorageAccessFrameworkBackendProviderFactory.kt</ID>
-    <ID>NewLineAtEndOfFile:SumInfo.kt:org.totschnig.myexpenses.viewmodel.SumInfo.kt</ID>
     <ID>NewLineAtEndOfFile:SumQueryTest.kt:org.totschnig.myexpenses.repository.SumQueryTest.kt</ID>
     <ID>NewLineAtEndOfFile:SyncAdapterBaseTest.kt:org.totschnig.myexpenses.sync.SyncAdapterBaseTest.kt</ID>
     <ID>NewLineAtEndOfFile:SyncAdapterMergeChangeSetsTest.kt:org.totschnig.myexpenses.sync.SyncAdapterMergeChangeSetsTest.kt</ID>
     <ID>NewLineAtEndOfFile:SyncAdapterMergeUpdatesTest.kt:org.totschnig.myexpenses.sync.SyncAdapterMergeUpdatesTest.kt</ID>
     <ID>NewLineAtEndOfFile:SyncAdapterWriteToDbTest.kt:org.totschnig.myexpenses.sync.SyncAdapterWriteToDbTest.kt</ID>
-    <ID>NewLineAtEndOfFile:SyncBackendList.kt:org.totschnig.myexpenses.fragment.SyncBackendList.kt</ID>
-    <ID>NewLineAtEndOfFile:SyncBackendProvider.kt:org.totschnig.myexpenses.sync.SyncBackendProvider.kt</ID>
-    <ID>NewLineAtEndOfFile:SyncBackendProviderFactory.kt:org.totschnig.myexpenses.sync.SyncBackendProviderFactory.kt</ID>
-    <ID>NewLineAtEndOfFile:SyncBackendViewModel.kt:org.totschnig.myexpenses.viewmodel.SyncBackendViewModel.kt</ID>
     <ID>NewLineAtEndOfFile:SyncHandlerTest.kt:org.totschnig.myexpenses.provider.SyncHandlerTest.kt</ID>
-    <ID>NewLineAtEndOfFile:SyncModule.kt:org.totschnig.myexpenses.di.SyncModule.kt</ID>
-    <ID>NewLineAtEndOfFile:SyncNotificationDismissHandler.kt:org.totschnig.myexpenses.service.SyncNotificationDismissHandler.kt</ID>
-    <ID>NewLineAtEndOfFile:SyncService.kt:org.totschnig.myexpenses.sync.SyncService.kt</ID>
-    <ID>NewLineAtEndOfFile:Tag.kt:org.totschnig.myexpenses.viewmodel.data.Tag.kt</ID>
-    <ID>NewLineAtEndOfFile:TagBaseViewModel.kt:org.totschnig.myexpenses.viewmodel.TagBaseViewModel.kt</ID>
-    <ID>NewLineAtEndOfFile:TagCriterion.kt:org.totschnig.myexpenses.provider.filter.TagCriterion.kt</ID>
-    <ID>NewLineAtEndOfFile:TagFilterFileLoggingTree.kt:org.totschnig.myexpenses.util.log.TagFilterFileLoggingTree.kt</ID>
-    <ID>NewLineAtEndOfFile:TagHandlingViewModel.kt:org.totschnig.myexpenses.viewmodel.TagHandlingViewModel.kt</ID>
-    <ID>NewLineAtEndOfFile:TagInfo.kt:org.totschnig.myexpenses.sync.json.TagInfo.kt</ID>
-    <ID>NewLineAtEndOfFile:TagList.kt:org.totschnig.myexpenses.fragment.TagList.kt</ID>
-    <ID>NewLineAtEndOfFile:TagListViewModel.kt:org.totschnig.myexpenses.viewmodel.TagListViewModel.kt</ID>
-    <ID>NewLineAtEndOfFile:Template.kt:org.totschnig.myexpenses.viewmodel.data.Template.kt</ID>
-    <ID>NewLineAtEndOfFile:TextCriterion.kt:org.totschnig.myexpenses.provider.filter.TextCriterion.kt</ID>
     <ID>NewLineAtEndOfFile:TextUtilsTest.kt:org.totschnig.myexpenses.util.TextUtilsTest.kt</ID>
     <ID>NewLineAtEndOfFile:TimePreferenceTest.kt:org.totschnig.myexpenses.preference.TimePreferenceTest.kt</ID>
-    <ID>NewLineAtEndOfFile:Tracker.kt:org.totschnig.myexpenses.util.tracking.Tracker.kt</ID>
-    <ID>NewLineAtEndOfFile:TransactionDTO.kt:org.totschnig.myexpenses.model.TransactionDTO.kt</ID>
-    <ID>NewLineAtEndOfFile:TransactionDelegate.kt:org.totschnig.myexpenses.delegate.TransactionDelegate.kt</ID>
-    <ID>NewLineAtEndOfFile:TransactionDetailViewModel.kt:org.totschnig.myexpenses.viewmodel.TransactionDetailViewModel.kt</ID>
-    <ID>NewLineAtEndOfFile:TransactionEditData.kt:org.totschnig.myexpenses.viewmodel.data.TransactionEditData.kt</ID>
-    <ID>NewLineAtEndOfFile:TransactionMapper.kt:org.totschnig.myexpenses.viewmodel.data.mapper.TransactionMapper.kt</ID>
     <ID>NewLineAtEndOfFile:TransactionProviderBaseTest.kt:org.totschnig.myexpenses.provider.TransactionProviderBaseTest.kt</ID>
     <ID>NewLineAtEndOfFile:TransactionQueryTest.kt:org.totschnig.myexpenses.provider.TransactionQueryTest.kt</ID>
-    <ID>NewLineAtEndOfFile:TransactionSort.kt:org.totschnig.myexpenses.model.sort.TransactionSort.kt</ID>
     <ID>NewLineAtEndOfFile:TransactionTest.kt:org.totschnig.myexpenses.repository.TransactionTest.kt</ID>
-    <ID>NewLineAtEndOfFile:TransferCriterion.kt:org.totschnig.myexpenses.provider.filter.TransferCriterion.kt</ID>
     <ID>NewLineAtEndOfFile:TransferTest.kt:org.totschnig.myexpenses.repository.TransferTest.kt</ID>
-    <ID>NewLineAtEndOfFile:TwoPanePreference.kt:org.totschnig.myexpenses.fragment.TwoPanePreference.kt</ID>
     <ID>NewLineAtEndOfFile:UiUtilsDateModeTest.kt:org.totschnig.myexpenses.util.UiUtilsDateModeTest.kt</ID>
-    <ID>NewLineAtEndOfFile:UriExt.kt:org.totschnig.myexpenses.provider.UriExt.kt</ID>
-    <ID>NewLineAtEndOfFile:ViewBinding.ext.kt:org.totschnig.myexpenses.ui.ViewBinding.ext.kt</ID>
-    <ID>NewLineAtEndOfFile:ViewModelModule.kt:org.totschnig.myexpenses.di.ViewModelModule.kt</ID>
-    <ID>NewLineAtEndOfFile:Vote.kt:org.totschnig.myexpenses.retrofit.Vote.kt</ID>
-    <ID>NewLineAtEndOfFile:WebUiFeature.kt:org.totschnig.myexpenses.feature.WebUiFeature.kt</ID>
-    <ID>NewLineAtEndOfFile:WebUiViewModel.kt:org.totschnig.myexpenses.viewmodel.WebUiViewModel.kt</ID>
-    <ID>NewLineAtEndOfFile:WhereFilter.kt:org.totschnig.myexpenses.provider.filter.WhereFilter.kt</ID>
-    <ID>NewLineAtEndOfFile:ZipUtils.kt:org.totschnig.myexpenses.util.ZipUtils.kt</ID>
-    <ID>NewLineAtEndOfFile:dateTimeAdapters.kt:org.totschnig.myexpenses.di.dateTimeAdapters.kt</ID>
-    <ID>NewLineAtEndOfFile:naturalSort.kt:org.totschnig.myexpenses.viewmodel.naturalSort.kt</ID>
-    <ID>NewLineAtEndOfFile:uuid.kt:org.totschnig.myexpenses.model.uuid.kt</ID>
     <ID>ReturnCount:AbstractSyncSetup.kt:AbstractSyncSetup$override fun onResult: Boolean</ID>
     <ID>ReturnCount:AccountEdit.kt:AccountEdit$override fun saveState</ID>
     <ID>ReturnCount:AmountInputViewHolder.kt:AmountInputViewHolder$override fun validate: Boolean</ID>
@@ -1193,7 +813,7 @@
     <ID>ReturnCount:NestedScrollableHost.kt:NestedScrollableHost$private fun handleInterceptTouchEvent: Boolean</ID>
     <ID>ReturnCount:OnboardingViewModel.kt:OnboardingViewModel$fun navigateBack: Boolean</ID>
     <ID>ReturnCount:PermissionHelper.kt:PermissionHelper$@JvmStatic fun canReadUri: Boolean</ID>
-    <ID>ReturnCount:PlanExecutor.kt:PlanExecutor$@RequiresPermission(allOf = [Manifest.permission.READ_CALENDAR, Manifest.permission.WRITE_CALENDAR]) @SuppressLint("InlinedApi") override suspend fun doWork: Result</ID>
+    <ID>ReturnCount:PlanExecutor.kt:PlanExecutor$@RequiresPermission( allOf = [Manifest.permission.READ_CALENDAR, Manifest.permission.WRITE_CALENDAR] ) @SuppressLint("InlinedApi") override suspend fun doWork: Result</ID>
     <ID>ReturnCount:PlanNotificationClickHandler.kt:PlanNotificationClickHandler$@Deprecated("Deprecated in Java") override fun onHandleIntent</ID>
     <ID>ReturnCount:PlannerUtils.kt:PlannerUtils$private fun restorePlanFromCache: Int</ID>
     <ID>ReturnCount:QifUtils.kt:QifUtils$@JvmStatic fun parseDate: Date</ID>
@@ -1215,8 +835,6 @@
     <ID>SerialVersionUIDInSerializableClass:GroupingNavigator.kt:GroupingInfo : ParcelableSerializable</ID>
     <ID>StringShouldBeRawString:ExportTest.kt:ExportTest$"\"\",\"$date\",\"\",\"0,40\",\"0\",\"Main &gt; Sub\",\"Note for myself with \"\"quote\"\"\",\"\",\"\",\"\",\"\",\"\""</ID>
     <ID>StringShouldBeRawString:ExportTest.kt:ExportTest$"\"\";\"$date\";\"\";\"0.40\";\"0\";\"Main &gt; Sub\";\"Note for myself with \"\"quote\"\"\";\"\";\"\";\"\";\"\";\"\""</ID>
-    <ID>SwallowedException:CalendarListPreferenceDialogFragmentCompat.kt:CalendarListPreferenceDialogFragmentCompat$e: SecurityException</ID>
-    <ID>SwallowedException:ConfigurationModule.kt:ConfigurationModule$e: Exception</ID>
     <ID>ThrowingExceptionsWithoutMessageOrCause:AmountCriterion.kt:AmountCriterion$IllegalArgumentException()</ID>
     <ID>ThrowingExceptionsWithoutMessageOrCause:ArchiveDialogFragment.kt:ArchiveDialogFragment$IllegalStateException()</ID>
     <ID>ThrowingExceptionsWithoutMessageOrCause:BackupViewModel.kt:BackupViewModel$IllegalStateException()</ID>
@@ -1261,7 +879,6 @@
     <ID>TooGenericExceptionCaught:BaseTransactionProvider.kt:BaseTransactionProvider$e: Throwable</ID>
     <ID>TooGenericExceptionCaught:BatchPriceDownloadDialogFragment.kt:BatchPriceDownloadDialogFragment$e: Exception</ID>
     <ID>TooGenericExceptionCaught:BroadCastReceiverExt.kt:e: Exception</ID>
-    <ID>TooGenericExceptionCaught:ConfigurationModule.kt:ConfigurationModule$e: Exception</ID>
     <ID>TooGenericExceptionCaught:ContentResolvingAndroidViewModel.kt:ContentResolvingAndroidViewModel$e: Exception</ID>
     <ID>TooGenericExceptionCaught:CsvImportParseFragment.kt:CsvImportParseFragment$throwable: Throwable</ID>
     <ID>TooGenericExceptionCaught:CsvImportViewModel.kt:CsvImportViewModel$e: Exception</ID>
@@ -1314,7 +931,7 @@
     <ID>TooGenericExceptionThrown:DataModule.kt:DataModule$throw Throwable("Database integrity check failed")</ID>
     <ID>TooGenericExceptionThrown:ImportDataViewModel.kt:ImportDataViewModel$throw Exception( "Exception during QIF import. Did not get instance from DB for id " + dbAccountId )</ID>
     <ID>TooGenericExceptionThrown:ImportFileResultHandler.kt:ImportFileResultHandler$throw Throwable(errorMsg)</ID>
-    <ID>TooGenericExceptionThrown:QifImportViewModel.kt:QifImportViewModel$throw Exception("Exception during QIF import. Did not get instance from DB for id $accountId")</ID>
+    <ID>TooGenericExceptionThrown:QifImportViewModel.kt:QifImportViewModel$throw Exception( "Exception during QIF import. Did not get instance from DB for id $accountId" )</ID>
     <ID>TooGenericExceptionThrown:RoadmapRepository.kt:RoadmapRepository$throw Exception( when (code) { 452 -&gt; context.getString(R.string.roadmap_vote_outdated) 453 -&gt; context.getString(R.string.roadmap_vote_validation_failure) else -&gt; "Received unexpected response: $code" } )</ID>
     <ID>TooGenericExceptionThrown:WebUiViewModel.kt:WebUiViewModel$throw Exception("Unable to bind to service $it")</ID>
     <ID>TooManyFunctions:AbstractSyncBackendProvider.kt:AbstractSyncBackendProvider&lt;Res&gt; : SyncBackendProviderResourceStorage</ID>
@@ -1341,6 +958,7 @@
     <ID>TooManyFunctions:DbConstants.kt:org.totschnig.myexpenses.provider.DbConstants.kt</ID>
     <ID>TooManyFunctions:DebtViewModel.kt:DebtViewModel : PrintViewModel</ID>
     <ID>TooManyFunctions:DistributionActivity.kt:DistributionActivity : DistributionBaseActivityOnDialogResultListener</ID>
+    <ID>TooManyFunctions:DistributionViewModelBase.kt:DistributionViewModelBase&lt;T : DistributionAccountInfo&gt; : CategoryViewModel</ID>
     <ID>TooManyFunctions:ExpenseEdit.kt:ExpenseEdit : AmountActivityContribIFaceConfirmationDialogListenerHostOnCriterionDialogDismissedListener</ID>
     <ID>TooManyFunctions:FeatureManager.kt:FeatureManager</ID>
     <ID>TooManyFunctions:FilterHandler.kt:FilterHandlerScope</ID>
@@ -1385,19 +1003,9 @@
     <ID>TooManyFunctions:TransactionEditViewModel.kt:TransactionEditViewModel : TagHandlingViewModel</ID>
     <ID>TopLevelPropertyNaming:QifReduceTransfersTest.kt:const val account1 = "Konto 1"</ID>
     <ID>TopLevelPropertyNaming:QifReduceTransfersTest.kt:const val account2 = "Konto 2"</ID>
-    <ID>VariableNaming:BaseViewModel.kt:BaseViewModel$val SharingStarted.Companion.WhileSubscribedWithTimeout: SharingStarted get() = WhileSubscribed(stopTimeoutMillis = 5000)</ID>
-    <ID>VariableNaming:BudgetEditViewModel.kt:BudgetEditViewModel$val _criteria : MutableStateFlow&lt;Set&lt;SimpleCriterion&lt;*&gt;&gt;&gt; = MutableStateFlow(emptySet())</ID>
-    <ID>VariableNaming:CategoryViewModel.kt:CategoryViewModel$protected val _syncResult: MutableStateFlow&lt;String?&gt; = MutableStateFlow(null)</ID>
-    <ID>VariableNaming:DistributionViewModelBase.kt:DistributionViewModelBase$protected val _accountInfo = MutableStateFlow&lt;T?&gt;(null)</ID>
-    <ID>VariableNaming:DistributionViewModelBase.kt:DistributionViewModelBase$protected val _whereFilter: MutableStateFlow&lt;Criterion?&gt; = MutableStateFlow(null)</ID>
-    <ID>VariableNaming:NonScrollListView.kt:NonScrollListView$val heightMeasureSpec_custom = MeasureSpec.makeMeasureSpec( Int.MAX_VALUE shr 2, MeasureSpec.AT_MOST)</ID>
-    <ID>VariableNaming:PrintViewModel.kt:PrintViewModel$protected val _pdfResult: MutableStateFlow&lt;Result&lt;Pair&lt;Uri, String&gt;&gt;?&gt; = MutableStateFlow(null)</ID>
+    <ID>VariableNaming:BaseViewModel.kt:BaseViewModel$val SharingStarted.Companion.WhileSubscribedWithTimeout: SharingStarted get() = WhileSubscribed( stopTimeoutMillis = 5000 )</ID>
     <ID>VariableNaming:QifUtilParseDateTest.kt:QifUtilParseDateTest$private val VERIFICATION_FORMAT = SimpleDateFormat("yyyy-MM-dd")</ID>
     <ID>VariableNaming:QifUtilParseDateTest.kt:QifUtilParseDateTest$private val VERIFICATION_FORMAT_WITH_TIME = SimpleDateFormat("yyyy-MM-dd HH:mm:ss")</ID>
-    <ID>WildcardImport:AccountEditViewModel.kt:import org.totschnig.myexpenses.db2.*</ID>
-    <ID>WildcardImport:MainPreferenceFragment.kt:import androidx.preference.*</ID>
     <ID>WildcardImport:PackageTest.kt:import org.junit.Assert.*</ID>
-    <ID>WildcardImport:StorageAccessFrameworkBackendProvider.kt:import java.io.*</ID>
-    <ID>WildcardImport:TwoPanePreference.kt:import androidx.preference.*</ID>
   </CurrentIssues>
 </SmellBaseline>
