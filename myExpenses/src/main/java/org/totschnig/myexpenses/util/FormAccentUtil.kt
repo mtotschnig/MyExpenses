@@ -14,8 +14,21 @@ import org.totschnig.myexpenses.util.ui.resolveThemeColor
 
 fun linkInputsWithLabels(table: TableLayout) {
     val listener = OnFocusChangeListener { v: View, hasFocus: Boolean ->
-        (findParentWithTypeRecursively(v, TableRow::class.java)?.getChildAt(0) as? TextView)?.apply {
-            setTextColor(if (hasFocus) readPrimaryColor(table.context) else readPrimaryTextColor(table.context))
+        (
+            findParentWithTypeRecursively(
+                v,
+                TableRow::class.java
+            )?.getChildAt(0) as? TextView
+            )?.apply {
+            setTextColor(
+                if (hasFocus) {
+                    readPrimaryColor(table.context)
+                } else {
+                    readPrimaryTextColor(
+                        table.context
+                    )
+                }
+            )
             setTypeface(null, if (hasFocus) Typeface.BOLD else Typeface.NORMAL)
         }
     }
@@ -28,12 +41,15 @@ fun linkInputsWithLabels(table: TableLayout) {
     }
 }
 
-fun readPrimaryTextColor(context: Context) = resolveThemeColor(context, android.R.attr.textColorPrimary)
+fun readPrimaryTextColor(context: Context) =
+    resolveThemeColor(context, android.R.attr.textColorPrimary)
 
 fun readPrimaryColor(context: Context) = resolveThemeColor(context, android.R.attr.colorPrimary)
 
 private fun setOnFocusChangeListenerRecursive(view: View, listener: OnFocusChangeListener) {
-    if (view is ViewGroup && view !is Spinner && (!view.isFocusable || view.descendantFocusability == ViewGroup.FOCUS_AFTER_DESCENDANTS)) {
+    if (view is ViewGroup && view !is Spinner &&
+        (!view.isFocusable || view.descendantFocusability == ViewGroup.FOCUS_AFTER_DESCENDANTS)
+    ) {
         for (i in 0 until view.childCount) {
             setOnFocusChangeListenerRecursive(view.getChildAt(i), listener)
         }

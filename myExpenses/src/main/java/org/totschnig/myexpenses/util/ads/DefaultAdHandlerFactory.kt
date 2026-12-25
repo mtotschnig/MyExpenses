@@ -20,8 +20,10 @@ DefaultAdHandlerFactory(
 ) : AdHandlerFactory {
     override val isAdDisabled: Boolean
         get() = !prefHandler.getBoolean(PrefKey.DEBUG_ADS, false) &&
-                (licenceHandler.hasAccessTo(ContribFeature.AD_FREE) ||
-                        isInInitialGracePeriod || BuildConfig.DEBUG)
+            (
+                licenceHandler.hasAccessTo(ContribFeature.AD_FREE) ||
+                    isInInitialGracePeriod || BuildConfig.DEBUG
+                )
     private val isInInitialGracePeriod: Boolean
         get() = Utils.getDaysSinceInstall(context) < INITIAL_GRACE_DAYS
 

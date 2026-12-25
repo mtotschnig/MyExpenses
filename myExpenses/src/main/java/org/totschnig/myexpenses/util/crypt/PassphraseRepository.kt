@@ -18,10 +18,11 @@ class PassphraseRepository(context: Context, val file: File, val generator: () -
         androidx.security.crypto.EncryptedFile.FileEncryptionScheme.AES256_GCM_HKDF_4KB
     ).build()
 
-    fun getPassphrase(): ByteArray = if (file.exists())
+    fun getPassphrase(): ByteArray = if (file.exists()) {
         encryptedFile.openFileInput().use { it.readBytes() }
-    else
+    } else {
         generator().also { passphrase -> storePassphrase(passphrase) }
+    }
 
     fun storePassphrase(passphrase: ByteArray) {
         encryptedFile.openFileOutput().use { it.write(passphrase) }

@@ -5,12 +5,8 @@ import android.net.Uri
 import android.text.format.Formatter
 import androidx.annotation.WorkerThread
 import androidx.core.content.FileProvider
+import androidx.core.net.toUri
 import androidx.documentfile.provider.DocumentFile
-import org.totschnig.myexpenses.R
-import org.totschnig.myexpenses.injector
-import org.totschnig.myexpenses.preference.PrefKey
-import org.totschnig.myexpenses.util.crashreporting.CrashHandler
-import org.totschnig.myexpenses.util.io.displayName
 import java.io.File
 import java.io.IOException
 import java.text.SimpleDateFormat
@@ -42,7 +38,11 @@ import kotlin.runCatching
 import kotlin.takeIf
 import kotlin.text.format
 import kotlin.to
-import androidx.core.net.toUri
+import org.totschnig.myexpenses.R
+import org.totschnig.myexpenses.injector
+import org.totschnig.myexpenses.preference.PrefKey
+import org.totschnig.myexpenses.util.crashreporting.CrashHandler
+import org.totschnig.myexpenses.util.io.displayName
 
 data class FileInfo(val name: String, val size: Long) {
     fun format(context: Context) = "$name (${Formatter.formatFileSize(context, size)})"
@@ -73,10 +73,11 @@ object AppDirHelper {
 
     fun getAppDirWithDefault(context: Context): Result<Pair<DocumentFile, Boolean>> =
         getAppDirFromPref(context).mapCatching {
-            if (it != null)
+            if (it != null) {
                 it to false
-            else
+            } else {
                 getDefaultAppDir(context) to true
+            }
         }
 
     private fun getAppDirFromPref(context: Context): Result<DocumentFile?> =
@@ -87,19 +88,21 @@ object AppDirHelper {
                     val appDir = File(pref.path!!)
                     if (appDir.mkdir() || appDir.isDirectory) {
                         DocumentFile.fromFile(appDir)
-                    } else null
+                    } else {
+                        null
+                    }
                 } else {
                     DocumentFile.fromTreeUri(context, pref)!!
                 }
             }
         }
 
-
-    private fun getDefaultAppDir(context: Context): DocumentFile = context.getExternalFilesDirs(null)
-        .filterNotNull()
-        .firstOrNull()
-        ?.let { DocumentFile.fromFile(it) }
-        ?: throw Exception("no not-null value found in getExternalFilesDirs")
+    private fun getDefaultAppDir(context: Context): DocumentFile =
+        context.getExternalFilesDirs(null)
+            .filterNotNull()
+            .firstOrNull()
+            ?.let { DocumentFile.fromFile(it) }
+            ?: throw Exception("no not-null value found in getExternalFilesDirs")
 
     fun cacheDir(context: Context): File = context.cacheDir
 
@@ -115,13 +118,13 @@ object AppDirHelper {
             if (!result.exists()) {
                 return if (result.mkdir()) {
                     Result.success(result)
-                } else Result.failure(IOException("Mkdir failed"))
-
+                } else {
+                    Result.failure(IOException("Mkdir failed"))
+                }
             }
             postfix++
         } while (true)
     }
-
 
     /**
      * @return creates a file object in parentDir, with a timestamp appended to
@@ -138,7 +141,9 @@ object AppDirHelper {
             .format(Date())
         val name = "$prefix-$now.$extension"
         return buildFile(
-            parentDir, name, mimeType,
+            parentDir,
+            name,
+            mimeType,
             allowExisting = false
         )
     }
@@ -158,15 +163,22 @@ object AppDirHelper {
         var result: DocumentFile? = null
         try {
             result = parentDir.createFile(
-                //RawDocumentFile adds extension based on mimeType, so call without it to prevent double extension
+                // RawDocumentFile adds extension based on mimeType, so call without it to prevent double extension
                 if (parentDir.uri.scheme == "file") "*/*" else mimeType,
                 fileName
             )
             if (result == null || !result.canWrite()) {
                 val message =
-                    if (result == null) "createFile returned null" else "createFile returned unwritable file"
+                    if (result ==
+                        null
+                    ) {
+                        "createFile returned null"
+                    } else {
+                        "createFile returned unwritable file"
+                    }
                 CrashHandler.report(
-                    Throwable(message), mapOf(
+                    Throwable(message),
+                    mapOf(
                         "mimeType" to mimeType,
                         "name" to fileName,
                         "parent" to parentDir.uri.toString()
@@ -201,16 +213,18 @@ object AppDirHelper {
     fun checkAppDir(context: Context): Result<DocumentFile> = getAppDir(context).mapCatching {
         val uri = it.uri
         if ("file" == uri.scheme) {
-            //test if dir is covered by FileProvider
+            // test if dir is covered by FileProvider
             getContentUriForFile(context, File(File(uri.path!!), "test"))
         }
-        it.takeIf { isWritableDirectory(it) } ?:
-        throw localizedThrowable(context, R.string.app_dir_not_accessible, it.displayName)
+        it.takeIf { isWritableDirectory(it) } ?: throw localizedThrowable(
+            context,
+            R.string.app_dir_not_accessible,
+            it.displayName
+        )
     }
 
-    fun isWritableDirectory(appDir: DocumentFile): Boolean {
-        return appDir.exists() && appDir.isDirectory && appDir.canWrite()
-    }
+    fun isWritableDirectory(appDir: DocumentFile): Boolean =
+        appDir.exists() && appDir.isDirectory && appDir.canWrite()
 
     @JvmStatic
     fun ensureContentUri(uri: Uri, context: Context): Uri = when (uri.scheme) {
@@ -221,11 +235,13 @@ object AppDirHelper {
         }
 
         "content" -> uri
+
         else -> {
             CrashHandler.report(
                 IllegalStateException(
                     String.format(
-                        "Unable to handle scheme of uri %s", uri
+                        "Unable to handle scheme of uri %s",
+                        uri
                     )
                 )
             )

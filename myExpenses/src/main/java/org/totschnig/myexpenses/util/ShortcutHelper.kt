@@ -44,12 +44,14 @@ object ShortcutHelper {
             addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
             addFlags(Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS)
 
-            putExtras(Bundle().apply {
-                putBoolean(EXTRA_START_FROM_WIDGET, true)
-                putBoolean(EXTRA_START_FROM_WIDGET_DATA_ENTRY, true)
-                putInt(Transactions.OPERATION_TYPE, operationType)
-                putBoolean(ExpenseEdit.KEY_AUTOFILL_MAY_SET_ACCOUNT, true)
-            })
+            putExtras(
+                Bundle().apply {
+                    putBoolean(EXTRA_START_FROM_WIDGET, true)
+                    putBoolean(EXTRA_START_FROM_WIDGET_DATA_ENTRY, true)
+                    putInt(Transactions.OPERATION_TYPE, operationType)
+                    putBoolean(ExpenseEdit.KEY_AUTOFILL_MAY_SET_ACCOUNT, true)
+                }
+            )
         }
 
     fun configureSplitShortcut(context: Context, contribEnabled: Boolean) {
@@ -94,11 +96,12 @@ object ShortcutHelper {
     }
 
     fun buildTemplateIntent(context: Context, id: Long, templateAction: Action) =
-        if (templateAction == Action.SAVE)
+        if (templateAction == Action.SAVE) {
             Intent(context, TemplateSaver::class.java).apply {
                 action = Intent.ACTION_INSERT
                 putExtra(KEY_TEMPLATEID, id)
-            } else
+            }
+        } else {
             Intent(context, ExpenseEdit::class.java).apply {
                 action = ExpenseEdit.ACTION_CREATE_FROM_TEMPLATE
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
@@ -106,9 +109,11 @@ object ShortcutHelper {
                 putExtra(EXTRA_START_FROM_WIDGET, true)
                 putExtra(EXTRA_START_FROM_WIDGET_DATA_ENTRY, true)
             }
+        }
 
     fun buildTemplateShortcut(context: Context, templateInfo: TemplateInfo): ShortcutInfoCompat {
-        val title = templateInfo.title.takeIf { it.isNotEmpty() } ?: context.getString(R.string.template)
+        val title =
+            templateInfo.title.takeIf { it.isNotEmpty() } ?: context.getString(R.string.template)
         return ShortcutInfoCompat.Builder(context, idTemplate(templateInfo.rowId))
             .setShortLabel(title)
             .setLongLabel(title)

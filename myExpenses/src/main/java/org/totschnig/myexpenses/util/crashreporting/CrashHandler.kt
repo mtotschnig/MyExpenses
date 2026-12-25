@@ -2,6 +2,7 @@ package org.totschnig.myexpenses.util.crashreporting
 
 import android.content.ContentResolver
 import android.content.Context
+import java.util.*
 import org.totschnig.myexpenses.BuildConfig
 import org.totschnig.myexpenses.MyApplication
 import org.totschnig.myexpenses.preference.PrefHandler
@@ -9,7 +10,6 @@ import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.provider.DbUtils
 import org.totschnig.myexpenses.util.distrib.DistributionHelper.getVersionInfo
 import timber.log.Timber
-import java.util.*
 
 interface CrashHandler {
     fun onAttachBaseContext(application: MyApplication) {}
@@ -19,7 +19,7 @@ interface CrashHandler {
     fun setUserEmail(email: String?) {}
     fun addBreadcrumb(breadcrumb: String) {}
     fun initProcess(context: Context, syncService: Boolean) {}
-    fun  getInfo(): Pair<String, String>? = null
+    fun getInfo(): Pair<String, String>? = null
 
     companion object {
         @JvmStatic
@@ -70,7 +70,7 @@ interface CrashHandler {
     }
 }
 
-abstract class BaseCrashHandler(val prefHandler: PrefHandler): CrashHandler {
+abstract class BaseCrashHandler(val prefHandler: PrefHandler) : CrashHandler {
     private var currentBreadCrumb: String? = null
 
     open fun setKeys(context: Context) {
@@ -79,11 +79,14 @@ abstract class BaseCrashHandler(val prefHandler: PrefHandler): CrashHandler {
             putCustomData("Installer", it)
         }
         putCustomData("Locale", Locale.getDefault().toString())
-        putCustomData("Protection", when {
-            prefHandler.getBoolean(PrefKey.PROTECTION_LEGACY, false) -> "Legacy"
-            prefHandler.getBoolean(PrefKey.PROTECTION_DEVICE_LOCK_SCREEN, false) -> "Device"
-            else -> "None"
-        })
+        putCustomData(
+            "Protection",
+            when {
+                prefHandler.getBoolean(PrefKey.PROTECTION_LEGACY, false) -> "Legacy"
+                prefHandler.getBoolean(PrefKey.PROTECTION_DEVICE_LOCK_SCREEN, false) -> "Device"
+                else -> "None"
+            }
+        )
     }
 
     override fun setUserEmail(email: String?) {
@@ -96,9 +99,15 @@ abstract class BaseCrashHandler(val prefHandler: PrefHandler): CrashHandler {
     override fun addBreadcrumb(breadcrumb: String) {
         Timber.i("Breadcrumb: %s", breadcrumb)
         currentBreadCrumb =
-            (if (currentBreadCrumb == null) "" else currentBreadCrumb!!.substring(
-                0.coerceAtLeast(currentBreadCrumb!!.length - 500)
-            ) + "->$breadcrumb").also {
+            (
+                if (currentBreadCrumb == null) {
+                    ""
+                } else {
+                    currentBreadCrumb!!.substring(
+                        0.coerceAtLeast(currentBreadCrumb!!.length - 500)
+                    ) + "->$breadcrumb"
+                }
+                ).also {
                 putCustomData(CUSTOM_DATA_KEY_BREADCRUMB, it)
             }
     }
@@ -106,5 +115,4 @@ abstract class BaseCrashHandler(val prefHandler: PrefHandler): CrashHandler {
     companion object {
         private const val CUSTOM_DATA_KEY_BREADCRUMB = "Breadcrumb"
     }
-
 }

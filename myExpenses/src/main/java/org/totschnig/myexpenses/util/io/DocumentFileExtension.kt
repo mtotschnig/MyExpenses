@@ -12,6 +12,6 @@ val DocumentFile.displayName: String
         if (name != null && authority != null) {
             "$name ($authority)"
         } else {
-           null
+            null
         }
     } ?: uri.toString()

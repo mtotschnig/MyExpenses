@@ -9,20 +9,11 @@ import android.text.TextUtils
 import android.view.Gravity
 import android.view.Menu
 import android.view.MenuItem
-import android.view.SubMenu
 import androidx.annotation.DrawableRes
 import androidx.appcompat.widget.SearchView
 import androidx.core.content.ContextCompat
-import androidx.core.view.get
-import androidx.core.view.size
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.activity.BaseActivity
-import org.totschnig.myexpenses.model.sort.SortDirection
-import org.totschnig.myexpenses.model.sort.SortDirection.ASC
-import org.totschnig.myexpenses.model.sort.SortDirection.DESC
-import org.totschnig.myexpenses.model.sort.TransactionSort
-import org.totschnig.myexpenses.provider.KEY_AMOUNT
-import org.totschnig.myexpenses.provider.KEY_DATE
 import org.totschnig.myexpenses.sync.GenericAccountService
 import org.totschnig.myexpenses.util.ui.UiUtils
 import org.totschnig.myexpenses.util.ui.resolveThemeColor
@@ -62,9 +53,8 @@ fun MenuItem.populateWithSync(accountNames: Array<String>) {
     }
 }
 
-
 fun Menu.prepareSync(
-    context: Context,
+    context: Context
 ) {
     val accountNames = GenericAccountService.getAccountNames(context)
     findItem(R.id.SYNC_COMMAND)?.let { item ->
@@ -87,14 +77,16 @@ fun BaseActivity.checkMenuIcon(
     if (!menuItem.isChecked) {
         menuItem.setIcon(uncheckedIcon)
     } else {
-       menuItem.icon = createCheckedIconDrawable(this, uncheckedIcon)
+        menuItem.icon = createCheckedIconDrawable(this, uncheckedIcon)
     }
 }
 
 fun createCheckedIconDrawable(context: Context, @DrawableRes icon: Int): LayerDrawable {
     // Resolve theme colors
-    val colorOnSurface = resolveThemeColor(context, com.google.android.material.R.attr.colorOnSurface)
-    val colorSurfaceVariant = resolveThemeColor(context, com.google.android.material.R.attr.colorSurfaceVariant)
+    val colorOnSurface =
+        resolveThemeColor(context, com.google.android.material.R.attr.colorOnSurface)
+    val colorSurfaceVariant =
+        resolveThemeColor(context, com.google.android.material.R.attr.colorSurfaceVariant)
 
     // Convert dp to px helper
     fun dp(value: Float): Int = UiUtils.dp2Px(value, context.resources)
@@ -137,49 +129,3 @@ fun createCheckedIconDrawable(context: Context, @DrawableRes icon: Int): LayerDr
         setLayerSize(2, dp(18f), dp(18f))
     }
 }
-
-fun configureSortDirectionMenu(
-    context: Context,
-    subMenu: SubMenu,
-    currentSortBy: String,
-    currentSortDirection: SortDirection,
-) {
-    for (i in 0 until subMenu.size) {
-        val item = subMenu[i]
-        val date = context.getString(R.string.date)
-        val amount = context.getString(R.string.amount)
-        val ascending = context.getString(R.string.sort_direction_ascending)
-        val descending = context.getString(R.string.sort_direction_descending)
-        when (item.itemId) {
-            R.id.SORT_BY_DATE_ASCENDING_COMMAND -> {
-                item.title = "$date / $ascending"
-                if (currentSortBy == KEY_DATE && currentSortDirection == ASC) {
-                    item.isChecked = true
-                }
-            }
-
-            R.id.SORT_BY_DATE_DESCENDING_COMMAND -> {
-                item.title = "$date / $descending"
-                if (currentSortBy == KEY_DATE && currentSortDirection == DESC) {
-                    item.isChecked = true
-                }
-            }
-
-            R.id.SORT_BY_AMOUNT_ASCENDING_COMMAND -> {
-                item.title = "$amount / $ascending"
-                if (currentSortBy == KEY_AMOUNT && currentSortDirection == ASC) {
-                    item.isChecked = true
-                }
-            }
-
-            R.id.SORT_BY_AMOUNT_DESCENDING_COMMAND -> {
-                item.title = "$amount / $descending"
-                if (currentSortBy == KEY_AMOUNT && currentSortDirection == DESC) {
-                    item.isChecked = true
-                }
-            }
-        }
-    }
-}
-
-fun getSortDirectionFromMenuItemId(id: Int) = TransactionSort.fromCommandId(id)

@@ -23,10 +23,11 @@ class AcraCrashHandler(prefHandler: PrefHandler) : BaseCrashHandler(prefHandler)
                 prefHandler.getKey(PrefKey.SET_PASSWORD),
                 prefHandler.getKey(PrefKey.EXPORT_PASSWORD),
                 prefHandler.getKey(PrefKey.WEBUI_PASSWORD)
-                )
+            )
             dialog {
                 text = application.getString(R.string.crash_dialog_text)
-                title = Utils.getTextWithAppName(application, R.string.crash_dialog_title).toString()
+                title =
+                    Utils.getTextWithAppName(application, R.string.crash_dialog_title).toString()
                 commentPrompt = application.getString(R.string.crash_dialog_comment_prompt)
                 positiveButtonText = application.getString(android.R.string.ok)
                 reportDialogClass

@@ -11,14 +11,17 @@ import android.os.Build
 import androidx.annotation.IntDef
 import androidx.annotation.RequiresApi
 import com.vmadalin.easypermissions.EasyPermissions
-import org.totschnig.myexpenses.R
 import java.io.File
-
+import org.totschnig.myexpenses.R
 
 object PermissionHelper {
-    @IntDef(PERMISSIONS_REQUEST_WRITE_CALENDAR, PERMISSIONS_REQUEST_NOTIFICATIONS_WEBUI,
-        PERMISSIONS_REQUEST_NOTIFICATIONS_SYNC, PERMISSIONS_REQUEST_NOTIFICATIONS_PLANNER,
-        PERMISSIONS_REQUEST_NOTIFICATIONS_AUTO_BACKUP, PERMISSIONS_REQUEST_STORAGE
+    @IntDef(
+        PERMISSIONS_REQUEST_WRITE_CALENDAR,
+        PERMISSIONS_REQUEST_NOTIFICATIONS_WEBUI,
+        PERMISSIONS_REQUEST_NOTIFICATIONS_SYNC,
+        PERMISSIONS_REQUEST_NOTIFICATIONS_PLANNER,
+        PERMISSIONS_REQUEST_NOTIFICATIONS_AUTO_BACKUP,
+        PERMISSIONS_REQUEST_STORAGE
     )
     @Retention(AnnotationRetention.SOURCE)
     annotation class PermissionRequestCode
@@ -43,30 +46,58 @@ object PermissionHelper {
             }
             return false
         }
-        return AppDirHelper.getFileProviderAuthority(context) == uri.authority || context.checkUriPermission(
-            uri, Binder.getCallingPid(), Binder.getCallingUid(),
-            Intent.FLAG_GRANT_READ_URI_PERMISSION
-        ) == PackageManager.PERMISSION_GRANTED
+        return AppDirHelper.getFileProviderAuthority(context) == uri.authority ||
+            context.checkUriPermission(
+                uri,
+                Binder.getCallingPid(),
+                Binder.getCallingUid(),
+                Intent.FLAG_GRANT_READ_URI_PERMISSION
+            ) == PackageManager.PERMISSION_GRANTED
     }
 
     @TargetApi(Build.VERSION_CODES.TIRAMISU)
-    fun getRationale(context: Context, @PermissionRequestCode requestCode: Int, vararg group: PermissionGroup): String =
+    fun getRationale(
+        context: Context,
+        @PermissionRequestCode requestCode: Int,
+        vararg group: PermissionGroup
+    ): String =
         when (requestCode) {
             PERMISSIONS_REQUEST_WRITE_CALENDAR -> {
                 group.joinToString(" ") {
                     Utils.getTextWithAppName(
-                        context, when(it) {
+                        context,
+                        when (it) {
                             PermissionGroup.CALENDAR -> R.string.calendar_permission_required
-                            PermissionGroup.NOTIFICATION -> R.string.notifications_permission_required_planner
+
+                            PermissionGroup.NOTIFICATION ->
+                                R.string.notifications_permission_required_planner
+
                             else -> throw IllegalArgumentException()
-                        }).toString()
+                        }
+                    ).toString()
                 }
             }
-            PERMISSIONS_REQUEST_NOTIFICATIONS_WEBUI -> context.getString(R.string.notifications_permission_required_webui)
-            PERMISSIONS_REQUEST_NOTIFICATIONS_SYNC -> context.getString(R.string.notifications_permission_required_sync)
-            PERMISSIONS_REQUEST_NOTIFICATIONS_PLANNER -> Utils.getTextWithAppName(context, R.string.notifications_permission_required_planner).toString()
-            PERMISSIONS_REQUEST_NOTIFICATIONS_AUTO_BACKUP -> context.getString(R.string.notifications_permission_required_auto_backup)
-            PERMISSIONS_REQUEST_STORAGE -> "In order to save images to external storage you must grant Storage Permission"
+
+            PERMISSIONS_REQUEST_NOTIFICATIONS_WEBUI -> context.getString(
+                R.string.notifications_permission_required_webui
+            )
+
+            PERMISSIONS_REQUEST_NOTIFICATIONS_SYNC -> context.getString(
+                R.string.notifications_permission_required_sync
+            )
+
+            PERMISSIONS_REQUEST_NOTIFICATIONS_PLANNER -> Utils.getTextWithAppName(
+                context,
+                R.string.notifications_permission_required_planner
+            ).toString()
+
+            PERMISSIONS_REQUEST_NOTIFICATIONS_AUTO_BACKUP -> context.getString(
+                R.string.notifications_permission_required_auto_backup
+            )
+
+            PERMISSIONS_REQUEST_STORAGE ->
+                "In order to save images to external storage you must grant Storage Permission"
+
             else -> throw IllegalArgumentException()
         }
 
@@ -79,6 +110,7 @@ object PermissionHelper {
         CALENDAR(
             listOf(Manifest.permission.WRITE_CALENDAR, Manifest.permission.READ_CALENDAR)
         ),
+
         @RequiresApi(Build.VERSION_CODES.TIRAMISU)
         NOTIFICATION(
             listOf(Manifest.permission.POST_NOTIFICATIONS)
@@ -88,13 +120,15 @@ object PermissionHelper {
         /**
          * @return true if all of our [.androidPermissions] are granted
          */
-        fun hasPermission(context: Context): Boolean {
-            return EasyPermissions.hasPermissions(context, *androidPermissions.toTypedArray())
-        }
+        fun hasPermission(
+            context: Context
+        ): Boolean = EasyPermissions.hasPermissions(context, *androidPermissions.toTypedArray())
 
         companion object {
-            fun fromPermission(permission: String): PermissionGroup {
-                return PermissionGroup.entries.first { it.androidPermissions.contains(permission) }
+            fun fromPermission(
+                permission: String
+            ): PermissionGroup = PermissionGroup.entries.first {
+                it.androidPermissions.contains(permission)
             }
         }
     }

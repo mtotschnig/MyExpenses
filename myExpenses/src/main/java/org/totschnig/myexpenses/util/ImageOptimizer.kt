@@ -12,13 +12,13 @@ import kotlin.math.floor
 import kotlin.math.max
 
 val Bitmap.CompressFormat.asExtension: String
-    get() = when(this) {
+    get() = when (this) {
         Bitmap.CompressFormat.JPEG -> "jpg"
         Bitmap.CompressFormat.PNG -> "png"
         else -> "webp"
     }
 
-//based on https://github.com/rifqimfahmi/BetterImageUpload
+// based on https://github.com/rifqimfahmi/BetterImageUpload
 object ImageOptimizer {
     fun optimize(
         contentResolver: ContentResolver,
@@ -29,7 +29,6 @@ object ImageOptimizer {
         maxHeight: Int = 1000,
         quality: Int = 80
     ) {
-
         val bmOptions: BitmapFactory.Options = decodeBitmapFromUri(contentResolver, inputUri)
 
         val scaleDownFactor: Float = calculateScaleDownFactor(bmOptions, maxWidth, maxHeight)
@@ -41,9 +40,12 @@ object ImageOptimizer {
         val newBitmap: Bitmap = generateNewBitmap(contentResolver, inputUri, bmOptions, matrix)
             ?: throw IOException("Decoding inputUri failed")
 
-        if (!(contentResolver.openOutputStream(outputUri)?.let {
-                compressAndSaveImage(newBitmap, compressFormat, quality, it)
-            } ?: throw IOException("Opening output stream failed"))) {
+        if (!(
+                contentResolver.openOutputStream(outputUri)?.let {
+                    compressAndSaveImage(newBitmap, compressFormat, quality, it)
+                } ?: throw IOException("Opening output stream failed")
+                )
+        ) {
             throw IOException("Compressing bitmap failed")
         }
     }
@@ -87,7 +89,9 @@ object ImageOptimizer {
             Matrix().also {
                 it.postScale(1.0f / remainingScaleFactor, 1.0f / remainingScaleFactor)
             }
-        } else null
+        } else {
+            null
+        }
     }
 
     private fun generateNewBitmap(
@@ -101,7 +105,9 @@ object ImageOptimizer {
                 val rescaled = Bitmap.createBitmap(it, 0, 0, it.width, it.height, matrix, true)
                 it.recycle()
                 rescaled
-            } else it
+            } else {
+                it
+            }
         }
     }
 

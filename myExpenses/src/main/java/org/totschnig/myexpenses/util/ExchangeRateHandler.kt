@@ -1,6 +1,8 @@
 package org.totschnig.myexpenses.util
 
 import android.content.Context
+import java.math.BigDecimal
+import java.time.LocalDate
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.totschnig.myexpenses.R
@@ -15,8 +17,6 @@ import org.totschnig.myexpenses.preference.PrefHandler.Companion.SERVICE_DEACTIV
 import org.totschnig.myexpenses.retrofit.ExchangeRateApi
 import org.totschnig.myexpenses.retrofit.ExchangeRateService
 import org.totschnig.myexpenses.retrofit.MissingApiKeyException
-import java.math.BigDecimal
-import java.time.LocalDate
 
 /**
  * We want to store the price of a foreign currency relative to our base currency
@@ -27,7 +27,7 @@ class ExchangeRateHandler(
     val exchangeRateService: ExchangeRateService,
     val repository: Repository,
     val prefHandler: PrefHandler,
-    val currencyContext: CurrencyContext,
+    val currencyContext: CurrencyContext
 ) {
 
     /**
@@ -37,11 +37,15 @@ class ExchangeRateHandler(
         other: CurrencyUnit,
         base: CurrencyUnit,
         date: LocalDate,
-        source: ExchangeRateApi? = null,
+        source: ExchangeRateApi? = null
     ): BigDecimal = withContext(Dispatchers.IO) {
-        (if (source == null || date != LocalDate.now() || source.limitToOneRequestPerDay)
-            repository.loadPrice(base, other, date, source)
-        else null) ?: loadFromNetwork(
+        (
+            if (source == null || date != LocalDate.now() || source.limitToOneRequestPerDay) {
+                repository.loadPrice(base, other, date, source)
+            } else {
+                null
+            }
+            ) ?: loadFromNetwork(
             source ?: bestSource(other.code),
             date,
             other.code,
@@ -56,7 +60,9 @@ class ExchangeRateHandler(
 
     fun relevantSources(commodity: String): List<ExchangeRateApi> {
         val configuredSources = ExchangeRateApi.configuredSources(prefHandler)
-        return prefHandler.getString("${AUTOMATIC_EXCHANGE_RATE_DOWNLOAD_PREF_KEY_PREFIX}${commodity}")
+        return prefHandler.getString(
+            "${AUTOMATIC_EXCHANGE_RATE_DOWNLOAD_PREF_KEY_PREFIX}$commodity"
+        )
             ?.takeIf { it != SERVICE_DEACTIVATED }
             ?.let { ExchangeRateApi.getByName(it) }
             ?.takeIf { configuredSources.contains(it) }
@@ -70,7 +76,7 @@ class ExchangeRateHandler(
         source: ExchangeRateApi,
         date: LocalDate,
         other: String,
-        base: String,
+        base: String
     ) = withContext(Dispatchers.IO) {
         exchangeRateService.getRate(
             source,
@@ -80,14 +86,14 @@ class ExchangeRateHandler(
             base
         ).let { it.first to BigDecimal.valueOf(it.second) }
             .also {
-            repository.savePrice(
-                currencyContext[base],
-                currencyContext[other],
-                it.first,
-                source,
-                it.second
-            )
-        }
+                repository.savePrice(
+                    currencyContext[base],
+                    currencyContext[other],
+                    it.first,
+                    source,
+                    it.second
+                )
+            }
     }
 
     suspend fun loadTimeSeries(
@@ -96,7 +102,7 @@ class ExchangeRateHandler(
         end: LocalDate,
         except: Set<LocalDate>,
         other: String,
-        base: String,
+        base: String
     ): Pair<Int, Exception?> = withContext(Dispatchers.IO) {
         val (list, exception) = exchangeRateService.getTimeSeries(
             source = source,
@@ -113,12 +119,11 @@ class ExchangeRateHandler(
                 currencyContext[other],
                 date,
                 source,
-                BigDecimal.valueOf(rate),
+                BigDecimal.valueOf(rate)
             )
         }
         list.size to exception
     }
-
 }
 
 fun Throwable.transformForUser(context: Context, other: String, base: String) = when (this) {

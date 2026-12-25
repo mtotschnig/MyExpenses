@@ -1,8 +1,10 @@
 package org.totschnig.myexpenses.util.distrib
 
 import android.content.Context
-import org.totschnig.myexpenses.BuildConfig
 import java.time.format.DateTimeFormatter
+import org.totschnig.myexpenses.BuildConfig
+import org.totschnig.myexpenses.BuildConfig.VERSION_CODE
+import org.totschnig.myexpenses.BuildConfig.VERSION_NAME
 
 object DistributionHelper {
     @JvmStatic
@@ -46,7 +48,7 @@ object DistributionHelper {
     @JvmStatic
     fun getVersionInfo(ctx: Context): String {
         val installer = ctx.packageManager.getInstallerPackageName(ctx.packageName)
-        return "${BuildConfig.VERSION_NAME} ($versionNumber) $buildDateFormatted $distributionAsString $installer"
+        return "$versionName ($versionNumber) $buildDateFormatted $distributionAsString $installer"
     }
 
     @JvmStatic
@@ -58,11 +60,11 @@ object DistributionHelper {
      */
     @JvmStatic
     val versionNumber: Int
-        get() = BuildConfig.VERSION_CODE
+        get() = VERSION_CODE
 
     @JvmStatic
     val versionName: String
-        get() = BuildConfig.VERSION_NAME
+        get() = VERSION_NAME
 
     enum class Distribution(
         val hasDynamicFeatureDelivery: Boolean = false,
@@ -76,6 +78,5 @@ object DistributionHelper {
 
         val marketSelfUri: String
             get() = marketPrefix + "org.totschnig.myexpenses"
-
     }
 }

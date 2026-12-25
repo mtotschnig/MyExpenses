@@ -2,9 +2,9 @@ package org.totschnig.myexpenses.util
 
 import android.annotation.SuppressLint
 import android.content.Context
+import java.util.Locale
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.fragment.preferences.PreferenceUiFragment.Companion.getLocaleDisplayName
-import java.util.Locale
 
 object TranslatorsHelper {
 
@@ -18,13 +18,15 @@ object TranslatorsHelper {
             if (!country.isNullOrEmpty()) {
                 result = resources.getIdentifier(
                     prefix + language + "_" + country,
-                    "array", packageName
+                    "array",
+                    packageName
                 )
             }
             if (result == 0) {
                 result = resources.getIdentifier(
                     prefix + language,
-                    "array", packageName
+                    "array",
+                    packageName
                 )
             }
         }

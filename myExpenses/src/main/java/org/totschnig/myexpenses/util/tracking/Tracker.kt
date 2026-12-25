@@ -10,9 +10,12 @@ interface Tracker {
     fun setEnabled(enabled: Boolean)
 
     fun trackCommand(command: String) {
-        logEvent(EVENT_DISPATCH_COMMAND, Bundle().apply {
-            putString(EVENT_PARAM_ITEM_ID, command)
-        })
+        logEvent(
+            EVENT_DISPATCH_COMMAND,
+            Bundle().apply {
+                putString(EVENT_PARAM_ITEM_ID, command)
+            }
+        )
     }
 
     companion object {
@@ -36,7 +39,7 @@ interface Tracker {
         const val EVENT_FINTS_ACCOUNT_IMPORTED = "fints_account_imported"
         const val EVENT_FINTS_TRANSACTIONS_LOADED = "fints_transactions_loaded"
 
-        //only used for interstitial
+        // only used for interstitial
         const val EVENT_AD_SHOWN = "ad_shown"
         const val EVENT_PARAM_AD_PROVIDER = "provider"
         const val EVENT_PARAM_AD_TYPE = "type"

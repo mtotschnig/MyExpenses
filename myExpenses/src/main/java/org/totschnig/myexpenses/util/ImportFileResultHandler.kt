@@ -4,13 +4,12 @@ import android.content.Context
 import android.net.Uri
 import android.provider.DocumentsContract
 import android.widget.EditText
+import androidx.core.net.toUri
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.dialog.getDisplayName
 import org.totschnig.myexpenses.preference.PrefHandler
 import org.totschnig.myexpenses.util.PermissionHelper.canReadUri
 import org.totschnig.myexpenses.util.io.FileUtils.getExtension
-import androidx.core.net.toUri
-
 
 object ImportFileResultHandler {
     @Throws(Throwable::class)
@@ -51,10 +50,11 @@ object ImportFileResultHandler {
     fun checkTypePartsDefault(mimeType: String): Boolean {
         val typeParts: Array<String?> =
             mimeType.split("/".toRegex()).dropLastWhile { it.isEmpty() }.toTypedArray()
-        return typeParts.isNotEmpty() && (typeParts[0] == "*" ||
+        return typeParts.isNotEmpty() && (
+            typeParts[0] == "*" ||
                 typeParts[0] == "text" ||
                 typeParts[0] == "application"
-                )
+            )
     }
 
     fun maybePersistUri(hostFragment: FileNameHostFragment, prefHandler: PrefHandler) {
@@ -65,14 +65,15 @@ object ImportFileResultHandler {
 
     fun handleFileNameHostOnResume(hostFragment: FileNameHostFragment, prefHandler: PrefHandler) {
         if (hostFragment.uri == null) {
-            prefHandler.getString(hostFragment.prefKey, "")?.takeIf { it.isNotEmpty() }?.toUri()?.let {
-                val context = hostFragment.requireContext()
-                if (canReadUri(it, context)) {
-                    val displayName = context.contentResolver.getDisplayName(it)
-                    hostFragment.uri = it
-                    hostFragment.filenameEditText.setText(displayName)
+            prefHandler.getString(hostFragment.prefKey, "")?.takeIf { it.isNotEmpty() }?.toUri()
+                ?.let {
+                    val context = hostFragment.requireContext()
+                    if (canReadUri(it, context)) {
+                        val displayName = context.contentResolver.getDisplayName(it)
+                        hostFragment.uri = it
+                        hostFragment.filenameEditText.setText(displayName)
+                    }
                 }
-            }
         }
     }
 

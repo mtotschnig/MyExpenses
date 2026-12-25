@@ -3,15 +3,15 @@ package org.totschnig.myexpenses.util
 import android.content.Context
 import android.net.Uri
 import android.os.Environment
+import java.io.File
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 import org.totschnig.myexpenses.MyApplication
 import org.totschnig.myexpenses.util.AppDirHelper.cacheDir
 import org.totschnig.myexpenses.util.AppDirHelper.getContentUriForFile
 import org.totschnig.myexpenses.util.AppDirHelper.getFileProviderAuthority
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler.Companion.report
-import java.io.File
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 
 object PictureDirHelper {
     fun getOutputMediaFile(
@@ -46,9 +46,12 @@ object PictureDirHelper {
     ) = getOutputMediaFile(
         fileName = fileName,
         mediaStorageDir = (
-                if (temp) cacheDir(application) else
-                    getPictureDir(application, application.isProtected)
-                ),
+            if (temp) {
+                cacheDir(application)
+            } else {
+                getPictureDir(application, application.isProtected)
+            }
+            ),
         checkUnique = checkUnique,
         extension = extension
     )
@@ -70,7 +73,6 @@ object PictureDirHelper {
 
     val defaultFileName: String
         get() = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date())
-
 
     @JvmOverloads
     @JvmStatic
@@ -95,26 +97,36 @@ object PictureDirHelper {
     fun getPictureUriBase(temp: Boolean, application: MyApplication) =
         getOutputMediaUri(temp, application).toString()
             .substring(
-                0, getOutputMediaUri(temp, application).toString().lastIndexOf('/')
+                0,
+                getOutputMediaUri(temp, application).toString().lastIndexOf('/')
             )
 
     private fun getOutputMediaFileName(base: String, postfix: Int, extension: String?) =
         "$base${
             if (postfix > 0) {
                 "_$postfix"
-            } else ""
-        }${extension?.let { ".$it" } ?: "" }"
+            } else {
+                ""
+            }
+        }${extension?.let { ".$it" } ?: ""}"
 
     @JvmStatic
     fun getPictureDir(context: Context, secure: Boolean): File {
         val result: File = if (secure) {
             File(context.filesDir, "images")
         } else {
-            //https://stackoverflow.com/a/43497841/1199911
+            // https://stackoverflow.com/a/43497841/1199911
             context.getExternalFilesDirs(Environment.DIRECTORY_PICTURES)[0]
         }
         result.mkdirs()
-        return if (result.exists() && result.canWrite()) result else File(context.filesDir, "images").apply { mkdirs() }
+        return if (result.exists() && result.canWrite()) {
+            result
+        } else {
+            File(
+                context.filesDir,
+                "images"
+            ).apply { mkdirs() }
+        }
     }
 
     @JvmStatic
@@ -129,7 +141,7 @@ object PictureDirHelper {
             pictureUri.authority
         )
         val pathSegments = pictureUri.pathSegments
-        //TODO create unit test for checking if this logic is in sync with image_path.xml
+        // TODO create unit test for checking if this logic is in sync with image_path.xml
         return when (val pathDomain = pathSegments[0]) {
             "external-files" -> {
                 if (pathSegments[1] != Environment.DIRECTORY_PICTURES) {
@@ -141,6 +153,7 @@ object PictureDirHelper {
             "images" -> File(getPictureDir(context, true), pathSegments[1])
 
             "cache" -> File(context.cacheDir, pathSegments[1])
+
             else -> throw IllegalArgumentException(
                 String.format(
                     Locale.ROOT,

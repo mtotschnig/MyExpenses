@@ -2,7 +2,6 @@ package org.totschnig.myexpenses.viewmodel
 
 import android.app.Application
 import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
@@ -108,7 +107,7 @@ class LicenceValidationViewModel(application: Application) : BaseViewModel(appli
                             successMessage += if (type == null) concatResStrings(
                                 localizedContext,
                                 ", ",
-                                *licence.featureListAsResIDs(localizedContext)
+                                *licence.featureListAsResIDs()
                             ) else " " + localizedContext.getString(type.resId)
                             true to successMessage
                         } else {

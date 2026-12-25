@@ -9,11 +9,11 @@ import android.text.SpannableString
 import android.text.style.ForegroundColorSpan
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.os.ConfigurationCompat
+import java.util.Locale
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.model.ContribFeature
 import org.totschnig.myexpenses.model.CurrencyUnit
 import org.totschnig.myexpenses.util.licence.LicenceStatus
-import java.util.Locale
 
 object TextUtils {
 
@@ -29,26 +29,38 @@ object TextUtils {
         resIds.joinToString(separator) { ctx.getString(it) }
 
     @JvmStatic
-    fun appendCurrencySymbol(context: Context, resId: Int, currency: CurrencyUnit): String {
-        return appendText(context, resId, currency.symbol)
-    }
+    fun appendCurrencySymbol(
+        context: Context,
+        resId: Int,
+        currency: CurrencyUnit
+    ): String = appendText(context, resId, currency.symbol)
 
-    fun appendCurrencyDescription(context: Context, resId: Int, currency: CurrencyUnit): String {
-        return appendText(context, resId, currency.description)
-    }
+    fun appendCurrencyDescription(context: Context, resId: Int, currency: CurrencyUnit): String =
+        appendText(
+            context,
+            resId,
+            currency.description
+        )
 
-    private fun appendText(context: Context, resId: Int, symbol: String?): String {
-        return String.format(Locale.ROOT, "%s (%s)", context.getString(resId), symbol)
-    }
+    private fun appendText(context: Context, resId: Int, symbol: String?): String = String.format(
+        Locale.ROOT,
+        "%s (%s)",
+        context.getString(resId),
+        symbol
+    )
 
     fun formatQifCategory(mainLabel: String?, subLabel: String?): String? {
         val mainLabelSanitized = sanitizeQifCategory(mainLabel)
         val subLabelSanitized = sanitizeQifCategory(subLabel)
-        return if (subLabelSanitized.isNullOrEmpty()) mainLabelSanitized else String.format(
-            "%s:%s",
-            mainLabelSanitized,
-            subLabelSanitized
-        )
+        return if (subLabelSanitized.isNullOrEmpty()) {
+            mainLabelSanitized
+        } else {
+            String.format(
+                "%s:%s",
+                mainLabelSanitized,
+                subLabelSanitized
+            )
+        }
     }
 
     private fun sanitizeQifCategory(label: String?): String? {
@@ -57,7 +69,9 @@ object TextUtils {
     }
 
     fun String.withAmountColor(resources: Resources, sign: Int): CharSequence =
-        if (sign == 0) this else
+        if (sign == 0) {
+            this
+        } else {
             SpannableString(this).apply {
                 setSpan(
                     ForegroundColorSpan(
@@ -66,9 +80,13 @@ object TextUtils {
                             if (sign > 0) R.color.colorIncome else R.color.colorExpense,
                             null
                         )
-                    ), 0, length, 0
+                    ),
+                    0,
+                    length,
+                    0
                 )
             }
+        }
 
     fun getContribFeatureLabelsAsList(ctx: Context, type: LicenceStatus) =
         ContribFeature.entries.filter { feature: ContribFeature -> feature.licenceStatus === type }
@@ -88,13 +106,19 @@ fun Context.getLocale(): Locale =
     ConfigurationCompat.getLocales(resources.configuration).get(0) ?: Locale.getDefault()
 
 val Context.quotationStart: String
-    get() = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P)
+    get() = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
         LocaleData.getInstance(ULocale.forLocale(getLocale()))
-            .getDelimiter(LocaleData.QUOTATION_START) else "\""
+            .getDelimiter(LocaleData.QUOTATION_START)
+    } else {
+        "\""
+    }
 val Context.quotationEnd: String
-    get() = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P)
+    get() = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
         LocaleData.getInstance(ULocale.forLocale(getLocale()))
-            .getDelimiter(LocaleData.QUOTATION_END) else "\""
+            .getDelimiter(LocaleData.QUOTATION_END)
+    } else {
+        "\""
+    }
 
 fun Context.localizedQuote(input: String) = "$quotationStart$input$quotationEnd"
 

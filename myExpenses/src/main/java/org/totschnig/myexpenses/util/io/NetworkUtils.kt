@@ -11,10 +11,9 @@ import android.provider.OpenableColumns
 import android.webkit.MimeTypeMap
 import androidx.annotation.IntRange
 import dagger.internal.Preconditions
-import timber.log.Timber
 import java.io.File
 import java.net.Inet4Address
-
+import timber.log.Timber
 
 const val MIME_TYPE_OCTET_STREAM = "application/octet-stream"
 
@@ -23,7 +22,11 @@ fun isConnectedWifi(context: Context) = getConnectionType(context) == 2
 @IntRange(from = 0, to = 3)
 fun getConnectionType(context: Context) =
     // Returns connection type. 0: none; 1: mobile data; 2: wifi; 3: vpn
-    (context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager)?.getConnectionType23()
+    (
+        context.getSystemService(
+            Context.CONNECTIVITY_SERVICE
+        ) as? ConnectivityManager
+        )?.getConnectionType23()
         ?: 0
 
 private fun ConnectivityManager.getConnectionType23(): Int =
@@ -73,7 +76,7 @@ fun getMimeType(fileName: String): String {
     return result ?: MIME_TYPE_OCTET_STREAM
 }
 
-//from Guava
+// from Guava
 fun getNameWithoutExtension(file: String): String {
     Preconditions.checkNotNull(file)
     val fileName = File(file).name
@@ -81,7 +84,7 @@ fun getNameWithoutExtension(file: String): String {
     return if (dotIndex == -1) fileName else fileName.substring(0, dotIndex)
 }
 
-//from Guava
+// from Guava
 fun getFileExtension(fullName: String): String {
     Preconditions.checkNotNull(fullName)
     val fileName = File(fullName).name

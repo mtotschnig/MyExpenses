@@ -10,4 +10,6 @@ val Throwable.safeMessage: String
  * that is not found. So this message prints the error class name with the error message
  */
 val Throwable.safeMessageWithClassName: String
-    get() = "${javaClass.simpleName}: ${message.takeIf { !it.isNullOrBlank() } ?: cause?.safeMessage}"
+    get() = "${javaClass.simpleName}: ${message.takeIf {
+        !it.isNullOrBlank()
+    } ?: cause?.safeMessage}"

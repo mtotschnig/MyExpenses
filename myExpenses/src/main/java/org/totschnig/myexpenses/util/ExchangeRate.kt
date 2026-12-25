@@ -1,7 +1,7 @@
 package org.totschnig.myexpenses.util
 
-import org.totschnig.myexpenses.model.CurrencyUnit
 import java.math.BigDecimal
+import org.totschnig.myexpenses.model.CurrencyUnit
 
 /**
  * real exchange rate relates major units of two currencies.
