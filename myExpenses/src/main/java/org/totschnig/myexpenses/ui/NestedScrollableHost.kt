@@ -21,9 +21,9 @@ import android.util.AttributeSet
 import android.view.MotionEvent
 import android.view.View
 import android.widget.FrameLayout
+import androidx.core.view.isNotEmpty
 import androidx.viewpager2.widget.ViewPager2
 import androidx.viewpager2.widget.ViewPager2.ORIENTATION_HORIZONTAL
-import timber.log.Timber
 import kotlin.math.absoluteValue
 import kotlin.math.sign
 
@@ -49,10 +49,10 @@ class NestedScrollableHost : FrameLayout {
             while (v != null && v !is ViewPager2) {
                 v = v.parent as? View
             }
-            return v as? ViewPager2
+            return v
         }
 
-    private val child: View? get() = if (childCount > 0) getChildAt(0) else null
+    private val child: View? get() = if (isNotEmpty()) getChildAt(0) else null
 
     private fun canChildScroll(orientation: Int, delta: Float): Boolean {
         val direction = -delta.sign.toInt()
@@ -63,9 +63,8 @@ class NestedScrollableHost : FrameLayout {
         }
     }
 
-    override fun onInterceptTouchEvent(e: MotionEvent): Boolean {
-        return if (handleInterceptTouchEvent(e)) true else super.onInterceptTouchEvent(e)
-    }
+    override fun onInterceptTouchEvent(e: MotionEvent): Boolean = handleInterceptTouchEvent(e) ||
+        super.onInterceptTouchEvent(e)
 
     private fun handleInterceptTouchEvent(e: MotionEvent): Boolean {
         val orientation = parentViewPager?.orientation ?: return false

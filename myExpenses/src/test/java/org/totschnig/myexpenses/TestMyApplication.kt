@@ -35,7 +35,7 @@ class TestMyApplication : MyApplication() {
         .applicationContext(this)
         .uiModule(object : UiModule() {
             override fun provideDiscoveryHelper(prefHandler: PrefHandler) =
-                IDiscoveryHelper.NO_OP
+                IDiscoveryHelper.NoOp
 
             override fun provideAdHandlerFactory(
                 application: MyApplication,

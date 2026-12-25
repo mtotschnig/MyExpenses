@@ -57,7 +57,7 @@ class TestApp : MyApplication() {
         })
         .uiModule(object : UiModule() {
             override fun provideDiscoveryHelper(prefHandler: PrefHandler) =
-                IDiscoveryHelper.NO_OP
+                IDiscoveryHelper.NoOp
         })
         .licenceModule(MockLicenceModule(clock))
         .applicationContext(this)

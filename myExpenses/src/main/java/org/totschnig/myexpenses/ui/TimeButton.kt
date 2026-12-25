@@ -4,15 +4,17 @@ import android.content.Context
 import android.util.AttributeSet
 import com.evernote.android.state.State
 import com.google.android.material.timepicker.MaterialTimePicker
+import java.time.LocalTime
+import java.time.format.DateTimeFormatter
 import org.totschnig.myexpenses.injector
 import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.util.timeFormatter
 import org.totschnig.myexpenses.util.ui.preferredTimePickerBuilder
-import java.time.LocalTime
-import java.time.format.DateTimeFormatter
 
 class TimeButton @JvmOverloads constructor(
-    context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0
+    context: Context,
+    attrs: AttributeSet? = null,
+    defStyleAttr: Int = 0
 ) : ButtonWithDialog<MaterialTimePicker>(context, attrs, defStyleAttr) {
 
     @JvmField
@@ -44,7 +46,8 @@ class TimeButton @JvmOverloads constructor(
 
     override fun attachListener(dialogFragment: MaterialTimePicker) {
         dialogFragment.addOnPositiveButtonClickListener {
-            context.injector.prefHandler().putInt(PrefKey.TIME_PICKER_INPUT_MODE, dialogFragment.inputMode)
+            context.injector.prefHandler()
+                .putInt(PrefKey.TIME_PICKER_INPUT_MODE, dialogFragment.inputMode)
             setTime(LocalTime.of(dialogFragment.hour, dialogFragment.minute))
         }
         dialogFragment.addOnDismissListener {

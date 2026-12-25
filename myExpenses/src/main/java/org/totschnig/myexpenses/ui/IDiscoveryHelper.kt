@@ -6,13 +6,24 @@ import android.view.View
 import org.totschnig.myexpenses.R
 
 interface IDiscoveryHelper {
-    fun discover(context: Activity, target: View, daysSinceInstall: Int, feature: Feature,
-                 measureTarget: Boolean = false): Boolean
+    fun discover(
+        context: Activity,
+        target: View,
+        daysSinceInstall: Int,
+        feature: Feature,
+        measureTarget: Boolean = false
+    ): Boolean
 
     fun markDiscovered(feature: Feature)
 
-    companion object NO_OP : IDiscoveryHelper {
-        override fun discover(context: Activity, target: View, daysSinceInstall: Int, feature: Feature, measureTarget: Boolean) = false
+    companion object NoOp : IDiscoveryHelper {
+        override fun discover(
+            context: Activity,
+            target: View,
+            daysSinceInstall: Int,
+            feature: Feature,
+            measureTarget: Boolean
+        ) = false
 
         override fun markDiscovered(feature: Feature) {}
     }

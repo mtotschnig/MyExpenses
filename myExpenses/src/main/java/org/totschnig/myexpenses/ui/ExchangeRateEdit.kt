@@ -14,6 +14,8 @@ import androidx.core.view.isVisible
 import androidx.lifecycle.findViewTreeLifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.snackbar.Snackbar
+import java.math.BigDecimal
+import java.math.MathContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import org.totschnig.myexpenses.BuildConfig
@@ -28,11 +30,11 @@ import org.totschnig.myexpenses.util.isolateText
 import org.totschnig.myexpenses.util.safeMessage
 import org.totschnig.myexpenses.util.ui.setHintForA11yOnly
 import timber.log.Timber
-import java.math.BigDecimal
-import java.math.MathContext
 
 enum class Source {
-    Code, Download, User
+    Code,
+    Download,
+    User
 }
 
 class ExchangeRateEdit(context: Context, attrs: AttributeSet?) : ConstraintLayout(context, attrs) {
@@ -63,7 +65,6 @@ class ExchangeRateEdit(context: Context, attrs: AttributeSet?) : ConstraintLayou
     val lifecycleScope: CoroutineScope
         get() = findViewTreeLifecycleOwner()!!.lifecycleScope
 
-
     fun setBlockWatcher(blockWatcher: Boolean) {
         this.blockWatcher = blockWatcher
     }
@@ -74,8 +75,9 @@ class ExchangeRateEdit(context: Context, attrs: AttributeSet?) : ConstraintLayou
                 handleResult(
                     host.loadExchangeRate(
                         otherCurrency,
-                        baseCurrency,
-                    ), ignoreError = true
+                        baseCurrency
+                    ),
+                    ignoreError = true
                 )
             }
         }
@@ -92,9 +94,10 @@ class ExchangeRateEdit(context: Context, attrs: AttributeSet?) : ConstraintLayou
                     ExchangeRateApi.configuredSources(context.injector.prefHandler()).toList()
                 when (providers.size) {
                     0 -> (host as? BaseActivity)?.showSnackBar(
-                        context.getString(R.string.pref_exchange_rate_provider_title) + ": " + context.getString(
-                            androidx.preference.R.string.not_set
-                        )
+                        context.getString(R.string.pref_exchange_rate_provider_title) + ": " +
+                            context.getString(
+                                androidx.preference.R.string.not_set
+                            )
                     )
 
                     1 -> lifecycleScope.launch {
@@ -145,7 +148,8 @@ class ExchangeRateEdit(context: Context, attrs: AttributeSet?) : ConstraintLayou
         blockWatcher = true
         val exchangeRate: BigDecimal
         val inverseExchangeRate: BigDecimal
-        if (amount1 != null && amount2 != null && amount1.compareTo(nullValue) != 0 && amount2.compareTo(
+        if (amount1 != null && amount2 != null && amount1.compareTo(nullValue) != 0 &&
+            amount2.compareTo(
                 nullValue
             ) != 0
         ) {
@@ -171,7 +175,7 @@ class ExchangeRateEdit(context: Context, attrs: AttributeSet?) : ConstraintLayou
                 this.blockWatcher = true
             }
             rate1Edit.setAmount(rate)
-            if (blockWatcher) {//watcher takes care of setting inverse rate
+            if (blockWatcher) { // watcher takes care of setting inverse rate
                 rate2Edit.setAmount(calculateInverse(rate))
             } else {
                 source = Source.Code
@@ -194,7 +198,9 @@ class ExchangeRateEdit(context: Context, attrs: AttributeSet?) : ConstraintLayou
             baseCurrency = it
         }
         if (isInitialized) {
-            isVisible = if (otherCurrency.code == baseCurrency.code) false else {
+            isVisible = if (otherCurrency.code == baseCurrency.code) {
+                false
+            } else {
                 setSymbols(binding.ExchangeRate1, otherCurrency.symbol, baseCurrency.symbol)
                 setSymbols(binding.ExchangeRate2, baseCurrency.symbol, otherCurrency.symbol)
                 rate1Edit.setHintForA11yOnly(
@@ -225,7 +231,7 @@ class ExchangeRateEdit(context: Context, attrs: AttributeSet?) : ConstraintLayou
         /**
          * true if we are linked to exchange rate where unit is from account currency
          */
-        private val isMain: Boolean,
+        private val isMain: Boolean
     ) : TextWatcher {
         override fun beforeTextChanged(s: CharSequence, start: Int, count: Int, after: Int) {}
         override fun onTextChanged(s: CharSequence, start: Int, before: Int, count: Int) {}
@@ -248,15 +254,20 @@ class ExchangeRateEdit(context: Context, attrs: AttributeSet?) : ConstraintLayou
         }
     }
 
-    fun getRate(inverse: Boolean): BigDecimal? {
-        return (if (inverse) rate2Edit else rate1Edit).getAmount(false).getOrNull()
-    }
+    fun getRate(inverse: Boolean): BigDecimal? = (if (inverse) rate2Edit else rate1Edit).getAmount(
+        false
+    ).getOrNull()
 
-    private fun calculateInverse(input: BigDecimal): BigDecimal {
-        return if (input.compareTo(nullValue) != 0) BigDecimal(1).divide(
+    private fun calculateInverse(input: BigDecimal): BigDecimal = if (input.compareTo(
+            nullValue
+        ) != 0
+    ) {
+        BigDecimal(1).divide(
             input,
             MathContext.DECIMAL64
-        ) else nullValue
+        )
+    } else {
+        nullValue
     }
 
     private fun handleResult(result: Result<BigDecimal>, ignoreError: Boolean = false) {
@@ -291,7 +302,7 @@ class ExchangeRateEdit(context: Context, attrs: AttributeSet?) : ConstraintLayou
         suspend fun loadExchangeRate(
             other: CurrencyUnit,
             base: CurrencyUnit,
-            source: ExchangeRateApi? = null,
+            source: ExchangeRateApi? = null
         ): Result<BigDecimal>
     }
 

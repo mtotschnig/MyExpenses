@@ -122,13 +122,9 @@ class SpinnerHelper(val spinner: Spinner) : AdapterView.OnItemSelectedListener {
     val count: Int
         get() = spinner.count
 
-    fun getItemAtPosition(position: Int): Any {
-        return spinner.getItemAtPosition(position)
-    }
+    fun getItemAtPosition(position: Int): Any = spinner.getItemAtPosition(position)
 
-    fun getItemIdAtPosition(position: Int): Long {
-        return spinner.getItemIdAtPosition(position)
-    }
+    fun getItemIdAtPosition(position: Int): Long = spinner.getItemIdAtPosition(position)
 
     val id: Int
         get() = spinner.id

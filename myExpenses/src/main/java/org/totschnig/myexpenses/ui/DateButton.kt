@@ -7,6 +7,11 @@ import android.view.MotionEvent
 import androidx.core.widget.TextViewCompat
 import com.evernote.android.state.State
 import com.google.android.material.datepicker.MaterialDatePicker
+import java.time.LocalDate
+import java.time.ZoneId
+import java.time.ZonedDateTime
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.injector
 import org.totschnig.myexpenses.preference.PrefKey
@@ -15,19 +20,15 @@ import org.totschnig.myexpenses.util.getDateTimeFormatter
 import org.totschnig.myexpenses.util.ui.UiUtils
 import org.totschnig.myexpenses.util.ui.preferredDatePickerBuilder
 import org.totschnig.myexpenses.util.ui.resolveThemeColor
-import java.time.LocalDate
-import java.time.ZoneId
-import java.time.ZonedDateTime
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
-
 
 /**
  * A button that opens DateDialog, and stores the date in its state
  */
 
 class DateButton @JvmOverloads constructor(
-    context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0
+    context: Context,
+    attrs: AttributeSet? = null,
+    defStyleAttr: Int = 0
 ) : ButtonWithDialog<MaterialDatePicker<Long>>(context, attrs, defStyleAttr) {
 
     private var lastTouchDownX: Float? = null
@@ -66,7 +67,6 @@ class DateButton @JvmOverloads constructor(
             false
         }
     }
-
 
     override fun onClick() {
         lastTouchDownX?.let {

@@ -14,8 +14,11 @@ import com.google.android.material.button.MaterialButton
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import org.totschnig.myexpenses.util.ui.getActivity
 
-abstract class ButtonWithDialog<T: DialogFragment> @JvmOverloads constructor(
-        context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0) : MaterialButton(context, attrs, defStyleAttr) {
+abstract class ButtonWithDialog<T : DialogFragment> @JvmOverloads constructor(
+    context: Context,
+    attrs: AttributeSet? = null,
+    defStyleAttr: Int = 0
+) : MaterialButton(context, attrs, defStyleAttr) {
 
     abstract val fragmentTag: String
 
@@ -31,9 +34,10 @@ abstract class ButtonWithDialog<T: DialogFragment> @JvmOverloads constructor(
 
     abstract fun buildDialog(): T
 
-    override fun onSaveInstanceState(): Parcelable {
-        return StateSaver.saveInstanceState(this, super.onSaveInstanceState())
-    }
+    override fun onSaveInstanceState(): Parcelable = StateSaver.saveInstanceState(
+        this,
+        super.onSaveInstanceState()
+    )
 
     override fun onRestoreInstanceState(state: Parcelable?) {
         super.onRestoreInstanceState(StateSaver.restoreInstanceState(this, state))

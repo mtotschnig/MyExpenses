@@ -67,7 +67,6 @@ class PartyInput @JvmOverloads constructor(
     defStyleAttr: Int = 0
 ) : LinearLayout(context, attrs, defStyleAttr) {
 
-
     // Declare a variable for the binding class
     // Use the new layout file name here
     private val binding =
@@ -156,7 +155,6 @@ class PartyInput @JvmOverloads constructor(
         autoCompleteTextView.inputMethodMode = ListPopupWindow.INPUT_METHOD_NEEDED
     }
 
-
     fun createPayeeAdapter(
         withInputMethodNeeded: Boolean = false,
         partySelectListener: PartySelectListener
@@ -189,11 +187,18 @@ class PartyInput @JvmOverloads constructor(
                     selectArgs,
                     null
                 )
-            } else null
+            } else {
+                null
+            }
         }
         payeeAdapter.stringConversionColumn = 1
         autoCompleteTextView.onItemClickListener =
-            AdapterView.OnItemClickListener { _: AdapterView<*>?, _: View?, position: Int, _: Long ->
+            AdapterView.OnItemClickListener {
+                    _: AdapterView<*>?,
+                    _: View?,
+                    position: Int,
+                    _: Long
+                ->
                 val c = payeeAdapter.getItem(position) as Cursor
                 if (c.moveToPosition(position)) {
                     val partyId = c.getLong(0)
@@ -235,4 +240,3 @@ class PartyInput @JvmOverloads constructor(
         private const val INDEX_CHIP_CONTAINER = 1
     }
 }
-

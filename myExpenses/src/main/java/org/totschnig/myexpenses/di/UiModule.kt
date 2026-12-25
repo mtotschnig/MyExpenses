@@ -61,7 +61,7 @@ open class UiModule {
     @Provides
     @Singleton
     open fun provideDiscoveryHelper(prefHandler: PrefHandler): IDiscoveryHelper =
-        IDiscoveryHelper.NO_OP
+        IDiscoveryHelper.NoOp
 
     @Provides
     @Singleton

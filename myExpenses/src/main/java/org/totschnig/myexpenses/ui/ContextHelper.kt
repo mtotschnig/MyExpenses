@@ -5,7 +5,7 @@ import android.content.res.Configuration
 import android.os.LocaleList
 import java.util.Locale
 
-//https://stackoverflow.com/a/40849142/1199911
+// https://stackoverflow.com/a/40849142/1199911
 object ContextHelper {
     fun wrap(context: Context, newLocale: Locale) =
         context.resources?.configuration?.let {
@@ -19,9 +19,12 @@ object ContextHelper {
     ): Context {
         val localeList = LocaleList(newLocale)
         LocaleList.setDefault(localeList)
-        return context.createConfigurationContext(configuration.apply {
-            //noinspection AppBundleLocaleChanges
-            setLocales(localeList)
-        })
+        return context.createConfigurationContext(
+            configuration.apply {
+                //noinspection AppBundleLocaleChanges
+                @Suppress("UsePropertyAccessSyntax")
+                setLocales(localeList)
+            }
+        )
     }
 }

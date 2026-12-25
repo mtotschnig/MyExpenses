@@ -1,5 +1,6 @@
 package org.totschnig.myexpenses.ui
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.content.ContextWrapper
 import android.os.Parcel
@@ -18,6 +19,7 @@ import android.widget.TextView
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.viewbinding.ViewBinding
 import arrow.core.flatMap
+import java.math.BigDecimal
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.adapter.CurrencyAdapter
 import org.totschnig.myexpenses.databinding.AmountInputAlternateBinding
@@ -31,7 +33,6 @@ import org.totschnig.myexpenses.util.ui.setHintForA11yOnly
 import org.totschnig.myexpenses.viewmodel.data.Currency
 import org.totschnig.myexpenses.viewmodel.data.Currency.Companion.create
 import timber.log.Timber
-import java.math.BigDecimal
 
 class AmountInput(context: Context, attrs: AttributeSet?) : ConstraintLayout(context, attrs) {
     val typeButton
@@ -96,23 +97,26 @@ class AmountInput(context: Context, attrs: AttributeSet?) : ConstraintLayout(con
     val purpose: CharSequence?
 
     init {
+        @SuppressLint("UseKtx")
         val ta = context.obtainStyledAttributes(attrs, R.styleable.AmountInput)
         val isCompact = context.resources.getBoolean(R.bool.isCompact)
         withCurrencySelection = ta.getBoolean(R.styleable.AmountInput_withCurrencySelection, false)
         withExchangeRate = ta.getBoolean(R.styleable.AmountInput_withExchangeRate, false)
         val withTypeSwitch = ta.getBoolean(R.styleable.AmountInput_withTypeSwitch, true)
         val alternateLayout = ta.getBoolean(R.styleable.AmountInput_alternateLayout, false)
-        if (withTypeSwitch && withCurrencySelection && alternateLayout)
-            throw IllegalArgumentException("alternateLayout cannot be used together with typeSwitch and currencySelection")
+        if (withTypeSwitch && withCurrencySelection && alternateLayout) {
+            throw IllegalArgumentException(
+                "alternateLayout cannot be used together with typeSwitch and currencySelection"
+            )
+        }
         val inflater = LayoutInflater.from(context)
-
 
         viewBinding = when {
             alternateLayout -> AmountInputAlternateBinding.inflate(inflater, this)
-            withTypeSwitch && withCurrencySelection && isCompact -> AmountInputCompactBinding.inflate(
-                inflater,
-                this
-            )
+
+            withTypeSwitch && withCurrencySelection && isCompact ->
+                AmountInputCompactBinding
+                    .inflate(inflater, this)
 
             else -> AmountInputBinding.inflate(inflater, this)
         }
@@ -126,7 +130,7 @@ class AmountInput(context: Context, attrs: AttributeSet?) : ConstraintLayout(con
                     override fun getView(
                         position: Int,
                         convertView: View?,
-                        parent: ViewGroup,
+                        parent: ViewGroup
                     ): View {
                         val view = super.getView(position, convertView, parent)
                         view.setPadding(
@@ -146,7 +150,7 @@ class AmountInput(context: Context, attrs: AttributeSet?) : ConstraintLayout(con
                     parent: AdapterView<*>?,
                     view: View,
                     position: Int,
-                    id: Long,
+                    id: Long
                 ) {
                     val currency = (currencySpinnerHelper.selectedItem as Currency).code
                     val currencyUnit: CurrencyUnit = currencyContext[currency]
@@ -241,11 +245,15 @@ class AmountInput(context: Context, attrs: AttributeSet?) : ConstraintLayout(con
     private fun setContentDescriptionForChild(view: View, contentDescription: CharSequence?) {
         val parentContentDescription = purpose ?: this.contentDescription
         val childContentDescription =
-            if (contentDescription == null) parentContentDescription else String.format(
-                "%s : %s",
-                parentContentDescription,
-                contentDescription
-            )
+            if (contentDescription == null) {
+                parentContentDescription
+            } else {
+                String.format(
+                    "%s : %s",
+                    parentContentDescription,
+                    contentDescription
+                )
+            }
         if (view is EditText) {
             view.setHintForA11yOnly(childContentDescription)
         } else {
@@ -255,7 +263,8 @@ class AmountInput(context: Context, attrs: AttributeSet?) : ConstraintLayout(con
 
     private fun setContentDescriptionForTypeSwitch() {
         setContentDescriptionForChild(
-            typeButton, context.getString(
+            typeButton,
+            context.getString(
                 if (typeButton.isChecked) R.string.income else R.string.expense
             )
         )
@@ -359,7 +368,7 @@ class AmountInput(context: Context, attrs: AttributeSet?) : ConstraintLayout(con
 
     fun getAmount(
         currencyUnit: CurrencyUnit,
-        showToUser: Boolean = true,
+        showToUser: Boolean = true
     ): Result<Money?> = getTypedValue(showToUser).flatMap { value ->
         (value ?: BigDecimal.ZERO.takeIf { !showToUser })?.let {
             Money.buildWithMajor(currencyUnit, it)
@@ -542,7 +551,7 @@ class AmountInput(context: Context, attrs: AttributeSet?) : ConstraintLayout(con
             amountEditTextState: Parcelable,
             currencySpinnerState: Parcelable,
             exchangeRateState: BigDecimal?,
-            focusedId: Int,
+            focusedId: Int
         ) : super(superState) {
             this.typeButtonState = typeButtonState
             this.amountEditTextState = amountEditTextState
