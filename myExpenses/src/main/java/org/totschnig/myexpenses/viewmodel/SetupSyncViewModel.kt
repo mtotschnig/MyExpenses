@@ -17,28 +17,35 @@ class SetupSyncViewModel(application: Application) : SyncViewModel(application) 
         remoteAccounts: List<AccountMetaData>,
         conflicts: List<Triple<LocalAccount, AccountMetaData, SyncSource>>
     ): LiveData<Result<Boolean>> = liveData(context = coroutineContext()) {
-        emit(kotlin.runCatching {
-            val syncLocalList =
-                conflicts.filter { it.third == SyncSource.LOCAL }
-            syncLocalList.forEach {
-                resetRemote(accountName, it.first.uuid)
+        emit(
+            kotlin.runCatching {
+                val syncLocalList =
+                    conflicts.filter { it.third == SyncSource.LOCAL }
+                syncLocalList.forEach {
+                    resetRemote(accountName, it.first.uuid)
+                }
+                val syncRemoteList = conflicts.filter { it.third == SyncSource.REMOTE }
+                deleteAccountsInternal(syncRemoteList.map { it.first.id }.toLongArray()).onFailure {
+                    throw it
+                }
+                (remoteAccounts + syncRemoteList.map { it.second }).map {
+                    it.toAccount(
+                        currencyContext.homeCurrencyString,
+                        accountName
+                    )
+                }.forEach {
+                    doSave(it)
+                    dialogState[it.uuid!!] = SyncSource.COMPLETED
+                }
+                val uuids =
+                    (localAccounts + syncLocalList.map { it.first }).map { it.uuid }.toTypedArray()
+                configureLocalAccountForSync(accountName, *uuids)
+                for (uuid in uuids) {
+                    dialogState[uuid] = SyncSource.COMPLETED
+                }
+                GenericAccountService.requestSync(accountName, expedited = false)
             }
-            val syncRemoteList = conflicts.filter { it.third == SyncSource.REMOTE }
-            deleteAccountsInternal(syncRemoteList.map { it.first.id }.toLongArray()).onFailure {
-                throw it
-            }
-            (remoteAccounts + syncRemoteList.map { it.second }).map { it.toAccount(currencyContext.homeCurrencyString, accountName) }.forEach {
-                doSave(it)
-                dialogState[it.uuid!!] = SyncSource.COMPLETED
-            }
-            val uuids =
-                (localAccounts + syncLocalList.map { it.first }).map { it.uuid }.toTypedArray()
-            configureLocalAccountForSync(accountName, *uuids)
-            for (uuid in uuids) {
-                dialogState[uuid] = SyncSource.COMPLETED
-            }
-            GenericAccountService.requestSync(accountName, expedited = false)
-        })
+        )
     }
 
     enum class SyncSource {

@@ -19,20 +19,29 @@ import org.totschnig.myexpenses.model.AccountType
 data class AccountTypesUiState(
     val isLoading: Boolean = false,
     val accountTypes: List<AccountType> = emptyList(),
-    val editingAccountType: AccountType? = null // For editing an existing one
+    // For editing an existing one
+    val editingAccountType: AccountType? = null
 )
 
-class AccountTypeViewModel(application: Application) : ContentResolvingAndroidViewModel(application) {
+class AccountTypeViewModel(application: Application) :
+    ContentResolvingAndroidViewModel(application) {
 
     private val editingAccountType = MutableStateFlow<AccountType?>(null)
 
     val uiState: StateFlow<AccountTypesUiState> by lazy {
-        combine(repository.getAccountTypes(), editingAccountType) { accountTypes, editingAccountType ->
+        combine(
+            repository.getAccountTypes(),
+            editingAccountType
+        ) { accountTypes, editingAccountType ->
             AccountTypesUiState(
                 accountTypes = accountTypes,
                 editingAccountType = editingAccountType
             )
-        }.stateIn(viewModelScope, SharingStarted.WhileSubscribedWithTimeout, AccountTypesUiState(isLoading = true))
+        }.stateIn(
+            viewModelScope,
+            SharingStarted.WhileSubscribedWithTimeout,
+            AccountTypesUiState(isLoading = true)
+        )
     }
 
     fun onAdd() {
@@ -56,7 +65,6 @@ class AccountTypeViewModel(application: Application) : ContentResolvingAndroidVi
     ) {
         val currentEditingType = editingAccountType.value ?: return
         viewModelScope.launch(coroutineDispatcher) {
-
             if (currentEditingType.id > 0) {
                 // Update existing
                 val updatedType = currentEditingType.copy(

@@ -1,4 +1,4 @@
-//https://medium.com/androiddevelopers/livedata-with-snackbar-navigation-and-other-events-the-singleliveevent-case-ac2622673150
+// https://medium.com/androiddevelopers/livedata-with-snackbar-navigation-and-other-events-the-singleliveevent-case-ac2622673150
 package org.totschnig.myexpenses.viewmodel.data
 
 /**
@@ -11,13 +11,11 @@ open class Event<out T>(private val content: T) {
     /**
      * Returns the content and prevents its use again.
      */
-    fun getContentIfNotHandled(): T? {
-        return if (hasBeenHandled) {
-            null
-        } else {
-            hasBeenHandled = true
-            content
-        }
+    fun getContentIfNotHandled(): T? = if (hasBeenHandled) {
+        null
+    } else {
+        hasBeenHandled = true
+        content
     }
 
     /**

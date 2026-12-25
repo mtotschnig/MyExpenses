@@ -11,6 +11,8 @@ import android.text.SpannableStringBuilder
 import android.text.TextUtils
 import androidx.core.text.color
 import androidx.lifecycle.viewModelScope
+import java.io.File
+import java.io.IOException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
@@ -19,8 +21,6 @@ import org.totschnig.myexpenses.provider.TransactionProvider
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import org.totschnig.myexpenses.util.io.FileCopyUtils
 import org.totschnig.myexpenses.util.safeMessage
-import java.io.File
-import java.io.IOException
 
 class StaleImagesViewModel(application: Application) :
     ContentResolvingAndroidViewModel(application) {
@@ -28,8 +28,8 @@ class StaleImagesViewModel(application: Application) :
     private val _result: MutableStateFlow<CharSequence?> = MutableStateFlow(null)
     val result: StateFlow<CharSequence?> = _result
 
-    private fun buildArchiveUri(fileName: String, mimeType: String): Uri? {
-        return if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+    private fun buildArchiveUri(fileName: String, mimeType: String): Uri? =
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
             Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS)
                 .takeIf { it.exists() || it.mkdir() }
                 ?.let { File(it, "MyExpenses.Attachments.Archive") }
@@ -46,7 +46,6 @@ class StaleImagesViewModel(application: Application) :
             }
             contentResolver.insert(MediaStore.Files.getContentUri("external"), contentValues)
         }
-    }
 
     private fun appendSuccess(result: String) {
         appendSpacerIfNeeded()
@@ -55,9 +54,11 @@ class StaleImagesViewModel(application: Application) :
 
     private fun onException(exception: Exception) {
         appendSpacerIfNeeded()
-        postUpdate(SpannableStringBuilder().color(Color.RED) {
-            append(exception.safeMessage)
-        })
+        postUpdate(
+            SpannableStringBuilder().color(Color.RED) {
+                append(exception.safeMessage)
+            }
+        )
         CrashHandler.report(exception)
     }
 
@@ -80,7 +81,9 @@ class StaleImagesViewModel(application: Application) :
                 contentResolver.query(
                     staleImageUri,
                     null,
-                    null, null, null
+                    null,
+                    null,
+                    null
                 )?.use { cursor ->
                     if (cursor.moveToFirst()) {
                         val imageFileUri = Uri.parse(cursor.getString(0))
@@ -91,16 +94,23 @@ class StaleImagesViewModel(application: Application) :
                                 val archiveUri = buildArchiveUri(fileName, mimeType)
                                     ?: throw IOException("Could not get output URI")
                                 FileCopyUtils.copy(contentResolver, imageFileUri, archiveUri)
-                                appendSuccess("Successfully copied file $imageFileUri to $archiveUri. ")
-                                if (contentResolver.delete(imageFileUri, null, null) == 0)
-                                    throw IOException("") else true
+                                appendSuccess(
+                                    "Successfully copied file $imageFileUri to $archiveUri. "
+                                )
+                                if (contentResolver.delete(imageFileUri, null, null) == 0) {
+                                    throw IOException("")
+                                } else {
+                                    true
+                                }
                             } catch (e: Exception) {
                                 onException(e)
                                 false
                             }
                         } ?: run {
-                            appendSuccess("$imageFileUri not moved since image might still be in use. ")
-                            true //we do not move the file but remove its uri from the table
+                            appendSuccess(
+                                "$imageFileUri not moved since image might still be in use. "
+                            )
+                            true // we do not move the file but remove its uri from the table
                         }
                         if (success) {
                             contentResolver.delete(staleImageUri, null, null)
@@ -118,7 +128,9 @@ class StaleImagesViewModel(application: Application) :
                 contentResolver.query(
                     staleImageUri,
                     null,
-                    null, null, null
+                    null,
+                    null,
+                    null
                 )?.use { cursor ->
                     if (cursor.moveToFirst()) {
                         val imageFileUri = Uri.parse(cursor.getString(0))

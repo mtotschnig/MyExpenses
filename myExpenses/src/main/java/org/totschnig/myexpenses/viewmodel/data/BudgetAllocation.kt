@@ -3,6 +3,7 @@ package org.totschnig.myexpenses.viewmodel.data
 import android.database.Cursor
 import android.os.Parcelable
 import androidx.compose.runtime.Immutable
+import java.io.Serializable
 import kotlinx.parcelize.IgnoredOnParcel
 import kotlinx.parcelize.Parcelize
 import org.totschnig.myexpenses.provider.KEY_BUDGET
@@ -11,7 +12,6 @@ import org.totschnig.myexpenses.provider.KEY_BUDGET_ROLLOVER_PREVIOUS
 import org.totschnig.myexpenses.provider.KEY_ONE_TIME
 import org.totschnig.myexpenses.provider.getInt
 import org.totschnig.myexpenses.provider.getLong
-import java.io.Serializable
 
 @Immutable
 @Parcelize
@@ -19,7 +19,7 @@ data class BudgetAllocation(
     val budget: Long,
     val rollOverPrevious: Long,
     val rollOverNext: Long,
-    val oneTime: Boolean,
+    val oneTime: Boolean
 ) : Parcelable, Serializable {
     @IgnoredOnParcel
     val totalAllocated = budget + rollOverPrevious

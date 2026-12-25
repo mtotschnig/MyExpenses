@@ -2,11 +2,10 @@ package org.totschnig.myexpenses.viewmodel
 
 import android.icu.text.Collator
 import android.icu.text.RuleBasedCollator
-import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import java.util.Locale
+import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 
 fun getNaturalComparator(locale: Locale = Locale.getDefault()): Comparator<String> {
-
     val collator = Collator.getInstance(locale)
 
     if (collator is RuleBasedCollator) {
@@ -18,11 +17,9 @@ fun getNaturalComparator(locale: Locale = Locale.getDefault()): Comparator<Strin
     return Comparator { s1, s2 -> collator.compare(s1, s2) }
 }
 
-fun <T> List<T>.safeSortedWith(comparator: Comparator<in T>): List<T> {
-    return try {
-        this.sortedWith(comparator)
-    } catch (e: IllegalArgumentException) {
-        CrashHandler.throwOrReport(e)
-        this
-    }
+fun <T> List<T>.safeSortedWith(comparator: Comparator<in T>): List<T> = try {
+    this.sortedWith(comparator)
+} catch (e: IllegalArgumentException) {
+    CrashHandler.throwOrReport(e)
+    this
 }

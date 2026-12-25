@@ -18,12 +18,10 @@ import org.totschnig.myexpenses.retrofit.ExchangeRateSource
 import org.totschnig.myexpenses.viewmodel.data.FullPrice
 import timber.log.Timber
 
-
 class PriceCalculationViewModel(application: Application, val savedStateHandle: SavedStateHandle) :
     ContentResolvingAndroidViewModel(application) {
 
     suspend fun reCalculatePrices(newHomeCurrency: String) = withContext(coroutineContext()) {
-
         var count = 0
         contentResolver.query(
             TransactionProvider.PRICES_URI,
@@ -45,14 +43,18 @@ class PriceCalculationViewModel(application: Application, val savedStateHandle: 
             ?.forEach { (date, prices) ->
                 Timber.d("Date %s", date)
                 val existingPrices = mutableListOf<Pair<String, Double>>()
-                existingPrices.addAll(prices.filter { it.currency == newHomeCurrency }
-                    .map { it.commodity to it.value })
+                existingPrices.addAll(
+                    prices.filter { it.currency == newHomeCurrency }
+                        .map { it.commodity to it.value }
+                )
                 Timber.d("Existing prices %s", existingPrices.joinToString())
                 val pricesNotCalculated =
                     prices.filter { it.source != ExchangeRateSource.Calculation }
                 // Go through all prices that we can just invert
                 pricesNotCalculated.forEach { price ->
-                    if (price.commodity == newHomeCurrency && existingPrices.none { it.first == price.currency }) {
+                    if (price.commodity == newHomeCurrency &&
+                        existingPrices.none { it.first == price.currency }
+                    ) {
                         val inverseValue = 1 / price.value
                         Timber.d(
                             "calculating %s:%s (from inverse): %f",
@@ -73,7 +75,9 @@ class PriceCalculationViewModel(application: Application, val savedStateHandle: 
                     }
                 }
                 pricesNotCalculated.forEach { price ->
-                    if (price.commodity != newHomeCurrency && existingPrices.none { it.first == price.commodity }) {
+                    if (price.commodity != newHomeCurrency &&
+                        existingPrices.none { it.first == price.commodity }
+                    ) {
                         existingPrices.find { it.first == price.currency }?.let { reference ->
                             val value = reference.second * price.value
                             //noinspection TimberArgCount
@@ -103,12 +107,13 @@ class PriceCalculationViewModel(application: Application, val savedStateHandle: 
 
     suspend fun reCalculateEquivalentAmounts(
         newHomeCurrency: String = currencyContext.homeCurrencyString,
-        accountId: Long? = null,
+        accountId: Long? = null
     ): Pair<Int, Int> =
         withContext(coroutineContext()) {
             contentResolver.call(
                 TransactionProvider.DUAL_URI,
-                TransactionProvider.METHOD_RECALCULATE_EQUIVALENT_AMOUNTS, null,
+                TransactionProvider.METHOD_RECALCULATE_EQUIVALENT_AMOUNTS,
+                null,
                 Bundle(1).apply {
                     putString(KEY_CURRENCY, newHomeCurrency)
                     accountId?.let { putLong(KEY_ACCOUNTID, it) }

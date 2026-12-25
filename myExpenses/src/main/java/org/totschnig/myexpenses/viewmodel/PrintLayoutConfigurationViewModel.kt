@@ -10,7 +10,10 @@ import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.util.fastForEachReversed
 import androidx.lifecycle.AndroidViewModel
 import com.livefront.sealedenum.GenSealedEnum
+import javax.inject.Inject
+import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.delay
+import kotlinx.parcelize.IgnoredOnParcel
 import kotlinx.parcelize.Parcelize
 import kotlinx.serialization.Serializable
 import org.totschnig.myexpenses.R
@@ -22,7 +25,6 @@ import org.totschnig.myexpenses.preference.printLayoutDefaultColumnsWidths
 import org.totschnig.myexpenses.util.indexOfFrom
 import org.totschnig.myexpenses.util.lastIndexOfFrom
 import org.totschnig.myexpenses.util.removeNthOccurrence
-import javax.inject.Inject
 
 @Parcelize
 @Serializable
@@ -63,6 +65,7 @@ sealed class SimpleField(@StringRes val label: Int) : Field() {
 @Parcelize
 @Serializable
 data object Date : SimpleField(R.string.date) {
+    @IgnoredOnParcel
     const val KEY_IS_TIME_FIELD = "isTimeField"
     override fun toString(context: Context, extra: Bundle?): String {
         val isTimeField = extra?.getBoolean(KEY_IS_TIME_FIELD) == true
@@ -137,7 +140,7 @@ class PrintLayoutConfigurationViewModel(application: Application) : AndroidViewM
 
     val inactiveFields: List<SimpleField>
         get() = SimpleField.values -
-                positions.filterIsInstance<Field>().flatMap { it.asList() }.toSet()
+            positions.filterIsInstance<Field>().flatMap { it.asList() }.toSet()
 
     val columns: List<List<Field>>
         get() = positions.asColumns()
@@ -148,7 +151,7 @@ class PrintLayoutConfigurationViewModel(application: Application) : AndroidViewM
         if (elements.size == columns.size) {
             columnWidths.addAll(elements)
         } else {
-            //reset to default if columnWidths is not the same size as columns
+            // reset to default if columnWidths is not the same size as columns
             columnWidths.addAll(List(columns.size) { 250f })
         }
     }
@@ -158,7 +161,7 @@ class PrintLayoutConfigurationViewModel(application: Application) : AndroidViewM
         positions.replaceAll {
             if (it == field1) field1 + field2 else it
         }
-        delay(100)
+        delay(100.milliseconds)
         positions.remove(field2)
     }
 
@@ -167,7 +170,7 @@ class PrintLayoutConfigurationViewModel(application: Application) : AndroidViewM
         if (index > -1) {
             if (index == dropPosition || index + 1 == dropPosition) return
             positions.remove(field)
-            delay(100)
+            delay(100.milliseconds)
         }
         positions.add(
             if (index == -1 || index > dropPosition) dropPosition else dropPosition - 1,
@@ -292,7 +295,9 @@ class PrintLayoutConfigurationViewModel(application: Application) : AndroidViewM
             columnWidths[columnNumber] = newWidthLeft
             columnWidths[columnNumber + 1] = newWidthRight
             true
-        } else false
+        } else {
+            false
+        }
     }
 
     fun resizeColumnByDelta(columnNumber: Int, deltaPercent: Float): Boolean {
@@ -305,9 +310,10 @@ class PrintLayoutConfigurationViewModel(application: Application) : AndroidViewM
             columnWidths[columnNumber] = newWidthLeft
             columnWidths[columnNumber + 1] = newWidthRight
             true
-        } else false
+        } else {
+            false
+        }
     }
-
 
     fun save(): Boolean {
         columns.mapIndexedNotNull { index, fields ->
@@ -315,7 +321,9 @@ class PrintLayoutConfigurationViewModel(application: Application) : AndroidViewM
         }.fastForEachReversed {
             removeColumn(it)
         }
-        return if (positions.isEmpty()) false else {
+        return if (positions.isEmpty()) {
+            false
+        } else {
             prefHandler.printLayout = positions.toList()
             prefHandler.printLayoutColumnWidths = columnWidths.map { it.toInt() }
             true

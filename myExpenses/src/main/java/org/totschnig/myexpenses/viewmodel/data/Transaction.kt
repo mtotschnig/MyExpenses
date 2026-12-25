@@ -3,6 +3,7 @@ package org.totschnig.myexpenses.viewmodel.data
 import android.annotation.SuppressLint
 import android.content.Context
 import android.database.Cursor
+import java.time.ZonedDateTime
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.db2.FLAG_NEUTRAL
 import org.totschnig.myexpenses.db2.Repository
@@ -18,6 +19,8 @@ import org.totschnig.myexpenses.model.Money
 import org.totschnig.myexpenses.preference.PrefHandler
 import org.totschnig.myexpenses.provider.BaseTransactionProvider.Companion.DEBT_LABEL_EXPRESSION
 import org.totschnig.myexpenses.provider.BaseTransactionProvider.Companion.KEY_DEBT_LABEL
+import org.totschnig.myexpenses.provider.DatabaseConstants.TRANSFER_CURRENCY
+import org.totschnig.myexpenses.provider.DbUtils.typeWithFallBack
 import org.totschnig.myexpenses.provider.KEY_ACCOUNTID
 import org.totschnig.myexpenses.provider.KEY_ACCOUNT_LABEL
 import org.totschnig.myexpenses.provider.KEY_ACCOUNT_TYPE
@@ -31,6 +34,7 @@ import org.totschnig.myexpenses.provider.KEY_DATE
 import org.totschnig.myexpenses.provider.KEY_EXCHANGE_RATE
 import org.totschnig.myexpenses.provider.KEY_IBAN
 import org.totschnig.myexpenses.provider.KEY_ICON
+import org.totschnig.myexpenses.provider.KEY_IS_PORTFOLIO
 import org.totschnig.myexpenses.provider.KEY_METHODID
 import org.totschnig.myexpenses.provider.KEY_METHOD_LABEL
 import org.totschnig.myexpenses.provider.KEY_ORIGINAL_AMOUNT
@@ -59,9 +63,6 @@ import org.totschnig.myexpenses.provider.KEY_VALUE_DATE
 import org.totschnig.myexpenses.provider.SPLIT_CATID
 import org.totschnig.myexpenses.provider.STATUS_ARCHIVE
 import org.totschnig.myexpenses.provider.STATUS_NONE
-import org.totschnig.myexpenses.provider.DatabaseConstants.TRANSFER_CURRENCY
-import org.totschnig.myexpenses.provider.DbUtils.typeWithFallBack
-import org.totschnig.myexpenses.provider.KEY_IS_PORTFOLIO
 import org.totschnig.myexpenses.provider.TRANSFER_ACCOUNT_LABEL
 import org.totschnig.myexpenses.provider.effectiveTypeExpression
 import org.totschnig.myexpenses.provider.getBoolean
@@ -74,7 +75,6 @@ import org.totschnig.myexpenses.provider.requireLong
 import org.totschnig.myexpenses.ui.DisplayParty
 import org.totschnig.myexpenses.util.enumValueOrDefault
 import org.totschnig.myexpenses.util.epoch2ZonedDateTime
-import java.time.ZonedDateTime
 
 const val RIGHT_ARROW = '▶'
 const val LEFT_ARROW = '◀'
@@ -137,7 +137,7 @@ data class Transaction(
     companion object {
         fun projection(
             context: Context,
-            prefHandler: PrefHandler,
+            prefHandler: PrefHandler
         ) = arrayOf(
             KEY_ROWID,
             KEY_DATE,
@@ -181,7 +181,7 @@ data class Transaction(
             DEBT_LABEL_EXPRESSION,
             KEY_IBAN,
             "${effectiveTypeExpression(typeWithFallBack(prefHandler))} AS $KEY_TYPE",
-            KEY_IS_PORTFOLIO,
+            KEY_IS_PORTFOLIO
         )
 
         @SuppressLint("MissingPermission")
@@ -189,7 +189,7 @@ data class Transaction(
             repository: Repository,
             currencyContext: CurrencyContext,
             homeCurrency: CurrencyUnit,
-            accountType: AccountType? = null,
+            accountType: AccountType? = null
         ): Transaction {
             val currencyUnit = currencyContext[getString(KEY_CURRENCY)]
             val transferAccountId = getLongOrNull(KEY_TRANSFER_ACCOUNT)
@@ -228,7 +228,7 @@ data class Transaction(
                 originTemplate = getLongOrNull(KEY_TEMPLATEID)?.let { templateId ->
                     repository.loadTemplate(templateId)?.takeIf { it.data.planId != 0L }?.let {
                         it.plan?.let { prettyTimeInfo(repository.context, it.rRule, it.dtStart) }
-                         ?: repository.context.getString(R.string.plan_event_deleted)
+                            ?: repository.context.getString(R.string.plan_event_deleted)
                     }
                 },
                 isSealed = getInt(KEY_SEALED) > 0,
@@ -243,7 +243,7 @@ data class Transaction(
                 iban = getStringOrNull(KEY_IBAN),
                 status = getInt(KEY_STATUS),
                 type = getInt(KEY_TYPE).toByte(),
-                isPortfolio = getBoolean(KEY_IS_PORTFOLIO),
+                isPortfolio = getBoolean(KEY_IS_PORTFOLIO)
             )
         }
     }

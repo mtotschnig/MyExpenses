@@ -9,8 +9,11 @@ fun setBudgetSynced(
     budgetId: Long,
     accountId: Long,
     prefHandler: PrefHandler,
-    accountName: String,
-)  {
-    if (accountId > 0) prefHandler.putBoolean(KEY_BUDGET_IS_SYNCED + budgetId, true)
-    else prefHandler.putString(KEY_BUDGET_AGGREGATE_SYNC_ACCOUNT_NAME + budgetId, accountName)
+    accountName: String
+) {
+    if (accountId > 0) {
+        prefHandler.putBoolean(KEY_BUDGET_IS_SYNCED + budgetId, true)
+    } else {
+        prefHandler.putString(KEY_BUDGET_AGGREGATE_SYNC_ACCOUNT_NAME + budgetId, accountName)
+    }
 }

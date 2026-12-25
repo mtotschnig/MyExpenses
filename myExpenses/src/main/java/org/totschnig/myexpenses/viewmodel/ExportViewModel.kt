@@ -6,6 +6,10 @@ import androidx.core.os.BundleCompat
 import androidx.documentfile.provider.DocumentFile
 import androidx.lifecycle.liveData
 import androidx.lifecycle.viewModelScope
+import java.io.IOException
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -41,10 +45,6 @@ import org.totschnig.myexpenses.util.AppDirHelper
 import org.totschnig.myexpenses.util.Utils
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import org.totschnig.myexpenses.util.io.displayName
-import java.io.IOException
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 
 class ExportViewModel(application: Application) : ContentResolvingAndroidViewModel(application) {
     companion object {
@@ -76,10 +76,9 @@ class ExportViewModel(application: Application) : ContentResolvingAndroidViewMod
 
     fun startExport(args: Bundle) {
         viewModelScope.launch(coroutineDispatcher) {
-            val format: ExportFormat = args.getSerializable(KEY_FORMAT) as ExportFormat
+            val format = BundleCompat.getSerializable(args, KEY_FORMAT, ExportFormat::class.java)!!
             _result.update {
                 format to buildList {
-
                     val application = getApplication<MyApplication>()
                     val deleteP = args.getBoolean(KEY_DELETE_P)
                     val notYetExportedP = args.getBoolean(KEY_NOT_YET_EXPORTED_P)
@@ -96,7 +95,6 @@ class ExportViewModel(application: Application) : ContentResolvingAndroidViewMod
                     val delimiter = args.getChar(KEY_DELIMITER)
                     val flag = args.getLong(KEY_FLAG, -1)
                     val type = args.getLong(KEY_TYPE, -1)
-
 
                     val accountIds = if (accountId > 0L) {
                         listOf(accountId)
@@ -145,21 +143,41 @@ class ExportViewModel(application: Application) : ContentResolvingAndroidViewMod
                                 publishProgress(account.label + " ...")
                                 try {
                                     val fileNameForAccount =
-                                        if (oneFile) fileName else String.format(
-                                            "%s-%s", Utils.escapeForFileName(account.label),
-                                            simpleDateFormat.format(now)
-                                        )
+                                        if (oneFile) {
+                                            fileName
+                                        } else {
+                                            String.format(
+                                                "%s-%s",
+                                                Utils.escapeForFileName(account.label),
+                                                simpleDateFormat.format(now)
+                                            )
+                                        }
                                     val exporter = when (format) {
                                         ExportFormat.CSV -> {
-                                            val withOriginalAmountAndEquivalentAmount = prefHandler.getBoolean(
+                                            val withAmounts = prefHandler.getBoolean(
                                                 PrefKey.CSV_EXPORT_ORIGINAL_EQUIVALENT_AMOUNTS,
                                                 false
                                             )
-                                            val homeCurrencyString = currencyContext.homeCurrencyString
-                                            val withEquivalentAmountHeader = withOriginalAmountAndEquivalentAmount &&
-                                                    (account.currency != homeCurrencyString
-                                                            || (mergeP && (currency == null || currency != homeCurrencyString)))
-                                            val withEquivalentAmount = withOriginalAmountAndEquivalentAmount && account.currency != homeCurrencyString
+                                            val homeCurrencyString =
+                                                currencyContext.homeCurrencyString
+                                            val withAmountHeader =
+                                                withAmounts &&
+                                                    (
+                                                        account.currency !=
+                                                            homeCurrencyString ||
+                                                            (
+                                                                mergeP &&
+                                                                    (
+                                                                        currency ==
+                                                                            null ||
+                                                                            currency !=
+                                                                            homeCurrencyString
+                                                                        )
+                                                                )
+                                                        )
+                                            val withEquivalentAmount =
+                                                withAmounts &&
+                                                    account.currency != homeCurrencyString
                                             CsvExporter(
                                                 account = account,
                                                 currencyContext = currencyContext,
@@ -180,14 +198,15 @@ class ExportViewModel(application: Application) : ContentResolvingAndroidViewMod
                                                     true
                                                 ),
                                                 timeFormat = timeFormat,
-                                                withOriginalAmount = withOriginalAmountAndEquivalentAmount,
-                                                withEquivalentAmountHeader = withEquivalentAmountHeader,
+                                                withOriginalAmount = withAmounts,
+                                                withEquivalentAmountHeader = withAmountHeader,
                                                 withEquivalentAmount = withEquivalentAmount,
                                                 categoryPathSeparator = prefHandler.requireString(
                                                     PrefKey.CSV_EXPORT_CATEGORY_SEPARATOR,
                                                     " > "
                                                 ),
-                                                withCurrencyColumn = accountId == 0L && currency == null
+                                                withCurrencyColumn =
+                                                    accountId == 0L && currency == null
                                             )
                                         }
 
@@ -210,25 +229,37 @@ class ExportViewModel(application: Application) : ContentResolvingAndroidViewMod
                                             decimalSeparator,
                                             encoding,
                                             preamble = if (mergeP && i == 0) "[" else "",
-                                            appendix = if (mergeP) if (i < accountIds.size - 1) "," else "]" else ""
+                                            appendix = if (mergeP) if (i <
+                                                accountIds.size - 1
+                                            ) {
+                                                ","
+                                            } else {
+                                                "]"
+                                            } else {
+                                                ""
+                                            }
                                         )
                                     }
-                                    val result = exporter.export(localizedContext, lazy {
-                                        AppDirHelper.buildFile(
-                                            destDir,
-                                            "$fileNameForAccount.${format.extension}",
-                                            format.mimeType,
-                                            append
-                                        )?.let {
-                                            Result.success(it)
-                                        } ?: Result.failure(
-                                            createFileFailure(
-                                                localizedContext,
+                                    val result = exporter.export(
+                                        localizedContext,
+                                        lazy {
+                                            AppDirHelper.buildFile(
                                                 destDir,
-                                                fileName
+                                                "$fileNameForAccount.${format.extension}",
+                                                format.mimeType,
+                                                append
+                                            )?.let {
+                                                Result.success(it)
+                                            } ?: Result.failure(
+                                                createFileFailure(
+                                                    localizedContext,
+                                                    destDir,
+                                                    fileName
+                                                )
                                             )
-                                        )
-                                    }, append)
+                                        },
+                                        append
+                                    )
                                     result.onSuccess {
                                         if (!append) {
                                             add(it)
@@ -260,18 +291,28 @@ class ExportViewModel(application: Application) : ContentResolvingAndroidViewMod
                                         val cannotResetConditions: List<Int> = if (a.isSealed) {
                                             listOf(R.string.account_closed)
                                         } else {
-                                            val (sealedTransfer, sealedDebt) = repository.checkSealedStatus(
-                                                a.id
-                                            ).getOrThrow()
+                                            val (sealedTransfer, sealedDebt) =
+                                                repository.checkSealedStatus(a.id)
+                                                    .getOrThrow()
                                             listOfNotNull(
-                                                if (sealedTransfer) R.string.object_sealed else null,
-                                                if (sealedDebt) R.string.object_sealed_debt else null
+                                                if (sealedTransfer) {
+                                                    R.string.object_sealed
+                                                } else {
+                                                    null
+                                                },
+                                                if (sealedDebt) {
+                                                    R.string.object_sealed_debt
+                                                } else {
+                                                    null
+                                                }
                                             )
                                         }
                                         if (cannotResetConditions.isNotEmpty()) {
-                                            publishProgress(cannotResetConditions.joinToString {
-                                                getString(it)
-                                            })
+                                            publishProgress(
+                                                cannotResetConditions.joinToString {
+                                                    getString(it)
+                                                }
+                                            )
                                         } else {
                                             reset(a, filter, handleDelete, fileName)
                                         }

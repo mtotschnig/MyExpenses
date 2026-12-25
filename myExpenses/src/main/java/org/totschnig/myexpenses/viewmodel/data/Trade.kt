@@ -1,8 +1,8 @@
 package org.totschnig.myexpenses.viewmodel.data
 
-import org.totschnig.myexpenses.model.Money
 import java.math.BigDecimal
 import java.time.ZonedDateTime
+import org.totschnig.myexpenses.model.Money
 
 data class Trade(
     val id: Long,

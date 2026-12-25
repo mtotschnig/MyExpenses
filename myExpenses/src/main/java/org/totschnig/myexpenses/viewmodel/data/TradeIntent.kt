@@ -2,13 +2,13 @@ package org.totschnig.myexpenses.viewmodel.data
 
 import android.os.Parcelable
 import androidx.annotation.StringRes
+import java.math.BigDecimal
+import java.time.LocalDateTime
 import kotlinx.parcelize.IgnoredOnParcel
 import kotlinx.parcelize.Parcelize
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.model.CurrencyUnit
 import org.totschnig.myexpenses.model.Money
-import java.math.BigDecimal
-import java.time.LocalDateTime
 
 sealed interface TradeType : Parcelable {
     @get:StringRes
@@ -16,16 +16,23 @@ sealed interface TradeType : Parcelable {
     val isIncoming: Boolean
 
     sealed class AssetTrade(override val label: Int, override val isIncoming: Boolean) : TradeType {
-        @Parcelize data object BUY : AssetTrade(R.string.trade_buy, true)
-        @Parcelize data object SELL : AssetTrade(R.string.trade_sell, false)
+        @Parcelize
+        data object BUY : AssetTrade(R.string.trade_buy, true)
+
+        @Parcelize
+        data object SELL : AssetTrade(R.string.trade_sell, false)
     }
 
-    sealed class CashMovement(override val label: Int, override val isIncoming: Boolean) : TradeType {
-        @Parcelize data object DEPOSIT : CashMovement(R.string.trade_deposit, true)
-        @Parcelize data object WITHDRAW : CashMovement(R.string.trade_withdraw, false)
+    sealed class CashMovement(override val label: Int, override val isIncoming: Boolean) :
+        TradeType {
+        @Parcelize
+        data object DEPOSIT : CashMovement(R.string.trade_deposit, true)
+
+        @Parcelize
+        data object WITHDRAW : CashMovement(R.string.trade_withdraw, false)
     }
 
-@Parcelize
+    @Parcelize
     data class Transfer(override val isIncoming: Boolean) : TradeType {
         @IgnoredOnParcel
         override val label: Int = R.string.trade_transfer
@@ -33,15 +40,21 @@ sealed interface TradeType : Parcelable {
 
     companion object {
         val entries: List<TradeType> by lazy {
-            listOf(AssetTrade.BUY, AssetTrade.SELL, CashMovement.DEPOSIT, CashMovement.WITHDRAW, Transfer(false))
+            listOf(
+                AssetTrade.BUY,
+                AssetTrade.SELL,
+                CashMovement.DEPOSIT,
+                CashMovement.WITHDRAW,
+                Transfer(false)
+            )
         }
     }
 }
 
 enum class FundingSource {
     PORTFOLIO, // Uses the portfolio's cash balance
-    EXTERNAL,  // Not tracked in the app (no balance impact)
-    ACCOUNT    // Transfer from a specific bank/cash account
+    EXTERNAL, // Not tracked in the app (no balance impact)
+    ACCOUNT // Transfer from a specific bank/cash account
 }
 
 data class TradeIntent(
@@ -57,8 +70,8 @@ data class TradeIntent(
     val additionalCosts: List<CostLeg> = emptyList(),
     val comment: String = "",
     val linkedTransactionId: Long? = null,
-    //edit of existing trade
-    val tradeId: Long? = null,
+    // edit of existing trade
+    val tradeId: Long? = null
 ) {
     constructor(
         targetAsset: CurrencyUnit,
@@ -72,7 +85,7 @@ data class TradeIntent(
         fee: Money,
         comment: String = "",
         linkedTransactionId: Long? = null,
-        tradeId: Long? = null,
+        tradeId: Long? = null
     ) : this(
         targetAsset = targetAsset,
         type = type,
@@ -95,5 +108,10 @@ data class TradeIntent(
     }
 
     val fee: Money
-        get() = additionalCosts.fold(Money(principal.currencyUnit, 0L)) { acc, leg -> acc + leg.amount }
+        get() = additionalCosts.fold(
+            Money(
+                principal.currencyUnit,
+                0L
+            )
+        ) { acc, leg -> acc + leg.amount }
 }

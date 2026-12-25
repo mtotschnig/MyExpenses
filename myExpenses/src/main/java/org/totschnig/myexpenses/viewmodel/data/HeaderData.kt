@@ -3,6 +3,7 @@ package org.totschnig.myexpenses.viewmodel.data
 import android.database.Cursor
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
+import java.time.LocalDate
 import org.totschnig.myexpenses.model.CurrencyUnit
 import org.totschnig.myexpenses.model.Grouping
 import org.totschnig.myexpenses.model.Money
@@ -16,7 +17,6 @@ import org.totschnig.myexpenses.provider.KEY_YEAR
 import org.totschnig.myexpenses.provider.getInt
 import org.totschnig.myexpenses.provider.getLocalDateIfExists
 import org.totschnig.myexpenses.provider.getLong
-import java.time.LocalDate
 
 @Immutable
 @Stable
@@ -29,18 +29,17 @@ data class HeaderData(
     val account: PageAccount,
     val groups: Map<Int, HeaderRow>,
     val dateInfo: DateInfo,
-    val isFiltered: Boolean,
+    val isFiltered: Boolean
 ) : HeaderDataResult {
 
     fun calculateGroupId(transaction: Transaction2) = account.grouping.calculateGroupId(transaction)
-
 
     companion object {
         fun fromSequence(
             openingBalance: Long,
             grouping: Grouping,
             currency: CurrencyUnit,
-            sequence: Sequence<Cursor>,
+            sequence: Sequence<Cursor>
         ): Map<Int, HeaderRow> =
             buildMap {
                 var previousBalance = openingBalance
@@ -116,5 +115,5 @@ data class BudgetRow(
     val headerId: Int,
     val amount: Long?,
     val rollOverPrevious: Long?,
-    val oneTime: Boolean,
+    val oneTime: Boolean
 )

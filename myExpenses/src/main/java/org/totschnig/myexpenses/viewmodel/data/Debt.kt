@@ -1,6 +1,7 @@
 package org.totschnig.myexpenses.viewmodel.data
 
 import android.content.ContentValues
+import java.time.LocalDate
 import org.totschnig.myexpenses.model.CurrencyUnit
 import org.totschnig.myexpenses.provider.KEY_AMOUNT
 import org.totschnig.myexpenses.provider.KEY_CURRENCY
@@ -10,7 +11,6 @@ import org.totschnig.myexpenses.provider.KEY_EQUIVALENT_AMOUNT
 import org.totschnig.myexpenses.provider.KEY_LABEL
 import org.totschnig.myexpenses.provider.KEY_PAYEEID
 import org.totschnig.myexpenses.util.toEpoch
-import java.time.LocalDate
 
 data class Debt(
     val id: Long,
@@ -20,7 +20,7 @@ data class Debt(
     val amount: Long,
     val currency: CurrencyUnit,
     val date: Long,
-    val equivalentAmount: Long? = null,
+    val equivalentAmount: Long? = null
 ) {
     constructor(
         id: Long,
@@ -49,7 +49,7 @@ data class Debt(
         put(KEY_CURRENCY, currency.code)
         put(KEY_DATE, date)
         if (id == 0L) {
-            //the link between debt and payeeId should not be altered
+            // the link between debt and payeeId should not be altered
             put(KEY_PAYEEID, payeeId)
         }
         equivalentAmount?.let {

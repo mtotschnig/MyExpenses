@@ -16,6 +16,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.SavedStateHandleSaveableApi
 import androidx.lifecycle.viewmodel.compose.saveable
 import arrow.core.flatMap
+import java.io.FileNotFoundException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -72,8 +73,8 @@ import org.totschnig.myexpenses.provider.getLongOrNull
 import org.totschnig.myexpenses.provider.getString
 import org.totschnig.myexpenses.provider.getStringOrNull
 import org.totschnig.myexpenses.sync.GenericAccountService
-import org.totschnig.myexpenses.util.Utils
 import org.totschnig.myexpenses.util.AppDirHelper
+import org.totschnig.myexpenses.util.Utils
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import org.totschnig.myexpenses.util.failure
 import org.totschnig.myexpenses.util.io.displayName
@@ -81,9 +82,8 @@ import org.totschnig.myexpenses.util.replace
 import org.totschnig.myexpenses.util.safeMessage
 import org.totschnig.myexpenses.viewmodel.data.Category
 import timber.log.Timber
-import java.io.FileNotFoundException
 
-class ManageCategoriesViewModel(application: Application, savedStateHandle: SavedStateHandle):
+class ManageCategoriesViewModel(application: Application, savedStateHandle: SavedStateHandle) :
     CategoryViewModel(application, savedStateHandle) {
 
     sealed class DialogState : Parcelable
@@ -96,7 +96,7 @@ class ManageCategoriesViewModel(application: Application, savedStateHandle: Save
         val category: Category? = null,
         val parent: Category? = null,
         val saving: Boolean = false,
-        val error: Boolean = false,
+        val error: Boolean = false
     ) : DialogState() {
         val isNew: Boolean
             get() = category == null || category.id == 0L
@@ -105,20 +105,20 @@ class ManageCategoriesViewModel(application: Application, savedStateHandle: Save
     @Parcelize
     data class Merge(
         val categories: List<Category>,
-        val saving: Boolean = false,
+        val saving: Boolean = false
     ) : DialogState()
 
     sealed class DeleteResult {
         class OperationPending(
             val categories: List<Category>,
             val mappedToBudgets: Int,
-            val hasDescendants: Int,
+            val hasDescendants: Int
         ) : DeleteResult()
 
         class OperationComplete(
             val deleted: Int,
             val mappedToTransactions: Int,
-            val mappedToTemplates: Int,
+            val mappedToTemplates: Int
         ) : DeleteResult()
     }
 
@@ -154,7 +154,8 @@ class ManageCategoriesViewModel(application: Application, savedStateHandle: Save
         val (selection, selectionArgs) = joinQueryAndAccountFilter(
             null,
             savedStateHandle,
-            KEY_CATID, "_Tree_"
+            KEY_CATID,
+            "_Tree_"
         )
         val normalizedFilter = Utils.normalize(filter)
         categoryTree(
@@ -163,7 +164,9 @@ class ManageCategoriesViewModel(application: Application, savedStateHandle: Save
             sortOrder = sortOrder.toOrderByWithDefault(defaultSort, collate),
             queryParameter = type?.let { mapOf(KEY_TYPE to type.toString()) } ?: emptyMap(),
             projection = null,
-            keepCriterion = if (normalizedFilter.isNullOrEmpty()) null else {
+            keepCriterion = if (normalizedFilter.isNullOrEmpty()) {
+                null
+            } else {
                 { Utils.normalize(it.label)?.contains(normalizedFilter) == true }
             },
             withColors = false
@@ -217,7 +220,6 @@ class ManageCategoriesViewModel(application: Application, savedStateHandle: Save
             }
     }
 
-
     private suspend fun updateCategoryBudgets(old: Set<Long>, new: Long) {
         contentResolver.query(
             BUDGETS_URI,
@@ -234,7 +236,7 @@ class ManageCategoriesViewModel(application: Application, savedStateHandle: Save
         old: Set<Long>,
         new: Long,
         cursor: Cursor,
-        prefNameCreator: (Long) -> String,
+        prefNameCreator: (Long) -> String
     ) {
         cursor.moveToFirst()
         while (!cursor.isAfterLast) {
@@ -255,47 +257,56 @@ class ManageCategoriesViewModel(application: Application, savedStateHandle: Save
     private fun updateCriterion(
         criterion: Criterion,
         old: Set<Long>,
-        new: Long,
-    ): Criterion {
-        return when (criterion) {
-            is CategoryCriterion -> {
-                val oldSet = criterion.values.toSet()
-                val newSet: Set<Long> = oldSet.replace(old, new)
-                if (oldSet != newSet) {
-                    val labelList = mutableListOf<String>()
-                    contentResolver.query(
-                        CATEGORIES_URI, arrayOf(KEY_LABEL),
-                        "$KEY_ROWID IN (${newSet.joinToString()})", null, null
-                    )?.use {
-                        it.moveToFirst()
-                        while (!it.isAfterLast) {
-                            labelList.add(it.getString(0))
-                            it.moveToNext()
-                        }
+        new: Long
+    ): Criterion = when (criterion) {
+        is CategoryCriterion -> {
+            val oldSet = criterion.values.toSet()
+            val newSet: Set<Long> = oldSet.replace(old, new)
+            if (oldSet != newSet) {
+                val labelList = mutableListOf<String>()
+                contentResolver.query(
+                    CATEGORIES_URI,
+                    arrayOf(KEY_LABEL),
+                    "$KEY_ROWID IN (${newSet.joinToString()})",
+                    null,
+                    null
+                )?.use {
+                    it.moveToFirst()
+                    while (!it.isAfterLast) {
+                        labelList.add(it.getString(0))
+                        it.moveToNext()
                     }
-                    CategoryCriterion(
-                        labelList.joinToString(","),
-                        *newSet.toLongArray()
-                    )
-                } else criterion
+                }
+                CategoryCriterion(
+                    labelList.joinToString(","),
+                    *newSet.toLongArray()
+                )
+            } else {
+                criterion
             }
-
-            is NotCriterion -> NotCriterion(updateCriterion(criterion.criterion, old, new))
-            is AndCriterion -> AndCriterion(criterion.criteria.map { updateCriterion(it, old, new) }
-                .toSet())
-
-            is OrCriterion -> OrCriterion(criterion.criteria.map { updateCriterion(it, old, new) }
-                .toSet())
-
-            else -> criterion
         }
+
+        is NotCriterion -> NotCriterion(updateCriterion(criterion.criterion, old, new))
+
+        is AndCriterion -> AndCriterion(
+            criterion.criteria.map { updateCriterion(it, old, new) }
+                .toSet()
+        )
+
+        is OrCriterion -> OrCriterion(
+            criterion.criteria.map { updateCriterion(it, old, new) }
+                .toSet()
+        )
+
+        else -> criterion
     }
 
     fun deleteCategories(categories: List<Category>) {
         viewModelScope.launch(context = coroutineContext()) {
             mappedObjectQuery(
                 arrayOf(KEY_MAPPED_BUDGETS, KEY_HAS_DESCENDANTS),
-                categories.map { it.id }, true
+                categories.map { it.id },
+                true
             )?.use { cursor ->
                 cursor.moveToFirst()
                 val mappedBudgets = cursor.getInt(0)
@@ -319,7 +330,8 @@ class ManageCategoriesViewModel(application: Application, savedStateHandle: Save
                 try {
                     mappedObjectQuery(
                         arrayOf(KEY_ROWID, KEY_MAPPED_TRANSACTIONS, KEY_MAPPED_TEMPLATES),
-                        ids, false
+                        ids,
+                        false
                     ).use { cursor ->
                         if (cursor == null) {
                             failure(R.string.db_error_cursor_null)
@@ -375,12 +387,13 @@ class ManageCategoriesViewModel(application: Application, savedStateHandle: Save
                 .build(),
             projection,
             "$KEY_ROWID ${Operation.IN.getOp(ids.size)}",
-            ids.map { it.toString() }.toTypedArray(), null
+            ids.map { it.toString() }.toTypedArray(),
+            null
         )
 
     private fun <T> failure(
         @StringRes resId: Int,
-        vararg formatArgs: Any?,
+        vararg formatArgs: Any?
     ) = Result.failure<T>(getApplication(), resId, formatArgs)
 
     fun moveCategory(source: Long, target: Long?) {
@@ -411,12 +424,14 @@ class ManageCategoriesViewModel(application: Application, savedStateHandle: Save
             _exportResult.update {
                 AppDirHelper.getAppDir(context).mapCatching { destDir ->
                     CategoryExporter.export(
-                        getApplication(), encoding,
+                        getApplication(),
+                        encoding,
                         lazy {
                             AppDirHelper.timeStampedFile(
                                 destDir,
                                 fileName,
-                                ExportFormat.QIF.mimeType, "qif"
+                                ExportFormat.QIF.mimeType,
+                                "qif"
                             )?.let {
                                 Result.success(it)
                             } ?: Result.failure(createFileFailure(context, destDir, fileName))
@@ -464,11 +479,11 @@ class ManageCategoriesViewModel(application: Application, savedStateHandle: Save
                         null,
                         null,
                         null,
-                        null,
+                        null
                     )?.use {
                         fun ingest(
                             cursor: Cursor,
-                            parentId: Long?,
+                            parentId: Long?
                         ): List<CategoryExport> =
                             buildList {
                                 while (!cursor.isAfterLast) {
@@ -479,7 +494,13 @@ class ManageCategoriesViewModel(application: Application, savedStateHandle: Save
                                     val nextIcon = cursor.getStringOrNull(KEY_ICON)
                                     val nextUuid = cursor.getString(KEY_UUID)
                                     val nextType =
-                                        if (parentId == null) cursor.getIntOrNull(KEY_TYPE) else null
+                                        if (parentId ==
+                                            null
+                                        ) {
+                                            cursor.getIntOrNull(KEY_TYPE)
+                                        } else {
+                                            null
+                                        }
                                     if (nextParent == parentId) {
                                         cursor.moveToNext()
                                         add(
@@ -492,12 +513,16 @@ class ManageCategoriesViewModel(application: Application, savedStateHandle: Save
                                                 ingest(cursor, nextId)
                                             )
                                         )
-                                    } else return@buildList
+                                    } else {
+                                        return@buildList
+                                    }
                                 }
                             }
                         if (it.moveToFirst()) {
                             ingest(it, null)
-                        } else null
+                        } else {
+                            null
+                        }
                     }?.let {
                         "${backend.writeCategories(it)} -> $accountName"
                     }
@@ -507,7 +532,7 @@ class ManageCategoriesViewModel(application: Application, savedStateHandle: Save
                         CrashHandler.report(it)
                         getString(R.string.write_fail_reason_cannot_write) + ": " + it.message
                     }
-                )?.let { message -> _syncResult.update { message } }
+                )?.let(::publishSyncResult)
         }
     }
 
@@ -518,7 +543,9 @@ class ManageCategoriesViewModel(application: Application, savedStateHandle: Save
                 .fold(
                     onSuccess = { list ->
                         try {
-                            "Imported ${list.sumOf { repository.ensureCategoryTree(it) }} categories"
+                            "Imported ${list.sumOf {
+                                repository.ensureCategoryTree(it)
+                            }} categories"
                         } catch (e: Exception) {
                             e.safeMessage
                         }
@@ -529,7 +556,7 @@ class ManageCategoriesViewModel(application: Application, savedStateHandle: Save
                         }
                         it.safeMessage
                     }
-                ).let { message -> _syncResult.update { message } }
+                ).let(::publishSyncResult)
         }
     }
 }

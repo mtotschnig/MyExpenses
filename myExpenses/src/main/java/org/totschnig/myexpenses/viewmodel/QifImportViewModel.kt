@@ -4,6 +4,8 @@ import android.app.Application
 import android.net.Uri
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.liveData
+import java.io.BufferedReader
+import java.io.InputStreamReader
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.db2.loadAccount
 import org.totschnig.myexpenses.export.qif.QifBufferedReader
@@ -11,8 +13,6 @@ import org.totschnig.myexpenses.export.qif.QifDateFormat
 import org.totschnig.myexpenses.export.qif.QifParser
 import org.totschnig.myexpenses.model.CurrencyUnit
 import org.totschnig.myexpenses.provider.TransactionProvider
-import java.io.BufferedReader
-import java.io.InputStreamReader
 
 class QifImportViewModel(application: Application) : ImportDataViewModel(application) {
 
@@ -29,53 +29,54 @@ class QifImportViewModel(application: Application) : ImportDataViewModel(applica
         encoding: String?,
         autoFillCategories: Boolean
     ): LiveData<Result<Unit>> = liveData(context = coroutineContext()) {
-
-        emit(runCatching {
-            QifBufferedReader(
-                BufferedReader(
-                    InputStreamReader(
-                        contentResolver.openInputStream(uri),
-                        encoding
+        emit(
+            runCatching {
+                QifBufferedReader(
+                    BufferedReader(
+                        InputStreamReader(
+                            contentResolver.openInputStream(uri),
+                            encoding
+                        )
                     )
-                )
-            ).use {
-                val parser = QifParser(it, qifDateFormat, currencyUnit)
-                parser.parse()
-                publishProgress(
-                    getString(
-                        R.string.qif_parse_result,
-                        parser.accounts.size.toString(),
-                        parser.categories.size.toString(),
-                        parser.payees.size.toString()
+                ).use {
+                    val parser = QifParser(it, qifDateFormat, currencyUnit)
+                    parser.parse()
+                    publishProgress(
+                        getString(
+                            R.string.qif_parse_result,
+                            parser.accounts.size.toString(),
+                            parser.categories.size.toString(),
+                            parser.payees.size.toString()
+                        )
                     )
-                )
-                contentResolver.call(
-                    TransactionProvider.DUAL_URI,
-                    TransactionProvider.METHOD_BULK_START,
-                    null,
-                    null
-                )
-                try {
-                    doImport(
-                        parser,
-                        withParties,
-                        withCategories,
-                        withTransactions,
-                        accountId,
-                        currencyUnit,
-                        uri,
-                        autoFillCategories
-                    )
-                } finally {
                     contentResolver.call(
                         TransactionProvider.DUAL_URI,
-                        TransactionProvider.METHOD_BULK_END,
+                        TransactionProvider.METHOD_BULK_START,
                         null,
                         null
                     )
+                    try {
+                        doImport(
+                            parser,
+                            withParties,
+                            withCategories,
+                            withTransactions,
+                            accountId,
+                            currencyUnit,
+                            uri,
+                            autoFillCategories
+                        )
+                    } finally {
+                        contentResolver.call(
+                            TransactionProvider.DUAL_URI,
+                            TransactionProvider.METHOD_BULK_END,
+                            null,
+                            null
+                        )
+                    }
                 }
             }
-        })
+        )
     }
 
     private suspend fun doImport(
@@ -93,7 +94,8 @@ class QifImportViewModel(application: Application) : ImportDataViewModel(applica
             publishProgress(
                 getQuantityString(
                     R.plurals.import_parties_result,
-                    totalParties, totalParties
+                    totalParties,
+                    totalParties
                 )
             )
         }
@@ -102,7 +104,8 @@ class QifImportViewModel(application: Application) : ImportDataViewModel(applica
             publishProgress(
                 getQuantityString(
                     R.plurals.import_categories_result,
-totalCategories, totalCategories
+                    totalCategories,
+                    totalCategories
                 )
             )
         }
@@ -112,15 +115,18 @@ totalCategories, totalCategories
                 publishProgress(
                     getQuantityString(
                         R.plurals.import_accounts_result,
-                        importedAccounts, importedAccounts
+                        importedAccounts,
+                        importedAccounts
                     )
                 )
             } else {
                 if (parser.accounts.size > 1) {
                     publishProgress(
-                        getString(R.string.qif_parse_failure_found_multiple_accounts, format)
-                                + " "
-                                + getString(R.string.qif_parse_failure_found_multiple_accounts_cannot_merge)
+                        getString(R.string.qif_parse_failure_found_multiple_accounts, format) +
+                            " " +
+                            getString(
+                                R.string.qif_parse_failure_found_multiple_accounts_cannot_merge
+                            )
                     )
                     return
                 }
@@ -128,7 +134,9 @@ totalCategories, totalCategories
                     return
                 }
                 accountTitleToAccount[parser.accounts[0].memo] = repository.loadAccount(accountId)
-                    ?: throw Exception("Exception during QIF import. Did not get instance from DB for id $accountId")
+                    ?: throw Exception(
+                        "Exception during QIF import. Did not get instance from DB for id $accountId"
+                    )
             }
             insertTransactions(parser.accounts, currencyUnit, autoFillCategories)
         }

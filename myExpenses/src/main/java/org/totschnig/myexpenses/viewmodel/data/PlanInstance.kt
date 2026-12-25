@@ -3,6 +3,7 @@ package org.totschnig.myexpenses.viewmodel.data
 import android.database.Cursor
 import android.os.Parcelable
 import android.provider.CalendarContract
+import java.time.LocalDate
 import kotlinx.parcelize.Parcelize
 import org.totschnig.myexpenses.db2.Repository
 import org.totschnig.myexpenses.db2.getPlanInstance
@@ -10,10 +11,11 @@ import org.totschnig.myexpenses.model.Money
 import org.totschnig.myexpenses.provider.CalendarProviderProxy
 import org.totschnig.myexpenses.provider.getLong
 import org.totschnig.myexpenses.util.epochMillis2LocalDate
-import java.time.LocalDate
 
 enum class PlanInstanceState {
-    OPEN, APPLIED, CANCELLED
+    OPEN,
+    APPLIED,
+    CANCELLED
 }
 
 @Parcelize
@@ -25,15 +27,32 @@ data class PlanInstance(
     val color: Int,
     val amount: Money,
     val state: PlanInstanceState,
-    val sealed: Boolean,
+    val sealed: Boolean
 ) : Parcelable {
-    constructor(templateId: Long, instanceId: Long?, transactionId: Long?, title: String, date: Long, color: Int, amount: Money, sealed: Boolean) :
-            this(templateId, transactionId, title, date, color, amount,
-                    when {
-                        instanceId == null -> PlanInstanceState.OPEN
-                        transactionId == null -> PlanInstanceState.CANCELLED
-                        else -> PlanInstanceState.APPLIED
-                    }, sealed)
+    constructor(
+        templateId: Long,
+        instanceId: Long?,
+        transactionId: Long?,
+        title: String,
+        date: Long,
+        color: Int,
+        amount: Money,
+        sealed: Boolean
+    ) :
+        this(
+            templateId,
+            transactionId,
+            title,
+            date,
+            color,
+            amount,
+            when {
+                instanceId == null -> PlanInstanceState.OPEN
+                transactionId == null -> PlanInstanceState.CANCELLED
+                else -> PlanInstanceState.APPLIED
+            },
+            sealed
+        )
 
     val localDate: LocalDate
         get() = epochMillis2LocalDate(date)
@@ -46,8 +65,8 @@ data class PlanInstance(
             cursor: Cursor,
             repository: Repository
         ) = repository.getPlanInstance(
-                cursor.getLong(CalendarContract.Instances.EVENT_ID),
-                cursor.getLong(CalendarContract.Instances.BEGIN)
+            cursor.getLong(CalendarContract.Instances.EVENT_ID),
+            cursor.getLong(CalendarContract.Instances.BEGIN)
         )
     }
 }
@@ -76,4 +95,10 @@ data class PlanInstanceSet(private val set: HashSet<PlanInstance>) : Parcelable 
     }
 }
 
-data class PlanInstanceUpdate(val templateId: Long, val instanceId: Long, val newState: PlanInstanceState, val transactionId: Long?, val amount: Long?)
+data class PlanInstanceUpdate(
+    val templateId: Long,
+    val instanceId: Long,
+    val newState: PlanInstanceState,
+    val transactionId: Long?,
+    val amount: Long?
+)

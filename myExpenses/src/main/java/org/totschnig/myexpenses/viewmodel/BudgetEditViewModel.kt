@@ -1,7 +1,6 @@
 package org.totschnig.myexpenses.viewmodel
 
 import android.app.Application
-import android.content.ContentUris
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.liveData
 import androidx.lifecycle.viewModelScope
@@ -11,7 +10,6 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.totschnig.myexpenses.db2.saveBudget
 import org.totschnig.myexpenses.provider.BaseTransactionProvider
-import org.totschnig.myexpenses.provider.TransactionProvider
 import org.totschnig.myexpenses.provider.filter.FilterPersistence
 import org.totschnig.myexpenses.provider.filter.SimpleCriterion
 import org.totschnig.myexpenses.provider.filter.asSimpleList
@@ -23,13 +21,16 @@ class BudgetEditViewModel(application: Application) : BudgetViewModel(applicatio
      */
     val databaseResult = MutableLiveData<Long>()
 
-    val _criteria : MutableStateFlow<Set<SimpleCriterion<*>>> = MutableStateFlow(emptySet())
-    val criteria:  StateFlow<Set<SimpleCriterion<*>>> = _criteria
+    private val _criteria: MutableStateFlow<Set<SimpleCriterion<*>>> = MutableStateFlow(emptySet())
+    val criteria: StateFlow<Set<SimpleCriterion<*>>> = _criteria
 
     fun budget(budgetId: Long) = liveData(context = coroutineContext()) {
         contentResolver.query(
             BaseTransactionProvider.budgetUri(budgetId),
-            null, null, null, null
+            null,
+            null,
+            null,
+            null
         )?.use {
             if (it.moveToFirst()) emit(repository.budgetCreatorFunction(it))
         }
@@ -75,4 +76,3 @@ class BudgetEditViewModel(application: Application) : BudgetViewModel(applicatio
         }
     }
 }
-

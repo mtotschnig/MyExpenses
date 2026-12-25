@@ -7,6 +7,16 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.liveData
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import java.io.ByteArrayInputStream
+import java.io.File
+import java.io.FileInputStream
+import java.lang.System.currentTimeMillis
+import java.security.GeneralSecurityException
+import java.security.MessageDigest
+import java.security.cert.CertificateFactory
+import java.util.concurrent.TimeUnit
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -18,19 +28,8 @@ import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.retrofit.Issue
 import org.totschnig.myexpenses.retrofit.RoadmapService
 import org.totschnig.myexpenses.retrofit.Vote
-import org.totschnig.myexpenses.util.ResultUnit
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import timber.log.Timber
-import java.io.ByteArrayInputStream
-import java.io.File
-import java.io.FileInputStream
-import java.lang.System.currentTimeMillis
-import java.security.GeneralSecurityException
-import java.security.MessageDigest
-import java.security.cert.CertificateFactory
-import java.util.concurrent.TimeUnit
-import javax.inject.Inject
-import javax.inject.Singleton
 
 @Singleton
 class RoadmapRepository @Inject constructor(
@@ -43,7 +42,7 @@ class RoadmapRepository @Inject constructor(
         const val VERSION = 4
         const val ISSUE_CACHE = "issue_cache.json"
         const val ISSUE_CACHE_LIFE_TIME_DAYS = 30
-        const val ROADMAP_VOTE = "roadmap_vote_${VERSION}.json"
+        const val ROADMAP_VOTE = "roadmap_vote_$VERSION.json"
         private val isSandbox = BuildConfig.DEBUG
         val ROADMAP_URL = when {
             isSandbox -> "http://10.0.2.2:3000/"
@@ -59,18 +58,24 @@ class RoadmapRepository @Inject constructor(
     }
 
     fun getDaysPassedSinceLastVote(): LiveData<Long?> = liveData {
-        emit(internalFile(ROADMAP_VOTE)?.let {
-            TimeUnit.MILLISECONDS.toDays(
-                currentTimeMillis() - withContext(Dispatchers.IO) { it.lastModified() }
-            )
-        })
+        emit(
+            internalFile(ROADMAP_VOTE)?.let {
+                TimeUnit.MILLISECONDS.toDays(
+                    currentTimeMillis() - withContext(Dispatchers.IO) { it.lastModified() }
+                )
+            }
+        )
     }
 
     suspend fun loadData(forceRefresh: Boolean) {
         data.postValue(
-            (if (!forceRefresh) {
-                readIssuesFromCache()
-            } else null) ?: readIssuesFromNetwork()
+            (
+                if (!forceRefresh) {
+                    readIssuesFromCache()
+                } else {
+                    null
+                }
+                ) ?: readIssuesFromNetwork()
         )
     }
 
@@ -107,7 +112,7 @@ class RoadmapRepository @Inject constructor(
                 try {
                     versionInt = version.toInt()
                     prefHandler.putInt(PrefKey.ROADMAP_VERSION, versionInt)
-                } catch (ignored: NumberFormatException) {
+                } catch (_: NumberFormatException) {
                 }
             }
             Timber.i("Loaded %d issues (version %s) from network", it.size, version)

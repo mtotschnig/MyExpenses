@@ -20,11 +20,11 @@ import org.totschnig.myexpenses.model.CurrencyUnit
 import org.totschnig.myexpenses.model.Grouping
 import org.totschnig.myexpenses.provider.DataBaseAccount
 import org.totschnig.myexpenses.provider.DataBaseAccount.Companion.uriBuilderForTransactionList
-import org.totschnig.myexpenses.provider.KEY_CATID
-import org.totschnig.myexpenses.provider.KEY_DISPLAY_AMOUNT
 import org.totschnig.myexpenses.provider.DatabaseConstants.WHERE_NOT_SPLIT
 import org.totschnig.myexpenses.provider.DatabaseConstants.WHERE_NOT_VOID
 import org.totschnig.myexpenses.provider.DbUtils
+import org.totschnig.myexpenses.provider.KEY_CATID
+import org.totschnig.myexpenses.provider.KEY_DISPLAY_AMOUNT
 import org.totschnig.myexpenses.provider.effectiveTypeExpression
 import org.totschnig.myexpenses.provider.effectiveTypeExpressionIncludeTransfers
 import org.totschnig.myexpenses.viewmodel.data.Transaction2
@@ -64,14 +64,19 @@ class TransactionListViewModel(
                 accountType != null -> AccountGrouping.TYPE
                 else -> AccountGrouping.CURRENCY
             }
-        } else null
+        } else {
+            null
+        }
     }
 
     val sum: Flow<Long>
         get() = with(loadingInfo) {
             val (selection, selectionArgs) = selectionInfo
             contentResolver.observeQuery(
-                transactionUri, arrayOf("sum(${KEY_DISPLAY_AMOUNT})"), selection, selectionArgs
+                transactionUri,
+                arrayOf("sum(${KEY_DISPLAY_AMOUNT})"),
+                selection,
+                selectionArgs
             ).mapToOne {
                 it.getLong(0)
             }
@@ -91,7 +96,6 @@ class TransactionListViewModel(
                 appendQueryParameter(KEY_CATID, loadingInfo.catId.toString())
             }
         }.build()
-
 
     val transactions: Flow<List<Transaction2>>
         get() = with(loadingInfo) {
@@ -145,8 +149,13 @@ class TransactionListViewModel(
             val typeWithFallback = DbUtils.typeWithFallBack(prefHandler)
             if (type != null) {
                 val typeExpression = when {
-                    aggregateNeutral -> "$typeWithFallback IN (${type.asCategoryType}, $FLAG_NEUTRAL)"
-                    withTransfers -> effectiveTypeExpressionIncludeTransfers(typeWithFallback) + " = " + type.asCategoryType
+                    aggregateNeutral ->
+                        "$typeWithFallback IN (${type.asCategoryType}, $FLAG_NEUTRAL)"
+
+                    withTransfers -> effectiveTypeExpressionIncludeTransfers(typeWithFallback) +
+                        " = " +
+                        type.asCategoryType
+
                     else -> effectiveTypeExpression(typeWithFallback) + " = " + type.asCategoryType
                 }
                 selectionParts += typeExpression
@@ -154,4 +163,3 @@ class TransactionListViewModel(
             selectionParts.joinToString(" AND ") to selectionArgs.toTypedArray()
         }
 }
-

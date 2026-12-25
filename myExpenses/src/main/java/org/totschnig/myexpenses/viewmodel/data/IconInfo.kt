@@ -13,14 +13,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.core.content.res.ResourcesCompat
 import com.kazy.fontdrawable.FontDrawable
 import org.totschnig.myexpenses.R
-import org.totschnig.myexpenses.util.ui.UiUtils
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
+import org.totschnig.myexpenses.util.ui.UiUtils
 
 sealed interface IIconInfo {
     val label: Int
     fun asDrawable(
         context: Context,
-        @AttrRes colorAttr: Int = com.google.android.material.R.attr.colorOnSurfaceVariant,
+        @AttrRes colorAttr: Int = com.google.android.material.R.attr.colorOnSurfaceVariant
     ): Drawable?
 
     companion object {
@@ -30,7 +30,10 @@ sealed interface IIconInfo {
                 null
             }
 
-        fun resolveIconsForCategory(resources: Resources, category: IconCategory): Map<String, IIconInfo> =
+        fun resolveIconsForCategory(
+            resources: Resources,
+            category: IconCategory
+        ): Map<String, IIconInfo> =
             buildMap {
                 resources.getStringArray(category.fontAweSomeIcons).forEach {
                     put(

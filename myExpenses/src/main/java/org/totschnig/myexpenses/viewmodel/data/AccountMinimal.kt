@@ -20,19 +20,18 @@ data class AccountMinimal(
     val type: AccountType?,
     val flag: AccountFlag?
 ) : IdHolder {
-    override fun toString(): String {
-        return label
-    }
+    override fun toString(): String = label
 
     companion object {
         fun fromCursor(context: Context, cursor: Cursor): AccountMinimal {
             val id = cursor.getLong(KEY_ROWID)
             return AccountMinimal(
                 id = id,
-                label = if (id == HOME_AGGREGATE_ID)
+                label = if (id == HOME_AGGREGATE_ID) {
                     context.getString(R.string.grand_total)
-                else
-                    cursor.getString(KEY_LABEL),
+                } else {
+                    cursor.getString(KEY_LABEL)
+                },
                 currency = cursor.getString(KEY_CURRENCY),
                 type = if (id < 0) null else AccountType.fromAccountCursor(cursor),
                 flag = if (id < 0) null else AccountFlag.fromAccountCursor(cursor)

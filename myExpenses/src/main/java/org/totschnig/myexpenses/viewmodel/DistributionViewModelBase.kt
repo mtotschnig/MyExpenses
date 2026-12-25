@@ -25,6 +25,7 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.totschnig.myexpenses.R
@@ -71,11 +72,19 @@ abstract class DistributionViewModelBase<T : DistributionAccountInfo>(
 
     val selectionState: MutableState<Category?> = mutableStateOf(null)
     val expansionState: SnapshotStateList<Category> = SnapshotStateList()
-    protected val _accountInfo = MutableStateFlow<T?>(null)
+    private val _accountInfo = MutableStateFlow<T?>(null)
     val accountInfo: StateFlow<T?> = _accountInfo
 
-    protected val _whereFilter: MutableStateFlow<Criterion?> = MutableStateFlow(null)
+    fun publishAccountInfo(info: T) {
+        _accountInfo.tryEmit(info)
+    }
+
+    private val _whereFilter: MutableStateFlow<Criterion?> = MutableStateFlow(null)
     val whereFilter: StateFlow<Criterion?> = _whereFilter
+
+    fun publishWhereFilter(criterion: Criterion?) {
+        _whereFilter.update { criterion }
+    }
 
     val groupingInfoFlow: Flow<GroupingInfo?>
         get() = savedStateHandle.getLiveData<GroupingInfo?>(KEY_GROUPING_INFO, null).asFlow()

@@ -12,7 +12,7 @@ interface CompletedAction {
     val label: Int
 }
 
-object CloseAction: CompletedAction {
+object CloseAction : CompletedAction {
     override val label: Int = R.string.menu_close
 }
 

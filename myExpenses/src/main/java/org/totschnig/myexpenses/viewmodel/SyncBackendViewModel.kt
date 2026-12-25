@@ -19,14 +19,18 @@ class SyncBackendViewModel(application: Application) : AbstractSyncBackendViewMo
         accountName: String,
         isFeatureAvailable: Boolean
     ): LiveData<Result<List<Result<AccountMetaData>>>>? =
-        if (isFeatureAvailable)
+        if (isFeatureAvailable) {
             liveData(context = viewModelScope.coroutineContext + Dispatchers.IO) {
                 emit(
                     SyncBackendProviderFactory.get(
-                            getApplication(),
-                            GenericAccountService.getAccount(accountName),
-                            false
+                        getApplication(),
+                        GenericAccountService.getAccount(accountName),
+                        false
                     )
-                        .mapCatching { it.remoteAccountList })
-            } else null
+                        .mapCatching { it.remoteAccountList }
+                )
+            }
+        } else {
+            null
+        }
 }

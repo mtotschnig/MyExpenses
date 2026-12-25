@@ -42,24 +42,33 @@ data class AccountFlagsUiState(
     val selectingAccountsForFlag: Pair<AccountFlag, List<AccountForSelection>>? = null
 )
 
-class AccountFlagsViewModel(application: Application) : ContentResolvingAndroidViewModel(application) {
+class AccountFlagsViewModel(application: Application) :
+    ContentResolvingAndroidViewModel(application) {
 
     private val editingAccountFLag = MutableStateFlow<AccountFlag?>(null)
-    private val selectionAccountsForFlag = MutableStateFlow<Pair<AccountFlag, List<AccountForSelection>>?>(null)
+    private val selectionAccountsForFlag =
+        MutableStateFlow<Pair<AccountFlag, List<AccountForSelection>>?>(null)
 
     val uiState: StateFlow<AccountFlagsUiState> by lazy {
-        combine(repository.getAccountFlags(), editingAccountFLag, selectionAccountsForFlag) { data, edit, selection ->
+        combine(
+            repository.getAccountFlags(),
+            editingAccountFLag,
+            selectionAccountsForFlag
+        ) { data, edit, selection ->
             AccountFlagsUiState(
                 accountFlags = data,
                 editingAccountFlag = edit,
                 selectingAccountsForFlag = selection
             )
-        }.stateIn(viewModelScope, SharingStarted.WhileSubscribedWithTimeout, AccountFlagsUiState(isLoading = true))
+        }.stateIn(
+            viewModelScope,
+            SharingStarted.WhileSubscribedWithTimeout,
+            AccountFlagsUiState(isLoading = true)
+        )
     }
 
     private val aggregateInvisibleKey: Preferences.Key<Boolean>
         get() = prefHandler.getBooleanPreferencesKey(PrefKey.INVISIBLE_ACCOUNTS_ARE_AGGREGATED)
-
 
     val aggregateInvisible: Flow<Boolean> by lazy {
         dataStore.data.map {
@@ -131,7 +140,6 @@ class AccountFlagsViewModel(application: Application) : ContentResolvingAndroidV
     ) {
         val currentEditingFlag = editingAccountFLag.value ?: return
         viewModelScope.launch(coroutineDispatcher) {
-
             if (currentEditingFlag.id > 0) {
                 repository.updateAccountFlag(
                     currentEditingFlag.copy(
@@ -155,7 +163,7 @@ class AccountFlagsViewModel(application: Application) : ContentResolvingAndroidV
     fun onSaveSelection(
         selected: Set<Long>
     ) {
-        val currentSelection= selectionAccountsForFlag.value ?: return
+        val currentSelection = selectionAccountsForFlag.value ?: return
         val currentSelectionFlag = currentSelection.first
         val unselectedIds = currentSelection.second.map { it.id }.toSet() - selected
 
@@ -164,7 +172,7 @@ class AccountFlagsViewModel(application: Application) : ContentResolvingAndroidV
             repository.saveSelectedAccountsForFlag(currentSelectionFlag.id, selected)
             repository.saveSelectedAccountsForFlag(DEFAULT_FLAG_ID, unselectedIds)
             contentResolver.notifyChange(ACCOUNT_FLAGS_URI, null, false)
-         }
+        }
     }
 
     fun onSortOrderConfirmed(sortedIds: LongArray) {

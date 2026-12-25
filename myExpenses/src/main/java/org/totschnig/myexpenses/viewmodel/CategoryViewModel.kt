@@ -58,11 +58,15 @@ sealed class LoadingState {
 
 open class CategoryViewModel(
     application: Application,
-    protected val savedStateHandle: SavedStateHandle,
+    protected val savedStateHandle: SavedStateHandle
 ) : ContentResolvingAndroidViewModel(application) {
 
-    protected val _syncResult: MutableStateFlow<String?> = MutableStateFlow(null)
+    private val _syncResult: MutableStateFlow<String?> = MutableStateFlow(null)
     val syncResult: Flow<String> = _syncResult.asStateFlow().filterNotNull()
+
+    fun publishSyncResult(message: String?) {
+        _syncResult.update { message }
+    }
 
     var filter: String?
         get() = savedStateHandle[KEY_FILTER]
@@ -91,7 +95,7 @@ open class CategoryViewModel(
         queryParameter: Map<String, String> = emptyMap(),
         keepCriterion: ((Category) -> Boolean)? = null,
         withColors: Boolean = true,
-        idMapper: (Long) -> Long = { it },
+        idMapper: (Long) -> Long = { it }
     ): Flow<LoadingState.Result> {
         val effectiveOrder = sortOrder ?: KEY_LABEL
         return contentResolver.observeQuery(
@@ -103,9 +107,11 @@ open class CategoryViewModel(
             true
         ).mapToResult(keepCriterion, withColors, idMapper)
             .map {
-                if (it is LoadingState.Data && effectiveOrder?.startsWith(KEY_LABEL) == true) {
+                if (it is LoadingState.Data && effectiveOrder.startsWith(KEY_LABEL)) {
                     LoadingState.Data(it.data.sortChildrenByLabelNaturalRecursive())
-                } else it
+                } else {
+                    it
+                }
             }
     }
 
@@ -121,11 +127,11 @@ open class CategoryViewModel(
     private fun Flow<Query>.mapToResult(
         keepCriterion: ((Category) -> Boolean)?,
         withColors: Boolean,
-        idMapper: (Long) -> Long,
+        idMapper: (Long) -> Long
     ): Flow<LoadingState.Result> = mapNotNull { query ->
         withContext(Dispatchers.IO) {
             query.run()?.use { cursor ->
-                if (cursor.moveToFirst())
+                if (cursor.moveToFirst()) {
                     Category(
                         id = 0,
                         parentId = null,
@@ -144,7 +150,9 @@ open class CategoryViewModel(
                         ?.let {
                             LoadingState.Data(data = it)
                         } ?: LoadingState.Empty(true)
-                else LoadingState.Empty(cursor.extras.getBoolean(KEY_COUNT))
+                } else {
+                    LoadingState.Empty(cursor.extras.getBoolean(KEY_COUNT))
+                }
             }
         }
     }
@@ -168,7 +176,7 @@ open class CategoryViewModel(
             cursor: Cursor,
             parentId: Long?,
             level: Int,
-            idMapper: (Long) -> Long = { it },
+            idMapper: (Long) -> Long = { it }
         ): List<Category> =
             buildList {
                 if (!cursor.isBeforeFirst) {
@@ -219,10 +227,11 @@ open class CategoryViewModel(
                                     typeFlags = nextType
                                 )
                             )
-                        } else return@buildList
+                        } else {
+                            return@buildList
+                        }
                     }
                 }
             }
     }
 }
-

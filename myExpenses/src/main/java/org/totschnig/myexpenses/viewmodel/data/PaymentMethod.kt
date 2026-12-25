@@ -13,17 +13,13 @@ data class PaymentMethod(
     val label: String,
     val isNumbered: Boolean
 ) {
-    override fun toString(): String {
-        return label
-    }
+    override fun toString(): String = label
 
     companion object {
-        fun from(cursor: Cursor): PaymentMethod {
-            return PaymentMethod(
-                id = cursor.getLong(KEY_ROWID),
-                label = cursor.getString(KEY_LABEL),
-                isNumbered = cursor.getBoolean(KEY_IS_NUMBERED)
-            )
-        }
+        fun from(cursor: Cursor): PaymentMethod = PaymentMethod(
+            id = cursor.getLong(KEY_ROWID),
+            label = cursor.getString(KEY_LABEL),
+            isNumbered = cursor.getBoolean(KEY_IS_NUMBERED)
+        )
     }
 }

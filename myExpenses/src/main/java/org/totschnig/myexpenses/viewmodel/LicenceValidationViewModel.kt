@@ -2,6 +2,10 @@ package org.totschnig.myexpenses.viewmodel
 
 import android.app.Application
 import androidx.lifecycle.viewModelScope
+import java.io.IOException
+import java.util.concurrent.TimeUnit
+import javax.inject.Inject
+import javax.inject.Named
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
@@ -16,10 +20,6 @@ import org.totschnig.myexpenses.util.licence.LicenceHandler
 import org.totschnig.myexpenses.util.safeMessage
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
-import java.io.IOException
-import java.util.concurrent.TimeUnit
-import javax.inject.Inject
-import javax.inject.Named
 
 class LicenceValidationViewModel(application: Application) : BaseViewModel(application) {
     @Inject
@@ -42,10 +42,10 @@ class LicenceValidationViewModel(application: Application) : BaseViewModel(appli
     val result: StateFlow<Pair<Boolean, String>?> = _result
 
     private val licenceEmail: String
-        get() = prefHandler.requireString(PrefKey.LICENCE_EMAIL,"")
+        get() = prefHandler.requireString(PrefKey.LICENCE_EMAIL, "")
 
     private val licenceKey: String
-        get() = prefHandler.requireString(PrefKey.NEW_LICENCE,"")
+        get() = prefHandler.requireString(PrefKey.NEW_LICENCE, "")
 
     private val okHttpClient: OkHttpClient
         get() = builder
@@ -104,11 +104,15 @@ class LicenceValidationViewModel(application: Application) : BaseViewModel(appli
                             val type = licence.type
                             var successMessage =
                                 localizedContext.getString(R.string.licence_validation_success)
-                            successMessage += if (type == null) concatResStrings(
-                                localizedContext,
-                                ", ",
-                                *licence.featureListAsResIDs()
-                            ) else " " + localizedContext.getString(type.resId)
+                            successMessage += if (type == null) {
+                                concatResStrings(
+                                    localizedContext,
+                                    ", ",
+                                    *licence.featureListAsResIDs()
+                                )
+                            } else {
+                                " " + localizedContext.getString(type.resId)
+                            }
                             true to successMessage
                         } else {
                             false to when (licenceResponse.code()) {
@@ -116,14 +120,19 @@ class LicenceValidationViewModel(application: Application) : BaseViewModel(appli
                                     licenceHandler.voidLicenceStatus(true)
                                     getString(R.string.licence_validation_error_expired)
                                 }
+
                                 453 -> {
                                     licenceHandler.voidLicenceStatus(false)
-                                    getString(R.string.licence_validation_error_device_limit_exceeded)
+                                    getString(
+                                        R.string.licence_validation_error_device_limit_exceeded
+                                    )
                                 }
+
                                 404 -> {
                                     licenceHandler.voidLicenceStatus(false)
                                     getString(R.string.licence_validation_failure)
                                 }
+
                                 else -> licenceResponse.code().toString()
                             }
                         }

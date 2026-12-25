@@ -74,9 +74,7 @@ class DistributionViewModel(application: Application, savedStateHandle: SavedSta
                 ?: Grouping.NONE
         val whereFilter = BundleCompat.getParcelable(extras, KEY_FILTER, Criterion::class.java)
         viewModelScope.launch(coroutineContext()) {
-            account(extras).collect {
-                _accountInfo.tryEmit(it)
-            }
+            account(extras).collect(::publishAccountInfo)
         }
         viewModelScope.launch {
             val account = accountInfo.filterNotNull().first()
@@ -87,7 +85,7 @@ class DistributionViewModel(application: Application, savedStateHandle: SavedSta
                 setGrouping(prefGrouping)
             }
         }
-        _whereFilter.update { whereFilter }
+        publishWhereFilter(whereFilter)
     }
 
     fun persistGrouping(grouping: Grouping) {
@@ -171,10 +169,10 @@ class DistributionViewModel(application: Application, savedStateHandle: SavedSta
 
     @OptIn(ExperimentalCoroutinesApi::class)
     private fun categoryFlow(isIncome: Boolean) = combine(
-        _accountInfo.filterNotNull(),
+        accountInfo.filterNotNull(),
         shouldAggregateNeutral,
         groupingInfoFlow.filterNotNull(),
-        _whereFilter
+        whereFilter
     ) { accountInfo, aggregateNeutral, grouping, whereFilter ->
         Tuple4(accountInfo, aggregateNeutral, grouping, whereFilter)
     }.flatMapLatest { (accountInfo, aggregateNeutral, grouping, whereFilter) ->
@@ -190,7 +188,7 @@ class DistributionViewModel(application: Application, savedStateHandle: SavedSta
     }.map { it.sortChildrenBySumRecursive() }
 
     fun clearFilter() {
-        _whereFilter.update { null }
+        publishWhereFilter(null)
     }
 
     companion object {

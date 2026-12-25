@@ -1,4 +1,4 @@
-//https://gist.github.com/JoseAlcerreca/e0bba240d9b3cffa258777f12e5c0ae9
+// https://gist.github.com/JoseAlcerreca/e0bba240d9b3cffa258777f12e5c0ae9
 package org.totschnig.myexpenses.viewmodel.data
 
 import androidx.lifecycle.Observer

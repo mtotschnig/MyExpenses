@@ -18,13 +18,15 @@ abstract class AbstractSetupViewModel(
     val loadFinished: Boolean
         get() = folderList.isInitialized
 
-    val folderList: LiveData<List<Pair<String, String>>> = savedStateHandle.getLiveData("folderList")
+    val folderList: LiveData<List<Pair<String, String>>> =
+        savedStateHandle.getLiveData("folderList")
 
     private fun setFolderList(folderList: List<Pair<String, String>>) {
         savedStateHandle["folderList"] = folderList
     }
 
-    val folderCreateResult: LiveData<Pair<String, String>> = savedStateHandle.getLiveData("folderCreateResult")
+    val folderCreateResult: LiveData<Pair<String, String>> =
+        savedStateHandle.getLiveData("folderCreateResult")
 
     private fun setCreateFolderResult(createFolderResult: Pair<String, String>) {
         savedStateHandle["folderCreateResult"] = createFolderResult

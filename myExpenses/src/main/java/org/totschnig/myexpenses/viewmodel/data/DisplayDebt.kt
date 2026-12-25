@@ -3,6 +3,7 @@ package org.totschnig.myexpenses.viewmodel.data
 import android.content.Context
 import android.database.Cursor
 import androidx.compose.runtime.Immutable
+import kotlin.math.sign
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.model.CurrencyContext
 import org.totschnig.myexpenses.model.CurrencyUnit
@@ -19,7 +20,6 @@ import org.totschnig.myexpenses.provider.KEY_ROWID
 import org.totschnig.myexpenses.provider.KEY_SEALED
 import org.totschnig.myexpenses.provider.KEY_SUM
 import org.totschnig.myexpenses.provider.getLongOrNull
-import kotlin.math.sign
 
 @Immutable
 data class DisplayDebt(
@@ -44,6 +44,7 @@ data class DisplayDebt(
 
     fun title(context: Context) = when (val signum = currentBalance.sign) {
         0 -> payeeName
+
         else -> context.getString(
             if (signum == 1) R.string.debt_owes_me else R.string.debt_I_owe,
             payeeName
@@ -63,7 +64,8 @@ data class DisplayDebt(
             cursor.getInt(cursor.getColumnIndexOrThrow(KEY_SEALED)) == 1,
             cursor.getColumnIndex(KEY_SUM).takeIf { it != -1 }?.let { cursor.getLong(it) } ?: 0,
             cursor.getLongOrNull(KEY_EQUIVALENT_AMOUNT),
-            cursor.getColumnIndex(KEY_EQUIVALENT_SUM).takeIf { it != -1 }?.let { cursor.getLong(it) } ?: 0
+            cursor.getColumnIndex(KEY_EQUIVALENT_SUM).takeIf { it != -1 }
+                ?.let { cursor.getLong(it) } ?: 0
 
         )
     }

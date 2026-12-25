@@ -21,7 +21,7 @@ import org.totschnig.myexpenses.viewmodel.data.TransferEditData
 object TransactionMapper {
     fun map(
         repositoryTransaction: RepositoryTransaction,
-        currencyContext: CurrencyContext,
+        currencyContext: CurrencyContext
     ): TransactionEditData {
         val transaction = repositoryTransaction.data
         val currencyUnit = currencyContext[transaction.currency!!]
@@ -31,10 +31,15 @@ object TransactionMapper {
             amount = money,
             date = epoch2LocalDateTime(transaction.date),
             valueDate = epoch2LocalDate(transaction.valueDate),
-            party = transaction.payeeId?.let { DisplayParty(it, transaction.payeeName ?: run {
-                CrashHandler.report(NullPointerException())
-                "_null_"
-            }) },
+            party = transaction.payeeId?.let {
+                DisplayParty(
+                    it,
+                    transaction.payeeName ?: run {
+                        CrashHandler.report(NullPointerException())
+                        "_null_"
+                    }
+                )
+            },
             categoryId = transaction.categoryId,
             categoryPath = transaction.categoryPath,
             categoryIcon = transaction.categoryIcon,
@@ -103,7 +108,7 @@ object TransactionMapper {
             debtId = template.debtId,
             comment = template.comment,
             transferEditData = template.transferAccountId?.let {
-                TransferEditData(//for templates peer information is created when instantiated
+                TransferEditData( // for templates peer information is created when instantiated
                     transferAccountId = it,
                     transferPeer = null,
                     transferAmount = null
@@ -117,7 +122,7 @@ object TransactionMapper {
     fun mapPlan(plan: Plan) = PlanLoadedData(
         id = plan.id,
         rRule = plan.rRule,
-        dtStart = plan.dtStart,
+        dtStart = plan.dtStart
     )
 
     fun mapTemplateEditData(repositoryTemplate: RepositoryTemplate): TemplateEditData {
@@ -134,13 +139,15 @@ object TransactionMapper {
                     isPlanExecutionAutomatic = repositoryTemplate.data.planExecutionAutomatic,
                     planExecutionAdvance = repositoryTemplate.data.planExecutionAdvance
                 )
-            } else null
+            } else {
+                null
+            }
         )
     }
 
     fun map(
         repositoryTemplate: RepositoryTemplate,
-        currencyContext: CurrencyContext,
+        currencyContext: CurrencyContext
     ): TransactionEditData {
         val template = repositoryTemplate.data
         return map(template, currencyContext).copy(
@@ -154,7 +161,7 @@ object TransactionMapper {
 
     fun mapTransaction(
         transactionEditData: TransactionEditData,
-        date: Long = transactionEditData.date.toEpoch(),
+        date: Long = transactionEditData.date.toEpoch()
     ): RepositoryTransaction {
         val transaction = Transaction(
             id = transactionEditData.id,
@@ -191,7 +198,10 @@ object TransactionMapper {
                 comment = transactionEditData.comment,
                 transferPeerId = transactionEditData.id,
                 uuid = transactionEditData.uuid,
-                currency = (transferEditData.transferAmount ?: transactionEditData.amount).currencyUnit.code,
+                currency = (
+                    transferEditData.transferAmount
+                        ?: transactionEditData.amount
+                    ).currencyUnit.code,
                 tagList = transactionEditData.tags.map { it.id }
             )
         }

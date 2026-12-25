@@ -59,25 +59,35 @@ class TransactionDetailViewModel(application: Application) :
             }.let { emit(LoadResult(it)) }
         }
 
-    fun sums(archiveId: Long): LiveData<Triple<Long, Long, Long>> = liveData(context = coroutineContext()) {
-        contentResolver.query(
-            TransactionProvider.ARCHIVE_SUMS_URI(archiveId),
-            null, null, null, null
-        )?.useAndMapToOne {
-            Triple(it.getLong(KEY_SUM_INCOME), it.getLong(KEY_SUM_EXPENSES), it.getLong(KEY_SUM_TRANSFERS))
-        }?.let { emit(it) }
-    }
-
+    fun sums(archiveId: Long): LiveData<Triple<Long, Long, Long>> =
+        liveData(context = coroutineContext()) {
+            contentResolver.query(
+                TransactionProvider.ARCHIVE_SUMS_URI(archiveId),
+                null,
+                null,
+                null,
+                null
+            )?.useAndMapToOne {
+                Triple(
+                    it.getLong(KEY_SUM_INCOME),
+                    it.getLong(KEY_SUM_EXPENSES),
+                    it.getLong(KEY_SUM_TRANSFERS)
+                )
+            }?.let { emit(it) }
+        }
 
     @SuppressLint("Recycle")
-    fun parts(transactionId: Long, sortOrder: String?, filter: Criterion? = null): LiveData<List<Transaction>> =
+    fun parts(
+        transactionId: Long,
+        sortOrder: String?,
+        filter: Criterion? = null
+    ): LiveData<List<Transaction>> =
         liveData(context = coroutineContext()) {
             contentResolver.query(
                 TransactionProvider.EXTENDED_URI.buildUpon()
                     .appendQueryParameter(KEY_PARENTID, transactionId.toString())
                     .appendQueryParameter(QUERY_PARAMETER_SEARCH, "1")
-                    .build()
-                ,
+                    .build(),
                 projection,
                 filter?.getSelectionForParents(),
                 filter?.getSelectionArgs(false)?.takeIf { it.isNotEmpty() },

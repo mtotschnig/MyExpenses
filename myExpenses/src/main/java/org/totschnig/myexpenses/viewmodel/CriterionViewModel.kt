@@ -9,8 +9,8 @@ import org.totschnig.myexpenses.provider.filter.KEY_CRITERION
 
 class CriterionViewModel(
     application: Application,
-    val savedStateHandle: SavedStateHandle,
-): ContentResolvingAndroidViewModel(application) {
+    val savedStateHandle: SavedStateHandle
+) : ContentResolvingAndroidViewModel(application) {
 
     var info: CriterionInfo
         get() = savedStateHandle.get<CriterionInfo>(KEY_INFO)!!

@@ -8,7 +8,10 @@ import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.provider.KEY_ACCOUNTID
 import org.totschnig.myexpenses.viewmodel.data.AccountMinimal
 
-open class ImportConfigurationViewModel(application: Application, val savedStateHandle: SavedStateHandle) :
+open class ImportConfigurationViewModel(
+    application: Application,
+    val savedStateHandle: SavedStateHandle
+) :
     ContentResolvingAndroidViewModel(application) {
 
     var accountId: Long
@@ -23,7 +26,9 @@ open class ImportConfigurationViewModel(application: Application, val savedState
                 add(
                     AccountMinimal(
                         id = 0,
-                        label = getString(R.string.menu_create_account) + " / " + getString(R.string.read_from_data),
+                        label =
+                            getString(R.string.menu_create_account) + " / " +
+                                getString(R.string.read_from_data),
                         currency = currencyContext.homeCurrencyString,
                         type = null,
                         flag = null

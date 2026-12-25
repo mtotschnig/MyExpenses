@@ -16,7 +16,7 @@ data class SumInfo(
     val mappedMethods: Boolean,
     val hasTransfers: Boolean,
     val hasTags: Boolean
-)  {
+) {
     companion object {
         fun fromCursor(cursor: Cursor) =
             SumInfo(
@@ -27,6 +27,7 @@ data class SumInfo(
                 cursor.getBoolean(KEY_HAS_TRANSFERS),
                 cursor.getBoolean(KEY_MAPPED_TAGS)
             )
+
         val EMPTY = SumInfo(
             hasItems = false,
             mappedCategories = false,

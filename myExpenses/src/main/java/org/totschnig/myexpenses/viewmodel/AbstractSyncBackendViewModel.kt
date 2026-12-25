@@ -38,49 +38,65 @@ abstract class AbstractSyncBackendViewModel(application: Application) :
 
     abstract fun getAccounts(context: Context): List<Pair<String, Boolean>>
 
-    abstract fun accountMetadata(accountName: String, isFeatureAvailable: Boolean): LiveData<Result<List<Result<AccountMetaData>>>>?
+    abstract fun accountMetadata(
+        accountName: String,
+        isFeatureAvailable: Boolean
+    ): LiveData<Result<List<Result<AccountMetaData>>>>?
 
     fun syncUnlink(uuid: String) = liveData(context = coroutineContext()) {
-        emit(if (repository.findAccountByUuidWithExtraColumn(uuid, KEY_SYNC_ACCOUNT_NAME)?.let { account ->
-                account.second?.let { syncAccountName ->
-                    val accountManager = AccountManager.get(getApplication())
-                    val syncAccount = getAccount(syncAccountName)
-                    accountManager.setUserData(
-                        syncAccount,
-                        SyncAdapter.keyLastSyncedLocal(account.first),
-                        null
-                    )
-                    accountManager.setUserData(
-                        syncAccount,
-                        SyncAdapter.keyLastSyncedRemote(account.first),
-                        null
-                    )
+        emit(
+            if (repository.findAccountByUuidWithExtraColumn(uuid, KEY_SYNC_ACCOUNT_NAME)
+                    ?.let { account ->
+                        account.second?.let { syncAccountName ->
+                            val accountManager = AccountManager.get(getApplication())
+                            val syncAccount = getAccount(syncAccountName)
+                            accountManager.setUserData(
+                                syncAccount,
+                                SyncAdapter.keyLastSyncedLocal(account.first),
+                                null
+                            )
+                            accountManager.setUserData(
+                                syncAccount,
+                                SyncAdapter.keyLastSyncedRemote(account.first),
+                                null
+                            )
 
-                    repository.updateAccount(account.first) {
-                        putNull(KEY_SYNC_ACCOUNT_NAME)
-                    }
-                }
-            } != null) ResultUnit else Result.failure(Exception("ERROR")))
+                            repository.updateAccount(account.first) {
+                                putNull(KEY_SYNC_ACCOUNT_NAME)
+                            }
+                        }
+                    } != null
+            ) {
+                ResultUnit
+            } else {
+                Result.failure(Exception("ERROR"))
+            }
+        )
     }
 
     fun syncCheck(uuid: String, syncAccountName: String) = liveData(context = coroutineContext()) {
-        emit(GenericAccountService.getSyncBackendProvider(getApplication(), syncAccountName)
-            .mapCatching { syncBackendProvider ->
-                if (syncBackendProvider.remoteAccountList.mapNotNull { it.getOrNull() }
-                        .any { it.uuid == uuid }
-                ) {
-                    throw Exception(
-                        TextUtils.concatResStrings(
-                            getApplication(),
-                            R.string.link_account_failure_2, R.string.link_account_failure_3
+        emit(
+            GenericAccountService.getSyncBackendProvider(getApplication(), syncAccountName)
+                .mapCatching { syncBackendProvider ->
+                    if (syncBackendProvider.remoteAccountList.mapNotNull { it.getOrNull() }
+                            .any { it.uuid == uuid }
+                    ) {
+                        throw Exception(
+                            TextUtils.concatResStrings(
+                                getApplication(),
+                                R.string.link_account_failure_2,
+                                R.string.link_account_failure_3
+                            ) +
+                                "(" + TextUtils.concatResStrings(
+                                    getApplication(),
+                                    ", ",
+                                    R.string.settings_label,
+                                    R.string.pref_manage_sync_backends_title
+                                ) + ")"
                         )
-                                + "(" + TextUtils.concatResStrings(
-                            getApplication(), ", ", R.string.settings_label,
-                            R.string.pref_manage_sync_backends_title
-                        ) + ")"
-                    )
+                    }
                 }
-            })
+        )
     }
 
     fun loadPassword(syncAccountName: String) = liveData(context = coroutineContext()) {

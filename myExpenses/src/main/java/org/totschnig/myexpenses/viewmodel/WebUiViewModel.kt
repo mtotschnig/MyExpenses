@@ -17,12 +17,13 @@ import org.totschnig.myexpenses.feature.WebUiBinder
 class WebUiViewModel(application: Application) : AndroidViewModel(application) {
     private var webInputService: IWebInputService? = null
     private var webInputServiceBound: Boolean = false
-    private val _serviceState: MutableSharedFlow<Result<String?>> = MutableSharedFlow(extraBufferCapacity = 1)
+    private val _serviceState: MutableSharedFlow<Result<String?>> =
+        MutableSharedFlow(extraBufferCapacity = 1)
     val serviceState: SharedFlow<Result<String?>> = _serviceState
     private val serviceConnection = object : ServiceConnection {
         override fun onServiceConnected(className: ComponentName, service: IBinder) {
             webInputService = (service as WebUiBinder).getService()?.apply {
-                registerObserver(object: ServerStateObserver {
+                registerObserver(object : ServerStateObserver {
                     override fun postAddress(address: String) {
                         _serviceState.tryEmit(Result.success(address))
                     }
@@ -68,7 +69,7 @@ class WebUiViewModel(application: Application) : AndroidViewModel(application) {
                 )
             }
         }.onFailure {
-            if(require) {
+            if (require) {
                 IWebInputService.report(it)
             }
         }

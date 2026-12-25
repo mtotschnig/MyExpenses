@@ -13,7 +13,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.totschnig.myexpenses.export.pdf.DebtOverviewPdfGenerator
 import org.totschnig.myexpenses.model.sort.Sort
@@ -67,7 +66,7 @@ class DebtOverViewViewModel(application: Application) : DebtViewModel(applicatio
 
     fun print() {
         viewModelScope.launch(coroutineContext()) {
-            _pdfResult.update {
+            publishPdfResult(
                 AppDirHelper.checkAppDir(getApplication()).mapCatching { destDir ->
                     debtOverviewPdfGenerator.generatePdf(
                         context = localizedContext,
@@ -75,7 +74,7 @@ class DebtOverViewViewModel(application: Application) : DebtViewModel(applicatio
                         groups = debts.value.second.groupBy { it.payeeId }.values
                     )
                 }
-            }
+            )
         }
     }
 

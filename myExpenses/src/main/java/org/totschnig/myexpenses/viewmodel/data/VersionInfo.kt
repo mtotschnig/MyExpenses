@@ -31,6 +31,8 @@ class VersionInfo(val code: Int, val name: String, val tickets: String? = null) 
         }
         val res = ctx.resources
         fun t(resId: Int) = ctx.getString(resId)
+
+        @Suppress("ktlint:standard:argument-list-wrapping")
         val changesArray = when (nameCondensed) {
             "381" -> arrayOf(
                 // @formatter:off
@@ -149,14 +151,20 @@ class VersionInfo(val code: Int, val name: String, val tickets: String? = null) 
                 "${t(R.string.pref_translation_title)} : ${Locale("id").displayLanguage}"
             )
 
-            "412" -> arrayOf(
-                // @formatter:off
-                "${t(R.string.contrib_feature_portfolio_tracking)} : ${t(R.string.menu_search)} (${t(
-                    R.string.trade_target_asset
-                )}, ${t(R.string.amount)}, ${t(R.string.comment)}, ${t(R.string.date)})",
-                t(R.string.whats_new_412)
-                // @formatter:on
-            )
+            "412" -> {
+                val searchFields = listOf(
+                    R.string.trade_target_asset,
+                    R.string.amount,
+                    R.string.comment,
+                    R.string.date
+                ).joinToString(", ") { t(it) }
+                val portfolio = t(R.string.contrib_feature_portfolio_tracking)
+                val search = t(R.string.menu_search)
+                arrayOf(
+                    "$portfolio : $search ($searchFields)",
+                    t(R.string.whats_new_412)
+                )
+            }
 
             "413" -> {
                 val formatter = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {

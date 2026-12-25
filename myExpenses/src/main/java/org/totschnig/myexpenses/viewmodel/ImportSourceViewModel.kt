@@ -23,7 +23,10 @@ class ImportSourceViewModel(application: Application) : BaseViewModel(applicatio
                         .filter {
                             val name = it.name
                             val type = it.type
-                            name != null && type != null && typeChecker(type, FileUtils.getExtension(name))
+                            name != null && type != null && typeChecker(
+                                type,
+                                FileUtils.getExtension(name)
+                            )
                         }
                 )
             }

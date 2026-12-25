@@ -27,12 +27,13 @@ data class Party(
     val mappedTemplates: Boolean = false,
     val mappedDebts: Boolean = false,
     val isDuplicate: Boolean = false,
-    val duplicates: List<Party> = emptyList(),
+    val duplicates: List<Party> = emptyList()
 ) {
     override fun toString() = name
 
     val isUnused: Boolean
-        get() = id != NULL_ITEM_ID && !mappedTransactions && !mappedTemplates && !mappedDebts && duplicates.all { it.isUnused }
+        get() = id != NULL_ITEM_ID && !mappedTransactions && !mappedTemplates && !mappedDebts &&
+            duplicates.all { it.isUnused }
 
     companion object {
         fun fromCursor(cursor: Cursor) = Party(

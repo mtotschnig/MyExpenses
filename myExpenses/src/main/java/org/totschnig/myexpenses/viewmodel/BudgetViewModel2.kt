@@ -144,13 +144,12 @@ class BudgetViewModel2(application: Application, savedStateHandle: SavedStateHan
 
     @OptIn(ExperimentalCoroutinesApi::class)
     fun initWithBudget(budgetId: Long, groupingYear: Int, groupingSecond: Int) {
-
         viewModelScope.launch {
             contentResolver.observeQuery(
                 uri = BaseTransactionProvider.budgetUri(budgetId),
                 notifyForDescendants = true
             ).mapToOne(mapper = repository.budgetCreatorFunction).collect { budget ->
-                _accountInfo.tryEmit(budget)
+                publishAccountInfo(budget)
                 if (groupingInfo == null) {
                     if (groupingYear == 0 && groupingSecond == 0) {
                         setGrouping(budget.grouping)
@@ -163,10 +162,10 @@ class BudgetViewModel2(application: Application, savedStateHandle: SavedStateHan
 
         viewModelScope.launch {
             FilterPersistence(
-                dataStore, BudgetViewModel.prefNameForCriteria(budgetId), viewModelScope
-            ).whereFilter.collect { newValue ->
-                _whereFilter.update { newValue }
-            }
+                dataStore,
+                BudgetViewModel.prefNameForCriteria(budgetId),
+                viewModelScope
+            ).whereFilter.collect(::publishWhereFilter)
         }
 
         budgetFlow = groupingInfoFlow.filterNotNull().flatMapLatest { info ->
@@ -175,11 +174,11 @@ class BudgetViewModel2(application: Application, savedStateHandle: SavedStateHan
         }
 
         categoryTreeForBudget = combine(
-            _accountInfo.filterNotNull(),
+            accountInfo.filterNotNull(),
             aggregateNeutral,
             _allocatedOnly,
             groupingInfoFlow.filterNotNull(),
-            _whereFilter
+            whereFilter
         ) { accountInfo, aggregateNeutral, allocatedOnly, grouping, whereFilter ->
             Tuple5(
                 accountInfo,
@@ -197,15 +196,21 @@ class BudgetViewModel2(application: Application, savedStateHandle: SavedStateHan
                     aggregateNeutral = aggregateNeutral,
                     groupingInfo = grouping,
                     whereFilter = whereFilter,
-                    keepCriterion = if (allocatedOnly) { { !(it.budget == BudgetAllocation.EMPTY && it.sum == 0L) } } else null
+                    keepCriterion = if (allocatedOnly) {
+                        { !(it.budget == BudgetAllocation.EMPTY && it.sum == 0L) }
+                    } else {
+                        null
+                    }
                 ).map { it.copy(budget = budget) }
             }
     }
 
-    override fun dateFilterClause(groupingInfo: GroupingInfo): String? {
-        return if (groupingInfo.grouping == Grouping.NONE) accountInfo.value?.durationAsSqlFilter() else
+    override fun dateFilterClause(groupingInfo: GroupingInfo): String? =
+        if (groupingInfo.grouping == Grouping.NONE) {
+            accountInfo.value?.durationAsSqlFilter()
+        } else {
             super.dateFilterClause(groupingInfo)
-    }
+        }
 
     override val defaultDisplayTitle: String?
         get() = accountInfo.value?.durationPrettyPrint()
@@ -287,21 +292,27 @@ class BudgetViewModel2(application: Application, savedStateHandle: SavedStateHan
                 BaseTransactionProvider.budgetAllocationUri(budget.id, categoryId)
             ops.add(
                 ContentProviderOperation.newUpdate(budgetAllocationUri)
-                    .withValues(groupingInfo!!.asContentValues.apply {
-                        put(KEY_BUDGET_ROLLOVER_NEXT, rollOver)
-                    }).build()
+                    .withValues(
+                        groupingInfo!!.asContentValues.apply {
+                            put(KEY_BUDGET_ROLLOVER_NEXT, rollOver)
+                        }
+                    ).build()
             )
             ops.add(
                 ContentProviderOperation.newUpdate(budgetAllocationUri)
-                    .withValues(nextGrouping.asContentValues.apply {
-                        put(KEY_BUDGET_ROLLOVER_PREVIOUS, rollOver)
-                    }).build()
+                    .withValues(
+                        nextGrouping.asContentValues.apply {
+                            put(KEY_BUDGET_ROLLOVER_PREVIOUS, rollOver)
+                        }
+                    ).build()
             )
         }
         val updateCount =
             contentResolver.applyBatch(TransactionProvider.AUTHORITY, ops).sumOf { it.count!! }
         if (updateCount != rollOverList.size * 2) {
-            CrashHandler.throwOrReport("Expected update count 2 times ${rollOverList.size}, but actual is $updateCount")
+            CrashHandler.throwOrReport(
+                "Expected update count 2 times ${rollOverList.size}, but actual is $updateCount"
+            )
         }
     }
 
@@ -326,12 +337,14 @@ class BudgetViewModel2(application: Application, savedStateHandle: SavedStateHan
             if (tree.hasRolloverNext) {
                 CrashHandler.throwOrReport("Rollovers already exist")
             } else {
-                saveRollOverList(tree.children.mapNotNull { category ->
-                    (category.budget.totalAllocated + category.aggregateSum).takeIf { it != 0L }
-                        ?.let {
-                            category.id to it
-                        }
-                })
+                saveRollOverList(
+                    tree.children.mapNotNull { category ->
+                        (category.budget.totalAllocated + category.aggregateSum).takeIf { it != 0L }
+                            ?.let {
+                                category.id to it
+                            }
+                    }
+                )
             }
         }
     }
@@ -365,7 +378,10 @@ class BudgetViewModel2(application: Application, savedStateHandle: SavedStateHan
                 .mapCatching { backend ->
                     contentResolver.query(
                         BaseTransactionProvider.budgetUri(budgetId),
-                        null, null, null, null
+                        null,
+                        null,
+                        null,
+                        null
                     )?.use {
                         if (it.moveToFirst()) {
                             val grouping: Grouping = it.getEnum(KEY_GROUPING, Grouping.NONE)
@@ -376,14 +392,26 @@ class BudgetViewModel2(application: Application, savedStateHandle: SavedStateHan
                                 grouping = grouping,
                                 accountUuid = it.getStringOrNull(KEY_ACCOUNT_UUID),
                                 currency = it.getString(KEY_CURRENCY),
-                                start = if (grouping == Grouping.NONE) it.getString(KEY_START) else null,
-                                end = if (grouping == Grouping.NONE) it.getString(KEY_END) else null,
+                                start = if (grouping ==
+                                    Grouping.NONE
+                                ) {
+                                    it.getString(KEY_START)
+                                } else {
+                                    null
+                                },
+                                end = if (grouping ==
+                                    Grouping.NONE
+                                ) {
+                                    it.getString(KEY_END)
+                                } else {
+                                    null
+                                },
                                 isDefault = it.getBoolean(KEY_IS_DEFAULT),
                                 categoryFilter = criteria
                                     .filterIsInstance<CategoryCriterion>()
                                     .firstOrNull()
                                     ?.values
-                                    ?.mapNotNull { categoryInfo.getValue(it) },
+                                    ?.map { categoryInfo.getValue(it) },
                                 partyFilter = criteria
                                     .filterIsInstance<PayeeCriterion>()
                                     .firstOrNull()
@@ -436,7 +464,9 @@ class BudgetViewModel2(application: Application, savedStateHandle: SavedStateHan
                                     )
                                 } ?: emptyList()
                             )
-                        } else null
+                        } else {
+                            null
+                        }
                     }?.let {
                         backend.writeBudget(it.first, it.second)
                     }
@@ -449,7 +479,7 @@ class BudgetViewModel2(application: Application, savedStateHandle: SavedStateHan
                         CrashHandler.report(it)
                         getString(R.string.write_fail_reason_cannot_write) + ": " + it.message
                     }
-                )?.let { message -> _syncResult.update { message } }
+                )?.let(::publishSyncResult)
         }
     }
 
@@ -477,21 +507,28 @@ class BudgetViewModel2(application: Application, savedStateHandle: SavedStateHan
     }
 
     fun getSyncAccountName(budget: Budget) =
-        if (budget.accountId > 0) budget.syncAccountName else
+        if (budget.accountId > 0) {
+            budget.syncAccountName
+        } else {
             getSyncAccountForAggregateBudget(budget.id)
+        }
 
     fun isSynced() = accountInfo.value?.let { budget ->
-        if (budget.accountId > 0) budget.syncAccountName != null &&
+        if (budget.accountId > 0) {
+            budget.syncAccountName != null &&
                 prefHandler.getBoolean(KEY_BUDGET_IS_SYNCED + budget.id, false)
-        else getSyncAccountForAggregateBudget(budget.id) != null
+        } else {
+            getSyncAccountForAggregateBudget(budget.id) != null
+        }
     } == true
 
     private fun getSyncAccountForAggregateBudget(budgetId: Long) =
-        prefHandler.getString(KEY_BUDGET_AGGREGATE_SYNC_ACCOUNT_NAME + budgetId, null).takeIf { sync ->
-            GenericAccountService.getAccounts(getApplication()).any {
-                it.name == sync
+        prefHandler.getString(KEY_BUDGET_AGGREGATE_SYNC_ACCOUNT_NAME + budgetId, null)
+            .takeIf { sync ->
+                GenericAccountService.getAccounts(getApplication()).any {
+                    it.name == sync
+                }
             }
-        }
 
     val categoryInfo: Map<Long, CategoryPath> = lazyMap {
         repository.getCategoryInfoList(it) ?: emptyList()

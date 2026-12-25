@@ -44,7 +44,6 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.parcelize.Parcelize
@@ -1061,7 +1060,7 @@ open class MyExpensesViewModel(
 
     fun print(account: PageAccount, whereFilter: Criterion?) {
         viewModelScope.launch(coroutineContext()) {
-            _pdfResult.update {
+            publishPdfResult(
                 AppDirHelper.checkAppDir(getApplication()).mapCatching {
                     val colorSource = enumValueOrDefault(
                         dataStore.data.first()[
@@ -1073,13 +1072,13 @@ open class MyExpensesViewModel(
                     )
                     pdfPrinter.print(localizedContext, account, it, whereFilter, colorSource)
                 }
-            }
+            )
         }
     }
 
     fun printBalanceSheet() {
         viewModelScope.launch(coroutineContext()) {
-            _pdfResult.update {
+            publishPdfResult(
                 AppDirHelper.checkAppDir(getApplication()).mapCatching {
                     val (date, accounts) = accountsForBalanceSheet.first()
                     balanceSheetPdfGenerator.generatePdf(
@@ -1090,7 +1089,7 @@ open class MyExpensesViewModel(
                         debts = debtSum.first()
                     )
                 }
-            }
+            )
         }
     }
 

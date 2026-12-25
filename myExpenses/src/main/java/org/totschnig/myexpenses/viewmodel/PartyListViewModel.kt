@@ -105,7 +105,6 @@ class PartyListViewModel(
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribedWithTimeout, 0)
     }
 
-
     @OptIn(ExperimentalCoroutinesApi::class)
     fun parties(hierarchical: Boolean): Flow<List<Party>> =
         savedStateHandle.getLiveData(KEY_FILTER, "")
@@ -115,14 +114,25 @@ class PartyListViewModel(
                 val (selection, selectionArgs) = joinQueryAndAccountFilter(
                     filter to KEY_PAYEE_NAME_NORMALIZED,
                     savedStateHandle,
-                    KEY_PAYEEID, TABLE_PAYEES
+                    KEY_PAYEEID,
+                    TABLE_PAYEES
                 )
                 contentResolver.observeQuery(
                     PAYEES_URI.buildUpon().also {
-                        if (hierarchical) it.appendBooleanQueryParameter(QUERY_PARAMETER_HIERARCHICAL)
+                        if (hierarchical) {
+                            it.appendBooleanQueryParameter(
+                                QUERY_PARAMETER_HIERARCHICAL
+                            )
+                        }
                     }.build(),
-                    null, selection, selectionArgs, null, true
-                ).mapToList { cursor -> Party.fromCursor(cursor) } // Let Copper handle Dispatchers.IO and cursor closing
+                    null,
+                    selection,
+                    selectionArgs,
+                    null,
+                    true
+                )
+                    // Let Copper handle Dispatchers.IO and cursor closing
+                    .mapToList { cursor -> Party.fromCursor(cursor) }
             }
             .map { allParties ->
                 if (!hierarchical) return@map allParties
@@ -154,11 +164,15 @@ class PartyListViewModel(
                 savedStateHandle.getLiveData<Long?>(KEY_EXPANDED_ITEM, null).asFlow()
             ) { parties, expandedId ->
                 val sorted = parties.safeSortedWith(compareBy(getNaturalComparator()) { it.name })
-                if (expandedId == null) sorted else sorted.flatMap { parent ->
-                    if (parent.id == expandedId) {
-                        listOf(parent) + parent.duplicates
-                    } else {
-                        listOf(parent)
+                if (expandedId == null) {
+                    sorted
+                } else {
+                    sorted.flatMap { parent ->
+                        if (parent.id == expandedId) {
+                            listOf(parent) + parent.duplicates
+                        } else {
+                            listOf(parent)
+                        }
                     }
                 }
             }
@@ -182,7 +196,9 @@ class PartyListViewModel(
                         ContentUris.withAppendedId(
                             PAYEES_URI,
                             id
-                        ), null, null
+                        ),
+                        null,
+                        null
                     )
                 )
             )
@@ -197,7 +213,6 @@ class PartyListViewModel(
                 updateFilterHelper(old, new, cursor, MyExpensesViewModel::prefNameForCriteria)
             }
     }
-
 
     private suspend fun updatePartyBudgets(old: Set<Long>, new: Long) {
         contentResolver.query(
@@ -214,40 +229,48 @@ class PartyListViewModel(
     private fun updateCriterion(
         criterion: Criterion,
         old: Set<Long>,
-        new: Long,
-    ): Criterion {
-        return when (criterion) {
-            is PayeeCriterion -> {
-                val oldSet = criterion.values.toSet()
-                val newSet: Set<Long> = oldSet.replace(old, new)
-                if (oldSet != newSet) {
-                    val labelList = mutableListOf<String>()
-                    contentResolver.query(
-                        PAYEES_URI, arrayOf(KEY_PAYEE_NAME),
-                        "$KEY_ROWID IN (${newSet.joinToString()})", null, null
-                    )?.use {
-                        it.moveToFirst()
-                        while (!it.isAfterLast) {
-                            labelList.add(it.getString(0))
-                            it.moveToNext()
-                        }
+        new: Long
+    ): Criterion = when (criterion) {
+        is PayeeCriterion -> {
+            val oldSet = criterion.values.toSet()
+            val newSet: Set<Long> = oldSet.replace(old, new)
+            if (oldSet != newSet) {
+                val labelList = mutableListOf<String>()
+                contentResolver.query(
+                    PAYEES_URI,
+                    arrayOf(KEY_PAYEE_NAME),
+                    "$KEY_ROWID IN (${newSet.joinToString()})",
+                    null,
+                    null
+                )?.use {
+                    it.moveToFirst()
+                    while (!it.isAfterLast) {
+                        labelList.add(it.getString(0))
+                        it.moveToNext()
                     }
-                    PayeeCriterion(
-                        labelList.joinToString(","),
-                        *newSet.toLongArray()
-                    )
-                } else criterion
+                }
+                PayeeCriterion(
+                    labelList.joinToString(","),
+                    *newSet.toLongArray()
+                )
+            } else {
+                criterion
             }
-
-            is NotCriterion -> NotCriterion(updateCriterion(criterion.criterion, old, new))
-            is AndCriterion -> AndCriterion(criterion.criteria.map { updateCriterion(it, old, new) }
-                .toSet())
-
-            is OrCriterion -> OrCriterion(criterion.criteria.map { updateCriterion(it, old, new) }
-                .toSet())
-
-            else -> criterion
         }
+
+        is NotCriterion -> NotCriterion(updateCriterion(criterion.criterion, old, new))
+
+        is AndCriterion -> AndCriterion(
+            criterion.criteria.map { updateCriterion(it, old, new) }
+                .toSet()
+        )
+
+        is OrCriterion -> OrCriterion(
+            criterion.criteria.map { updateCriterion(it, old, new) }
+                .toSet()
+        )
+
+        else -> criterion
     }
 
     private suspend fun updateFilterHelper(
@@ -334,9 +357,11 @@ class PartyListViewModel(
                         duplicateIds.forEach {
                             add(
                                 newUpdate(ContentUris.withAppendedId(PAYEES_URI, it))
-                                    .withValues(ContentValues(1).apply {
-                                        put(KEY_PARENTID, keepId)
-                                    })
+                                    .withValues(
+                                        ContentValues(1).apply {
+                                            put(KEY_PARENTID, keepId)
+                                        }
+                                    )
                                     .build()
                             )
                         }
@@ -349,7 +374,9 @@ class PartyListViewModel(
                 updatePartyFilters(duplicateIds, keepId)
                 updatePartyBudgets(duplicateIds, keepId)
             } else {
-                CrashHandler.report(Exception("Unexpected result while merging Parties, result size is : $size"))
+                CrashHandler.report(
+                    Exception("Unexpected result while merging Parties, result size is : $size")
+                )
             }
         }
     }

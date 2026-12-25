@@ -2,6 +2,10 @@ package org.totschnig.myexpenses.viewmodel.data
 
 import android.content.ContentValues
 import android.content.Context
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.time.format.DateTimeFormatter.ISO_LOCAL_DATE
+import java.time.format.FormatStyle
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.model.AccountGrouping
 import org.totschnig.myexpenses.model.CurrencyContext
@@ -19,11 +23,6 @@ import org.totschnig.myexpenses.provider.KEY_START
 import org.totschnig.myexpenses.provider.KEY_TITLE
 import org.totschnig.myexpenses.util.toEndOfDayEpoch
 import org.totschnig.myexpenses.util.toStartOfDayEpoch
-import java.time.LocalDate
-import java.time.format.DateTimeFormatter
-import java.time.format.DateTimeFormatter.ISO_LOCAL_DATE
-import java.time.format.FormatStyle
-
 
 data class Budget(
     val id: Long,
@@ -72,16 +71,30 @@ data class Budget(
 
     init {
         when (grouping) {
-            Grouping.NONE -> if (start == null || end == null) throw IllegalArgumentException("start and date are required with Grouping.NONE")
-            else -> if (start != null || end != null) throw IllegalArgumentException("start and date are only allowed with Grouping.NONE")
+            Grouping.NONE -> if (start == null ||
+                end == null
+            ) {
+                throw IllegalArgumentException("start and date are required with Grouping.NONE")
+            }
+
+            else -> if (start != null ||
+                end != null
+            ) {
+                throw IllegalArgumentException(
+                    "start and date are only allowed with Grouping.NONE"
+                )
+            }
         }
     }
 
     override fun label(context: Context, currencyContext: CurrencyContext) = label(context)
 
     fun label(context: Context) = accountName
-        ?: if (accountId == HOME_AGGREGATE_ID) context.getString(R.string.grand_total)
-        else currency
+        ?: if (accountId == HOME_AGGREGATE_ID) {
+            context.getString(R.string.grand_total)
+        } else {
+            currency
+        }
 
     override val typeId: Long?
         get() = null

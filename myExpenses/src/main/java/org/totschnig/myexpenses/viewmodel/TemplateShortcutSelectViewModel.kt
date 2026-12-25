@@ -28,7 +28,7 @@ class TemplateShortcutSelectViewModel(application: Application) :
         contentResolver.observeQuery(
             uri = TransactionProvider.TEMPLATES_URI,
             projection = arrayOf(KEY_ROWID, KEY_TITLE, KEY_DEFAULT_ACTION),
-            selection = "$KEY_PARENTID IS null AND $KEY_PLANID IS null",
+            selection = "$KEY_PARENTID IS null AND $KEY_PLANID IS null"
         )
             .mapToList {
                 TemplateInfo(

@@ -52,7 +52,7 @@ class SelectFromTableViewModel(application: Application, savedStateHandle: Saved
                     contentResolver.query(uri, projection, selection, selectionArgs, null)
                         ?.use {
                             it.asSequence.forEach { cursor ->
-                                add(DataHolder.fromCursor(cursor,  column))
+                                add(DataHolder.fromCursor(cursor, column))
                             }
                         }
                 }

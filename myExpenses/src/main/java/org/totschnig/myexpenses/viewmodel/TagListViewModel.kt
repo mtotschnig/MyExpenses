@@ -64,12 +64,16 @@ class TagListViewModel(application: Application, savedStateHandle: SavedStateHan
                         AccountGrouping.valueOf(savedStateHandle[KEY_ACCOUNT_GROUPING]!!)
                     val group = savedStateHandle.get<String>(KEY_ACCOUNT_GROUPING_GROUP)!!
                     accountSelectionV2(accountGrouping) to
-                            accountSelectionArgsV2(accountGrouping, group)
-                } else null to null
+                        accountSelectionArgsV2(accountGrouping, group)
+                } else {
+                    null to null
+                }
             } else {
-                (accountSelection(accountId).takeIf { it.isNotEmpty() }
-                    ?: "$KEY_ACCOUNTID IS NOT NULL") to
-                        accountSelectionArgs(accountId)
+                (
+                    accountSelection(accountId).takeIf { it.isNotEmpty() }
+                        ?: "$KEY_ACCOUNTID IS NOT NULL"
+                    ) to
+                    accountSelectionArgs(accountId)
             }
 
             contentResolver.observeQuery(
@@ -80,7 +84,13 @@ class TagListViewModel(application: Application, savedStateHandle: SavedStateHan
                 notifyForDescendants = true
             ).mapToList(mapper = Tag.Companion::fromCursor)
                 .collect {
-                    tagsInternal.postValue(it.safeSortedWith(compareBy(getNaturalComparator()) { it.label }))
+                    tagsInternal.postValue(
+                        it.safeSortedWith(
+                            compareBy(getNaturalComparator()) {
+                                it.label
+                            }
+                        )
+                    )
                 }
         }
     }
@@ -91,7 +101,9 @@ class TagListViewModel(application: Application, savedStateHandle: SavedStateHan
                     ContentUris.withAppendedId(
                         TransactionProvider.TAGS_URI,
                         tag.id
-                    ), null, null
+                    ),
+                    null,
+                    null
                 ) == 1
             ) {
                 addDeletedTagId(tag.id)
@@ -103,7 +115,8 @@ class TagListViewModel(application: Application, savedStateHandle: SavedStateHan
         liveData(context = coroutineContext()) {
             contentResolver.insert(
                 TransactionProvider.TAGS_URI,
-                ContentValues().apply { put(KEY_LABEL, label) })?.let {
+                ContentValues().apply { put(KEY_LABEL, label) }
+            )?.let {
                 ContentUris.parseId(it)
             }?.let {
                 toggleSelectedTagId(it)
@@ -127,7 +140,9 @@ class TagListViewModel(application: Application, savedStateHandle: SavedStateHan
                             } else {
                                 putNull(KEY_COLOR)
                             }
-                        }, null, null
+                        },
+                        null,
+                        null
                     )
                 } catch (_: SQLiteConstraintException) {
                     0

@@ -5,10 +5,10 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.SavedStateHandle
 import org.totschnig.myexpenses.viewmodel.data.Tag
 
-open class TagHandlingViewModel(application: Application, savedStateHandle: SavedStateHandle)
-    : TagBaseViewModel(application, savedStateHandle) {
+open class TagHandlingViewModel(application: Application, savedStateHandle: SavedStateHandle) :
+    TagBaseViewModel(application, savedStateHandle) {
 
-    val tagsLiveData : MutableLiveData<List<Tag>> = savedStateHandle.getLiveData(KEY_MAPPED_TAGS)
+    val tagsLiveData: MutableLiveData<List<Tag>> = savedStateHandle.getLiveData(KEY_MAPPED_TAGS)
 
     protected var userHasUpdatedTags: Boolean
         get() = savedStateHandle.get<Boolean>(KEY_USER_HAS_UPDATED_TAG) == true

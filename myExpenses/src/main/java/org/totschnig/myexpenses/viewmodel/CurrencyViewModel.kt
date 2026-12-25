@@ -4,6 +4,8 @@ import android.app.Application
 import androidx.lifecycle.viewModelScope
 import app.cash.copper.flow.mapToList
 import app.cash.copper.flow.observeQuery
+import java.text.Collator
+import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -25,8 +27,6 @@ import org.totschnig.myexpenses.provider.TransactionProvider
 import org.totschnig.myexpenses.util.ICurrencyFormatter
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import org.totschnig.myexpenses.viewmodel.data.Currency
-import java.text.Collator
-import javax.inject.Inject
 
 open class CurrencyViewModel(application: Application) :
     ContentResolvingAndroidViewModel(application) {
@@ -51,8 +51,12 @@ open class CurrencyViewModel(application: Application) :
 
     val currencies: Flow<List<Currency>>
         get() = contentResolver.observeQuery(
-            TransactionProvider.CURRENCIES_URI, null, null, null,
-            KEY_CODE, true
+            TransactionProvider.CURRENCIES_URI,
+            null,
+            null,
+            null,
+            KEY_CODE,
+            true
         )
             .mapToList(dispatcher = coroutineDispatcher) {
                 Currency.create(
@@ -64,7 +68,7 @@ open class CurrencyViewModel(application: Application) :
 
     val usedCurrencies: StateFlow<List<Pair<CurrencyUnit, CurrencyUnit>>> by lazy {
         contentResolver.observeQuery(
-            TransactionProvider.DYNAMIC_CURRENCIES_URI,
+            TransactionProvider.DYNAMIC_CURRENCIES_URI
         ).mapToList(dispatcher = coroutineDispatcher) {
             currencyContext[it.getString(0)] to currencyContext[it.getString(1)]
         }
@@ -107,7 +111,14 @@ open class CurrencyViewModel(application: Application) :
     ) {
         viewModelScope.launch {
             val (_, accountsUpdated) = repository.updateCurrency(
-                id, currency, symbol, label, fractionDigits, oldCode, commodityType, oldFractionDigits
+                id,
+                currency,
+                symbol,
+                label,
+                fractionDigits,
+                oldCode,
+                commodityType,
+                oldFractionDigits
             )
             currencyContext.invalidate(currency)
             currencyFormatter.invalidate(getApplication<Application>().contentResolver, currency)

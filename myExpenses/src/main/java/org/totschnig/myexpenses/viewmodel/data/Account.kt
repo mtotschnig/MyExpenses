@@ -1,6 +1,8 @@
 package org.totschnig.myexpenses.viewmodel.data
 
 import android.database.Cursor
+import java.io.Serializable
+import java.math.BigDecimal
 import org.totschnig.myexpenses.adapter.IdHolder
 import org.totschnig.myexpenses.model.AccountFlag
 import org.totschnig.myexpenses.model.AccountType
@@ -20,8 +22,6 @@ import org.totschnig.myexpenses.provider.getInt
 import org.totschnig.myexpenses.provider.getLong
 import org.totschnig.myexpenses.provider.getLongOrNull
 import org.totschnig.myexpenses.provider.getString
-import java.io.Serializable
-import java.math.BigDecimal
 
 data class Account(
     override val id: Long,
@@ -33,11 +33,9 @@ data class Account(
     val isDynamic: Boolean,
     val flag: AccountFlag,
     val exchangeRate: BigDecimal,
-    var currentBalance: Long,
+    var currentBalance: Long
 ) : IdHolder, Serializable {
-    override fun toString(): String {
-        return label
-    }
+    override fun toString(): String = label
 
     companion object {
         fun fromCursor(cursor: Cursor, currencyContext: CurrencyContext): Account {

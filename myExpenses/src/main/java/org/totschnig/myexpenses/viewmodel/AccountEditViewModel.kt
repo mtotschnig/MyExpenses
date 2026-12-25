@@ -6,7 +6,12 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.liveData
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.launch
-import org.totschnig.myexpenses.db2.*
+import org.totschnig.myexpenses.db2.loadAccount
+import org.totschnig.myexpenses.db2.loadActiveTagsForAccount
+import org.totschnig.myexpenses.db2.saveActiveTagsForAccount
+import org.totschnig.myexpenses.db2.storeExchangeRate
+import org.totschnig.myexpenses.db2.toContentValues
+import org.totschnig.myexpenses.db2.updateAccount
 import org.totschnig.myexpenses.model.CurrencyUnit
 import org.totschnig.myexpenses.model2.Account
 
@@ -18,8 +23,8 @@ private const val EXCLUDE_FROM_TOTALS_KEY = "excludeFromTotals"
 private const val DYNAMIC_EXCHANGE_RATES_KEY = "dynamicExchangeRates"
 private const val UUID_KEY = "uuid"
 
-class AccountEditViewModel(application: Application, savedStateHandle: SavedStateHandle)
-    : TagHandlingViewModel(application, savedStateHandle) {
+class AccountEditViewModel(application: Application, savedStateHandle: SavedStateHandle) :
+    TagHandlingViewModel(application, savedStateHandle) {
 
     var dataLoaded: Boolean
         get() = savedStateHandle.get<Boolean>(DATA_LOADED_KEY) ?: false
@@ -67,27 +72,35 @@ class AccountEditViewModel(application: Application, savedStateHandle: SavedStat
         }
     }
 
-    fun save(accountIn: Account): LiveData<Result<Pair<Long, String>>> = liveData(context = coroutineContext()) {
-        emit(kotlin.runCatching {
-            val account = if (accountIn.id == 0L) {
-                accountIn.createIn(repository)
-            } else {
-                repository.updateAccount(accountIn.id, accountIn.toContentValues())
-                accountIn
-            }
-            licenceHandler.updateNewAccountEnabled()
-            updateTransferShortcut()
-            repository.saveActiveTagsForAccount(tagsLiveData.value?.map { it.id }, account.id)
-            val homeCurrency = currencyContext.homeCurrencyUnit
-            if (account.currency != homeCurrency.code) {
-                repository.storeExchangeRate(
-                    account.id,
-                    account.exchangeRate,
-                    account.currency,
-                    homeCurrency.code
-                )
-            }
-            account.id to account.uuid!!
-        })
-    }
+    fun save(accountIn: Account): LiveData<Result<Pair<Long, String>>> =
+        liveData(context = coroutineContext()) {
+            emit(
+                kotlin.runCatching {
+                    val account = if (accountIn.id == 0L) {
+                        accountIn.createIn(repository)
+                    } else {
+                        repository.updateAccount(accountIn.id, accountIn.toContentValues())
+                        accountIn
+                    }
+                    licenceHandler.updateNewAccountEnabled()
+                    updateTransferShortcut()
+                    repository.saveActiveTagsForAccount(
+                        tagsLiveData.value?.map {
+                            it.id
+                        },
+                        account.id
+                    )
+                    val homeCurrency = currencyContext.homeCurrencyUnit
+                    if (account.currency != homeCurrency.code) {
+                        repository.storeExchangeRate(
+                            account.id,
+                            account.exchangeRate,
+                            account.currency,
+                            homeCurrency.code
+                        )
+                    }
+                    account.id to account.uuid!!
+                }
+            )
+        }
 }

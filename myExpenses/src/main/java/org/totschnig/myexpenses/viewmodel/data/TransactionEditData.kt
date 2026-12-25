@@ -3,6 +3,8 @@ package org.totschnig.myexpenses.viewmodel.data
 import android.content.Context
 import android.os.Parcelable
 import androidx.annotation.VisibleForTesting
+import java.time.LocalDate
+import java.time.LocalDateTime
 import kotlinx.parcelize.IgnoredOnParcel
 import kotlinx.parcelize.Parcelize
 import org.totschnig.myexpenses.R
@@ -20,14 +22,12 @@ import org.totschnig.myexpenses.provider.SPLIT_CATID
 import org.totschnig.myexpenses.ui.DisplayParty
 import org.totschnig.myexpenses.util.ICurrencyFormatter
 import org.totschnig.myexpenses.util.formatMoney
-import java.time.LocalDate
-import java.time.LocalDateTime
 
 @Parcelize
 data class PlanLoadedData(
     val id: Long,
     val dtStart: Long,
-    val rRule: String?,
+    val rRule: String?
 ) : Parcelable
 
 @Parcelize
@@ -35,13 +35,13 @@ data class InitialPlanData(
     val title: String?,
     val recurrence: Recurrence,
     val date: LocalDate,
-    val uuid: String,
+    val uuid: String
 ) : Parcelable
 
 @Parcelize
 data class PlanEditData(
     val isPlanExecutionAutomatic: Boolean,
-    val planExecutionAdvance: Int,
+    val planExecutionAdvance: Int
 ) : Parcelable
 
 @Parcelize
@@ -50,14 +50,14 @@ data class TemplateEditData(
     val title: String = "",
     val defaultAction: Template.Action = Template.Action.EDIT,
     val planEditData: PlanEditData? = null,
-    val plan: PlanLoadedData? = null,
+    val plan: PlanLoadedData? = null
 ) : Parcelable
 
 @Parcelize
 data class TransferEditData(
     val transferAccountId: Long = 0L,
     val transferPeer: Long? = null,
-    val transferAmount: Money? = null,
+    val transferAmount: Money? = null
 ) : Parcelable
 
 @Parcelize
@@ -72,7 +72,7 @@ data class TransactionEditData(
     val categoryPath: String? = null,
     val categoryIcon: String? = null,
     val accountId: Long,
-    val tags: List<Tag> = emptyList(), //only used for split parts
+    val tags: List<Tag> = emptyList(), // only used for split parts
     val methodId: Long? = null,
     val methodLabel: String? = null,
     val originalAmount: Money? = null,
@@ -142,7 +142,7 @@ data class TransactionEditResult(
     val amount: Long,
     val initialPlanId: Long?,
     val transferPeer: Long? = null,
-    val transferAmount: Long? = null,
+    val transferAmount: Long? = null
 )
 
 @VisibleForTesting
@@ -157,7 +157,7 @@ fun compileDescription(
     payeeName: String?,
     methodId: Long?,
     methodLabel: String?,
-    uuid: String,
+    uuid: String
 ) = buildString {
     append(ctx.getString(R.string.amount))
     append(" : ")
@@ -176,7 +176,7 @@ fun compileDescription(
         append("\n")
     }
 
-    //comment
+    // comment
     if (comment?.isNotEmpty() == true) {
         append(ctx.getString(R.string.notes))
         append(" : ")
@@ -184,7 +184,7 @@ fun compileDescription(
         append("\n")
     }
 
-    //payee
+    // payee
     if (payeeName != null) {
         append(
             ctx.getString(
@@ -196,7 +196,7 @@ fun compileDescription(
         append("\n")
     }
 
-    //Method
+    // Method
     if (methodId != null) {
         append(ctx.getString(R.string.method))
         append(" : ")

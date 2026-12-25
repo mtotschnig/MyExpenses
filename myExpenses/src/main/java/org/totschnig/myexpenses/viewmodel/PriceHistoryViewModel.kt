@@ -10,6 +10,13 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.liveData
 import androidx.lifecycle.viewModelScope
 import app.cash.copper.flow.observeQuery
+import java.io.IOException
+import java.io.OutputStreamWriter
+import java.math.BigDecimal
+import java.nio.charset.StandardCharsets
+import java.time.LocalDate
+import java.time.format.DateTimeParseException
+import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -43,13 +50,6 @@ import org.totschnig.myexpenses.util.io.displayName
 import org.totschnig.myexpenses.util.safeMessage
 import org.totschnig.myexpenses.viewmodel.data.Price
 import timber.log.Timber
-import java.io.IOException
-import java.io.OutputStreamWriter
-import java.math.BigDecimal
-import java.nio.charset.StandardCharsets
-import java.time.LocalDate
-import java.time.format.DateTimeParseException
-import javax.inject.Inject
 
 class PriceHistoryViewModel(application: Application, val savedStateHandle: SavedStateHandle) :
     ContentResolvingAndroidViewModel(application) {
@@ -142,10 +142,9 @@ class PriceHistoryViewModel(application: Application, val savedStateHandle: Save
             .stateIn(viewModelScope, SharingStarted.WhileSubscribedWithTimeout, emptyMap())
     }
 
-
     fun List<Price>.fillInMissingDates(
         start: LocalDate? = null,
-        end: LocalDate? = null,
+        end: LocalDate? = null
     ): Map<LocalDate, Price?> {
         val seed = start ?: LocalDate.now()
 
@@ -166,7 +165,6 @@ class PriceHistoryViewModel(application: Application, val savedStateHandle: Save
             )
         }
 
-
     fun savePrice(date: LocalDate, value: BigDecimal): LiveData<Int> =
         liveData(context = coroutineContext()) {
             emit(
@@ -182,7 +180,7 @@ class PriceHistoryViewModel(application: Application, val savedStateHandle: Save
 
     suspend fun loadFromNetwork(
         source: ExchangeRateApi,
-        date: LocalDate,
+        date: LocalDate
     ) = exchangeRateHandler.loadFromNetwork(
         source,
         date,
@@ -193,10 +191,13 @@ class PriceHistoryViewModel(application: Application, val savedStateHandle: Save
     suspend fun loadTimeSeries(
         source: ExchangeRateApi,
         start: LocalDate,
-        end: LocalDate,
+        end: LocalDate
     ) {
-        val except  = if (source.hasTimeSeriesRequest) emptySet() else
-            pricesWithMissingDates.value.filter { it.key in start..end  && it.value != null }.keys
+        val except = if (source.hasTimeSeriesRequest) {
+            emptySet()
+        } else {
+            pricesWithMissingDates.value.filter { it.key in start..end && it.value != null }.keys
+        }
         Timber.d("loadTimeSeries skip : ${except.joinToString()}")
         val (count, exception) = exchangeRateHandler.loadTimeSeries(
             source,
@@ -207,9 +208,11 @@ class PriceHistoryViewModel(application: Application, val savedStateHandle: Save
             baseCurrency
         )
         _batchDownloadResult.update {
-            getString(R.string.batch_download_result, count) + (exception?.let {
-                " " + it.safeMessage
-            } ?: "")
+            getString(R.string.batch_download_result, count) + (
+                exception?.let {
+                    " " + it.safeMessage
+                } ?: ""
+                )
         }
     }
 
@@ -223,7 +226,8 @@ class PriceHistoryViewModel(application: Application, val savedStateHandle: Save
                     AppDirHelper.timeStampedFile(
                         destDir,
                         fileName,
-                        ExportFormat.CSV.mimeType, "csv"
+                        ExportFormat.CSV.mimeType,
+                        "csv"
                     ) ?: throw createFileFailure(context, destDir, fileName)
                 }.mapCatching {
                     context.contentResolver.openOutputStream(it.uri, "w").use {
@@ -259,7 +263,9 @@ class PriceHistoryViewModel(application: Application, val savedStateHandle: Save
                                 try {
                                     val parts = line.split(',')
                                     if (parts.size < 2) { // Expecting at least Date, Source, Value
-                                        Timber.w("Skipping malformed CSV line ${index + 2}: $line - Not enough parts")
+                                        Timber.w(
+                                            "Skipping malformed CSV line ${index + 2}: $line - Not enough parts"
+                                        )
                                         failedLines++
                                         return@forEachIndexed
                                     }
@@ -268,7 +274,9 @@ class PriceHistoryViewModel(application: Application, val savedStateHandle: Save
                                     val valueString = parts[1].trim()
 
                                     if (dateString.isBlank() || valueString.isBlank()) {
-                                        Timber.w("Skipping malformed CSV line ${index + 2}: $line - Empty parts")
+                                        Timber.w(
+                                            "Skipping malformed CSV line ${index + 2}: $line - Empty parts"
+                                        )
                                         failedLines++
                                         return@forEachIndexed
                                     }
@@ -284,7 +292,6 @@ class PriceHistoryViewModel(application: Application, val savedStateHandle: Save
                                         value
                                     )
                                     importedCount++
-
                                 } catch (e: DateTimeParseException) {
                                     Timber.e(
                                         e,
@@ -311,10 +318,22 @@ class PriceHistoryViewModel(application: Application, val savedStateHandle: Save
                     if (importedCount > 0 || failedLines > 0) {
                         buildString {
                             if (importedCount > 0) {
-                                appendLine(context.resources.getQuantityString(R.plurals.import_prices_success_message, importedCount, importedCount))
+                                appendLine(
+                                    context.resources.getQuantityString(
+                                        R.plurals.import_prices_success_message,
+                                        importedCount,
+                                        importedCount
+                                    )
+                                )
                             }
                             if (failedLines > 0) {
-                                appendLine(context.resources.getQuantityString(R.plurals.import_prices_failure_message, failedLines, failedLines))
+                                appendLine(
+                                    context.resources.getQuantityString(
+                                        R.plurals.import_prices_failure_message,
+                                        failedLines,
+                                        failedLines
+                                    )
+                                )
                             }
                         }
                     } else {

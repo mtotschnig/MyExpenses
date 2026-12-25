@@ -3,6 +3,8 @@ package org.totschnig.myexpenses.viewmodel.data
 import android.content.Context
 import android.database.Cursor
 import android.os.Parcelable
+import java.io.Serializable
+import java.util.Locale
 import kotlinx.parcelize.IgnoredOnParcel
 import kotlinx.parcelize.Parcelize
 import org.totschnig.myexpenses.model.CurrencyEnum
@@ -13,14 +15,12 @@ import org.totschnig.myexpenses.provider.getIntIfExistsOr0
 import org.totschnig.myexpenses.provider.getString
 import org.totschnig.myexpenses.provider.getStringOrNull
 import org.totschnig.myexpenses.util.Utils
-import java.io.Serializable
-import java.util.Locale
 
 @Parcelize
 data class Currency(
     val code: String,
     val displayName: String,
-    val usages: Int = 0,
+    val usages: Int = 0
 ) : Parcelable, Serializable {
     @IgnoredOnParcel
     val sortClass = when {
@@ -52,7 +52,7 @@ data class Currency(
             return Currency(
                 code = code,
                 displayName = label ?: findDisplayName(code, locale),
-                usages = usages,
+                usages = usages
             )
         }
 
