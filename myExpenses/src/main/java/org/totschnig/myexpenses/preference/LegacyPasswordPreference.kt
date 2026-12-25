@@ -5,7 +5,8 @@ import android.util.AttributeSet
 import androidx.preference.DialogPreference
 import org.totschnig.myexpenses.R
 
-class LegacyPasswordPreference(context: Context, attrs: AttributeSet) : DialogPreference(context, attrs) {
+class LegacyPasswordPreference(context: Context, attrs: AttributeSet) :
+    DialogPreference(context, attrs) {
 
     private var valueSet = false
 

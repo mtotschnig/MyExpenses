@@ -4,8 +4,6 @@ import android.content.Context
 import android.util.AttributeSet
 import androidx.fragment.app.FragmentActivity
 import androidx.preference.Preference
-import org.totschnig.myexpenses.util.timeFormatter
-import org.totschnig.myexpenses.util.ui.preferredTimePickerBuilder
 import java.time.Clock
 import java.time.Duration
 import java.time.LocalDate
@@ -13,6 +11,8 @@ import java.time.LocalTime
 import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.time.temporal.ChronoUnit
+import org.totschnig.myexpenses.util.timeFormatter
+import org.totschnig.myexpenses.util.ui.preferredTimePickerBuilder
 
 class TimePreference(context: Context, attrs: AttributeSet) : Preference(context, attrs) {
     private val hour: Int
@@ -67,9 +67,11 @@ class TimePreference(context: Context, attrs: AttributeSet) : Preference(context
             clock: Clock = Clock.systemDefaultZone()
         ): Long {
             val now = clock.instant()
-            val scheduledTime = ZonedDateTime.of(LocalDate.now(), LocalTime.of(hh, mm), ZoneId.systemDefault()).toInstant().let {
-                if (now > it) it.plus(1, ChronoUnit.DAYS) else it
-            }
+            val scheduledTime =
+                ZonedDateTime.of(LocalDate.now(), LocalTime.of(hh, mm), ZoneId.systemDefault())
+                    .toInstant().let {
+                        if (now > it) it.plus(1, ChronoUnit.DAYS) else it
+                    }
             return Duration.between(now, scheduledTime).toMillis()
         }
     }

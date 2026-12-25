@@ -1,5 +1,6 @@
 package org.totschnig.myexpenses.preference
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.content.res.TypedArray
 import android.text.InputType
@@ -11,7 +12,6 @@ import org.totschnig.myexpenses.R
 class EditNumberPreference(context: Context, attrs: AttributeSet) :
     EditTextPreference(context, attrs) {
 
-
     private var value: Int = 0
     private val min: Int
     private val max: Int
@@ -20,7 +20,7 @@ class EditNumberPreference(context: Context, attrs: AttributeSet) :
         setOnBindEditTextListener {
             it.inputType = InputType.TYPE_CLASS_NUMBER
         }
-
+        @SuppressLint("UseKtx")
         with(context.obtainStyledAttributes(attrs, R.styleable.EditNumberPreference, 0, 0)) {
             min = getInt(R.styleable.EditNumberPreference_min, 0)
             max = getInt(R.styleable.EditNumberPreference_android_max, Int.MAX_VALUE)
@@ -38,7 +38,7 @@ class EditNumberPreference(context: Context, attrs: AttributeSet) :
     override fun setText(text: String?) {
         try {
             text?.toInt()
-        } catch (e: NumberFormatException) {
+        } catch (_: NumberFormatException) {
             null
         }
             ?.coerceAtLeast(min)
@@ -62,7 +62,9 @@ class EditNumberPreference(context: Context, attrs: AttributeSet) :
                 )
 
                 hasMin -> ">= $min"
+
                 hasMax -> "<= $max"
+
                 else -> null
             }?.let {
                 TextUtils.concat(super.getTitle(), " (", it, ")")

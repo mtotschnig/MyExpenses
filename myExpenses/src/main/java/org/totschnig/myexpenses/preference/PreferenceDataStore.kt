@@ -8,6 +8,8 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.preference.ListPreference
 import androidx.preference.Preference
 import androidx.preference.TwoStatePreference
+import java.io.IOException
+import javax.inject.Inject
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
@@ -19,8 +21,6 @@ import kotlinx.coroutines.launch
 import org.totschnig.myexpenses.dialog.MenuItem
 import org.totschnig.myexpenses.provider.KEY_DYNAMIC
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
-import java.io.IOException
-import javax.inject.Inject
 
 // datastore/datastore-sampleapp/src/main/java/com/example/datastoresampleapp/SettingsFragment.kt
 class PreferenceDataStore @Inject constructor(private val dataStore: DataStore<Preferences>) {
@@ -29,10 +29,10 @@ class PreferenceDataStore @Inject constructor(private val dataStore: DataStore<P
     suspend fun handleToggle(preference: TwoStatePreference) {
         val prefKey = booleanPreferencesKey(preference.key)
         val value = dataStore.data.first()[prefKey]
-            ?: preference.isChecked //this gives us defaultValue from XML if no value is persisted yet
+            // this gives us defaultValue from XML if no value is persisted yet
+            ?: preference.isChecked
 
         with(preference) {
-
             isChecked = value
             isEnabled = true
 
@@ -52,21 +52,20 @@ class PreferenceDataStore @Inject constructor(private val dataStore: DataStore<P
                 isChecked = it[prefKey] == true
                 isEnabled = true
             }
-
         }
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)
     suspend fun handleList(
         preference: ListPreference,
-        onChanged: ((String) -> Unit)? = null,
+        onChanged: ((String) -> Unit)? = null
     ) {
         val prefKey = stringPreferencesKey(preference.key)
         val value = dataStore.data.first()[prefKey]
-            ?: preference.value ////this gives us defaultValue from XML if no value is persisted yet
+            // this gives us defaultValue from XML if no value is persisted yet
+            ?: preference.value
 
         with(preference) {
-
             setValue(value)
             isEnabled = true
 
@@ -89,7 +88,6 @@ class PreferenceDataStore @Inject constructor(private val dataStore: DataStore<P
                 setValue(it[prefKey])
                 isEnabled = true
             }
-
         }
     }
 }
@@ -131,7 +129,7 @@ val DataStore<Preferences>.dynamicExchangeRatesPerAccount: Flow<Boolean>
     get() = dynamicExchangeRates.map { it == KEY_DYNAMIC }
 
 fun DataStore<Preferences>.menu(
-    menuContext: MenuItem.MenuContext,
+    menuContext: MenuItem.MenuContext
 ): Flow<List<MenuItem>?> = data
     .map { preferences ->
         preferences[menuContext.prefKey]?.let { MenuItem.mapper.fromPreference(it) }
@@ -139,7 +137,7 @@ fun DataStore<Preferences>.menu(
 
 suspend fun DataStore<Preferences>.persistMenu(
     menuContext: MenuItem.MenuContext,
-    data: List<MenuItem>,
+    data: List<MenuItem>
 ) {
     edit { preferences ->
         preferences[menuContext.prefKey] = MenuItem.mapper.toPreference(data)

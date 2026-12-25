@@ -1,21 +1,19 @@
 package org.totschnig.myexpenses.preference
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.content.res.TypedArray
 import android.util.AttributeSet
-import android.util.Log
 import android.view.KeyEvent
-import android.view.View
 import android.widget.SeekBar
 import android.widget.TextView
 import androidx.preference.Preference
 import androidx.preference.PreferenceViewHolder
-import androidx.preference.SeekBarPreference
-import org.totschnig.myexpenses.R
 import androidx.preference.R as RP
+import org.totschnig.myexpenses.R
 
-//inspired by https://gist.github.com/mtotschnig/bfc7966d41c67f2aa0be140214e7a1a4
-//licenced under MIT LICENCE https://gist.github.com/mtotschnig/bfc7966d41c67f2aa0be140214e7a1a4#file-license
+// inspired by https://gist.github.com/mtotschnig/bfc7966d41c67f2aa0be140214e7a1a4
+// licenced under MIT LICENCE https://gist.github.com/mtotschnig/bfc7966d41c67f2aa0be140214e7a1a4#file-license
 
 class FloatSeekBarPreference(context: Context, attrs: AttributeSet) :
     Preference(context, attrs), SeekBar.OnSeekBarChangeListener {
@@ -31,8 +29,9 @@ class FloatSeekBarPreference(context: Context, attrs: AttributeSet) :
     private var newValue = 0F
 
     init {
-        layoutResource = androidx.preference.R.layout.preference_widget_seekbar_material
+        layoutResource = RP.layout.preference_widget_seekbar_material
 
+        @SuppressLint("UseKtx")
         val ta = context.obtainStyledAttributes(attrs, R.styleable.FloatSeekBarPreference, 0, 0)
         minValue = ta.getFloat(R.styleable.FloatSeekBarPreference_minValue, 0F)
         maxValue = ta.getFloat(R.styleable.FloatSeekBarPreference_maxValue, 1F)
@@ -42,7 +41,6 @@ class FloatSeekBarPreference(context: Context, attrs: AttributeSet) :
         }
         ta.recycle()
     }
-
 
     override fun onGetDefaultValue(ta: TypedArray, i: Int): Any {
         defaultValue = ta.getFloat(i, 0F)
@@ -63,8 +61,8 @@ class FloatSeekBarPreference(context: Context, attrs: AttributeSet) :
 
         with(holder.findViewById(RP.id.seekbar) as SeekBar) {
             setOnSeekBarChangeListener(this@FloatSeekBarPreference)
-            //copied from SeekBarPreference
-            holder.itemView.setOnKeyListener { v, keyCode, event ->
+            // copied from SeekBarPreference
+            holder.itemView.setOnKeyListener { _, keyCode, event ->
                 when {
                     event.action != KeyEvent.ACTION_DOWN -> false
 

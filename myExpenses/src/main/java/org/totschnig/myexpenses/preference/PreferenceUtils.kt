@@ -2,11 +2,13 @@ package org.totschnig.myexpenses.preference
 
 fun shouldStartAutoFill(prefHandler: PrefHandler) = with(prefHandler) {
     getBoolean(PrefKey.AUTO_FILL_SWITCH, false) &&
-            (getBoolean(PrefKey.AUTO_FILL_AMOUNT, true)
-                    || getBoolean(PrefKey.AUTO_FILL_CATEGORY, true)
-                    || getBoolean(PrefKey.AUTO_FILL_COMMENT, true)
-                    || getBoolean(PrefKey.AUTO_FILL_METHOD, true)
-                    || getString(PrefKey.AUTO_FILL_ACCOUNT, "aggregate") != "never")
+        (
+            getBoolean(PrefKey.AUTO_FILL_AMOUNT, true) ||
+                getBoolean(PrefKey.AUTO_FILL_CATEGORY, true) ||
+                getBoolean(PrefKey.AUTO_FILL_COMMENT, true) ||
+                getBoolean(PrefKey.AUTO_FILL_METHOD, true) ||
+                getString(PrefKey.AUTO_FILL_ACCOUNT, "aggregate") != "never"
+            )
 }
 
 fun shouldStartAutoFillWithFocus(prefHandler: PrefHandler) = with(prefHandler) {
@@ -19,4 +21,4 @@ fun enableAutoFill(prefHandler: PrefHandler) {
 }
 
 fun disableAutoFill(prefHandler: PrefHandler) =
-        prefHandler.putBoolean(PrefKey.AUTO_FILL_SWITCH, false)
+    prefHandler.putBoolean(PrefKey.AUTO_FILL_SWITCH, false)

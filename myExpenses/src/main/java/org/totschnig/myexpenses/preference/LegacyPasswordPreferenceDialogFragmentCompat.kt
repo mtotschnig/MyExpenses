@@ -17,7 +17,9 @@ import org.totschnig.myexpenses.MyApplication
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.util.Utils
 
-class LegacyPasswordPreferenceDialogFragmentCompat : PreferenceDialogFragmentCompat(), TextWatcher,
+class LegacyPasswordPreferenceDialogFragmentCompat :
+    PreferenceDialogFragmentCompat(),
+    TextWatcher,
     CompoundButton.OnCheckedChangeListener {
     private var boolProtectOrig = false
     private var boolProtect = false
@@ -110,11 +112,11 @@ class LegacyPasswordPreferenceDialogFragmentCompat : PreferenceDialogFragmentCom
             btn.setEnabled(false)
         } else {
             if (strPass1 == strPass2) {
-                password2Wrapper.setError(null)
+                password2Wrapper.error = null
                 btn.setEnabled(true)
             } else {
                 if (strPass2 != "") {
-                    password2Wrapper.setError(getString(R.string.pref_password_not_equal))
+                    password2Wrapper.error = getString(R.string.pref_password_not_equal)
                 }
                 btn.setEnabled(false)
             }
@@ -123,9 +125,11 @@ class LegacyPasswordPreferenceDialogFragmentCompat : PreferenceDialogFragmentCom
 
     companion object {
         fun newInstance(key: String) = LegacyPasswordPreferenceDialogFragmentCompat().apply {
-            setArguments(Bundle(1).apply {
-                putString(ARG_KEY, key)
-            })
+            setArguments(
+                Bundle(1).apply {
+                    putString(ARG_KEY, key)
+                }
+            )
         }
     }
 }

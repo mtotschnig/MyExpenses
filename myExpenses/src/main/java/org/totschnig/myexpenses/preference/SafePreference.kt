@@ -6,8 +6,8 @@ import android.content.Context
 import android.util.AttributeSet
 import android.widget.Toast
 import androidx.preference.Preference
-import org.totschnig.myexpenses.util.safeMessage
 import java.lang.Exception
+import org.totschnig.myexpenses.util.safeMessage
 
 class SafePreference(
     context: Context,
