@@ -24,4 +24,5 @@
     <string name="encryption_remediation_notice_summary">Šifriranje za sigurnosne kopije zaštićene lozinkom i sinkronizaciju u oblaku pojačano je u verziji 4.1.7. Postojeće sigurnosne kopije i pozadinski sustavi sinkronizacije nastavljaju raditi bez poteškoća — samo provjerite da svi sinkronizirani uređaji koriste verziju 4.1.7 ili noviju. Ako imate povećane sigurnosne zahtjeve ili ste ranije koristili slabu lozinku, po želji možete zamijeniti sigurnosne kopije starije od 4.1.7 i postaviti novi šifrirani sustav sinkronizacije prije uklanjanja starih.</string>
     <string name="whats_new_419_1">Grupno ažuriranje statusa: označite više odabranih transakcija kao odobrene ili neusklađene odjednom.</string>
     <string name="whats_new_419_2">Grupna promjena iznosa: ažurirajte iznos više odabranih transakcija odjednom, uz opcionalno dupliciranje.</string>
+    <string name="whats_new_382">Funkcija %1$s se može pozvati iz widgeta %2$s.</string>
 </resources>
