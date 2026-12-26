@@ -247,7 +247,7 @@ class HelpDialogHelper(val context: Context, val extra: CharSequence? = null) : 
 
     override fun getDrawable(name: String) = (
         if (name.startsWith("icon:")) {
-            IIconInfo.resolveIcon(name.substringAfter(':'))?.asDrawable(context)
+            IIconInfo.resolveIcon(context.resources, name.substringAfter(':'))?.asDrawable(context)
         } else {
             try {
                 // Keeping the legacy attribute reference in order to not have to update all translations

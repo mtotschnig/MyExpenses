@@ -376,7 +376,8 @@ abstract class TransactionDelegate(
             viewBinding.ClearCategory.visibility = View.VISIBLE
         }
         val startDrawable = categoryIcon?.let {
-            IIconInfo.resolveIcon(it)?.asDrawable(context, androidx.appcompat.R.attr.colorPrimary)
+            IIconInfo.resolveIcon(context.resources, it)
+                ?.asDrawable(context, androidx.appcompat.R.attr.colorPrimary)
         }
         viewBinding.Category.setCompoundDrawablesRelativeWithIntrinsicBounds(
             startDrawable,

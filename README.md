@@ -53,7 +53,7 @@ Credits
 - [Donut](https://github.com/futuredapp/donut)
 - [Copper](https://github.com/cashapp/copper)
 - [andOTP](https://github.com/andOTP/andOTP) (EncryptionHelper)
-- [Font-Awesome](https://github.com/FortAwesome/Font-Awesome) (Category Icons)
+- [Font-Awesome](https://github.com/FortAwesome/Font-Awesome) (7.3.1, Category Icons)
 - [PageIndicatorView](https://github.com/romandanylyk/PageIndicatorView)
 - [FlexboxLayout](https://github.com/google/flexbox-layout)
 - [Android Image Cropper](https://github.com/ArthurHub/Android-Image-Cropper)

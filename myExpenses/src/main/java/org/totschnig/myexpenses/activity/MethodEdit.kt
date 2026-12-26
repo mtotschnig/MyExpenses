@@ -192,7 +192,7 @@ class MethodEdit : EditActivity(), CompoundButton.OnCheckedChangeListener, OnIco
     private fun configureIcon() {
         binding.Icon.setCompoundDrawablesRelativeWithIntrinsicBounds(
             icon?.let {
-                IIconInfo.resolveIcon(it)?.asDrawable(
+                IIconInfo.resolveIcon(resources, it)?.asDrawable(
                     this,
                     androidx.appcompat.R.attr.colorPrimary
                 )

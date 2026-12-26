@@ -82,7 +82,7 @@ class TransactionListComposeDialogFragment :
                 }
             )
             loadingInfo.icon?.let {
-                IIconInfo.resolveIcon(it)?.asDrawable(requireContext())
+                IIconInfo.resolveIcon(resources, it)?.asDrawable(requireContext())
             }?.let { setIcon(it) }
         }
     }

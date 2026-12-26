@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ScrollableTabRow
 import androidx.compose.material3.Surface
@@ -41,10 +42,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.booleanResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -54,7 +61,6 @@ import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.viewmodel.data.ExtraIcons
 import org.totschnig.myexpenses.viewmodel.data.IIconInfo
 import org.totschnig.myexpenses.viewmodel.data.IconCategory
-import org.totschnig.myexpenses.viewmodel.data.values
 import timber.log.Timber
 
 @Composable
@@ -71,10 +77,10 @@ fun IconSelector(
     onIconSelected: (String) -> Unit
 ) {
     val resources = LocalResources.current
-    val categories = IconCategory.values
+    val categories = remember(resources) { IconCategory.load(resources) }
     var selectedTabIndex by rememberSaveable { mutableIntStateOf(1) }
     var searchTerm by rememberSaveable { mutableStateOf("") }
-    val icons = remember {
+    val icons = remember(categories) {
         derivedStateOf {
             (
                 if (selectedTabIndex > 0) {
@@ -90,7 +96,7 @@ fun IconSelector(
                     }
                 }
                 )
-                .map { Triple(it.key, it.value, resources.getString(it.value.label)) }
+                .map { Triple(it.key, it.value, it.value.label(resources)) }
                 .sortedBy { it.third }
         }
     }
@@ -193,13 +199,52 @@ fun CategoryTab(
             .focusable(),
         selected = selected,
         onClick = onclick,
-        text = { Text(text = stringResource(category.label)) }
+        text = { Text(text = category.label) }
     )
     LaunchedEffect(selected) {
         if (selected) {
             focusRequester.requestFocus()
         }
     }
+}
+
+@Composable
+fun IconPicker(
+    icon: MutableState<String?>
+) {
+    val showIconSelection = rememberSaveable { mutableStateOf(false) }
+    val resources = LocalResources.current
+    val iconLabel = stringResource(id = R.string.icon)
+    val selectLabel = stringResource(id = R.string.select)
+    val iconKey = icon.value
+    val iconInfo = remember(resources, iconKey) {
+        iconKey?.let { IIconInfo.resolveIcon(resources, it) }
+    }
+    val selectedIconName = remember(resources, iconInfo) {
+        iconInfo?.label(resources)
+    }
+
+    Text(
+        text = iconLabel,
+        modifier = Modifier.clearAndSetSemantics {}
+    )
+    Button(
+        onClick = { showIconSelection.value = true },
+        modifier = Modifier.semantics {
+            contentDescription = iconLabel
+            if (selectedIconName != null) {
+                stateDescription = selectedIconName
+            }
+            onClick(label = selectLabel, action = null)
+        }
+    ) {
+        when {
+            iconInfo != null -> Icon(iconInfo)
+            iconKey != null -> Text(color = Color.Red, text = iconKey)
+            else -> Text(selectLabel)
+        }
+    }
+    IconSelectorDialog(showIconSelection, icon)
 }
 
 @Composable

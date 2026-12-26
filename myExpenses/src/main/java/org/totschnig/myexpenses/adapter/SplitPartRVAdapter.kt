@@ -67,7 +67,8 @@ class SplitPartRVAdapter(
         fun bind(transaction: SplitPart) {
             transaction.icon?.let {
                 binding.icon.setImageDrawable(
-                    IIconInfo.resolveIcon(it)?.asDrawable(binding.root.context)
+                    IIconInfo.resolveIcon(binding.root.resources, it)
+                        ?.asDrawable(binding.root.context)
                 )
             }
             binding.amount.apply {
