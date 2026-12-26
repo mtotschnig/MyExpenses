@@ -30,7 +30,8 @@ import org.totschnig.myexpenses.model.CrStatus
 import org.totschnig.myexpenses.ui.DateButton
 import org.totschnig.myexpenses.viewmodel.data.Account
 import org.totschnig.myexpenses.viewmodel.data.Currency
-import org.totschnig.myexpenses.viewmodel.data.FontAwesomeIcons
+import org.totschnig.myexpenses.viewmodel.data.IIconInfo
+import org.totschnig.myexpenses.viewmodel.data.IconInfo
 import org.totschnig.myexpenses.viewmodel.data.PaymentMethod
 
 fun withMethod(label: String): Matcher<Any> =
@@ -181,20 +182,13 @@ fun withChain(id: Int, ancestor1: Int, ancestor2: Int) =
         )
     )
 
-fun dateButtonHasDate(expectedDate: LocalDate): Matcher<View> {
-    return object : TypeSafeMatcher<View>() {
-        override fun describeTo(description: Description?) {
-            description?.appendText("DateButton has date: ")
-            description?.appendValue(expectedDate.toString())
-        }
-
-        override fun matchesSafely(item: View?): Boolean {
-            if (item !is DateButton) {
-                return false
-            }
-            return item.date == expectedDate
-        }
+fun dateButtonHasDate(expectedDate: LocalDate): Matcher<View> = object : TypeSafeMatcher<View>() {
+    override fun describeTo(description: Description?) {
+        description?.appendText("DateButton has date: ")
+        description?.appendValue(expectedDate.toString())
     }
+
+    override fun matchesSafely(item: View?) = item is DateButton && item.date == expectedDate
 }
 
 fun withDrawableState(state: Int): Matcher<View> {
@@ -223,7 +217,7 @@ fun withDrawableState(state: Int): Matcher<View> {
 </Uri> */
 fun uriStartsWith(uriPrefix: String?): Matcher<Uri> = object : TypeSafeMatcher<Uri>() {
     override fun describeTo(description: Description) {
-        description.appendText("a Uri that starts with " + uriPrefix)
+        description.appendText("a Uri that starts with $uriPrefix")
     }
 
     override fun matchesSafely(uri: Uri): Boolean = uri.toString().startsWith(uriPrefix!!)
@@ -248,12 +242,7 @@ fun withCategoryIcon(icon: String): TypeSafeMatcher<View> {
                 else -> null
             }
 
-            if (startIcon !is FontDrawable) {
-                return false
-            }
-
-            // --- 3. Use reflection to access the private 'fontCode' field ---
-            return try {
+            return startIcon is FontDrawable && try {
                 // Get the class of the drawable
                 val fontDrawableClass = startIcon.javaClass
 
@@ -267,13 +256,20 @@ fun withCategoryIcon(icon: String): TypeSafeMatcher<View> {
                 val actualFontCode = fontCodeField.get(startIcon) as? Char
 
                 // 4. Perform the comparison with the expected FontAwesome icon's unicode
-                actualFontCode == FontAwesomeIcons[icon]?.unicode
+                actualFontCode == (
+                    IIconInfo.resolveIcon(
+                        item.resources,
+                        icon
+                    ) as? IconInfo
+                    )?.unicode
             } catch (e: Exception) {
                 // If reflection fails for any reason (e.g., field name changes in a future library update),
                 // the match should fail gracefully.
                 e.printStackTrace()
                 false
             }
+
+            // --- 3. Use reflection to access the private 'fontCode' field ---
         }
     }
 }

@@ -44,7 +44,6 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.booleanResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -54,7 +53,6 @@ import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.viewmodel.data.ExtraIcons
 import org.totschnig.myexpenses.viewmodel.data.IIconInfo
 import org.totschnig.myexpenses.viewmodel.data.IconCategory
-import org.totschnig.myexpenses.viewmodel.data.values
 import timber.log.Timber
 
 @Composable
@@ -71,10 +69,10 @@ fun IconSelector(
     onIconSelected: (String) -> Unit
 ) {
     val resources = LocalResources.current
-    val categories = IconCategory.values
+    val categories = remember(resources) { IconCategory.load(resources) }
     var selectedTabIndex by rememberSaveable { mutableIntStateOf(1) }
     var searchTerm by rememberSaveable { mutableStateOf("") }
-    val icons = remember {
+    val icons = remember(categories) {
         derivedStateOf {
             (
                 if (selectedTabIndex > 0) {
@@ -90,7 +88,7 @@ fun IconSelector(
                     }
                 }
                 )
-                .map { Triple(it.key, it.value, resources.getString(it.value.label)) }
+                .map { Triple(it.key, it.value, it.value.label(resources)) }
                 .sortedBy { it.third }
         }
     }
@@ -193,7 +191,7 @@ fun CategoryTab(
             .focusable(),
         selected = selected,
         onClick = onclick,
-        text = { Text(text = stringResource(category.label)) }
+        text = { Text(text = category.label) }
     )
     LaunchedEffect(selected) {
         if (selected) {
