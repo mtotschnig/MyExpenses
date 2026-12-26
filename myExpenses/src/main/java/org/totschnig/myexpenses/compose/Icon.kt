@@ -11,8 +11,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
-import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.tooling.preview.Preview
@@ -29,13 +31,20 @@ fun Icon(
     modifier: Modifier = Modifier,
     size: TextUnit? = 24.sp,
     color: Color? = null,
+    contentDescription: String? = null,
     iconResolver: (Resources, String) -> IIconInfo? = IIconInfo::resolveIcon
 ) {
     val iconInfo = iconResolver(LocalResources.current, icon)
     if (iconInfo == null) {
         Text(color = Color.Red, text = icon, modifier = modifier)
     } else {
-        Icon(iconInfo, modifier, size, color)
+        Icon(
+            iconInfo = iconInfo,
+            modifier = modifier,
+            size = size,
+            color = color,
+            contentDescription = contentDescription
+        )
     }
 }
 
@@ -44,7 +53,8 @@ fun Icon(
     iconInfo: IIconInfo,
     modifier: Modifier = Modifier,
     size: TextUnit? = 24.sp,
-    color: Color? = null
+    color: Color? = null,
+    contentDescription: String? = null
 ) {
     when (iconInfo) {
         is ExtraIcon -> {
@@ -55,7 +65,7 @@ fun Icon(
                 painter = rememberDrawablePainter(
                     drawable = iconInfo.asDrawable(LocalContext.current)
                 ),
-                contentDescription = stringResource(id = iconInfo.label),
+                contentDescription = contentDescription,
                 tint = color ?: LocalContentColor.current
             )
         }
@@ -63,7 +73,12 @@ fun Icon(
         is IconInfo -> {
             CharIcon(
                 char = iconInfo.unicode,
-                modifier = modifier.clearAndSetSemantics {},
+                modifier = modifier.clearAndSetSemantics {
+                    if (contentDescription != null) {
+                        this.contentDescription = contentDescription
+                        this.role = Role.Image
+                    }
+                },
                 fontFamily = iconInfo.fontFamily,
                 size = size,
                 color = color

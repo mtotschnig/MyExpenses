@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExposedDropdownMenu
 import androidx.compose.material3.ExposedDropdownMenuAnchorType.Companion.PrimaryNotEditable
@@ -79,7 +78,6 @@ fun CategoryEdit(
 
     var parentDropdownExpanded by remember { mutableStateOf(false) }
     var shouldValidate by remember { mutableStateOf(false) }
-    val showIconSelection = rememberSaveable { mutableStateOf(false) }
 
     val isError = if (shouldValidate) {
         when {
@@ -189,14 +187,8 @@ fun CategoryEdit(
 
         Spacer(modifier = Modifier.height(fieldPadding))
 
-        Text(stringResource(id = R.string.icon))
-        Button(onClick = { showIconSelection.value = true }) {
-            icon.value?.let {
-                Icon(it)
-            } ?: Text(stringResource(id = R.string.select))
-        }
+        IconPicker(icon)
     }
-    IconSelectorDialog(showIconSelection, icon)
 }
 
 @Composable

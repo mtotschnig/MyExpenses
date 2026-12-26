@@ -29,7 +29,6 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.outlined.VisibilityOff
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
@@ -73,7 +72,7 @@ import org.totschnig.myexpenses.compose.ButtonDefinition
 import org.totschnig.myexpenses.compose.CheckBoxWithLabel
 import org.totschnig.myexpenses.compose.DialogFrame
 import org.totschnig.myexpenses.compose.DialogFrame2
-import org.totschnig.myexpenses.compose.IconSelectorDialog
+import org.totschnig.myexpenses.compose.IconPicker
 import org.totschnig.myexpenses.compose.MenuEntry
 import org.totschnig.myexpenses.compose.OverFlowMenu
 import org.totschnig.myexpenses.compose.size
@@ -424,8 +423,6 @@ private fun AddEditAccountFlagDialog(
     var label by remember { mutableStateOf(editingAccountFlag.title(context)) }
     val icon = rememberSaveable { mutableStateOf(editingAccountFlag.icon) }
 
-    val showIconSelection = rememberSaveable { mutableStateOf(false) }
-
     val title =
         stringResource(
             if (editingAccountFlag.id ==
@@ -474,13 +471,7 @@ private fun AddEditAccountFlagDialog(
             }
         )
         Spacer(modifier = Modifier.height(16.dp))
-        Text(stringResource(id = R.string.icon))
-        Button(onClick = { showIconSelection.value = true }) {
-            icon.value?.let {
-                org.totschnig.myexpenses.compose.Icon(it)
-            } ?: Text(stringResource(id = R.string.select))
-        }
-        IconSelectorDialog(showIconSelection, icon)
+        IconPicker(icon)
     }
 }
 

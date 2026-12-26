@@ -46,7 +46,6 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.Placeholder
 import androidx.compose.ui.text.PlaceholderVerticalAlign
@@ -401,9 +400,7 @@ fun AccountCardV2(
                 org.totschnig.myexpenses.compose.Icon(
                     icon = icon,
                     size = 12.sp,
-                    modifier = Modifier.semantics {
-                        contentDescription = account.flag.title(context)
-                    }
+                    contentDescription = account.flag.title(context)
                 )
             }
         }
