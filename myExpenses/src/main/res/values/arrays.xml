@@ -82,6 +82,18 @@
         <item>zh-TW</item>
     </string-array>
 
+    <!-- numbering systems as defined by CLDR -->
+    <string-array name="pref_digit_system_values">
+        <item>default</item>
+        <item>latn</item>
+        <item>arab</item>
+    </string-array>
+    <string-array name="pref_digit_system_entries">
+        <item>@string/pref_digit_system_default</item>
+        <item>@string/pref_digit_system_latin</item>
+        <item>@string/pref_digit_system_arabic_indic</item>
+    </string-array>
+
     <string-array name="method_types">
         <item>@string/pm_type_debit</item>
         <item>@string/pm_type_neutral</item>

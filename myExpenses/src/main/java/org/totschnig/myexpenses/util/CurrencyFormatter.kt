@@ -5,6 +5,7 @@ import java.math.BigDecimal
 import java.text.DecimalFormat
 import java.text.NumberFormat
 import java.util.Currency
+import java.util.Locale
 import org.totschnig.myexpenses.MyApplication
 import org.totschnig.myexpenses.model.CurrencyUnit
 import org.totschnig.myexpenses.model.Money
@@ -57,7 +58,11 @@ open class CurrencyFormatter(
     private val prefHandler: PrefHandler,
     private val application: MyApplication
 ) : ICurrencyFormatter {
-    private val numberFormats: MutableMap<Pair<String, Int>, NumberFormat> = HashMap()
+    /**
+     * The locale is part of the key, so that a format that was cached before the user switches
+     * language or digit system is not used afterwards.
+     */
+    private val numberFormats: MutableMap<Triple<String, Int, Locale>, NumberFormat> = HashMap()
 
     override fun invalidate(contentResolver: ContentResolver, currency: String?) {
         if (currency == null) {
@@ -94,7 +99,7 @@ open class CurrencyFormatter(
     }
 
     private fun getNumberFormat(currencyUnit: CurrencyUnit): NumberFormat = numberFormats.getOrPut(
-        currencyUnit.code to currencyUnit.fractionDigits
+        Triple(currencyUnit.code, currencyUnit.fractionDigits, application.userPreferredLocale)
     ) {
         val (newFormat, isDefault) = initNumberFormat()
         val fractionDigits = currencyUnit.fractionDigits

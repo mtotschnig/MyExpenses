@@ -45,6 +45,7 @@ import androidx.appcompat.app.AppCompatDelegate
 import androidx.appcompat.view.ContextThemeWrapper
 import androidx.appcompat.widget.Toolbar
 import androidx.core.app.ActivityCompat
+import androidx.core.app.LocaleManagerCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.Insets
@@ -145,6 +146,7 @@ import org.totschnig.myexpenses.util.ads.AdHandlerFactory
 import org.totschnig.myexpenses.util.config.Configurator
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler.Companion.report
+import org.totschnig.myexpenses.util.digitSystem
 import org.totschnig.myexpenses.util.distrib.DistributionHelper.getVersionInfo
 import org.totschnig.myexpenses.util.distrib.DistributionHelper.marketSelfUri
 import org.totschnig.myexpenses.util.getLocale
@@ -154,6 +156,7 @@ import org.totschnig.myexpenses.util.tracking.Tracker
 import org.totschnig.myexpenses.util.ui.UiUtils
 import org.totschnig.myexpenses.util.ui.getAmountColor
 import org.totschnig.myexpenses.util.ui.setBackgroundTintList
+import org.totschnig.myexpenses.util.withDigitSystem
 import org.totschnig.myexpenses.viewmodel.BaseFunctionalityViewModel
 import org.totschnig.myexpenses.viewmodel.FeatureViewModel
 import org.totschnig.myexpenses.viewmodel.OcrViewModel
@@ -605,12 +608,51 @@ abstract class BaseActivity :
     }
 
     fun setLanguage(language: String) {
-        AppCompatDelegate.setApplicationLocales(
+        setApplicationLocale(
             if (language == MyApplication.DEFAULT_LANGUAGE) {
-                LocaleListCompat.getEmptyLocaleList()
+                null
             } else {
-                LocaleListCompat.forLanguageTags(language)
+                Locale.forLanguageTag(language).withDigitSystem(
+                    AppCompatDelegate.getApplicationLocales()[0]?.digitSystem
+                        ?: MyApplication.DEFAULT_LANGUAGE
+                )
             }
+        )
+    }
+
+    /**
+     * The digit system is part of the application locale. If the app follows the system language,
+     * choosing a digit system sets that language explicitly. Going back to the default digits
+     * undoes this.
+     */
+    fun setDigitSystem(digitSystem: String) {
+        val systemLocale = LocaleManagerCompat.getSystemLocales(this)[0] ?: Locale.getDefault()
+        val locale = (AppCompatDelegate.getApplicationLocales()[0] ?: systemLocale)
+            .withDigitSystem(digitSystem)
+        setApplicationLocale(
+            locale.takeUnless {
+                digitSystem == MyApplication.DEFAULT_LANGUAGE &&
+                    it == systemLocale.withDigitSystem(digitSystem)
+            }
+        )
+    }
+
+    private fun setApplicationLocale(locale: Locale?) {
+        if (locale == null && Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+            // The resources of the application can still have the previous locale. AppCompat takes
+            // it for the system locale and would apply it again.
+            with(applicationContext.resources) {
+                @Suppress("DEPRECATION")
+                updateConfiguration(
+                    Configuration(configuration).apply {
+                        setLocales(Resources.getSystem().configuration.locales)
+                    },
+                    displayMetrics
+                )
+            }
+        }
+        AppCompatDelegate.setApplicationLocales(
+            locale?.let { LocaleListCompat.create(it) } ?: LocaleListCompat.getEmptyLocaleList()
         )
 
         // from Tiramisu on, change of language is handled in onConfigurationChange

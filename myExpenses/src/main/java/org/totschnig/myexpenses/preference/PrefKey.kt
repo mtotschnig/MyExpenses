@@ -46,6 +46,7 @@ enum class PrefKey(internal val resId: Int, internal val _key: String?) {
     PLANNER_CALENDAR_ID(R.string.pref_planner_calendar_id_key),
     RATE(R.string.pref_rate_key),
     UI_LANGUAGE(R.string.pref_ui_language_key),
+    DIGIT_SYSTEM(R.string.pref_digit_system_key),
     APP_DIR(R.string.pref_app_dir_key),
     CATEGORY_PRIVACY(R.string.pref_category_privacy_key),
     CATEGORY_ADS(R.string.pref_category_ads_key),

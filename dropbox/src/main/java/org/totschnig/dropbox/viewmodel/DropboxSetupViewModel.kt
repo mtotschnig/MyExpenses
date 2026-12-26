@@ -20,7 +20,7 @@ class DropboxSetupViewModel(application: Application, savedStateHandle: SavedSta
     private var mDbxClient: DbxClientV2? = null
 
     fun initWithCredentials(credentials: DbxCredential) {
-        val userLocale = Locale.getDefault().toString()
+        val userLocale = Locale.getDefault().stripExtensions().toString()
         val requestConfig = DbxRequestConfig.newBuilder(BuildConfig.APPLICATION_ID).withUserLocale(userLocale).build()
         mDbxClient = DbxClientV2(requestConfig, credentials)
     }

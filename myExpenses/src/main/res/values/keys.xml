@@ -54,6 +54,7 @@
     <string name="pref_planner_calendar_id_key">planner_calendar_id</string>
     <string name="pref_rate_key">rate</string>
     <string name="pref_ui_language_key">ui_language</string>
+    <string name="pref_digit_system_key">digit_system</string>
     <string name="pref_app_dir_key">app_dir</string>
     <string name="pref_auto_fill_key">auto_fill</string>
     <string name="pref_template_click_default_key">template_click_default</string>

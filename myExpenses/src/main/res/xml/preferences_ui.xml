@@ -40,6 +40,15 @@
         my:useSimpleSummaryProvider="true" />
 
     <ListPreference
+        android:defaultValue="default"
+        android:entries="@array/pref_digit_system_entries"
+        android:entryValues="@array/pref_digit_system_values"
+        android:key="@string/pref_digit_system_key"
+        android:persistent="false"
+        android:title="@string/pref_digit_system_title"
+        my:useSimpleSummaryProvider="true" />
+
+    <ListPreference
         android:defaultValue="V2"
         android:entries="@array/pref_ui_main_screen_version_values"
         android:entryValues="@array/pref_ui_main_screen_version_values"
