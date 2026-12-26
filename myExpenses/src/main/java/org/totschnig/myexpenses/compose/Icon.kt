@@ -1,5 +1,6 @@
 package org.totschnig.myexpenses.compose
 
+import android.content.res.Resources
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Icon
@@ -9,7 +10,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.tooling.preview.Preview
@@ -26,9 +29,9 @@ fun Icon(
     modifier: Modifier = Modifier,
     size: TextUnit? = 24.sp,
     color: Color? = null,
-    iconResolver: (String) -> IIconInfo? = IIconInfo::resolveIcon
+    iconResolver: (Resources, String) -> IIconInfo? = IIconInfo::resolveIcon
 ) {
-    val iconInfo = iconResolver(icon)
+    val iconInfo = iconResolver(LocalResources.current, icon)
     if (iconInfo == null) {
         Text(color = Color.Red, text = icon, modifier = modifier)
     } else {
@@ -60,7 +63,7 @@ fun Icon(
         is IconInfo -> {
             CharIcon(
                 char = iconInfo.unicode,
-                modifier = modifier,
+                modifier = modifier.clearAndSetSemantics {},
                 fontFamily = iconInfo.fontFamily,
                 size = size,
                 color = color

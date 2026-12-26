@@ -634,35 +634,9 @@
     <ID>MaxLineLength:ExportTest.kt:ExportTest$"\"\",\"$date\",\"\",\"0,40\",\"0\",\"Main &gt; Sub\",\"Note for myself with \"\"quote\"\"\",\"\",\"\",\"\",\"\",\"\""</ID>
     <ID>MaxLineLength:ExportTest.kt:ExportTest$"\"\";\"$date\";\"\";\"0.40\";\"0\";\"Main &gt; Sub\";\"Note for myself with \"\"quote\"\"\";\"\";\"\";\"\";\"\";\"\""</ID>
     <ID>MaxLineLength:FileUtils.kt:FileUtils$*</ID>
-    <ID>MaxLineLength:FontAwesomeIcons.kt:"house-flood-water-circle-arrow-right" to IconInfo('\ue50f', R.string.fa_house_flood_water_circle_arrow_right_label, false)</ID>
-    <ID>MaxLineLength:FontAwesomeIcons.kt:"person-walking-dashed-line-arrow-right" to IconInfo('\ue553', R.string.fa_person_walking_dashed_line_arrow_right_label, false)</ID>
     <ID>MaxLineLength:FullAccount.kt:FullAccount.Companion$// in V2 this is only called for real accounts, in V1 we need to set isSingleCurrency to false for home aggregate</ID>
     <ID>MaxLineLength:GroupQueryBreakdownTest.kt:GroupQueryBreakdownTest$// date(date, 'unixepoch', 'localtime', '-${monthDelta} day', 'start of month', '+1 month', '-1 day', '+${monthDelta} day')</ID>
     <ID>MaxLineLength:HistoryChart.kt:HistoryChart.Companion$// for the x axis we need an Integer for proper rendering, for printing the week range, we add the offset from monday</ID>
-    <ID>MaxLineLength:IconCategory.kt:IconCategory$Buildings : IconCategory</ID>
-    <ID>MaxLineLength:IconCategory.kt:IconCategory$Business : IconCategory</ID>
-    <ID>MaxLineLength:IconCategory.kt:IconCategory$ChartsDiagrams : IconCategory</ID>
-    <ID>MaxLineLength:IconCategory.kt:IconCategory$Childhood : IconCategory</ID>
-    <ID>MaxLineLength:IconCategory.kt:IconCategory$ClothingFashion : IconCategory</ID>
-    <ID>MaxLineLength:IconCategory.kt:IconCategory$DevicesHardware : IconCategory</ID>
-    <ID>MaxLineLength:IconCategory.kt:IconCategory$FruitsVegetables : IconCategory</ID>
-    <ID>MaxLineLength:IconCategory.kt:IconCategory$Gaming : IconCategory</ID>
-    <ID>MaxLineLength:IconCategory.kt:IconCategory$Household : IconCategory</ID>
-    <ID>MaxLineLength:IconCategory.kt:IconCategory$MediaPlayback : IconCategory</ID>
-    <ID>MaxLineLength:IconCategory.kt:IconCategory$MedicalHealth : IconCategory</ID>
-    <ID>MaxLineLength:IconCategory.kt:IconCategory$Money : IconCategory</ID>
-    <ID>MaxLineLength:IconCategory.kt:IconCategory$Nature : IconCategory</ID>
-    <ID>MaxLineLength:IconCategory.kt:IconCategory$Political : IconCategory</ID>
-    <ID>MaxLineLength:IconCategory.kt:IconCategory$PunctuationSymbols : IconCategory</ID>
-    <ID>MaxLineLength:IconCategory.kt:IconCategory$ScienceFiction : IconCategory</ID>
-    <ID>MaxLineLength:IconCategory.kt:IconCategory$Security : IconCategory</ID>
-    <ID>MaxLineLength:IconCategory.kt:IconCategory$Shopping : IconCategory</ID>
-    <ID>MaxLineLength:IconCategory.kt:IconCategory$Social : IconCategory</ID>
-    <ID>MaxLineLength:IconCategory.kt:IconCategory$SportsFitness : IconCategory</ID>
-    <ID>MaxLineLength:IconCategory.kt:IconCategory$TextFormatting : IconCategory</ID>
-    <ID>MaxLineLength:IconCategory.kt:IconCategory$Transportation : IconCategory</ID>
-    <ID>MaxLineLength:IconCategory.kt:IconCategory$TravelHotel : IconCategory</ID>
-    <ID>MaxLineLength:IconCategory.kt:IconCategory$UsersPeople : IconCategory</ID>
     <ID>MaxLineLength:MoreDbUtils.kt:"""UPDATE $TABLE_TRANSACTIONS SET $KEY_TRANSFER_ACCOUNT = ?, $KEY_TRANSFER_PEER = ?, $KEY_METHODID = null, $KEY_CATID = coalesce($KEY_CATID, ?) WHERE $KEY_ROWID = ?"""</ID>
     <ID>MaxLineLength:MoreDbUtils.kt:"INSERT INTO $TABLE_CATEGORIES ($KEY_LABEL, $KEY_LABEL_NORMALIZED, $KEY_PARENTID, $KEY_COLOR, $KEY_ICON, $KEY_UUID, $KEY_TYPE) VALUES (?, ?, ?, ?, ?, ?, ?)"</ID>
     <ID>MaxLineLength:MyExpensesViewModel.kt:MyExpensesViewModel$*</ID>

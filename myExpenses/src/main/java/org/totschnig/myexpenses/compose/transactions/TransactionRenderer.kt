@@ -1,6 +1,7 @@
 package org.totschnig.myexpenses.compose.transactions
 
 import android.content.Context
+import android.content.res.Resources
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -118,7 +119,7 @@ abstract class ItemRenderer(
     private val onToggleCrStatus: ((Long) -> Unit)?,
     protected val withAccountLabel: Boolean,
     protected val tagStyle: TagStyle,
-    private val iconResolver: (String) -> IIconInfo?
+    private val iconResolver: (Resources, String) -> IIconInfo?
 ) {
 
     fun Transaction2.buildPrimaryInfo(
@@ -578,7 +579,7 @@ class CompactTransactionRenderer(
     withAccountLabel: Boolean = false,
     onToggleCrStatus: ((Long) -> Unit)? = null,
     tagStyle: TagStyle = TagStyle.OUTLINE,
-    iconResolver: (String) -> IIconInfo? = IIconInfo::resolveIcon
+    iconResolver: (Resources, String) -> IIconInfo? = IIconInfo::resolveIcon
 ) : ItemRenderer(
     withCategoryIcon,
     colorSource,
@@ -648,7 +649,7 @@ class NewTransactionRenderer(
     onToggleCrStatus: ((Long) -> Unit)? = null,
     withAccountLabel: Boolean = false,
     tagStyle: TagStyle = TagStyle.OUTLINE,
-    iconResolver: (String) -> IIconInfo? = IIconInfo::resolveIcon
+    iconResolver: (Resources, String) -> IIconInfo? = IIconInfo::resolveIcon
 ) : ItemRenderer(
     withCategoryIcon,
     colorSource,
@@ -779,7 +780,7 @@ fun InlineChip(text: String, color: Color?, tagStyle: TagStyle = TagStyle.OUTLIN
 private fun RenderNew(@PreviewParameter(SampleProvider::class) transaction: Transaction2) {
     NewTransactionRenderer(
         dateTimeFormatter = DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT),
-        iconResolver = ExtraIcons::get
+        iconResolver = { _, icon -> ExtraIcons[icon] }
     )
         .Render(transaction)
 }
@@ -789,7 +790,7 @@ private fun RenderNew(@PreviewParameter(SampleProvider::class) transaction: Tran
 private fun RenderCompact(@PreviewParameter(SampleProvider::class) transaction: Transaction2) {
     CompactTransactionRenderer(
         dateTimeFormatInfo = DateTimeFormatInfo(DateTimeFormatter.ofPattern("EEE"), 4f),
-        iconResolver = ExtraIcons::get,
+        iconResolver = { _, icon -> ExtraIcons[icon] },
         withOriginalAmount = true
     ).Render(transaction)
 }
@@ -801,7 +802,7 @@ private fun RenderTagStyleFilled() {
         DateTimeFormatInfo(DateTimeFormatter.ofPattern("EEE"), 4f),
         withOriginalAmount = true,
         tagStyle = TagStyle.FILLED,
-        iconResolver = ExtraIcons::get
+        iconResolver = { _, icon -> ExtraIcons[icon] }
     ).Render(SampleProvider().values.first())
 }
 
@@ -812,7 +813,7 @@ private fun RenderExtraInfoSplit() {
         DateTimeFormatInfo(DateTimeFormatter.ofPattern("EEE"), 4f),
         withOriginalAmount = true,
         tagStyle = TagStyle.FILLED,
-        iconResolver = ExtraIcons::get
+        iconResolver = { _, icon -> ExtraIcons[icon] }
     ).Render(
         SampleProvider().values.toList()[1],
         resolvedExtraInfo = ResolvedExtraInfo.Split(
@@ -832,7 +833,7 @@ private fun RenderExtraInfoTrade() {
         DateTimeFormatInfo(DateTimeFormatter.ofPattern("EEE"), 4f),
         withOriginalAmount = true,
         tagStyle = TagStyle.FILLED,
-        iconResolver = ExtraIcons::get
+        iconResolver = { _, icon -> ExtraIcons[icon] }
     ).Render(
         SampleProvider().values.first(),
         resolvedExtraInfo = ResolvedExtraInfo.Trade(
