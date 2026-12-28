@@ -3,6 +3,7 @@ package org.totschnig.myexpenses.viewmodel
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Application
+import android.content.ContentResolver
 import android.content.ContentUris
 import android.database.Cursor
 import android.graphics.Bitmap
@@ -57,6 +58,9 @@ import org.totschnig.myexpenses.db2.updateNewPlanEnabled
 import org.totschnig.myexpenses.db2.updatePlan
 import org.totschnig.myexpenses.db2.updateTemplate
 import org.totschnig.myexpenses.db2.updateTransaction
+import org.totschnig.myexpenses.exception.AttachmentCopyStreamException
+import org.totschnig.myexpenses.exception.AttachmentDestinationWriteException
+import org.totschnig.myexpenses.exception.AttachmentSourceReadException
 import org.totschnig.myexpenses.exception.UnknownPictureSaveException
 import org.totschnig.myexpenses.model.AccountType
 import org.totschnig.myexpenses.model.CurrencyContext
@@ -137,6 +141,7 @@ class TransactionEditViewModel(application: Application, savedStateHandle: Saved
     val autoFillData: StateFlow<AutoFillData?> = _autoFillData
 
     private val methods = MutableLiveData<List<PaymentMethod>>()
+
     fun getMethods(): LiveData<List<PaymentMethod>> = methods
 
     val accounts: Flow<List<Account>>
@@ -421,7 +426,8 @@ class TransactionEditViewModel(application: Application, savedStateHandle: Saved
             if (isExternal && !shouldCopyExternalUris) {
                 uri
             } else {
-                val result = if (contentResolver.getType(uri)?.startsWith("image") == true &&
+                val mimeType = contentResolver.getType(uri)
+                val result = if (mimeType?.startsWith("image") == true &&
                     prefHandler.getBoolean(PrefKey.OPTIMIZE_PICTURE, true)
                 ) {
                     val format = prefHandler.enumValueOrDefault(
@@ -460,7 +466,7 @@ class TransactionEditViewModel(application: Application, savedStateHandle: Saved
                         fileName = getNameWithoutExtension(fileName),
                         extension = getFileExtension(fileName)
                     )
-                    FileCopyUtils.copy(contentResolver, uri, homeUri)
+                    copyAttachment(contentResolver, uri, homeUri, mimeType)
                     homeUri
                 }
                 if (isInTempFolder) {
@@ -632,6 +638,79 @@ class TransactionEditViewModel(application: Application, savedStateHandle: Saved
     companion object {
         private const val KEY_ATTACHMENT_URIS = "attachmentUris"
         private const val KEY_ORIGINAL_URIS = "originalUris"
+
+        internal fun copyAttachment(
+            contentResolver: ContentResolver,
+            sourceUri: Uri,
+            destUri: Uri,
+            mimeType: String?
+        ) {
+            val input = try {
+                contentResolver.openInputStream(sourceUri)
+            } catch (e: IOException) {
+                throw AttachmentSourceReadException(
+                    sourceUri.scheme,
+                    sourceUri.authority,
+                    mimeType,
+                    destUri.authority,
+                    e
+                )
+            } catch (e: SecurityException) {
+                throw AttachmentSourceReadException(
+                    sourceUri.scheme,
+                    sourceUri.authority,
+                    mimeType,
+                    destUri.authority,
+                    e
+                )
+            } ?: throw AttachmentSourceReadException(
+                sourceUri.scheme,
+                sourceUri.authority,
+                mimeType,
+                destUri.authority
+            )
+
+            input.use { inputStream ->
+                val output = try {
+                    contentResolver.openOutputStream(destUri)
+                } catch (e: IOException) {
+                    throw AttachmentDestinationWriteException(
+                        sourceUri.scheme,
+                        sourceUri.authority,
+                        mimeType,
+                        destUri.authority,
+                        e
+                    )
+                } catch (e: SecurityException) {
+                    throw AttachmentDestinationWriteException(
+                        sourceUri.scheme,
+                        sourceUri.authority,
+                        mimeType,
+                        destUri.authority,
+                        e
+                    )
+                } ?: throw AttachmentDestinationWriteException(
+                    sourceUri.scheme,
+                    sourceUri.authority,
+                    mimeType,
+                    destUri.authority
+                )
+
+                output.use { outputStream ->
+                    try {
+                        FileCopyUtils.copy(inputStream, outputStream)
+                    } catch (e: IOException) {
+                        throw AttachmentCopyStreamException(
+                            sourceUri.scheme,
+                            sourceUri.authority,
+                            mimeType,
+                            destUri.authority,
+                            e
+                        )
+                    }
+                }
+            }
+        }
     }
 
     fun startAutoFill(id: Long, overridePreferences: Boolean, autoFillAccountFromExtra: Boolean) {
