@@ -57,10 +57,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import java.util.Locale
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.viewmodel.data.ExtraIcons
 import org.totschnig.myexpenses.viewmodel.data.IIconInfo
 import org.totschnig.myexpenses.viewmodel.data.IconCategory
+import org.totschnig.myexpenses.viewmodel.getNaturalComparator
+import org.totschnig.myexpenses.viewmodel.safeSortedWith
 import timber.log.Timber
 
 @Composable
@@ -77,10 +80,15 @@ fun IconSelector(
     onIconSelected: (String) -> Unit
 ) {
     val resources = LocalResources.current
+    val comparator = remember(resources) {
+        val locale = resources.configuration.locales
+            .takeIf { !it.isEmpty }?.get(0) ?: Locale.getDefault()
+        getNaturalComparator(locale)
+    }
     val categories = remember(resources) { IconCategory.load(resources) }
     var selectedTabIndex by rememberSaveable { mutableIntStateOf(1) }
     var searchTerm by rememberSaveable { mutableStateOf("") }
-    val icons = remember(categories) {
+    val icons = remember(categories, comparator) {
         derivedStateOf {
             (
                 if (selectedTabIndex > 0) {
@@ -97,7 +105,7 @@ fun IconSelector(
                 }
                 )
                 .map { Triple(it.key, it.value, it.value.label(resources)) }
-                .sortedBy { it.third }
+                .safeSortedWith(compareBy(comparator) { it.third })
         }
     }
 

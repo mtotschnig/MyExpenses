@@ -12,9 +12,12 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.core.content.res.ResourcesCompat
 import com.kazy.fontdrawable.FontDrawable
+import java.util.Locale
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import org.totschnig.myexpenses.util.ui.UiUtils
+import org.totschnig.myexpenses.viewmodel.getNaturalComparator
+import org.totschnig.myexpenses.viewmodel.safeSortedWith
 
 private const val CATEGORY_LABEL_PREFIX = "category:"
 
@@ -154,13 +157,16 @@ sealed interface IIconInfo {
 
         fun loadCategories(resources: Resources): List<IconCategory> {
             val labels = getLabels(resources)
+            val locale = resources.configuration.locales
+                .takeIf { !it.isEmpty }?.get(0) ?: Locale.getDefault()
+            val comparator = getNaturalComparator(locale)
             return getFontAwesomeCategories(resources).map { entry ->
                 IconCategory(
                     id = entry.id,
                     label = labels[CATEGORY_LABEL_PREFIX + entry.id] ?: entry.id,
                     icons = entry.icons
                 )
-            }
+            }.safeSortedWith(compareBy(comparator) { it.label })
         }
 
         fun resolveIcon(resources: Resources, icon: String): IIconInfo? {
@@ -187,22 +193,40 @@ sealed interface IIconInfo {
                 }
             }
 
+        private fun matchesSearch(
+            label: String,
+            key: String,
+            searchTerm: String,
+            tokens: List<String>
+        ): Boolean {
+            if (label.contains(searchTerm, ignoreCase = true) ||
+                key.contains(searchTerm, ignoreCase = true)
+            ) {
+                return true
+            }
+            val normalizedKey = key.replace('-', ' ')
+            if (normalizedKey.contains(searchTerm, ignoreCase = true)) {
+                return true
+            }
+            return tokens.size > 1 && tokens.all { token ->
+                label.contains(token, ignoreCase = true) ||
+                    normalizedKey.contains(token, ignoreCase = true)
+            }
+        }
+
         fun searchIcons(resources: Resources, searchTerm: String): Map<String, IIconInfo> =
             buildMap {
+                val tokens = searchTerm.trim().split(' ').filter { it.isNotEmpty() }
                 val labels = getLabels(resources)
                 getFontAwesomeIcons(resources).forEach { (key, info) ->
                     val label = labels[key] ?: key
-                    if (label.contains(searchTerm, ignoreCase = true) ||
-                        key.contains(searchTerm, ignoreCase = true)
-                    ) {
+                    if (matchesSearch(label, key, searchTerm, tokens)) {
                         put(key, info)
                     }
                 }
                 ExtraIcons.forEach { (key, info) ->
                     val label = info.label(resources)
-                    if (label.contains(searchTerm, ignoreCase = true) ||
-                        key.contains(searchTerm, ignoreCase = true)
-                    ) {
+                    if (matchesSearch(label, key, searchTerm, tokens)) {
                         put(key, info)
                     }
                 }

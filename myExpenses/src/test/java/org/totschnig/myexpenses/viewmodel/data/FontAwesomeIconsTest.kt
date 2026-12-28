@@ -1,15 +1,18 @@
 package org.totschnig.myexpenses.viewmodel.data
 
 import android.app.Application
+import android.content.res.Configuration
 import android.content.res.XmlResourceParser
 import androidx.core.content.res.ResourcesCompat
 import androidx.test.core.app.ApplicationProvider
 import com.google.common.truth.Truth.assertThat
 import com.google.common.truth.Truth.assertWithMessage
+import java.util.Locale
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.totschnig.myexpenses.R
+import org.totschnig.myexpenses.viewmodel.getNaturalComparator
 import org.xmlpull.v1.XmlPullParser
 
 @RunWith(RobolectricTestRunner::class)
@@ -107,8 +110,65 @@ class FontAwesomeIconsTest {
         val faResults = IIconInfo.searchIcons(resources, "piggy")
         assertThat(faResults).containsKey("piggy-bank")
 
+        // Multi-word English queries match hyphenated keys even in non-English locales
+        assertThat(IIconInfo.searchIcons(resources, "piggy bank")).containsKey("piggy-bank")
+        assertThat(IIconInfo.searchIcons(resources, "shopping cart")).containsKey("cart-shopping")
+
         val extraResults = IIconInfo.searchIcons(resources, "mortgage")
         assertThat(extraResults).containsKey("mortgage")
+        assertThat(IIconInfo.searchIcons(resources, "card travel")).containsKey("card-travel")
+    }
+
+    @Test
+    fun localizedLabelFilesMatchDefaultKeys() {
+        val resDir = java.io.File("src/main/res")
+        val defaultFile = java.io.File(resDir, "raw/fa_labels.tsv")
+        assertThat(defaultFile.exists()).isTrue()
+
+        fun readKeys(file: java.io.File): List<String> =
+            file.readLines(Charsets.UTF_8)
+                .filter { it.isNotEmpty() && !it.startsWith("#") }
+                .map { line ->
+                    val parts = line.split('\t')
+                    assertWithMessage("${file.path} has malformed line: $line")
+                        .that(parts)
+                        .hasSize(2)
+                    assertWithMessage("${file.path} has blank label for ${parts[0]}")
+                        .that(parts[1].trim())
+                        .isNotEmpty()
+                    parts[0]
+                }
+
+        val defaultKeys = readKeys(defaultFile)
+        val localizedDirs = resDir.listFiles { file ->
+            file.isDirectory && file.name.startsWith("raw-")
+        } ?: emptyArray()
+
+        localizedDirs.forEach { dir ->
+            val localizedFile = java.io.File(dir, "fa_labels.tsv")
+            if (localizedFile.exists()) {
+                assertWithMessage("${localizedFile.path} keys should match default fa_labels.tsv")
+                    .that(readKeys(localizedFile))
+                    .containsExactlyElementsIn(defaultKeys)
+                    .inOrder()
+            }
+        }
+    }
+
+    @Test
+    fun sortsCategoriesByLocalizedLabel() {
+        val germanConfig = Configuration(resources.configuration).apply {
+            setLocale(Locale.GERMAN)
+        }
+        val germanResources = context.createConfigurationContext(germanConfig).resources
+        val categories = IconCategory.load(germanResources)
+        val labels = categories.map { it.label }
+
+        assertThat(labels).isInOrder(getNaturalComparator(Locale.GERMAN))
+        // In English "Animals" comes before "Alphabet" / "Buildings",
+        // whereas in German "Alphabet" < "Auto & Kfz" < "Barrierefreiheit" < "Tiere"
+        assertThat(labels.indexOf("Alphabet")).isLessThan(labels.indexOf("Barrierefreiheit"))
+        assertThat(labels.indexOf("Barrierefreiheit")).isLessThan(labels.indexOf("Tiere"))
     }
 
     @Test

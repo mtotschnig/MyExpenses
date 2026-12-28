@@ -1,0 +1,2063 @@
+# Font Awesome Free 7.3.1
+# Locale: de
+# Format: key<TAB>label (category labels are prefixed with 'category:')
+category:accessibility	Barrierefreiheit
+category:alert	Warnungen
+category:alphabet	Alphabet
+category:animals	Tiere
+category:arrows	Pfeile
+category:astronomy	Astronomie
+category:automotive	Auto & Kfz
+category:buildings	Gebäude
+category:business	Beruf & Geschäft
+category:camping	Camping
+category:charity	Wohltätigkeit
+category:charts-diagrams	Diagramme
+category:childhood	Kindheit
+category:clothing-fashion	Kleidung & Mode
+category:coding	Programmierung
+category:communication	Kommunikation
+category:connectivity	Verbindungen
+category:construction	Bauwesen
+category:design	Design
+category:devices-hardware	Geräte & Hardware
+category:disaster	Katastrophen & Krisen
+category:editing	Bearbeitung
+category:education	Bildung
+category:emoji	Emojis
+category:energy	Energie
+category:files	Dateien
+category:film-video	Film & Video
+category:food-beverage	Essen & Trinken
+category:fruits-vegetables	Obst & Gemüse
+category:gaming	Spiele
+category:gender	Geschlechter
+category:halloween	Halloween
+category:hands	Hände
+category:holidays	Feiertage
+category:household	Haushalt
+category:humanitarian	Humanitäre Hilfe
+category:logistics	Logistik
+category:maps	Karten
+category:maritime	Seefahrt
+category:marketing	Marketing
+category:mathematics	Mathematik
+category:media-playback	Medienwiedergabe
+category:medical-health	Medizin & Gesundheit
+category:money	Geld
+category:moving	Umzug
+category:music-audio	Musik & Audio
+category:nature	Natur
+category:numbers	Zahlen
+category:photos-images	Fotos & Bilder
+category:political	Politik
+category:punctuation-symbols	Zeichen & Symbole
+category:religion	Religion
+category:science	Wissenschaft
+category:science-fiction	Science-Fiction
+category:security	Sicherheit
+category:shapes	Formen
+category:shopping	Einkaufen
+category:social	Soziales
+category:spinners	Ladesymbole
+category:sports-fitness	Sport & Fitness
+category:text-formatting	Textformatierung
+category:time	Zeit
+category:toggle	Schalter
+category:transportation	Verkehr
+category:travel-hotel	Reisen & Hotel
+category:users-people	Benutzer & Personen
+category:weather	Wetter
+category:writing	Schreiben
+0	0
+1	1
+2	2
+3	3
+4	4
+5	5
+6	6
+7	7
+8	8
+9	9
+42-group	42 Group
+500px	500px
+a	A
+a11y-project	A11y Project
+accessible-icon	Accessible Icon
+accusoft	Accusoft
+address-book	Adressbuch
+address-card	Adresskarte
+adn	Adn
+adversal	Adversal
+affiliatetheme	Affiliatetheme
+airbnb	Airbnb
+alarm-clock	Wecker
+algolia	Algolia
+align-center	Ausrichtung zentriert
+align-justify	Ausrichtung Blocksatz
+align-left	Ausrichtung links
+align-right	Ausrichtung rechts
+alipay	Alipay
+amazon	Amazon
+amazon-pay	Amazon Pay
+amilia	Amilia
+anchor	Anker
+anchor-circle-check	Anker mit Häkchen
+anchor-circle-exclamation	Anker mit Ausrufezeichen
+anchor-circle-xmark	Anker mit Kreuz
+anchor-lock	Anker mit Schloss
+android	Android
+angellist	Angellist
+angle-down	Winkel runter
+angle-left	Winkel links
+angle-right	Winkel rechts
+angle-up	Winkel hoch
+angles-down	Doppelwinkel runter
+angles-left	Doppelwinkel links
+angles-right	Doppelwinkel rechts
+angles-up	Doppelwinkel hoch
+angrycreative	Angrycreative
+angular	Angular
+ankh	Anch
+app-store	App Store
+app-store-ios	App Store Ios
+apper	Apper
+apple	Apple
+apple-pay	Apple Pay
+apple-whole	Apfel
+aquarius	Wassermann
+arch-linux	Arch Linux
+archway	Torbogen
+aries	Widder
+arrow-down	Pfeil runter
+arrow-down-1-9	Pfeil runter 1-9
+arrow-down-9-1	Pfeil runter 9-1
+arrow-down-a-z	Pfeil runter A-Z
+arrow-down-long	Pfeil runter lang
+arrow-down-short-wide	Pfeil runter kurz-breit
+arrow-down-up-across-line	Pfeil hoch/runter über Linie
+arrow-down-up-lock	Pfeil hoch/runter mit Schloss
+arrow-down-wide-short	Pfeil runter breit-kurz
+arrow-down-z-a	Pfeil runter Z-A
+arrow-left	Pfeil links
+arrow-left-long	Pfeil links lang
+arrow-pointer	Mauszeiger
+arrow-right	Pfeil rechts
+arrow-right-arrow-left	Pfeil rechts/links
+arrow-right-from-bracket	Pfeil rechts aus Klammer
+arrow-right-long	Pfeil rechts lang
+arrow-right-to-bracket	Pfeil rechts in Klammer
+arrow-right-to-city	Pfeil rechts zur Stadt
+arrow-rotate-left	Drehpfeil links
+arrow-rotate-right	Drehpfeil rechts
+arrow-trend-down	Trendpfeil runter
+arrow-trend-up	Trendpfeil hoch
+arrow-turn-down	Pfeil runter abbiegen
+arrow-turn-up	Pfeil hoch abbiegen
+arrow-up	Pfeil hoch
+arrow-up-1-9	Pfeil hoch 1-9
+arrow-up-9-1	Pfeil hoch 9-1
+arrow-up-a-z	Pfeil hoch A-Z
+arrow-up-from-bracket	Pfeil hoch aus Klammer
+arrow-up-from-ground-water	Pfeil aus Grundwasser
+arrow-up-from-water-pump	Pfeil aus Wasserpumpe
+arrow-up-long	Pfeil hoch lang
+arrow-up-right-dots	Pfeil hoch-rechts Punkte
+arrow-up-right-from-square	Pfeil hoch-rechts aus Quadrat
+arrow-up-short-wide	Pfeil hoch kurz-breit
+arrow-up-wide-short	Pfeil hoch breit-kurz
+arrow-up-z-a	Pfeil hoch Z-A
+arrows-down-to-line	Pfeile runter zur Linie
+arrows-down-to-people	Pfeile zu Personen
+arrows-left-right	Pfeile links/rechts
+arrows-left-right-to-line	Pfeile links/rechts zur Linie
+arrows-rotate	Pfeile drehen
+arrows-spin	Pfeile kreisend
+arrows-split-up-and-left	Pfeile geteilt hoch/links
+arrows-to-circle	Pfeile zum Kreis
+arrows-to-dot	Pfeile zum Punkt
+arrows-to-eye	Pfeile zum Auge
+arrows-turn-right	Pfeile rechts abbiegen
+arrows-turn-to-dots	Pfeile zu Punkten
+arrows-up-down	Pfeile hoch/runter
+arrows-up-down-left-right	Pfeile alle Richtungen
+arrows-up-to-line	Pfeile hoch zur Linie
+artstation	Artstation
+asterisk	Sternchen
+asymmetrik	Asymmetrik
+at	At-Zeichen
+atlassian	Atlassian
+atom	Atom
+audible	Audible
+audio-description	Audiodeskription
+austral-sign	Austral-Zeichen
+autoprefixer	Autoprefixer
+avianex	Avianex
+aviato	Aviato
+award	Auszeichnung
+aws	Aws
+b	B
+baby	Baby
+baby-carriage	Kinderwagen
+backward	Zurückspulen
+backward-fast	Schnell zurück
+backward-step	Schritt zurück
+bacon	Speck
+bacteria	Bakterien
+bacterium	Bakterium
+bag-shopping	Einkaufstasche
+bahai	Bahai
+baht-sign	Baht-Zeichen
+ban	Verbotszeichen
+ban-smoking	Rauchverbot
+bandage	Pflaster
+bandcamp	Bandcamp
+bangladeshi-taka-sign	Taka-Zeichen
+barcode	Barcode
+bars	Balken
+bars-progress	Fortschrittsbalken
+bars-staggered	Balken versetzt
+baseball	Baseball
+baseball-bat-ball	Baseballschläger & Ball
+basket-shopping	Einkaufskorb
+basketball	Basketball
+bath	Badewanne
+battery-empty	Batterie leer
+battery-full	Batterie voll
+battery-half	Batterie halbvoll
+battery-quarter	Batterie viertelvoll
+battery-three-quarters	Batterie dreiviertelvoll
+battle-net	Battle Net
+bed	Bett
+bed-pulse	Krankenbett
+beer-mug-empty	Bierkrug leer
+behance	Behance
+bell	Glocke
+bell-concierge	Rezeptionsklingel
+bell-slash	Glocke durchgestrichen
+bezier-curve	Bézierkurve
+bicycle	Fahrrad
+bilibili	Bilibili
+bimobject	Bimobject
+binoculars	Fernglas
+biohazard	Biogefährdung
+bitbucket	Bitbucket
+bitcoin	Bitcoin
+bitcoin-sign	Bitcoin-Zeichen
+bity	Bity
+black-tie	Black Tie
+blackberry	Blackberry
+blender	Mixer
+blender-phone	Mixer-Telefon
+blog	Blog
+blogger	Blogger
+blogger-b	Blogger B
+bluesky	Bluesky
+bluetooth	Bluetooth
+bluetooth-b	Bluetooth B
+board-game-geek	Board Game Geek
+bold	Fett
+bolt	Blitz
+bolt-lightning	Blitzschlag
+bomb	Bombe
+bone	Knochen
+bong	Bong
+book	Buch
+book-atlas	Atlas
+book-bible	Bibel
+book-bookmark	Buch mit Lesezeichen
+book-journal-whills	Tagebuch der Whills
+book-medical	Medizinbuch
+book-open	Buch offen
+book-open-reader	Buch mit Leser
+book-quran	Koran
+book-skull	Buch mit Totenkopf
+book-tanakh	Tanach
+bookmark	Lesezeichen
+bootstrap	Bootstrap
+border-all	Rahmen alle
+border-none	Rahmen ohne
+border-top-left	Rahmen oben links
+bore-hole	Bohrloch
+bots	Bots
+bottle-droplet	Flasche mit Tropfen
+bottle-water	Wasserflasche
+bowl-food	Essensschüssel
+bowl-rice	Reisschüssel
+bowling-ball	Bowlingkugel
+box	Karton
+box-archive	Archivbox
+box-open	Karton offen
+box-tissue	Taschentuchbox
+boxes-packing	Packkartons
+boxes-stacked	Kartons gestapelt
+braille	Brailleschrift
+brain	Gehirn
+brave	Brave
+brave-reverse	Brave Reverse
+brazilian-real-sign	Brasilianischer Real
+bread-slice	Brotscheibe
+bridge	Brücke
+bridge-circle-check	Brücke mit Häkchen
+bridge-circle-exclamation	Brücke mit Ausrufezeichen
+bridge-circle-xmark	Brücke mit Kreuz
+bridge-lock	Brücke mit Schloss
+bridge-water	Brücke über Wasser
+briefcase	Aktentasche
+briefcase-medical	Arztkoffer
+broom	Besen
+broom-ball	Broomball
+brush	Pinsel
+btc	Btc
+bucket	Eimer
+buffer	Buffer
+bug	Käfer
+bug-slash	Käfer durchgestrichen
+bugs	Insekten
+build-awesome	Build Awesome
+building	Gebäude
+building-circle-arrow-right	Gebäude Pfeil rechts
+building-circle-check	Gebäude mit Häkchen
+building-circle-exclamation	Gebäude mit Ausrufezeichen
+building-circle-xmark	Gebäude mit Kreuz
+building-columns	Gebäude mit Säulen
+building-flag	Gebäude mit Flagge
+building-lock	Gebäude mit Schloss
+building-ngo	Gebäude NGO
+building-shield	Gebäude mit Schild
+building-un	Gebäude UN
+building-user	Gebäude mit Person
+building-wheat	Gebäude mit Weizen
+bullhorn	Megafon
+bullseye	Zielscheibe
+burger	Burger
+buromobelexperte	Buromobelexperte
+burst	Explosion
+bus	Bus
+bus-side	Bus seitlich
+bus-simple	Bus einfach
+business-time	Geschäftszeit
+buy-n-large	Buy N Large
+buysellads	Buysellads
+c	C
+cable-car	Seilbahn
+cake-candles	Geburtstagstorte
+calculator	Taschenrechner
+calendar	Kalender
+calendar-check	Kalender mit Häkchen
+calendar-day	Kalendertag
+calendar-days	Kalendertage
+calendar-minus	Kalender Minus
+calendar-plus	Kalender Plus
+calendar-week	Kalenderwoche
+calendar-xmark	Kalender mit Kreuz
+camera	Kamera
+camera-retro	Kamera Retro
+camera-rotate	Kamera drehen
+campground	Campingplatz
+canadian-maple-leaf	Canadian Maple Leaf
+cancer	Krebs
+candy-cane	Zuckerstange
+cannabis	Cannabis
+capricorn	Steinbock
+capsules	Kapseln
+car	Auto
+car-battery	Autobatterie
+car-burst	Autounfall
+car-on	Auto eingeschaltet
+car-rear	Auto Rückansicht
+car-side	Auto Seitenansicht
+car-tunnel	Autotunnel
+caravan	Wohnwagen
+caret-down	Pfeilspitze runter
+caret-left	Pfeilspitze links
+caret-right	Pfeilspitze rechts
+caret-up	Pfeilspitze hoch
+carrot	Karotte
+cart-arrow-down	Einkaufswagen Pfeil runter
+cart-flatbed	Transportwagen
+cart-flatbed-suitcase	Gepäckwagen
+cart-plus	Einkaufswagen Plus
+cart-shopping	Einkaufswagen
+cash-app	Cash App
+cash-register	Registrierkasse
+cat	Katze
+cc-amazon-pay	Cc Amazon Pay
+cc-amex	Cc Amex
+cc-apple-pay	Cc Apple Pay
+cc-diners-club	Cc Diners Club
+cc-discover	Cc Discover
+cc-jcb	Cc Jcb
+cc-mastercard	Cc Mastercard
+cc-paypal	Cc Paypal
+cc-stripe	Cc Stripe
+cc-visa	Cc Visa
+cedi-sign	Cedi-Zeichen
+cent-sign	Cent-Zeichen
+centercode	Centercode
+centos	Centos
+certificate	Zertifikat
+chair	Stuhl
+chalkboard	Schultafel
+chalkboard-user	Schultafel mit Person
+champagne-glasses	Sektgläser
+charging-station	Ladestation
+chart-area	Flächendiagramm
+chart-bar	Balkendiagramm
+chart-column	Säulendiagramm
+chart-diagram	Strukturdiagramm
+chart-gantt	Gantt-Diagramm
+chart-line	Liniendiagramm
+chart-pie	Kreisdiagramm
+chart-simple	Einfaches Diagramm
+check	Häkchen
+check-double	Häkchen doppelt
+check-to-slot	Wahlurne
+cheese	Käse
+chess	Schach
+chess-bishop	Schach Läufer
+chess-board	Schachbrett
+chess-king	Schach König
+chess-knight	Schach Springer
+chess-pawn	Schach Bauer
+chess-queen	Schach Dame
+chess-rook	Schach Turm
+chevron-down	Winkelpfeil runter
+chevron-left	Winkelpfeil links
+chevron-right	Winkelpfeil rechts
+chevron-up	Winkelpfeil hoch
+child	Kind
+child-combatant	Kindersoldat
+child-dress	Kind im Kleid
+child-reaching	Kind mit erhobenen Armen
+children	Kinder
+chrome	Chrome
+chromecast	Chromecast
+church	Kirche
+circle	Kreis
+circle-arrow-down	Pfeil runter im Kreis
+circle-arrow-left	Pfeil links im Kreis
+circle-arrow-right	Pfeil rechts im Kreis
+circle-arrow-up	Pfeil hoch im Kreis
+circle-check	Häkchen im Kreis
+circle-chevron-down	Winkelpfeil runter im Kreis
+circle-chevron-left	Winkelpfeil links im Kreis
+circle-chevron-right	Winkelpfeil rechts im Kreis
+circle-chevron-up	Winkelpfeil hoch im Kreis
+circle-dollar-to-slot	Spendenbox
+circle-dot	Punkt im Kreis
+circle-down	Kreispfeil runter
+circle-exclamation	Ausrufezeichen im Kreis
+circle-h	H im Kreis
+circle-half-stroke	Kreis halb gefüllt
+circle-info	Info im Kreis
+circle-left	Kreispfeil links
+circle-minus	Minus im Kreis
+circle-nodes	Netzwerkknoten
+circle-notch	Ladekreis
+circle-pause	Pause im Kreis
+circle-play	Wiedergabe im Kreis
+circle-plus	Plus im Kreis
+circle-question	Fragezeichen im Kreis
+circle-radiation	Strahlung im Kreis
+circle-right	Pfeil rechts im Kreis
+circle-stop	Stopp im Kreis
+circle-up	Pfeil hoch im Kreis
+circle-user	Benutzer im Kreis
+circle-xmark	Kreuz im Kreis
+circle-zulip	Circle Zulip
+city	Stadt
+clapperboard	Filmklappe
+claude	Claude
+clipboard	Klemmbrett
+clipboard-check	Klemmbrett mit Häkchen
+clipboard-list	Klemmbrett mit Liste
+clipboard-question	Klemmbrett mit Fragezeichen
+clipboard-user	Klemmbrett mit Benutzer
+clock	Uhr
+clock-rotate-left	Uhr rückwärts
+clone	Klonen
+closed-captioning	Untertitel
+closed-captioning-slash	Untertitel durchgestrichen
+cloud	Wolke
+cloud-arrow-down	Wolke mit Pfeil runter
+cloud-arrow-up	Wolke mit Pfeil hoch
+cloud-bolt	Wolke mit Blitz
+cloud-meatball	Wolke mit Fleischbällchen
+cloud-moon	Wolke mit Mond
+cloud-moon-rain	Wolke, Mond & Regen
+cloud-rain	Wolke mit Regen
+cloud-showers-heavy	Wolke mit Starkregen
+cloud-showers-water	Wolke mit Wolkenbruch
+cloud-sun	Wolke mit Sonne
+cloud-sun-rain	Wolke, Sonne & Regen
+cloudflare	Cloudflare
+cloudscale	Cloudscale
+cloudsmith	Cloudsmith
+cloudversify	Cloudversify
+clover	Kleeblatt
+cmplid	Cmplid
+code	Code
+code-branch	Code-Branch
+code-commit	Code-Commit
+code-compare	Code-Vergleich
+code-fork	Code-Fork
+code-merge	Code-Merge
+code-pull-request	Code-Pull-Request
+codeberg	Codeberg
+codepen	Codepen
+codiepie	Codiepie
+coins	Münzen
+colon-sign	Colón-Zeichen
+comment	Kommentar
+comment-dollar	Kommentar mit Dollar
+comment-dots	Kommentar mit Punkten
+comment-medical	Kommentar Medizin
+comment-nodes	Kommentar mit Knoten
+comment-slash	Kommentar durchgestrichen
+comment-sms	Kommentar SMS
+comments	Kommentare
+comments-dollar	Kommentare mit Dollar
+compact-disc	CD
+compass	Kompass
+compass-drafting	Zirkel
+compress	Verkleinern
+computer	Computer
+computer-mouse	Computermaus
+confluence	Confluence
+connectdevelop	Connectdevelop
+contao	Contao
+cookie	Keks
+cookie-bite	Keks angebissen
+copilot	Copilot
+copy	Kopieren
+copyright	Copyright
+cotton-bureau	Cotton Bureau
+couch	Sofa
+cow	Kuh
+cpanel	Cpanel
+creative-commons	Creative Commons
+creative-commons-by	Creative Commons By
+creative-commons-nc	Creative Commons Nc
+creative-commons-nc-eu	Creative Commons Nc Eu
+creative-commons-nc-jp	Creative Commons Nc Jp
+creative-commons-nd	Creative Commons Nd
+creative-commons-pd	Creative Commons Pd
+creative-commons-pd-alt	Creative Commons Pd Alt
+creative-commons-remix	Creative Commons Remix
+creative-commons-sa	Creative Commons Sa
+creative-commons-sampling	Creative Commons Sampling
+creative-commons-sampling-plus	Creative Commons Sampling Plus
+creative-commons-share	Creative Commons Share
+creative-commons-zero	Creative Commons Zero
+credit-card	Kreditkarte
+critical-role	Critical Role
+crop	Zuschneiden
+crop-simple	Zuschneiden einfach
+cross	Kreuz
+crosshairs	Fadenkreuz
+crow	Krähe
+crown	Krone
+crutch	Krücke
+cruzeiro-sign	Cruzeiro-Zeichen
+css	Css
+css3	Css3
+css3-alt	Css3 Alt
+cube	Würfel
+cubes	Würfelgruppe
+cubes-stacked	Würfel gestapelt
+cuttlefish	Cuttlefish
+d	D
+d-and-d	D And D
+d-and-d-beyond	D And D Beyond
+dailymotion	Dailymotion
+dart-lang	Dart Lang
+dashcube	Dashcube
+database	Datenbank
+debian	Debian
+deezer	Deezer
+delete-left	Rücktaste
+delicious	Delicious
+democrat	Demokraten
+deploydog	Deploydog
+deskpro	Deskpro
+desktop	Desktop
+dev	Dev
+deviantart	Deviantart
+devpost	Devpost
+dharmachakra	Dharmachakra
+dhl	Dhl
+diagram-next	Diagramm Weiter
+diagram-predecessor	Diagramm Vorgänger
+diagram-project	Diagramm Projekt
+diagram-successor	Diagramm Nachfolger
+diamond	Raute
+diamond-turn-right	Rechts abbiegen
+diaspora	Diaspora
+dice	Spielwürfel
+dice-d20	Spielwürfel W20
+dice-d6	Spielwürfel W6
+dice-five	Spielwürfel 5
+dice-four	Spielwürfel 4
+dice-one	Spielwürfel 1
+dice-six	Spielwürfel 6
+dice-three	Spielwürfel 3
+dice-two	Spielwürfel 2
+digg	Digg
+digital-ocean	Digital Ocean
+discord	Discord
+discourse	Discourse
+disease	Krankheit
+display	Bildschirm
+disqus	Disqus
+divide	Geteiltzeichen
+dna	DNA
+dochub	Dochub
+docker	Docker
+dog	Hund
+dolibarr	Dolibarr
+dollar-sign	Dollarzeichen
+dolly	Sackkarre
+dong-sign	Dong-Zeichen
+door-closed	Tür geschlossen
+door-open	Tür offen
+dove	Taube
+down-left-and-up-right-to-center	Pfeile zur Mitte
+down-long	Pfeil runter lang
+download	Herunterladen
+draft2digital	Draft2digital
+dragon	Drache
+draw-polygon	Polygon zeichnen
+dribbble	Dribbble
+dropbox	Dropbox
+droplet	Tropfen
+droplet-slash	Tropfen durchgestrichen
+drum	Trommel
+drum-steelpan	Trommel (Steelpan)
+drumstick-bite	Hähnchenkeule
+drupal	Drupal
+dumbbell	Hantel
+dumpster	Müllcontainer
+dumpster-fire	Müllcontainer brennend
+dungeon	Verlies
+duolingo	Duolingo
+dyalog	Dyalog
+e	E
+ear-deaf	Ohr gehörlos
+ear-listen	Ohr hörend
+earlybirds	Earlybirds
+earth-africa	Erde Afrika
+earth-americas	Erde Amerika
+earth-asia	Erde Asien
+earth-europe	Erde Europa
+earth-oceania	Erde Ozeanien
+ebay	Ebay
+edge	Edge
+edge-legacy	Edge Legacy
+egg	Ei
+eject	Auswerfen
+elementor	Elementor
+elevator	Aufzug
+eleventy	Eleventy
+ellipsis	Auslassungspunkte
+ellipsis-vertical	Auslassungspunkte vertikal
+ello	Ello
+ember	Ember
+empire	Empire
+envelope	Briefumschlag
+envelope-circle-check	Briefumschlag mit Häkchen
+envelope-open	Briefumschlag offen
+envelope-open-text	Briefumschlag mit Text
+envelopes-bulk	Briefumschläge Stapel
+envira	Envira
+equals	Gleichheitszeichen
+eraser	Radiergummi
+erlang	Erlang
+ethereum	Ethereum
+ethernet	Ethernet
+etsy	Etsy
+euro-sign	Eurozeichen
+evernote	Evernote
+exclamation	Ausrufezeichen
+expand	Vergrößern
+expeditedssl	Expeditedssl
+explosion	Explosion
+eye	Auge
+eye-dropper	Pipette
+eye-low-vision	Auge Sehbehinderung
+eye-slash	Auge durchgestrichen
+f	F
+face-angry	Gesicht wütend
+face-dizzy	Gesicht schwindelig
+face-flushed	Gesicht errötet
+face-frown	Gesicht traurig
+face-frown-open	Gesicht bestürzt
+face-grimace	Gesicht Grimasse
+face-grin	Gesicht grinsend
+face-grin-beam	Gesicht strahlend grinsend
+face-grin-beam-sweat	Gesicht grinsend mit Schweiß
+face-grin-hearts	Gesicht Herzaugen
+face-grin-squint	Gesicht grinsend zugekniffen
+face-grin-squint-tears	Gesicht Lachtränen zugekniffen
+face-grin-stars	Gesicht Sternaugen
+face-grin-tears	Gesicht Lachtränen
+face-grin-tongue	Gesicht mit Zunge
+face-grin-tongue-squint	Gesicht Zunge zugekniffen
+face-grin-tongue-wink	Gesicht Zunge zwinkernd
+face-grin-wide	Gesicht breit grinsend
+face-grin-wink	Gesicht grinsend zwinkernd
+face-kiss	Gesicht küssend
+face-kiss-beam	Gesicht strahlend küssend
+face-kiss-wink-heart	Gesicht Kuss mit Herz
+face-laugh	Gesicht lachend
+face-laugh-beam	Gesicht strahlend lachend
+face-laugh-squint	Gesicht lachend zugekniffen
+face-laugh-wink	Gesicht lachend zwinkernd
+face-meh	Gesicht neutral
+face-meh-blank	Gesicht ausdruckslos
+face-rolling-eyes	Gesicht Augen rollend
+face-sad-cry	Gesicht weinend
+face-sad-tear	Gesicht mit Träne
+face-smile	Gesicht lächelnd
+face-smile-beam	Gesicht strahlend lächelnd
+face-smile-wink	Gesicht lächelnd zwinkernd
+face-surprise	Gesicht überrascht
+face-tired	Gesicht müde
+facebook	Facebook
+facebook-f	Facebook F
+facebook-messenger	Facebook Messenger
+fan	Ventilator
+fantasy-flight-games	Fantasy Flight Games
+faucet	Wasserhahn
+faucet-drip	Wasserhahn tropfend
+fax	Fax
+feather	Feder
+feather-pointed	Feder spitz
+fedex	Fedex
+fediverse	Fediverse
+fedora	Fedora
+ferry	Fähre
+figma	Figma
+file	Datei
+file-arrow-down	Datei Pfeil runter
+file-arrow-up	Datei Pfeil hoch
+file-audio	Audiodatei
+file-circle-check	Datei mit Häkchen
+file-circle-exclamation	Datei mit Ausrufezeichen
+file-circle-minus	Datei mit Minus
+file-circle-plus	Datei mit Plus
+file-circle-question	Datei mit Fragezeichen
+file-circle-xmark	Datei mit Kreuz
+file-code	Code-Datei
+file-contract	Vertrag
+file-csv	CSV-Datei
+file-excel	Excel-Datei
+file-export	Datei-Export
+file-fragment	Dateifragment
+file-half-dashed	Datei halb gestrichelt
+file-image	Bilddatei
+file-import	Datei-Import
+file-invoice	Rechnung
+file-invoice-dollar	Rechnung mit Dollar
+file-lines	Textdatei
+file-medical	Krankenakte
+file-pdf	PDF-Datei
+file-pen	Datei mit Stift
+file-powerpoint	PowerPoint-Datei
+file-prescription	Arztrezept
+file-shield	Datei mit Schild
+file-signature	Datei mit Unterschrift
+file-video	Videodatei
+file-waveform	EKG-Datei
+file-word	Word-Datei
+file-zipper	ZIP-Datei
+files-pinwheel	Files Pinwheel
+fill	Farbeimer
+fill-drip	Farbeimer mit Tropfen
+film	Film
+filter	Filter
+filter-circle-dollar	Filter mit Dollar
+filter-circle-xmark	Filter mit Kreuz
+fingerprint	Fingerabdruck
+fire	Feuer
+fire-burner	Gasbrenner
+fire-extinguisher	Feuerlöscher
+fire-flame-curved	Flamme geschwungen
+fire-flame-simple	Flamme einfach
+firefox	Firefox
+firefox-browser	Firefox Browser
+first-order	First Order
+first-order-alt	First Order Alt
+firstdraft	Firstdraft
+fish	Fisch
+fish-fins	Fisch mit Flossen
+flag	Flagge
+flag-checkered	Zielflagge
+flag-usa	Flagge USA
+flask	Laborkolben
+flask-vial	Laborkolben mit Reagenzglas
+flickr	Flickr
+flipboard	Flipboard
+floppy-disk	Diskette
+florin-sign	Florin-Zeichen
+flutter	Flutter
+fly	Fly
+folder	Ordner
+folder-closed	Ordner geschlossen
+folder-minus	Ordner Minus
+folder-open	Ordner offen
+folder-plus	Ordner Plus
+folder-tree	Ordnerbaum
+font	Schriftart
+font-awesome	Font Awesome
+fonticons	Fonticons
+fonticons-fi	Fonticons Fi
+football	American Football
+forgejo	Forgejo
+fort-awesome	Fort Awesome
+fort-awesome-alt	Fort Awesome Alt
+forumbee	Forumbee
+forward	Vorspulen
+forward-fast	Schnell vorspulen
+forward-step	Schritt vorwärts
+foursquare	Foursquare
+franc-sign	Franc-Zeichen
+free-code-camp	Free Code Camp
+freebsd	Freebsd
+frog	Frosch
+fulcrum	Fulcrum
+futbol	Fußball
+g	G
+galactic-republic	Galactic Republic
+galactic-senate	Galactic Senate
+gamepad	Gamepad
+gas-pump	Zapfsäule
+gauge	Tachometer
+gauge-high	Tachometer hoch
+gauge-simple	Tachometer einfach
+gauge-simple-high	Tachometer einfach hoch
+gavel	Richterhammer
+gear	Zahnrad
+gears	Zahnräder
+gem	Edelstein
+gemini	Zwillinge
+genderless	Geschlechtslos
+get-pocket	Get Pocket
+gg	Gg
+gg-circle	Gg Circle
+ghost	Geist
+gift	Geschenk
+gifts	Geschenke
+git	Git
+git-alt	Git Alt
+gitee	Gitee
+github	Github
+github-alt	Github Alt
+gitkraken	Gitkraken
+gitlab	Gitlab
+gitter	Gitter
+glass-water	Wasserglas
+glass-water-droplet	Wasserglas mit Tropfen
+glasses	Brille
+glide	Glide
+glide-g	Glide G
+globaleaks	Globaleaks
+globe	Globus
+gofore	Gofore
+golang	Golang
+golf-ball-tee	Golfball auf Tee
+goodreads	Goodreads
+goodreads-g	Goodreads G
+google	Google
+google-drive	Google Drive
+google-pay	Google Pay
+google-play	Google Play
+google-plus	Google Plus
+google-plus-g	Google Plus G
+google-scholar	Google Scholar
+google-wallet	Google Wallet
+gopuram	Gopuram
+graduation-cap	Doktorhut
+gratipay	Gratipay
+grav	Grav
+greater-than	Größer als
+greater-than-equal	Größer oder gleich
+grip	Griff
+grip-lines	Grifflinien
+grip-lines-vertical	Grifflinien vertikal
+grip-vertical	Griff vertikal
+gripfire	Gripfire
+group-arrows-rotate	Gruppe mit Kreispfeilen
+grunt	Grunt
+guarani-sign	Guaraní-Zeichen
+guilded	Guilded
+guitar	Gitarre
+gulp	Gulp
+gun	Pistole
+h	H
+hacker-news	Hacker News
+hackerrank	Hackerrank
+hammer	Hammer
+hamsa	Hamsa
+hand	Hand
+hand-back-fist	Faust (Handrücken)
+hand-dots	Hand mit Punkten
+hand-fist	Faust
+hand-holding	Haltende Hand
+hand-holding-dollar	Hand mit Dollar
+hand-holding-droplet	Hand hält Tropfen
+hand-holding-hand	Hand hält Hand
+hand-holding-heart	Hand hält Herz
+hand-holding-medical	Hand hält Medizinkreuz
+hand-lizard	Handzeichen Echse
+hand-middle-finger	Mittelfinger
+hand-peace	Peace-Zeichen
+hand-point-down	Hand zeigt runter
+hand-point-left	Hand zeigt links
+hand-point-right	Hand zeigt rechts
+hand-point-up	Hand zeigt hoch
+hand-pointer	Handzeiger
+hand-scissors	Handzeichen Schere
+hand-sparkles	Hand mit Funkeln
+hand-spock	Handzeichen Spock
+handcuffs	Handschellen
+hands	Hände
+hands-asl-interpreting	Gebärdensprache
+hands-bound	Hände gefesselt
+hands-bubbles	Händewaschen
+hands-clapping	Hände klatschend
+hands-holding	Hände haltend
+hands-holding-child	Hände halten Kind
+hands-holding-circle	Hände halten Kreis
+hands-praying	Hände betend
+handshake	Handschlag
+handshake-angle	Handschlag schräg
+handshake-slash	Handschlag durchgestrichen
+hanukiah	Chanukkia
+hard-drive	Festplatte
+hashnode	Hashnode
+hashtag	Hashtag
+hat-cowboy	Cowboyhut
+hat-cowboy-side	Cowboyhut seitlich
+hat-wizard	Zaubererhut
+head-side-cough	Kopf hustend
+head-side-cough-slash	Kopf hustend durchgestrichen
+head-side-mask	Kopf mit Maske
+head-side-virus	Kopf mit Virus
+heading	Überschrift
+headphones	Kopfhörer
+headset	Headset
+heart	Herz
+heart-circle-bolt	Herz mit Blitz
+heart-circle-check	Herz mit Häkchen
+heart-circle-exclamation	Herz mit Ausrufezeichen
+heart-circle-minus	Herz mit Minus
+heart-circle-plus	Herz mit Plus
+heart-circle-xmark	Herz mit Kreuz
+heart-crack	Herz gebrochen
+heart-pulse	Herzschlag
+helicopter	Hubschrauber
+helicopter-symbol	Hubschrauber-Symbol
+helmet-safety	Schutzhelm
+helmet-un	UN-Helm
+hexagon	Sechseck
+hexagon-nodes	Sechseck-Knoten
+hexagon-nodes-bolt	Sechseck-Knoten mit Blitz
+highlighter	Textmarker
+hill-avalanche	Lawine
+hill-rockslide	Steinschlag
+hippo	Nilpferd
+hips	Hips
+hire-a-helper	Hire A Helper
+hive	Hive
+hockey-puck	Eishockey-Puck
+holly-berry	Stechpalme
+hooli	Hooli
+hornbill	Hornbill
+horse	Pferd
+horse-head	Pferdekopf
+hospital	Krankenhaus
+hospital-user	Krankenhaus mit Person
+hot-tub-person	Whirlpool mit Person
+hotdog	Hotdog
+hotel	Hotel
+hotjar	Hotjar
+hourglass	Sanduhr
+hourglass-end	Sanduhr Ende
+hourglass-half	Sanduhr halb
+hourglass-start	Sanduhr Start
+house	Haus
+house-chimney	Haus mit Schornstein
+house-chimney-crack	Haus mit Riss (Schornstein)
+house-chimney-medical	Klinik mit Schornstein
+house-chimney-user	Haus mit Person (Schornstein)
+house-chimney-window	Haus mit Schornstein & Fenster
+house-circle-check	Haus mit Häkchen
+house-circle-exclamation	Haus mit Ausrufezeichen
+house-circle-xmark	Haus mit Kreuz
+house-crack	Haus mit Riss
+house-fire	Hausbrand
+house-flag	Haus mit Flagge
+house-flood-water	Haus überflutet
+house-flood-water-circle-arrow-right	Haus überflutet, Pfeil rechts
+house-laptop	Homeoffice
+house-lock	Haus mit Schloss
+house-medical	Klinik
+house-medical-circle-check	Klinik mit Häkchen
+house-medical-circle-exclamation	Klinik mit Ausrufezeichen
+house-medical-circle-xmark	Klinik mit Kreuz
+house-medical-flag	Klinik mit Flagge
+house-signal	Haus mit Signal
+house-tsunami	Haus mit Tsunami
+house-user	Haus mit Person
+houzz	Houzz
+hryvnia-sign	Hrywnja-Zeichen
+html5	Html5
+hubspot	Hubspot
+hugging-face	Hugging Face
+hurricane	Hurrikan
+i	I
+i-cursor	Textcursor
+ice-cream	Eis
+icicles	Eiszapfen
+icons	Symbole
+id-badge	Ausweisanhänger
+id-card	Ausweis
+id-card-clip	Ausweis mit Clip
+ideal	Ideal
+igloo	Iglu
+image	Bild
+image-portrait	Porträtbild
+images	Bilder
+imdb	Imdb
+inbox	Posteingang
+indent	Einzug
+indian-rupee-sign	Indisches Rupienzeichen
+industry	Industrie
+infinity	Unendlichkeit
+info	Info
+instagram	Instagram
+instalod	Instalod
+intercom	Intercom
+internet-archive	Internet Archive
+internet-explorer	Internet Explorer
+invision	Invision
+ioxhost	Ioxhost
+italic	Kursiv
+itch-io	Itch Io
+itunes	Itunes
+itunes-note	Itunes Note
+j	J
+jar	Vorratsglas
+jar-wheat	Vorratsglas mit Weizen
+java	Java
+jedi	Jedi
+jedi-order	Jedi Order
+jenkins	Jenkins
+jet-fighter	Kampfjet
+jet-fighter-up	Kampfjet nach oben
+jira	Jira
+joget	Joget
+joint	Joint
+joomla	Joomla
+js	Js
+jsfiddle	Jsfiddle
+jug-detergent	Waschmittelkanister
+julia	Julia
+jxl	Jxl
+k	K
+kaaba	Kaaba
+kaggle	Kaggle
+kakao-talk	Kakao Talk
+key	Schlüssel
+keybase	Keybase
+keyboard	Tastatur
+keycdn	Keycdn
+khanda	Khanda
+kickstarter	Kickstarter
+kickstarter-k	Kickstarter K
+kip-sign	Kip-Zeichen
+kit-medical	Erste-Hilfe-Set
+kitchen-set	Küchenset
+kiwi-bird	Kiwivogel
+ko-fi	Ko Fi
+korvue	Korvue
+kubernetes	Kubernetes
+l	L
+land-mine-on	Landmine aktiv
+landmark	Wahrzeichen
+landmark-dome	Wahrzeichen mit Kuppel
+landmark-flag	Wahrzeichen mit Flagge
+language	Sprache
+laptop	Laptop
+laptop-code	Laptop mit Code
+laptop-file	Laptop mit Datei
+laptop-medical	Laptop Medizin
+laravel	Laravel
+lari-sign	Lari-Zeichen
+lastfm	Lastfm
+layer-group	Ebenengruppe
+leaf	Blatt
+leanpub	Leanpub
+leetcode	Leetcode
+left-long	Pfeil links lang
+left-right	Pfeil links-rechts
+lemon	Zitrone
+leo	Sternzeichen Löwe
+less	Less
+less-than	Kleiner als
+less-than-equal	Kleiner gleich
+lets-encrypt	Lets Encrypt
+letterboxd	Letterboxd
+libra	Sternzeichen Waage
+life-ring	Rettungsring
+lightbulb	Glühbirne
+line	Line
+lines-leaning	Schräge Linien
+link	Link
+link-slash	Link durchgestrichen
+linkedin	Linkedin
+linkedin-in	Linkedin In
+linktree	Linktree
+linode	Linode
+linux	Linux
+lira-sign	Lira-Zeichen
+list	Liste
+list-check	Liste mit Häkchen
+list-ol	Liste nummeriert
+list-ul	Liste mit Punkten
+litecoin-sign	Litecoin-Zeichen
+location-arrow	Standortpfeil
+location-crosshairs	Standort-Fadenkreuz
+location-dot	Standortpunkt
+location-pin	Standort-Pin
+location-pin-lock	Standort-Pin mit Schloss
+lock	Schloss
+lock-open	Schloss offen
+locust	Heuschrecke
+lumon	Lumon
+lumon-drop	Lumon Drop
+lungs	Lunge
+lungs-virus	Lunge mit Virus
+lyft	Lyft
+m	M
+magento	Magento
+magnet	Magnet
+magnifying-glass	Lupe
+magnifying-glass-arrow-right	Lupe mit Pfeil rechts
+magnifying-glass-chart	Lupe mit Diagramm
+magnifying-glass-dollar	Lupe mit Dollar
+magnifying-glass-location	Lupe mit Standort
+magnifying-glass-minus	Lupe Minus
+magnifying-glass-plus	Lupe Plus
+mailchimp	Mailchimp
+manat-sign	Manat-Zeichen
+mandalorian	Mandalorian
+map	Karte
+map-location	Karte mit Standort
+map-location-dot	Karte mit Standortpunkt
+map-pin	Karten-Pin
+markdown	Markdown
+marker	Textmarker
+mars	Mars
+mars-and-venus	Mars und Venus
+mars-and-venus-burst	Mars und Venus Explosion
+mars-double	Mars doppelt
+mars-stroke	Mars mit Strich
+mars-stroke-right	Mars mit Strich rechts
+mars-stroke-up	Mars mit Strich oben
+martini-glass	Martiniglas
+martini-glass-citrus	Martiniglas mit Zitrone
+martini-glass-empty	Martiniglas leer
+mask	Maske
+mask-face	Gesichtsmaske
+mask-ventilator	Beatmungsmaske
+masks-theater	Theatermasken
+mastodon	Mastodon
+matrix	Matrix
+mattermost	Mattermost
+mattress-pillow	Matratze & Kissen
+maxcdn	Maxcdn
+maximize	Maximieren
+mdb	Mdb
+medal	Medaille
+medapps	Medapps
+medium	Medium
+medrt	Medrt
+meetup	Meetup
+megaport	Megaport
+memory	Arbeitsspeicher
+mendeley	Mendeley
+menorah	Menora
+mercury	Merkur
+message	Nachricht
+meta	Meta
+meteor	Meteor
+microblog	Microblog
+microchip	Mikrochip
+microphone	Mikrofon
+microphone-lines	Mikrofon mit Linien
+microphone-lines-slash	Mikrofon mit Linien durchgestrichen
+microphone-slash	Mikrofon durchgestrichen
+microscope	Mikroskop
+microsoft	Microsoft
+mill-sign	Mill-Zeichen
+minimize	Minimieren
+mintbit	Mintbit
+minus	Minus
+mitten	Fäustling
+mix	Mix
+mixcloud	Mixcloud
+mixer	Mixer
+mizuni	Mizuni
+mobile	Handy
+mobile-button	Handy mit Taste
+mobile-retro	Handy Retro
+mobile-screen	Handy mit Display
+mobile-screen-button	Handy mit Display & Taste
+mobile-vibrate	Handy Vibration
+modx	Modx
+monero	Monero
+money-bill	Geldschein
+money-bill-1	Geldschein 1
+money-bill-1-wave	Geldschein 1 gewellt
+money-bill-transfer	Geldschein Überweisung
+money-bill-trend-up	Geldschein Aufwärtstrend
+money-bill-wave	Geldschein gewellt
+money-bill-wheat	Geldschein & Weizen
+money-bills	Geldscheine
+money-check	Scheck
+money-check-dollar	Scheck mit Dollar
+monument	Denkmal
+moon	Mond
+mortar-pestle	Mörser & Stößel
+mosque	Moschee
+mosquito	Stechmücke
+mosquito-net	Moskitonetz
+motorcycle	Motorrad
+mound	Erdhügel
+mountain	Berg
+mountain-city	Bergstadt
+mountain-sun	Berg & Sonne
+mug-hot	Heiße Tasse
+mug-saucer	Tasse mit Untertasse
+music	Musik
+n	N
+naira-sign	Naira-Zeichen
+napster	Napster
+neos	Neos
+network-wired	Kabelnetzwerk
+neuter	Neutrum
+newspaper	Zeitung
+nextcloud	Nextcloud
+nfc-directional	Nfc Directional
+nfc-symbol	Nfc Symbol
+nimblr	Nimblr
+node	Node
+node-js	Node Js
+non-binary	Nicht-binär
+not-equal	Ungleich
+notdef	Fehlendes Zeichen
+note-sticky	Haftnotiz
+notes-medical	Medizinische Notizen
+notion	Notion
+npm	Npm
+ns8	Ns8
+nutritionix	Nutritionix
+o	O
+object-group	Objekte gruppieren
+object-ungroup	Gruppierung aufheben
+obs-studio	Obs Studio
+obsidian	Obsidian
+octagon	Achteck
+octopus-deploy	Octopus Deploy
+odnoklassniki	Odnoklassniki
+odysee	Odysee
+oil-can	Ölkanne
+oil-well	Ölquelle
+old-republic	Old Republic
+om	Om
+openai	Openai
+opencart	Opencart
+openid	Openid
+openstreetmap	Openstreetmap
+opensuse	Opensuse
+opera	Opera
+optin-monster	Optin Monster
+orcid	Orcid
+osi	Osi
+otter	Otter
+outdent	Ausrücken
+p	P
+padlet	Padlet
+page4	Page4
+pagelines	Pagelines
+pager	Pager
+paint-roller	Farbrolle
+paintbrush	Pinsel
+palette	Farbpalette
+palfed	Palfed
+pallet	Palette
+pandora	Pandora
+panorama	Panorama
+paper-plane	Papierflieger
+paperclip	Büroklammer
+parachute-box	Fallschirmpaket
+paragraph	Absatz
+passport	Reisepass
+paste	Einfügen
+patreon	Patreon
+pause	Pause
+paw	Pfote
+paypal	Paypal
+peace	Friedenszeichen
+pen	Stift
+pen-clip	Stift mit Clip
+pen-fancy	Füllfederhalter
+pen-nib	Schreibfeder
+pen-ruler	Stift & Lineal
+pen-to-square	Stift im Quadrat
+pencil	Bleistift
+pentagon	Fünfeck
+people-arrows	Personen mit Pfeilen
+people-carry-box	Personen mit Karton
+people-group	Personengruppe
+people-line	Personen in Reihe
+people-pulling	Personen ziehend
+people-robbery	Raubüberfall
+people-roof	Personen unter Dach
+pepper-hot	Chilischote
+perbyte	Perbyte
+percent	Prozent
+periscope	Periscope
+person	Person
+person-arrow-down-to-line	Person Pfeil runter zur Linie
+person-arrow-up-from-line	Person mit Pfeil hoch
+person-biking	Person beim Radfahren
+person-booth	Person in Kabine
+person-breastfeeding	Person stillend
+person-burst	Person mit Explosion
+person-cane	Person mit Gehstock
+person-chalkboard	Person an Tafel
+person-circle-check	Person mit Häkchen
+person-circle-exclamation	Person mit Ausrufezeichen
+person-circle-minus	Person mit Minus
+person-circle-plus	Person mit Plus
+person-circle-question	Person mit Fragezeichen
+person-circle-xmark	Person mit Kreuz
+person-digging	Person beim Graben
+person-dots-from-line	Person mit Punkten
+person-dress	Person im Kleid
+person-dress-burst	Person im Kleid, Explosion
+person-drowning	Person ertrinkend
+person-falling	Person fallend
+person-falling-burst	Person fallend, Explosion
+person-half-dress	Person halb im Kleid
+person-harassing	Person belästigend
+person-hiking	Person beim Wandern
+person-military-pointing	Militärperson zeigend
+person-military-rifle	Militärperson mit Gewehr
+person-military-to-person	Militärperson zu Person
+person-praying	Person betend
+person-pregnant	Person schwanger
+person-rays	Person mit Strahlen
+person-rifle	Person mit Gewehr
+person-running	Person beim Laufen
+person-shelter	Person in Unterkunft
+person-skating	Person beim Eislaufen
+person-skiing	Person beim Skifahren
+person-skiing-nordic	Person beim Langlauf
+person-snowboarding	Person beim Snowboarden
+person-swimming	Person beim Schwimmen
+person-through-window	Person durch Fenster
+person-walking	Person gehend
+person-walking-arrow-loop-left	Person gehend, Pfeil zurück
+person-walking-arrow-right	Person gehend, Pfeil rechts
+person-walking-dashed-line-arrow-right	Person gehend, Linie rechts
+person-walking-luggage	Person mit Gepäck
+person-walking-with-cane	Person mit Blindenstock
+peseta-sign	Peseta-Zeichen
+peso-sign	Peso-Zeichen
+phabricator	Phabricator
+phoenix-framework	Phoenix Framework
+phoenix-squadron	Phoenix Squadron
+phone	Telefon
+phone-flip	Telefon gespiegelt
+phone-slash	Telefon durchgestrichen
+phone-volume	Telefon Lautstärke
+photo-film	Foto & Film
+php	Php
+picture-in-picture	Bild im Bild
+pied-piper	Pied Piper
+pied-piper-alt	Pied Piper Alt
+pied-piper-hat	Pied Piper Hat
+pied-piper-pp	Pied Piper Pp
+piggy-bank	Sparschwein
+pills	Tabletten
+pinterest	Pinterest
+pinterest-p	Pinterest P
+pisces	Sternzeichen Fische
+pix	Pix
+pixelfed	Pixelfed
+pixiv	Pixiv
+pizza-slice	Pizzastück
+place-of-worship	Gotteshaus
+plane	Flugzeug
+plane-arrival	Flugzeug Ankunft
+plane-circle-check	Flugzeug mit Häkchen
+plane-circle-exclamation	Flugzeug mit Ausrufezeichen
+plane-circle-xmark	Flugzeug mit Kreuz
+plane-departure	Flugzeug Abflug
+plane-lock	Flugzeug mit Schloss
+plane-slash	Flugzeug durchgestrichen
+plane-up	Flugzeug nach oben
+plant-wilt	Pflanze verwelkt
+plate-wheat	Teller mit Weizen
+play	Abspielen
+playstation	Playstation
+plug	Stecker
+plug-circle-bolt	Stecker mit Blitz
+plug-circle-check	Stecker mit Häkchen
+plug-circle-exclamation	Stecker mit Ausrufezeichen
+plug-circle-minus	Stecker mit Minus
+plug-circle-plus	Stecker mit Plus
+plug-circle-xmark	Stecker mit Kreuz
+plus	Plus
+plus-minus	Plus-Minus
+podcast	Podcast
+poo	Kothaufen
+poo-storm	Shitstorm
+poop	Kot
+postgresql	Postgresql
+power-off	Ausschalten
+prescription	Rezept
+prescription-bottle	Medikamentenflasche
+prescription-bottle-medical	Medikamentenflasche mit Kreuz
+print	Drucker
+product-hunt	Product Hunt
+pump-medical	Desinfektionsspender
+pump-soap	Seifenspender
+pushed	Pushed
+puzzle-piece	Puzzleteil
+python	Python
+q	Q
+qq	Qq
+qrcode	QR-Code
+question	Fragezeichen
+quinscape	Quinscape
+quora	Quora
+quote-left	Anführungszeichen links
+quote-right	Anführungszeichen rechts
+r	R
+r-project	R Project
+radiation	Strahlung
+radio	Radio
+rainbow	Regenbogen
+ranking-star	Rangliste mit Stern
+raspberry-pi	Raspberry Pi
+ravelry	Ravelry
+react	React
+reacteurope	Reacteurope
+readme	Readme
+rebel	Rebel
+receipt	Kassenbon
+record-vinyl	Schallplatte
+rectangle-ad	Werbung im Rechteck
+rectangle-list	Liste im Rechteck
+rectangle-xmark	Kreuz im Rechteck
+recycle	Recycling
+red-river	Red River
+reddit	Reddit
+reddit-alien	Reddit Alien
+redhat	Redhat
+registered	Eingetragene Marke
+renren	Renren
+repeat	Wiederholen
+reply	Antworten
+reply-all	Allen antworten
+replyd	Replyd
+republican	Republikaner
+researchgate	Researchgate
+resolving	Resolving
+restroom	Toilette
+retweet	Retweet
+rev	Rev
+ribbon	Schleife
+right-from-bracket	Pfeil rechts aus Rahmen
+right-left	Pfeile rechts-links
+right-long	Pfeil rechts lang
+right-to-bracket	Pfeil rechts in Rahmen
+ring	Ring
+road	Straße
+road-barrier	Straßensperre
+road-bridge	Straßenbrücke
+road-circle-check	Straße mit Häkchen
+road-circle-exclamation	Straße mit Ausrufezeichen
+road-circle-xmark	Straße mit Kreuz
+road-lock	Straße mit Schloss
+road-spikes	Nagelsperre
+roblox-creator-studio	Roblox Creator Studio
+robot	Roboter
+rocket	Rakete
+rocketchat	Rocketchat
+rockrms	Rockrms
+ror	Ror
+rotate	Drehen
+rotate-left	Links drehen
+rotate-right	Rechts drehen
+route	Route
+rss	RSS
+ruble-sign	Rubel-Zeichen
+rug	Teppich
+ruler	Lineal
+ruler-combined	Lineal kombiniert
+ruler-horizontal	Lineal horizontal
+ruler-vertical	Lineal vertikal
+rupee-sign	Rupie-Zeichen
+rupiah-sign	Rupiah-Zeichen
+rust	Rust
+s	S
+sack-dollar	Geldsack
+sack-xmark	Sack mit Kreuz
+safari	Safari
+sagittarius	Schütze
+sailboat	Segelboot
+salesforce	Salesforce
+sass	Sass
+satellite	Satellit
+satellite-dish	Satellitenschüssel
+scale-balanced	Waage im Gleichgewicht
+scale-unbalanced	Waage im Ungleichgewicht
+scale-unbalanced-flip	Waage im Ungleichgewicht gespiegelt
+scaleway	Scaleway
+schlix	Schlix
+school	Schule
+school-circle-check	Schule mit Häkchen
+school-circle-exclamation	Schule mit Ausrufezeichen
+school-circle-xmark	Schule mit Kreuz
+school-flag	Schule mit Flagge
+school-lock	Schule mit Schloss
+scissors	Schere
+scorpio	Skorpion
+screenpal	Screenpal
+screwdriver	Schraubendreher
+screwdriver-wrench	Werkzeug
+scribd	Scribd
+scroll	Schriftrolle
+scroll-torah	Torarolle
+sd-card	SD-Karte
+searchengin	Searchengin
+section	Paragrafenzeichen
+seedling	Setzling
+sellcast	Sellcast
+sellsy	Sellsy
+septagon	Siebeneck
+server	Server
+servicestack	Servicestack
+shapes	Formen
+share	Teilen
+share-from-square	Teilen aus Quadrat
+share-nodes	Teilen (Knoten)
+sheet-plastic	Plastikplane
+shekel-sign	Schekel-Zeichen
+shield	Schild
+shield-cat	Schild mit Katze
+shield-dog	Schild mit Hund
+shield-halved	Schild halbiert
+shield-heart	Schild mit Herz
+shield-virus	Schild mit Virus
+ship	Schiff
+shirt	T-Shirt
+shirtsinbulk	Shirtsinbulk
+shoe-prints	Schuhabdrücke
+shoelace	Shoelace
+shop	Geschäft
+shop-lock	Geschäft mit Schloss
+shop-slash	Geschäft durchgestrichen
+shopify	Shopify
+shopware	Shopware
+shower	Dusche
+shrimp	Garnele
+shuffle	Zufallswiedergabe
+shuttle-space	Raumfähre
+sign-hanging	Hängeschild
+signal	Signal
+signal-messenger	Signal Messenger
+signature	Unterschrift
+signs-post	Wegweiser
+sim-card	SIM-Karte
+simplybuilt	Simplybuilt
+single-quote-left	Einfaches Anführungszeichen links
+single-quote-right	Einfaches Anführungszeichen rechts
+sink	Waschbecken
+sistrix	Sistrix
+sitemap	Sitemap
+sith	Sith
+sitrox	Sitrox
+sketch	Sketch
+skull	Totenkopf
+skull-crossbones	Totenkopf mit Knochen
+skyatlas	Skyatlas
+skype	Skype
+slack	Slack
+slash	Schrägstrich
+sleigh	Schlitten
+sliders	Schieberegler
+slideshare	Slideshare
+smog	Smog
+smoking	Rauchen
+snapchat	Snapchat
+snowflake	Schneeflocke
+snowman	Schneemann
+snowplow	Schneepflug
+soap	Seife
+socks	Socken
+solana	Solana
+solar-panel	Solarmodul
+sort	Sortieren
+sort-down	Sortieren absteigend
+sort-up	Sortieren aufsteigend
+soundcloud	Soundcloud
+sourcetree	Sourcetree
+spa	Spa
+space-awesome	Space Awesome
+spaghetti-monster-flying	Fliegendes Spaghettimonster
+speakap	Speakap
+speaker-deck	Speaker Deck
+spell-check	Rechtschreibprüfung
+spider	Spinne
+spinner	Ladekreis
+spiral	Spirale
+splotch	Farbklecks
+spoon	Löffel
+spotify	Spotify
+spray-can	Sprühdose
+spray-can-sparkles	Sprühdose mit Funkeln
+square	Quadrat
+square-arrow-up-right	Pfeil rechts oben im Quadrat
+square-behance	Square Behance
+square-binary	Binärcode im Quadrat
+square-bluesky	Square Bluesky
+square-build-awesome-stroke	Square Build Awesome Stroke
+square-caret-down	Dreieck runter im Quadrat
+square-caret-left	Dreieck links im Quadrat
+square-caret-right	Dreieck rechts im Quadrat
+square-caret-up	Dreieck hoch im Quadrat
+square-check	Häkchen im Quadrat
+square-deskpro	Square Deskpro
+square-dribbble	Square Dribbble
+square-envelope	Briefumschlag im Quadrat
+square-facebook	Square Facebook
+square-figma	Square Figma
+square-font-awesome	Square Font Awesome
+square-font-awesome-stroke	Square Font Awesome Stroke
+square-full	Quadrat ausgefüllt
+square-git	Square Git
+square-github	Square Github
+square-gitlab	Square Gitlab
+square-google-plus	Square Google Plus
+square-h	H im Quadrat
+square-hacker-news	Square Hacker News
+square-instagram	Square Instagram
+square-js	Square Js
+square-lastfm	Square Lastfm
+square-letterboxd	Square Letterboxd
+square-linkedin	Square Linkedin
+square-minus	Minus im Quadrat
+square-nfi	NFI im Quadrat
+square-odnoklassniki	Square Odnoklassniki
+square-parking	Parkplatz im Quadrat
+square-pen	Stift im Quadrat
+square-person-confined	Person eingesperrt
+square-phone	Telefon im Quadrat
+square-phone-flip	Telefon gespiegelt im Quadrat
+square-pied-piper	Square Pied Piper
+square-pinterest	Square Pinterest
+square-plus	Plus im Quadrat
+square-poll-horizontal	Umfrage horizontal im Quadrat
+square-poll-vertical	Umfrage vertikal im Quadrat
+square-reddit	Square Reddit
+square-root-variable	Quadratwurzel mit Variable
+square-rss	RSS im Quadrat
+square-share-nodes	Teilen im Quadrat
+square-snapchat	Square Snapchat
+square-steam	Square Steam
+square-threads	Square Threads
+square-tumblr	Square Tumblr
+square-twitter	Square Twitter
+square-up-right	Rechts oben im Quadrat
+square-upwork	Square Upwork
+square-viadeo	Square Viadeo
+square-vimeo	Square Vimeo
+square-virus	Virus im Quadrat
+square-web-awesome	Square Web Awesome
+square-web-awesome-stroke	Square Web Awesome Stroke
+square-whatsapp	Square Whatsapp
+square-x-twitter	Square X Twitter
+square-xing	Square Xing
+square-xmark	Kreuz im Quadrat
+square-youtube	Square Youtube
+squarespace	Squarespace
+stack-exchange	Stack Exchange
+stack-overflow	Stack Overflow
+stackpath	Stackpath
+staff-snake	Äskulapstab
+stairs	Treppe
+stamp	Stempel
+stapler	Tacker
+star	Stern
+star-and-crescent	Stern und Halbmond
+star-half	Stern halb
+star-half-stroke	Stern halb umrandet
+star-of-david	Davidstern
+star-of-life	Stern des Lebens
+staylinked	Staylinked
+steam	Steam
+steam-symbol	Steam Symbol
+sterling-sign	Pfundzeichen
+stethoscope	Stethoskop
+sticker-mule	Sticker Mule
+stop	Stopp
+stopwatch	Stoppuhr
+stopwatch-20	Stoppuhr 20
+store	Geschäft
+store-slash	Geschäft durchgestrichen
+storybook	Storybook
+strava	Strava
+street-view	Straßenansicht
+strikethrough	Durchgestrichen
+stripe	Stripe
+stripe-s	Stripe S
+stroopwafel	Sirupwaffel
+stubber	Stubber
+studiovinari	Studiovinari
+stumbleupon	Stumbleupon
+stumbleupon-circle	Stumbleupon Circle
+subscript	Tiefgestellt
+substack	Substack
+suitcase	Koffer
+suitcase-medical	Arztkoffer
+suitcase-rolling	Rollkoffer
+sun	Sonne
+sun-plant-wilt	Dürre
+superpowers	Superpowers
+superscript	Hochgestellt
+supple	Supple
+supportnow	Supportnow
+suse	Suse
+svelte	Svelte
+swatchbook	Farbfächer
+swift	Swift
+symfony	Symfony
+symfonycasts	Symfonycasts
+synagogue	Synagoge
+syringe	Spritze
+t	T
+table	Tabelle
+table-cells	Tabellenzellen
+table-cells-column-lock	Tabellenspalte gesperrt
+table-cells-large	Tabellenzellen groß
+table-cells-row-lock	Tabellenzeile gesperrt
+table-cells-row-unlock	Tabellenzeile entsperrt
+table-columns	Tabellenspalten
+table-list	Tabellenliste
+table-tennis-paddle-ball	Tischtennis
+tablet	Tablet
+tablet-button	Tablet mit Taste
+tablet-screen-button	Tablet mit Bildschirmtaste
+tablets	Tabletten
+tachograph-digital	Tachograph digital
+tag	Etikett
+tags	Etiketten
+tailwind-css	Tailwind Css
+tape	Klebeband
+tarp	Plane
+tarp-droplet	Plane mit Tropfen
+taurus	Stier
+taxi	Taxi
+teamspeak	Teamspeak
+teeth	Zähne
+teeth-open	Zähne offen
+telegram	Telegram
+temperature-arrow-down	Temperatur Pfeil runter
+temperature-arrow-up	Temperatur Pfeil hoch
+temperature-empty	Temperatur leer
+temperature-full	Temperatur voll
+temperature-half	Temperatur halb
+temperature-high	Temperatur hoch
+temperature-low	Temperatur niedrig
+temperature-quarter	Temperatur ein Viertel
+temperature-three-quarters	Temperatur drei Viertel
+tencent-weibo	Tencent Weibo
+tenge-sign	Tenge-Zeichen
+tent	Zelt
+tent-arrow-down-to-line	Zelt Pfeil runter zur Linie
+tent-arrow-left-right	Zelt Pfeil links-rechts
+tent-arrow-turn-left	Zelt Pfeil nach links
+tent-arrows-down	Zelt Pfeile runter
+tents	Zelte
+terminal	Terminal
+tesla	Tesla
+tex	Tex
+text-height	Texthöhe
+text-slash	Text durchgestrichen
+text-width	Textbreite
+the-red-yeti	The Red Yeti
+themeco	Themeco
+themeisle	Themeisle
+thermometer	Thermometer
+think-peaks	Think Peaks
+threads	Threads
+threema	Threema
+thumbs-down	Daumen runter
+thumbs-up	Daumen hoch
+thumbtack	Reißzwecke
+thumbtack-slash	Reißzwecke durchgestrichen
+ticket	Ticket
+ticket-simple	Ticket einfach
+tidal	Tidal
+tiktok	Tiktok
+timeline	Zeitleiste
+toggle-off	Schalter aus
+toggle-on	Schalter an
+toilet	Toilette
+toilet-paper	Toilettenpapier
+toilet-paper-slash	Toilettenpapier durchgestrichen
+toilet-portable	Mobiltoilette
+toilets-portable	Mobiltoiletten
+toolbox	Werkzeugkasten
+tooth	Zahn
+tor-browser	Tor Browser
+torii-gate	Torii-Tor
+tornado	Tornado
+tower-broadcast	Sendeturm
+tower-cell	Mobilfunkmast
+tower-observation	Beobachtungsturm
+tractor	Traktor
+trade-federation	Trade Federation
+trademark	Markenzeichen
+traffic-light	Ampel
+trailer	Anhänger
+train	Zug
+train-subway	U-Bahn
+train-tram	Straßenbahn
+transgender	Transgender
+trash	Papierkorb
+trash-arrow-up	Papierkorb Pfeil hoch
+trash-can	Mülleimer
+trash-can-arrow-up	Mülleimer Pfeil hoch
+tree	Baum
+tree-city	Stadt mit Bäumen
+trello	Trello
+triangle-exclamation	Warndreieck
+trophy	Pokal
+trowel	Maurerkelle
+trowel-bricks	Maurerkelle mit Ziegeln
+truck	LKW
+truck-arrow-right	LKW Pfeil rechts
+truck-droplet	LKW mit Tropfen
+truck-fast	LKW schnell
+truck-field	Geländewagen
+truck-field-un	Geländewagen UN
+truck-front	LKW von vorne
+truck-medical	Krankenwagen
+truck-monster	Monstertruck
+truck-moving	Umzugswagen
+truck-pickup	Pickup
+truck-plane	LKW & Flugzeug
+truck-ramp-box	LKW mit Laderampe
+tty	Schreibtelefon
+tumblr	Tumblr
+turkish-lira-sign	Türkische-Lira-Zeichen
+turn-down	Abbiegen nach unten
+turn-up	Abbiegen nach oben
+tv	Fernseher
+twitch	Twitch
+twitter	Twitter
+typescript	Typescript
+typo3	Typo3
+u	U
+uber	Uber
+ubuntu	Ubuntu
+uikit	Uikit
+ultralytics	Ultralytics
+ultralytics-hub	Ultralytics Hub
+ultralytics-yolo	Ultralytics Yolo
+umbraco	Umbraco
+umbrella	Regenschirm
+umbrella-beach	Sonnenschirm
+uncharted	Uncharted
+underline	Unterstrichen
+uniregistry	Uniregistry
+unison	Unison
+unity	Unity
+universal-access	Barrierefreiheit
+unlock	Schloss offen
+unlock-keyhole	Schloss offen (Schlüsselloch)
+unreal-engine	Unreal Engine
+unsplash	Unsplash
+untappd	Untappd
+up-down	Pfeil hoch-runter
+up-down-left-right	Pfeile in alle Richtungen
+up-long	Pfeil hoch lang
+up-right-and-down-left-from-center	Pfeile diagonal nach außen
+up-right-from-square	Externer Link
+upload	Hochladen
+ups	Ups
+upwork	Upwork
+usb	Usb
+user	Benutzer
+user-astronaut	Astronaut
+user-check	Benutzer mit Häkchen
+user-clock	Benutzer mit Uhr
+user-doctor	Arzt
+user-gear	Benutzer mit Zahnrad
+user-graduate	Absolvent
+user-group	Benutzergruppe
+user-injured	Benutzer verletzt
+user-lock	Benutzer mit Schloss
+user-minus	Benutzer Minus
+user-ninja	Benutzer Ninja
+user-nurse	Benutzer Pflegekraft
+user-pen	Benutzer mit Stift
+user-plus	Benutzer Plus
+user-secret	Benutzer Inkognito
+user-shield	Benutzer mit Schild
+user-slash	Benutzer durchgestrichen
+user-tag	Benutzer mit Etikett
+user-tie	Benutzer mit Krawatte
+user-xmark	Benutzer mit Kreuz
+users	Benutzer (mehrere)
+users-between-lines	Benutzer zwischen Linien
+users-gear	Benutzergruppe mit Zahnrad
+users-line	Benutzer in Reihe
+users-rays	Benutzer mit Strahlen
+users-rectangle	Benutzer im Rechteck
+users-slash	Benutzergruppe durchgestrichen
+users-viewfinder	Benutzer im Sucher
+usps	Usps
+ussunnah	Ussunnah
+utensils	Besteck
+v	V
+vaadin	Vaadin
+van-shuttle	Shuttlebus
+vault	Tresor
+venmo	Venmo
+venmo-v	Venmo V
+venus	Venus
+venus-double	Venus doppelt
+venus-mars	Venus und Mars
+vest	Weste
+vest-patches	Weste mit Aufnähern
+viacoin	Viacoin
+viadeo	Viadeo
+vial	Reagenzglas
+vial-circle-check	Reagenzglas mit Häkchen
+vial-virus	Reagenzglas mit Virus
+vials	Reagenzgläser
+viber	Viber
+video	Video
+video-slash	Video durchgestrichen
+vihara	Vihara
+vim	Vim
+vimeo	Vimeo
+vimeo-v	Vimeo V
+vine	Vine
+virgo	Jungfrau
+virus	Virus
+virus-covid	COVID-Virus
+virus-covid-slash	COVID-Virus durchgestrichen
+virus-slash	Virus durchgestrichen
+viruses	Viren
+visual-studio	Visual Studio
+vk	Vk
+vnv	Vnv
+voicemail	Mailbox
+volcano	Vulkan
+volleyball	Volleyball
+volume	Lautstärke
+volume-high	Lautstärke hoch
+volume-low	Lautstärke niedrig
+volume-off	Lautstärke aus
+volume-xmark	Lautstärke stumm
+vr-cardboard	VR-Brille
+vsco	Vsco
+vuejs	Vuejs
+w	W
+w3c	W3c
+walkie-talkie	Funkgerät
+wallet	Geldbörse
+wand-magic	Zauberstab
+wand-magic-sparkles	Zauberstab mit Funken
+wand-sparkles	Zauberstab funkelnd
+warehouse	Lagerhalle
+watchman-monitoring	Watchman Monitoring
+water	Wasser
+water-ladder	Poolleiter
+wave-square	Rechteckwelle
+waze	Waze
+web-awesome	Web Awesome
+webflow	Webflow
+weebly	Weebly
+weibo	Weibo
+weight-hanging	Gewicht
+weight-scale	Personenwaage
+weixin	Weixin
+whatsapp	Whatsapp
+wheat-awn	Weizenähre
+wheat-awn-circle-exclamation	Weizenähre mit Ausrufezeichen
+wheelchair	Rollstuhl
+wheelchair-move	Rollstuhl fahrend
+whiskey-glass	Whiskyglas
+whmcs	Whmcs
+wifi	WLAN
+wikipedia-w	Wikipedia W
+wind	Wind
+window-maximize	Fenster maximieren
+window-minimize	Fenster minimieren
+window-restore	Fenster wiederherstellen
+windows	Windows
+wine-bottle	Weinflasche
+wine-glass	Weinglas
+wine-glass-empty	Weinglas leer
+wirsindhandwerk	Wirsindhandwerk
+wix	Wix
+wizards-of-the-coast	Wizards Of The Coast
+wodu	Wodu
+wolf-pack-battalion	Wolf Pack Battalion
+won-sign	Won-Zeichen
+wordpress	Wordpress
+wordpress-simple	Wordpress Simple
+worm	Wurm
+wpbeginner	Wpbeginner
+wpexplorer	Wpexplorer
+wpforms	Wpforms
+wpressr	Wpressr
+wrench	Schraubenschlüssel
+x	X
+x-ray	Röntgenbild
+x-twitter	X Twitter
+xbox	Xbox
+xing	Xing
+xmark	Kreuz
+xmarks-lines	Kreuze zwischen Linien
+xmpp	Xmpp
+xrp	Xrp
+xrpl	Xrpl
+y	Y
+y-combinator	Y Combinator
+yahoo	Yahoo
+yammer	Yammer
+yandex	Yandex
+yandex-international	Yandex International
+yarn	Yarn
+yelp	Yelp
+yen-sign	Yen-Zeichen
+yin-yang	Yin-Yang
+yoast	Yoast
+youtube	Youtube
+youtube-shorts	Youtube Shorts
+z	Z
+zhihu	Zhihu
+zoom	Zoom
+zulip	Zulip

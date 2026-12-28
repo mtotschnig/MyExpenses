@@ -27,6 +27,30 @@
 
 ## Localizing Icon & Category Labels
 
-Default English labels live in `myExpenses/src/main/res/raw/fa_labels.tsv`. To add a translation for a language (e.g. Italian), place a complete translated file at `myExpenses/src/main/res/raw-it/fa_labels.tsv`.
+Default English labels live in `myExpenses/src/main/res/raw/fa_labels.tsv`. Localized files live in `myExpenses/src/main/res/raw-<qualifier>/fa_labels.tsv` (e.g. `raw-it`, `raw-de`, `raw-fr`, `raw-ar`, `raw-es`, `raw-pt-rBR`).
 
-> **Note:** Android replaces raw resource files as a whole per locale rather than merging individual keys. Localized `fa_labels.tsv` files should therefore retain every key from the default file (keeping brand names and single alphanumeric characters verbatim).
+> **Note:** Android replaces raw resource files as a whole per locale rather than merging individual keys. Every localized `fa_labels.tsv` must retain all keys from the default file (keeping brand names and single alphanumeric characters verbatim).
+
+### Batch translation script
+
+`doc/font_awesome/translate_fa_labels.rb` automates translating `fa_labels.tsv` using the Gemini, OpenAI, or Anthropic API (Ruby stdlib only, no extra gems required):
+
+- Automatically copies brand icons (`isBrand == 1` in `fa_icons.tsv`) and single letters/digits verbatim.
+- Supplies each icon's Font Awesome categories from `fa_categories.tsv` to disambiguate homographs.
+- Runs incrementally and persists after every batch: re-running after a Font Awesome upgrade translates only newly added keys, and interrupted runs resume cleanly.
+
+```bash
+# Preview counts and sample payload without making API calls:
+ruby doc/font_awesome/translate_fa_labels.rb --dry-run it de fr ar es pt-rBR
+
+# Translate using Gemini (default model: gemini-2.5-flash):
+GEMINI_API_KEY=... ruby doc/font_awesome/translate_fa_labels.rb --provider gemini it de fr ar es pt-rBR
+
+# Translate using OpenAI (default model: gpt-4.1-mini) or an OpenAI-compatible endpoint (--base-url):
+OPENAI_API_KEY=... ruby doc/font_awesome/translate_fa_labels.rb --provider openai it de fr ar es pt-rBR
+
+# Translate using Anthropic Claude (default model: claude-haiku-4-5):
+ANTHROPIC_API_KEY=... ruby doc/font_awesome/translate_fa_labels.rb --provider anthropic --model claude-sonnet-4-5 it de fr ar es pt-rBR
+```
+
+After generating or updating localized files, run `FontAwesomeIconsTest` to verify 1:1 key parity across all `res/raw-*/fa_labels.tsv` files.

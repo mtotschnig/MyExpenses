@@ -1,0 +1,2063 @@
+# Font Awesome Free 7.3.1
+# Locale: ar
+# Format: key<TAB>label (category labels are prefixed with 'category:')
+category:accessibility	إمكانية الوصول
+category:alert	التنبيهات
+category:alphabet	الأبجدية
+category:animals	الحيوانات
+category:arrows	الأسهم
+category:astronomy	علم الفلك
+category:automotive	السيارات
+category:buildings	المباني
+category:business	الأعمال
+category:camping	التخييم
+category:charity	العمل الخيري
+category:charts-diagrams	الرسوم والمخططات
+category:childhood	الطفولة
+category:clothing-fashion	الملابس والأزياء
+category:coding	البرمجة
+category:communication	التواصل
+category:connectivity	الاتصال
+category:construction	البناء
+category:design	التصميم
+category:devices-hardware	الأجهزة والعتاد
+category:disaster	الكوارث والأزمات
+category:editing	التحرير
+category:education	التعليم
+category:emoji	الرموز التعبيرية
+category:energy	الطاقة
+category:files	الملفات
+category:film-video	الأفلام والفيديو
+category:food-beverage	الطعام والمشروبات
+category:fruits-vegetables	الفواكه والخضروات
+category:gaming	الألعاب
+category:gender	الجنس
+category:halloween	الهالوين
+category:hands	الأيدي
+category:holidays	الأعياد والعطلات
+category:household	المنزل
+category:humanitarian	العمل الإنساني
+category:logistics	اللوجستيات
+category:maps	الخرائط
+category:maritime	الملاحة البحرية
+category:marketing	التسويق
+category:mathematics	الرياضيات
+category:media-playback	تشغيل الوسائط
+category:medical-health	الطب والصحة
+category:money	المال
+category:moving	الانتقال
+category:music-audio	الموسيقى والصوت
+category:nature	الطبيعة
+category:numbers	الأرقام
+category:photos-images	التصوير والصور
+category:political	السياسة
+category:punctuation-symbols	الترقيم والرموز
+category:religion	الأديان
+category:science	العلوم
+category:science-fiction	الخيال العلمي
+category:security	الأمان
+category:shapes	الأشكال
+category:shopping	التسوق
+category:social	التواصل الاجتماعي
+category:spinners	مؤشرات التحميل
+category:sports-fitness	الرياضة واللياقة
+category:text-formatting	تنسيق النص
+category:time	الوقت
+category:toggle	مفاتيح التبديل
+category:transportation	المواصلات
+category:travel-hotel	السفر والفنادق
+category:users-people	المستخدمون والأشخاص
+category:weather	الطقس
+category:writing	الكتابة
+0	0
+1	1
+2	2
+3	3
+4	4
+5	5
+6	6
+7	7
+8	8
+9	9
+42-group	42 Group
+500px	500px
+a	A
+a11y-project	A11y Project
+accessible-icon	Accessible Icon
+accusoft	Accusoft
+address-book	دفتر العناوين
+address-card	بطاقة العنوان
+adn	Adn
+adversal	Adversal
+affiliatetheme	Affiliatetheme
+airbnb	Airbnb
+alarm-clock	منبه
+algolia	Algolia
+align-center	محاذاة للوسط
+align-justify	محاذاة مضبوطة
+align-left	محاذاة لليسار
+align-right	محاذاة لليمين
+alipay	Alipay
+amazon	Amazon
+amazon-pay	Amazon Pay
+amilia	Amilia
+anchor	مرساة
+anchor-circle-check	مرساة بعلامة صح
+anchor-circle-exclamation	مرساة بعلامة تعجب
+anchor-circle-xmark	مرساة بعلامة خطأ
+anchor-lock	مرساة بقفل
+android	Android
+angellist	Angellist
+angle-down	زاوية لأسفل
+angle-left	زاوية لليسار
+angle-right	زاوية لليمين
+angle-up	زاوية لأعلى
+angles-down	زاويتان لأسفل
+angles-left	زاويتان لليسار
+angles-right	زاويتان لليمين
+angles-up	زاويتان لأعلى
+angrycreative	Angrycreative
+angular	Angular
+ankh	عنخ
+app-store	App Store
+app-store-ios	App Store Ios
+apper	Apper
+apple	Apple
+apple-pay	Apple Pay
+apple-whole	تفاحة
+aquarius	برج الدلو
+arch-linux	Arch Linux
+archway	بوابة مقوسة
+aries	برج الحمل
+arrow-down	سهم لأسفل
+arrow-down-1-9	سهم لأسفل 1-9
+arrow-down-9-1	سهم لأسفل 9-1
+arrow-down-a-z	سهم لأسفل A-Z
+arrow-down-long	سهم لأسفل طويل
+arrow-down-short-wide	سهم لأسفل قصير لعريض
+arrow-down-up-across-line	سهم لأسفل وأعلى عبر خط
+arrow-down-up-lock	سهم لأسفل وأعلى بقفل
+arrow-down-wide-short	سهم لأسفل عريض لقصير
+arrow-down-z-a	سهم لأسفل Z-A
+arrow-left	سهم لليسار
+arrow-left-long	سهم لليسار طويل
+arrow-pointer	سهم المؤشر
+arrow-right	سهم لليمين
+arrow-right-arrow-left	سهم لليمين ولليسار
+arrow-right-from-bracket	سهم لليمين من قوس
+arrow-right-long	سهم لليمين طويل
+arrow-right-to-bracket	سهم لليمين إلى قوس
+arrow-right-to-city	سهم لليمين إلى مدينة
+arrow-rotate-left	سهم تدوير لليسار
+arrow-rotate-right	سهم تدوير لليمين
+arrow-trend-down	سهم اتجاه هابط
+arrow-trend-up	سهم اتجاه صاعد
+arrow-turn-down	سهم انعطاف لأسفل
+arrow-turn-up	سهم انعطاف لأعلى
+arrow-up	سهم لأعلى
+arrow-up-1-9	سهم لأعلى 1-9
+arrow-up-9-1	سهم لأعلى 9-1
+arrow-up-a-z	سهم لأعلى A-Z
+arrow-up-from-bracket	سهم لأعلى من قوس
+arrow-up-from-ground-water	سهم لأعلى من مياه جوفية
+arrow-up-from-water-pump	سهم لأعلى من مضخة ماء
+arrow-up-long	سهم لأعلى طويل
+arrow-up-right-dots	سهم لأعلى ويمين بنقاط
+arrow-up-right-from-square	سهم لأعلى ويمين من مربع
+arrow-up-short-wide	سهم لأعلى قصير لعريض
+arrow-up-wide-short	سهم لأعلى عريض لقصير
+arrow-up-z-a	سهم لأعلى Z-A
+arrows-down-to-line	أسهم لأسفل إلى خط
+arrows-down-to-people	أسهم لأسفل إلى أشخاص
+arrows-left-right	أسهم لليسار ولليمين
+arrows-left-right-to-line	أسهم لليسار واليمين إلى خط
+arrows-rotate	أسهم تدوير
+arrows-spin	أسهم دوران
+arrows-split-up-and-left	أسهم متفرعة لأعلى ويسار
+arrows-to-circle	أسهم نحو دائرة
+arrows-to-dot	أسهم نحو نقطة
+arrows-to-eye	أسهم نحو عين
+arrows-turn-right	أسهم انعطاف لليمين
+arrows-turn-to-dots	أسهم انعطاف نحو نقاط
+arrows-up-down	أسهم لأعلى ولأسفل
+arrows-up-down-left-right	أسهم في كل الاتجاهات
+arrows-up-to-line	أسهم لأعلى إلى خط
+artstation	Artstation
+asterisk	علامة النجمة
+asymmetrik	Asymmetrik
+at	علامة @
+atlassian	Atlassian
+atom	ذرة
+audible	Audible
+audio-description	وصف صوتي
+austral-sign	رمز الأوسترال
+autoprefixer	Autoprefixer
+avianex	Avianex
+aviato	Aviato
+award	جائزة
+aws	Aws
+b	B
+baby	رضيع
+baby-carriage	عربة أطفال
+backward	ترجيع
+backward-fast	ترجيع سريع
+backward-step	ترجيع خطوة
+bacon	لحم مقدد
+bacteria	بكتيريا
+bacterium	خلية بكتيرية
+bag-shopping	حقيبة التسوق
+bahai	رمز البهائية
+baht-sign	رمز البات
+ban	حظر
+ban-smoking	ممنوع التدخين
+bandage	ضمادة
+bandcamp	Bandcamp
+bangladeshi-taka-sign	رمز التاكا البنغلاديشي
+barcode	باركود
+bars	أشرطة
+bars-progress	أشرطة التقدم
+bars-staggered	أشرطة متدرجة
+baseball	كرة البيسبول
+baseball-bat-ball	مضرب وكرة بيسبول
+basket-shopping	سلة التسوق
+basketball	كرة السلة
+bath	حوض استحمام
+battery-empty	بطارية فارغة
+battery-full	بطارية ممتلئة
+battery-half	بطارية نصف ممتلئة
+battery-quarter	بطارية ربع ممتلئة
+battery-three-quarters	بطارية ثلاثة أرباع
+battle-net	Battle Net
+bed	سرير
+bed-pulse	سرير طبي
+beer-mug-empty	كوب جعة فارغ
+behance	Behance
+bell	جرس
+bell-concierge	جرس الاستقبال
+bell-slash	جرس مشطوب
+bezier-curve	منحنى بيزيه
+bicycle	دراجة هوائية
+bilibili	Bilibili
+bimobject	Bimobject
+binoculars	منظار
+biohazard	خطر بيولوجي
+bitbucket	Bitbucket
+bitcoin	Bitcoin
+bitcoin-sign	رمز بيتكوين
+bity	Bity
+black-tie	Black Tie
+blackberry	Blackberry
+blender	خلاط
+blender-phone	خلاط وهاتف
+blog	مدونة
+blogger	Blogger
+blogger-b	Blogger B
+bluesky	Bluesky
+bluetooth	Bluetooth
+bluetooth-b	Bluetooth B
+board-game-geek	Board Game Geek
+bold	خط عريض
+bolt	برق
+bolt-lightning	صاعقة برق
+bomb	قنبلة
+bone	عظمة
+bong	غليون مائي
+book	كتاب
+book-atlas	كتاب أطلس
+book-bible	الكتاب المقدس
+book-bookmark	كتاب بعلامة مرجعية
+book-journal-whills	كتاب يوميات ويلز
+book-medical	كتاب طبي
+book-open	كتاب مفتوح
+book-open-reader	كتاب مفتوح وقارئ
+book-quran	القرآن الكريم
+book-skull	كتاب بجمجمة
+book-tanakh	كتاب التناخ
+bookmark	علامة مرجعية
+bootstrap	Bootstrap
+border-all	حدود كاملة
+border-none	بلا حدود
+border-top-left	حدود أعلى اليسار
+bore-hole	بئر حفر
+bots	Bots
+bottle-droplet	زجاجة بقطرة
+bottle-water	زجاجة ماء
+bowl-food	وعاء طعام
+bowl-rice	وعاء أرز
+bowling-ball	كرة بولينغ
+box	صندوق
+box-archive	صندوق أرشيف
+box-open	صندوق مفتوح
+box-tissue	علبة مناديل
+boxes-packing	صناديق تعبئة
+boxes-stacked	صناديق مكدسة
+braille	طريقة برايل
+brain	دماغ
+brave	Brave
+brave-reverse	Brave Reverse
+brazilian-real-sign	رمز الريال البرازيلي
+bread-slice	شريحة خبز
+bridge	جسر
+bridge-circle-check	جسر بعلامة صح
+bridge-circle-exclamation	جسر بعلامة تعجب
+bridge-circle-xmark	جسر بعلامة خطأ
+bridge-lock	جسر بقفل
+bridge-water	جسر فوق الماء
+briefcase	حقيبة عمل
+briefcase-medical	حقيبة طبية
+broom	مكنسة
+broom-ball	كرة المكنسة
+brush	فرشاة
+btc	Btc
+bucket	دلو
+buffer	Buffer
+bug	حشرة
+bug-slash	حشرة مشطوبة
+bugs	حشرات
+build-awesome	Build Awesome
+building	مبنى
+building-circle-arrow-right	مبنى بسهم لليمين
+building-circle-check	مبنى بعلامة صح
+building-circle-exclamation	مبنى بعلامة تعجب
+building-circle-xmark	مبنى بعلامة خطأ
+building-columns	مبنى بأعمدة
+building-flag	مبنى بعلم
+building-lock	مبنى بقفل
+building-ngo	مبنى منظمة غير حكومية
+building-shield	مبنى بدرع
+building-un	مبنى الأمم المتحدة
+building-user	مبنى بمستخدم
+building-wheat	مبنى بقمح
+bullhorn	مكبر صوت
+bullseye	مركز الهدف
+burger	برغر
+buromobelexperte	Buromobelexperte
+burst	انفجار
+bus	حافلة
+bus-side	حافلة جانبية
+bus-simple	حافلة بسيطة
+business-time	وقت العمل
+buy-n-large	Buy N Large
+buysellads	Buysellads
+c	C
+cable-car	تلفريك
+cake-candles	كعكة بالشموع
+calculator	آلة حاسبة
+calendar	تقويم
+calendar-check	تقويم بعلامة صح
+calendar-day	تقويم يومي
+calendar-days	تقويم بالأيام
+calendar-minus	تقويم بعلامة ناقص
+calendar-plus	تقويم بعلامة زائد
+calendar-week	تقويم أسبوعي
+calendar-xmark	تقويم بعلامة خطأ
+camera	كاميرا
+camera-retro	كاميرا كلاسيكية
+camera-rotate	تدوير الكاميرا
+campground	مخيم
+canadian-maple-leaf	Canadian Maple Leaf
+cancer	برج السرطان
+candy-cane	عصا الحلوى
+cannabis	قنب
+capricorn	برج الجدي
+capsules	كبسولات
+car	سيارة
+car-battery	بطارية سيارة
+car-burst	حادث سيارة
+car-on	سيارة قيد التشغيل
+car-rear	سيارة من الخلف
+car-side	سيارة من الجانب
+car-tunnel	سيارة في نفق
+caravan	كرفان
+caret-down	مؤشر مثلثي لأسفل
+caret-left	مؤشر مثلثي لليسار
+caret-right	مؤشر مثلثي لليمين
+caret-up	مؤشر مثلثي لأعلى
+carrot	جزرة
+cart-arrow-down	عربة تسوق بسهم لأسفل
+cart-flatbed	عربة نقل مسطحة
+cart-flatbed-suitcase	عربة أمتعة
+cart-plus	عربة تسوق بعلامة زائد
+cart-shopping	عربة التسوق
+cash-app	Cash App
+cash-register	صندوق النقد
+cat	قطة
+cc-amazon-pay	Cc Amazon Pay
+cc-amex	Cc Amex
+cc-apple-pay	Cc Apple Pay
+cc-diners-club	Cc Diners Club
+cc-discover	Cc Discover
+cc-jcb	Cc Jcb
+cc-mastercard	Cc Mastercard
+cc-paypal	Cc Paypal
+cc-stripe	Cc Stripe
+cc-visa	Cc Visa
+cedi-sign	رمز السيدي
+cent-sign	رمز السنت
+centercode	Centercode
+centos	Centos
+certificate	شهادة
+chair	كرسي
+chalkboard	سبورة
+chalkboard-user	معلم أمام سبورة
+champagne-glasses	كأسا شامبانيا
+charging-station	محطة شحن
+chart-area	مخطط مساحي
+chart-bar	مخطط شريطي
+chart-column	مخطط عمودي
+chart-diagram	مخطط هيكلي
+chart-gantt	مخطط جانت
+chart-line	مخطط خطي
+chart-pie	مخطط دائري
+chart-simple	مخطط بسيط
+check	علامة صح
+check-double	علامة صح مزدوجة
+check-to-slot	صندوق اقتراع
+cheese	جبن
+chess	شطرنج
+chess-bishop	فيل الشطرنج
+chess-board	رقعة الشطرنج
+chess-king	ملك الشطرنج
+chess-knight	حصان الشطرنج
+chess-pawn	بيدق الشطرنج
+chess-queen	ملكة الشطرنج
+chess-rook	قلعة الشطرنج
+chevron-down	سهم زاوي لأسفل
+chevron-left	سهم زاوي لليسار
+chevron-right	سهم زاوي لليمين
+chevron-up	سهم زاوي لأعلى
+child	طفل
+child-combatant	طفل مقاتل
+child-dress	طفلة
+child-reaching	طفل رافع يديه
+children	أطفال
+chrome	Chrome
+chromecast	Chromecast
+church	كنيسة
+circle	دائرة
+circle-arrow-down	سهم لأسفل في دائرة
+circle-arrow-left	سهم لليسار في دائرة
+circle-arrow-right	سهم لليمين في دائرة
+circle-arrow-up	سهم لأعلى في دائرة
+circle-check	علامة صح في دائرة
+circle-chevron-down	سهم زاوي لأسفل في دائرة
+circle-chevron-left	سهم زاوي لليسار في دائرة
+circle-chevron-right	سهم زاوي لليمين في دائرة
+circle-chevron-up	سهم زاوي لأعلى في دائرة
+circle-dollar-to-slot	صندوق تبرع
+circle-dot	دائرة بنقطة
+circle-down	دائرة بسهم لأسفل
+circle-exclamation	علامة تعجب في دائرة
+circle-h	حرف H في دائرة
+circle-half-stroke	دائرة نصف مظللة
+circle-info	معلومات في دائرة
+circle-left	دائرة بسهم لليسار
+circle-minus	علامة ناقص في دائرة
+circle-nodes	عقد دائرية
+circle-notch	دائرة تحميل
+circle-pause	إيقاف مؤقت في دائرة
+circle-play	تشغيل في دائرة
+circle-plus	زائد في دائرة
+circle-question	علامة استفهام في دائرة
+circle-radiation	إشعاع في دائرة
+circle-right	سهم لليمين في دائرة
+circle-stop	إيقاف في دائرة
+circle-up	سهم لأعلى في دائرة
+circle-user	مستخدم في دائرة
+circle-xmark	علامة خطأ في دائرة
+circle-zulip	Circle Zulip
+city	مدينة
+clapperboard	لوح تصوير
+claude	Claude
+clipboard	حافظة
+clipboard-check	حافظة بصح
+clipboard-list	حافظة بقائمة
+clipboard-question	حافظة باستفهام
+clipboard-user	حافظة بمستخدم
+clock	ساعة
+clock-rotate-left	ساعة دوران لليسار
+clone	استنساخ
+closed-captioning	ترجمة نصية
+closed-captioning-slash	ترجمة نصية مشطوبة
+cloud	سحابة
+cloud-arrow-down	سحابة بسهم لأسفل
+cloud-arrow-up	سحابة بسهم لأعلى
+cloud-bolt	سحابة وبرق
+cloud-meatball	سحابة وكرات لحم
+cloud-moon	سحابة وقمر
+cloud-moon-rain	سحابة وقمر ومطر
+cloud-rain	سحابة ومطر
+cloud-showers-heavy	سحابة ومطر غزير
+cloud-showers-water	سحابة ومطر وفيضان
+cloud-sun	سحابة وشمس
+cloud-sun-rain	سحابة وشمس ومطر
+cloudflare	Cloudflare
+cloudscale	Cloudscale
+cloudsmith	Cloudsmith
+cloudversify	Cloudversify
+clover	ورقة نفل
+cmplid	Cmplid
+code	شيفرة برمجية
+code-branch	فرع شيفرة
+code-commit	تثبيت شيفرة
+code-compare	مقارنة شيفرة
+code-fork	تشعب شيفرة
+code-merge	دمج شيفرة
+code-pull-request	طلب سحب شيفرة
+codeberg	Codeberg
+codepen	Codepen
+codiepie	Codiepie
+coins	عملات معدنية
+colon-sign	رمز الكولون
+comment	تعليق
+comment-dollar	تعليق بدولار
+comment-dots	تعليق بنقاط
+comment-medical	تعليق طبي
+comment-nodes	تعليق بعقد
+comment-slash	تعليق مشطوب
+comment-sms	تعليق رسالة نصية
+comments	تعليقات
+comments-dollar	تعليقات بدولار
+compact-disc	قرص مضغوط
+compass	بوصلة
+compass-drafting	فرجار رسم
+compress	تقليص
+computer	حاسوب
+computer-mouse	فأرة حاسوب
+confluence	Confluence
+connectdevelop	Connectdevelop
+contao	Contao
+cookie	بسكويت
+cookie-bite	بسكويت مقضوم
+copilot	Copilot
+copy	نسخ
+copyright	حقوق النشر
+cotton-bureau	Cotton Bureau
+couch	أريكة
+cow	بقرة
+cpanel	Cpanel
+creative-commons	Creative Commons
+creative-commons-by	Creative Commons By
+creative-commons-nc	Creative Commons Nc
+creative-commons-nc-eu	Creative Commons Nc Eu
+creative-commons-nc-jp	Creative Commons Nc Jp
+creative-commons-nd	Creative Commons Nd
+creative-commons-pd	Creative Commons Pd
+creative-commons-pd-alt	Creative Commons Pd Alt
+creative-commons-remix	Creative Commons Remix
+creative-commons-sa	Creative Commons Sa
+creative-commons-sampling	Creative Commons Sampling
+creative-commons-sampling-plus	Creative Commons Sampling Plus
+creative-commons-share	Creative Commons Share
+creative-commons-zero	Creative Commons Zero
+credit-card	بطاقة ائتمان
+critical-role	Critical Role
+crop	اقتصاص
+crop-simple	اقتصاص بسيط
+cross	صليب
+crosshairs	علامة تصويب
+crow	غراب
+crown	تاج
+crutch	عكاز
+cruzeiro-sign	رمز الكروزيرو
+css	Css
+css3	Css3
+css3-alt	Css3 Alt
+cube	مكعب
+cubes	مكعبات
+cubes-stacked	مكعبات مكدسة
+cuttlefish	Cuttlefish
+d	D
+d-and-d	D And D
+d-and-d-beyond	D And D Beyond
+dailymotion	Dailymotion
+dart-lang	Dart Lang
+dashcube	Dashcube
+database	قاعدة بيانات
+debian	Debian
+deezer	Deezer
+delete-left	حذف لليسار
+delicious	Delicious
+democrat	ديمقراطي
+deploydog	Deploydog
+deskpro	Deskpro
+desktop	حاسوب مكتبي
+dev	Dev
+deviantart	Deviantart
+devpost	Devpost
+dharmachakra	عجلة الدارما
+dhl	Dhl
+diagram-next	مخطط التالي
+diagram-predecessor	مخطط السابق
+diagram-project	مخطط مشروع
+diagram-successor	مخطط اللاحق
+diamond	شكل معين
+diamond-turn-right	لافتة انعطاف لليمين
+diaspora	Diaspora
+dice	نرد
+dice-d20	نرد D20
+dice-d6	نرد D6
+dice-five	نرد خمسة
+dice-four	نرد أربعة
+dice-one	نرد واحد
+dice-six	نرد ستة
+dice-three	نرد ثلاثة
+dice-two	نرد اثنان
+digg	Digg
+digital-ocean	Digital Ocean
+discord	Discord
+discourse	Discourse
+disease	مرض
+display	شاشة عرض
+disqus	Disqus
+divide	قسمة
+dna	الحمض النووي
+dochub	Dochub
+docker	Docker
+dog	كلب
+dolibarr	Dolibarr
+dollar-sign	علامة الدولار
+dolly	عربة نقل
+dong-sign	علامة الدونغ
+door-closed	باب مغلق
+door-open	باب مفتوح
+dove	حمامة
+down-left-and-up-right-to-center	تصغير نحو المركز
+down-long	سهم طويل لأسفل
+download	تنزيل
+draft2digital	Draft2digital
+dragon	تنين
+draw-polygon	رسم مضلع
+dribbble	Dribbble
+dropbox	Dropbox
+droplet	قطرة
+droplet-slash	قطرة مشطوبة
+drum	طبل
+drum-steelpan	طبل فولاذي
+drumstick-bite	فخذ دجاج
+drupal	Drupal
+dumbbell	أثقال يد
+dumpster	حاوية نفايات
+dumpster-fire	حاوية نفايات مشتعلة
+dungeon	زنزانة
+duolingo	Duolingo
+dyalog	Dyalog
+e	E
+ear-deaf	أذن صماء
+ear-listen	أذن مستمعة
+earlybirds	Earlybirds
+earth-africa	الأرض أفريقيا
+earth-americas	الأرض الأمريكتان
+earth-asia	الأرض آسيا
+earth-europe	الأرض أوروبا
+earth-oceania	الأرض أوقيانوسيا
+ebay	Ebay
+edge	Edge
+edge-legacy	Edge Legacy
+egg	بيضة
+eject	إخراج
+elementor	Elementor
+elevator	مصعد
+eleventy	Eleventy
+ellipsis	نقاط حذف
+ellipsis-vertical	نقاط حذف عمودية
+ello	Ello
+ember	Ember
+empire	Empire
+envelope	مظروف
+envelope-circle-check	مظروف بصح في دائرة
+envelope-open	مظروف مفتوح
+envelope-open-text	مظروف مفتوح بنص
+envelopes-bulk	مظاريف متعددة
+envira	Envira
+equals	يساوي
+eraser	ممحاة
+erlang	Erlang
+ethereum	Ethereum
+ethernet	إيثرنت
+etsy	Etsy
+euro-sign	علامة اليورو
+evernote	Evernote
+exclamation	علامة تعجب
+expand	توسيع
+expeditedssl	Expeditedssl
+explosion	انفجار
+eye	عين
+eye-dropper	قطارة
+eye-low-vision	عين بضعف بصر
+eye-slash	عين مشطوبة
+f	F
+face-angry	وجه غاضب
+face-dizzy	وجه دائخ
+face-flushed	وجه خجول
+face-frown	وجه عابس
+face-frown-open	وجه عابس بفم مفتوح
+face-grimace	وجه متجهم
+face-grin	وجه مبتهج
+face-grin-beam	وجه مبتهج مشرق
+face-grin-beam-sweat	وجه مبتهج مشرق بعرق
+face-grin-hearts	وجه مبتهج بقلوب
+face-grin-squint	وجه مبتهج مغمض العينين
+face-grin-squint-tears	وجه مبتهج بدموع فرح
+face-grin-stars	وجه مبتهج بنجوم
+face-grin-tears	وجه مبتهج بدموع
+face-grin-tongue	وجه مبتهج بلسان
+face-grin-tongue-squint	وجه بلسان مغمض العينين
+face-grin-tongue-wink	وجه مبتهج بلسان وغمزة
+face-grin-wide	وجه مبتهج بابتسامة عريضة
+face-grin-wink	وجه مبتهج بغمزة
+face-kiss	وجه بقبلة
+face-kiss-beam	وجه بقبلة مشرق
+face-kiss-wink-heart	وجه بقبلة وغمزة وقلب
+face-laugh	وجه ضاحك
+face-laugh-beam	وجه ضاحك مشرق
+face-laugh-squint	وجه ضاحك مغمض العينين
+face-laugh-wink	وجه ضاحك بغمزة
+face-meh	وجه محايد
+face-meh-blank	وجه بلا تعبير
+face-rolling-eyes	وجه يقلب عينيه
+face-sad-cry	وجه حزين يبكي
+face-sad-tear	وجه حزين بدمعة
+face-smile	وجه مبتسم
+face-smile-beam	وجه مبتسم مشرق
+face-smile-wink	وجه مبتسم بغمزة
+face-surprise	وجه متفاجئ
+face-tired	وجه متعب
+facebook	Facebook
+facebook-f	Facebook F
+facebook-messenger	Facebook Messenger
+fan	مروحة
+fantasy-flight-games	Fantasy Flight Games
+faucet	صنبور
+faucet-drip	صنبور يقطر
+fax	فاكس
+feather	ريشة
+feather-pointed	ريشة مدببة
+fedex	Fedex
+fediverse	Fediverse
+fedora	Fedora
+ferry	عبارة بحرية
+figma	Figma
+file	ملف
+file-arrow-down	ملف بسهم لأسفل
+file-arrow-up	ملف بسهم لأعلى
+file-audio	ملف صوتي
+file-circle-check	ملف بصح في دائرة
+file-circle-exclamation	ملف بتعجب في دائرة
+file-circle-minus	ملف بناقص في دائرة
+file-circle-plus	ملف بزائد في دائرة
+file-circle-question	ملف بدائرة استفهام
+file-circle-xmark	ملف بدائرة خطأ
+file-code	ملف برمجي
+file-contract	ملف عقد
+file-csv	ملف CSV
+file-excel	ملف Excel
+file-export	ملف تصدير
+file-fragment	ملف مجزأ
+file-half-dashed	ملف نصف متقطع
+file-image	ملف صورة
+file-import	ملف استيراد
+file-invoice	ملف فاتورة
+file-invoice-dollar	ملف فاتورة بالدولار
+file-lines	ملف بسطور
+file-medical	ملف طبي
+file-pdf	ملف PDF
+file-pen	ملف بقلم
+file-powerpoint	ملف PowerPoint
+file-prescription	ملف وصفة طبية
+file-shield	ملف بدرع
+file-signature	ملف بتوقيع
+file-video	ملف فيديو
+file-waveform	ملف تخطيط موجي
+file-word	ملف Word
+file-zipper	ملف مضغوط
+files-pinwheel	Files Pinwheel
+fill	تعبئة
+fill-drip	تعبئة بقطرة
+film	فيلم
+filter	تصفية
+filter-circle-dollar	تصفية بدائرة دولار
+filter-circle-xmark	تصفية بدائرة خطأ
+fingerprint	بصمة إصبع
+fire	نار
+fire-burner	موقد نار
+fire-extinguisher	طفاية حريق
+fire-flame-curved	لهب مقوس
+fire-flame-simple	لهب بسيط
+firefox	Firefox
+firefox-browser	Firefox Browser
+first-order	First Order
+first-order-alt	First Order Alt
+firstdraft	Firstdraft
+fish	سمكة
+fish-fins	سمكة بزعانف
+flag	علم
+flag-checkered	علم مربعات
+flag-usa	علم أمريكا
+flask	دورق
+flask-vial	دورق وقارورة
+flickr	Flickr
+flipboard	Flipboard
+floppy-disk	قرص مرن
+florin-sign	رمز الفلورين
+flutter	Flutter
+fly	Fly
+folder	مجلد
+folder-closed	مجلد مغلق
+folder-minus	مجلد ناقص
+folder-open	مجلد مفتوح
+folder-plus	مجلد زائد
+folder-tree	شجرة مجلدات
+font	خط
+font-awesome	Font Awesome
+fonticons	Fonticons
+fonticons-fi	Fonticons Fi
+football	كرة قدم أمريكية
+forgejo	Forgejo
+fort-awesome	Fort Awesome
+fort-awesome-alt	Fort Awesome Alt
+forumbee	Forumbee
+forward	تقديم
+forward-fast	تقديم سريع
+forward-step	تقديم خطوة
+foursquare	Foursquare
+franc-sign	رمز الفرنك
+free-code-camp	Free Code Camp
+freebsd	Freebsd
+frog	ضفدع
+fulcrum	Fulcrum
+futbol	كرة قدم
+g	G
+galactic-republic	Galactic Republic
+galactic-senate	Galactic Senate
+gamepad	ذراع ألعاب
+gas-pump	مضخة وقود
+gauge	عداد
+gauge-high	عداد مرتفع
+gauge-simple	عداد بسيط
+gauge-simple-high	عداد بسيط مرتفع
+gavel	مطرقة قاض
+gear	ترس
+gears	تروس
+gem	جوهرة
+gemini	برج الجوزاء
+genderless	بلا جنس
+get-pocket	Get Pocket
+gg	Gg
+gg-circle	Gg Circle
+ghost	شبح
+gift	هدية
+gifts	هدايا
+git	Git
+git-alt	Git Alt
+gitee	Gitee
+github	Github
+github-alt	Github Alt
+gitkraken	Gitkraken
+gitlab	Gitlab
+gitter	Gitter
+glass-water	كوب ماء
+glass-water-droplet	كوب ماء بقطرة
+glasses	نظارة
+glide	Glide
+glide-g	Glide G
+globaleaks	Globaleaks
+globe	كرة أرضية
+gofore	Gofore
+golang	Golang
+golf-ball-tee	كرة غولف بحامل
+goodreads	Goodreads
+goodreads-g	Goodreads G
+google	Google
+google-drive	Google Drive
+google-pay	Google Pay
+google-play	Google Play
+google-plus	Google Plus
+google-plus-g	Google Plus G
+google-scholar	Google Scholar
+google-wallet	Google Wallet
+gopuram	معبد غوبورام
+graduation-cap	قبعة التخرج
+gratipay	Gratipay
+grav	Grav
+greater-than	أكبر من
+greater-than-equal	أكبر من أو يساوي
+grip	مقبض
+grip-lines	مقبض بخطوط
+grip-lines-vertical	مقبض بخطوط عمودية
+grip-vertical	مقبض عمودي
+gripfire	Gripfire
+group-arrows-rotate	مجموعة بأسهم دائرية
+grunt	Grunt
+guarani-sign	رمز الغواراني
+guilded	Guilded
+guitar	غيتار
+gulp	Gulp
+gun	مسدس
+h	H
+hacker-news	Hacker News
+hackerrank	Hackerrank
+hammer	مطرقة
+hamsa	كف خمسة
+hand	يد
+hand-back-fist	يد بقبضة خلفية
+hand-dots	يد بنقاط
+hand-fist	يد بقبضة
+hand-holding	يد حاملة
+hand-holding-dollar	يد تحمل دولار
+hand-holding-droplet	يد تحمل قطرة
+hand-holding-hand	يد تمسك بيد
+hand-holding-heart	يد تحمل القلب
+hand-holding-medical	يد تحمل علامة طبية
+hand-lizard	يد بشكل سحلية
+hand-middle-finger	يد بالإصبع الأوسط
+hand-peace	يد علامة السلام
+hand-point-down	يد تشير لأسفل
+hand-point-left	يد تشير لليسار
+hand-point-right	يد تشير لليمين
+hand-point-up	يد تشير لأعلى
+hand-pointer	يد مؤشر
+hand-scissors	يد بشكل مقص
+hand-sparkles	يد ببريق
+hand-spock	يد تحية سبوك
+handcuffs	أصفاد
+hands	يدان
+hands-asl-interpreting	يدان لغة الإشارة
+hands-bound	يدان مقيدتان
+hands-bubbles	يدان بفقاعات
+hands-clapping	يدان تصفقان
+hands-holding	يدان تحملان
+hands-holding-child	يدان تحملان الطفل
+hands-holding-circle	يدان تحملان دائرة
+hands-praying	يدان تصليان
+handshake	مصافحة
+handshake-angle	مصافحة مائلة
+handshake-slash	مصافحة مشطوبة
+hanukiah	شمعدان الحانوكا
+hard-drive	قرص صلب
+hashnode	Hashnode
+hashtag	هاشتاغ
+hat-cowboy	قبعة راعي البقر
+hat-cowboy-side	قبعة راعي البقر جانبية
+hat-wizard	قبعة الساحر
+head-side-cough	رأس يسعل
+head-side-cough-slash	رأس يسعل مشطوب
+head-side-mask	رأس بكمامة
+head-side-virus	رأس بفيروس
+heading	عنوان
+headphones	سماعات رأس
+headset	سماعة رأس بميكروفون
+heart	قلب
+heart-circle-bolt	قلب ببرق
+heart-circle-check	قلب بعلامة صح
+heart-circle-exclamation	قلب بعلامة تعجب
+heart-circle-minus	قلب بعلامة ناقص
+heart-circle-plus	قلب بعلامة زائد
+heart-circle-xmark	قلب بعلامة خطأ
+heart-crack	قلب مكسور
+heart-pulse	نبض القلب
+helicopter	مروحية
+helicopter-symbol	رمز مروحية
+helmet-safety	خوذة أمان
+helmet-un	خوذة الأمم المتحدة
+hexagon	شكل سداسي
+hexagon-nodes	شكل سداسي بعقد
+hexagon-nodes-bolt	شكل سداسي بعقد وبرق
+highlighter	قلم تمييز
+hill-avalanche	انهيار ثلجي
+hill-rockslide	انهيار صخري
+hippo	فرس النهر
+hips	Hips
+hire-a-helper	Hire A Helper
+hive	Hive
+hockey-puck	قرص هوكي
+holly-berry	توت البهشية
+hooli	Hooli
+hornbill	Hornbill
+horse	حصان
+horse-head	رأس حصان
+hospital	مستشفى
+hospital-user	مستشفى بمستخدم
+hot-tub-person	شخص في حوض ساخن
+hotdog	هوت دوغ
+hotel	فندق
+hotjar	Hotjar
+hourglass	ساعة رملية
+hourglass-end	ساعة رملية منتهية
+hourglass-half	ساعة رملية نصف ممتلئة
+hourglass-start	ساعة رملية في البداية
+house	منزل
+house-chimney	منزل بمدخنة
+house-chimney-crack	منزل بمدخنة متصدع
+house-chimney-medical	منزل طبي بمدخنة
+house-chimney-user	منزل بمدخنة ومستخدم
+house-chimney-window	منزل بمدخنة ونافذة
+house-circle-check	منزل بعلامة صح
+house-circle-exclamation	منزل بعلامة تعجب
+house-circle-xmark	منزل بعلامة خطأ
+house-crack	منزل متصدع
+house-fire	منزل يحترق
+house-flag	منزل بعلم
+house-flood-water	منزل في فيضان
+house-flood-water-circle-arrow-right	منزل في فيضان بسهم لليمين
+house-laptop	منزل بحاسوب محمول
+house-lock	منزل بقفل
+house-medical	منزل طبي
+house-medical-circle-check	منزل طبي بعلامة صح
+house-medical-circle-exclamation	منزل طبي بعلامة تعجب
+house-medical-circle-xmark	منزل طبي بعلامة خطأ
+house-medical-flag	منزل طبي بعلم
+house-signal	منزل بإشارة
+house-tsunami	منزل في تسونامي
+house-user	منزل بمستخدم
+houzz	Houzz
+hryvnia-sign	علامة الهريفنيا
+html5	Html5
+hubspot	Hubspot
+hugging-face	Hugging Face
+hurricane	إعصار
+i	I
+i-cursor	مؤشر النص
+ice-cream	مثلجات
+icicles	أعمدة جليدية
+icons	أيقونات
+id-badge	شارة هوية
+id-card	بطاقة هوية
+id-card-clip	بطاقة هوية بمشبك
+ideal	Ideal
+igloo	كوخ جليدي
+image	صورة
+image-portrait	صورة شخصية
+images	صور
+imdb	Imdb
+inbox	صندوق الوارد
+indent	مسافة بادئة
+indian-rupee-sign	رمز الروبية الهندية
+industry	صناعة
+infinity	لا نهاية
+info	معلومات
+instagram	Instagram
+instalod	Instalod
+intercom	Intercom
+internet-archive	Internet Archive
+internet-explorer	Internet Explorer
+invision	Invision
+ioxhost	Ioxhost
+italic	مائل
+itch-io	Itch Io
+itunes	Itunes
+itunes-note	Itunes Note
+j	J
+jar	جرة
+jar-wheat	جرة قمح
+java	Java
+jedi	جيداي
+jedi-order	Jedi Order
+jenkins	Jenkins
+jet-fighter	طائرة مقاتلة
+jet-fighter-up	طائرة مقاتلة لأعلى
+jira	Jira
+joget	Joget
+joint	سيجارة ملفوفة
+joomla	Joomla
+js	Js
+jsfiddle	Jsfiddle
+jug-detergent	عبوة منظف
+julia	Julia
+jxl	Jxl
+k	K
+kaaba	الكعبة
+kaggle	Kaggle
+kakao-talk	Kakao Talk
+key	مفتاح
+keybase	Keybase
+keyboard	لوحة مفاتيح
+keycdn	Keycdn
+khanda	خاندا
+kickstarter	Kickstarter
+kickstarter-k	Kickstarter K
+kip-sign	رمز الكيب
+kit-medical	حقيبة إسعافات
+kitchen-set	أدوات مطبخ
+kiwi-bird	طائر الكيوي
+ko-fi	Ko Fi
+korvue	Korvue
+kubernetes	Kubernetes
+l	L
+land-mine-on	لغم أرضي مفعل
+landmark	معلم بارز
+landmark-dome	معلم بقبة
+landmark-flag	معلم بعلم
+language	لغة
+laptop	حاسوب محمول
+laptop-code	حاسوب محمول للبرمجة
+laptop-file	حاسوب محمول بملف
+laptop-medical	حاسوب محمول طبي
+laravel	Laravel
+lari-sign	رمز اللاري
+lastfm	Lastfm
+layer-group	مجموعة طبقات
+leaf	ورقة شجر
+leanpub	Leanpub
+leetcode	Leetcode
+left-long	سهم طويل لليسار
+left-right	سهم لليسار ولليمين
+lemon	ليمونة
+leo	برج الأسد
+less	Less
+less-than	أصغر من
+less-than-equal	أصغر من أو يساوي
+lets-encrypt	Lets Encrypt
+letterboxd	Letterboxd
+libra	برج الميزان
+life-ring	طوق نجاة
+lightbulb	مصباح كهربائي
+line	Line
+lines-leaning	خطوط مائلة
+link	رابط
+link-slash	رابط مشطوب
+linkedin	Linkedin
+linkedin-in	Linkedin In
+linktree	Linktree
+linode	Linode
+linux	Linux
+lira-sign	رمز الليرة
+list	قائمة
+list-check	قائمة تحقق
+list-ol	قائمة مرقمة
+list-ul	قائمة نقطية
+litecoin-sign	رمز اللايتكوين
+location-arrow	سهم الموقع
+location-crosshairs	مؤشر الموقع
+location-dot	نقطة الموقع
+location-pin	دبوس الموقع
+location-pin-lock	دبوس الموقع بقفل
+lock	قفل
+lock-open	قفل مفتوح
+locust	جرادة
+lumon	Lumon
+lumon-drop	Lumon Drop
+lungs	رئتان
+lungs-virus	رئتان بفيروس
+lyft	Lyft
+m	M
+magento	Magento
+magnet	مغناطيس
+magnifying-glass	عدسة مكبرة
+magnifying-glass-arrow-right	عدسة مكبرة بسهم لليمين
+magnifying-glass-chart	عدسة مكبرة بمخطط
+magnifying-glass-dollar	عدسة مكبرة بدولار
+magnifying-glass-location	عدسة مكبرة بموقع
+magnifying-glass-minus	عدسة مكبرة ناقص
+magnifying-glass-plus	عدسة مكبرة زائد
+mailchimp	Mailchimp
+manat-sign	رمز المانات
+mandalorian	Mandalorian
+map	خريطة
+map-location	خريطة بموقع
+map-location-dot	خريطة بنقطة موقع
+map-pin	دبوس خريطة
+markdown	Markdown
+marker	قلم تمييز
+mars	رمز الذكر
+mars-and-venus	رمز الذكر والأنثى
+mars-and-venus-burst	رمز الذكر والأنثى بانفجار
+mars-double	رمز الذكر المزدوج
+mars-stroke	رمز الذكر بشرطة
+mars-stroke-right	رمز الذكر بشرطة لليمين
+mars-stroke-up	رمز الذكر بشرطة لأعلى
+martini-glass	كأس مارتيني
+martini-glass-citrus	كأس مارتيني بحمضيات
+martini-glass-empty	كأس مارتيني فارغ
+mask	قناع
+mask-face	كمامة طبية
+mask-ventilator	قناع تنفس
+masks-theater	أقنعة المسرح
+mastodon	Mastodon
+matrix	Matrix
+mattermost	Mattermost
+mattress-pillow	مرتبة ووسادة
+maxcdn	Maxcdn
+maximize	تكبير
+mdb	Mdb
+medal	ميدالية
+medapps	Medapps
+medium	Medium
+medrt	Medrt
+meetup	Meetup
+megaport	Megaport
+memory	ذاكرة
+mendeley	Mendeley
+menorah	مينوراه
+mercury	رمز عطارد
+message	رسالة
+meta	Meta
+meteor	نيزك
+microblog	Microblog
+microchip	شريحة إلكترونية
+microphone	ميكروفون
+microphone-lines	ميكروفون مخطط
+microphone-lines-slash	ميكروفون مخطط مشطوب
+microphone-slash	ميكروفون مشطوب
+microscope	مجهر
+microsoft	Microsoft
+mill-sign	رمز المليم
+minimize	تصغير
+mintbit	Mintbit
+minus	ناقص
+mitten	قفاز شتوي
+mix	Mix
+mixcloud	Mixcloud
+mixer	Mixer
+mizuni	Mizuni
+mobile	هاتف محمول
+mobile-button	هاتف محمول بزر
+mobile-retro	هاتف محمول قديم
+mobile-screen	هاتف محمول بشاشة
+mobile-screen-button	هاتف محمول بشاشة وزر
+mobile-vibrate	هاتف محمول باهتزاز
+modx	Modx
+monero	Monero
+money-bill	ورقة نقدية
+money-bill-1	ورقة نقدية 1
+money-bill-1-wave	ورقة نقدية 1 مموجة
+money-bill-transfer	ورقة نقدية للتحويل
+money-bill-trend-up	ورقة نقدية في ارتفاع
+money-bill-wave	ورقة نقدية مموجة
+money-bill-wheat	ورقة نقدية وسنبلة
+money-bills	أوراق نقدية
+money-check	شيك
+money-check-dollar	شيك بالدولار
+monument	نصب تذكاري
+moon	قمر
+mortar-pestle	هاون ومدقة
+mosque	مسجد
+mosquito	بعوضة
+mosquito-net	ناموسية
+motorcycle	دراجة نارية
+mound	تل ترابي
+mountain	جبل
+mountain-city	مدينة جبلية
+mountain-sun	جبل وشمس
+mug-hot	كوب ساخن
+mug-saucer	كوب وطبق
+music	موسيقى
+n	N
+naira-sign	رمز النيرة
+napster	Napster
+neos	Neos
+network-wired	شبكة سلكية
+neuter	محايد
+newspaper	صحيفة
+nextcloud	Nextcloud
+nfc-directional	Nfc Directional
+nfc-symbol	Nfc Symbol
+nimblr	Nimblr
+node	Node
+node-js	Node Js
+non-binary	غير ثنائي
+not-equal	لا يساوي
+notdef	رمز غير معرف
+note-sticky	ملاحظة لاصقة
+notes-medical	ملاحظات طبية
+notion	Notion
+npm	Npm
+ns8	Ns8
+nutritionix	Nutritionix
+o	O
+object-group	تجميع العناصر
+object-ungroup	فك تجميع العناصر
+obs-studio	Obs Studio
+obsidian	Obsidian
+octagon	مثمن
+octopus-deploy	Octopus Deploy
+odnoklassniki	Odnoklassniki
+odysee	Odysee
+oil-can	علبة زيت
+oil-well	بئر نفط
+old-republic	Old Republic
+om	رمز أوم
+openai	Openai
+opencart	Opencart
+openid	Openid
+openstreetmap	Openstreetmap
+opensuse	Opensuse
+opera	Opera
+optin-monster	Optin Monster
+orcid	Orcid
+osi	Osi
+otter	ثعلب الماء
+outdent	تقليل المسافة البادئة
+p	P
+padlet	Padlet
+page4	Page4
+pagelines	Pagelines
+pager	جهاز نداء
+paint-roller	أسطوانة طلاء
+paintbrush	فرشاة رسم
+palette	لوحة ألوان
+palfed	Palfed
+pallet	منصة شحن
+pandora	Pandora
+panorama	بانوراما
+paper-plane	طائرة ورقية
+paperclip	مشبك ورق
+parachute-box	صندوق بمظلة
+paragraph	فقرة
+passport	جواز سفر
+paste	لصق
+patreon	Patreon
+pause	إيقاف مؤقت
+paw	مخلب
+paypal	Paypal
+peace	سلام
+pen	قلم
+pen-clip	قلم بمشبك
+pen-fancy	قلم فاخر
+pen-nib	سن قلم
+pen-ruler	قلم ومسطرة
+pen-to-square	قلم في مربع
+pencil	قلم رصاص
+pentagon	مخمس
+people-arrows	أشخاص بأسهم
+people-carry-box	أشخاص يحملون الصندوق
+people-group	مجموعة أشخاص
+people-line	صف أشخاص
+people-pulling	أشخاص يسحبون
+people-robbery	سطو على شخص
+people-roof	أشخاص تحت سقف
+pepper-hot	فلفل حار
+perbyte	Perbyte
+percent	نسبة مئوية
+periscope	Periscope
+person	شخص
+person-arrow-down-to-line	شخص بسهم لأسفل
+person-arrow-up-from-line	شخص بسهم لأعلى
+person-biking	شخص يركب دراجة
+person-booth	شخص في كشك
+person-breastfeeding	رضاعة طبيعية
+person-burst	شخص بانفجار
+person-cane	شخص بعكاز
+person-chalkboard	شخص أمام سبورة
+person-circle-check	شخص بعلامة صح
+person-circle-exclamation	شخص بعلامة تعجب
+person-circle-minus	شخص بعلامة ناقص
+person-circle-plus	شخص بعلامة زائد
+person-circle-question	شخص بعلامة استفهام
+person-circle-xmark	شخص بعلامة خطأ
+person-digging	شخص يحفر
+person-dots-from-line	شخص بنقاط من خط
+person-dress	شخص بفستان
+person-dress-burst	شخص بفستان وانفجار
+person-drowning	شخص يغرق
+person-falling	شخص يسقط
+person-falling-burst	شخص يسقط بانفجار
+person-half-dress	شخص بنصف فستان
+person-harassing	شخص يضايق آخر
+person-hiking	شخص يتنزه مشيا
+person-military-pointing	شخص عسكري يشير
+person-military-rifle	شخص عسكري ببندقية
+person-military-to-person	شخص عسكري وشخص
+person-praying	شخص يصلي
+person-pregnant	امرأة حامل
+person-rays	شخص بأشعة
+person-rifle	شخص ببندقية
+person-running	شخص يركض
+person-shelter	شخص في مأوى
+person-skating	شخص يتزلج على الجليد
+person-skiing	شخص يتزلج على الثلج
+person-skiing-nordic	شخص في تزلج ريفي
+person-snowboarding	شخص يتزلج بلوح ثلجي
+person-swimming	شخص يسبح
+person-through-window	شخص عبر نافذة
+person-walking	شخص يمشي
+person-walking-arrow-loop-left	شخص يمشي بسهم عودة
+person-walking-arrow-right	شخص يمشي بسهم لليمين
+person-walking-dashed-line-arrow-right	شخص يعبر الخط المتقطع
+person-walking-luggage	شخص يمشي بحقيبة
+person-walking-with-cane	شخص يمشي بعصا
+peseta-sign	رمز البيزيتا
+peso-sign	رمز البيزو
+phabricator	Phabricator
+phoenix-framework	Phoenix Framework
+phoenix-squadron	Phoenix Squadron
+phone	هاتف
+phone-flip	هاتف معكوس
+phone-slash	هاتف مشطوب
+phone-volume	هاتف بصوت
+photo-film	صور وفيديو
+php	Php
+picture-in-picture	صورة داخل صورة
+pied-piper	Pied Piper
+pied-piper-alt	Pied Piper Alt
+pied-piper-hat	Pied Piper Hat
+pied-piper-pp	Pied Piper Pp
+piggy-bank	حصالة
+pills	حبوب دواء
+pinterest	Pinterest
+pinterest-p	Pinterest P
+pisces	برج الحوت
+pix	Pix
+pixelfed	Pixelfed
+pixiv	Pixiv
+pizza-slice	قطعة بيتزا
+place-of-worship	مكان عبادة
+plane	طائرة
+plane-arrival	طائرة قادمة
+plane-circle-check	طائرة بعلامة صح
+plane-circle-exclamation	طائرة بعلامة تعجب
+plane-circle-xmark	طائرة بعلامة خطأ
+plane-departure	طائرة مغادرة
+plane-lock	طائرة بقفل
+plane-slash	طائرة مشطوبة
+plane-up	طائرة لأعلى
+plant-wilt	نبتة ذابلة
+plate-wheat	طبق قمح
+play	تشغيل
+playstation	Playstation
+plug	قابس كهربائي
+plug-circle-bolt	قابس بعلامة برق
+plug-circle-check	قابس بعلامة صح
+plug-circle-exclamation	قابس بعلامة تعجب
+plug-circle-minus	قابس بعلامة ناقص
+plug-circle-plus	قابس بعلامة زائد
+plug-circle-xmark	قابس بعلامة خطأ
+plus	زائد
+plus-minus	زائد وناقص
+podcast	بودكاست
+poo	براز
+poo-storm	عاصفة براز
+poop	فضلات
+postgresql	Postgresql
+power-off	إيقاف التشغيل
+prescription	وصفة طبية
+prescription-bottle	عبوة دواء
+prescription-bottle-medical	عبوة دواء طبية
+print	طباعة
+product-hunt	Product Hunt
+pump-medical	مضخة معقم طبي
+pump-soap	مضخة صابون
+pushed	Pushed
+puzzle-piece	قطعة أحجية
+python	Python
+q	Q
+qq	Qq
+qrcode	رمز QR
+question	علامة استفهام
+quinscape	Quinscape
+quora	Quora
+quote-left	علامة اقتباس يسرى
+quote-right	علامة اقتباس يمنى
+r	R
+r-project	R Project
+radiation	إشعاع
+radio	راديو
+rainbow	قوس قزح
+ranking-star	ترتيب بنجمة
+raspberry-pi	Raspberry Pi
+ravelry	Ravelry
+react	React
+reacteurope	Reacteurope
+readme	Readme
+rebel	Rebel
+receipt	إيصال
+record-vinyl	أسطوانة فينيل
+rectangle-ad	إعلان في مستطيل
+rectangle-list	قائمة في مستطيل
+rectangle-xmark	علامة خطأ في مستطيل
+recycle	إعادة تدوير
+red-river	Red River
+reddit	Reddit
+reddit-alien	Reddit Alien
+redhat	Redhat
+registered	علامة مسجلة
+renren	Renren
+repeat	تكرار
+reply	رد
+reply-all	رد على الكل
+replyd	Replyd
+republican	جمهوري
+researchgate	Researchgate
+resolving	Resolving
+restroom	دورة مياه
+retweet	إعادة تغريد
+rev	Rev
+ribbon	شريط توعية
+right-from-bracket	سهم لليمين من قوس
+right-left	سهم لليمين واليسار
+right-long	سهم طويل لليمين
+right-to-bracket	سهم لليمين إلى قوس
+ring	خاتم
+road	طريق
+road-barrier	حاجز طريق
+road-bridge	جسر طريق
+road-circle-check	طريق بصح في دائرة
+road-circle-exclamation	طريق بتعجب في دائرة
+road-circle-xmark	طريق بخطأ في دائرة
+road-lock	طريق بقفل
+road-spikes	مسامير طريق
+roblox-creator-studio	Roblox Creator Studio
+robot	روبوت
+rocket	صاروخ
+rocketchat	Rocketchat
+rockrms	Rockrms
+ror	Ror
+rotate	تدوير
+rotate-left	تدوير لليسار
+rotate-right	تدوير لليمين
+route	مسار
+rss	RSS
+ruble-sign	علامة الروبل
+rug	سجادة
+ruler	مسطرة
+ruler-combined	مسطرة مدمجة
+ruler-horizontal	مسطرة أفقية
+ruler-vertical	مسطرة عمودية
+rupee-sign	علامة الروبية
+rupiah-sign	علامة الروبية الإندونيسية
+rust	Rust
+s	S
+sack-dollar	كيس بدولار
+sack-xmark	كيس بخطأ
+safari	Safari
+sagittarius	برج القوس
+sailboat	قارب شراعي
+salesforce	Salesforce
+sass	Sass
+satellite	قمر صناعي
+satellite-dish	طبق قمر صناعي
+scale-balanced	ميزان متوازن
+scale-unbalanced	ميزان غير متوازن
+scale-unbalanced-flip	ميزان غير متوازن معكوس
+scaleway	Scaleway
+schlix	Schlix
+school	مدرسة
+school-circle-check	مدرسة بصح في دائرة
+school-circle-exclamation	مدرسة بتعجب في دائرة
+school-circle-xmark	مدرسة بخطأ في دائرة
+school-flag	مدرسة بعلم
+school-lock	مدرسة بقفل
+scissors	مقص
+scorpio	برج العقرب
+screenpal	Screenpal
+screwdriver	مفك براغي
+screwdriver-wrench	مفك ومفتاح ربط
+scribd	Scribd
+scroll	مخطوطة
+scroll-torah	مخطوطة التوراة
+sd-card	بطاقة SD
+searchengin	Searchengin
+section	علامة القسم
+seedling	شتلة
+sellcast	Sellcast
+sellsy	Sellsy
+septagon	سباعي الأضلاع
+server	خادم
+servicestack	Servicestack
+shapes	أشكال
+share	مشاركة
+share-from-square	مشاركة من مربع
+share-nodes	مشاركة شبكية
+sheet-plastic	غطاء بلاستيكي
+shekel-sign	علامة الشيكل
+shield	درع
+shield-cat	درع بقطة
+shield-dog	درع بكلب
+shield-halved	درع مقسوم
+shield-heart	درع بقلب
+shield-virus	درع ضد الفيروسات
+ship	سفينة
+shirt	قميص
+shirtsinbulk	Shirtsinbulk
+shoe-prints	آثار أحذية
+shoelace	Shoelace
+shop	متجر
+shop-lock	متجر بقفل
+shop-slash	متجر مشطوب
+shopify	Shopify
+shopware	Shopware
+shower	دش استحمام
+shrimp	روبيان
+shuffle	تبديل عشوائي
+shuttle-space	مكوك فضائي
+sign-hanging	لافتة معلقة
+signal	إشارة
+signal-messenger	Signal Messenger
+signature	توقيع
+signs-post	عمود لافتات
+sim-card	بطاقة SIM
+simplybuilt	Simplybuilt
+single-quote-left	علامة تنصيص مفردة يسرى
+single-quote-right	علامة تنصيص مفردة يمنى
+sink	حوض غسيل
+sistrix	Sistrix
+sitemap	خريطة الموقع
+sith	Sith
+sitrox	Sitrox
+sketch	Sketch
+skull	جمجمة
+skull-crossbones	جمجمة وعظمتان متقاطعتان
+skyatlas	Skyatlas
+skype	Skype
+slack	Slack
+slash	شرطة مائلة
+sleigh	مزلجة
+sliders	أشرطة التمرير
+slideshare	Slideshare
+smog	ضباب دخاني
+smoking	تدخين
+snapchat	Snapchat
+snowflake	ندفة ثلج
+snowman	رجل ثلج
+snowplow	كاسحة ثلوج
+soap	صابون
+socks	جوارب
+solana	Solana
+solar-panel	لوح شمسي
+sort	فرز
+sort-down	فرز لأسفل
+sort-up	فرز لأعلى
+soundcloud	Soundcloud
+sourcetree	Sourcetree
+spa	منتجع صحي
+space-awesome	Space Awesome
+spaghetti-monster-flying	وحش السباغيتي الطائر
+speakap	Speakap
+speaker-deck	Speaker Deck
+spell-check	تدقيق إملائي
+spider	عنكبوت
+spinner	مؤشر تحميل
+spiral	شكل حلزوني
+splotch	بقعة لون
+spoon	ملعقة
+spotify	Spotify
+spray-can	عبوة رذاذ
+spray-can-sparkles	عبوة رذاذ بلمعان
+square	مربع
+square-arrow-up-right	سهم لأعلى يمين في مربع
+square-behance	Square Behance
+square-binary	أرقام ثنائية في مربع
+square-bluesky	Square Bluesky
+square-build-awesome-stroke	Square Build Awesome Stroke
+square-caret-down	مؤشر لأسفل في مربع
+square-caret-left	مؤشر لليسار في مربع
+square-caret-right	مؤشر لليمين في مربع
+square-caret-up	مؤشر لأعلى في مربع
+square-check	علامة صح في مربع
+square-deskpro	Square Deskpro
+square-dribbble	Square Dribbble
+square-envelope	مظروف في مربع
+square-facebook	Square Facebook
+square-figma	Square Figma
+square-font-awesome	Square Font Awesome
+square-font-awesome-stroke	Square Font Awesome Stroke
+square-full	مربع ممتلئ
+square-git	Square Git
+square-github	Square Github
+square-gitlab	Square Gitlab
+square-google-plus	Square Google Plus
+square-h	حرف H في مربع
+square-hacker-news	Square Hacker News
+square-instagram	Square Instagram
+square-js	Square Js
+square-lastfm	Square Lastfm
+square-letterboxd	Square Letterboxd
+square-linkedin	Square Linkedin
+square-minus	ناقص في مربع
+square-nfi	NFI في مربع
+square-odnoklassniki	Square Odnoklassniki
+square-parking	موقف سيارات في مربع
+square-pen	قلم في مربع
+square-person-confined	شخص محتجز في مربع
+square-phone	هاتف في مربع
+square-phone-flip	هاتف معكوس في مربع
+square-pied-piper	Square Pied Piper
+square-pinterest	Square Pinterest
+square-plus	زائد في مربع
+square-poll-horizontal	استطلاع أفقي في مربع
+square-poll-vertical	استطلاع عمودي في مربع
+square-reddit	Square Reddit
+square-root-variable	جذر تربيعي لمتغير
+square-rss	RSS في مربع
+square-share-nodes	مشاركة في مربع
+square-snapchat	Square Snapchat
+square-steam	Square Steam
+square-threads	Square Threads
+square-tumblr	Square Tumblr
+square-twitter	Square Twitter
+square-up-right	اتجاه لأعلى يمين في مربع
+square-upwork	Square Upwork
+square-viadeo	Square Viadeo
+square-vimeo	Square Vimeo
+square-virus	فيروس في مربع
+square-web-awesome	Square Web Awesome
+square-web-awesome-stroke	Square Web Awesome Stroke
+square-whatsapp	Square Whatsapp
+square-x-twitter	Square X Twitter
+square-xing	Square Xing
+square-xmark	علامة خطأ في مربع
+square-youtube	Square Youtube
+squarespace	Squarespace
+stack-exchange	Stack Exchange
+stack-overflow	Stack Overflow
+stackpath	Stackpath
+staff-snake	عصا وأفعى
+stairs	درج
+stamp	ختم
+stapler	دباسة
+star	نجمة
+star-and-crescent	نجمة وهلال
+star-half	نصف نجمة
+star-half-stroke	نصف نجمة محددة
+star-of-david	نجمة داود
+star-of-life	نجمة الحياة
+staylinked	Staylinked
+steam	Steam
+steam-symbol	Steam Symbol
+sterling-sign	رمز الجنيه الإسترليني
+stethoscope	سماعة طبيب
+sticker-mule	Sticker Mule
+stop	إيقاف
+stopwatch	ساعة إيقاف
+stopwatch-20	ساعة إيقاف 20
+store	متجر
+store-slash	متجر مشطوب
+storybook	Storybook
+strava	Strava
+street-view	عرض الشارع
+strikethrough	يتوسطه خط
+stripe	Stripe
+stripe-s	Stripe S
+stroopwafel	ستروبوافيل
+stubber	Stubber
+studiovinari	Studiovinari
+stumbleupon	Stumbleupon
+stumbleupon-circle	Stumbleupon Circle
+subscript	نص منخفض
+substack	Substack
+suitcase	حقيبة سفر
+suitcase-medical	حقيبة طبية
+suitcase-rolling	حقيبة سفر بعجلات
+sun	شمس
+sun-plant-wilt	شمس ونبات ذابل
+superpowers	Superpowers
+superscript	نص مرتفع
+supple	Supple
+supportnow	Supportnow
+suse	Suse
+svelte	Svelte
+swatchbook	دليل ألوان
+swift	Swift
+symfony	Symfony
+symfonycasts	Symfonycasts
+synagogue	كنيس
+syringe	حقنة
+t	T
+table	جدول
+table-cells	خلايا جدول
+table-cells-column-lock	خلايا جدول بعمود مقفل
+table-cells-large	خلايا جدول كبيرة
+table-cells-row-lock	خلايا جدول بصف مقفل
+table-cells-row-unlock	خلايا جدول بصف مفتوح
+table-columns	أعمدة جدول
+table-list	قائمة جدول
+table-tennis-paddle-ball	مضرب تنس طاولة
+tablet	جهاز لوحي
+tablet-button	جهاز لوحي بزر
+tablet-screen-button	جهاز لوحي بشاشة وزر
+tablets	أقراص دواء
+tachograph-digital	مسجل سرعة رقمي
+tag	وسم
+tags	وسوم
+tailwind-css	Tailwind Css
+tape	شريط لاصق
+tarp	غطاء مشمع
+tarp-droplet	غطاء مشمع بقطرة
+taurus	برج الثور
+taxi	سيارة أجرة
+teamspeak	Teamspeak
+teeth	أسنان
+teeth-open	أسنان مفتوحة
+telegram	Telegram
+temperature-arrow-down	درجة حرارة سهم لأسفل
+temperature-arrow-up	درجة حرارة سهم لأعلى
+temperature-empty	مقياس حرارة فارغ
+temperature-full	مقياس حرارة ممتلئ
+temperature-half	مقياس حرارة نصف ممتلئ
+temperature-high	درجة حرارة مرتفعة
+temperature-low	درجة حرارة منخفضة
+temperature-quarter	مقياس حرارة ربع ممتلئ
+temperature-three-quarters	مقياس حرارة ثلاثة أرباع
+tencent-weibo	Tencent Weibo
+tenge-sign	رمز التينغي
+tent	خيمة
+tent-arrow-down-to-line	خيمة سهم لأسفل لخط
+tent-arrow-left-right	خيمة سهم يسار ويمين
+tent-arrow-turn-left	خيمة سهم انعطاف لليسار
+tent-arrows-down	خيمة أسهم لأسفل
+tents	خيام
+terminal	طرفية
+tesla	Tesla
+tex	Tex
+text-height	ارتفاع النص
+text-slash	نص مشطوب
+text-width	عرض النص
+the-red-yeti	The Red Yeti
+themeco	Themeco
+themeisle	Themeisle
+thermometer	مقياس حرارة
+think-peaks	Think Peaks
+threads	Threads
+threema	Threema
+thumbs-down	إبهام لأسفل
+thumbs-up	إبهام لأعلى
+thumbtack	دبوس تثبيت
+thumbtack-slash	دبوس تثبيت مشطوب
+ticket	تذكرة
+ticket-simple	تذكرة بسيطة
+tidal	Tidal
+tiktok	Tiktok
+timeline	خط زمني
+toggle-off	مفتاح تبديل متوقف
+toggle-on	مفتاح تبديل مفعل
+toilet	مرحاض
+toilet-paper	ورق مرحاض
+toilet-paper-slash	ورق مرحاض مشطوب
+toilet-portable	مرحاض متنقل
+toilets-portable	مراحيض متنقلة
+toolbox	صندوق أدوات
+tooth	سن
+tor-browser	Tor Browser
+torii-gate	بوابة توري
+tornado	إعصار قمعي
+tower-broadcast	برج بث
+tower-cell	برج اتصالات
+tower-observation	برج مراقبة
+tractor	جرار
+trade-federation	Trade Federation
+trademark	علامة تجارية
+traffic-light	إشارة مرور
+trailer	مقطورة
+train	قطار
+train-subway	قطار أنفاق
+train-tram	ترام
+transgender	متحول جنسيا
+trash	سلة مهملات
+trash-arrow-up	سلة مهملات سهم لأعلى
+trash-can	سلة قمامة
+trash-can-arrow-up	سلة قمامة سهم لأعلى
+tree	شجرة
+tree-city	شجرة ومدينة
+trello	Trello
+triangle-exclamation	مثلث تعجب
+trophy	كأس
+trowel	مجرفة بناء
+trowel-bricks	مجرفة بناء وطوب
+truck	شاحنة
+truck-arrow-right	شاحنة سهم لليمين
+truck-droplet	شاحنة بقطرة
+truck-fast	شاحنة سريعة
+truck-field	شاحنة ميدانية
+truck-field-un	شاحنة ميدانية للأمم المتحدة
+truck-front	شاحنة من الأمام
+truck-medical	شاحنة إسعاف
+truck-monster	شاحنة عملاقة
+truck-moving	شاحنة نقل
+truck-pickup	شاحنة بيك أب
+truck-plane	شاحنة وطائرة
+truck-ramp-box	شاحنة بمنحدر وصندوق
+tty	هاتف نصي TTY
+tumblr	Tumblr
+turkish-lira-sign	رمز الليرة التركية
+turn-down	سهم انعطاف لأسفل
+turn-up	سهم انعطاف لأعلى
+tv	تلفاز
+twitch	Twitch
+twitter	Twitter
+typescript	Typescript
+typo3	Typo3
+u	U
+uber	Uber
+ubuntu	Ubuntu
+uikit	Uikit
+ultralytics	Ultralytics
+ultralytics-hub	Ultralytics Hub
+ultralytics-yolo	Ultralytics Yolo
+umbraco	Umbraco
+umbrella	مظلة
+umbrella-beach	مظلة شاطئ
+uncharted	Uncharted
+underline	تسطير
+uniregistry	Uniregistry
+unison	Unison
+unity	Unity
+universal-access	وصول شامل
+unlock	قفل مفتوح
+unlock-keyhole	قفل مفتوح بثقب مفتاح
+unreal-engine	Unreal Engine
+unsplash	Unsplash
+untappd	Untappd
+up-down	سهم لأعلى ولأسفل
+up-down-left-right	أسهم في أربعة اتجاهات
+up-long	سهم طويل لأعلى
+up-right-and-down-left-from-center	توسيع من المركز
+up-right-from-square	سهم خارج من مربع
+upload	رفع
+ups	Ups
+upwork	Upwork
+usb	Usb
+user	مستخدم
+user-astronaut	مستخدم رائد فضاء
+user-check	مستخدم بعلامة صح
+user-clock	مستخدم بساعة
+user-doctor	مستخدم طبيب
+user-gear	مستخدم بترس
+user-graduate	مستخدم خريج
+user-group	مجموعة مستخدمين
+user-injured	مستخدم مصاب
+user-lock	مستخدم بقفل
+user-minus	مستخدم ناقص
+user-ninja	مستخدم نينجا
+user-nurse	مستخدم ممرض
+user-pen	مستخدم بقلم
+user-plus	مستخدم زائد
+user-secret	مستخدم سري
+user-shield	مستخدم بدرع
+user-slash	مستخدم مشطوب
+user-tag	مستخدم بوسم
+user-tie	مستخدم بربطة عنق
+user-xmark	مستخدم بخطأ
+users	مستخدمون
+users-between-lines	مستخدمون بين خطوط
+users-gear	مستخدمون بترس
+users-line	مستخدمون في صف
+users-rays	مستخدمون بأشعة
+users-rectangle	مستخدمون في مستطيل
+users-slash	مستخدمون مشطوبون
+users-viewfinder	مستخدمون بإطار تركيز
+usps	Usps
+ussunnah	Ussunnah
+utensils	أدوات المائدة
+v	V
+vaadin	Vaadin
+van-shuttle	حافلة نقل صغيرة
+vault	خزنة
+venmo	Venmo
+venmo-v	Venmo V
+venus	رمز الأنثى
+venus-double	رمز أنثى مزدوج
+venus-mars	رمز أنثى وذكر
+vest	سترة
+vest-patches	سترة بشارات
+viacoin	Viacoin
+viadeo	Viadeo
+vial	قارورة
+vial-circle-check	قارورة بدائرة صح
+vial-virus	قارورة فيروس
+vials	قوارير
+viber	Viber
+video	فيديو
+video-slash	فيديو مشطوب
+vihara	معبد بوذي
+vim	Vim
+vimeo	Vimeo
+vimeo-v	Vimeo V
+vine	Vine
+virgo	برج العذراء
+virus	فيروس
+virus-covid	فيروس كوفيد
+virus-covid-slash	فيروس كوفيد مشطوب
+virus-slash	فيروس مشطوب
+viruses	فيروسات
+visual-studio	Visual Studio
+vk	Vk
+vnv	Vnv
+voicemail	بريد صوتي
+volcano	بركان
+volleyball	كرة طائرة
+volume	صوت
+volume-high	صوت مرتفع
+volume-low	صوت منخفض
+volume-off	صوت متوقف
+volume-xmark	صوت بخطأ
+vr-cardboard	نظارة واقع افتراضي
+vsco	Vsco
+vuejs	Vuejs
+w	W
+w3c	W3c
+walkie-talkie	جهاز لاسلكي
+wallet	محفظة
+wand-magic	عصا سحرية
+wand-magic-sparkles	عصا سحرية ببريق
+wand-sparkles	عصا ببريق
+warehouse	مستودع
+watchman-monitoring	Watchman Monitoring
+water	ماء
+water-ladder	سلم مسبح
+wave-square	موجة مربعة
+waze	Waze
+web-awesome	Web Awesome
+webflow	Webflow
+weebly	Weebly
+weibo	Weibo
+weight-hanging	ثقل معلق
+weight-scale	ميزان وزن
+weixin	Weixin
+whatsapp	Whatsapp
+wheat-awn	سنبلة قمح
+wheat-awn-circle-exclamation	سنبلة قمح بدائرة تعجب
+wheelchair	كرسي متحرك
+wheelchair-move	كرسي متحرك بحركة
+whiskey-glass	كأس ويسكي
+whmcs	Whmcs
+wifi	واي فاي
+wikipedia-w	Wikipedia W
+wind	رياح
+window-maximize	تكبير النافذة
+window-minimize	تصغير النافذة
+window-restore	استعادة النافذة
+windows	Windows
+wine-bottle	زجاجة نبيذ
+wine-glass	كأس نبيذ
+wine-glass-empty	كأس نبيذ فارغ
+wirsindhandwerk	Wirsindhandwerk
+wix	Wix
+wizards-of-the-coast	Wizards Of The Coast
+wodu	Wodu
+wolf-pack-battalion	Wolf Pack Battalion
+won-sign	رمز الوون
+wordpress	Wordpress
+wordpress-simple	Wordpress Simple
+worm	دودة
+wpbeginner	Wpbeginner
+wpexplorer	Wpexplorer
+wpforms	Wpforms
+wpressr	Wpressr
+wrench	مفتاح ربط
+x	X
+x-ray	أشعة سينية
+x-twitter	X Twitter
+xbox	Xbox
+xing	Xing
+xmark	علامة خطأ
+xmarks-lines	خطوط بعلامات خطأ
+xmpp	Xmpp
+xrp	Xrp
+xrpl	Xrpl
+y	Y
+y-combinator	Y Combinator
+yahoo	Yahoo
+yammer	Yammer
+yandex	Yandex
+yandex-international	Yandex International
+yarn	Yarn
+yelp	Yelp
+yen-sign	رمز الين
+yin-yang	يين ويانغ
+yoast	Yoast
+youtube	Youtube
+youtube-shorts	Youtube Shorts
+z	Z
+zhihu	Zhihu
+zoom	Zoom
+zulip	Zulip
