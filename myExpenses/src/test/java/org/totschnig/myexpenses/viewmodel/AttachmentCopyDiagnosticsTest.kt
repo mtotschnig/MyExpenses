@@ -12,6 +12,8 @@ import org.junit.Assert.assertThrows
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mockito.mock
+import org.mockito.Mockito.never
+import org.mockito.Mockito.verify
 import org.mockito.Mockito.`when`
 import org.robolectric.RobolectricTestRunner
 import org.totschnig.myexpenses.exception.AttachmentCopyStreamException
@@ -133,6 +135,7 @@ class AttachmentCopyDiagnosticsTest {
         assertThat(exception.stage).isEqualTo("open_output")
         assertThat(exception.destAuthority).isEqualTo("org.totschnig.myexpenses.fileprovider")
         assertThat(exception.message).doesNotContain("secret-invoice-2026.pdf")
+        verify(resolver, never()).delete(destUri, null, null)
     }
 
     @Test
@@ -167,5 +170,46 @@ class AttachmentCopyDiagnosticsTest {
         assertThat(outputClosed).isTrue()
         assertThat(exception.cause).isSameInstanceAs(rootCause)
         assertThat(exception.stage).isEqualTo("copy_stream")
+        verify(resolver).delete(destUri, null, null)
+    }
+
+    @Test
+    fun copyAttachment_wrapsOutputCloseFailure() {
+        val resolver = mock(ContentResolver::class.java)
+        val rootCause = IOException("ENOSPC on close")
+        val input = ByteArrayInputStream("pdf-bytes".toByteArray())
+        val output = object : ByteArrayOutputStream() {
+            override fun close(): Unit = throw rootCause
+        }
+        `when`(resolver.openInputStream(driveUri)).thenReturn(input)
+        `when`(resolver.openOutputStream(destUri)).thenReturn(output)
+
+        val exception = assertThrows(AttachmentCopyStreamException::class.java) {
+            TransactionEditViewModel.copyAttachment(resolver, driveUri, destUri, "application/pdf")
+        }
+
+        assertThat(exception.cause).isSameInstanceAs(rootCause)
+        assertThat(exception.stage).isEqualTo("copy_stream")
+        verify(resolver).delete(destUri, null, null)
+    }
+
+    @Test
+    fun copyAttachment_wrapsInputCloseFailure() {
+        val resolver = mock(ContentResolver::class.java)
+        val rootCause = IOException("Provider close failed")
+        val input = object : ByteArrayInputStream("pdf-bytes".toByteArray()) {
+            override fun close(): Unit = throw rootCause
+        }
+        val output = ByteArrayOutputStream()
+        `when`(resolver.openInputStream(driveUri)).thenReturn(input)
+        `when`(resolver.openOutputStream(destUri)).thenReturn(output)
+
+        val exception = assertThrows(AttachmentCopyStreamException::class.java) {
+            TransactionEditViewModel.copyAttachment(resolver, driveUri, destUri, "application/pdf")
+        }
+
+        assertThat(exception.cause).isSameInstanceAs(rootCause)
+        assertThat(exception.stage).isEqualTo("copy_stream")
+        verify(resolver).delete(destUri, null, null)
     }
 }

@@ -658,24 +658,35 @@ class TransactionEditViewModel(application: Application, savedStateHandle: Saved
                     )
                 }
             )
-            input.use { inputStream ->
-                val output = openStream(
-                    open = { contentResolver.openOutputStream(destUri) },
-                    onError = {
-                        AttachmentDestinationWriteException(
-                            sourceUri.scheme,
-                            sourceUri.authority,
-                            mimeType,
-                            destUri.authority,
-                            it
-                        )
-                    }
-                )
-                output.use { outputStream ->
-                    try {
+            var outputOpened = false
+            try {
+                input.use { inputStream ->
+                    val output = openStream(
+                        open = { contentResolver.openOutputStream(destUri) },
+                        onError = {
+                            AttachmentDestinationWriteException(
+                                sourceUri.scheme,
+                                sourceUri.authority,
+                                mimeType,
+                                destUri.authority,
+                                it
+                            )
+                        }
+                    )
+                    outputOpened = true
+                    output.use { outputStream ->
                         FileCopyUtils.copy(inputStream, outputStream)
-                    } catch (e: IOException) {
-                        throw AttachmentCopyStreamException(
+                    }
+                }
+            } catch (e: IOException) {
+                throw when (e) {
+                    is AttachmentSaveException -> e
+
+                    else -> {
+                        if (outputOpened) {
+                            runCatching { contentResolver.delete(destUri, null, null) }
+                        }
+                        AttachmentCopyStreamException(
                             sourceUri.scheme,
                             sourceUri.authority,
                             mimeType,
