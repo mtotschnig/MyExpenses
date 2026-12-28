@@ -94,6 +94,10 @@ import org.totschnig.myexpenses.dialog.ConfirmationDialogFragment.ConfirmationDi
 import org.totschnig.myexpenses.dialog.CriterionInfo
 import org.totschnig.myexpenses.dialog.CriterionReachedDialogFragment
 import org.totschnig.myexpenses.dialog.OnCriterionDialogDismissedListener
+import org.totschnig.myexpenses.exception.AttachmentCopyStreamException
+import org.totschnig.myexpenses.exception.AttachmentDestinationWriteException
+import org.totschnig.myexpenses.exception.AttachmentSaveException
+import org.totschnig.myexpenses.exception.AttachmentSourceReadException
 import org.totschnig.myexpenses.exception.ExternalStorageNotAvailableException
 import org.totschnig.myexpenses.exception.UnknownPictureSaveException
 import org.totschnig.myexpenses.feature.Feature
@@ -1636,6 +1640,25 @@ open class ExpenseEdit :
                         }
                         CrashHandler.report(it, customData)
                         "Error while saving picture"
+                    }
+
+                    is AttachmentSaveException -> {
+                        val customData = it.toCustomData()
+                        customData.forEach { (key, value) ->
+                            crashHandler.putCustomData(key, value)
+                        }
+                        CrashHandler.report(it, customData)
+                        val detail = it.cause?.safeMessage ?: it.safeMessage
+                        when (it) {
+                            is AttachmentSourceReadException ->
+                                "Error while reading attachment: $detail"
+
+                            is AttachmentDestinationWriteException ->
+                                "Error while saving attachment: $detail"
+
+                            is AttachmentCopyStreamException ->
+                                "Error while copying attachment: $detail"
+                        }
                     }
 
                     is CalendarIntegrationNotAvailableException -> {
