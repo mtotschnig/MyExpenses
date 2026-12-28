@@ -1,26 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <baseline version="1.0">
     <file name="src/androidTest/java/org/totschnig/webui/ExampleInstrumentedTest.kt">
+        <error line="24" column="1" source="standard:final-newline" />
         <error line="3" column="1" source="standard:import-ordering" />
         <error line="9" column="1" source="standard:no-wildcard-imports" />
-        <error line="24" column="1" source="standard:final-newline" />
     </file>
     <file name="src/main/java/org/totschnig/webui/Certificates.kt">
         <error line="7" column="1" source="standard:import-ordering" />
         <error line="104" column="81" source="standard:trailing-comma-on-declaration-site" />
-        <error line="122" column="47" source="standard:argument-list-wrapping" />
-        <error line="122" column="54" source="standard:argument-list-wrapping" />
+        <error line="122" column="15" source="standard:property-wrapping" />
         <error line="122" column="76" source="standard:argument-list-wrapping" />
-        <error line="122" column="100" source="standard:max-line-length" />
         <error line="122" column="106" source="standard:argument-list-wrapping" />
+        <error line="122" column="100" source="standard:max-line-length" />
         <error line="150" column="17" source="standard:property-wrapping" />
         <error line="150" column="26" source="standard:argument-list-wrapping" />
         <error line="150" column="44" source="standard:argument-list-wrapping" />
-        <error line="150" column="51" source="standard:argument-list-wrapping" />
-        <error line="150" column="63" source="standard:argument-list-wrapping" />
-        <error line="150" column="87" source="standard:argument-list-wrapping" />
-        <error line="150" column="101" source="standard:max-line-length" />
         <error line="150" column="102" source="standard:argument-list-wrapping" />
+        <error line="150" column="101" source="standard:max-line-length" />
         <error line="165" column="50" source="standard:trailing-comma-on-call-site" />
         <error line="211" column="1" source="standard:blank-line-between-when-conditions" />
         <error line="215" column="1" source="standard:blank-line-between-when-conditions" />
@@ -31,21 +27,8 @@
         <error line="467" column="1" source="standard:blank-line-between-when-conditions" />
         <error line="473" column="1" source="standard:blank-line-between-when-conditions" />
     </file>
-    <file name="src/main/java/org/totschnig/webui/TransactionDTO.kt">
-        <error line="3" column="1" source="standard:import-ordering" />
-        <error line="41" column="45" source="standard:function-start-of-body-spacing" />
-        <error line="41" column="46" source="standard:no-multi-spaces" />
-        <error line="44" column="16" source="standard:no-multi-spaces" />
-        <error line="48" column="39" source="standard:argument-list-wrapping" />
-        <error line="48" column="53" source="standard:argument-list-wrapping" />
-        <error line="48" column="64" source="standard:argument-list-wrapping" />
-        <error line="48" column="81" source="standard:argument-list-wrapping" />
-        <error line="48" column="82" source="standard:argument-list-wrapping" />
-        <error line="48" column="101" source="standard:max-line-length" />
-        <error line="91" column="1" source="standard:final-newline" />
-    </file>
     <file name="src/main/java/org/totschnig/webui/WebUiComponent.kt">
-        <error line="25" column="1" source="standard:indent" />
         <error line="29" column="1" source="standard:final-newline" />
+        <error line="25" column="1" source="standard:indent" />
     </file>
 </baseline>

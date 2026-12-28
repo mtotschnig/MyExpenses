@@ -4,50 +4,51 @@
         <error line="17" column="1" source="standard:final-newline" />
     </file>
     <file name="src/main/java/org/totschnig/onedrive/activity/OneDriveSetup.kt">
+        <error line="92" column="1" source="standard:final-newline" />
+        <error line="73" column="14" source="standard:argument-list-wrapping" />
+        <error line="73" column="13" source="standard:wrapping" />
         <error line="50" column="56" source="standard:parameter-list-wrapping" />
         <error line="50" column="99" source="standard:parameter-list-wrapping" />
         <error line="50" column="101" source="standard:max-line-length" />
         <error line="52" column="46" source="standard:argument-list-wrapping" />
-        <error line="52" column="101" source="standard:max-line-length" />
         <error line="52" column="113" source="standard:argument-list-wrapping" />
+        <error line="52" column="101" source="standard:max-line-length" />
         <error line="64" column="1" source="standard:no-blank-line-before-rbrace" />
-        <error line="73" column="13" source="standard:wrapping" />
-        <error line="73" column="14" source="standard:argument-list-wrapping" />
-        <error line="87" column="18" source="standard:wrapping" />
         <error line="87" column="46" source="standard:wrapping" />
+        <error line="87" column="18" source="standard:wrapping" />
         <error line="90" column="9" source="standard:wrapping" />
-        <error line="92" column="1" source="standard:final-newline" />
     </file>
     <file name="src/main/java/org/totschnig/onedrive/sync/OneDriveBackendProvider.kt">
+        <error line="368" column="1" source="standard:final-newline" />
         <error line="3" column="1" source="standard:import-ordering" />
         <error line="68" column="48" source="standard:parameter-list-wrapping" />
         <error line="68" column="100" source="standard:parameter-list-wrapping" />
         <error line="68" column="101" source="standard:max-line-length" />
-        <error line="83" column="68" source="standard:argument-list-wrapping" />
-        <error line="83" column="101" source="standard:max-line-length" />
-        <error line="83" column="110" source="standard:argument-list-wrapping" />
-        <error line="87" column="80" source="standard:parameter-list-wrapping" />
-        <error line="87" column="101" source="standard:max-line-length" />
-        <error line="87" column="123" source="standard:parameter-list-wrapping" />
-        <error line="88" column="73" source="standard:argument-list-wrapping" />
-        <error line="88" column="101" source="standard:max-line-length" />
-        <error line="88" column="105" source="standard:argument-list-wrapping" />
-        <error line="91" column="100" source="standard:max-line-length" />
-        <error line="103" column="33" source="standard:wrapping" />
         <error line="103" column="34" source="standard:argument-list-wrapping" />
+        <error line="103" column="33" source="standard:wrapping" />
+        <error line="83" column="68" source="standard:argument-list-wrapping" />
+        <error line="83" column="110" source="standard:argument-list-wrapping" />
+        <error line="83" column="101" source="standard:max-line-length" />
+        <error line="87" column="80" source="standard:parameter-list-wrapping" />
+        <error line="87" column="123" source="standard:parameter-list-wrapping" />
+        <error line="87" column="101" source="standard:max-line-length" />
+        <error line="88" column="73" source="standard:argument-list-wrapping" />
+        <error line="88" column="105" source="standard:argument-list-wrapping" />
+        <error line="88" column="101" source="standard:max-line-length" />
+        <error line="91" column="100" source="standard:max-line-length" />
         <error line="109" column="1" source="standard:no-blank-line-before-rbrace" />
         <error line="116" column="27" source="standard:wrapping" />
         <error line="118" column="17" source="standard:wrapping" />
         <error line="151" column="36" source="standard:binary-expression-wrapping" />
         <error line="151" column="57" source="standard:binary-expression-wrapping" />
         <error line="151" column="72" source="standard:argument-list-wrapping" />
+        <error line="151" column="109" source="standard:argument-list-wrapping" />
         <error line="151" column="82" source="standard:function-literal" />
+        <error line="151" column="108" source="standard:function-literal" />
         <error line="151" column="83" source="standard:wrapping" />
-        <error line="151" column="100" source="standard:max-line-length" />
         <error line="151" column="104" source="standard:argument-list-wrapping" />
         <error line="151" column="106" source="standard:argument-list-wrapping" />
-        <error line="151" column="108" source="standard:function-literal" />
-        <error line="151" column="109" source="standard:argument-list-wrapping" />
+        <error line="151" column="100" source="standard:max-line-length" />
         <error line="185" column="47" source="standard:multiline-if-else" />
         <error line="237" column="32" source="standard:argument-list-wrapping" />
         <error line="237" column="51" source="standard:argument-list-wrapping" />
@@ -66,18 +67,17 @@
         <error line="351" column="55" source="standard:wrapping" />
         <error line="365" column="59" source="standard:comment-spacing" />
         <error line="367" column="1" source="standard:no-blank-line-before-rbrace" />
-        <error line="368" column="1" source="standard:final-newline" />
     </file>
     <file name="src/main/java/org/totschnig/onedrive/sync/OneDriveProviderFactory.kt">
-        <error line="22" column="39" source="standard:no-multi-spaces" />
         <error line="23" column="1" source="standard:final-newline" />
+        <error line="22" column="39" source="standard:no-multi-spaces" />
     </file>
     <file name="src/main/java/org/totschnig/onedrive/viewmodel/OneDriveSetupViewModel.kt">
+        <error line="54" column="1" source="standard:final-newline" />
         <error line="3" column="1" source="standard:import-ordering" />
         <error line="27" column="24" source="standard:wrapping" />
         <error line="29" column="17" source="standard:wrapping" />
         <error line="48" column="19" source="standard:wrapping" />
         <error line="51" column="13" source="standard:wrapping" />
-        <error line="54" column="1" source="standard:final-newline" />
     </file>
 </baseline>

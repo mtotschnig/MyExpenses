@@ -27,15 +27,16 @@ private data class RawIconCategory(val id: String, val icons: List<String>)
  * Fallback mappings for Font Awesome 6 icon keys that were renamed or removed from the Free set
  * in Font Awesome 7, preserving resolution for existing databases, backups, and sync data.
  */
-private val LEGACY_ICON_ALIASES: Map<String, String> = mapOf(
-    "child-rifle" to "child-combatant",
-    "handshake-simple" to "handshake",
-    "handshake-simple-slash" to "handshake-slash",
-    "headphones-simple" to "headphones",
-    "user-large" to "user",
-    "user-large-slash" to "user-slash",
-    "vector-square" to "draw-polygon"
-)
+private val LEGACY_ICON_ALIASES: Map<String, String> =
+    mapOf(
+        "child-rifle" to "child-combatant",
+        "handshake-simple" to "handshake",
+        "handshake-simple-slash" to "handshake-slash",
+        "headphones-simple" to "headphones",
+        "user-large" to "user",
+        "user-large-slash" to "user-slash",
+        "vector-square" to "draw-polygon"
+    )
 
 sealed interface IIconInfo {
     fun label(resources: Resources): String
@@ -61,7 +62,8 @@ sealed interface IIconInfo {
         internal fun getFontAwesomeIcons(resources: Resources): Map<String, IconInfo> {
             cachedIcons?.let { return it }
             return synchronized(this) {
-                cachedIcons ?: resources.openRawResource(R.raw.fa_icons)
+                cachedIcons ?: resources
+                    .openRawResource(R.raw.fa_icons)
                     .bufferedReader(Charsets.UTF_8)
                     .use { reader ->
                         buildMap {
@@ -71,9 +73,11 @@ sealed interface IIconInfo {
                                     val secondTab = line.indexOf('\t', firstTab + 1)
                                     if (firstTab in 1..<secondTab) {
                                         val key = line.substring(0, firstTab)
-                                        val unicode = line.substring(firstTab + 1, secondTab)
-                                            .toInt(16)
-                                            .toChar()
+                                        val unicode =
+                                            line
+                                                .substring(firstTab + 1, secondTab)
+                                                .toInt(16)
+                                                .toChar()
                                         val isBrand = line[secondTab + 1] == '1'
                                         put(key, IconInfo(key, unicode, isBrand))
                                     }
@@ -88,14 +92,16 @@ sealed interface IIconInfo {
             cachedCategories?.let { return it }
             return synchronized(this) {
                 cachedCategories ?: run {
-                    val extraIconsByCategory = buildMap {
-                        ExtraIcons.forEach { (key, extraIcon) ->
-                            extraIcon.categories.forEach { categoryId ->
-                                getOrPut(categoryId) { mutableListOf() }.add(key)
+                    val extraIconsByCategory =
+                        buildMap {
+                            ExtraIcons.forEach { [key, extraIcon] ->
+                                extraIcon.categories.forEach { categoryId ->
+                                    getOrPut(categoryId) { mutableListOf() }.add(key)
+                                }
                             }
                         }
-                    }
-                    resources.openRawResource(R.raw.fa_categories)
+                    resources
+                        .openRawResource(R.raw.fa_categories)
                         .bufferedReader(Charsets.UTF_8)
                         .use { reader ->
                             buildList {
@@ -106,11 +112,12 @@ sealed interface IIconInfo {
                                             val categoryId = line.substring(0, tab)
                                             val faIcons = line.substring(tab + 1).split(',')
                                             val extraIcons = extraIconsByCategory[categoryId]
-                                            val allIcons = if (extraIcons.isNullOrEmpty()) {
-                                                faIcons
-                                            } else {
-                                                faIcons + extraIcons
-                                            }
+                                            val allIcons =
+                                                if (extraIcons.isNullOrEmpty()) {
+                                                    faIcons
+                                                } else {
+                                                    faIcons + extraIcons
+                                                }
                                             add(RawIconCategory(categoryId, allIcons))
                                         }
                                     }
@@ -131,20 +138,22 @@ sealed interface IIconInfo {
                 if (localeTag == cachedLabelsLocale && cachedLabels.isNotEmpty()) {
                     cachedLabels
                 } else {
-                    val loaded = resources.openRawResource(R.raw.fa_labels)
-                        .bufferedReader(Charsets.UTF_8)
-                        .use { reader ->
-                            buildMap {
-                                reader.forEachLine { line ->
-                                    if (line.isNotEmpty() && !line.startsWith("#")) {
-                                        val tab = line.indexOf('\t')
-                                        if (tab > 0) {
-                                            put(line.substring(0, tab), line.substring(tab + 1))
+                    val loaded =
+                        resources
+                            .openRawResource(R.raw.fa_labels)
+                            .bufferedReader(Charsets.UTF_8)
+                            .use { reader ->
+                                buildMap {
+                                    reader.forEachLine { line ->
+                                        if (line.isNotEmpty() && !line.startsWith("#")) {
+                                            val tab = line.indexOf('\t')
+                                            if (tab > 0) {
+                                                put(line.substring(0, tab), line.substring(tab + 1))
+                                            }
                                         }
                                     }
                                 }
                             }
-                        }
                     cachedLabels = loaded
                     cachedLabelsLocale = localeTag
                     loaded
@@ -157,16 +166,19 @@ sealed interface IIconInfo {
 
         fun loadCategories(resources: Resources): List<IconCategory> {
             val labels = getLabels(resources)
-            val locale = resources.configuration.locales
-                .takeIf { !it.isEmpty }?.get(0) ?: Locale.getDefault()
+            val locale =
+                resources.configuration.locales
+                    .takeIf { !it.isEmpty }
+                    ?.get(0) ?: Locale.getDefault()
             val comparator = getNaturalComparator(locale)
-            return getFontAwesomeCategories(resources).map { entry ->
-                IconCategory(
-                    id = entry.id,
-                    label = labels[CATEGORY_LABEL_PREFIX + entry.id] ?: entry.id,
-                    icons = entry.icons
-                )
-            }.safeSortedWith(compareBy(comparator) { it.label })
+            return getFontAwesomeCategories(resources)
+                .map { entry ->
+                    IconCategory(
+                        id = entry.id,
+                        label = labels[CATEGORY_LABEL_PREFIX + entry.id] ?: entry.id,
+                        icons = entry.icons
+                    )
+                }.safeSortedWith(compareBy(comparator) { it.label })
         }
 
         fun resolveIcon(resources: Resources, icon: String): IIconInfo? {
@@ -198,33 +210,36 @@ sealed interface IIconInfo {
             key: String,
             searchTerm: String,
             tokens: List<String>
-        ): Boolean {
-            if (label.contains(searchTerm, ignoreCase = true) ||
-                key.contains(searchTerm, ignoreCase = true)
-            ) {
-                return true
-            }
+        ) = if (label.contains(searchTerm, ignoreCase = true) ||
+            key.contains(searchTerm, ignoreCase = true)
+        ) {
+            true
+        } else {
             val normalizedKey = key.replace('-', ' ')
-            if (normalizedKey.contains(searchTerm, ignoreCase = true)) {
-                return true
-            }
-            return tokens.size > 1 && tokens.all { token ->
-                label.contains(token, ignoreCase = true) ||
-                    normalizedKey.contains(token, ignoreCase = true)
-            }
+            normalizedKey.contains(
+                searchTerm,
+                ignoreCase = true
+            ) ||
+                (
+                    (tokens.size > 1) &&
+                        tokens.all { token ->
+                            label.contains(token, ignoreCase = true) ||
+                                normalizedKey.contains(token, ignoreCase = true)
+                        }
+                    )
         }
 
         fun searchIcons(resources: Resources, searchTerm: String): Map<String, IIconInfo> =
             buildMap {
                 val tokens = searchTerm.trim().split(' ').filter { it.isNotEmpty() }
                 val labels = getLabels(resources)
-                getFontAwesomeIcons(resources).forEach { (key, info) ->
+                getFontAwesomeIcons(resources).forEach { [key, info] ->
                     val label = labels[key] ?: key
                     if (matchesSearch(label, key, searchTerm, tokens)) {
                         put(key, info)
                     }
                 }
-                ExtraIcons.forEach { (key, info) ->
+                ExtraIcons.forEach { [key, info] ->
                     val label = info.label(resources)
                     if (matchesSearch(label, key, searchTerm, tokens)) {
                         put(key, info)
@@ -252,7 +267,8 @@ data class IconInfo(
         IIconInfo.labelForKey(resources, key)
 
     override fun asDrawable(context: Context, @AttrRes colorAttr: Int): Drawable? =
-        FontDrawable.Builder(context, unicode, ResourcesCompat.getFont(context, font))
+        FontDrawable
+            .Builder(context, unicode, ResourcesCompat.getFont(context, font))
             .setSizeDp(24)
             .setColor(UiUtils.getColor(context, colorAttr))
             .build()
