@@ -60,6 +60,7 @@ import org.totschnig.myexpenses.db2.updateTemplate
 import org.totschnig.myexpenses.db2.updateTransaction
 import org.totschnig.myexpenses.exception.AttachmentCopyStreamException
 import org.totschnig.myexpenses.exception.AttachmentDestinationWriteException
+import org.totschnig.myexpenses.exception.AttachmentSaveException
 import org.totschnig.myexpenses.exception.AttachmentSourceReadException
 import org.totschnig.myexpenses.exception.UnknownPictureSaveException
 import org.totschnig.myexpenses.model.AccountType
@@ -645,57 +646,31 @@ class TransactionEditViewModel(application: Application, savedStateHandle: Saved
             destUri: Uri,
             mimeType: String?
         ) {
-            val input = try {
-                contentResolver.openInputStream(sourceUri)
-            } catch (e: IOException) {
-                throw AttachmentSourceReadException(
-                    sourceUri.scheme,
-                    sourceUri.authority,
-                    mimeType,
-                    destUri.authority,
-                    e
-                )
-            } catch (e: SecurityException) {
-                throw AttachmentSourceReadException(
-                    sourceUri.scheme,
-                    sourceUri.authority,
-                    mimeType,
-                    destUri.authority,
-                    e
-                )
-            } ?: throw AttachmentSourceReadException(
-                sourceUri.scheme,
-                sourceUri.authority,
-                mimeType,
-                destUri.authority
+            val input = openStream(
+                open = { contentResolver.openInputStream(sourceUri) },
+                onError = {
+                    AttachmentSourceReadException(
+                        sourceUri.scheme,
+                        sourceUri.authority,
+                        mimeType,
+                        destUri.authority,
+                        it
+                    )
+                }
             )
-
             input.use { inputStream ->
-                val output = try {
-                    contentResolver.openOutputStream(destUri)
-                } catch (e: IOException) {
-                    throw AttachmentDestinationWriteException(
-                        sourceUri.scheme,
-                        sourceUri.authority,
-                        mimeType,
-                        destUri.authority,
-                        e
-                    )
-                } catch (e: SecurityException) {
-                    throw AttachmentDestinationWriteException(
-                        sourceUri.scheme,
-                        sourceUri.authority,
-                        mimeType,
-                        destUri.authority,
-                        e
-                    )
-                } ?: throw AttachmentDestinationWriteException(
-                    sourceUri.scheme,
-                    sourceUri.authority,
-                    mimeType,
-                    destUri.authority
+                val output = openStream(
+                    open = { contentResolver.openOutputStream(destUri) },
+                    onError = {
+                        AttachmentDestinationWriteException(
+                            sourceUri.scheme,
+                            sourceUri.authority,
+                            mimeType,
+                            destUri.authority,
+                            it
+                        )
+                    }
                 )
-
                 output.use { outputStream ->
                     try {
                         FileCopyUtils.copy(inputStream, outputStream)
@@ -710,6 +685,23 @@ class TransactionEditViewModel(application: Application, savedStateHandle: Saved
                     }
                 }
             }
+        }
+
+        private fun <T> openStream(
+            open: () -> T?,
+            onError: (Throwable?) -> AttachmentSaveException
+        ): T {
+            var error: Throwable? = null
+            val stream = try {
+                open()
+            } catch (e: IOException) {
+                error = e
+                null
+            } catch (e: SecurityException) {
+                error = e
+                null
+            }
+            return stream ?: throw onError(error)
         }
     }
 
