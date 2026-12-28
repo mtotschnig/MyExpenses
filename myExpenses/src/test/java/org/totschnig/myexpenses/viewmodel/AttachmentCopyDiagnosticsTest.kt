@@ -8,7 +8,6 @@ import java.io.ByteArrayOutputStream
 import java.io.FileNotFoundException
 import java.io.IOException
 import java.io.InputStream
-import java.io.OutputStream
 import org.junit.Assert.assertThrows
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -151,11 +150,10 @@ class AttachmentCopyDiagnosticsTest {
                 inputClosed = true
             }
         }
-        val output = object : OutputStream() {
-            override fun write(b: Int) {}
-
+        val output = object : ByteArrayOutputStream() {
             override fun close() {
                 outputClosed = true
+                super.close()
             }
         }
         `when`(resolver.openInputStream(driveUri)).thenReturn(input)
