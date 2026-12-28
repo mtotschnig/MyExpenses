@@ -41,6 +41,9 @@ private val TRANSACTIONS_DELETE_TRIGGER_CREATE =
  * If account is changed, we need to delete transaction from one account, and add it to the other.
  * If a new transfer is inserted, the first peer is updated, after second one is added, and we can skip this update here.
  * During transfer update, uuid is temporarily set to null, we need to skip this change here, otherwise we run into SQLiteConstraintException.
+ * For KEY_TRANSFER_ACCOUNT we use buildChangeTriggerDefinitionForColumnNotNull instead of
+ * buildChangeTriggerDefinitionForIntegerColumn because changes.transfer_account references
+ * accounts(_id), so writing Long.MIN_VALUE as a null sentinel would violate the foreign key constraint.
  */
 val TRANSACTIONS_UPDATE_TRIGGER_CREATE =
     """CREATE TRIGGER update_change_log AFTER UPDATE ON $TABLE_TRANSACTIONS WHEN 
@@ -63,7 +66,7 @@ val TRANSACTIONS_UPDATE_TRIGGER_CREATE =
         ${buildChangeTriggerDefinitionForTextColumn(KEY_ORIGINAL_CURRENCY)},
         ${buildChangeTriggerDefinitionForReferenceColumn(KEY_CATID)}, 
         ${buildChangeTriggerDefinitionForReferenceColumn(KEY_PAYEEID)},
-        ${buildChangeTriggerDefinitionForIntegerColumn(KEY_TRANSFER_ACCOUNT)},
+        ${buildChangeTriggerDefinitionForColumnNotNull(KEY_TRANSFER_ACCOUNT)},
         ${buildChangeTriggerDefinitionForReferenceColumn(KEY_METHODID)},
         ${buildChangeTriggerDefinitionForColumnNotNull(KEY_CR_STATUS)},
         ${buildChangeTriggerDefinitionForColumnNotNull(KEY_STATUS)},

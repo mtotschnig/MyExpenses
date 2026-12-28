@@ -1700,9 +1700,9 @@ public class TransactionProvider extends BaseTransactionProvider {
       for (int i = 0; i < numOperations; i++) {
         final ContentProviderOperation contentProviderOperation = operations.get(i);
         try {
-          Timber.d("URI: %s", contentProviderOperation.getUri());
+          Timber.d("applyBatch URI: %s", contentProviderOperation.getUri());
           ContentProviderResult result = contentProviderOperation.apply(this, results, i);
-          Timber.d("Result: %s", result);
+          Timber.d("applyBatch Result: %s", result);
           results[i] = result;
         } catch (Exception e) {
           Map<String, String> customData = new HashMap<>();

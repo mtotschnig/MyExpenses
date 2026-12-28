@@ -35,7 +35,7 @@ import org.totschnig.myexpenses.sync.json.TransactionChange
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import timber.log.Timber
 
-const val DATABASE_VERSION = 193
+const val DATABASE_VERSION = 194
 
 private const val RAISE_UPDATE_SEALED_DEBT = "SELECT RAISE (FAIL, 'attempt to update sealed debt');"
 private const val RAISE_INCONSISTENT_CATEGORY_HIERARCHY =
@@ -1524,6 +1524,11 @@ abstract class BaseTransactionDatabase(
             );
             """.trimIndent()
         )
+    }
+
+    fun SupportSQLiteDatabase.upgradeTo194() {
+        execSQL("DROP TRIGGER IF EXISTS update_change_log")
+        execSQL(TRANSACTIONS_UPDATE_TRIGGER_CREATE)
     }
 
     protected fun SupportSQLiteDatabase.createOrRefreshAccountTriggers() {

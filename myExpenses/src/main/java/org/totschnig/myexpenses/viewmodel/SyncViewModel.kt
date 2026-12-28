@@ -72,14 +72,12 @@ open class SyncViewModel(application: Application) : ContentResolvingAndroidView
             } else {
                 val account = repository.loadAccount(accountId)!!
                 emit(
-                    deleteAccountsInternal(longArrayOf(accountId)).also {
-                        it.onSuccess {
-                            doSave(
-                                account.copy(
-                                    syncAccountName = syncAccountName
-                                )
+                    deleteAccountsInternal(longArrayOf(accountId)).mapCatching {
+                        doSave(
+                            account.copy(
+                                syncAccountName = syncAccountName
                             )
-                        }
+                        )
                     }
                 )
             }

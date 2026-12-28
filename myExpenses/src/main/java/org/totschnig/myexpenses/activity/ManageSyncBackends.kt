@@ -134,16 +134,20 @@ class ManageSyncBackends : SyncBackendSetupActivity(), ContribIFace {
                 val uuid = args.getString(KEY_UUID)!!
                 val syncAccountName = args.getString(KEY_SYNC_ACCOUNT_NAME)!!
 
-                if (uuid == intent.getStringExtra(KEY_UUID)) {
-                    incomingAccountDeleted = true
-                    onBackPressedCallback.isEnabled = true
-                }
-
                 syncViewModel.syncLinkRemote(uuid, syncAccountName).observe(this) { result ->
-                    result.onFailure {
-                        if (it is AccountSealedException) {
-                            showSnackBar(R.string.object_sealed)
+                    result.onSuccess {
+                        if (uuid == intent.getStringExtra(KEY_UUID)) {
+                            incomingAccountDeleted = true
+                            onBackPressedCallback.isEnabled = true
                         }
+                    }.onFailure {
+                        showSnackBar(
+                            if (it is AccountSealedException) {
+                                getString(R.string.object_sealed_debt)
+                            } else {
+                                it.safeMessage
+                            }
+                        )
                     }
                 }
             }
