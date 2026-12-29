@@ -99,11 +99,17 @@ const val SIGMA = "Σ"
 
 sealed class AccountEvent {
     data object Edit : AccountEvent()
+
     data object Delete : AccountEvent()
+
     data class SetFlag(val flagId: Long) : AccountEvent()
+
     data object ToggleSealed : AccountEvent()
+
     data object ToggleExcludeFromTotals : AccountEvent()
+
     data object ToggleDynamicExchangeRate : AccountEvent()
+
     data class ViewPriceHistory(val commodity: String) : AccountEvent()
 }
 
@@ -569,7 +575,7 @@ fun PortfolioInventory(
                 )
                 // Quantity in Asset Units
                 if (isAsset) {
-                    asset.latestExchangeRate?.let { (_, rate) ->
+                    asset.latestExchangeRate?.let { [_, rate] ->
                         val realRate = calculateRealExchangeRate(
                             rate,
                             asset.currencyUnit,
@@ -646,7 +652,7 @@ fun AccountIndicator(
         .padding(end = 6.dp)
         .size(size)
 
-    account.progress?.let { (sign, progress) ->
+    account.progress?.let { [sign, progress] ->
         DonutInABox(
             modifier = modifier,
             progress = progress,

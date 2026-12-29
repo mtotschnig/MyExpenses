@@ -19,6 +19,7 @@ class DeepLinkActivity : ProtectedFragmentActivity() {
     @State
     var isPdt = false // PayPalDataTransfer
     private val licenceValidationViewModel: LicenceValidationViewModel by viewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.inject(licenceValidationViewModel)

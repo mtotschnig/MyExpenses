@@ -136,6 +136,7 @@ class TwoPanePreference : PreferenceHeaderFragmentCompat() {
 
     companion object {
         const val KEY_INITIAL_SCREEN = "initialScreen"
+
         fun newInstance(initialScreen: String?) = TwoPanePreference().apply {
             initialScreen?.let {
                 arguments = Bundle().apply {

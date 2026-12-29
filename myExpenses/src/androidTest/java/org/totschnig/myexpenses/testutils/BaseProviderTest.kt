@@ -114,11 +114,14 @@ open class BaseProviderTest : ProviderTestCase2<TransactionProvider>(
 
     private inner class DelegatedMockContext(val resolver: ContentResolver) : MockContext() {
         override fun createConfigurationContext(overrideConfiguration: Configuration) = this
+
         override fun getResources(): Resources = context.resources
+
         override fun getDir(name: String, mode: Int): File =
             context.getDir("mockContext2_$name", mode)
 
         override fun getApplicationContext() = this
+
         override fun getContentResolver() = resolver
     }
 }

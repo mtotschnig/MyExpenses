@@ -35,6 +35,7 @@ class CalculatorInput : ProtectedFragmentActivity(), View.OnClickListener {
     private var isRestart = true
     private var isInEquals = false
     private var lastOp = 0
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = CalculatorBinding.inflate(layoutInflater)

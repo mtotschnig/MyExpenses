@@ -9,10 +9,12 @@ import org.totschnig.myexpenses.viewmodel.data.FullAccount
 
 interface AccountGroupingKey {
     val id: Any
+
     fun title(context: Context): String
 
     object Ungrouped : AccountGroupingKey {
         override val id = Unit
+
         override fun title(context: Context) = context.getString(R.string.grand_total)
     }
 }
@@ -73,6 +75,7 @@ sealed class AccountGrouping<T : AccountGroupingKey>(
         comparator = compareBy { 0 }
     ) {
         override fun getGroupKey(account: AccountWithGroupingKey) = AccountGroupingKey.Ungrouped
+
         override fun sortedGroupKeys(
             accounts: List<FullAccount>
         ): List<AccountGroupingKey.Ungrouped> =

@@ -19,6 +19,7 @@ class SelectCategoryMoveTargetDialogFragment : SelectCategoryBaseDialogFragment(
         get() = source.id
 
     override fun isSelectable(id: Long) = id != source.parentId
+
     override fun actionButtonLabel(selection: Category?) = if (selection?.id == 0L) {
         selection.label
     } else {
@@ -34,6 +35,7 @@ class SelectCategoryMoveTargetDialogFragment : SelectCategoryBaseDialogFragment(
 
     companion object {
         const val KEY_SOURCE = "source"
+
         fun newInstance(category: Category) = SelectCategoryMoveTargetDialogFragment().apply {
             arguments = Bundle().apply {
                 putParcelable(KEY_SOURCE, category)

@@ -186,6 +186,7 @@ private fun MenuConfigurator(
     modifier: Modifier = Modifier
 ) {
     val lazyListState = rememberLazyListState()
+
     fun onMove(from: Int, to: Int) {
         if (to < activeItems.size) {
             activeItems.add(to, activeItems.removeAt(from))

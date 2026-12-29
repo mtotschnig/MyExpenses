@@ -33,6 +33,7 @@ open class PrefHandlerImpl(
         sharedPreferences.edit().putBoolean(getKey(key), value).commit()
 
     override fun getInt(key: String, defValue: Int) = sharedPreferences.getInt(key, defValue)
+
     override fun putInt(key: String, value: Int) {
         sharedPreferences.edit { putInt(key, value) }
     }
@@ -62,6 +63,7 @@ open class PrefHandlerImpl(
     }
 
     override fun getStringSet(key: String): Set<String>? = sharedPreferences.getStringSet(key, null)
+
     override fun putStringSet(key: String, value: Set<String>) {
         sharedPreferences.edit { putStringSet(key, value) }
     }

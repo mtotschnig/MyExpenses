@@ -39,6 +39,7 @@ val Intent.asAction get() = enumValueOrDefault(action, Action.SELECT_MAPPING)
 abstract class PickObjectContract :
     ActivityResultContract<Pair<PageAccount?, IdCriterion?>, IdCriterion?>() {
     abstract val activityClass: Class<out Activity>
+
     override fun createIntent(context: Context, input: Pair<PageAccount?, IdCriterion?>) =
         Intent(context, activityClass).apply {
             action = Action.SELECT_FILTER.name

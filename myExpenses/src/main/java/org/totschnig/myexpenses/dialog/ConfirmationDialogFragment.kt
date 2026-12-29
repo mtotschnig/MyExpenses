@@ -36,6 +36,7 @@ import org.totschnig.myexpenses.R
  */
 class ConfirmationDialogFragment : BaseDialogFragment(), DialogInterface.OnClickListener {
     private var checkBox: CheckBox? = null
+
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         val bundle = requireArguments()
         val ctx: Activity = requireActivity()
@@ -137,8 +138,11 @@ class ConfirmationDialogFragment : BaseDialogFragment(), DialogInterface.OnClick
 
     interface ConfirmationDialogListener {
         fun onNegative(args: Bundle)
+
         fun onNeutral(args: Bundle)
+
         fun onDismissOrCancel()
+
         fun onPositive(args: Bundle, checked: Boolean)
     }
 

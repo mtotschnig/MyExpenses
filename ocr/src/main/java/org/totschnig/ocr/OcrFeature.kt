@@ -150,7 +150,7 @@ abstract class OcrFeature : OcrFeature {
             val cameraPackage =
                 activity.prefHandler.getString(PrefKey.CAMERA_APP)?.takeIf { it.isNotEmpty() }
             if (withCrop) {
-                val (captureUri, outputUri) = withContext(Dispatchers.IO) {
+                val [captureUri, outputUri] = withContext(Dispatchers.IO) {
                     PictureDirHelper.getOutputMediaUri(
                         temp = true,
                         application = activity.requireApplication(),
@@ -301,7 +301,7 @@ abstract class OcrFeature : OcrFeature {
     }
 
     private fun exifOrientationMatrix(orientation: Int): Matrix? =
-        EXIF_TRANSFORMS[orientation]?.let { (rotation, flipHorizontal) ->
+        EXIF_TRANSFORMS[orientation]?.let { [rotation, flipHorizontal] ->
             Matrix().apply {
                 if (rotation != 0f) setRotate(rotation)
                 if (flipHorizontal) postScale(-1f, 1f)

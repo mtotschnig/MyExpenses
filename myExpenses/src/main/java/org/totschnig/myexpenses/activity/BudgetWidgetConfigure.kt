@@ -197,9 +197,11 @@ class BudgetWidgetConfigure : BaseWidgetConfigure() {
         }
 
         private fun selectionKey(appWidgetId: Int) = "BUDGET_WIDGET_SELECTION_$appWidgetId"
+
         private fun selectionKeyGrouping(appWidgetId: Int) = "BUDGET_WIDGET_GROUPING_$appWidgetId"
 
         private fun selectionKeyYear(appWidgetId: Int) = "BUDGET_WIDGET_YEAR_$appWidgetId"
+
         private fun selectionKeySecond(appWidgetId: Int) = "BUDGET_WIDGET_SECOND_$appWidgetId"
 
         private fun sharedPreferences(context: Context) =

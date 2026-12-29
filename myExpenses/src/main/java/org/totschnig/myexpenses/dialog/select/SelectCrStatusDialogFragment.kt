@@ -66,6 +66,7 @@ class SelectCrStatusDialogFragment : BaseDialogFragment(), DialogInterface.OnCli
 
     companion object {
         private const val KEY_WITH_VOID = "withVoid"
+
         fun newInstance(
             requestKey: String,
             criterion: CrStatusCriterion?,

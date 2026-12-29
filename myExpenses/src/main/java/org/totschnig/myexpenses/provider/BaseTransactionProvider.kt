@@ -116,7 +116,9 @@ fun Uri.Builder.appendBooleanQueryParameter(key: String): Uri.Builder =
 object SyncContract {
     const val METHOD_APPLY_CHANGES = "applyChangesFromFile"
     private const val FILE_NAME = "pending_sync.json"
+
     fun getSyncFile(context: Context) = File(context.cacheDir, FILE_NAME)
+
     const val KEY_RESULT = "result"
     const val KEY_EXCEPTION = "exception"
 }
@@ -214,7 +216,7 @@ abstract class BaseTransactionProvider : ContentProvider() {
     fun notifyBulk() {
         synchronized(bulkNotificationUris) {
             val iterator = bulkNotificationUris.iterator()
-            for ((uri, syncToNetwork) in iterator) {
+            for ([uri, syncToNetwork] in iterator) {
                 notifyChangeDo(uri, syncToNetwork)
                 iterator.remove()
             }
@@ -419,7 +421,7 @@ abstract class BaseTransactionProvider : ContentProvider() {
 
     companion object {
 
-        fun balanceUri(date: String?, forBalanceSheet: Boolean) =
+        fun balanceUri(date: String?, forBalanceSheet: Boolean): Uri =
             TransactionProvider.ACCOUNTS_URI.buildUpon()
                 .appendQueryParameter(
                     TransactionProvider.QUERY_PARAMETER_FULL_PROJECTION_WITH_SUMS,
@@ -714,20 +716,16 @@ abstract class BaseTransactionProvider : ContentProvider() {
         val cte = if (minimal) {
             ""
         } else {
-            val endOfDay = if (date == "now") {
-                runBlocking {
-                    enumValueOrDefault(
-                        dataStore.data.first()[
-                            prefHandler.getStringPreferencesKey(
-                                PrefKey.CRITERION_FUTURE
-                            )
-                        ],
-                        FutureCriterion.EndOfDay
-                    )
-                } != FutureCriterion.Current
-            } else {
-                true
-            }
+            val endOfDay = date != "now" || runBlocking {
+                enumValueOrDefault(
+                    dataStore.data.first()[
+                        prefHandler.getStringPreferencesKey(
+                            PrefKey.CRITERION_FUTURE
+                        )
+                    ],
+                    FutureCriterion.EndOfDay
+                )
+            } != FutureCriterion.Current
             val aggregateInvisible = runBlocking {
                 dataStore.data.first()[
                     prefHandler.getBooleanPreferencesKey(
@@ -1197,7 +1195,7 @@ abstract class BaseTransactionProvider : ContentProvider() {
     fun budgetCategoryUpsert(db: SupportSQLiteDatabase, uri: Uri, values: ContentValues): Int {
         db.beginTransaction()
         return try {
-            val (budgetId, catId) = parseBudgetCategoryUri(uri)
+            val [budgetId, catId] = parseBudgetCategoryUri(uri)
             val year: String? = values.getAsString(KEY_YEAR)
             val second: String? = values.getAsString(KEY_SECOND_GROUP)
             check((year != null) == (second != null))
@@ -1290,7 +1288,7 @@ abstract class BaseTransactionProvider : ContentProvider() {
     ): Long? {
         val segment2 = uri.pathSegments[2]
         val accountId = segment2.toLongOrNull()
-        val (accountSelection, accountSelectionArg) = when {
+        val [accountSelection, accountSelectionArg] = when {
             accountId == null -> "$KEY_CURRENCY = ?" to segment2
 
             accountId > 0 -> "$KEY_ACCOUNTID = ?" to accountId
@@ -1338,7 +1336,7 @@ abstract class BaseTransactionProvider : ContentProvider() {
                 "SELECT EXISTS (SELECT 1 FROM $TABLE_CATEGORIES WHERE $KEY_ROWID NOT IN ($defaultCatIds))"
             )
                 .use {
-                    if (it.moveToFirst()) it.getInt(0) == 1 else false
+                    it.moveToFirst() && it.getInt(0) == 1
                 }
         )
     }
@@ -2000,7 +1998,7 @@ abstract class BaseTransactionProvider : ContentProvider() {
         parentId: Long?
     ): Int {
         check(categoryExport.uuid.isNotEmpty())
-        val (nextParent, created) = ensureCategoryInternal(db, categoryExport, parentId)
+        val [nextParent, created] = ensureCategoryInternal(db, categoryExport, parentId)
         var count = if (created) 1 else 0
         categoryExport.children.forEach {
             count += ensureCategoryTreeInternal(db, it, nextParent)
@@ -2079,7 +2077,7 @@ abstract class BaseTransactionProvider : ContentProvider() {
             }
         }
 
-        val (parentSelection, parentSelectionArgs) = if (parentId == null) {
+        val [parentSelection, parentSelectionArgs] = if (parentId == null) {
             "$KEY_PARENTID is null" to emptyArray()
         } else {
             "$KEY_PARENTID = ?" to arrayOf(parentId.toString())
@@ -2330,6 +2328,7 @@ abstract class BaseTransactionProvider : ContentProvider() {
                 mergeCategory(it.getLong(0), it.getLong(1))
             }
         }
+
         fun update(
             table: String,
             column: String = KEY_CATID,
@@ -2440,7 +2439,7 @@ abstract class BaseTransactionProvider : ContentProvider() {
     }
 
     private fun subSelectTemplate(colum: String) =
-        "(SELECT %1\$s FROM $TABLE_TRANSACTIONS WHERE $KEY_ROWID = ?)".format(Locale.ROOT, colum)
+        $$"(SELECT %1$s FROM $$TABLE_TRANSACTIONS WHERE $$KEY_ROWID = ?)".format(Locale.ROOT, colum)
 
     /**
      * @return number of split parts + 1 (for parent)
@@ -2716,7 +2715,7 @@ abstract class BaseTransactionProvider : ContentProvider() {
 
     fun SupportSQLiteDatabase.recalculateEquivalentAmountsForDate(extras: Bundle): Int {
         val currency = extras.getString(KEY_CURRENCY)!!
-        val date = BundleCompat.getSerializable<LocalDate>(extras, KEY_DATE, LocalDate::class.java)
+        val date = BundleCompat.getSerializable(extras, KEY_DATE, LocalDate::class.java)
         val dateString = date.toString()
         val sql =
             """INSERT OR REPLACE INTO $TABLE_EQUIVALENT_AMOUNTS ($KEY_TRANSACTIONID, $KEY_CURRENCY, $KEY_EQUIVALENT_AMOUNT)
@@ -3101,7 +3100,7 @@ abstract class BaseTransactionProvider : ContentProvider() {
         """.trimIndent()
 
         query(sql, arrayOf(code, code, code, code, code, code, code, code)).use { cursor ->
-            val isUsed = if (cursor.moveToFirst()) cursor.getInt(0) == 1 else false
+            val isUsed = cursor.moveToFirst() && cursor.getInt(0) == 1
             result.putBoolean(KEY_RESULT, isUsed)
         }
         return result

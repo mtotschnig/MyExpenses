@@ -434,7 +434,7 @@ class TemplatesList :
         viewModel.newFromTemplate(*plans).observe(
             viewLifecycleOwner
         ) { results ->
-            val (successes, failures) = results.partition { it.isSuccess }
+            val [successes, failures] = results.partition { it.isSuccess }
             buildList {
                 if (successes.isNotEmpty()) {
                     add(
@@ -713,6 +713,7 @@ class TemplatesList :
 
     private class RepairHandler(fragment: TemplatesList) : Handler() {
         private val mFragment: WeakReference<TemplatesList> = WeakReference(fragment)
+
         override fun handleMessage(msg: Message) {
             val missingUuids = msg.obj as Array<String>
             mFragment.get()?.let { fragment ->

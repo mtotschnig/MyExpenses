@@ -325,6 +325,7 @@ fun ColumnScope.BalanceSheetViewInner(
         data = { modifier ->
 
             val listState = rememberLazyListState()
+
             fun lookup(id: Long?): Int {
                 var totalIndex = 0 // Assets
                 assets.forEach { section ->

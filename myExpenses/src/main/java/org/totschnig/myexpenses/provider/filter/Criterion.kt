@@ -9,8 +9,11 @@ import org.totschnig.myexpenses.R
 @Serializable
 sealed interface Criterion : Parcelable {
     fun getSelectionForParts(tableName: String? = null): String
+
     fun getSelectionForParents(tableName: String? = null, forExport: Boolean = false): String
+
     fun prettyPrint(context: Context): String
+
     fun getSelectionArgs(queryParts: Boolean): Array<String>
 
     val isNullable

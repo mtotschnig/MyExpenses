@@ -12,6 +12,7 @@ import org.totschnig.myexpenses.util.toggle
 
 interface ExpansionHandler {
     val state: Flow<Set<String>?>
+
     fun toggle(id: String)
 }
 

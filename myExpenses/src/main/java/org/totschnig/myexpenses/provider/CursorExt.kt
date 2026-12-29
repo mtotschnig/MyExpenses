@@ -29,7 +29,7 @@ fun <T> Cursor.useAndReduce(initial: T, mapper: (T, Cursor) -> T): T = use {
 fun <K, V> Cursor.useAndMapToMap(mapper: (Cursor) -> Pair<K, V>?) = use { cursor ->
     buildMap {
         cursor.asSequence.forEach {
-            mapper(it)?.let { (key, value) ->
+            mapper(it)?.let { [key, value] ->
                 put(key, value)
             }
         }
@@ -46,15 +46,22 @@ val Cursor.asSequence: Sequence<Cursor>
     }
 
 fun Cursor.requireString(columnIndex: Int) = getStringOrNull(columnIndex) ?: ""
+
 fun Cursor.getString(column: String) = requireString(getColumnIndexOrThrow(column))
+
 fun Cursor.getInt(column: String) = getInt(getColumnIndexOrThrow(column))
+
 fun Cursor.getLong(column: String) = getLong(getColumnIndexOrThrow(column))
+
 fun Cursor.getDouble(column: String) = getDouble(getColumnIndexOrThrow(column))
+
 fun Cursor.getStringOrNull(column: String, allowEmpty: Boolean = false) =
     getStringOrNull(getColumnIndexOrThrow(column))?.takeIf { allowEmpty || it.isNotEmpty() }
 
 fun Cursor.getIntOrNull(column: String) = getIntOrNull(getColumnIndexOrThrow(column))
+
 fun Cursor.getLongOrNull(column: String) = getLongOrNull(getColumnIndexOrThrow(column))
+
 fun Cursor.requireLong(column: String) = getLongOrNull(getColumnIndexOrThrow(column)) ?: 0L
 
 fun Cursor.getIntIfExists(column: String) =
@@ -77,6 +84,7 @@ fun Cursor.getDoubleIfExists(column: String) =
 fun Cursor.getDoubleOrNull(column: String) = getDoubleOrNull(getColumnIndexOrThrow(column))
 
 fun Cursor.getBoolean(column: String) = getInt(column) == 1
+
 fun Cursor.getBoolean(columnIndex: Int) = getInt(columnIndex) == 1
 
 fun Cursor.getBooleanIfExists(column: String): Boolean? = getIntIfExists(column)?.equals(1)
@@ -104,6 +112,8 @@ fun Cursor.splitStringList(colum: String) = getStringIfExists(colum)
     ?: emptyList()
 
 fun Cursor.getLocalDate(columnIndex: Int): LocalDate = LocalDate.parse(getString(columnIndex))
+
 fun Cursor.getLocalDate(column: String): LocalDate = getLocalDate(getColumnIndexOrThrow(column))
+
 fun Cursor.getLocalDateIfExists(column: String) =
     getColumnIndex(column).takeIf { it != -1 }?.let { getLocalDate(it) }

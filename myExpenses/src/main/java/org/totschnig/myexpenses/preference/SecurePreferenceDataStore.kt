@@ -23,6 +23,7 @@ class SecurePreferenceDataStore(context: Context) : PreferenceDataStore() {
 
     private val keyAlias = "SecurePrefKeyAlias"
     private val keyStore by lazy { KeyStore.getInstance("AndroidKeyStore").apply { load(null) } }
+
     private fun getOrCreateSecretKey() =
         keyStore.getKey(keyAlias, null) as? SecretKey ?: run {
             val keyGenerator = KeyGenerator.getInstance(

@@ -13,7 +13,9 @@ import retrofit2.HttpException
 
 sealed class ExchangeRateSource(val name: String) {
     object User : ExchangeRateSource("user")
+
     object Calculation : ExchangeRateSource("calculation")
+
     object Import : ExchangeRateSource("import")
 
     companion object {
@@ -60,6 +62,7 @@ sealed class ExchangeRateApi(val id: Int, name: String, val host: String) :
     companion object {
 
         fun getById(id: Int) = values.find { it.id == id }
+
         fun getByName(name: String) = values.first { it.name == name }
 
         val values
@@ -146,6 +149,7 @@ sealed class ExchangeRateApi(val id: Int, name: String, val host: String) :
         name = "OPENEXCHANGERATES"
     ) {
         override val hasTimeSeriesRequest = false
+
         override fun extractError(body: ResponseBody): String? =
             extractJsonError(body, "description")
     }

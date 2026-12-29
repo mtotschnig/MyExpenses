@@ -36,7 +36,9 @@ class RestoreFromCloudDialogFragment :
         binding.passwordLayout.passwordLayout.hint = getString(R.string.input_label_passphrase)
         binding.passwordLayout.passwordEdit.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence, start: Int, count: Int, after: Int) {}
+
             override fun onTextChanged(s: CharSequence, start: Int, before: Int, count: Int) {}
+
             override fun afterTextChanged(s: Editable) {
                 configureSubmit()
             }
@@ -203,6 +205,7 @@ class RestoreFromCloudDialogFragment :
         private const val KEY_ACCOUNT_NAME = "accountName"
         private const val KEY_BACKUP_LIST = "backupList"
         private const val KEY_SYNC_ACCOUNT_LIST = "syncAccountList"
+
         fun newInstance(
             accountName: String,
             backupList: List<String>,

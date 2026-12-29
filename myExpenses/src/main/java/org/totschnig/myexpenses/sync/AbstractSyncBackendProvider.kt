@@ -201,6 +201,7 @@ abstract class AbstractSyncBackendProvider<Res>(protected val context: Context) 
     )
 
     open fun getLockToken() = readFileContents(true, LOCK_FILE)
+
     open fun setLockToken(lockToken: String) {
         saveFileContents(true, null, LOCK_FILE, lockToken, "text/plain", false)
     }
@@ -218,7 +219,7 @@ abstract class AbstractSyncBackendProvider<Res>(protected val context: Context) 
 
     @Throws(GeneralSecurityException::class)
     protected fun encrypt(plain: ByteArray?): String {
-        val (key, salt) = requireKeyAndSalt()
+        val [key, salt] = requireKeyAndSalt()
         return Base64.encodeToString(
             EncryptionHelper.encrypt(plain, key, salt),
             Base64.DEFAULT
@@ -228,7 +229,7 @@ abstract class AbstractSyncBackendProvider<Res>(protected val context: Context) 
     @Throws(IOException::class)
     protected fun maybeEncrypt(outputStream: OutputStream): OutputStream = try {
         if (isEncrypted) {
-            val (key, salt) = requireKeyAndSalt()
+            val [key, salt] = requireKeyAndSalt()
             EncryptionHelper.encrypt(outputStream, key, salt)
         } else {
             outputStream
@@ -244,7 +245,7 @@ abstract class AbstractSyncBackendProvider<Res>(protected val context: Context) 
     ): InputStream =
         if (maybeEncrypt && isEncrypted) {
             try {
-                val (key, salt) = requireKeyAndSalt()
+                val [key, salt] = requireKeyAndSalt()
                 EncryptionHelper.encrypt(inputStream, key, salt)
             } catch (e: GeneralSecurityException) {
                 throw IOException(e)
@@ -367,7 +368,7 @@ abstract class AbstractSyncBackendProvider<Res>(protected val context: Context) 
                 getAttachment(uuid)
             } catch (_: FileNotFoundException) {
                 null
-            }?.let { (fileName, inputStream) ->
+            }?.let { [fileName, inputStream] ->
                 storeAttachmentToDatabase(fileName, uuid, inputStream)
             }
         }
@@ -410,12 +411,13 @@ abstract class AbstractSyncBackendProvider<Res>(protected val context: Context) 
             log().e(it)
         }
 
-    protected fun merge(changeSetList: List<ChangeSet>): ChangeSet? = changeSetList.reduceOrNull {
-            changeSet1: ChangeSet?,
-            changeSet2: ChangeSet?
-        ->
-        ChangeSet.merge(changeSet1, changeSet2)
-    }
+    protected fun merge(changeSetList: List<ChangeSet>): ChangeSet? =
+        changeSetList.reduceOrNull {
+                changeSet1: ChangeSet?,
+                changeSet2: ChangeSet?
+            ->
+            ChangeSet.merge(changeSet1, changeSet2)
+        }
 
     private fun getChangeSetFromResource(shardNumber: Int, resource: Res): ChangeSet =
         getChangeSetFromInputStream(

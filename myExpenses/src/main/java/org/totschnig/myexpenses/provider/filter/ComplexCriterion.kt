@@ -9,6 +9,7 @@ sealed class ComplexCriterion : Criterion {
     abstract val operator: String
     abstract val symbol: Char
     abstract val description: Int
+
     override fun getSelectionForParts(
         tableName: String?
     ) = if (criteria.isEmpty()) {

@@ -79,6 +79,7 @@ class OrphanedTransactionDialog : ComposeBaseDialogFragment() {
 
     companion object {
         private const val KEY_RELINK_TARGET = "relinkTarget"
+
         fun newInstance(transactionId: Long, relinkCandidate: PlanInstanceInfo?) =
             OrphanedTransactionDialog().apply {
                 arguments = Bundle().apply {

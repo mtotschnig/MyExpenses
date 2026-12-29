@@ -56,6 +56,7 @@ class SetupCategoriesConfirmDialogFragment : ComposeBaseDialogFragment3() {
     companion object {
         private const val KEY_CATEGORY = "category"
         const val IMPORT_OK = "importOK"
+
         fun newInstance(category: DataCategory) = SetupCategoriesConfirmDialogFragment().apply {
             arguments = Bundle().apply {
                 putParcelable(KEY_CATEGORY, category)

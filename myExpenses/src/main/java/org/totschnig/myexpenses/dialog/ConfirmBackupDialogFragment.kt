@@ -16,6 +16,7 @@ class ConfirmBackupDialogFragment :
 
     interface ConfirmBackupDialogListener {
         fun onConfirmBackup(syncBackend: String?)
+
         fun onCancelBackup()
     }
 

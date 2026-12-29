@@ -133,6 +133,7 @@ class RemindRateDialogFragment :
 
     companion object {
         private const val POSITIVE_RATING = 5
+
         fun maybeShow(prefHandler: PrefHandler, activity: FragmentActivity) {
             if (shouldShow(prefHandler, activity)) {
                 RemindRateDialogFragment().apply {

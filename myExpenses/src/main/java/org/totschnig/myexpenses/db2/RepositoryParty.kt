@@ -19,6 +19,7 @@ import org.totschnig.myexpenses.provider.mapToMap
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 
 fun Repository.createParty(party: Party) = contentResolver.createParty(party)
+
 fun Repository.createParty(party: String) = Party.create(name = party)
     ?.let { contentResolver.createParty(it) }
 
@@ -38,6 +39,7 @@ fun Repository.saveParty(party: Party) {
 fun Repository.findParty(party: Party) = contentResolver.findParty(party.name, party.iban)
 
 fun Repository.findParty(name: String) = contentResolver.findParty(name)
+
 fun Repository.requireParty(name: String) = contentResolver.requireParty(name)
 
 @VisibleForTesting

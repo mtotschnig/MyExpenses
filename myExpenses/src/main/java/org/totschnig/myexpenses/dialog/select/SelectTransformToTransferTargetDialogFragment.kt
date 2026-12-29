@@ -38,6 +38,7 @@ class SelectTransformToTransferTargetDialogFragment : SelectSingleAccountDialogF
         const val TRANSFORM_TO_TRANSFER_REQUEST = "transformToTransfer"
         const val KEY_IS_INCOME = "isIncome"
         const val KEY_SOURCE = "from"
+
         fun newInstance(transaction: Transaction2) =
             SelectTransformToTransferTargetDialogFragment().apply {
                 arguments =

@@ -61,16 +61,27 @@ import org.totschnig.myexpenses.viewmodel.data.PageAccount
 
 interface FilterHandlerScope {
     fun handleAmountEdit(amountCriterion: AmountCriterion?)
+
     fun handleAssetEdit(assetCriterion: AssetCriterion?)
+
     fun handleCrStatusEdit(crStCriterion: CrStatusCriterion?)
+
     fun handleDateEdit(dateCriterion: DateCriterion?)
+
     fun handleAccountEdit(accountCriterion: AccountCriterion?)
+
     fun handleCategoryEdit(categoryCriterion: CategoryCriterion?)
+
     fun handleMethodEdit(methodCriterion: MethodCriterion?)
+
     fun handlePayeeEdit(payeeCriterion: PayeeCriterion?)
+
     fun handleTagEdit(tagCriterion: TagCriterion?)
+
     fun handleTransferEdit(transferCriterion: TransferCriterion?)
+
     fun handleCommentEdit(commentCriterion: CommentCriterion?)
+
     fun handleFtsEdit(ftsCriterion: FtsCriterion?)
 
     @Suppress("CyclomaticComplexMethod")

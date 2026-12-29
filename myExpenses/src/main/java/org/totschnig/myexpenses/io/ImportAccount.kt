@@ -42,7 +42,9 @@ data class ImportAccount(
         }
 
         fun memo(memo: String) = apply { this.memo = memo }
+
         fun desc(desc: String) = apply { this.desc = desc }
+
         fun openingBalance(openingBalance: BigDecimal) =
             apply { this.openingBalance = openingBalance }
 
@@ -94,16 +96,25 @@ data class ImportTransaction(
         fun date(date: Date) = apply { this.date = date }
 
         fun valueDate(valueDate: Date) = apply { this.valueDate = valueDate }
+
         fun amount(amount: BigDecimal) = apply { this.amount = amount }
+
         fun payee(payee: String) = apply { this.payee = payee }
+
         fun memo(memo: String) = apply { this.memo = memo }
+
         fun category(category: String) = apply { this.category = category }
+
         fun categoryClass(categoryClass: String) = apply { this.categoryClass = categoryClass }
+
         fun toAccount(toAccount: String) = apply { this.toAccount = toAccount }
+
         fun status(status: String) = apply { this.status = status }
+
         fun number(number: String) = apply { this.number = number }
 
         fun method(method: String) = apply { this.method = method }
+
         fun addSplit(split: Builder) = apply { splits.add(split.date(date)) }
 
         fun addTags(tagCollection: Collection<String>) = apply { tags.addAll(tagCollection) }

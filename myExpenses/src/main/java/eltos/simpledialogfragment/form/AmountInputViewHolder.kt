@@ -15,6 +15,7 @@ internal class AmountInputViewHolder(field: AmountInput) :
     FormElementViewHolder<AmountInput>(field) {
     private lateinit var inputLayout: TextInputLayout
     private lateinit var amountInput: org.totschnig.myexpenses.ui.AmountInput
+
     override fun getContentViewLayout(): Int = R.layout.simpledialogfragment_form_item_amount
 
     override fun setUpView(
@@ -50,6 +51,7 @@ internal class AmountInputViewHolder(field: AmountInput) :
     }
 
     override fun saveState(outState: Bundle) {}
+
     override fun putResults(results: Bundle, key: String) {
         results.putSerializable(key, amountInput.typedValue)
     }

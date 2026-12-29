@@ -57,6 +57,7 @@ class BudgetWidgetUpdateWorker(context: Context, workerParameters: WorkerParamet
     companion object {
         private const val DEBUG = false
         private const val WORK_NAME_PREFIX = "BudgetWidgetUpdate"
+
         private fun workName(grouping: Grouping) = WORK_NAME_PREFIX + grouping.name
 
         fun enqueueSelf(

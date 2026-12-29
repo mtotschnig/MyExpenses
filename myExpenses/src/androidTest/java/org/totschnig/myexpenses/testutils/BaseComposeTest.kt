@@ -74,6 +74,7 @@ abstract class BaseComposeTest<A : ProtectedFragmentActivity> : BaseUiTest<A>() 
         }
 
     fun hasRowCount(expectedRowCount: Int) = hasCollectionInfo(1, expectedRowCount)
+
     fun hasColumnCount(expectedColumnCount: Int) = hasCollectionInfo(expectedColumnCount, 1)
 
     fun hasAmount(amount: Long) = SemanticsMatcher.expectValue(amountProperty, amount)

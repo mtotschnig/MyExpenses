@@ -96,6 +96,7 @@ sealed class Feature(vararg val requiredModules: Module) {
     }
 
     data object CAPTURE : Feature(Module.OCR)
+
     data object OCR : Feature(Module.OCR) {
         override fun allRequiredModules(context: Context, prefHandler: PrefHandler): Set<Module> {
             val engine = getUserConfiguredOcrEngine(context, prefHandler)
@@ -154,14 +155,23 @@ sealed class Feature(vararg val requiredModules: Module) {
     )
 
     data object DEVA : MlkitProcessor(Module.MLKIT_DEVA)
+
     data object HAN : MlkitProcessor(Module.MLKIT_HAN)
+
     data object JPAN : MlkitProcessor(Module.MLKIT_JPAN)
+
     data object KORE : MlkitProcessor(Module.MLKIT_KORE)
+
     data object LATN : MlkitProcessor(Module.MLKIT_LATN)
+
     data object DRIVE : SyncBackend(Module.DRIVE)
+
     data object DROPBOX : SyncBackend(Module.DROPBOX, Module.JACKSON)
+
     data object WEBDAV : SyncBackend(Module.WEBDAV)
+
     data object ONEDRIVE : SyncBackend(Module.ONEDRIVE, Module.JACKSON)
+
     data object SQLCRYPT : Feature(Module.SQLCRYPT) {
         override suspend fun canUninstall(
             context: Context,
@@ -256,6 +266,7 @@ abstract class FeatureManager {
     }
 
     open fun initActivity(activity: Activity) {}
+
     open fun isFeatureInstalled(feature: Feature, context: Context) =
         if (feature == Feature.OCR) {
             ocrFeature?.isAvailable(context) ?: false
@@ -282,6 +293,7 @@ abstract class FeatureManager {
     }
 
     open fun allowsUninstall() = false
+
     open suspend fun installedModules(
         context: Context,
         prefHandler: PrefHandler,
@@ -290,14 +302,20 @@ abstract class FeatureManager {
     ): Set<String> = emptySet()
 
     open fun installedLanguages(): Set<String> = emptySet()
+
     open fun uninstallModules(features: Set<String>) {}
+
     open fun uninstallLanguages(languages: Set<String>) {}
 }
 
 interface Callback {
     fun onLanguageAvailable(language: String) {}
+
     fun onFeatureAvailable(feature: Feature) {}
+
     fun onAsyncStartedFeature(feature: Feature) {}
+
     fun onAsyncStartedLanguage(displayLanguage: String) {}
+
     fun onError(throwable: Throwable, feature: Feature? = null) {}
 }

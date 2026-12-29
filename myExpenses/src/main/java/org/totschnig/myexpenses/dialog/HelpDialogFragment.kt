@@ -208,6 +208,7 @@ class HelpDialogFragment : DialogViewBinding<HelpDialogBinding>() {
             }
 
             override fun onTabUnselected(tab: TabLayout.Tab) {}
+
             override fun onTabReselected(tab: TabLayout.Tab) {}
         })
         tabToSelect?.select()

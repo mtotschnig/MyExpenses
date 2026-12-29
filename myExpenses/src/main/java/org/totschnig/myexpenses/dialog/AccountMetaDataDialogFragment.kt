@@ -74,6 +74,7 @@ class AccountMetaDataDialogFragment : ComposeBaseDialogFragment3() {
 
     companion object {
         const val KEY_DATA = "data"
+
         fun newInstance(accountMetaData: AccountMetaData) =
             AccountMetaDataDialogFragment().apply {
                 arguments = Bundle().apply {

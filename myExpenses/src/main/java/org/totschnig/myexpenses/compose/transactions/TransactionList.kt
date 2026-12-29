@@ -889,9 +889,13 @@ val mainScreenPadding
 
 interface SelectionHandler {
     fun toggle(transaction: Transaction2)
+
     fun isSelected(transaction: Transaction2): Boolean
+
     fun select(transaction: Transaction2)
+
     val selectionCount: Int
+
     fun isSelectable(transaction: Transaction2): Boolean
 
     fun selectConditional(transaction: Transaction2) {

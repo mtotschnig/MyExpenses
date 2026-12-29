@@ -17,6 +17,7 @@ interface OcrFeature {
         const val TAG = "OcrFeature"
         const val ACTION = "org.totschnig.ocr.action.RECOGNIZE"
         const val MIME_TYPE = "image/jpeg"
+
         fun intent() = Intent(ACTION).setType(MIME_TYPE)
     }
 
@@ -40,9 +41,13 @@ interface OcrFeature {
     }
 
     fun handleData(intent: Intent?, fragmentManager: FragmentManager) {}
+
     fun downloadTessData(context: Context): String? = null
+
     fun isAvailable(context: Context): Boolean = false
+
     fun offerInstall(baseActivity: BaseActivity) {}
+
     fun configureOcrEnginePrefs(
         tesseract: ListPreference,
         mlkit: ListPreference,

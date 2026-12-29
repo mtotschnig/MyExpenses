@@ -41,6 +41,7 @@ import timber.log.Timber
 
 class GenericAccountService : Service() {
     private lateinit var mAuthenticator: Authenticator
+
     override fun onCreate() {
         Timber.i("Service created")
         mAuthenticator = Authenticator(this)

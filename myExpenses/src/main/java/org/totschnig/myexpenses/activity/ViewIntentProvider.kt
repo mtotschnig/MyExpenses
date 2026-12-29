@@ -11,6 +11,7 @@ import org.totschnig.myexpenses.util.safeMessage
 
 interface ViewIntentProvider {
     fun getViewIntent(context: Context, uri: Uri, type: String?): Intent
+
     fun startViewAction(activity: Activity, uri: Uri, type: String?) {
         try {
             activity.startActivity(getViewIntent(activity, uri, type))

@@ -24,6 +24,7 @@ import org.totschnig.shared_test.CursorSubject.Companion.useAndAssert
 
 class CategoryTest : BaseDbTest() {
     private lateinit var testCategories: List<Pair<Long, CategoryInfo>>
+
     private fun insertData() {
         testCategories = buildList {
             CategoryInfo("Main Expense", type = FLAG_EXPENSE.toInt()).let {

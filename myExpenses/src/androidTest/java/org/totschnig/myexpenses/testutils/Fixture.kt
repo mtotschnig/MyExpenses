@@ -930,6 +930,7 @@ class Fixture(inst: Instrumentation) {
         private var crStatus: CrStatus? = null
         private var comment: String? = null
         private var payee: String? = null
+
         fun accountId(accountId: Long): TransactionBuilder {
             this.accountId = accountId
             return this

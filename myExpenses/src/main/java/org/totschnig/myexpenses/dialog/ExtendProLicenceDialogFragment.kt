@@ -76,6 +76,7 @@ class ExtendProLicenceDialogFragment : DialogFragment(), DialogInterface.OnClick
 
     companion object {
         const val KEY_MESSAGE = "message"
+
         fun newInstance(message: CharSequence) = ExtendProLicenceDialogFragment().apply {
             arguments = Bundle().apply {
                 putCharSequence(KEY_MESSAGE, message)

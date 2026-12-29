@@ -46,6 +46,7 @@ fun PieChartCompose(
                     this,
                     object : SelectivePieChartRenderer.Selector {
                         var lastValueGreaterThanOne = true
+
                         override fun shouldDrawEntry(
                             index: Int,
                             pieEntry: PieEntry,

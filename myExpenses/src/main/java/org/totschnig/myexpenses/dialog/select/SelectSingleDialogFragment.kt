@@ -33,6 +33,7 @@ abstract class SelectSingleDialogFragment : SelectFromTableDialogFragment(false)
 
     companion object {
         private const val KEY_REQUEST_KEY = "requestKey"
+
         internal fun buildArguments(
             dialogTitle: Int,
             emptyMessage: Int? = null,

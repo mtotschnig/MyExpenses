@@ -280,6 +280,7 @@ class VersionDialogFragment : ComposeBaseDialogFragment(), DialogInterface.OnCli
 
     companion object {
         private const val KEY_FROM = "from"
+
         fun newInstance(from: Int) =
             VersionDialogFragment().apply {
                 arguments = Bundle().apply {

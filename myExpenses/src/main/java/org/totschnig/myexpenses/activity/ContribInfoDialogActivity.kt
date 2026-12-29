@@ -41,6 +41,7 @@ class ContribInfoDialogActivity : IapActivity() {
 
     @State
     var purchaseStarted = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (savedInstanceState == null) {
@@ -64,9 +65,11 @@ class ContribInfoDialogActivity : IapActivity() {
         if (purchaseStarted) {
             if (intent.action == ACTION_FINISH) {
                 showMessage(
-                    "${getString(
-                        R.string.paypal_callback_info
-                    )} ${intent.getStringExtra(KEY_MESSAGE)}"
+                    "${
+                        getString(
+                            R.string.paypal_callback_info
+                        )
+                    } ${intent.getStringExtra(KEY_MESSAGE)}"
                 )
             } else {
                 finish(true)

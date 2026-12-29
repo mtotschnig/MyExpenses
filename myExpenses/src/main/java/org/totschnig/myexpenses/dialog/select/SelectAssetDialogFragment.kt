@@ -13,6 +13,7 @@ import org.totschnig.myexpenses.provider.filter.KEY_CRITERION
 class SelectAssetDialogFragment :
     SelectFilterDialog<AssetCriterion>(false, AssetCriterion::class.java) {
     override fun makeCriteria(label: String, vararg ids: Long) = AssetCriterion(label, *ids)
+
     override val uri: Uri = TransactionProvider.ACCOUNTS_BASE_URI
     override val column: String = KEY_LABEL
 

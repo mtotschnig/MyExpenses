@@ -8,6 +8,7 @@ import org.totschnig.myexpenses.adapter.FontSizeAdapter
 
 class FontSizeDialogFragmentCompat : PreferenceDialogFragmentCompat() {
     var mClickedDialogEntryIndex: Int = 0
+
     override fun onPrepareDialogBuilder(builder: AlertDialog.Builder) {
         val preference = getPreference() as FontSizeDialogPreference
         val selectedIndex = preference.value

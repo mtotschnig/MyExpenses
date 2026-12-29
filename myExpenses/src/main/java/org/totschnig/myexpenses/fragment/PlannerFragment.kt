@@ -186,6 +186,7 @@ class PlannerFragment : DialogViewBinding<PlannerFragmentBinding>() {
 
     inner class PlannerAdapter : RecyclerView.Adapter<PlanInstanceViewHolder>() {
         val data = mutableListOf<PlanInstance>()
+
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): PlanInstanceViewHolder {
             val itemBinding =
                 PlanInstanceBinding.inflate(LayoutInflater.from(parent.context), parent, false)
@@ -196,7 +197,7 @@ class PlannerFragment : DialogViewBinding<PlannerFragmentBinding>() {
         override fun getItemCount(): Int = data.size
 
         fun addData(pair: Pair<Boolean, List<PlanInstance>>) {
-            val (later, data) = pair
+            val [later, data] = pair
             val insertionPoint = if (later) this.data.size else 0
             this.data.addAll(insertionPoint, data)
             notifyItemRangeInserted(insertionPoint, data.size)
@@ -346,9 +347,11 @@ class PlannerFragment : DialogViewBinding<PlannerFragmentBinding>() {
             it.isEnabled = enabled
             it.text =
                 if (enabled) {
-                    "${getString(
-                        R.string.menu_create_instance_save
-                    )} (${selectedInstances.size})"
+                    "${
+                        getString(
+                            R.string.menu_create_instance_save
+                        )
+                    } (${selectedInstances.size})"
                 } else {
                     ""
                 }

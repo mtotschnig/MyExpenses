@@ -51,6 +51,7 @@ data class CurrencyUnit(
 
     @IgnoredOnParcel
     override val id: String = code
+
     override fun title(context: Context) =
         org.totschnig.myexpenses.viewmodel.data.Currency.create(code, context).toString()
 

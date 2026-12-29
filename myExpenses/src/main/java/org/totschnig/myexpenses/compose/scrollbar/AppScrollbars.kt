@@ -328,6 +328,7 @@ private fun Modifier.scrollThumb(
 private data class ScrollThumbElement(val colorProducer: ColorProducer) :
     ModifierNodeElement<ScrollThumbNode>() {
     override fun create(): ScrollThumbNode = ScrollThumbNode(colorProducer)
+
     override fun update(node: ScrollThumbNode) {
         node.colorProducer = colorProducer
         node.invalidateDraw()

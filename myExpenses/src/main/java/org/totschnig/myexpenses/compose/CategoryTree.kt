@@ -377,6 +377,7 @@ fun CategoryRenderer(
 @Composable
 private fun TreePreview() {
     var counter = 0L
+
     fun buildCategory(
         color: Int?,
         nrOfChildren: Int,
@@ -443,7 +444,9 @@ private fun TreePreview() {
 
 interface ExpansionMode {
     fun isExpanded(id: Long): Boolean
+
     fun toggle(category: Category)
+
     abstract class MultiExpand(val state: SnapshotStateList<Long>) : ExpansionMode {
         override fun toggle(category: Category) {
             state.toggle(category.id)
@@ -460,6 +463,7 @@ interface ExpansionMode {
 
     open class Single(val state: SnapshotStateList<Category>) : ExpansionMode {
         override fun isExpanded(id: Long) = state.any { it.id == id }
+
         override fun toggle(category: Category) {
             val isExpanded = isExpanded(category.id)
             state.removeRange(state.indexOfFirst { it.id == category.parentId } + 1, state.size)
@@ -484,6 +488,7 @@ sealed class ChoiceMode(
     val isSelectable: (Long) -> Boolean = { true }
 ) {
     fun isTreeSelected(id: Long) = selectTree && isSelected(id)
+
     fun isNodeSelected(id: Long) = !selectTree && isSelected(id)
 
     abstract fun isSelected(id: Long): Boolean
@@ -493,6 +498,7 @@ sealed class ChoiceMode(
     class MultiChoiceMode(val selectionState: SnapshotStateList<Long>, selectTree: Boolean) :
         ChoiceMode(selectTree) {
         override fun isSelected(id: Long) = selectionState.contains(id)
+
         override fun toggleSelection(selectedAncestor: Category?, category: Category) {
             (selectedAncestor ?: category).let {
                 if (selectionState.toggle(it.id)) {
@@ -512,6 +518,7 @@ sealed class ChoiceMode(
         isSelectable: (Long) -> Boolean = { true }
     ) : ChoiceMode(selectTree, mainOnly, isSelectable) {
         override fun isSelected(id: Long) = selectionState.value?.id == id
+
         override fun toggleSelection(selectedAncestor: Category?, category: Category) {
             (selectedAncestor?.takeIf { mainOnly } ?: category).let {
                 selectionState.value = if (selectionState.value == it) null else it

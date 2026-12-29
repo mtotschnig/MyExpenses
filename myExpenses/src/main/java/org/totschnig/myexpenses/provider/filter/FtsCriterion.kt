@@ -84,7 +84,7 @@ data class FtsCriterion(val searchString: String?) : SimpleCriterion<String>() {
     @Suppress("MaxLineLength", "ktlint:standard:max-line-length")
     override fun getSelectionForParents(tableName: String?, forExport: Boolean): String {
         if (searchString.isNullOrBlank()) return "1 = 1"
-        val (positiveQuery, negativeTokens) = parseTerms()
+        val [positiveQuery, negativeTokens] = parseTerms()
 
         val basePosSelection = super.getSelectionForParents(tableName, forExport)
         val clauses = mutableListOf<String>()
@@ -104,7 +104,7 @@ data class FtsCriterion(val searchString: String?) : SimpleCriterion<String>() {
     @Suppress("MaxLineLength", "ktlint:standard:max-line-length")
     override fun getSelectionForParts(tableName: String?): String {
         if (searchString.isNullOrBlank()) return "1 = 1"
-        val (positiveQuery, negativeTokens) = parseTerms()
+        val [positiveQuery, negativeTokens] = parseTerms()
 
         val basePosSelection = super.getSelectionForParts(tableName)
         val clauses = mutableListOf<String>()
@@ -123,7 +123,7 @@ data class FtsCriterion(val searchString: String?) : SimpleCriterion<String>() {
 
     override fun getSelectionArgs(queryParts: Boolean): Array<String> {
         if (searchString.isNullOrBlank()) return emptyArray()
-        val (positiveQuery, negativeTokens) = parseTerms()
+        val [positiveQuery, negativeTokens] = parseTerms()
 
         val multiplier = when {
             queryParts || shouldApplyToSplitTransactions xor shouldApplyToArchive -> 2
@@ -192,6 +192,7 @@ data class FtsCriterion(val searchString: String?) : SimpleCriterion<String>() {
         }
 
         fun fromStringExtra(extra: String) = FtsCriterion(extra)
+
         override val title = R.string.full_text_search
         override val extendedTitle = R.string.search_full_text
         override val icon = Icons.Default.Search

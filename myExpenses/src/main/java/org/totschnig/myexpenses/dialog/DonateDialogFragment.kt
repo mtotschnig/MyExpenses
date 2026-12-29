@@ -30,6 +30,7 @@ import org.totschnig.myexpenses.util.licence.Package
 class DonateDialogFragment : BaseDialogFragment() {
     @Inject
     lateinit var licenceHandler: LicenceHandler
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         (requireActivity().application as MyApplication).appComponent.inject(this)
@@ -69,6 +70,7 @@ class DonateDialogFragment : BaseDialogFragment() {
 
     companion object {
         private const val KEY_PACKAGE = "package"
+
         fun newInstance(aPackage: Package) = DonateDialogFragment().apply {
             arguments = Bundle().apply {
                 putString(KEY_PACKAGE, aPackage.id)

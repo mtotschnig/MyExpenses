@@ -7,13 +7,20 @@ import kotlinx.coroutines.flow.StateFlow
 
 interface CurrencyContext {
     operator fun get(currencyCode: String): CurrencyUnit
+
     fun getAll(): Flow<List<CurrencyUnit>>
+
     fun invalidateHomeCurrency()
+
     fun invalidate(currencyCode: String)
+
     fun preload()
+
     val isDatabaseOpened: StateFlow<Boolean>
         get() = DEFAULT_DATABASE_OPENED
+
     fun onDatabaseOpened() {}
+
     fun onDatabaseClosed() {}
 
     val homeCurrencyString: String

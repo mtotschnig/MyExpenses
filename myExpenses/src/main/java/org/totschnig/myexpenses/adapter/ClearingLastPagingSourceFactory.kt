@@ -9,6 +9,7 @@ abstract class ClearingPagingSource<
     > :
     PagingSource<Key, Value>() {
     abstract fun clear()
+
     abstract fun compareWithLast(lastPagingSource: Source?)
 }
 

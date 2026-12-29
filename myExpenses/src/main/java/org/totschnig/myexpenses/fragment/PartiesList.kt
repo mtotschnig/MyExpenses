@@ -169,6 +169,7 @@ class PartiesList : Fragment(), OnDialogResultListener {
 
     interface ItemCallback {
         fun onItemClick(binding: PayeeRowBinding, party: Party)
+
         fun onCheckedChanged(isChecked: Boolean, party: Party)
     }
 

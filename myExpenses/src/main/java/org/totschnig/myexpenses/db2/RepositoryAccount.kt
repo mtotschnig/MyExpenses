@@ -67,7 +67,9 @@ fun Repository.getCurrencyUnitForAccount(accountId: Long) =
     getCurrencyForAccount(accountId)?.let { currencyContext[it] }
 
 fun Repository.getUuidForAccount(accountId: Long) = getStringValue(accountId, KEY_UUID)
+
 fun Repository.getCurrencyForAccount(accountId: Long) = getStringValue(accountId, KEY_CURRENCY)
+
 fun Repository.getLabelForAccount(accountId: Long) = getStringValue(accountId, KEY_LABEL)
 
 private fun Repository.getStringValue(accountId: Long, column: String): String? {

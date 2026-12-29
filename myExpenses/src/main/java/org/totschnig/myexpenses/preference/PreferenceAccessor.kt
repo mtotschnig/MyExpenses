@@ -22,6 +22,7 @@ import org.totschnig.myexpenses.util.enumValueOrDefault
  */
 interface Mapper<U, P> {
     fun toPreference(userValue: U): P
+
     fun fromPreference(persistedValue: P): U
 
     /**
@@ -30,6 +31,7 @@ interface Mapper<U, P> {
      */
     object Identity : Mapper<Any, Any> {
         override fun toPreference(userValue: Any): Any = userValue
+
         override fun fromPreference(persistedValue: Any): Any = persistedValue
     }
 }
@@ -113,6 +115,7 @@ class PreferenceAccessor<U, P>(
                     }
 
                 override fun component1() = value
+
                 override fun component2(): (U) -> Unit = { value = it }
             }
         }
@@ -145,6 +148,7 @@ inline fun <reified E : Enum<E>> EnumPreferenceAccessor(
 ): PreferenceAccessor<E, String> {
     val enumMapper = object : Mapper<E, String> {
         override fun toPreference(userValue: E): String = userValue.name
+
         override fun fromPreference(persistedValue: String) =
             enumValueOrDefault(persistedValue, defaultValue).takeIf {
                 allowedValues == null || it in allowedValues

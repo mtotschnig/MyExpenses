@@ -34,7 +34,9 @@ import timber.log.Timber
 
 interface SqlCryptProvider {
     fun provideEncryptedDatabase(context: Context): SupportSQLiteOpenHelper.Factory
+
     fun decrypt(context: Context, encrypted: SupportSQLiteDatabase, backupDb: File)
+
     fun encrypt(context: Context, backupFile: File, currentDb: File)
 }
 

@@ -72,6 +72,7 @@ class EditNumberPreference(context: Context, attrs: AttributeSet) :
         }
 
     override fun getDialogTitle() = _title
+
     override fun getTitle() = _title
 
     override fun getText() = value.toString()

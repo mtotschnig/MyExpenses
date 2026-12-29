@@ -68,6 +68,7 @@ class BackupRestoreActivity :
 
     @State
     var taskResult = RESULT_OK
+
     public override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         requireApplication().appComponent.inject(backupViewModel)

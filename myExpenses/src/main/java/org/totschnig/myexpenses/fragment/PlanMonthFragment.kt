@@ -63,6 +63,7 @@ class PlanMonthFragment : CaldroidFragment(), LoaderManager.LoaderCallbacks<Curs
     // create the transactions with the exact date provided by the calendar
     @State
     var dateTime2TimeStampMap = HashMap<DateTime, Long>()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         readOnly = requireArguments().getBoolean(KEY_READ_ONLY)
@@ -402,6 +403,7 @@ class PlanMonthFragment : CaldroidFragment(), LoaderManager.LoaderCallbacks<Curs
         private const val KEY_READ_ONLY = "readOnly"
         const val INSTANCES_CURSOR = 1
         const val INSTANCE_STATUS_CURSOR = 2
+
         fun newInstance(
             title: String?,
             templateId: Long,

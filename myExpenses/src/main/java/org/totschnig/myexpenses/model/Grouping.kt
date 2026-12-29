@@ -166,6 +166,7 @@ enum class Grouping(@param:StringRes val label: Int) {
             val formatter =
                 (Utils.localizedYearLessDateFormat(ctx) as? SimpleDateFormat)?.asDateTimeFormatter
             val weekEnd = getWeekEndFromStart(weekStart!!)
+
             fun format(localDate: LocalDate) = formatter?.format(localDate) ?: localDate.toString()
 
             val weekRange = "${format(weekStart)} - ${format(weekEnd)}"

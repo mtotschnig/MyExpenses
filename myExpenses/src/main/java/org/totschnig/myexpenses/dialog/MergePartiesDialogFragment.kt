@@ -155,6 +155,7 @@ class MergePartiesDialogFragment : ComposeBaseDialogFragment3() {
         const val KEY_PARTY_LIST = "partyList"
         const val KEY_POSITION = "position"
         const val KEY_STRATEGY = "strategy"
+
         fun newInstance(options: Array<String>) = MergePartiesDialogFragment().apply {
             arguments = Bundle().apply {
                 putStringArray(KEY_PARTY_LIST, options)

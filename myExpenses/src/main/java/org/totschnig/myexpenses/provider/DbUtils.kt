@@ -150,5 +150,5 @@ object DbUtils {
         } else {
             FLAG_NEUTRAL
         }} END)"""
-    // @formatter:on
+        // @formatter:on
 }

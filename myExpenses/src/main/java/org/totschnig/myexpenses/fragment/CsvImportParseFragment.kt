@@ -383,6 +383,7 @@ class CsvImportParseFragment :
         const val PREF_KEY_IMPORT_CSV_DATE_FORMAT = "import_csv_date_format"
         const val PREF_KEY_IMPORT_CSV_ENCODING = "import_csv_encoding"
         const val PREF_KEY_IMPORT_CSV_DELIMITER = "import_csv_delimiter"
+
         fun newInstance(): CsvImportParseFragment = CsvImportParseFragment()
     }
 }

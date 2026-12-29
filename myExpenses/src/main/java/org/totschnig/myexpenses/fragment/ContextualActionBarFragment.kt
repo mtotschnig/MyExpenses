@@ -310,6 +310,7 @@ abstract class ContextualActionBarFragment :
     }
 
     private fun isSingleCommand(item: MenuItem) = menuSingleIds.contains(item.itemId)
+
     private fun isSingleGroupCommand(item: MenuItem) = menuSingleGroupIds.contains(item.itemId)
 
     fun finishActionMode() {

@@ -421,7 +421,8 @@ abstract class BaseActivity :
     }
 
     @CallSuper
-    open fun onFeatureError(throwable: Throwable, feature: Feature? = null) {}
+    open fun onFeatureError(throwable: Throwable, feature: Feature? = null) {
+    }
 
     fun harmonizeColors() {
         HarmonizedColors.applyToContextIfAvailable(

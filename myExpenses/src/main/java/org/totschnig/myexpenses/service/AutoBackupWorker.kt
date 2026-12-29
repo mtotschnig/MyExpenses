@@ -38,6 +38,7 @@ class AutoBackupWorker(context: Context, workerParameters: WorkerParameters) :
         const val ACTION_BACKUP_PURGE = "BACKUP_PURGE"
 
         private fun WorkManager.cancelWork() = cancelUniqueWork(WORK_NAME)
+
         private fun WorkManager.enqueue(initialDelayMillis: Long?): Operation {
             Timber.w("enqueuing $WORK_NAME with initialDelayMillis $initialDelayMillis")
             return enqueueUniqueWork(

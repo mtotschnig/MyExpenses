@@ -179,6 +179,7 @@ class QifImportDialogFragment : TextSourceDialogFragment(), AdapterView.OnItemSe
     }
 
     override fun onNothingSelected(parent: AdapterView<*>?) {}
+
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putSerializable(KEY_CURRENCY, currency)

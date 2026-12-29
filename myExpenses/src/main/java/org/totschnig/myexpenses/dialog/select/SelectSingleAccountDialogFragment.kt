@@ -27,6 +27,7 @@ open class SelectSingleAccountDialogFragment : SelectSingleDialogFragment() {
 
     companion object {
         const val KEY_EXCLUDED_IDS = "excludedIds"
+
         fun newInstance(dialogTitle: Int, emptyMessage: Int, excludedIds: List<Long>) =
             SelectSingleAccountDialogFragment().apply {
                 arguments =

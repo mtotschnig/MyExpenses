@@ -13,10 +13,12 @@ abstract class WebUiBinder : Binder() {
 
 interface IWebInputService {
     fun registerObserver(serverStateObserver: ServerStateObserver)
+
     fun unregisterObserver()
 
     companion object {
         private const val TAG = "WebInputService"
+
         fun log(message: String) {
             Timber.tag(TAG).w(message)
         }
@@ -29,6 +31,8 @@ interface IWebInputService {
 
 interface ServerStateObserver {
     fun postAddress(address: String)
+
     fun postException(throwable: Throwable)
+
     fun onStopped()
 }

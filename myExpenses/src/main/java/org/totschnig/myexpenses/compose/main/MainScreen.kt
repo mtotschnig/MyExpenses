@@ -131,22 +131,34 @@ sealed class Screen(
 
 sealed class AppEvent {
     object CreateAccount : AppEvent()
+
     object CreatePortfolio : AppEvent()
+
     data class CreateTransaction(
         val action: Action,
         val transferEnabled: Boolean = true
     ) : AppEvent()
 
     data class SetAccountGrouping(val newGrouping: AccountGrouping<*>) : AppEvent()
+
     data class SetTransactionGrouping(val grouping: Grouping) : AppEvent()
+
     data class SetTransactionSort(val transactionSort: TransactionSort) : AppEvent()
+
     object PrintBalanceSheet : AppEvent()
+
     data class ContextMenuItemClicked(val action: SelectionAction) : AppEvent()
+
     data class MenuItemClicked(@param:IdRes val itemId: Int, val tag: Any? = null) : AppEvent()
+
     object Sort : AppEvent()
+
     data class CopyToClipBoard(val text: String) : AppEvent()
+
     object ToggleNavigation : AppEvent()
+
     data class SaveTrade(val portfolio: FullAccount, val intent: TradeIntent) : AppEvent()
+
     data class ShowUpgrade(val feature: ContribFeature) : AppEvent()
 }
 

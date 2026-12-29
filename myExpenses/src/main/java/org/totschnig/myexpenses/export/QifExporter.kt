@@ -26,6 +26,7 @@ class QifExporter(
         encoding
     ) {
     override val format = ExportFormat.QIF
+
     override fun header(context: Context): String {
         val type = requireNotNull(account.type)
         return StringBuilder().append("!Account\nN")

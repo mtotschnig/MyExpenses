@@ -39,7 +39,9 @@ interface PrefHandler {
     fun getKey(key: PrefKey): String
 
     fun getString(key: String, defValue: String? = null): String?
+
     fun putString(key: String, value: String?)
+
     fun getString(key: PrefKey, defValue: String? = null): String? =
         getString(getKey(key), defValue)
 
@@ -48,8 +50,11 @@ interface PrefHandler {
     }
 
     fun getBoolean(key: String, defValue: Boolean): Boolean
+
     fun putBoolean(key: String, value: Boolean)
+
     fun getBoolean(key: PrefKey, defValue: Boolean): Boolean = getBoolean(getKey(key), defValue)
+
     fun putBoolean(key: PrefKey, value: Boolean) {
         putBoolean(getKey(key), value)
     }
@@ -60,23 +65,31 @@ interface PrefHandler {
     }
 
     fun getInt(key: String, defValue: Int): Int
+
     fun putInt(key: String, value: Int)
+
     fun getInt(key: PrefKey, defValue: Int): Int = getInt(getKey(key), defValue)
+
     fun putInt(key: PrefKey, value: Int) {
         putInt(getKey(key), value)
     }
 
     fun getLong(key: String, defValue: Long): Long
+
     fun putLong(key: String, value: Long)
+
     fun getLong(key: PrefKey, defValue: Long): Long = getLong(getKey(key), defValue)
+
     fun putLong(key: PrefKey, value: Long) {
         putLong(getKey(key), value)
     }
 
     fun getFloat(key: String, defValue: Float): Float
+
     fun getFloat(key: PrefKey, defValue: Float): Float = getFloat(getKey(key), defValue)
 
     fun getOrderedStringSet(key: String, separator: Char = ':'): Set<String>?
+
     fun getOrderedStringSet(key: PrefKey, separator: Char = ':') =
         getOrderedStringSet(getKey(key), separator)
 
@@ -84,30 +97,39 @@ interface PrefHandler {
      * @param separator no item in value must contain separator
      */
     fun putOrderedStringSet(key: String, value: Set<String>, separator: Char = ':')
+
     fun putOrderedStringSet(key: PrefKey, value: Set<String>, separator: Char = ':') {
         putOrderedStringSet(getKey(key), value, separator)
     }
 
     fun getStringSet(key: String): Set<String>?
+
     fun getStringSet(key: PrefKey) = getStringSet(getKey(key))
+
     fun putStringSet(key: String, value: Set<String>)
+
     fun putStringSet(key: PrefKey, value: Set<String>) {
         putStringSet(getKey(key), value)
     }
 
     fun remove(key: String)
+
     fun remove(key: PrefKey) {
         remove(getKey(key))
     }
 
     fun isSet(key: String): Boolean
+
     fun isSet(key: PrefKey): Boolean = isSet(getKey(key))
 
     fun matches(key: String, vararg prefKeys: PrefKey): Boolean
+
     fun setDefaultValues(context: Context)
+
     fun preparePreferenceFragment(preferenceFragmentCompat: PreferenceFragmentCompat)
 
     fun getStringPreferencesKey(key: PrefKey) = stringPreferencesKey(getKey(key))
+
     fun getBooleanPreferencesKey(key: PrefKey) = booleanPreferencesKey(getKey(key))
 
     fun requireString(key: PrefKey, defaultValue: String) =

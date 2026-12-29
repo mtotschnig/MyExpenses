@@ -223,15 +223,25 @@ sealed class MenuItem(
         val prefKey: Preferences.Key<String> = stringPreferencesKey(_prefKey)
 
         data object V2Navigation : MenuContext("customize_menu_v2_main")
+
         data object V2Transactions : MenuContext("customize_menu_v2_transactions")
     }
 
     enum class NavigationMode {
-        DEFAULT, // = Fixed_bottom on phone, Always rail on tablet
-        FIXED_BOTTOM, // Traditional
-        TOGGLEABLE_RAIL, // Data-first / Maximize vertical space
-        ALWAYS_RAIL, // Consistent sidebar
-        ADAPTIVE; // Rail in Landscape, BottomBar in Portrait
+        /** Fixed_bottom on phone, Always rail on tablet */
+        DEFAULT,
+
+        /** Traditional */
+        FIXED_BOTTOM,
+
+        /** Data-first / Maximize vertical space */
+        TOGGLEABLE_RAIL,
+
+        /** Consistent sidebar */
+        ALWAYS_RAIL,
+
+        /** Rail in Landscape, BottomBar in Portrait */
+        ADAPTIVE;
 
         val label: String
             @Composable get() = when (this) {
