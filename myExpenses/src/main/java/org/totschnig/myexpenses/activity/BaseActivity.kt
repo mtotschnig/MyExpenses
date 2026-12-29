@@ -1462,7 +1462,9 @@ abstract class BaseActivity :
     fun isFeatureAvailable(feature: Feature) = featureViewModel.isFeatureAvailable(this, feature)
 
     override fun onNeutral(args: Bundle) {}
+
     override fun onNegative(args: Bundle) {}
+
     override fun onDismissOrCancel() {}
 
     fun hideKeyboard() {
@@ -1827,7 +1829,7 @@ abstract class BaseActivity :
         collect { result ->
             result?.let {
                 dismissSnackBar()
-                result.onSuccess { (uri, name) ->
+                result.onSuccess { [uri, name] ->
                     recordUsage(ContribFeature.PRINT)
                     showMessage(
                         message = getString(R.string.export_sdcard_success, name),

@@ -3,6 +3,7 @@ package org.totschnig.myexpenses.util
 import android.content.ContentResolver
 import java.math.BigDecimal
 import java.text.DecimalFormat
+import java.text.DecimalFormatSymbols
 import java.text.NumberFormat
 import java.util.Currency
 import java.util.Locale
@@ -84,10 +85,10 @@ open class CurrencyFormatter(
     /**
      * @return pair of NumberFormat and true if format is default or false if it is custom
      */
-    private fun initNumberFormat(): Pair<NumberFormat, Boolean> {
+    private fun initNumberFormat(locale: Locale): Pair<NumberFormat, Boolean> {
         val prefFormat = prefHandler.getString(PrefKey.CUSTOM_DECIMAL_FORMAT, "")
         if ("" != prefFormat) {
-            val nf = DecimalFormat()
+            val nf = DecimalFormat("", DecimalFormatSymbols.getInstance(locale))
             try {
                 nf.applyLocalizedPattern(prefFormat)
                 return nf to false
@@ -95,31 +96,34 @@ open class CurrencyFormatter(
                 // fallback to default currency instance
             }
         }
-        return NumberFormat.getCurrencyInstance(application.userPreferredLocale) to true
+        return NumberFormat.getCurrencyInstance(locale) to true
     }
 
-    private fun getNumberFormat(currencyUnit: CurrencyUnit): NumberFormat = numberFormats.getOrPut(
-        Triple(currencyUnit.code, currencyUnit.fractionDigits, application.userPreferredLocale)
-    ) {
-        val (newFormat, isDefault) = initNumberFormat()
-        val fractionDigits = currencyUnit.fractionDigits
-        (newFormat as DecimalFormat).apply {
-            try {
-                currency = Currency.getInstance(currencyUnit.code)
-            } catch (_: Exception) {
-                /*Custom locale}*/
+    private fun getNumberFormat(currencyUnit: CurrencyUnit): NumberFormat {
+        val locale = application.userPreferredLocale
+        return numberFormats.getOrPut(
+            Triple(currencyUnit.code, currencyUnit.fractionDigits, locale)
+        ) {
+            val [newFormat, isDefault] = initNumberFormat(locale)
+            val fractionDigits = currencyUnit.fractionDigits
+            (newFormat as DecimalFormat).apply {
+                try {
+                    currency = Currency.getInstance(currencyUnit.code)
+                } catch (_: Exception) {
+                    /*Custom locale}*/
+                }
+                decimalFormatSymbols = decimalFormatSymbols.apply {
+                    currencySymbol = currencyUnit.symbol
+                    minusSign = '\u2212'
+                }
+                // Only set minimumFractionDigits for the default format, as a custom
+                // format may have its own rules.
+                if (isDefault && fractionDigits <= 3) {
+                    minimumFractionDigits = fractionDigits
+                }
+                // Always set the maximum, as this is determined by the currency's definition.
+                maximumFractionDigits = fractionDigits
             }
-            decimalFormatSymbols = decimalFormatSymbols.apply {
-                currencySymbol = currencyUnit.symbol
-                minusSign = '\u2212'
-            }
-            // Only set minimumFractionDigits for the default format, as a custom
-            // format may have its own rules.
-            if (isDefault && fractionDigits <= 3) {
-                minimumFractionDigits = fractionDigits
-            }
-            // Always set the maximum, as this is determined by the currency's definition.
-            maximumFractionDigits = fractionDigits
         }
     }
 
