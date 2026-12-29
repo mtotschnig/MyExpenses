@@ -19,7 +19,6 @@ class ImportSourceViewModel(application: Application) : BaseViewModel(applicatio
                 _appData.postValue(
                     dir.listFiles()
                         .filter { it.length() > 0 && !it.isDirectory }
-                        .sortedByDescending { it.lastModified() }
                         .filter {
                             val name = it.name
                             val type = it.type
@@ -28,6 +27,9 @@ class ImportSourceViewModel(application: Application) : BaseViewModel(applicatio
                                 FileUtils.getExtension(name)
                             )
                         }
+                        .map { it to it.lastModified() }
+                        .sortedByDescending { it.second }
+                        .map { it.first }
                 )
             }
         }

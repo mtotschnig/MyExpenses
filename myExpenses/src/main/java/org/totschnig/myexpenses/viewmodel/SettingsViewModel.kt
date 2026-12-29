@@ -79,8 +79,9 @@ class SettingsViewModel(
         getApplication<MyApplication>().getExternalFilesDir(null)?.let { dir ->
             File(dir, "logs").listFiles()
                 ?.filter { it.length() > 0 }
-                ?.sortedByDescending { it.lastModified() }
-                ?.map { it.name }
+                ?.map { it.name to it.lastModified() }
+                ?.sortedByDescending { it.second }
+                ?.map { it.first }
                 ?.let {
                     emit(it.toTypedArray())
                 }

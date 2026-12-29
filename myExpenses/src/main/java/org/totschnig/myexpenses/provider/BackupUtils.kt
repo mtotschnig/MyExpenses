@@ -88,8 +88,10 @@ fun listOldBackups(appDir: DocumentFile, prefHandler: PrefHandler): List<Documen
                 ) ==
                     true
             }
-            .sortedBy { it.lastModified() }
+            .map { it to it.lastModified() }
+            .sortedBy { it.second }
             .dropLast(keep)
+            .map { it.first }
     } else {
         emptyList()
     }
