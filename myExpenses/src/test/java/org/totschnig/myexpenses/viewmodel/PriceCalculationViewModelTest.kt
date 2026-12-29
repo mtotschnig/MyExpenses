@@ -3,6 +3,8 @@ package org.totschnig.myexpenses.viewmodel
 import android.content.ContentUris
 import androidx.lifecycle.SavedStateHandle
 import com.google.common.truth.Truth.assertThat
+import java.time.LocalDate
+import java.time.LocalDateTime
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -25,33 +27,36 @@ import org.totschnig.myexpenses.provider.requireString
 import org.totschnig.myexpenses.provider.useAndMapToList
 import org.totschnig.myexpenses.retrofit.ExchangeRateApi
 import org.totschnig.shared_test.CursorSubject.Companion.useAndAssert
-import java.time.LocalDate
-import java.time.LocalDateTime
 
 @RunWith(RobolectricTestRunner::class)
-class PriceCalculationViewModelTest: BaseTestWithRepository() {
+class PriceCalculationViewModelTest : BaseTestWithRepository() {
 
     private fun buildViewModel() = PriceCalculationViewModel(
-            application,
-            SavedStateHandle()
-        ).also {
-            application.injector.inject(it)
-        }
+        application,
+        SavedStateHandle()
+    ).also {
+        application.injector.inject(it)
+    }
 
     @Test
     fun reCalculatePrices() = runTest {
-        //preparePrices
+        // preparePrices
         val testCurrencies = listOf("SAR", "KGS", "KZT", "USD")
         val testPrices = mapOf(
             "2025-01-01" to listOf(0.98, 23.0, 140.0, 3.67),
             "2025-01-06" to listOf(0.978, 24.0, 142.0, 3.661)
         )
         val initialHomeCurrency = "AED"
-        testPrices.forEach { (date, prices) ->
+        testPrices.forEach { [date, prices] ->
             val localDate = LocalDate.parse(date)
             prices.forEachIndexed { index, price ->
-                repository.savePrice(initialHomeCurrency, testCurrencies[index], localDate,
-                    ExchangeRateApi.Frankfurter, price)
+                repository.savePrice(
+                    initialHomeCurrency,
+                    testCurrencies[index],
+                    localDate,
+                    ExchangeRateApi.Frankfurter,
+                    price
+                )
             }
         }
 
@@ -65,7 +70,7 @@ class PriceCalculationViewModelTest: BaseTestWithRepository() {
         newPrices1.verify("USD", 3.74489795918367)
         newPrices2.verify("AED", 1.02249488752556)
         newPrices2.verify("KGS", 24.5398773006135)
-        newPrices2.verify("KZT",145.19427402863)
+        newPrices2.verify("KZT", 145.19427402863)
         newPrices2.verify("USD", 3.74335378323108)
 
         newPrices = viewModel.recalculateAndLoad("KGS")
@@ -77,7 +82,7 @@ class PriceCalculationViewModelTest: BaseTestWithRepository() {
         newPrices1.verify("USD", 0.159565217391304)
         newPrices2.verify("AED", 0.0416666666666667)
         newPrices2.verify("SAR", 0.04075)
-        newPrices2.verify("KZT",5.91666666666667)
+        newPrices2.verify("KZT", 5.91666666666667)
         newPrices2.verify("USD", 0.152541666666667)
 
         newPrices = viewModel.recalculateAndLoad("KZT")
@@ -89,7 +94,7 @@ class PriceCalculationViewModelTest: BaseTestWithRepository() {
         newPrices1.verify("USD", 0.0262142857142857)
         newPrices2.verify("AED", 0.00704225352112676)
         newPrices2.verify("SAR", 0.00688732394366197)
-        newPrices2.verify("KGS",0.169014084507042)
+        newPrices2.verify("KGS", 0.169014084507042)
         newPrices2.verify("USD", 0.0257816901408451)
 
         newPrices = viewModel.recalculateAndLoad("USD")
@@ -101,9 +106,9 @@ class PriceCalculationViewModelTest: BaseTestWithRepository() {
         newPrices1.verify("KZT", 38.1471389645777)
         newPrices2.verify("AED", 0.273149412728763)
         newPrices2.verify("SAR", 0.26714012564873)
-        newPrices2.verify("KGS",6.5555859054903)
+        newPrices2.verify("KGS", 6.5555859054903)
         newPrices2.verify("KZT", 38.7872166074843)
-     }
+    }
 
     @Test
     fun reCalculateEquivalentAmountsWithoutPrice() = runTest {
@@ -122,8 +127,13 @@ class PriceCalculationViewModelTest: BaseTestWithRepository() {
         val viewModel = buildViewModel()
         val accountId = insertAccount("Test account", currency = "EUR", dynamic = false)
         val transactionId = repository.insertTransaction(accountId, 100).id
-        repository.savePrice("USD", "EUR", LocalDate.now().minusDays(1),
-            ExchangeRateApi.Frankfurter, 1.5)
+        repository.savePrice(
+            "USD",
+            "EUR",
+            LocalDate.now().minusDays(1),
+            ExchangeRateApi.Frankfurter,
+            1.5
+        )
         prefHandler.putString(PrefKey.HOME_CURRENCY, "USD")
         viewModel.recalculateAmountsAndAssert(
             "USD",
@@ -137,8 +147,13 @@ class PriceCalculationViewModelTest: BaseTestWithRepository() {
         val viewModel = buildViewModel()
         val accountId = insertAccount("Test account", currency = "EUR", dynamic = true)
         val transactionId = repository.insertTransaction(accountId, 100).id
-        repository.savePrice("USD", "EUR", LocalDate.now().minusDays(1),
-            ExchangeRateApi.Frankfurter, 1.5)
+        repository.savePrice(
+            "USD",
+            "EUR",
+            LocalDate.now().minusDays(1),
+            ExchangeRateApi.Frankfurter,
+            1.5
+        )
         viewModel.recalculateAmountsAndAssert(
             "USD",
             transactionExpectedAmounts = listOf(transactionId to 150),
@@ -150,9 +165,15 @@ class PriceCalculationViewModelTest: BaseTestWithRepository() {
     fun reCalculateEquivalentAmountsWithNoApplicableDateInThePast() = runTest {
         val viewModel = buildViewModel()
         val accountId = insertAccount("Test account", currency = "EUR", dynamic = true)
-        val transactionId = repository.insertTransaction(accountId, 100, date = LocalDateTime.now().minusDays(1)).id
-        repository.savePrice("USD", "EUR", LocalDate.now(),
-            ExchangeRateApi.Frankfurter, 1.5)
+        val transactionId =
+            repository.insertTransaction(accountId, 100, date = LocalDateTime.now().minusDays(1)).id
+        repository.savePrice(
+            "USD",
+            "EUR",
+            LocalDate.now(),
+            ExchangeRateApi.Frankfurter,
+            1.5
+        )
         viewModel.recalculateAmountsAndAssert(
             "USD",
             transactionExpectedAmounts = listOf(transactionId to null),
@@ -166,8 +187,13 @@ class PriceCalculationViewModelTest: BaseTestWithRepository() {
         val accountId = insertAccount("Test account", currency = "EUR", dynamic = true)
         repository.storeExchangeRate(accountId, 1.6, "EUR", "USD")
         val transactionId = repository.insertTransaction(accountId, 100, equivalentAmount = 160).id
-        repository.savePrice("USD", "EUR", LocalDate.now().minusDays(1),
-            ExchangeRateApi.Frankfurter, 1.5)
+        repository.savePrice(
+            "USD",
+            "EUR",
+            LocalDate.now().minusDays(1),
+            ExchangeRateApi.Frankfurter,
+            1.5
+        )
         viewModel.recalculateAmountsAndAssert(
             "USD",
             transactionExpectedAmounts = listOf(transactionId to 150),
@@ -182,8 +208,13 @@ class PriceCalculationViewModelTest: BaseTestWithRepository() {
         val transaction1Id = repository.insertTransaction(account1Id, 100).id
         val account2Id = insertAccount("Test account 2", currency = "EUR", dynamic = true)
         val transaction2Id = repository.insertTransaction(account2Id, 100).id
-        repository.savePrice("USD", "EUR", LocalDate.now().minusDays(1),
-            ExchangeRateApi.Frankfurter, 1.5)
+        repository.savePrice(
+            "USD",
+            "EUR",
+            LocalDate.now().minusDays(1),
+            ExchangeRateApi.Frankfurter,
+            1.5
+        )
         viewModel.recalculateAmountsAndAssert(
             "USD",
             transactionExpectedAmounts = listOf(transaction1Id to 150, transaction2Id to 150),
@@ -198,8 +229,13 @@ class PriceCalculationViewModelTest: BaseTestWithRepository() {
         val transaction1Id = repository.insertTransaction(account1Id, 100).id
         val account2Id = insertAccount("Test account 2", currency = "EUR", dynamic = true)
         val transaction2Id = repository.insertTransaction(account2Id, 100).id
-        repository.savePrice("USD", "EUR", LocalDate.now().minusDays(1),
-            ExchangeRateApi.Frankfurter, 1.5)
+        repository.savePrice(
+            "USD",
+            "EUR",
+            LocalDate.now().minusDays(1),
+            ExchangeRateApi.Frankfurter,
+            1.5
+        )
         viewModel.recalculateAmountsAndAssert(
             "USD",
             onlyAccount = account1Id,
@@ -213,8 +249,13 @@ class PriceCalculationViewModelTest: BaseTestWithRepository() {
         val viewModel = buildViewModel()
         val accountId = insertAccount("Test account 1", currency = "EUR", dynamic = true)
         val transactionId = repository.insertTransaction(accountId, 100).id
-        repository.savePrice("USD", "EUR", LocalDate.now().minusDays(1),
-            ExchangeRateApi.Frankfurter, 1.666666666)
+        repository.savePrice(
+            "USD",
+            "EUR",
+            LocalDate.now().minusDays(1),
+            ExchangeRateApi.Frankfurter,
+            1.666666666
+        )
         viewModel.recalculateAmountsAndAssert(
             "USD",
             transactionExpectedAmounts = listOf(transactionId to 167),
@@ -222,13 +263,17 @@ class PriceCalculationViewModelTest: BaseTestWithRepository() {
         )
     }
 
-
     @Test
     fun recalculateAccountExchangeRateWithoutTransaction() = runTest {
         val viewModel = buildViewModel()
         val accountId = insertAccount("Test account", currency = "EUR", dynamic = true)
-        repository.savePrice("USD", "EUR", LocalDate.now(),
-            ExchangeRateApi.Frankfurter, 1.5)
+        repository.savePrice(
+            "USD",
+            "EUR",
+            LocalDate.now(),
+            ExchangeRateApi.Frankfurter,
+            1.5
+        )
         viewModel.recalculateAmountsAndAssert(
             "USD",
             transactionExpectedAmounts = emptyList(),
@@ -240,11 +285,26 @@ class PriceCalculationViewModelTest: BaseTestWithRepository() {
     fun recalculateAccountExchangeRateWithTransaction() = runTest {
         val viewModel = buildViewModel()
         val accountId = insertAccount("Test account", currency = "EUR", dynamic = true)
-        val transactionId = repository.insertTransaction(accountId, 100, date = LocalDateTime.now().minusDays(1), equivalentAmount = 190).id
-        repository.savePrice("USD", "EUR", LocalDate.now(),
-            ExchangeRateApi.Frankfurter, 1.5)
-        repository.savePrice("USD", "EUR", LocalDate.now().minusDays(1),
-            ExchangeRateApi.Frankfurter, 1.6)
+        val transactionId = repository.insertTransaction(
+            accountId,
+            100,
+            date = LocalDateTime.now().minusDays(1),
+            equivalentAmount = 190
+        ).id
+        repository.savePrice(
+            "USD",
+            "EUR",
+            LocalDate.now(),
+            ExchangeRateApi.Frankfurter,
+            1.5
+        )
+        repository.savePrice(
+            "USD",
+            "EUR",
+            LocalDate.now().minusDays(1),
+            ExchangeRateApi.Frankfurter,
+            1.6
+        )
         viewModel.recalculateAmountsAndAssert(
             "USD",
             transactionExpectedAmounts = listOf(transactionId to 160),
@@ -252,24 +312,27 @@ class PriceCalculationViewModelTest: BaseTestWithRepository() {
         )
     }
 
-
     private suspend fun PriceCalculationViewModel.recalculateAmountsAndAssert(
         newHomeCurrency: String,
         onlyAccount: Long? = null,
         transactionExpectedAmounts: List<Pair<Long, Long?>>,
         accountExpectedRates: List<Pair<Long, Double?>> = emptyList(),
-        expectedResultCountTransactions: Int = transactionExpectedAmounts.count { it.second != null },
+        expectedResultCountTransactions: Int = transactionExpectedAmounts.count {
+            it.second != null
+        },
         expectedResultCountAccounts: Int = accountExpectedRates.count { it.second != null }
     ) {
         prefHandler.putString(PrefKey.HOME_CURRENCY, newHomeCurrency)
         val result = reCalculateEquivalentAmounts(newHomeCurrency, onlyAccount)
         assertThat(result.first).isEqualTo(expectedResultCountTransactions)
         assertThat(result.second).isEqualTo(expectedResultCountAccounts)
-        transactionExpectedAmounts.forEach { (transactionId, expectedEquivalentAmount) ->
+        transactionExpectedAmounts.forEach { [transactionId, expectedEquivalentAmount] ->
             contentResolver.query(
                 ContentUris.withAppendedId(TransactionProvider.TRANSACTIONS_URI, transactionId),
                 arrayOf(KEY_EQUIVALENT_AMOUNT),
-                null, null, null
+                null,
+                null,
+                null
             ).useAndAssert {
                 movesToFirst()
                 if (expectedEquivalentAmount == null) {
@@ -279,11 +342,13 @@ class PriceCalculationViewModelTest: BaseTestWithRepository() {
                 }
             }
         }
-        accountExpectedRates.forEach { (accountId, expectedRate) ->
+        accountExpectedRates.forEach { [accountId, expectedRate] ->
             contentResolver.query(
                 ContentUris.withAppendedId(TransactionProvider.ACCOUNTS_URI, accountId),
                 arrayOf(KEY_EXCHANGE_RATE),
-                null, null, null
+                null,
+                null,
+                null
             ).useAndAssert {
                 movesToFirst()
                 if (expectedRate == null) {
@@ -292,11 +357,11 @@ class PriceCalculationViewModelTest: BaseTestWithRepository() {
                     hasDouble(0, expectedRate)
                 }
             }
-
         }
     }
 
-    private suspend fun PriceCalculationViewModel.recalculateAndLoad(newHomeCurrency: String): Map<String, List<Pair<String, Double>>> {
+    private suspend fun PriceCalculationViewModel.recalculateAndLoad(newHomeCurrency: String):
+        Map<String, List<Pair<String, Double>>> {
         reCalculatePrices(newHomeCurrency)
         return contentResolver.query(
             PRICES_URI,
@@ -305,11 +370,10 @@ class PriceCalculationViewModelTest: BaseTestWithRepository() {
             arrayOf(newHomeCurrency),
             null
         )!!.useAndMapToList { Triple(it.requireString(0), it.requireString(1), it.getDouble(2)) }
-            .groupBy({ it.first}, { it.second to it.third })
+            .groupBy({ it.first }, { it.second to it.third })
     }
 
     private fun List<Pair<String, Double>>.verify(currency: String, value: Double) {
         assertThat(this.first { it.first == currency }.second).isWithin(0.00000000001).of(value)
     }
-
 }

@@ -8,7 +8,7 @@ import org.totschnig.myexpenses.provider.TransactionProvider.QUERY_PARAMETER_SEA
 import org.totschnig.shared_test.CursorSubject.Companion.useAndAssert
 
 @RunWith(RobolectricTestRunner::class)
-class TransactionQueryTest: BaseTestWithRepository() {
+class TransactionQueryTest : BaseTestWithRepository() {
 
     @Test
     fun testSearchUriForHome() {

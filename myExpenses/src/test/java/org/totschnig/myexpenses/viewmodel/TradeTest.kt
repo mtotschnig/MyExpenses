@@ -4,6 +4,8 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.google.common.truth.Truth.assertThat
+import java.math.BigDecimal
+import java.time.LocalDateTime
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
 import org.junit.Before
@@ -13,16 +15,16 @@ import org.totschnig.myexpenses.db2.findAccountType
 import org.totschnig.myexpenses.db2.findSiblingParentId
 import org.totschnig.myexpenses.db2.insertCurrency
 import org.totschnig.myexpenses.db2.loadSplitParts
+import org.totschnig.myexpenses.db2.loadTrades
 import org.totschnig.myexpenses.db2.loadTransaction
 import org.totschnig.myexpenses.db2.loadTransactions
+import org.totschnig.myexpenses.db2.saveCategory
 import org.totschnig.myexpenses.model.AccountType
 import org.totschnig.myexpenses.model.CommodityType
 import org.totschnig.myexpenses.model.CurrencyUnit
 import org.totschnig.myexpenses.model.Money
 import org.totschnig.myexpenses.model2.Account
 import org.totschnig.myexpenses.model2.Category
-import org.totschnig.myexpenses.db2.saveCategory
-import org.totschnig.myexpenses.db2.loadTrades
 import org.totschnig.myexpenses.provider.PORTFOLIO_CONTAINER
 import org.totschnig.myexpenses.provider.SPLIT_CATID
 import org.totschnig.myexpenses.viewmodel.data.CategoryRef
@@ -31,8 +33,6 @@ import org.totschnig.myexpenses.viewmodel.data.FullAccount
 import org.totschnig.myexpenses.viewmodel.data.FundingSource
 import org.totschnig.myexpenses.viewmodel.data.TradeIntent
 import org.totschnig.myexpenses.viewmodel.data.TradeType
-import java.math.BigDecimal
-import java.time.LocalDateTime
 
 @RunWith(AndroidJUnit4::class)
 class TradeTest : BaseViewModelTest() {
@@ -44,11 +44,18 @@ class TradeTest : BaseViewModelTest() {
 
     @Before
     fun setup() {
-        viewModel = MyExpensesV2ViewModel(ApplicationProvider.getApplicationContext(), SavedStateHandle())
+        viewModel =
+            MyExpensesV2ViewModel(ApplicationProvider.getApplicationContext(), SavedStateHandle())
         application.appComponent.inject(viewModel)
 
         runBlocking {
-            repository.insertCurrency(aapl.code, aapl.symbol, aapl.description, aapl.fractionDigits, aapl.commodityType)
+            repository.insertCurrency(
+                aapl.code,
+                aapl.symbol,
+                aapl.description,
+                aapl.fractionDigits,
+                aapl.commodityType
+            )
         }
 
         val investmentType = repository.findAccountType(AccountType.INVESTMENT.name)!!

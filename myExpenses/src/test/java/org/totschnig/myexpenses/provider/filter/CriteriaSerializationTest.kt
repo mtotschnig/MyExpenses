@@ -1,10 +1,10 @@
 package org.totschnig.myexpenses.provider.filter
 
 import com.google.common.truth.Truth
+import java.time.LocalDate
 import kotlinx.serialization.json.Json
 import org.junit.Test
 import org.totschnig.myexpenses.model.CrStatus
-import java.time.LocalDate
 
 class CriteriaSerializationTest {
     @Test
@@ -25,7 +25,7 @@ class CriteriaSerializationTest {
                             MethodCriterion("CHEQUE", 1),
                             PayeeCriterion("Joe", 1),
                             TagCriterion("Tag", 1),
-                            TransferCriterion("Bank", 1L),
+                            TransferCriterion("Bank", 1L)
                         )
                     )
                 )

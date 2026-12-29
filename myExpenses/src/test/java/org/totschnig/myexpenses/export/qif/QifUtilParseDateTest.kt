@@ -1,17 +1,17 @@
 package org.totschnig.myexpenses.export.qif
 
 import com.google.common.truth.Truth.assertThat
+import java.text.SimpleDateFormat
 import junitparams.JUnitParamsRunner
 import junitparams.Parameters
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.totschnig.myexpenses.export.qif.QifUtils.parseDate
-import java.text.SimpleDateFormat
 
 @RunWith(JUnitParamsRunner::class)
 class QifUtilParseDateTest {
-    private val VERIFICATION_FORMAT = SimpleDateFormat("yyyy-MM-dd")
-    private val VERIFICATION_FORMAT_WITH_TIME = SimpleDateFormat("yyyy-MM-dd HH:mm:ss")
+    private val verificationFormat = SimpleDateFormat("yyyy-MM-dd")
+    private val verificationFormatWithTime = SimpleDateFormat("yyyy-MM-dd HH:mm:ss")
 
     @Test
     @Parameters(
@@ -24,11 +24,11 @@ class QifUtilParseDateTest {
         "06.21.01",
         "06.21.2001",
         "June 21 2001",
-        "June 21\\, 2001",
+        "June 21\\, 2001"
     )
     fun shouldParseUs(dateString: String) {
         val date = parseDate(dateString, QifDateFormat.US)
-        assertThat(VERIFICATION_FORMAT.format(date)).isEqualTo(VERIFICATION)
+        assertThat(verificationFormat.format(date)).isEqualTo(VERIFICATION)
     }
 
     @Test
@@ -49,7 +49,7 @@ class QifUtilParseDateTest {
     )
     fun shouldParseEu(dateString: String) {
         val date = parseDate(dateString, QifDateFormat.EU)
-        assertThat(VERIFICATION_FORMAT.format(date)).isEqualTo(VERIFICATION)
+        assertThat(verificationFormat.format(date)).isEqualTo(VERIFICATION)
     }
 
     @Test
@@ -63,7 +63,7 @@ class QifUtilParseDateTest {
     )
     fun shouldParseYMD(dateString: String) {
         val date = parseDate(dateString, QifDateFormat.YMD)
-        assertThat(VERIFICATION_FORMAT.format(date)).isEqualTo(VERIFICATION)
+        assertThat(verificationFormat.format(date)).isEqualTo(VERIFICATION)
     }
 
     @Test
@@ -72,7 +72,7 @@ class QifUtilParseDateTest {
     )
     fun shouldParseWithTimeEU(dateTimeString: String) {
         val date = parseDate(dateTimeString, QifDateFormat.EU)
-        assertThat(VERIFICATION_FORMAT_WITH_TIME.format(date)).isEqualTo(VERIFICATION_WITH_TIME)
+        assertThat(verificationFormatWithTime.format(date)).isEqualTo(VERIFICATION_WITH_TIME)
     }
 
     @Test
@@ -81,7 +81,7 @@ class QifUtilParseDateTest {
     )
     fun shouldParseWithTimeYMD(dateTimeString: String) {
         val date = parseDate(dateTimeString, QifDateFormat.YMD)
-        assertThat(VERIFICATION_FORMAT_WITH_TIME.format(date)).isEqualTo(VERIFICATION_WITH_TIME)
+        assertThat(verificationFormatWithTime.format(date)).isEqualTo(VERIFICATION_WITH_TIME)
     }
 
     companion object {

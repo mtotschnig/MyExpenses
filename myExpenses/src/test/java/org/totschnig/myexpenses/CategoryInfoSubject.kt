@@ -2,7 +2,6 @@ package org.totschnig.myexpenses
 
 import com.google.common.truth.FailureMetadata
 import com.google.common.truth.Subject
-import com.google.common.truth.Subject.Factory
 import com.google.common.truth.Truth
 import org.totschnig.myexpenses.db2.FLAG_EXPENSE
 import org.totschnig.myexpenses.db2.FLAG_INCOME
@@ -22,9 +21,8 @@ class CategoryInfoSubject private constructor(
     }
 
     companion object {
-        fun assertThat(cursor: CategoryInfo): CategoryInfoSubject {
-            return Truth.assertAbout(FACTORY).that(cursor)
-        }
+        fun assertThat(cursor: CategoryInfo): CategoryInfoSubject =
+            Truth.assertAbout(FACTORY).that(cursor)
 
         private val FACTORY = Factory { failureMetadata: FailureMetadata, subject: CategoryInfo? ->
             CategoryInfoSubject(failureMetadata, subject!!)

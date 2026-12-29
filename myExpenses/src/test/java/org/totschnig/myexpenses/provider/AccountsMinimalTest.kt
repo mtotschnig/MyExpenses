@@ -60,7 +60,7 @@ class AccountsMinimalTest : BaseTestWithRepository() {
         }
     }
 
-    //Grouping does not influence the result, we just test there are is no side effect,
+    // Grouping does not influence the result, we just test there are is no side effect,
     // that would make the query fail
     @Test
     fun testUngrouped() {
@@ -74,7 +74,7 @@ class AccountsMinimalTest : BaseTestWithRepository() {
         )
     }
 
-    //Grouping does not influence the result, we just test there are is no side effect,
+    // Grouping does not influence the result, we just test there are is no side effect,
     // that would make the query fail
     @Test
     fun testGroupedByType() {
@@ -92,10 +92,12 @@ class AccountsMinimalTest : BaseTestWithRepository() {
     fun testSorted() {
         val customSort = arrayOf(testAccount2, testAccount1, testAccount3)
         customSort.forEachIndexed { index, s ->
-            contentResolver.update(TransactionProvider.ACCOUNTS_URI,
+            contentResolver.update(
+                TransactionProvider.ACCOUNTS_URI,
                 contentValuesOf(KEY_SORT_KEY to index),
                 "$KEY_LABEL=?",
-                arrayOf(s))
+                arrayOf(s)
+            )
         }
         runQueryTest(
             accountGrouping = AccountGrouping.TYPE,

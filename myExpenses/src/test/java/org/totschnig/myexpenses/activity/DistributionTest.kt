@@ -33,7 +33,9 @@ import org.totschnig.myexpenses.model.CurrencyUnit
 import org.totschnig.myexpenses.provider.KEY_ACCOUNTID
 import org.totschnig.myexpenses.viewmodel.DistributionViewModel
 
-@Ignore("For unknown reason, testing for expense works, while testing for income fails. We run this test connected for the moment.")
+@Ignore(
+    "For unknown reason, testing for expense works, while testing for income fails. We run this test connected for the moment."
+)
 @RunWith(AndroidJUnit4::class)
 class DistributionTest : BaseTestWithRepository() {
     private lateinit var scenario: ActivityScenario<DistributionActivity>
@@ -54,11 +56,13 @@ class DistributionTest : BaseTestWithRepository() {
         accountId = insertAccount("Test account 1", currency = currency.code)
         additionalFixture()
         scenario =
-            ActivityScenario.launch(Intent(targetContext, DistributionActivity::class.java).apply {
-                putExtra(KEY_ACCOUNTID, accountId)
-                putExtra(DistributionViewModel.SHOW_INCOME_KEY, showIncome)
-                putExtra(DistributionViewModel.SHOW_EXPENSE_KEY, showExpense)
-            })
+            ActivityScenario.launch(
+                Intent(targetContext, DistributionActivity::class.java).apply {
+                    putExtra(KEY_ACCOUNTID, accountId)
+                    putExtra(DistributionViewModel.SHOW_INCOME_KEY, showIncome)
+                    putExtra(DistributionViewModel.SHOW_EXPENSE_KEY, showExpense)
+                }
+            )
     }
 
     private fun fixtureWithMappedTransactions(
@@ -124,7 +128,11 @@ class DistributionTest : BaseTestWithRepository() {
     fun testColorCommand() {
         launchWithContextCommand(R.string.color, null) {
             scenario.onActivity {
-                assertThat(it.supportFragmentManager.findFragmentByTag(ProtectedFragmentActivity.EDIT_COLOR_DIALOG)).isNotNull()
+                assertThat(
+                    it.supportFragmentManager.findFragmentByTag(
+                        ProtectedFragmentActivity.EDIT_COLOR_DIALOG
+                    )
+                ).isNotNull()
             }
         }
     }
@@ -156,5 +164,4 @@ class DistributionTest : BaseTestWithRepository() {
 
     private fun onContextMenu(@StringRes menuItemId: Int) =
         composeTestRule.onNodeWithText(targetContext.getString(menuItemId)).performClick()
-
 }

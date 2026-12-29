@@ -56,7 +56,8 @@ abstract class BaseTestWithRepository {
         payeeId: Long? = null
     ) = ContentUris.parseId(
         contentResolver.insert(
-            TransactionProvider.TEMPLATES_URI, TemplateInfo(
+            TransactionProvider.TEMPLATES_URI,
+            TemplateInfo(
                 accountId = accountId,
                 amount = amount,
                 title = title,
@@ -73,7 +74,8 @@ abstract class BaseTestWithRepository {
         grouping: Grouping = Grouping.MONTH
     ) = ContentUris.parseId(
         contentResolver.insert(
-            TransactionProvider.BUDGETS_URI, BudgetInfo(
+            TransactionProvider.BUDGETS_URI,
+            BudgetInfo(
                 accountId = accountId,
                 title = title,
                 amount = amount,

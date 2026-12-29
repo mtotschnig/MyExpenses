@@ -16,7 +16,7 @@ import org.totschnig.myexpenses.injector
 import org.totschnig.myexpenses.model2.Party
 
 @RunWith(RobolectricTestRunner::class)
-class PartyListViewModelTest: BaseTestWithRepository() {
+class PartyListViewModelTest : BaseTestWithRepository() {
 
     private fun buildViewModel() = PartyListViewModel(
         application,

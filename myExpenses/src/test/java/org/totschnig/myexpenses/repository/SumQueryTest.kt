@@ -24,7 +24,6 @@ class SumQueryTest : BaseTestWithRepository() {
     private val account = object : IAccount {
         override val accountId = testAccountId
         override val currency = "USD"
-
     }
     private val currency: IAccount = object : IAccount {
         override val accountId = -1L
@@ -43,7 +42,10 @@ class SumQueryTest : BaseTestWithRepository() {
     private fun uriBuilder(accountInfo: IAccount, aggregateNeutral: Boolean) =
         TransactionProvider.TRANSACTIONS_SUM_URI.buildUpon().apply {
             accountInfo.queryParameter?.let { appendQueryParameter(it.first, it.second) }
-        }.appendQueryParameter(TransactionProvider.QUERY_PARAMETER_AGGREGATE_NEUTRAL, aggregateNeutral.toString())
+        }.appendQueryParameter(
+            TransactionProvider.QUERY_PARAMETER_AGGREGATE_NEUTRAL,
+            aggregateNeutral.toString()
+        )
 
     @Test
     fun testSumQueriesAccount() {
@@ -76,11 +78,17 @@ class SumQueryTest : BaseTestWithRepository() {
     }
 
     private fun runAndVerifyQuery(accountInfo: IAccount, aggregateNeutral: Boolean) {
-        val projection = if (aggregateNeutral) arrayOf(KEY_SUM_EXPENSES)
-        else arrayOf(KEY_SUM_EXPENSES, KEY_SUM_INCOME)
+        val projection = if (aggregateNeutral) {
+            arrayOf(KEY_SUM_EXPENSES)
+        } else {
+            arrayOf(KEY_SUM_EXPENSES, KEY_SUM_INCOME)
+        }
         contentResolver.query(
             uriBuilder(accountInfo, aggregateNeutral).build(),
-            projection, null, null, null
+            projection,
+            null,
+            null,
+            null
         ).useAndAssert {
             movesToFirst()
             hasColumnCount(projection.size)

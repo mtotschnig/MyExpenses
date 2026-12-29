@@ -2,7 +2,8 @@ package org.totschnig.myexpenses.util
 
 import android.content.Context
 import android.content.pm.PackageManager
-import org.junit.Assert
+import com.google.common.truth.Truth.assertThat
+import java.util.*
 import org.junit.Test
 import org.mockito.Mockito
 import org.totschnig.myexpenses.BuildConfig
@@ -10,48 +11,54 @@ import org.totschnig.myexpenses.util.distrib.DistributionHelper.buildDateFormatt
 import org.totschnig.myexpenses.util.distrib.DistributionHelper.distributionAsString
 import org.totschnig.myexpenses.util.distrib.DistributionHelper.getVersionInfo
 import org.totschnig.myexpenses.util.distrib.DistributionHelper.versionNumber
-import java.util.*
 
 class DistributionHelperTest {
     @Test
     fun distributionShouldBeTakenUpFromBuildConfig() {
-        Assert.assertEquals(distributionAsString, BuildConfig.DISTRIBUTION)
+        assertThat(distributionAsString).isEqualTo(BuildConfig.DISTRIBUTION)
     }
 
     @Test
     fun shouldReportVersionCodeFromBuildConfig() {
-        Assert.assertEquals(versionNumber.toLong(), BuildConfig.VERSION_CODE.toLong())
+        assertThat(versionNumber.toLong()).isEqualTo(BuildConfig.VERSION_CODE.toLong())
     }
 
     @Test
     fun shouldFormatVersionInfoWithInstaller() {
-        //given
+        // given
         val playInstaller = "com.android.vending"
         val mockContext = mockContextWithInstaller(playInstaller)
-        //when
+        // when
         val versionInfo = getVersionInfo(mockContext)
-        //then
+        // then
         val expected = String.format(
-            Locale.ROOT, "%s (%d) %s %s %s",
-            BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE, buildDateFormatted,
-            BuildConfig.DISTRIBUTION, playInstaller
+            Locale.ROOT,
+            "%s (%d) %s %s %s",
+            BuildConfig.VERSION_NAME,
+            BuildConfig.VERSION_CODE,
+            buildDateFormatted,
+            BuildConfig.DISTRIBUTION,
+            playInstaller
         )
-        Assert.assertEquals(expected, versionInfo)
+        assertThat(versionInfo).isEqualTo(expected)
     }
 
     @Test
     fun shouldFormatVersionInfoWithoutInstaller() {
-        //given
+        // given
         val mockContext = mockContextWithInstaller(null)
-        //when
+        // when
         val versionInfo = getVersionInfo(mockContext)
-        //then
+        // then
         val expected = String.format(
-            Locale.ROOT, "%s (%d) %s %s null",
-            BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE, buildDateFormatted,
+            Locale.ROOT,
+            "%s (%d) %s %s null",
+            BuildConfig.VERSION_NAME,
+            BuildConfig.VERSION_CODE,
+            buildDateFormatted,
             BuildConfig.DISTRIBUTION
         )
-        Assert.assertEquals(expected, versionInfo)
+        assertThat(versionInfo).isEqualTo(expected)
     }
 
     private fun mockContextWithInstaller(installer: String?): Context {

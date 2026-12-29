@@ -4,6 +4,7 @@ import android.content.ContentUris
 import android.content.ContentValues
 import android.net.Uri
 import com.google.common.truth.Truth.assertThat
+import java.time.LocalDateTime
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -31,7 +32,6 @@ import org.totschnig.myexpenses.provider.useAndMapToOne
 import org.totschnig.myexpenses.util.toEpoch
 import org.totschnig.shared_test.TransactionData
 import org.totschnig.shared_test.assertTransaction
-import java.time.LocalDateTime
 
 @RunWith(RobolectricTestRunner::class)
 class TransactionTest : BaseTransactionTest(withChangeTriggers = false)
@@ -39,7 +39,7 @@ class TransactionTest : BaseTransactionTest(withChangeTriggers = false)
 @RunWith(RobolectricTestRunner::class)
 class TransactionTestWithChangeTriggers : BaseTransactionTest(withChangeTriggers = true)
 
-//allows to run tests either with or without change triggers
+// allows to run tests either with or without change triggers
 abstract class BaseTransactionTest(val withChangeTriggers: Boolean) : BaseTestWithRepository() {
     private var account1: Long = 0
     private var account2: Long = 0
@@ -48,15 +48,18 @@ abstract class BaseTransactionTest(val withChangeTriggers: Boolean) : BaseTestWi
     @Before
     fun setUp() {
         account1 = insertAccount(
-            "TestAccount 1", 100,
+            "TestAccount 1",
+            100,
             syncAccountName = if (withChangeTriggers) "DEBUG" else null
         )
         account2 = insertAccount(
-            "TestAccount 2", 100,
+            "TestAccount 2",
+            100,
             syncAccountName = if (withChangeTriggers) "DEBUG" else null
         )
         account3 = insertAccount(
-            "TestAccount 3", 100,
+            "TestAccount 3",
+            100,
             syncAccountName = if (withChangeTriggers) "DEBUG" else null
         )
         if (withChangeTriggers) {
@@ -65,7 +68,9 @@ abstract class BaseTransactionTest(val withChangeTriggers: Boolean) : BaseTestWi
                     .appendQueryParameter(KEY_ACCOUNTID, account1.toString())
                     .appendBooleanQueryParameter(TransactionProvider.QUERY_PARAMETER_INIT)
                     .build(),
-                ContentValues(0), null, null
+                ContentValues(0),
+                null,
+                null
             )
         }
     }
@@ -91,7 +96,7 @@ abstract class BaseTransactionTest(val withChangeTriggers: Boolean) : BaseTestWi
             assertThat(comment).isEqualTo("test transaction")
             assertThat(this.payeeId).isEqualTo(payeeId)
         }
-        //Transaction sequence should report on the number of transactions that have been created
+        // Transaction sequence should report on the number of transactions that have been created
         repository.deleteTransaction(op1, markAsVoid = false, inBulk = false)
 
         assertThat(repository.getSequenceCount()).isEqualTo(start + 1)
@@ -100,67 +105,66 @@ abstract class BaseTransactionTest(val withChangeTriggers: Boolean) : BaseTestWi
 
     @Test
     fun testTransfer() {
-        val (transfer, peer) = repository.insertTransfer(
+        val (data, transferPeer) = repository.insertTransfer(
             account1,
             account2,
             100L,
             comment = "test transfer"
         )
-        assertThat(transfer.id).isGreaterThan(0)
-        assertThat(transfer.transferPeerId).isEqualTo(peer!!.id)
-        assertThat(transfer.id).isEqualTo(peer.transferPeerId)
-        assertThat(transfer.accountId).isEqualTo(account1)
-        assertThat(transfer.transferAccountId).isEqualTo(account2)
-        val restored = repository.loadTransaction(transfer.id)
+        assertThat(data.id).isGreaterThan(0)
+        assertThat(data.transferPeerId).isEqualTo(transferPeer!!.id)
+        assertThat(data.id).isEqualTo(transferPeer.transferPeerId)
+        assertThat(data.accountId).isEqualTo(account1)
+        assertThat(data.transferAccountId).isEqualTo(account2)
+        val restored = repository.loadTransaction(data.id)
         with(restored.data) {
             assertThat(amount).isEqualTo(100L)
             assertThat(comment).isEqualTo("test transfer")
-            assertThat(transferPeerId).isEqualTo(peer.id)
+            assertThat(transferPeerId).isEqualTo(transferPeer.id)
         }
         assertThat(restored.transferPeer!!.id).isEqualTo(restored.data.transferPeerId)
         assertThat(restored.transferPeer.transferPeerId).isEqualTo(restored.data.id)
 
-        val restoredPeer = repository.loadTransaction(peer.id)
+        val restoredPeer = repository.loadTransaction(transferPeer.id)
         with(restoredPeer.data) {
             assertThat(amount).isEqualTo(-100L)
             assertThat(comment).isEqualTo("test transfer")
-            assertThat(transferPeerId).isEqualTo(transfer.id)
+            assertThat(transferPeerId).isEqualTo(data.id)
         }
         assertThat(restoredPeer.transferPeer!!.id).isEqualTo(restoredPeer.data.transferPeerId)
         assertThat(restoredPeer.transferPeer.transferPeerId).isEqualTo(restoredPeer.data.id)
-        repository.deleteTransaction(transfer.id, markAsVoid = false, inBulk = false)
-        assertThat(repository.transactionExists(transfer.id)).isFalse()
-        assertThat(repository.transactionExists(peer.id)).isFalse()
+        repository.deleteTransaction(data.id, markAsVoid = false, inBulk = false)
+        assertThat(repository.transactionExists(data.id)).isFalse()
+        assertThat(repository.transactionExists(transferPeer.id)).isFalse()
     }
 
     @Test
     fun testTransferChangeAccounts() {
-        val (transfer, peer) = repository.insertTransfer(
+        val (data, transferPeer) = repository.insertTransfer(
             account1,
             account2,
             100L,
             comment = "test transfer"
         )
 
-        val op1 = repository.loadTransaction(transfer.id).data
-        val peer1 = repository.loadTransaction(peer!!.id).data
+        val op1 = repository.loadTransaction(data.id).data
+        val peer1 = repository.loadTransaction(transferPeer!!.id).data
 
         repository.updateTransfer(
             op1.copy(accountId = account2, transferAccountId = account3),
             peer1.copy(accountId = account3, transferAccountId = account2)
         )
 
-        val op2 = repository.loadTransaction(transfer.id).data
-        val peer2 = repository.loadTransaction(peer.id).data
+        val op2 = repository.loadTransaction(data.id).data
+        val peer2 = repository.loadTransaction(transferPeer.id).data
 
         assertThat(op2.accountId).isEqualTo(account2)
         assertThat(op2.transferAccountId).isEqualTo(account3)
-        assertThat(op2.uuid).isEqualTo(transfer.uuid)
+        assertThat(op2.uuid).isEqualTo(data.uuid)
         assertThat(peer2.accountId).isEqualTo(account3)
         assertThat(peer2.transferAccountId).isEqualTo(account2)
-        assertThat(peer2.uuid).isEqualTo(peer.uuid)
+        assertThat(peer2.uuid).isEqualTo(transferPeer.uuid)
     }
-
 
     @Test
     fun testSplit() {
@@ -173,7 +177,8 @@ abstract class BaseTransactionTest(val withChangeTriggers: Boolean) : BaseTestWi
                 date = date,
                 categoryId = SPLIT_CATID,
                 uuid = generateUuid()
-            ), listOf(
+            ),
+            listOf(
                 Transaction(
                     accountId = account1,
                     amount = 50L,
@@ -201,10 +206,10 @@ abstract class BaseTransactionTest(val withChangeTriggers: Boolean) : BaseTestWi
             assertThat(this.date).isEqualTo(date)
         }
         assertThat(restored.splitParts).hasSize(2)
-        restored.splitParts!!.forEach { (transaction, _) ->
-            assertThat(transaction.amount).isEqualTo(50L)
-            assertThat(transaction.date).isEqualTo(date)
-            assertThat(transaction.parentId).isEqualTo(op1)
+        restored.splitParts!!.forEach { (data, _) ->
+            assertThat(data.amount).isEqualTo(50L)
+            assertThat(data.date).isEqualTo(date)
+            assertThat(data.parentId).isEqualTo(op1)
         }
         repository.updateTransaction(
             transaction = restored.data.copy(
@@ -228,7 +233,8 @@ abstract class BaseTransactionTest(val withChangeTriggers: Boolean) : BaseTestWi
                 categoryId = SPLIT_CATID,
                 uuid = generateUuid(),
                 date = date
-            ), listOf(
+            ),
+            listOf(
                 Transaction(
                     accountId = account1,
                     amount = 50L,
@@ -316,7 +322,8 @@ abstract class BaseTransactionTest(val withChangeTriggers: Boolean) : BaseTestWi
         val expectedPeer = split.splitParts!!.first().transferPeer!!.id
         // we remove one transfer part, and add a normal part
         val updated = split.copy(
-            splitParts = listOf(split.splitParts.first(),
+            splitParts = listOf(
+                split.splitParts.first(),
                 RepositoryTransaction(
                     data = Transaction(
                         accountId = account1,
@@ -343,7 +350,7 @@ abstract class BaseTransactionTest(val withChangeTriggers: Boolean) : BaseTestWi
                     ),
                     TransactionData(
                         accountId = account1,
-                        amount = 100L,
+                        amount = 100L
                     )
                 )
             )
@@ -400,7 +407,7 @@ abstract class BaseTransactionTest(val withChangeTriggers: Boolean) : BaseTestWi
             )
         )
         val results = repository.updateTransaction(updated)
-        //0 delete old parts //1 update parent // 2 update first part // 3 insert transfer // 4 insert peer
+        // 0 delete old parts //1 update parent // 2 update first part // 3 insert transfer // 4 insert peer
         val expectedPeer = ContentUris.parseId(results[4].uri!!)
         repository.assertTransaction(
             split.data.id,
@@ -417,7 +424,7 @@ abstract class BaseTransactionTest(val withChangeTriggers: Boolean) : BaseTestWi
                     ),
                     TransactionData(
                         accountId = account1,
-                        amount = 50L,
+                        amount = 50L
                     )
                 )
             )
@@ -442,22 +449,22 @@ abstract class BaseTransactionTest(val withChangeTriggers: Boolean) : BaseTestWi
                     transferAccountId = account2,
                     uuid = splitTransferUuid
                 ) to
-                        Transaction(
-                            accountId = account2,
-                            amount = -100L,
-                            transferAccountId = account1,
-                            uuid = splitTransferUuid
-                        )
+                    Transaction(
+                        accountId = account2,
+                        amount = -100L,
+                        transferAccountId = account1,
+                        uuid = splitTransferUuid
+                    )
             )
         )
         val op1 = split.data.id
         assertThat(split.splitParts).hasSize(1)
-        val (transfer, peer) = split.splitParts!!.first()
-        assertThat(transfer.parentId).isEqualTo(op1)
-        assertThat(transfer.transferPeerId).isNotNull()
-        assertThat(transfer.id).isNotNull()
-        assertThat(transfer.transferPeerId).isEqualTo(peer!!.id)
-        assertThat(peer.id).isEqualTo(transfer.transferPeerId)
+        val (data, transferPeer) = split.splitParts!!.first()
+        assertThat(data.parentId).isEqualTo(op1)
+        assertThat(data.transferPeerId).isNotNull()
+        assertThat(data.id).isNotNull()
+        assertThat(data.transferPeerId).isEqualTo(transferPeer!!.id)
+        assertThat(transferPeer.id).isEqualTo(data.transferPeerId)
         val restored = repository.loadTransaction(op1)
         with(restored.data) {
             assertThat(amount).isEqualTo(100L)
@@ -490,12 +497,12 @@ abstract class BaseTransactionTest(val withChangeTriggers: Boolean) : BaseTestWi
                     transferAccountId = account2,
                     uuid = splitTransferUuid
                 ) to
-                        Transaction(
-                            accountId = account2,
-                            amount = -100L,
-                            transferAccountId = account1,
-                            uuid = splitTransferUuid
-                        )
+                    Transaction(
+                        accountId = account2,
+                        amount = -100L,
+                        transferAccountId = account1,
+                        uuid = splitTransferUuid
+                    )
             )
         ).data.id
         repository.deleteTransaction(op1, markAsVoid = false, inBulk = false)
@@ -515,17 +522,17 @@ abstract class BaseTransactionTest(val withChangeTriggers: Boolean) : BaseTestWi
             uuid = generateUuid()
         )
         val op1 = repository.createTransaction(transaction1).data
-        //saving a new transaction increases usage
+        // saving a new transaction increases usage
         assertThat(getCatUsage(catId1)).isEqualTo(1)
         assertThat(getCatUsage(catId2)).isEqualTo(0)
         repository.updateTransaction(op1.copy(comment = "Now with comment"))
         assertThat(getCatUsage(catId1)).isEqualTo(1)
         assertThat(getCatUsage(catId2)).isEqualTo(0)
-        //updating category in transaction, does increase usage of new catId
+        // updating category in transaction, does increase usage of new catId
         repository.updateTransaction(op1.copy(categoryId = catId2))
         assertThat(getCatUsage(catId1)).isEqualTo(1)
         assertThat(getCatUsage(catId2)).isEqualTo(1)
-        //new transaction without cat, does not increase usage
+        // new transaction without cat, does not increase usage
         val transaction2 = Transaction(
             accountId = account1,
             amount = 100L,
@@ -552,7 +559,7 @@ abstract class BaseTransactionTest(val withChangeTriggers: Boolean) : BaseTestWi
             transaction
         )
         assertThat(getAccountUsage(account1)).isEqualTo(1)
-        //transfer
+        // transfer
         repository.insertTransfer(
             account1,
             account2,
@@ -563,7 +570,7 @@ abstract class BaseTransactionTest(val withChangeTriggers: Boolean) : BaseTestWi
         assertThat(getAccountUsage(account2)).isEqualTo(1)
         repository.updateTransaction(op1.data.copy(accountId = account2))
         assertThat(getAccountUsage(account2)).isEqualTo(2)
-        //split
+        // split
         repository.createSplitTransaction(
             Transaction(
                 accountId = account1,
@@ -571,7 +578,8 @@ abstract class BaseTransactionTest(val withChangeTriggers: Boolean) : BaseTestWi
                 comment = "test split",
                 categoryId = SPLIT_CATID,
                 uuid = generateUuid()
-            ), listOf(
+            ),
+            listOf(
                 Transaction(
                     accountId = account1,
                     amount = 50L,
@@ -587,19 +595,18 @@ abstract class BaseTransactionTest(val withChangeTriggers: Boolean) : BaseTestWi
         assertThat(getAccountUsage(account1)).isEqualTo(3)
     }
 
+    private fun getCatUsage(catId: Long): Long =
+        getUsage(catId, TransactionProvider.CATEGORIES_URI)
 
-    private fun getCatUsage(catId: Long): Long {
-        return getUsage(catId, TransactionProvider.CATEGORIES_URI)
-    }
-
-    private fun getAccountUsage(accountId: Long): Long {
-        return getUsage(accountId, TransactionProvider.ACCOUNTS_URI)
-    }
+    private fun getAccountUsage(accountId: Long): Long =
+        getUsage(accountId, TransactionProvider.ACCOUNTS_URI)
 
     private fun getUsage(catId: Long, baseUri: Uri) = repository.contentResolver.query(
         baseUri.buildUpon().appendPath(catId.toString()).build(),
         arrayOf(KEY_USAGES),
-        null, null, null
+        null,
+        null,
+        null
     )!!.useAndMapToOne {
         it.getLong(0)
     }!!

@@ -12,9 +12,15 @@ class PlanInfoCursorWrapperTest {
     @Test
     fun testGetColumnNameForPlanInfo() {
         val resolver = ApplicationProvider.getApplicationContext<MyApplication>().contentResolver
-        val cursor = resolver.query(TransactionProvider.TEMPLATES_URI.buildUpon()
+        val cursor = resolver.query(
+            TransactionProvider.TEMPLATES_URI.buildUpon()
                 .appendQueryParameter(TransactionProvider.QUERY_PARAMETER_WITH_PLAN_INFO, "2")
-                .build(), null, null, null, null)!!
+                .build(),
+            null,
+            null,
+            null,
+            null
+        )!!
         val planInfoColumnIndex = cursor.getColumnIndex(KEY_PLAN_INFO)
         assertThat(cursor.getColumnName(planInfoColumnIndex)).isEqualTo(KEY_PLAN_INFO)
     }

@@ -1,5 +1,6 @@
 package org.totschnig.myexpenses.provider
 
+import java.time.LocalDate
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -9,10 +10,9 @@ import org.totschnig.myexpenses.db2.savePrice
 import org.totschnig.myexpenses.retrofit.ExchangeRateApi
 import org.totschnig.myexpenses.retrofit.ExchangeRateSource
 import org.totschnig.shared_test.CursorSubject.Companion.useAndAssert
-import java.time.LocalDate
 
 @RunWith(RobolectricTestRunner::class)
-class PricesTest: BaseTestWithRepository() {
+class PricesTest : BaseTestWithRepository() {
 
     @Before
     fun setup() {

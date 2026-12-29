@@ -1,8 +1,8 @@
 package org.totschnig.myexpenses.export.qif
 
 import com.google.common.truth.Truth
-import org.junit.Test
 import java.util.*
+import org.junit.Test
 
 class QifDateFormatTest {
 

@@ -9,7 +9,7 @@ import org.totschnig.myexpenses.db2.insertTransfer
 import org.totschnig.shared_test.CursorSubject.Companion.useAndAssert
 
 @RunWith(RobolectricTestRunner::class)
-class AccountSumTest: BaseTestWithRepository() {
+class AccountSumTest : BaseTestWithRepository() {
     val openingBalance: Long = 100L
     val expense1: Long = 11L
     val expense2: Long = 22L
@@ -51,12 +51,15 @@ class AccountSumTest: BaseTestWithRepository() {
             hasLong(KEY_SUM_INCOME, income1 + income2)
             hasLong(KEY_SUM_EXPENSES, -expense1 - expense2)
             hasLong(KEY_SUM_TRANSFERS, transferP - transferN)
-            hasLong(KEY_CURRENT_BALANCE, openingBalance + income1 + income2 - expense1 - expense2 + transferP - transferN)
+            hasLong(
+                KEY_CURRENT_BALANCE,
+                openingBalance + income1 + income2 - expense1 - expense2 + transferP - transferN
+            )
         }
 
         contentResolver.query(
             TransactionProvider.ACCOUNTS_FULL_URI,
-            null,  // get all the columns
+            null, // get all the columns
             "$KEY_ROWID= ?",
             arrayOf(testAccountId2.toString()),
             null // use default the sort order

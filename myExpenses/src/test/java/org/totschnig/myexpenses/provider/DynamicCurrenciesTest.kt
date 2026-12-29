@@ -11,7 +11,7 @@ import org.totschnig.myexpenses.BaseTestWithRepository
 import org.totschnig.myexpenses.preference.dynamicExchangeRatesDefaultKey
 
 @RunWith(RobolectricTestRunner::class)
-class DynamicCurrenciesTest: BaseTestWithRepository() {
+class DynamicCurrenciesTest : BaseTestWithRepository() {
 
     @Before
     fun setup() {
@@ -24,7 +24,10 @@ class DynamicCurrenciesTest: BaseTestWithRepository() {
     fun testDynamicCurrenciesPerAccount() {
         val currencies = contentResolver.query(
             TransactionProvider.DYNAMIC_CURRENCIES_URI,
-            null, null, null, null
+            null,
+            null,
+            null,
+            null
         )!!.useAndMapToList {
             it.getString(0)
         }
@@ -40,12 +43,16 @@ class DynamicCurrenciesTest: BaseTestWithRepository() {
         }
         val currencies = contentResolver.query(
             TransactionProvider.DYNAMIC_CURRENCIES_URI,
-            null, null, null, null
+            null,
+            null,
+            null,
+            null
         )!!.useAndMapToList {
             it.getString(0)
         }
         Truth.assertThat(currencies).containsExactly("PLN", "VND")
     }
+
     @Test
     fun testDynamicCurrenciesAllStatic() {
         runBlocking {
@@ -55,7 +62,10 @@ class DynamicCurrenciesTest: BaseTestWithRepository() {
         }
         val currencies = contentResolver.query(
             TransactionProvider.DYNAMIC_CURRENCIES_URI,
-            null, null, null, null
+            null,
+            null,
+            null,
+            null
         )!!.useAndMapToList {
             it.getString(0)
         }

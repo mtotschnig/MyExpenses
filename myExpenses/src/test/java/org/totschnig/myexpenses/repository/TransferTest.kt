@@ -36,7 +36,9 @@ class TransferTest : BaseTestWithRepository() {
         contentResolver.query(
             ContentUris.withAppendedId(TransactionProvider.TRANSACTIONS_URI, id),
             arrayOf(KEY_TRANSFER_PEER, KEY_ACCOUNTID, KEY_TRANSFER_ACCOUNT),
-            null, null, null
+            null,
+            null,
+            null
         )!!.useAndAssert {
             movesToFirst()
             if (expectedTransferPeer != null) {
@@ -64,7 +66,9 @@ class TransferTest : BaseTestWithRepository() {
                 .build(),
             ContentValues(1).apply {
                 put(KEY_UUID, t2.data.uuid)
-            }, null, null
+            },
+            null,
+            null
         )
         verifyTransaction(t1.id, t2.id, testAccount1, testAccount2)
         verifyTransaction(t2.id, t1.id, testAccount2, testAccount1)
@@ -72,32 +76,46 @@ class TransferTest : BaseTestWithRepository() {
 
     @Test
     fun unlinkTransfer() {
-        val (transfer, peer) = repository.insertTransfer(
+        val (data, transferPeer) = repository.insertTransfer(
             testAccount1,
             testAccount2,
             500
         )
-        verifyTransaction(transfer.id, transfer.transferPeerId, testAccount1, testAccount2)
-        verifyTransaction(peer!!.id, peer.transferPeerId, testAccount2, testAccount1)
+        verifyTransaction(data.id, data.transferPeerId, testAccount1, testAccount2)
+        verifyTransaction(
+            transferPeer!!.id,
+            transferPeer.transferPeerId,
+            testAccount2,
+            testAccount1
+        )
         contentResolver.update(
             ContentUris.appendId(
-                TransactionProvider.TRANSACTIONS_URI.buildUpon().appendPath(TransactionProvider.URI_SEGMENT_UNLINK_TRANSFER),
-                transfer.id
-            ).build(), null, null, null
+                TransactionProvider.TRANSACTIONS_URI.buildUpon()
+                    .appendPath(TransactionProvider.URI_SEGMENT_UNLINK_TRANSFER),
+                data.id
+            ).build(),
+            null,
+            null,
+            null
         )
-        verifyTransaction(transfer.id, null, testAccount1, null)
-        verifyTransaction(peer.id, null, testAccount2, null)
+        verifyTransaction(data.id, null, testAccount1, null)
+        verifyTransaction(transferPeer.id, null, testAccount2, null)
     }
 
     @Test
     fun transformToTransfer() {
         val id = repository.insertTransaction(testAccount1, 100).id
-        val transferPeer = ContentUris.parseId(contentResolver.insert(
-            ContentUris.appendId(
-                ContentUris.appendId(TransactionProvider.TRANSACTIONS_URI.buildUpon(), id)
-                    .appendPath(TransactionProvider.URI_SEGMENT_TRANSFORM_TO_TRANSFER), testAccount2)
-                .build(), null
-        )!!)
+        val transferPeer = ContentUris.parseId(
+            contentResolver.insert(
+                ContentUris.appendId(
+                    ContentUris.appendId(TransactionProvider.TRANSACTIONS_URI.buildUpon(), id)
+                        .appendPath(TransactionProvider.URI_SEGMENT_TRANSFORM_TO_TRANSFER),
+                    testAccount2
+                )
+                    .build(),
+                null
+            )!!
+        )
         verifyTransaction(id, transferPeer, testAccount1, testAccount2)
         verifyTransaction(transferPeer, id, testAccount2, testAccount1)
     }

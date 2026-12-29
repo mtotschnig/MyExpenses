@@ -21,10 +21,14 @@ class CategoryNaturalSortTest {
     @Test
     fun sortChildrenByLabelNatural_Recursive_ordersAlphabeticallyAndNumerically() {
         val root = mockCategory(
-            0, "Root", listOf(
+            0,
+            "Root",
+            listOf(
                 mockCategory(1, "Beta"),
                 mockCategory(
-                    2, "Alpha", listOf(
+                    2,
+                    "Alpha",
+                    listOf(
                         mockCategory(3, "Gamma 9"),
                         mockCategory(4, "Gamma 10")
                     )
@@ -32,8 +36,8 @@ class CategoryNaturalSortTest {
             )
         )
 
-        //depends on Android's android.icu.text.Collator,
-        //hence we run on Robolectric
+        // depends on Android's android.icu.text.Collator,
+        // hence we run on Robolectric
         val sorted = root.sortChildrenByLabelNaturalRecursive()
 
         // 1. Alpha (ID 2) before Beta (ID 1)

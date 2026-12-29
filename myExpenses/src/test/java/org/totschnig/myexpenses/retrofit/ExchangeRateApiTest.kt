@@ -9,7 +9,10 @@ class ExchangeRateApiTest {
 
     @Test
     fun testFrankfurterExtractErrorJson() {
-        val body = """{"message":"Error message from API"}""".toResponseBody("application/json".toMediaType())
+        val body =
+            """{"message":"Error message from API"}""".toResponseBody(
+                "application/json".toMediaType()
+            )
         assertEquals("Error message from API", ExchangeRateApi.Frankfurter.extractError(body))
     }
 
@@ -21,7 +24,10 @@ class ExchangeRateApiTest {
 
     @Test
     fun testOpenExchangeRatesExtractErrorJson() {
-        val body = """{"description":"Error description"}""".toResponseBody("application/json".toMediaType())
+        val body =
+            """{"description":"Error description"}""".toResponseBody(
+                "application/json".toMediaType()
+            )
         assertEquals("Error description", ExchangeRateApi.OpenExchangeRates.extractError(body))
     }
 

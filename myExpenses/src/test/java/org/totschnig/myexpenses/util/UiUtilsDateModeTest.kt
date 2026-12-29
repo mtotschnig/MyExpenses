@@ -17,7 +17,7 @@ import org.totschnig.myexpenses.util.ui.getDateMode
 class UiUtilsDateModeTest {
 
     private fun mockPref(prefKey: PrefKey, value: Boolean) {
-       whenever(prefHandler.getBoolean(eq(prefKey), any())).thenReturn(value)
+        whenever(prefHandler.getBoolean(eq(prefKey), any())).thenReturn(value)
     }
 
     @Test
@@ -52,7 +52,6 @@ class UiUtilsDateModeTest {
         assertThat(dateMode(AccountType.BANK)).isEqualTo(DateMode.DATE)
     }
 
-    private fun dateMode(accountType: AccountType): DateMode {
-        return getDateMode(accountType, prefHandler)
-    }
+    private fun dateMode(accountType: AccountType): DateMode =
+        getDateMode(accountType, prefHandler)
 }

@@ -1,6 +1,8 @@
 package org.totschnig.myexpenses.provider
 
 import android.os.Bundle
+import java.time.ZonedDateTime
+import java.time.temporal.ChronoUnit
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
@@ -10,18 +12,15 @@ import org.totschnig.myexpenses.BaseTestWithRepository
 import org.totschnig.myexpenses.contract.TransactionsContract.Transactions
 import org.totschnig.myexpenses.db2.findCategory
 import org.totschnig.myexpenses.db2.findPaymentMethod
-import java.time.ZonedDateTime
-import java.time.temporal.ChronoUnit
 
 @RunWith(RobolectricTestRunner::class)
-class ProviderUtilsTest: BaseTestWithRepository() {
+class ProviderUtilsTest : BaseTestWithRepository() {
 
     private var euroAccount: Long = 0
     private var dollarAccount: Long = 0
 
     @Before
     fun setupAccounts() {
-
         euroAccount = insertAccount(
             label = "EUR-Account",
             currency = "EUR"
@@ -32,7 +31,8 @@ class ProviderUtilsTest: BaseTestWithRepository() {
         )
     }
 
-    private fun buildFromExtras(extras: Bundle) = ProviderUtils.buildFromExtras(repository, extras)!!
+    private fun buildFromExtras(extras: Bundle) =
+        ProviderUtils.buildFromExtras(repository, extras)!!
 
     @Test
     fun shouldPickAccountBasedOnCurrency() {

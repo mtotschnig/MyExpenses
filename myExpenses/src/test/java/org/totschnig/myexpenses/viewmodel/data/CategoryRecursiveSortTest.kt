@@ -37,7 +37,6 @@ class CategoryRecursiveSortTest {
         budget = mockBudget(0L)
     )
 
-
     private val child2 = Category(
         level = 1,
         id = 2,

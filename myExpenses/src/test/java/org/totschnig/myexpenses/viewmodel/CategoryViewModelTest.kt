@@ -33,7 +33,8 @@ class CategoryViewModelTest {
                     KEY_MATCHES_FILTER,
                     KEY_LEVEL,
                     KEY_TYPE
-                ), 8
+                ),
+                8
             )
 
         fun MatrixCursor.addCat(
@@ -42,7 +43,19 @@ class CategoryViewModelTest {
             label: String,
             path: String = if (parent == null) label else ""
         ) =
-            addRow(arrayOf<Any?>(id, parent, label, null, null, path, 1, path.split(" -> ").size, null))
+            addRow(
+                arrayOf<Any?>(
+                    id,
+                    parent,
+                    label,
+                    null,
+                    null,
+                    path,
+                    1,
+                    path.split(" -> ").size,
+                    null
+                )
+            )
         cursor.addCat(1, null, "Car")
         cursor.addCat(2, 1, "Fuel", "Car -> Fuel")
         cursor.addCat(3, null, "Care")
@@ -114,7 +127,7 @@ class CategoryViewModelTest {
                 level = 1,
                 label = "Leisure",
                 isMatching = true
-            ),
+            )
         ).inOrder()
     }
 }

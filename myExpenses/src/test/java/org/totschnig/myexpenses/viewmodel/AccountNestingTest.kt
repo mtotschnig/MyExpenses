@@ -13,7 +13,6 @@ class AccountNestingTest {
 
     @Test
     fun testNesting() {
-        
         val accounts = listOf(
             createAccount(1, "Portfolio 1", null, isPortfolio = true),
             createAccount(2, "Sub Account 1", 1),
@@ -24,7 +23,7 @@ class AccountNestingTest {
         val nested = accounts.nest()
 
         assertThat(nested).hasSize(2)
-        
+
         val p1 = nested.find { it.id == 1L }!!
         assertThat(p1.children).hasSize(2)
         assertThat(p1.children[0].id).isEqualTo(2L)
@@ -34,7 +33,12 @@ class AccountNestingTest {
         assertThat(standalone.children).isEmpty()
     }
 
-    private fun createAccount(id: Long, label: String, parentId: Long?, isPortfolio: Boolean = false) = FullAccount(
+    private fun createAccount(
+        id: Long,
+        label: String,
+        parentId: Long?,
+        isPortfolio: Boolean = false
+    ) = FullAccount(
         id = id,
         label = label,
         currencyUnit = CurrencyUnit("EUR", "€", 2),

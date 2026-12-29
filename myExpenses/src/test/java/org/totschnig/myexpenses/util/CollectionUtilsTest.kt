@@ -16,12 +16,11 @@ class CollectionUtilsTest {
     }
 
     @Suppress("unused")
-    private fun parametersToTestReplace(): Array<Any> {
-        return arrayOf(
-                arrayOf(setOf<Long>(1, 2, 3), listOf<Long>(2), 3, setOf<Long>(1, 3)),
-                arrayOf(setOf<Long>(1, 2, 3), listOf<Long>(4), 5, setOf<Long>(1, 2, 3)),
-                arrayOf(setOf<Long>(1, 2, 3), listOf<Long>(1 , 2), 5, setOf<Long>(3, 5)),
-                arrayOf(setOf<Long>(3, 5), listOf<Long>(5), 1, setOf<Long>(1, 3))
+    private fun parametersToTestReplace(): Array<Any> =
+        arrayOf(
+            arrayOf(setOf<Long>(1, 2, 3), listOf<Long>(2), 3, setOf<Long>(1, 3)),
+            arrayOf(setOf<Long>(1, 2, 3), listOf<Long>(4), 5, setOf<Long>(1, 2, 3)),
+            arrayOf(setOf<Long>(1, 2, 3), listOf<Long>(1, 2), 5, setOf<Long>(3, 5)),
+            arrayOf(setOf<Long>(3, 5), listOf<Long>(5), 1, setOf<Long>(1, 3))
         )
-    }
 }

@@ -6,7 +6,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
 @RunWith(RobolectricTestRunner::class)
-class AdditionalHelpTest: BaseHelpTest() {
+class AdditionalHelpTest : BaseHelpTest() {
 
     @Test
     fun testHelpWebUi() {

@@ -48,7 +48,8 @@ class SyncAdapterMergeChangeSetsTest : SyncAdapterBaseTest() {
         )
         val second = listOf(
             buildUpdated("random1").copy(
-                timeStamp = 2, comment = "Commentary"
+                timeStamp = 2,
+                comment = "Commentary"
             )
         )
         val result: Pair<List<TransactionChange>, List<TransactionChange>> =

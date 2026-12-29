@@ -15,9 +15,9 @@
 package org.totschnig.myexpenses.model
 
 import com.google.common.truth.Truth.assertThat
-import junit.framework.TestCase
 import java.math.BigDecimal
 import java.util.Currency
+import junit.framework.TestCase
 import kotlin.math.pow
 
 const val DEFAULT_FRACTION_DIGITS: Int = 8
@@ -109,7 +109,6 @@ class MoneyTest : TestCase() {
         return CurrencyUnit(code, currency.symbol, currency.getDefaultFractionDigits())
     }
 
-    private fun buildXXX(): CurrencyUnit {
-        return CurrencyUnit("XXX", "XXX", DEFAULT_FRACTION_DIGITS)
-    }
+    private fun buildXXX(): CurrencyUnit =
+        CurrencyUnit("XXX", "XXX", DEFAULT_FRACTION_DIGITS)
 }

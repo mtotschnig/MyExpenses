@@ -5,10 +5,16 @@
  * which accompanies this distribution, and is available at
  * http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
  */
-//adapted to My Expenses by Michael Totschnig
+// adapted to My Expenses by Michael Totschnig
 package org.totschnig.myexpenses.util
 
 import com.google.common.truth.Truth
+import java.io.BufferedReader
+import java.io.ByteArrayInputStream
+import java.io.InputStreamReader
+import java.math.BigDecimal
+import java.nio.charset.StandardCharsets
+import java.util.Collections
 import org.junit.Assert
 import org.junit.Test
 import org.totschnig.myexpenses.CategoryInfoSubject.Companion.assertThat
@@ -20,12 +26,6 @@ import org.totschnig.myexpenses.export.qif.QifParser
 import org.totschnig.myexpenses.io.ImportAccount
 import org.totschnig.myexpenses.model.AccountType
 import org.totschnig.myexpenses.model.CurrencyUnit.Companion.DebugInstance
-import java.io.BufferedReader
-import java.io.ByteArrayInputStream
-import java.io.InputStreamReader
-import java.math.BigDecimal
-import java.nio.charset.StandardCharsets
-import java.util.Collections
 
 class QifParserTest {
     private lateinit var p: QifParser
@@ -48,7 +48,7 @@ class QifParserTest {
                 TCash
                 ^
                 
-                """.trimIndent()
+            """.trimIndent()
         )
         Assert.assertEquals(1, p.accounts.size.toLong())
         Assert.assertEquals("My Cash Account", p.accounts[0].memo)
@@ -68,7 +68,7 @@ class QifParserTest {
                 TBank
                 ^
                 
-                """.trimIndent()
+            """.trimIndent()
         )
         Assert.assertEquals(2, p.accounts.size.toLong())
         Assert.assertEquals("My Cash Account", p.accounts[0].memo)
@@ -92,7 +92,7 @@ class QifParserTest {
                 ^
                 !Clear:AutoSwitch
                 
-                """.trimIndent()
+            """.trimIndent()
         )
         Assert.assertEquals(2, p.accounts.size.toLong())
         Assert.assertEquals("Bankkonto", p.accounts[0].memo)
@@ -118,7 +118,7 @@ class QifParserTest {
                 MSome note here...
                 ^
                 
-                """.trimIndent()
+            """.trimIndent()
         )
         Assert.assertEquals(1, p.accounts.size.toLong())
         val a = p.accounts[0]
@@ -165,7 +165,7 @@ class QifParserTest {
                 MSome note here...
                 ^
                 
-                """.trimIndent()
+            """.trimIndent()
         )
         Assert.assertEquals(3, p.categories.size.toLong())
         val categories = getCategoriesList()
@@ -222,7 +222,8 @@ class QifParserTest {
                 MSome note here...
                 ^
                 
-                """.trimIndent(), QifDateFormat.US
+            """.trimIndent(),
+            QifDateFormat.US
         )
         Assert.assertEquals(1, p.accounts.size.toLong())
         val a = p.accounts[0]
@@ -263,7 +264,8 @@ class QifParserTest {
                 MSome note here...
                 ^
                 
-                """.trimIndent(), QifDateFormat.YMD
+            """.trimIndent(),
+            QifDateFormat.YMD
         )
         Assert.assertEquals(1, p.accounts.size.toLong())
         val a = p.accounts[0]
@@ -294,7 +296,7 @@ class QifParserTest {
                 MSome note here...
                 ^
                 
-                """.trimIndent()
+            """.trimIndent()
         )
         Assert.assertEquals(2, p.categories.size.toLong())
         val categories = getCategoriesList()
@@ -349,7 +351,7 @@ class QifParserTest {
                 T54.00
                 ^
                 
-                """.trimIndent()
+            """.trimIndent()
         )
         Assert.assertEquals(2, p.accounts.size.toLong())
         var a = p.accounts[0]
@@ -414,7 +416,7 @@ class QifParserTest {
                 LP2
                 ^
                 
-                """.trimIndent()
+            """.trimIndent()
         )
         val categories: Set<CategoryInfo> = p.categories
         Assert.assertEquals(5, categories.size.toLong())
@@ -446,7 +448,7 @@ class QifParserTest {
                 L/Class2
                 ^
                 
-                """.trimIndent()
+            """.trimIndent()
         )
         Assert.assertEquals(1, p.accounts.size.toLong())
         val a = p.accounts[0]
@@ -496,7 +498,7 @@ class QifParserTest {
                 L[My Cash Account]/Vacation
                 ^
                 
-                """.trimIndent()
+            """.trimIndent()
         )
         Assert.assertEquals(2, p.accounts.size.toLong())
         var a = p.accounts[0]
@@ -539,7 +541,7 @@ class QifParserTest {
                 ENote on third split
                 ^
                 
-                """.trimIndent()
+            """.trimIndent()
         )
         Assert.assertEquals(3, p.categories.size.toLong())
     }
@@ -581,7 +583,7 @@ class QifParserTest {
                 ENote on third split
                 ^
                 
-                """.trimIndent()
+            """.trimIndent()
         )
         Assert.assertEquals(1, p.accounts.size.toLong())
         val a = p.accounts[0]
@@ -649,7 +651,7 @@ class QifParserTest {
                 L[My Cash Account]
                 ^
                 
-                """.trimIndent()
+            """.trimIndent()
         )
         Assert.assertEquals(2, p.accounts.size.toLong())
         var a = p.accounts[0]
@@ -703,7 +705,7 @@ class QifParserTest {
                 TCash
                 ^
                 
-                """.trimIndent()
+            """.trimIndent()
         )
         Assert.assertEquals(0, p.categories.size.toLong())
     }
@@ -720,7 +722,7 @@ class QifParserTest {
                 NP1 
                 ^
                 
-                """.trimIndent()
+            """.trimIndent()
         )
         Assert.assertEquals(2, p.categories.size.toLong())
         val categories = getCategoriesList()
@@ -744,7 +746,7 @@ class QifParserTest {
                 D01.02.15
                 T-100,00
                 Cx
-                """.trimIndent()
+            """.trimIndent()
         )
         Assert.assertEquals(1, p.accounts.size.toLong())
         val a = p.accounts[0]
@@ -765,7 +767,7 @@ class QifParserTest {
                     POpening Balance
                     L[My Account Name]
                     
-                    """.trimIndent()
+                """.trimIndent()
             )
             Assert.fail("Should not accept large amount input")
         } catch (_: IllegalArgumentException) {

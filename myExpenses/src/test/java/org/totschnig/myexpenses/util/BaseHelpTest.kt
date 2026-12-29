@@ -37,7 +37,9 @@ abstract class BaseHelpTest {
             assertWithMessage("help text not found for $description")
                 .that(
                     variant?.let {
-                        resolveStringOrArray(prefix + "_" + context + "_" + variant + "_" + item + "_help_text")
+                        resolveStringOrArray(
+                            prefix + "_" + context + "_" + variant + "_" + item + "_help_text"
+                        )
                     }
                         ?: resolveStringOrArray(prefix + "_" + context + "_" + item + "_help_text")
                         ?: resolveStringOrArray(prefix + "_" + item + "_help_text")

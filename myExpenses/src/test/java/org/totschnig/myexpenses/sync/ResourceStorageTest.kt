@@ -1,8 +1,8 @@
 package org.totschnig.myexpenses.sync
 
 import com.google.common.truth.Truth
-import org.junit.Test
 import java.io.InputStream
+import org.junit.Test
 
 class ResourceStorageTest {
 
@@ -12,10 +12,14 @@ class ResourceStorageTest {
 
     class Storage(private val storage: Folder) : ResourceStorage<Resource> {
         override fun collectionForShard(shardNumber: Int) =
-            if (shardNumber == 0) storage else storage.members.find {
-                it.name == folderForShard(
-                    shardNumber
-                )
+            if (shardNumber == 0) {
+                storage
+            } else {
+                storage.members.find {
+                    it.name == folderForShard(
+                        shardNumber
+                    )
+                }
             }
 
         override fun getCollection(collectionName: String, require: Boolean): Resource? {
@@ -41,7 +45,7 @@ class ResourceStorageTest {
     fun testEmptyStorage() {
         val storage = Storage(Folder(emptySet(), "ROOT"))
         val start = SequenceNumber(0, 0)
-        Truth.assertThat(storage.getLastSequence(start)).isEqualTo(SequenceNumber(0,0))
+        Truth.assertThat(storage.getLastSequence(start)).isEqualTo(SequenceNumber(0, 0))
         Truth.assertThat(storage.shardResolvingFilterStrategy(start)).isEmpty()
     }
 
@@ -51,8 +55,9 @@ class ResourceStorageTest {
         val two = Resource("_2.txt")
         val storage = Storage(Folder(setOf(one, two), "ROOT"))
         val start = SequenceNumber(0, 0)
-        Truth.assertThat(storage.getLastSequence(start)).isEqualTo(SequenceNumber(0,2))
-        Truth.assertThat(storage.shardResolvingFilterStrategy(start)).containsExactly(0 to one, 0 to two ).inOrder()
+        Truth.assertThat(storage.getLastSequence(start)).isEqualTo(SequenceNumber(0, 2))
+        Truth.assertThat(storage.shardResolvingFilterStrategy(start))
+            .containsExactly(0 to one, 0 to two).inOrder()
     }
 
     @Test
@@ -70,9 +75,9 @@ class ResourceStorageTest {
             )
         )
         val start = SequenceNumber(0, 0)
-        Truth.assertThat(storage.getLastSequence(start)).isEqualTo(SequenceNumber(1,2))
+        Truth.assertThat(storage.getLastSequence(start)).isEqualTo(SequenceNumber(1, 2))
         Truth.assertThat(storage.shardResolvingFilterStrategy(start))
-            .containsExactly(0 to one, 0 to two, 1 to one, 1 to two )
+            .containsExactly(0 to one, 0 to two, 1 to one, 1 to two)
             .inOrder()
     }
 }

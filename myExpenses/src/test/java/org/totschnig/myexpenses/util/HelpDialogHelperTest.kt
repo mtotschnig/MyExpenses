@@ -119,12 +119,16 @@ class HelpDialogHelperTest(private val activity: Class<out ProtectedFragmentActi
             resolveStringOrArray("help_" + className + "_" + "_info")
         } else {
             for (variantName in helpVariants) {
-                //if there is no generic title, variant specific ones are required
-                if (title == null) assertWithMessage(
-                    "title not defined for $className, variant $variantName and no generic title exists"
-                ).that(
-                    helper.getStringOrThrowIf0("help_" + className + "_" + variantName + "_title")
-                ).isNotNull()
+                // if there is no generic title, variant specific ones are required
+                if (title == null) {
+                    assertWithMessage(
+                        "title not defined for $className, variant $variantName and no generic title exists"
+                    ).that(
+                        helper.getStringOrThrowIf0(
+                            "help_" + className + "_" + variantName + "_title"
+                        )
+                    ).isNotNull()
+                }
                 // info can be null, so we do not assert on it, but we test if it resolves without raising
                 // exception
                 resolveStringOrArray("help_" + className + "_" + variantName + "_info")
@@ -155,9 +159,13 @@ class HelpDialogHelperTest(private val activity: Class<out ProtectedFragmentActi
     private fun getHelpVariants(clazz: Class<out ProtectedFragmentActivity>): List<String> =
         when (clazz) {
             ExpenseEdit::class.java -> listOf(
-                HELP_VARIANT_TRANSACTION, HELP_VARIANT_TRANSFER, HELP_VARIANT_SPLIT,
-                HELP_VARIANT_TEMPLATE_CATEGORY, HELP_VARIANT_TEMPLATE_TRANSFER,
-                HELP_VARIANT_TEMPLATE_SPLIT, HELP_VARIANT_SPLIT_PART_CATEGORY,
+                HELP_VARIANT_TRANSACTION,
+                HELP_VARIANT_TRANSFER,
+                HELP_VARIANT_SPLIT,
+                HELP_VARIANT_TEMPLATE_CATEGORY,
+                HELP_VARIANT_TEMPLATE_TRANSFER,
+                HELP_VARIANT_TEMPLATE_SPLIT,
+                HELP_VARIANT_SPLIT_PART_CATEGORY,
                 HELP_VARIANT_SPLIT_PART_TRANSFER
             )
 
@@ -166,7 +174,9 @@ class HelpDialogHelperTest(private val activity: Class<out ProtectedFragmentActi
             )
 
             ManageCategories::class.java, ManageTags::class.java -> listOf(
-                HELP_VARIANT_MANGE, HELP_VARIANT_SELECT_FILTER, HELP_VARIANT_SELECT_MAPPING
+                HELP_VARIANT_MANGE,
+                HELP_VARIANT_SELECT_FILTER,
+                HELP_VARIANT_SELECT_MAPPING
             )
 
             ManageTemplates::class.java -> listOf(
@@ -176,7 +186,9 @@ class HelpDialogHelperTest(private val activity: Class<out ProtectedFragmentActi
             )
 
             MyExpensesV2::class.java -> listOf(
-                HELP_VARIANT_BALANCE_SHEET, HELP_VARIANT_ACCOUNTS, HELP_VARIANT_TRANSACTIONS,
+                HELP_VARIANT_BALANCE_SHEET,
+                HELP_VARIANT_ACCOUNTS,
+                HELP_VARIANT_TRANSACTIONS,
                 HELP_VARIANT_PORTFOLIO
             )
 

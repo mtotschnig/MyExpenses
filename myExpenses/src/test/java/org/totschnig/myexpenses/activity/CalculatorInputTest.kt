@@ -12,13 +12,13 @@ import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.espresso.matcher.ViewMatchers.withText
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.google.common.truth.Truth.assertThat
+import java.math.BigDecimal
 import org.junit.After
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.provider.KEY_AMOUNT
-import java.math.BigDecimal
 
 @RunWith(AndroidJUnit4::class)
 @Config(qualifiers = "en")
@@ -105,7 +105,8 @@ class CalculatorInputTest {
     @Test
     fun testInitialAmountPassed_displaysCorrectly() {
         val initialAmount = "98.76"
-        val intent = Intent(ApplicationProvider.getApplicationContext(), CalculatorInput::class.java)
+        val intent =
+            Intent(ApplicationProvider.getApplicationContext(), CalculatorInput::class.java)
         intent.putExtra(KEY_AMOUNT, initialAmount)
         launchActivity(intent)
         testHelper("98.76")
@@ -114,10 +115,46 @@ class CalculatorInputTest {
     @Test
     fun testPercentButton_calculatesCorrectly() {
         launchActivity()
-        testHelper("110", R.id.b1, R.id.b0, R.id.b0, R.id.bAdd, R.id.b1, R.id.b0, R.id.bPercent)  // 100 + 10% (of 100) = 110
-        testHelper("90", R.id.b1, R.id.b0, R.id.b0, R.id.bSubtract, R.id.b1, R.id.b0, R.id.bPercent)  // 100 - 10% (of 100) = 90
-        testHelper("10", R.id.b1, R.id.b0, R.id.b0, R.id.bMultiply, R.id.b1, R.id.b0, R.id.bPercent)  // 10% (of 100) = 10
-        testHelper("1000", R.id.b1, R.id.b0, R.id.b0, R.id.bDivide, R.id.b1, R.id.b0, R.id.bPercent)  // 100 = 10% of 1000
+        testHelper(
+            "110",
+            R.id.b1,
+            R.id.b0,
+            R.id.b0,
+            R.id.bAdd,
+            R.id.b1,
+            R.id.b0,
+            R.id.bPercent
+        ) // 100 + 10% (of 100) = 110
+        testHelper(
+            "90",
+            R.id.b1,
+            R.id.b0,
+            R.id.b0,
+            R.id.bSubtract,
+            R.id.b1,
+            R.id.b0,
+            R.id.bPercent
+        ) // 100 - 10% (of 100) = 90
+        testHelper(
+            "10",
+            R.id.b1,
+            R.id.b0,
+            R.id.b0,
+            R.id.bMultiply,
+            R.id.b1,
+            R.id.b0,
+            R.id.bPercent
+        ) // 10% (of 100) = 10
+        testHelper(
+            "1000",
+            R.id.b1,
+            R.id.b0,
+            R.id.b0,
+            R.id.bDivide,
+            R.id.b1,
+            R.id.b0,
+            R.id.bPercent
+        ) // 100 = 10% of 1000
     }
 
     @Test
@@ -134,7 +171,11 @@ class CalculatorInputTest {
         testHelper("12", R.id.bPlusMinus)
     }
 
-    private fun testHelper(expectedResult: String?, vararg  inputs: Int, expectedOperator: String? = null) {
+    private fun testHelper(
+        expectedResult: String?,
+        vararg inputs: Int,
+        expectedOperator: String? = null
+    ) {
         inputs.forEach {
             onView(withId(it)).perform(click())
         }
@@ -170,4 +211,3 @@ class CalculatorInputTest {
     // - Inputting very long numbers
     // - Inputting numbers after an operation without pressing equals first
 }
-

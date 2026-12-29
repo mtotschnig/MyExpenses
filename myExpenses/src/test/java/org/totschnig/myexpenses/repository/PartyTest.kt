@@ -10,7 +10,6 @@ import org.totschnig.myexpenses.db2.createParty
 import org.totschnig.myexpenses.db2.requireParty
 import org.totschnig.myexpenses.model2.Party
 
-
 @RunWith(RobolectricTestRunner::class)
 class PartyTest : BaseTestWithRepository() {
     private lateinit var party: Party

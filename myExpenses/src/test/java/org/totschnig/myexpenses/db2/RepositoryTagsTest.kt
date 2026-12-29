@@ -22,5 +22,4 @@ class RepositoryTagsTest : BaseTestWithRepository() {
         repository.saveTagsForTransaction(emptyList(), transactionId)
         assertThat(repository.loadTagsForTransaction(transactionId)).isEmpty()
     }
-
 }

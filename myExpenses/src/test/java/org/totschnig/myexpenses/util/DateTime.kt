@@ -9,17 +9,15 @@ import java.util.*
  */
 open class DateTime private constructor() {
     private val c = Calendar.getInstance()
-    fun atMidnight(): DateTime {
-        return at(0, 0, 0, 0)
-    }
 
-    fun atNoon(): DateTime {
-        return at(12, 0, 0, 0)
-    }
+    fun atMidnight(): DateTime =
+        at(0, 0, 0, 0)
 
-    fun atDayEnd(): DateTime {
-        return at(23, 59, 59, 999)
-    }
+    fun atNoon(): DateTime =
+        at(12, 0, 0, 0)
+
+    fun atDayEnd(): DateTime =
+        at(23, 59, 59, 999)
 
     fun at(hh: Int, mm: Int, ss: Int, ms: Int): DateTime {
         c[Calendar.HOUR_OF_DAY] = hh
@@ -29,28 +27,23 @@ open class DateTime private constructor() {
         return this
     }
 
-    open fun asLong(): Long {
-        return c.timeInMillis
-    }
+    open fun asLong(): Long =
+        c.timeInMillis
 
-    open fun asDate(): Date {
-        return c.time
-    }
+    open fun asDate(): Date =
+        c.time
 
     companion object {
         val NULL_DATE: DateTime = object : DateTime() {
-            override fun asDate(): Date {
-                return Date(0)
-            }
+            override fun asDate(): Date =
+                Date(0)
 
-            override fun asLong(): Long {
-                return 0
-            }
+            override fun asLong(): Long =
+                0
         }
 
-        fun today(): DateTime {
-            return DateTime()
-        }
+        fun today(): DateTime =
+            DateTime()
 
         fun yesterday(): DateTime {
             val dt = DateTime()

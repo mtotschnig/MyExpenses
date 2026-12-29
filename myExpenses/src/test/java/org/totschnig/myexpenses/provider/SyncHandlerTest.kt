@@ -59,14 +59,17 @@ class SyncHandlerTest : TransactionProviderBaseTest() {
         provider.applyChangesFromSync(extras)
 
         val id = findTransactionByUuid("c1385e32-3d8c-4ed8-b1f2-0c461934e28e")
-        repository.assertTransaction(id, TransactionData(
-            comment = "Def",
-            accountId = accountId,
-            amount = -12300,
-            category = repository.findCategoryPath("Financial expenses", "Bank charges"),
-            party = repository.findParty("Joe"),
-            tags = listOf(repository.extractTagId("Abc"))
-        ))
+        repository.assertTransaction(
+            id,
+            TransactionData(
+                comment = "Def",
+                accountId = accountId,
+                amount = -12300,
+                category = repository.findCategoryPath("Financial expenses", "Bank charges"),
+                party = repository.findParty("Joe"),
+                tags = listOf(repository.extractTagId("Abc"))
+            )
+        )
     }
 
     @Test
@@ -82,25 +85,27 @@ class SyncHandlerTest : TransactionProviderBaseTest() {
         provider.applyChangesFromSync(extras)
 
         val id = findTransactionByUuid("7bf6c4ed-09d2-4237-ae6c-0ec0b8fe41c3")
-        repository.assertTransaction(id, TransactionData(
-            comment = "Split",
-            accountId = accountId,
-            amount = -3300,
-            category = SPLIT_CATID,
-            splitParts = listOf(
-                TransactionData(
-                    accountId = accountId,
-                    amount = -1100,
-                    category = repository.findCategory("Geschenke")
-                ),
-                TransactionData(
-                    accountId = accountId,
-                    amount = -2200,
-                    category = repository.findCategoryPath("Bekleidung", "Kleidung")
-                ),
+        repository.assertTransaction(
+            id,
+            TransactionData(
+                comment = "Split",
+                accountId = accountId,
+                amount = -3300,
+                category = SPLIT_CATID,
+                splitParts = listOf(
+                    TransactionData(
+                        accountId = accountId,
+                        amount = -1100,
+                        category = repository.findCategory("Geschenke")
+                    ),
+                    TransactionData(
+                        accountId = accountId,
+                        amount = -2200,
+                        category = repository.findCategoryPath("Bekleidung", "Kleidung")
+                    )
+                )
             )
-        ))
-
+        )
     }
 
     @After

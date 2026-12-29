@@ -1,15 +1,14 @@
 package org.totschnig.myexpenses.export.qif
 
 import com.google.common.truth.Truth
+import java.math.BigDecimal
+import java.util.Date
 import junit.framework.TestCase
 import org.totschnig.myexpenses.export.qif.QifUtils.twoSidesOfTheSameTransfer
 import org.totschnig.myexpenses.io.ImportAccount
 import org.totschnig.myexpenses.io.ImportTransaction
-import java.math.BigDecimal
-import java.util.Date
 
 class QifUtilTwoSidesOfTheSameTransferTest : TestCase() {
-
 
     fun testShouldMatchTwoSidesOfSameTransfer() {
         val now = Date(System.currentTimeMillis())
@@ -25,12 +24,14 @@ class QifUtilTwoSidesOfTheSameTransferTest : TestCase() {
             .date(now)
             .amount(BigDecimal(-5))
             .build()!!
-        Truth.assertThat(twoSidesOfTheSameTransfer(
-            fromAccount,
-            fromTransaction,
-            toAccount,
-            toTransaction
-        )).isTrue()
+        Truth.assertThat(
+            twoSidesOfTheSameTransfer(
+                fromAccount,
+                fromTransaction,
+                toAccount,
+                toTransaction
+            )
+        ).isTrue()
     }
 
     fun testShouldDistinguishNonMatchingDates() {
@@ -47,12 +48,14 @@ class QifUtilTwoSidesOfTheSameTransferTest : TestCase() {
             .date(Date(System.currentTimeMillis() - 100000))
             .amount(BigDecimal(-5))
             .build()!!
-        Truth.assertThat(twoSidesOfTheSameTransfer(
-            fromAccount,
-            fromTransaction,
-            toAccount,
-            toTransaction
-        )).isFalse()
+        Truth.assertThat(
+            twoSidesOfTheSameTransfer(
+                fromAccount,
+                fromTransaction,
+                toAccount,
+                toTransaction
+            )
+        ).isFalse()
     }
 
     fun testShouldDistinguishNonMatchingAccounts() {
@@ -69,11 +72,13 @@ class QifUtilTwoSidesOfTheSameTransferTest : TestCase() {
             .date(now)
             .amount(BigDecimal(-5))
             .build()!!
-        Truth.assertThat(twoSidesOfTheSameTransfer(
-            fromAccount,
-            fromTransaction,
-            toAccount,
-            toTransaction
-        )).isFalse()
+        Truth.assertThat(
+            twoSidesOfTheSameTransfer(
+                fromAccount,
+                fromTransaction,
+                toAccount,
+                toTransaction
+            )
+        ).isFalse()
     }
 }

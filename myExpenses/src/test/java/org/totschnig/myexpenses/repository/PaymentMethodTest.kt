@@ -13,7 +13,7 @@ import org.totschnig.myexpenses.db2.updatePaymentMethod
 import org.totschnig.myexpenses.model2.PaymentMethod
 
 @RunWith(RobolectricTestRunner::class)
-class PaymentMethodTest: BaseTestWithRepository() {
+class PaymentMethodTest : BaseTestWithRepository() {
     val context: Context
         get() = ApplicationProvider.getApplicationContext<MyApplication>()
 

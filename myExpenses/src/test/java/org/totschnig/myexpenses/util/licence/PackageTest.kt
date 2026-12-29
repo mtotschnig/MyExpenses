@@ -1,8 +1,6 @@
 package org.totschnig.myexpenses.util.licence
 
 import com.google.common.truth.Truth
-import org.junit.Assert.*
-
 import org.junit.Test
 
 class PackageTest {

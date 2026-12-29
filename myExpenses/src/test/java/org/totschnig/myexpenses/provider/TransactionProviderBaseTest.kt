@@ -4,7 +4,7 @@ import org.junit.Before
 import org.robolectric.Robolectric
 import org.totschnig.myexpenses.BaseTestWithRepository
 
-abstract class TransactionProviderBaseTest: BaseTestWithRepository() {
+abstract class TransactionProviderBaseTest : BaseTestWithRepository() {
     protected lateinit var provider: BaseTransactionProvider
     protected var accountId: Long = 0
 

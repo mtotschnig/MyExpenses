@@ -17,7 +17,9 @@ import org.totschnig.myexpenses.util.TextUtils.joinEnum
 internal class TextUtilsTest {
     @Suppress("unused")
     enum class TestEnum {
-        One, Two, Three
+        One,
+        Two,
+        Three
     }
 
     private val ctx = mock(Context::class.java).also {
@@ -71,25 +73,25 @@ internal class TextUtilsTest {
         assertThat(formatQifCategory("Main", "Sub")).isEqualTo("Main:Sub")
     }
 
-/*    @Test
-    fun getDisplayNameForScript() {
-        arrayOf("CN", "HK", "TW").forEach {
-        //arrayOf("ar", "bg", "ca", "cs", "da", "de", "el", "es", "eu", "fr", "hr", "hu", "it", "iw", "ja", "km", "kn", "ko", "ms", "pl", "pt", "ro", "ru", "si", "ta", "te", "tr", "uk", "vi").forEach {
-            val locale= Locale("zh", it)
-            //val locale = Locale(it)
-            println()
-            println(it)
-            println()
-            arrayOf("Latn", "Han", "Deva", "Jpan", "Kore").forEach {
-                println(
-                    "<string name=\"title_mlkit_${it.lowercase(Locale.ROOT)}\">ML Kit ${
-                        getDisplayNameForScript(
-                            locale,
-                            it
-                        )
-                    }</string>"
-                )
+    /*    @Test
+        fun getDisplayNameForScript() {
+            arrayOf("CN", "HK", "TW").forEach {
+            //arrayOf("ar", "bg", "ca", "cs", "da", "de", "el", "es", "eu", "fr", "hr", "hu", "it", "iw", "ja", "km", "kn", "ko", "ms", "pl", "pt", "ro", "ru", "si", "ta", "te", "tr", "uk", "vi").forEach {
+                val locale= Locale("zh", it)
+                //val locale = Locale(it)
+                println()
+                println(it)
+                println()
+                arrayOf("Latn", "Han", "Deva", "Jpan", "Kore").forEach {
+                    println(
+                        "<string name=\"title_mlkit_${it.lowercase(Locale.ROOT)}\">ML Kit ${
+                            getDisplayNameForScript(
+                                locale,
+                                it
+                            )
+                        }</string>"
+                    )
+                }
             }
-        }
-    }*/
+        }*/
 }

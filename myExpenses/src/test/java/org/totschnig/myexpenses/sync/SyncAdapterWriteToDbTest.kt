@@ -12,7 +12,7 @@ import org.totschnig.myexpenses.sync.json.TagInfo
 import org.totschnig.myexpenses.sync.json.TransactionChange
 
 @RunWith(RobolectricTestRunner::class)
-class SyncAdapterWriteToDbTest: BaseTestWithRepository() {
+class SyncAdapterWriteToDbTest : BaseTestWithRepository() {
     private lateinit var syncDelegate: SyncHandler
     private lateinit var ops: ArrayList<ContentProviderOperation>
 
@@ -26,7 +26,8 @@ class SyncAdapterWriteToDbTest: BaseTestWithRepository() {
     }
 
     private fun setupSyncWithFakeResolver() {
-        syncDelegate = SyncHandler(0, currencyContext["EUR"], 1, repository, currencyContext) { _, _ -> 1 }
+        syncDelegate =
+            SyncHandler(0, currencyContext["EUR"], 1, repository, currencyContext) { _, _ -> 1 }
     }
 
     @Test

@@ -1,8 +1,8 @@
 package org.totschnig.myexpenses.feature
 
 import com.google.common.truth.Truth.assertThat
-import org.junit.Test
 import kotlin.reflect.KClass
+import org.junit.Test
 
 class FeatureTest {
     @Test
@@ -19,8 +19,7 @@ class FeatureTest {
     }
 }
 
-
 fun getAllObjectInstances(sealedClass: KClass<out Feature>): List<Feature> =
     sealedClass.sealedSubclasses.flatMap { member ->
-    member.objectInstance?.let { listOf(it) } ?: getAllObjectInstances(member)
-}
+        member.objectInstance?.let { listOf(it) } ?: getAllObjectInstances(member)
+    }

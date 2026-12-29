@@ -7,7 +7,6 @@ import org.junit.runner.RunWith
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.dialog.LicenceKeyDialogFragment
 
-
 @RunWith(AndroidJUnit4::class)
 class LicenceKeyDialogFragmentTest {
     @Test

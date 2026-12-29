@@ -89,7 +89,7 @@ class RepositoryCategoryTest : BaseTestWithRepository() {
     fun ensureCategoryNew() {
         val categoryInfo =
             CategoryInfo(label = "Main", icon = "food", uuid = "uuid", color = Color.RED)
-        val (id, created) = repository.ensureCategory(categoryInfo, null)
+        val [id, created] = repository.ensureCategory(categoryInfo, null)
         assertThat(created).isTrue()
         with(repository.loadCategory(id)!!) {
             assertThat(label).isEqualTo("Main")
@@ -105,7 +105,7 @@ class RepositoryCategoryTest : BaseTestWithRepository() {
         val existing = repository.saveCategory(category)!!
         val categoryInfo =
             CategoryInfo(label = "Main", icon = "food", uuid = "uuid", color = Color.RED)
-        val (id, created) = repository.ensureCategory(categoryInfo, null)
+        val [id, created] = repository.ensureCategory(categoryInfo, null)
         assertThat(created).isFalse()
         assertThat(id).isEqualTo(existing)
     }
@@ -116,7 +116,7 @@ class RepositoryCategoryTest : BaseTestWithRepository() {
         val existing = repository.saveCategory(category)!!
         val categoryInfo =
             CategoryInfo(label = "New", icon = "apple", uuid = "uuid", color = Color.RED)
-        val (id, created) = repository.ensureCategory(categoryInfo, null)
+        val [id, created] = repository.ensureCategory(categoryInfo, null)
         assertThat(created).isFalse()
         assertThat(id).isEqualTo(existing)
         with(repository.loadCategory(existing)!!) {
@@ -133,7 +133,7 @@ class RepositoryCategoryTest : BaseTestWithRepository() {
         val existing = repository.saveCategory(category)!!
         val categoryInfo =
             CategoryInfo(label = "Main", icon = "food", uuid = "uuid2", color = Color.RED)
-        val (id, created) = repository.ensureCategory(categoryInfo, null)
+        val [id, created] = repository.ensureCategory(categoryInfo, null)
         assertThat(created).isFalse()
         assertThat(id).isEqualTo(existing)
         with(repository.loadCategory(existing)!!) {
@@ -147,7 +147,7 @@ class RepositoryCategoryTest : BaseTestWithRepository() {
         val existing = repository.saveCategory(category)!!
         val categoryInfo =
             CategoryInfo(label = "Main", icon = "food", uuid = "uuid1", color = Color.RED)
-        val (id, created) = repository.ensureCategory(categoryInfo, null)
+        val [id, created] = repository.ensureCategory(categoryInfo, null)
         assertThat(created).isFalse()
         assertThat(id).isEqualTo(existing)
         with(repository.loadCategory(existing)!!) {
@@ -161,7 +161,7 @@ class RepositoryCategoryTest : BaseTestWithRepository() {
         val existing = repository.saveCategory(category)!!
         val categoryInfo =
             CategoryInfo(label = "Main", icon = "food", uuid = "uuid1:uuid2", color = Color.RED)
-        val (id, created) = repository.ensureCategory(categoryInfo, null)
+        val [id, created] = repository.ensureCategory(categoryInfo, null)
         assertThat(created).isFalse()
         assertThat(id).isEqualTo(existing)
         with(repository.loadCategory(existing)!!) {
@@ -175,7 +175,7 @@ class RepositoryCategoryTest : BaseTestWithRepository() {
         val existing = repository.saveCategory(category)!!
         val categoryInfo =
             CategoryInfo(label = "Main", icon = "food", uuid = "uuid1:uuid2", color = Color.RED)
-        val (id, created) = repository.ensureCategory(categoryInfo, null)
+        val [id, created] = repository.ensureCategory(categoryInfo, null)
         assertThat(created).isFalse()
         assertThat(id).isEqualTo(existing)
         with(repository.loadCategory(existing)!!) {

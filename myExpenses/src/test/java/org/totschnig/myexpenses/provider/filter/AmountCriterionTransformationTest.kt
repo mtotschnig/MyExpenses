@@ -39,31 +39,52 @@ class AmountCriterionTransformationTest(
         @Parameterized.Parameters(name = "input={0},{1},{2},{3}->{4}")
         fun data() = listOf(
             arrayOf(
-                Operation.EQ, true, 100L, null,
+                Operation.EQ,
+                true,
+                100L,
+                null,
                 AmountCriterion(Operation.EQ, listOf(100L), CURRENCY, true)
             ),
             arrayOf(
-                Operation.GTE, true, 100L, null,
+                Operation.GTE,
+                true,
+                100L,
+                null,
                 AmountCriterion(Operation.GTE, listOf(100L), CURRENCY, true)
             ),
             arrayOf(
-                Operation.GTE, false, 100L, null,
+                Operation.GTE,
+                false,
+                100L,
+                null,
                 AmountCriterion(Operation.LTE, listOf(-100L), CURRENCY, false)
             ),
             arrayOf(
-                Operation.LTE, true, 100L, null,
+                Operation.LTE,
+                true,
+                100L,
+                null,
                 AmountCriterion(Operation.BTW, listOf(0L, 100L), CURRENCY, true)
             ),
             arrayOf(
-                Operation.LTE, false, 100L, null,
+                Operation.LTE,
+                false,
+                100L,
+                null,
                 AmountCriterion(Operation.BTW, listOf(-100L, 0), CURRENCY, false)
             ),
             arrayOf(
-                Operation.BTW, true, 100L, 200L,
+                Operation.BTW,
+                true,
+                100L,
+                200L,
                 AmountCriterion(Operation.BTW, listOf(100L, 200L), CURRENCY, true)
             ),
             arrayOf(
-                Operation.BTW, false, 100L, 200L,
+                Operation.BTW,
+                false,
+                100L,
+                200L,
                 AmountCriterion(Operation.BTW, listOf(-200L, -100L), CURRENCY, false)
             )
         )

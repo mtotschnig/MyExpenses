@@ -2,13 +2,13 @@ package org.totschnig.myexpenses.viewmodel
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.Observer
-import org.totschnig.myexpenses.BaseTestWithRepository
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.TimeoutException
+import org.totschnig.myexpenses.BaseTestWithRepository
 
-open class BaseViewModelTest: BaseTestWithRepository() {
-    //from https://github.com/googlecodelabs/android-testing
+open class BaseViewModelTest : BaseTestWithRepository() {
+    // from https://github.com/googlecodelabs/android-testing
     fun <T> LiveData<T>.getOrAwaitValue(
         time: Long = 2,
         timeUnit: TimeUnit = TimeUnit.SECONDS,
@@ -32,7 +32,6 @@ open class BaseViewModelTest: BaseTestWithRepository() {
             if (!latch.await(time, timeUnit)) {
                 throw TimeoutException("LiveData value was never set.")
             }
-
         } finally {
             this.removeObserver(observer)
         }

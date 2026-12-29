@@ -56,7 +56,7 @@ class SyncAdapterMergeUpdatesTest : SyncAdapterBaseTest() {
             syncDelegate.mergeUpdates(changes)
             Assert.fail("Expected IllegalStateException to be thrown")
         } catch (_: IllegalStateException) {
-            //expected
+            // expected
         }
     }
 
@@ -96,7 +96,6 @@ class SyncAdapterMergeUpdatesTest : SyncAdapterBaseTest() {
                 comment = comment1
             )
         )
-
 
         val merge = syncDelegate.mergeUpdates(changes)
         assertThat(merge.comment).isEqualTo(comment2)

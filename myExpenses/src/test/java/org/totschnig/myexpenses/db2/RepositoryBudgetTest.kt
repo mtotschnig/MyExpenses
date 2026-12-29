@@ -92,7 +92,9 @@ class RepositoryBudgetTest : BaseTestWithRepository() {
                 put(KEY_YEAR, 2025)
                 put(KEY_SECOND_GROUP, 3)
                 put(KEY_BUDGET_ROLLOVER_PREVIOUS, 50)
-            }, null, null
+            },
+            null,
+            null
         )
         assertThat(
             repository.budgetAllocation(budgetId, 2025, 3)

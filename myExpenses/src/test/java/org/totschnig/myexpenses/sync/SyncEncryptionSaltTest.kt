@@ -75,6 +75,7 @@ class SyncEncryptionSaltTest {
             "",
             true
         )
+
         fun read(name: String) = readFileContents(true, name, true)
 
         override fun getResInAccountDir(resourceName: String) =
@@ -89,12 +90,19 @@ class SyncEncryptionSaltTest {
             throw UnsupportedOperationException()
 
         override fun writeAccount(account: Account, update: Boolean) = Unit
+
         override fun readAccountMetaData(): Result<AccountMetaData> = Result.failure(IOException())
+
         override fun resetAccountData(uuid: String) = Unit
+
         override fun getCollection(collectionName: String, require: Boolean): String? = null
+
         override fun childrenForCollection(folder: String?): Collection<String> = emptyList()
+
         override fun nameForResource(resource: String) = resource.substringAfterLast('/')
+
         override fun isCollection(resource: String) = false
+
         override fun getInputStream(resource: String): InputStream =
             ByteArrayInputStream(files[resource] ?: throw IOException(resource))
     }

@@ -42,16 +42,17 @@ class CategoryTreeTest : BaseTestWithRepository() {
     }
 
     private fun runDepthTest() {
-
         contentResolver.query(
             TransactionProvider.DUAL_URI,
             arrayOf("sqlite_version()"),
-            null, null, null
+            null,
+            null,
+            null
         )?.use {
             if (it.moveToFirst()) {
-                //Ideally the test would run with SQLite version 3.50, which was affected by
-                //https://github.com/mtotschnig/MyExpenses/issues/1883
-                //Unfortunately Robolectric's SDK 36 implementation still uses 3.44.3
+                // Ideally the test would run with SQLite version 3.50, which was affected by
+                // https://github.com/mtotschnig/MyExpenses/issues/1883
+                // Unfortunately Robolectric's SDK 36 implementation still uses 3.44.3
                 println("Testing with SQLite Version: ${it.getString(0)}")
             }
         }
@@ -62,7 +63,10 @@ class CategoryTreeTest : BaseTestWithRepository() {
 
         contentResolver.query(
             BaseTransactionProvider.CATEGORY_DEPTH_URI,
-            null, null, null, null
+            null,
+            null,
+            null,
+            null
         ).useAndAssert {
             movesToFirst()
             hasInt(0, 3)
