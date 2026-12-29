@@ -4,6 +4,7 @@ import android.app.Activity
 
 interface AdHandlerFactory {
     suspend fun isPrivacyOptionsRequired(activity: Activity) = false
+
     val isAdDisabled: Boolean
         get() = true
 

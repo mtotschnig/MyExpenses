@@ -50,9 +50,13 @@ class FeatureViewModel(application: Application) : AndroidViewModel(application)
 
     sealed class FeatureState {
         class Error(val throwable: Throwable, val feature: Feature? = null) : FeatureState()
+
         class FeatureLoading(val feature: Feature) : FeatureState()
+
         class LanguageLoading(val language: String) : FeatureState()
+
         class FeatureAvailable(val feature: Feature) : FeatureState()
+
         class LanguageAvailable(val language: String) : FeatureState()
     }
 

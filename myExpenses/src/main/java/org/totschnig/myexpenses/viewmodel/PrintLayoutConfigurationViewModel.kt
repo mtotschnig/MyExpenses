@@ -67,6 +67,7 @@ sealed class SimpleField(@StringRes val label: Int) : Field() {
 data object Date : SimpleField(R.string.date) {
     @IgnoredOnParcel
     const val KEY_IS_TIME_FIELD = "isTimeField"
+
     override fun toString(context: Context, extra: Bundle?): String {
         val isTimeField = extra?.getBoolean(KEY_IS_TIME_FIELD) == true
         return if (isTimeField) context.getString(R.string.time) else super.toString(context, extra)

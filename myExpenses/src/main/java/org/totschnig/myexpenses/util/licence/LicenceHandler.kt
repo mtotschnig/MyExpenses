@@ -83,6 +83,7 @@ open class LicenceHandler(
     protected val addOnFeatures: MutableSet<ContribFeature> = mutableSetOf()
 
     val currencyUnit: CurrencyUnit = CurrencyUnit("EUR", "€", 2)
+
     fun hasValidKey() = hasOurLicence
 
     // called from PlayStoreLicenceHandler
@@ -348,7 +349,8 @@ open class LicenceHandler(
         val button = aPackage.payPalButtonId(isSandbox)
 
         @Suppress("ktlint:standard:max-line-length")
-        var uri = "https://$host/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=$button&on0=$option&os0=$name&lc=$paypalLocale&currency_code=EUR"
+        var uri =
+            "https://$host/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=$button&on0=$option&os0=$name&lc=$paypalLocale&currency_code=EUR"
         prefHandler.getString(PrefKey.LICENCE_EMAIL, null)?.let {
             uri += "&custom=" + Uri.encode(it)
         }
@@ -568,6 +570,7 @@ open class LicenceHandler(
         private const val LICENSE_VALID_UNTIL_KEY = "licence_valid_until"
         const val TAG = "LicenceHandler"
         const val TRIAL_DURATION_DAYS = 60L
+
         fun log(): Timber.Tree = Timber.tag(TAG)
     }
 }

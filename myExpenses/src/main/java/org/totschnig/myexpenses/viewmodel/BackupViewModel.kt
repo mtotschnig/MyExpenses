@@ -23,7 +23,9 @@ class BackupViewModel(application: Application) : ContentResolvingAndroidViewMod
 
     sealed class BackupState {
         class Prepared(val appDir: Result<DocumentFile>) : BackupState()
+
         object Running : BackupState()
+
         class Completed(
             val result:
             Result<Triple<DocumentFile, String, Either<List<DocumentFile>, List<Boolean>>>>
@@ -47,7 +49,7 @@ class BackupViewModel(application: Application) : ContentResolvingAndroidViewMod
                         prefHandler,
                         syncBackend,
                         lenientMode
-                    ).mapCatching { (backupFile, oldBackups) ->
+                    ).mapCatching { [backupFile, oldBackups] ->
                         val requireConfirmation =
                             prefHandler.getBoolean(PrefKey.PURGE_BACKUP_REQUIRE_CONFIRMATION, true)
                         val extraData = if (requireConfirmation || oldBackups.isEmpty()) {

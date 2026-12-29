@@ -244,6 +244,7 @@ open class ContentResolvingAndroidViewModel(application: Application) :
 
     sealed class DeleteState {
         data class DeleteProgress(val count: Int, val total: Int) : DeleteState()
+
         data class DeleteComplete(val success: Int, val failure: Int) : DeleteState()
     }
 
@@ -458,7 +459,7 @@ open class ContentResolvingAndroidViewModel(application: Application) :
         linkColumn: String,
         tableName: String
     ): Pair<String?, Array<String>?> {
-        val (filterText, filterColumn) = filter ?: (null to null)
+        val [filterText, filterColumn] = filter ?: (null to null)
         val filterSelection =
             if (filterText.isNullOrEmpty()) null else "$filterColumn LIKE ?"
         val filterSelectionArgs: Array<String>? = if (filterText.isNullOrEmpty()) {
@@ -468,7 +469,7 @@ open class ContentResolvingAndroidViewModel(application: Application) :
         }
         val accountId: Long? = savedStateHandle[KEY_ACCOUNTID]
         val isV2 = savedStateHandle.contains(KEY_ACCOUNT_GROUPING)
-        val (accountSelection, accountSelectionArgs) = if (accountId == null) {
+        val [accountSelection, accountSelectionArgs] = if (accountId == null) {
             if (isV2) {
                 val accountGrouping =
                     AccountGrouping.valueOf(savedStateHandle[KEY_ACCOUNT_GROUPING]!!)

@@ -56,6 +56,7 @@ interface AdHandlerBase {
 
 interface AdHandlerV2 : AdHandlerBase {
     fun maybeRequestNewInterstitial(context: Context) {}
+
     fun onEditTransactionResult(context: Activity): Boolean = false
 
     @Composable

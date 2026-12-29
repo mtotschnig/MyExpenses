@@ -86,12 +86,17 @@ sealed class BaseAccount : DataBaseAccount() {
     abstract val currencyUnit: CurrencyUnit
     abstract val type: AccountType
     abstract val flag: AccountFlag
+
     abstract fun toPageAccount(context: Context): PageAccount
+
     abstract fun color(resources: Resources): Int
+
     abstract val total: Long?
     abstract val currentBalance: Long?
     abstract val equivalentTotal: Long?
+
     abstract fun labelV2(context: Context): String
+
     fun aggregateColor(resources: Resources) =
         ResourcesCompat.getColor(resources, R.color.colorAggregate, null)
 

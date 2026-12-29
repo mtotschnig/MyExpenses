@@ -51,6 +51,7 @@ sealed class LoadingState {
     data object Loading : LoadingState()
 
     sealed class Result : LoadingState()
+
     class Data(val data: Category) : Result()
 
     class Empty(val hasUnfiltered: Boolean) : Result()

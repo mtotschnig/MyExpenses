@@ -107,10 +107,15 @@ class PlannerViewModel(application: Application) : ContentResolvingAndroidViewMo
     private val title = MutableLiveData<CharSequence>()
     private val updates = MutableLiveData<PlanInstanceUpdate>()
     private val bulkCompleted = MutableLiveData<Event<List<PlanInstance>>>()
+
     fun getInstances(): LiveData<Event<Pair<Boolean, List<PlanInstance>>>> = instances
+
     fun getTitle(): LiveData<CharSequence> = title
+
     fun getUpdates(): LiveData<PlanInstanceUpdate> = updates
+
     fun getBulkCompleted(): LiveData<Event<List<PlanInstance>>> = bulkCompleted
+
     fun loadInstances(later: Boolean? = null) {
         // Construct the query with the desired date range.
         val startMonth: Month

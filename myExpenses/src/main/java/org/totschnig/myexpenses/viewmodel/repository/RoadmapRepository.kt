@@ -51,6 +51,7 @@ class RoadmapRepository @Inject constructor(
     }
 
     private val data = MutableLiveData<List<Issue>?>()
+
     fun getData(): LiveData<List<Issue>?> = data
 
     fun getLastVote(): LiveData<Vote?> = liveData {

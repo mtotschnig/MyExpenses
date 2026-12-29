@@ -6,7 +6,9 @@ import org.totschnig.myexpenses.util.licence.LicenceStatus
 
 interface Tracker {
     fun init(context: Context, licenceStatus: LicenceStatus?)
+
     fun logEvent(eventName: String, params: Bundle?)
+
     fun setEnabled(enabled: Boolean)
 
     fun trackCommand(command: String) {

@@ -479,7 +479,9 @@ class AmountInput(context: Context, attrs: AttributeSet?) : ConstraintLayout(con
 
     interface Host {
         fun showCalculator(amount: BigDecimal?, id: Int)
+
         fun setFocusAfterRestoreInstanceState(focusView: Pair<Int, Int>?)
+
         fun onCurrencySelectionChanged(currencyUnit: CurrencyUnit)
     }
 

@@ -13,12 +13,19 @@ import timber.log.Timber
 
 interface CrashHandler {
     fun onAttachBaseContext(application: MyApplication) {}
+
     suspend fun setupLogging(context: Context) {}
+
     fun putCustomData(key: String, value: String) {}
+
     fun setEnabled(enabled: Boolean) {}
+
     fun setUserEmail(email: String?) {}
+
     fun addBreadcrumb(breadcrumb: String) {}
+
     fun initProcess(context: Context, syncService: Boolean) {}
+
     fun getInfo(): Pair<String, String>? = null
 
     companion object {

@@ -18,6 +18,7 @@ import org.totschnig.myexpenses.provider.filter.NULL_ITEM_ID
 
 sealed class LoadState {
     object Loading : LoadState()
+
     class Result(val items: List<DataHolder>) : LoadState()
 }
 

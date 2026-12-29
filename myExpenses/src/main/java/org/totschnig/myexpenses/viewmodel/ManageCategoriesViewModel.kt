@@ -138,6 +138,7 @@ class ManageCategoriesViewModel(application: Application, savedStateHandle: Save
 
     val defaultSort = Sort.USAGES
     val sortOrder = MutableStateFlow(defaultSort)
+
     fun setSortOrder(sort: Sort) {
         sortOrder.value = sort
     }
@@ -150,8 +151,8 @@ class ManageCategoriesViewModel(application: Application, savedStateHandle: Save
     ) { type, filter, sort ->
         Timber.d("new emission: $type/$filter/$sort")
         Triple(type, filter, sort)
-    }.flatMapLatest { (type, filter, sortOrder) ->
-        val (selection, selectionArgs) = joinQueryAndAccountFilter(
+    }.flatMapLatest { [type, filter, sortOrder] ->
+        val [selection, selectionArgs] = joinQueryAndAccountFilter(
             null,
             savedStateHandle,
             KEY_CATID,
@@ -543,9 +544,11 @@ class ManageCategoriesViewModel(application: Application, savedStateHandle: Save
                 .fold(
                     onSuccess = { list ->
                         try {
-                            "Imported ${list.sumOf {
-                                repository.ensureCategoryTree(it)
-                            }} categories"
+                            "Imported ${
+                                list.sumOf {
+                                    repository.ensureCategoryTree(it)
+                                }
+                            } categories"
                         } catch (e: Exception) {
                             e.safeMessage
                         }

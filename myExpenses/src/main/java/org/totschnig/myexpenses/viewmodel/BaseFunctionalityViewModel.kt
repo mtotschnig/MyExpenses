@@ -44,7 +44,7 @@ import timber.log.Timber
 
 class BaseFunctionalityViewModel(application: Application) :
     ContentResolvingAndroidViewModel(application) {
-    enum class Scheme { MAILTO, HTTP, HTTPS; }
+    enum class Scheme { MAILTO, HTTP, HTTPS }
 
     @Inject
     lateinit var okHttpBuilder: OkHttpClient.Builder
@@ -54,6 +54,7 @@ class BaseFunctionalityViewModel(application: Application) :
 
     private val _shareResult: MutableStateFlow<Result<Scheme?>?> = MutableStateFlow(null)
     val shareResult: StateFlow<Result<Scheme?>?> = _shareResult
+
     fun messageShown() {
         _shareResult.update {
             null
@@ -150,7 +151,7 @@ class BaseFunctionalityViewModel(application: Application) :
                         }
                     }
 
-                credentials?.let { (username, password) ->
+                credentials?.let { [username, password] ->
                     builder.header("Authorization", Credentials.basic(username, password))
                 }
 

@@ -185,6 +185,7 @@ const val PAGE_SIZE = 150
 
 sealed class ResolvedExtraInfo {
     data class Split(val items: List<Pair<String, String?>>) : ResolvedExtraInfo()
+
     data class Trade(val trade: org.totschnig.myexpenses.viewmodel.data.Trade) : ResolvedExtraInfo()
 }
 
@@ -584,7 +585,7 @@ open class MyExpensesViewModel(
 
     val List<FullAccount>.withNaturalSort: List<FullAccount>
         get() = if (sortOrderAccounts == Sort.LABEL) {
-            val (aggregates, nonAggregates) = partition { it.isAggregate }
+            val [aggregates, nonAggregates] = partition { it.isAggregate }
             nonAggregates.safeSortedWith(compareBy(getNaturalComparator()) { it.label }) +
                 aggregates
         } else {
@@ -1023,7 +1024,7 @@ open class MyExpensesViewModel(
         ) {
             return false
         }
-        val (transaction1, transaction2) = selection
+        val [transaction1, transaction2] = selection
         return transaction1.accountId != transaction2.accountId && (
             transaction1.amount.amountMinor == -transaction2.amount.amountMinor ||
                 transaction1.amount.currencyUnit.code !=
@@ -1080,7 +1081,7 @@ open class MyExpensesViewModel(
         viewModelScope.launch(coroutineContext()) {
             publishPdfResult(
                 AppDirHelper.checkAppDir(getApplication()).mapCatching {
-                    val (date, accounts) = accountsForBalanceSheet.first()
+                    val [date, accounts] = accountsForBalanceSheet.first()
                     balanceSheetPdfGenerator.generatePdf(
                         context = localizedContext,
                         destDir = it,
@@ -1111,6 +1112,7 @@ open class MyExpensesViewModel(
 
     companion object {
         fun prefNameForCriteriaLegacy(accountId: Long) = "filter_%s_$accountId"
+
         fun prefNameForCriteria(accountId: Long) = "filter_$accountId"
     }
 }

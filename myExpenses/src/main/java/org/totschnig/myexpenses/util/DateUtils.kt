@@ -78,6 +78,7 @@ fun getDateTimeFormatter(context: Context, shortYear: Boolean = false): DateTime
 } ?: DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT)
 
 fun LocalDate.toStartOfDayEpoch(): Long = atTime(LocalTime.MIN).toEpoch()
+
 fun LocalDate.toEndOfDayEpoch(): Long = atTime(LocalTime.MAX).toEpoch()
 
 @SuppressLint("SimpleDateFormat")

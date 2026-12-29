@@ -23,7 +23,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.activity.SortDelegate
@@ -93,6 +92,7 @@ class BudgetViewModel2(application: Application, savedStateHandle: SavedStateHan
 
     private val editRollOver = mutableStateOf(false)
     private var duringRollOverSave = false
+
     fun startRollOverEdit(): Boolean {
         if (duringRollOverSave) return false
         editRollOver.value = true
@@ -188,7 +188,7 @@ class BudgetViewModel2(application: Application, savedStateHandle: SavedStateHan
                 whereFilter
             )
         }.combine(budgetFlow) { tuple, budget -> tuple to budget }
-            .flatMapLatest { (tuple, budget) ->
+            .flatMapLatest { [tuple, budget] ->
                 val (accountInfo, aggregateNeutral, allocatedOnly, grouping, whereFilter) = tuple
                 categoryTreeWithSum(
                     accountInfo = accountInfo,
@@ -287,7 +287,7 @@ class BudgetViewModel2(application: Application, savedStateHandle: SavedStateHan
         val nextGrouping = nextGrouping()!!
         val ops = ArrayList<ContentProviderOperation>()
         rollOverList.forEach {
-            val (categoryId, rollOver) = it
+            val [categoryId, rollOver] = it
             val budgetAllocationUri =
                 BaseTransactionProvider.budgetAllocationUri(budget.id, categoryId)
             ops.add(

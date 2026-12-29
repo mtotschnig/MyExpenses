@@ -24,12 +24,14 @@ class VersionInfo(val code: Int, val name: String, val tickets: String? = null) 
 
     @IgnoredOnParcel
     val nameCondensed = name.replace(".", "")
+
     fun getChanges(ctx: Context, withContributors: Boolean = true): Array<String>? {
         if (tickets != null) {
             return tickets.split(",").map { it.trim() }.filter { it.isNotEmpty() }
                 .map { if (it.all { c -> c.isDigit() }) "#$it" else it }.toTypedArray()
         }
         val res = ctx.resources
+
         fun t(resId: Int) = ctx.getString(resId)
 
         @Suppress("ktlint:standard:argument-list-wrapping")

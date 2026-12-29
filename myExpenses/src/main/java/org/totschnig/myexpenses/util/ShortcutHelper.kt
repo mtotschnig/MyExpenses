@@ -25,6 +25,7 @@ object ShortcutHelper {
     const val ID_TRANSACTION = "transaction"
     const val ID_TRANSFER = "transfer"
     const val ID_SPLIT = "split"
+
     fun idTemplate(templateId: Long) = "template-$templateId"
 
     fun createIntentForNewSplit(context: Context) =

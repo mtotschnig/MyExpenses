@@ -72,6 +72,7 @@ class RestoreViewModel(application: Application) : ContentResolvingAndroidViewMo
     private val _permissionRequested = MutableLiveData<Unit?>(null)
     val permissionRequested: LiveData<Unit?> = _permissionRequested
     var permissionRequestFuture: CompletableDeferred<Boolean>? = null
+
     fun submitPermissionRequestResult(granted: Boolean) {
         permissionRequestFuture?.complete(granted)
     }
@@ -432,7 +433,7 @@ class RestoreViewModel(application: Application) : ContentResolvingAndroidViewMo
                                     backupFiles.firstOrNull { it.name == fileName }
                                         ?.let { it to it.nameWithoutExtension }
                                 }
-                                )?.let { (image, fileName) ->
+                                )?.let { [image, fileName] ->
                                 val restoredImage = PictureDirHelper.getOutputMediaFile(
                                     fileName = fileName,
                                     temp = false,

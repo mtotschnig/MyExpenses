@@ -23,6 +23,7 @@ import org.totschnig.myexpenses.provider.getLong
 sealed interface HeaderDataResult
 
 object HeaderDataEmpty : HeaderDataResult
+
 object HeaderDataError : HeaderDataResult
 
 data class HeaderData(

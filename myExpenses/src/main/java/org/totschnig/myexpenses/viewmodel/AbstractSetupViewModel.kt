@@ -61,5 +61,6 @@ abstract class AbstractSetupViewModel(
     }
 
     abstract suspend fun getFolders(): List<Pair<String, String>>
+
     abstract suspend fun createFolderBackground(label: String): Pair<String, String>
 }

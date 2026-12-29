@@ -215,6 +215,7 @@ class BudgetWidget : BaseWidget(PrefKey.PROTECTION_ENABLE_BUDGET_WIDGET) {
                 } else {
                     setViewVisibility(R.id.todayMarkerContainer, View.GONE)
                 }
+
                 fun amountFormatted(amount: Long) =
                     currencyFormatter.convAmount(amount, currencyContext[budgetInfo.currency])
                 if (summaryVisibility == View.VISIBLE) {

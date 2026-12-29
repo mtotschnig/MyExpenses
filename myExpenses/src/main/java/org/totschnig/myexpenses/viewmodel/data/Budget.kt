@@ -134,7 +134,9 @@ data class Budget(
     }
 
     private fun startIso(): String = start!!.format(ISO_LOCAL_DATE)
+
     private fun endIso(): String = end!!.format(ISO_LOCAL_DATE)
+
     fun durationAsSqlFilter() =
         "$KEY_DATE BETWEEN ${start!!.toStartOfDayEpoch()}  AND ${end!!.toEndOfDayEpoch()}"
 
