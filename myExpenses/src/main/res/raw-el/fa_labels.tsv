@@ -1,0 +1,2063 @@
+# Font Awesome Free 7.3.1
+# Locale: el
+# Format: key<TAB>label (category labels are prefixed with 'category:')
+category:accessibility	Προσβασιμότητα
+category:alert	Ειδοποιήσεις
+category:alphabet	Αλφάβητο
+category:animals	Ζώα
+category:arrows	Βέλη
+category:astronomy	Αστρονομία
+category:automotive	Αυτοκίνηση
+category:buildings	Κτίρια
+category:business	Επιχειρήσεις
+category:camping	Κάμπινγκ
+category:charity	Φιλανθρωπία
+category:charts-diagrams	Γραφήματα και διαγράμματα
+category:childhood	Παιδική ηλικία
+category:clothing-fashion	Ρούχα και μόδα
+category:coding	Προγραμματισμός
+category:communication	Επικοινωνία
+category:connectivity	Συνδεσιμότητα
+category:construction	Κατασκευές
+category:design	Σχεδιασμός
+category:devices-hardware	Συσκευές και υλικό
+category:disaster	Καταστροφές και κρίσεις
+category:editing	Επεξεργασία
+category:education	Εκπαίδευση
+category:emoji	Emoji
+category:energy	Ενέργεια
+category:files	Αρχεία
+category:film-video	Ταινίες και βίντεο
+category:food-beverage	Φαγητό και ποτά
+category:fruits-vegetables	Φρούτα και λαχανικά
+category:gaming	Παιχνίδια
+category:gender	Φύλα
+category:halloween	Χάλοουιν
+category:hands	Χέρια
+category:holidays	Γιορτές
+category:household	Νοικοκυριό
+category:humanitarian	Ανθρωπιστική βοήθεια
+category:logistics	Εφοδιαστική
+category:maps	Χάρτες
+category:maritime	Ναυτιλία
+category:marketing	Μάρκετινγκ
+category:mathematics	Μαθηματικά
+category:media-playback	Αναπαραγωγή πολυμέσων
+category:medical-health	Ιατρική και υγεία
+category:money	Χρήματα
+category:moving	Μετακόμιση
+category:music-audio	Μουσική και ήχος
+category:nature	Φύση
+category:numbers	Αριθμοί
+category:photos-images	Φωτογραφίες και εικόνες
+category:political	Πολιτική
+category:punctuation-symbols	Στίξη και σύμβολα
+category:religion	Θρησκεία
+category:science	Επιστήμη
+category:science-fiction	Επιστημονική φαντασία
+category:security	Ασφάλεια
+category:shapes	Σχήματα
+category:shopping	Αγορές
+category:social	Κοινωνικά δίκτυα
+category:spinners	Δείκτες φόρτωσης
+category:sports-fitness	Αθλητισμός και γυμναστική
+category:text-formatting	Μορφοποίηση κειμένου
+category:time	Χρόνος
+category:toggle	Διακόπτες
+category:transportation	Μεταφορές
+category:travel-hotel	Ταξίδια και ξενοδοχεία
+category:users-people	Χρήστες και άτομα
+category:weather	Καιρός
+category:writing	Γραφή
+0	0
+1	1
+2	2
+3	3
+4	4
+5	5
+6	6
+7	7
+8	8
+9	9
+42-group	42 Group
+500px	500px
+a	A
+a11y-project	A11y Project
+accessible-icon	Accessible Icon
+accusoft	Accusoft
+address-book	Βιβλίο διευθύνσεων
+address-card	Κάρτα διεύθυνσης
+adn	Adn
+adversal	Adversal
+affiliatetheme	Affiliatetheme
+airbnb	Airbnb
+alarm-clock	Ξυπνητήρι
+algolia	Algolia
+align-center	Στοίχιση στο κέντρο
+align-justify	Πλήρης στοίχιση
+align-left	Στοίχιση αριστερά
+align-right	Στοίχιση δεξιά
+alipay	Alipay
+amazon	Amazon
+amazon-pay	Amazon Pay
+amilia	Amilia
+anchor	Άγκυρα
+anchor-circle-check	Άγκυρα με επιβεβαίωση
+anchor-circle-exclamation	Άγκυρα με θαυμαστικό
+anchor-circle-xmark	Άγκυρα με X
+anchor-lock	Άγκυρα με λουκέτο
+android	Android
+angellist	Angellist
+angle-down	Γωνία κάτω
+angle-left	Γωνία αριστερά
+angle-right	Γωνία δεξιά
+angle-up	Γωνία πάνω
+angles-down	Γωνίες κάτω
+angles-left	Γωνίες αριστερά
+angles-right	Γωνίες δεξιά
+angles-up	Γωνίες πάνω
+angrycreative	Angrycreative
+angular	Angular
+ankh	Ανκχ
+app-store	App Store
+app-store-ios	App Store Ios
+apper	Apper
+apple	Apple
+apple-pay	Apple Pay
+apple-whole	Μήλο
+aquarius	Υδροχόος
+arch-linux	Arch Linux
+archway	Αψίδα
+aries	Κριός
+arrow-down	Βέλος κάτω
+arrow-down-1-9	Βέλος κάτω 1-9
+arrow-down-9-1	Βέλος κάτω 9-1
+arrow-down-a-z	Βέλος κάτω A-Z
+arrow-down-long	Βέλος κάτω μακρύ
+arrow-down-short-wide	Βέλος κάτω μικρό-μεγάλο
+arrow-down-up-across-line	Βέλη πάνω-κάτω σε γραμμή
+arrow-down-up-lock	Βέλη πάνω-κάτω με λουκέτο
+arrow-down-wide-short	Βέλος κάτω μεγάλο-μικρό
+arrow-down-z-a	Βέλος κάτω Z-A
+arrow-left	Βέλος αριστερά
+arrow-left-long	Βέλος αριστερά μακρύ
+arrow-pointer	Δείκτης βέλους
+arrow-right	Βέλος δεξιά
+arrow-right-arrow-left	Βέλη δεξιά και αριστερά
+arrow-right-from-bracket	Βέλος δεξιά από αγκύλη
+arrow-right-long	Βέλος δεξιά μακρύ
+arrow-right-to-bracket	Βέλος δεξιά σε αγκύλη
+arrow-right-to-city	Βέλος προς πόλη
+arrow-rotate-left	Βέλος περιστροφής αριστερά
+arrow-rotate-right	Βέλος περιστροφής δεξιά
+arrow-trend-down	Βέλος πτωτικής τάσης
+arrow-trend-up	Βέλος ανοδικής τάσης
+arrow-turn-down	Βέλος στροφής κάτω
+arrow-turn-up	Βέλος στροφής πάνω
+arrow-up	Βέλος πάνω
+arrow-up-1-9	Βέλος πάνω 1-9
+arrow-up-9-1	Βέλος πάνω 9-1
+arrow-up-a-z	Βέλος πάνω A-Z
+arrow-up-from-bracket	Βέλος πάνω από αγκύλη
+arrow-up-from-ground-water	Βέλος από υπόγεια ύδατα
+arrow-up-from-water-pump	Βέλος από αντλία νερού
+arrow-up-long	Βέλος πάνω μακρύ
+arrow-up-right-dots	Βέλος πάνω-δεξιά με κουκκίδες
+arrow-up-right-from-square	Βέλος πάνω-δεξιά από τετράγωνο
+arrow-up-short-wide	Βέλος πάνω μικρό-μεγάλο
+arrow-up-wide-short	Βέλος πάνω μεγάλο-μικρό
+arrow-up-z-a	Βέλος πάνω Z-A
+arrows-down-to-line	Βέλη κάτω προς γραμμή
+arrows-down-to-people	Βέλη κάτω προς άτομα
+arrows-left-right	Βέλη αριστερά-δεξιά
+arrows-left-right-to-line	Βέλη αριστερά-δεξιά σε γραμμή
+arrows-rotate	Βέλη περιστροφής
+arrows-spin	Βέλη κυκλικής περιστροφής
+arrows-split-up-and-left	Βέλη διακλάδωσης πάνω-αριστερά
+arrows-to-circle	Βέλη προς κύκλο
+arrows-to-dot	Βέλη προς τελεία
+arrows-to-eye	Βέλη προς μάτι
+arrows-turn-right	Βέλη στροφής δεξιά
+arrows-turn-to-dots	Βέλη στροφής προς κουκκίδες
+arrows-up-down	Βέλη πάνω-κάτω
+arrows-up-down-left-right	Βέλη τεσσάρων κατευθύνσεων
+arrows-up-to-line	Βέλη πάνω προς γραμμή
+artstation	Artstation
+asterisk	Αστερίσκος
+asymmetrik	Asymmetrik
+at	Σύμβολο @
+atlassian	Atlassian
+atom	Άτομο
+audible	Audible
+audio-description	Ακουστική περιγραφή
+austral-sign	Σύμβολο αουστράλ
+autoprefixer	Autoprefixer
+avianex	Avianex
+aviato	Aviato
+award	Βραβείο
+aws	Aws
+b	B
+baby	Μωρό
+baby-carriage	Καρότσι μωρού
+backward	Προς τα πίσω
+backward-fast	Γρήγορα πίσω
+backward-step	Βήμα πίσω
+bacon	Μπέικον
+bacteria	Βακτήρια
+bacterium	Βακτήριο
+bag-shopping	Τσάντα αγορών
+bahai	Μπαχάι
+baht-sign	Σύμβολο μπατ
+ban	Απαγόρευση
+ban-smoking	Απαγόρευση καπνίσματος
+bandage	Επίδεσμος
+bandcamp	Bandcamp
+bangladeshi-taka-sign	Σύμβολο τάκα Μπαγκλαντές
+barcode	Γραμμωτός κώδικας
+bars	Μπάρες
+bars-progress	Μπάρες προόδου
+bars-staggered	Μπάρες κλιμακωτές
+baseball	Μπέιζμπολ
+baseball-bat-ball	Ρόπαλο και μπάλα μπέιζμπολ
+basket-shopping	Καλάθι αγορών
+basketball	Μπάσκετ
+bath	Μπανιέρα
+battery-empty	Μπαταρία άδεια
+battery-full	Μπαταρία γεμάτη
+battery-half	Μπαταρία μισή
+battery-quarter	Μπαταρία 1/4
+battery-three-quarters	Μπαταρία 3/4
+battle-net	Battle Net
+bed	Κρεβάτι
+bed-pulse	Κρεβάτι νοσοκομείου
+beer-mug-empty	Ποτήρι μπίρας
+behance	Behance
+bell	Κουδούνι
+bell-concierge	Κουδούνι ρεσεψιόν
+bell-slash	Κουδούνι διαγραμμένο
+bezier-curve	Καμπύλη Bézier
+bicycle	Ποδήλατο
+bilibili	Bilibili
+bimobject	Bimobject
+binoculars	Κιάλια
+biohazard	Βιολογικός κίνδυνος
+bitbucket	Bitbucket
+bitcoin	Bitcoin
+bitcoin-sign	Σύμβολο Bitcoin
+bity	Bity
+black-tie	Black Tie
+blackberry	Blackberry
+blender	Μπλέντερ
+blender-phone	Μπλέντερ με τηλέφωνο
+blog	Ιστολόγιο
+blogger	Blogger
+blogger-b	Blogger B
+bluesky	Bluesky
+bluetooth	Bluetooth
+bluetooth-b	Bluetooth B
+board-game-geek	Board Game Geek
+bold	Έντονη γραφή
+bolt	Κεραυνός
+bolt-lightning	Αστραπή
+bomb	Βόμβα
+bone	Κόκαλο
+bong	Μπονγκ
+book	Βιβλίο
+book-atlas	Άτλας
+book-bible	Βίβλος
+book-bookmark	Βιβλίο με σελιδοδείκτη
+book-journal-whills	Ημερολόγιο των Whills
+book-medical	Βιβλίο ιατρικής
+book-open	Βιβλίο ανοιχτό
+book-open-reader	Ανάγνωση βιβλίου
+book-quran	Κοράνι
+book-skull	Βιβλίο με νεκροκεφαλή
+book-tanakh	Τανάκ
+bookmark	Σελιδοδείκτης
+bootstrap	Bootstrap
+border-all	Περίγραμμα πλήρες
+border-none	Χωρίς περίγραμμα
+border-top-left	Περίγραμμα πάνω αριστερά
+bore-hole	Γεώτρηση
+bots	Bots
+bottle-droplet	Μπουκάλι με σταγόνα
+bottle-water	Μπουκάλι νερού
+bowl-food	Μπολ φαγητού
+bowl-rice	Μπολ ρυζιού
+bowling-ball	Μπάλα μπόουλινγκ
+box	Κουτί
+box-archive	Κουτί αρχειοθέτησης
+box-open	Κουτί ανοιχτό
+box-tissue	Κουτί με χαρτομάντιλα
+boxes-packing	Κουτιά συσκευασίας
+boxes-stacked	Κουτιά στοιβαγμένα
+braille	Γραφή Μπράιγ
+brain	Εγκέφαλος
+brave	Brave
+brave-reverse	Brave Reverse
+brazilian-real-sign	Σύμβολο ρεάλ Βραζιλίας
+bread-slice	Φέτα ψωμιού
+bridge	Γέφυρα
+bridge-circle-check	Γέφυρα με επιβεβαίωση
+bridge-circle-exclamation	Γέφυρα με θαυμαστικό
+bridge-circle-xmark	Γέφυρα με X
+bridge-lock	Γέφυρα με λουκέτο
+bridge-water	Γέφυρα πάνω από νερό
+briefcase	Χαρτοφύλακας
+briefcase-medical	Ιατρικός χαρτοφύλακας
+broom	Σκούπα
+broom-ball	Σκούπα και μπάλα
+brush	Πινέλο
+btc	Btc
+bucket	Κουβάς
+buffer	Buffer
+bug	Έντομο
+bug-slash	Έντομο διαγραμμένο
+bugs	Έντομα
+build-awesome	Build Awesome
+building	Κτίριο
+building-circle-arrow-right	Κτίριο με βέλος δεξιά
+building-circle-check	Κτίριο με επιβεβαίωση
+building-circle-exclamation	Κτίριο με θαυμαστικό
+building-circle-xmark	Κτίριο με X
+building-columns	Κτίριο με κίονες
+building-flag	Κτίριο με σημαία
+building-lock	Κτίριο με λουκέτο
+building-ngo	Κτίριο ΜΚΟ
+building-shield	Κτίριο με ασπίδα
+building-un	Κτίριο ΟΗΕ
+building-user	Κτίριο με χρήστη
+building-wheat	Κτίριο με σιτάρι
+bullhorn	Μεγάφωνο
+bullseye	Στόχος
+burger	Μπέργκερ
+buromobelexperte	Buromobelexperte
+burst	Έκρηξη
+bus	Λεωφορείο
+bus-side	Λεωφορείο πλάγια όψη
+bus-simple	Λεωφορείο απλό
+business-time	Ώρες εργασίας
+buy-n-large	Buy N Large
+buysellads	Buysellads
+c	C
+cable-car	Τελεφερίκ
+cake-candles	Τούρτα με κεράκια
+calculator	Αριθμομηχανή
+calendar	Ημερολόγιο
+calendar-check	Ημερολόγιο με επιβεβαίωση
+calendar-day	Ημερολόγιο ημέρας
+calendar-days	Ημερολόγιο ημερών
+calendar-minus	Ημερολόγιο πλην
+calendar-plus	Ημερολόγιο συν
+calendar-week	Ημερολόγιο εβδομάδας
+calendar-xmark	Ημερολόγιο με X
+camera	Κάμερα
+camera-retro	Κάμερα ρετρό
+camera-rotate	Περιστροφή κάμερας
+campground	Κατασκήνωση
+canadian-maple-leaf	Canadian Maple Leaf
+cancer	Καρκίνος
+candy-cane	Ζαχαρωτό μπαστουνάκι
+cannabis	Κάνναβη
+capricorn	Αιγόκερως
+capsules	Κάψουλες
+car	Αυτοκίνητο
+car-battery	Μπαταρία αυτοκινήτου
+car-burst	Σύγκρουση αυτοκινήτου
+car-on	Αυτοκίνητο σε λειτουργία
+car-rear	Αυτοκίνητο από πίσω
+car-side	Αυτοκίνητο από το πλάι
+car-tunnel	Αυτοκίνητο σε τούνελ
+caravan	Τροχόσπιτο
+caret-down	Δείκτης κάτω
+caret-left	Δείκτης αριστερά
+caret-right	Δείκτης δεξιά
+caret-up	Δείκτης πάνω
+carrot	Καρότο
+cart-arrow-down	Καλάθι με βέλος κάτω
+cart-flatbed	Καρότσι μεταφοράς
+cart-flatbed-suitcase	Καρότσι αποσκευών
+cart-plus	Καλάθι συν
+cart-shopping	Καλάθι αγορών
+cash-app	Cash App
+cash-register	Ταμειακή μηχανή
+cat	Γάτα
+cc-amazon-pay	Cc Amazon Pay
+cc-amex	Cc Amex
+cc-apple-pay	Cc Apple Pay
+cc-diners-club	Cc Diners Club
+cc-discover	Cc Discover
+cc-jcb	Cc Jcb
+cc-mastercard	Cc Mastercard
+cc-paypal	Cc Paypal
+cc-stripe	Cc Stripe
+cc-visa	Cc Visa
+cedi-sign	Σύμβολο σέντι
+cent-sign	Σύμβολο σεντ
+centercode	Centercode
+centos	Centos
+certificate	Πιστοποιητικό
+chair	Καρέκλα
+chalkboard	Μαυροπίνακας
+chalkboard-user	Μαυροπίνακας με δάσκαλο
+champagne-glasses	Ποτήρια σαμπάνιας
+charging-station	Σταθμός φόρτισης
+chart-area	Γράφημα περιοχής
+chart-bar	Γράφημα ράβδων
+chart-column	Γράφημα στηλών
+chart-diagram	Διάγραμμα
+chart-gantt	Γράφημα Gantt
+chart-line	Γράφημα γραμμής
+chart-pie	Γράφημα πίτας
+chart-simple	Απλό γράφημα
+check	Σημάδι επιλογής
+check-double	Διπλό σημάδι επιλογής
+check-to-slot	Ψήφος σε κάλπη
+cheese	Τυρί
+chess	Σκάκι
+chess-bishop	Αξιωματικός σκακιού
+chess-board	Σκακιέρα
+chess-king	Βασιλιάς σκακιού
+chess-knight	Ίππος σκακιού
+chess-pawn	Πιόνι σκακιού
+chess-queen	Βασίλισσα σκακιού
+chess-rook	Πύργος σκακιού
+chevron-down	Βελάκι κάτω
+chevron-left	Βελάκι αριστερά
+chevron-right	Βελάκι δεξιά
+chevron-up	Βελάκι πάνω
+child	Παιδί
+child-combatant	Παιδί στρατιώτης
+child-dress	Παιδί με φόρεμα
+child-reaching	Παιδί με σηκωμένα χέρια
+children	Παιδιά
+chrome	Chrome
+chromecast	Chromecast
+church	Εκκλησία
+circle	Κύκλος
+circle-arrow-down	Βέλος κάτω σε κύκλο
+circle-arrow-left	Βέλος αριστερά σε κύκλο
+circle-arrow-right	Βέλος δεξιά σε κύκλο
+circle-arrow-up	Βέλος πάνω σε κύκλο
+circle-check	Σημάδι επιλογής σε κύκλο
+circle-chevron-down	Βελάκι κάτω σε κύκλο
+circle-chevron-left	Βελάκι αριστερά σε κύκλο
+circle-chevron-right	Βελάκι δεξιά σε κύκλο
+circle-chevron-up	Βελάκι πάνω σε κύκλο
+circle-dollar-to-slot	Κουτί δωρεών
+circle-dot	Κύκλος με τελεία
+circle-down	Κύκλος με βέλος κάτω
+circle-exclamation	Θαυμαστικό σε κύκλο
+circle-h	H σε κύκλο
+circle-half-stroke	Κύκλος μισογεμάτος
+circle-info	Πληροφορίες σε κύκλο
+circle-left	Κύκλος με βέλος αριστερά
+circle-minus	Πλην σε κύκλο
+circle-nodes	Κόμβοι σε κύκλο
+circle-notch	Κύκλος με εγκοπή
+circle-pause	Παύση σε κύκλο
+circle-play	Αναπαραγωγή σε κύκλο
+circle-plus	Συν σε κύκλο
+circle-question	Ερωτηματικό σε κύκλο
+circle-radiation	Ακτινοβολία σε κύκλο
+circle-right	Βέλος δεξιά σε κύκλο
+circle-stop	Διακοπή σε κύκλο
+circle-up	Βέλος πάνω σε κύκλο
+circle-user	Χρήστης σε κύκλο
+circle-xmark	Κλείσιμο σε κύκλο
+circle-zulip	Circle Zulip
+city	Πόλη
+clapperboard	Κλακέτα
+claude	Claude
+clipboard	Πρόχειρο
+clipboard-check	Πρόχειρο με επιβεβαίωση
+clipboard-list	Πρόχειρο με λίστα
+clipboard-question	Πρόχειρο με ερωτηματικό
+clipboard-user	Πρόχειρο με χρήστη
+clock	Ρολόι
+clock-rotate-left	Ρολόι αριστερόστροφα
+clone	Κλωνοποίηση
+closed-captioning	Κλειστοί υπότιτλοι
+closed-captioning-slash	Κλειστοί υπότιτλοι διαγραμμένοι
+cloud	Σύννεφο
+cloud-arrow-down	Σύννεφο με βέλος κάτω
+cloud-arrow-up	Σύννεφο με βέλος πάνω
+cloud-bolt	Σύννεφο με κεραυνό
+cloud-meatball	Σύννεφο με κεφτεδάκια
+cloud-moon	Σύννεφο με φεγγάρι
+cloud-moon-rain	Σύννεφο, φεγγάρι και βροχή
+cloud-rain	Σύννεφο με βροχή
+cloud-showers-heavy	Σύννεφο με έντονη βροχή
+cloud-showers-water	Σύννεφο με πλημμύρα
+cloud-sun	Σύννεφο με ήλιο
+cloud-sun-rain	Σύννεφο, ήλιος και βροχή
+cloudflare	Cloudflare
+cloudscale	Cloudscale
+cloudsmith	Cloudsmith
+cloudversify	Cloudversify
+clover	Τριφύλλι
+cmplid	Cmplid
+code	Κώδικας
+code-branch	Κλάδος κώδικα
+code-commit	Καταχώριση κώδικα
+code-compare	Σύγκριση κώδικα
+code-fork	Διακλάδωση κώδικα
+code-merge	Συγχώνευση κώδικα
+code-pull-request	Αίτημα έλξης κώδικα
+codeberg	Codeberg
+codepen	Codepen
+codiepie	Codiepie
+coins	Κέρματα
+colon-sign	Σύμβολο κολόν
+comment	Σχόλιο
+comment-dollar	Σχόλιο με δολάριο
+comment-dots	Σχόλιο με τελείες
+comment-medical	Σχόλιο υγείας
+comment-nodes	Σχόλιο με κόμβους
+comment-slash	Σχόλιο διαγραμμένο
+comment-sms	Σχόλιο SMS
+comments	Σχόλια
+comments-dollar	Σχόλια με δολάριο
+compact-disc	Δίσκος CD
+compass	Πυξίδα
+compass-drafting	Διαβήτης σχεδίου
+compress	Συμπίεση
+computer	Υπολογιστής
+computer-mouse	Ποντίκι υπολογιστή
+confluence	Confluence
+connectdevelop	Connectdevelop
+contao	Contao
+cookie	Μπισκότο
+cookie-bite	Μπισκότο με δαγκωνιά
+copilot	Copilot
+copy	Αντιγραφή
+copyright	Πνευματικά δικαιώματα
+cotton-bureau	Cotton Bureau
+couch	Καναπές
+cow	Αγελάδα
+cpanel	Cpanel
+creative-commons	Creative Commons
+creative-commons-by	Creative Commons By
+creative-commons-nc	Creative Commons Nc
+creative-commons-nc-eu	Creative Commons Nc Eu
+creative-commons-nc-jp	Creative Commons Nc Jp
+creative-commons-nd	Creative Commons Nd
+creative-commons-pd	Creative Commons Pd
+creative-commons-pd-alt	Creative Commons Pd Alt
+creative-commons-remix	Creative Commons Remix
+creative-commons-sa	Creative Commons Sa
+creative-commons-sampling	Creative Commons Sampling
+creative-commons-sampling-plus	Creative Commons Sampling Plus
+creative-commons-share	Creative Commons Share
+creative-commons-zero	Creative Commons Zero
+credit-card	Πιστωτική κάρτα
+critical-role	Critical Role
+crop	Περικοπή
+crop-simple	Απλή περικοπή
+cross	Σταυρός
+crosshairs	Στόχαστρο
+crow	Κοράκι
+crown	Στέμμα
+crutch	Πατερίτσα
+cruzeiro-sign	Σύμβολο κρουζέιρο
+css	Css
+css3	Css3
+css3-alt	Css3 Alt
+cube	Κύβος
+cubes	Κύβοι
+cubes-stacked	Κύβοι σε στοίβα
+cuttlefish	Cuttlefish
+d	D
+d-and-d	D And D
+d-and-d-beyond	D And D Beyond
+dailymotion	Dailymotion
+dart-lang	Dart Lang
+dashcube	Dashcube
+database	Βάση δεδομένων
+debian	Debian
+deezer	Deezer
+delete-left	Διαγραφή αριστερά
+delicious	Delicious
+democrat	Δημοκρατικός
+deploydog	Deploydog
+deskpro	Deskpro
+desktop	Επιτραπέζιος υπολογιστής
+dev	Dev
+deviantart	Deviantart
+devpost	Devpost
+dharmachakra	Τροχός του Ντάρμα
+dhl	Dhl
+diagram-next	Διάγραμμα επόμενου
+diagram-predecessor	Διάγραμμα προηγούμενου
+diagram-project	Διάγραμμα έργου
+diagram-successor	Διάγραμμα διαδόχου
+diamond	Ρόμβος
+diamond-turn-right	Σήμα στροφής δεξιά
+diaspora	Diaspora
+dice	Ζάρια
+dice-d20	Ζάρι D20
+dice-d6	Ζάρι D6
+dice-five	Ζάρι πέντε
+dice-four	Ζάρι τέσσερα
+dice-one	Ζάρι ένα
+dice-six	Ζάρι έξι
+dice-three	Ζάρι τρία
+dice-two	Ζάρι δύο
+digg	Digg
+digital-ocean	Digital Ocean
+discord	Discord
+discourse	Discourse
+disease	Ασθένεια
+display	Οθόνη
+disqus	Disqus
+divide	Διαίρεση
+dna	DNA
+dochub	Dochub
+docker	Docker
+dog	Σκύλος
+dolibarr	Dolibarr
+dollar-sign	Σύμβολο δολαρίου
+dolly	Καροτσάκι μεταφοράς
+dong-sign	Σύμβολο ντονγκ
+door-closed	Πόρτα κλειστή
+door-open	Πόρτα ανοιχτή
+dove	Περιστέρι
+down-left-and-up-right-to-center	Βέλη προς το κέντρο
+down-long	Βέλος κάτω μακρύ
+download	Λήψη
+draft2digital	Draft2digital
+dragon	Δράκος
+draw-polygon	Σχεδίαση πολυγώνου
+dribbble	Dribbble
+dropbox	Dropbox
+droplet	Σταγόνα
+droplet-slash	Σταγόνα διαγραμμένη
+drum	Τύμπανο
+drum-steelpan	Τύμπανο μεταλλικό
+drumstick-bite	Μπούτι κοτόπουλου
+drupal	Drupal
+dumbbell	Αλτήρας
+dumpster	Κάδος απορριμμάτων
+dumpster-fire	Κάδος στις φλόγες
+dungeon	Μπουντρούμι
+duolingo	Duolingo
+dyalog	Dyalog
+e	E
+ear-deaf	Αυτί (κώφωση)
+ear-listen	Αυτί (ακοή)
+earlybirds	Earlybirds
+earth-africa	Γη (Αφρική)
+earth-americas	Γη (Αμερική)
+earth-asia	Γη (Ασία)
+earth-europe	Γη (Ευρώπη)
+earth-oceania	Γη (Ωκεανία)
+ebay	Ebay
+edge	Edge
+edge-legacy	Edge Legacy
+egg	Αυγό
+eject	Εξαγωγή
+elementor	Elementor
+elevator	Ανελκυστήρας
+eleventy	Eleventy
+ellipsis	Αποσιωπητικά
+ellipsis-vertical	Αποσιωπητικά κάθετα
+ello	Ello
+ember	Ember
+empire	Empire
+envelope	Φάκελος
+envelope-circle-check	Φάκελος με επιβεβαίωση
+envelope-open	Φάκελος ανοιχτός
+envelope-open-text	Φάκελος ανοιχτός με κείμενο
+envelopes-bulk	Μαζική αλληλογραφία
+envira	Envira
+equals	Ίσον
+eraser	Γόμα
+erlang	Erlang
+ethereum	Ethereum
+ethernet	Ethernet
+etsy	Etsy
+euro-sign	Σύμβολο ευρώ
+evernote	Evernote
+exclamation	Θαυμαστικό
+expand	Ανάπτυξη
+expeditedssl	Expeditedssl
+explosion	Έκρηξη
+eye	Μάτι
+eye-dropper	Σταγονόμετρο
+eye-low-vision	Μάτι (χαμηλή όραση)
+eye-slash	Μάτι διαγραμμένο
+f	F
+face-angry	Πρόσωπο θυμωμένο
+face-dizzy	Πρόσωπο ζαλισμένο
+face-flushed	Πρόσωπο κοκκινισμένο
+face-frown	Πρόσωπο σκυθρωπό
+face-frown-open	Πρόσωπο σκυθρωπό (ανοιχτό)
+face-grimace	Πρόσωπο με γκριμάτσα
+face-grin	Πρόσωπο με πλατύ χαμόγελο
+face-grin-beam	Πρόσωπο με λαμπερό χαμόγελο
+face-grin-beam-sweat	Πρόσωπο με χαμόγελο και ιδρώτα
+face-grin-hearts	Πρόσωπο με μάτια καρδιές
+face-grin-squint	Πρόσωπο περιχαρές (κλειστά μάτια)
+face-grin-squint-tears	Πρόσωπο με δάκρυα γέλιου
+face-grin-stars	Πρόσωπο με μάτια αστέρια
+face-grin-tears	Πρόσωπο με δάκρυα χαράς
+face-grin-tongue	Πρόσωπο που βγάζει γλώσσα
+face-grin-tongue-squint	Πρόσωπο με γλώσσα (κλειστά μάτια)
+face-grin-tongue-wink	Πρόσωπο με γλώσσα (κλείσιμο ματιού)
+face-grin-wide	Πρόσωπο με πολύ πλατύ χαμόγελο
+face-grin-wink	Πρόσωπο περιχαρές (κλείσιμο ματιού)
+face-kiss	Πρόσωπο που φιλάει
+face-kiss-beam	Πρόσωπο που φιλάει (λαμπερό)
+face-kiss-wink-heart	Πρόσωπο που στέλνει φιλί
+face-laugh	Πρόσωπο γελαστό
+face-laugh-beam	Πρόσωπο γελαστό (λαμπερό)
+face-laugh-squint	Πρόσωπο γελαστό (κλειστά μάτια)
+face-laugh-wink	Πρόσωπο γελαστό (κλείσιμο ματιού)
+face-meh	Πρόσωπο αδιάφορο
+face-meh-blank	Πρόσωπο ανέκφραστο
+face-rolling-eyes	Πρόσωπο με γυρισμένα μάτια
+face-sad-cry	Πρόσωπο που κλαίει
+face-sad-tear	Πρόσωπο δακρυσμένο
+face-smile	Πρόσωπο χαμογελαστό
+face-smile-beam	Πρόσωπο χαμογελαστό (λαμπερό)
+face-smile-wink	Πρόσωπο χαμογελαστό (κλείσιμο ματιού)
+face-surprise	Πρόσωπο έκπληκτο
+face-tired	Πρόσωπο κουρασμένο
+facebook	Facebook
+facebook-f	Facebook F
+facebook-messenger	Facebook Messenger
+fan	Ανεμιστήρας
+fantasy-flight-games	Fantasy Flight Games
+faucet	Βρύση
+faucet-drip	Βρύση που στάζει
+fax	Φαξ
+feather	Φτερό
+feather-pointed	Φτερό μυτερό
+fedex	Fedex
+fediverse	Fediverse
+fedora	Fedora
+ferry	Φέρι μποτ
+figma	Figma
+file	Αρχείο
+file-arrow-down	Αρχείο με βέλος κάτω
+file-arrow-up	Αρχείο με βέλος πάνω
+file-audio	Αρχείο ήχου
+file-circle-check	Αρχείο με επιβεβαίωση
+file-circle-exclamation	Αρχείο με θαυμαστικό
+file-circle-minus	Αρχείο με πλην
+file-circle-plus	Αρχείο με συν
+file-circle-question	Αρχείο με ερωτηματικό
+file-circle-xmark	Αρχείο με X
+file-code	Αρχείο κώδικα
+file-contract	Συμβόλαιο
+file-csv	Αρχείο CSV
+file-excel	Αρχείο Excel
+file-export	Εξαγωγή αρχείου
+file-fragment	Τμήμα αρχείου
+file-half-dashed	Αρχείο ημιδιακεκομμένο
+file-image	Αρχείο εικόνας
+file-import	Εισαγωγή αρχείου
+file-invoice	Τιμολόγιο
+file-invoice-dollar	Τιμολόγιο με δολάριο
+file-lines	Αρχείο με γραμμές
+file-medical	Ιατρικό αρχείο
+file-pdf	Αρχείο PDF
+file-pen	Αρχείο με στυλό
+file-powerpoint	Αρχείο PowerPoint
+file-prescription	Ιατρική συνταγή
+file-shield	Αρχείο με ασπίδα
+file-signature	Αρχείο με υπογραφή
+file-video	Αρχείο βίντεο
+file-waveform	Αρχείο κυματομορφής
+file-word	Αρχείο Word
+file-zipper	Αρχείο ZIP
+files-pinwheel	Files Pinwheel
+fill	Γέμισμα
+fill-drip	Γέμισμα με σταγόνα
+film	Φιλμ
+filter	Φίλτρο
+filter-circle-dollar	Φίλτρο με δολάριο
+filter-circle-xmark	Φίλτρο με X
+fingerprint	Δακτυλικό αποτύπωμα
+fire	Φωτιά
+fire-burner	Καυστήρας
+fire-extinguisher	Πυροσβεστήρας
+fire-flame-curved	Φλόγα καμπύλη
+fire-flame-simple	Φλόγα απλή
+firefox	Firefox
+firefox-browser	Firefox Browser
+first-order	First Order
+first-order-alt	First Order Alt
+firstdraft	Firstdraft
+fish	Ψάρι
+fish-fins	Ψάρι με πτερύγια
+flag	Σημαία
+flag-checkered	Σημαία καρό
+flag-usa	Σημαία ΗΠΑ
+flask	Φιάλη εργαστηρίου
+flask-vial	Φιάλη και φιαλίδιο
+flickr	Flickr
+flipboard	Flipboard
+floppy-disk	Δισκέτα
+florin-sign	Σύμβολο φιορινιού
+flutter	Flutter
+fly	Fly
+folder	Φάκελος
+folder-closed	Φάκελος κλειστός
+folder-minus	Φάκελος πλην
+folder-open	Φάκελος ανοιχτός
+folder-plus	Φάκελος συν
+folder-tree	Δέντρο φακέλων
+font	Γραμματοσειρά
+font-awesome	Font Awesome
+fonticons	Fonticons
+fonticons-fi	Fonticons Fi
+football	Αμερικανικό ποδόσφαιρο
+forgejo	Forgejo
+fort-awesome	Fort Awesome
+fort-awesome-alt	Fort Awesome Alt
+forumbee	Forumbee
+forward	Προώθηση
+forward-fast	Γρήγορη προώθηση
+forward-step	Επόμενο βήμα
+foursquare	Foursquare
+franc-sign	Σύμβολο φράγκου
+free-code-camp	Free Code Camp
+freebsd	Freebsd
+frog	Βάτραχος
+fulcrum	Fulcrum
+futbol	Ποδόσφαιρο
+g	G
+galactic-republic	Galactic Republic
+galactic-senate	Galactic Senate
+gamepad	Χειριστήριο παιχνιδιών
+gas-pump	Αντλία καυσίμων
+gauge	Μετρητής
+gauge-high	Μετρητής υψηλός
+gauge-simple	Μετρητής απλός
+gauge-simple-high	Μετρητής απλός υψηλός
+gavel	Σφυρί δικαστή
+gear	Γρανάζι
+gears	Γρανάζια
+gem	Πολύτιμος λίθος
+gemini	Δίδυμοι
+genderless	Χωρίς φύλο
+get-pocket	Get Pocket
+gg	Gg
+gg-circle	Gg Circle
+ghost	Φάντασμα
+gift	Δώρο
+gifts	Δώρα
+git	Git
+git-alt	Git Alt
+gitee	Gitee
+github	Github
+github-alt	Github Alt
+gitkraken	Gitkraken
+gitlab	Gitlab
+gitter	Gitter
+glass-water	Ποτήρι νερό
+glass-water-droplet	Ποτήρι νερό με σταγόνα
+glasses	Γυαλιά
+glide	Glide
+glide-g	Glide G
+globaleaks	Globaleaks
+globe	Υδρόγειος
+gofore	Gofore
+golang	Golang
+golf-ball-tee	Μπάλα γκολφ
+goodreads	Goodreads
+goodreads-g	Goodreads G
+google	Google
+google-drive	Google Drive
+google-pay	Google Pay
+google-play	Google Play
+google-plus	Google Plus
+google-plus-g	Google Plus G
+google-scholar	Google Scholar
+google-wallet	Google Wallet
+gopuram	Γκοπούραμ
+graduation-cap	Καπέλο αποφοίτησης
+gratipay	Gratipay
+grav	Grav
+greater-than	Μεγαλύτερο από
+greater-than-equal	Μεγαλύτερο ή ίσο
+grip	Λαβή
+grip-lines	Λαβή με γραμμές
+grip-lines-vertical	Λαβή με κάθετες γραμμές
+grip-vertical	Λαβή κάθετη
+gripfire	Gripfire
+group-arrows-rotate	Ομάδα με βέλη περιστροφής
+grunt	Grunt
+guarani-sign	Σύμβολο γκουαρανί
+guilded	Guilded
+guitar	Κιθάρα
+gulp	Gulp
+gun	Όπλο
+h	H
+hacker-news	Hacker News
+hackerrank	Hackerrank
+hammer	Σφυρί
+hamsa	Χάμσα
+hand	Χέρι
+hand-back-fist	Πίσω όψη γροθιάς
+hand-dots	Χέρι με κουκκίδες
+hand-fist	Γροθιά
+hand-holding	Χέρι που κρατάει
+hand-holding-dollar	Χέρι με δολάριο
+hand-holding-droplet	Χέρι που κρατά σταγόνα
+hand-holding-hand	Χέρι που κρατά χέρι
+hand-holding-heart	Χέρι που κρατά καρδιά
+hand-holding-medical	Χέρι με ιατρικό σταυρό
+hand-lizard	Χέρι σαύρα
+hand-middle-finger	Χέρι με μεσαίο δάχτυλο
+hand-peace	Χέρι σήμα ειρήνης
+hand-point-down	Χέρι που δείχνει κάτω
+hand-point-left	Χέρι που δείχνει αριστερά
+hand-point-right	Χέρι που δείχνει δεξιά
+hand-point-up	Χέρι που δείχνει πάνω
+hand-pointer	Χέρι δείκτης
+hand-scissors	Χέρι ψαλίδι
+hand-sparkles	Χέρι με λάμψεις
+hand-spock	Χέρι Σποκ
+handcuffs	Χειροπέδες
+hands	Χέρια
+hands-asl-interpreting	Χέρια νοηματικής
+hands-bound	Χέρια δεμένα
+hands-bubbles	Χέρια με σαπουνάδα
+hands-clapping	Χειροκρότημα
+hands-holding	Χέρια που κρατούν
+hands-holding-child	Χέρια που κρατούν παιδί
+hands-holding-circle	Χέρια που κρατούν κύκλο
+hands-praying	Χέρια σε προσευχή
+handshake	Χειραψία
+handshake-angle	Χειραψία υπό γωνία
+handshake-slash	Χειραψία διαγραμμένη
+hanukiah	Χανουκιά
+hard-drive	Σκληρός δίσκος
+hashnode	Hashnode
+hashtag	Δίεση
+hat-cowboy	Καπέλο καουμπόι
+hat-cowboy-side	Καπέλο καουμπόι πλάγια
+hat-wizard	Καπέλο μάγου
+head-side-cough	Κεφάλι με βήχα
+head-side-cough-slash	Κεφάλι με βήχα διαγραμμένο
+head-side-mask	Κεφάλι με μάσκα
+head-side-virus	Κεφάλι με ιό
+heading	Επικεφαλίδα
+headphones	Ακουστικά
+headset	Ακουστικά με μικρόφωνο
+heart	Καρδιά
+heart-circle-bolt	Καρδιά με κεραυνό
+heart-circle-check	Καρδιά με επιβεβαίωση
+heart-circle-exclamation	Καρδιά με θαυμαστικό
+heart-circle-minus	Καρδιά πλην
+heart-circle-plus	Καρδιά συν
+heart-circle-xmark	Καρδιά με X
+heart-crack	Καρδιά ραγισμένη
+heart-pulse	Καρδιακός παλμός
+helicopter	Ελικόπτερο
+helicopter-symbol	Σύμβολο ελικοπτέρου
+helmet-safety	Κράνος ασφαλείας
+helmet-un	Κράνος ΟΗΕ
+hexagon	Εξάγωνο
+hexagon-nodes	Εξάγωνο με κόμβους
+hexagon-nodes-bolt	Εξάγωνο με κόμβους και κεραυνό
+highlighter	Μαρκαδόρος υπογράμμισης
+hill-avalanche	Χιονοστιβάδα
+hill-rockslide	Κατολίσθηση βράχων
+hippo	Ιπποπόταμος
+hips	Hips
+hire-a-helper	Hire A Helper
+hive	Hive
+hockey-puck	Δίσκος χόκεϊ
+holly-berry	Γκι
+hooli	Hooli
+hornbill	Hornbill
+horse	Άλογο
+horse-head	Κεφάλι αλόγου
+hospital	Νοσοκομείο
+hospital-user	Νοσοκομείο με ασθενή
+hot-tub-person	Υδρομασάζ με άτομο
+hotdog	Χοτ ντογκ
+hotel	Ξενοδοχείο
+hotjar	Hotjar
+hourglass	Κλεψύδρα
+hourglass-end	Κλεψύδρα τέλος
+hourglass-half	Κλεψύδρα μισή
+hourglass-start	Κλεψύδρα αρχή
+house	Σπίτι
+house-chimney	Σπίτι με καμινάδα
+house-chimney-crack	Σπίτι με καμινάδα και ρωγμή
+house-chimney-medical	Σπίτι ιατρικό με καμινάδα
+house-chimney-user	Σπίτι με καμινάδα και άτομο
+house-chimney-window	Σπίτι με καμινάδα και παράθυρο
+house-circle-check	Σπίτι με επιβεβαίωση
+house-circle-exclamation	Σπίτι με θαυμαστικό
+house-circle-xmark	Σπίτι με X
+house-crack	Σπίτι με ρωγμή
+house-fire	Σπίτι σε φωτιά
+house-flag	Σπίτι με σημαία
+house-flood-water	Σπίτι σε πλημμύρα
+house-flood-water-circle-arrow-right	Σπίτι σε πλημμύρα με βέλος δεξιά
+house-laptop	Σπίτι με λάπτοπ
+house-lock	Σπίτι με λουκέτο
+house-medical	Σπίτι ιατρικό
+house-medical-circle-check	Σπίτι ιατρικό με επιβεβαίωση
+house-medical-circle-exclamation	Σπίτι ιατρικό με θαυμαστικό
+house-medical-circle-xmark	Σπίτι ιατρικό με X
+house-medical-flag	Σπίτι ιατρικό με σημαία
+house-signal	Σπίτι με σήμα
+house-tsunami	Σπίτι σε τσουνάμι
+house-user	Σπίτι με άτομο
+houzz	Houzz
+hryvnia-sign	Σύμβολο γρίβνας
+html5	Html5
+hubspot	Hubspot
+hugging-face	Hugging Face
+hurricane	Τυφώνας
+i	I
+i-cursor	Δρομέας κειμένου
+ice-cream	Παγωτό
+icicles	Σταλακτίτες πάγου
+icons	Εικονίδια
+id-badge	Κάρτα αναγνώρισης
+id-card	Ταυτότητα
+id-card-clip	Ταυτότητα με κλιπ
+ideal	Ideal
+igloo	Ιγκλού
+image	Εικόνα
+image-portrait	Εικόνα πορτρέτου
+images	Εικόνες
+imdb	Imdb
+inbox	Εισερχόμενα
+indent	Εσοχή
+indian-rupee-sign	Σύμβολο ινδικής ρουπίας
+industry	Βιομηχανία
+infinity	Άπειρο
+info	Πληροφορίες
+instagram	Instagram
+instalod	Instalod
+intercom	Intercom
+internet-archive	Internet Archive
+internet-explorer	Internet Explorer
+invision	Invision
+ioxhost	Ioxhost
+italic	Πλάγια γραφή
+itch-io	Itch Io
+itunes	Itunes
+itunes-note	Itunes Note
+j	J
+jar	Βάζο
+jar-wheat	Βάζο με σιτάρι
+java	Java
+jedi	Τζεντάι
+jedi-order	Jedi Order
+jenkins	Jenkins
+jet-fighter	Μαχητικό αεροσκάφος
+jet-fighter-up	Μαχητικό αεροσκάφος πάνω
+jira	Jira
+joget	Joget
+joint	Τσιγάρο κάνναβης
+joomla	Joomla
+js	Js
+jsfiddle	Jsfiddle
+jug-detergent	Δοχείο απορρυπαντικού
+julia	Julia
+jxl	Jxl
+k	K
+kaaba	Κάαμπα
+kaggle	Kaggle
+kakao-talk	Kakao Talk
+key	Κλειδί
+keybase	Keybase
+keyboard	Πληκτρολόγιο
+keycdn	Keycdn
+khanda	Σύμβολο Κάντα
+kickstarter	Kickstarter
+kickstarter-k	Kickstarter K
+kip-sign	Σύμβολο κιπ
+kit-medical	Κιτ πρώτων βοηθειών
+kitchen-set	Σκεύη κουζίνας
+kiwi-bird	Πουλί κίουι
+ko-fi	Ko Fi
+korvue	Korvue
+kubernetes	Kubernetes
+l	L
+land-mine-on	Ενεργή νάρκη ξηράς
+landmark	Ορόσημο
+landmark-dome	Ορόσημο με θόλο
+landmark-flag	Ορόσημο με σημαία
+language	Γλώσσα
+laptop	Φορητός υπολογιστής
+laptop-code	Φορητός υπολογιστής με κώδικα
+laptop-file	Φορητός υπολογιστής με αρχείο
+laptop-medical	Φορητός υπολογιστής (ιατρικός)
+laravel	Laravel
+lari-sign	Σύμβολο λάρι
+lastfm	Lastfm
+layer-group	Ομάδα επιπέδων
+leaf	Φύλλο
+leanpub	Leanpub
+leetcode	Leetcode
+left-long	Βέλος αριστερά μακρύ
+left-right	Βέλος αριστερά-δεξιά
+lemon	Λεμόνι
+leo	Λέων
+less	Less
+less-than	Μικρότερο από
+less-than-equal	Μικρότερο ή ίσο
+lets-encrypt	Lets Encrypt
+letterboxd	Letterboxd
+libra	Ζυγός
+life-ring	Σωσίβιο
+lightbulb	Λαμπτήρας
+line	Line
+lines-leaning	Κεκλιμένες γραμμές
+link	Σύνδεσμος
+link-slash	Σύνδεσμος διαγραμμένος
+linkedin	Linkedin
+linkedin-in	Linkedin In
+linktree	Linktree
+linode	Linode
+linux	Linux
+lira-sign	Σύμβολο λίρας
+list	Λίστα
+list-check	Λίστα ελέγχου
+list-ol	Λίστα με αρίθμηση
+list-ul	Λίστα με κουκκίδες
+litecoin-sign	Σύμβολο Litecoin
+location-arrow	Βέλος τοποθεσίας
+location-crosshairs	Στόχαστρο τοποθεσίας
+location-dot	Σημείο τοποθεσίας
+location-pin	Πινέζα τοποθεσίας
+location-pin-lock	Πινέζα τοποθεσίας με λουκέτο
+lock	Λουκέτο
+lock-open	Λουκέτο ανοιχτό
+locust	Ακρίδα
+lumon	Lumon
+lumon-drop	Lumon Drop
+lungs	Πνεύμονες
+lungs-virus	Πνεύμονες με ιό
+lyft	Lyft
+m	M
+magento	Magento
+magnet	Μαγνήτης
+magnifying-glass	Μεγεθυντικός φακός
+magnifying-glass-arrow-right	Μεγεθυντικός φακός (βέλος δεξιά)
+magnifying-glass-chart	Μεγεθυντικός φακός με γράφημα
+magnifying-glass-dollar	Μεγεθυντικός φακός με δολάριο
+magnifying-glass-location	Μεγεθυντικός φακός τοποθεσίας
+magnifying-glass-minus	Μεγεθυντικός φακός πλην
+magnifying-glass-plus	Μεγεθυντικός φακός συν
+mailchimp	Mailchimp
+manat-sign	Σύμβολο μανάτ
+mandalorian	Mandalorian
+map	Χάρτης
+map-location	Χάρτης με τοποθεσία
+map-location-dot	Χάρτης με σημείο τοποθεσίας
+map-pin	Πινέζα χάρτη
+markdown	Markdown
+marker	Μαρκαδόρος
+mars	Άρης
+mars-and-venus	Άρης και Αφροδίτη
+mars-and-venus-burst	Άρης και Αφροδίτη με έκρηξη
+mars-double	Άρης διπλός
+mars-stroke	Άρης με παύλα
+mars-stroke-right	Άρης με παύλα δεξιά
+mars-stroke-up	Άρης με παύλα πάνω
+martini-glass	Ποτήρι μαρτίνι
+martini-glass-citrus	Ποτήρι μαρτίνι με εσπεριδοειδές
+martini-glass-empty	Ποτήρι μαρτίνι άδειο
+mask	Μάσκα
+mask-face	Μάσκα προσώπου
+mask-ventilator	Μάσκα αναπνευστήρα
+masks-theater	Μάσκες θεάτρου
+mastodon	Mastodon
+matrix	Matrix
+mattermost	Mattermost
+mattress-pillow	Στρώμα και μαξιλάρι
+maxcdn	Maxcdn
+maximize	Μεγιστοποίηση
+mdb	Mdb
+medal	Μετάλλιο
+medapps	Medapps
+medium	Medium
+medrt	Medrt
+meetup	Meetup
+megaport	Megaport
+memory	Μνήμη
+mendeley	Mendeley
+menorah	Μενορά
+mercury	Ερμής
+message	Μήνυμα
+meta	Meta
+meteor	Μετεωρίτης
+microblog	Microblog
+microchip	Μικροτσίπ
+microphone	Μικρόφωνο
+microphone-lines	Μικρόφωνο με γραμμές
+microphone-lines-slash	Μικρόφωνο με γραμμές διαγραμμένο
+microphone-slash	Μικρόφωνο διαγραμμένο
+microscope	Μικροσκόπιο
+microsoft	Microsoft
+mill-sign	Σύμβολο μιλ
+minimize	Ελαχιστοποίηση
+mintbit	Mintbit
+minus	Πλην
+mitten	Γάντι χωρίς δάχτυλα
+mix	Mix
+mixcloud	Mixcloud
+mixer	Mixer
+mizuni	Mizuni
+mobile	Κινητό
+mobile-button	Κινητό με κουμπί
+mobile-retro	Κινητό ρετρό
+mobile-screen	Κινητό με οθόνη
+mobile-screen-button	Κινητό οθόνης με κουμπί
+mobile-vibrate	Κινητό σε δόνηση
+modx	Modx
+monero	Monero
+money-bill	Χαρτονόμισμα
+money-bill-1	Χαρτονόμισμα 1
+money-bill-1-wave	Χαρτονόμισμα 1 κυματιστό
+money-bill-transfer	Μεταφορά χρημάτων
+money-bill-trend-up	Χαρτονόμισμα σε άνοδο
+money-bill-wave	Χαρτονόμισμα κυματιστό
+money-bill-wheat	Χαρτονόμισμα με σιτάρι
+money-bills	Χαρτονομίσματα
+money-check	Επιταγή
+money-check-dollar	Επιταγή με δολάριο
+monument	Μνημείο
+moon	Φεγγάρι
+mortar-pestle	Γουδί και γουδοχέρι
+mosque	Τζαμί
+mosquito	Κουνούπι
+mosquito-net	Κουνουπιέρα
+motorcycle	Μοτοσικλέτα
+mound	Ανάχωμα
+mountain	Βουνό
+mountain-city	Βουνό και πόλη
+mountain-sun	Βουνό και ήλιος
+mug-hot	Κούπα με ζεστό ρόφημα
+mug-saucer	Κούπα με πιατάκι
+music	Μουσική
+n	N
+naira-sign	Σύμβολο νάιρα
+napster	Napster
+neos	Neos
+network-wired	Ενσύρματο δίκτυο
+neuter	Ουδέτερο
+newspaper	Εφημερίδα
+nextcloud	Nextcloud
+nfc-directional	Nfc Directional
+nfc-symbol	Nfc Symbol
+nimblr	Nimblr
+node	Node
+node-js	Node Js
+non-binary	Μη δυαδικό
+not-equal	Διάφορο
+notdef	Μη ορισμένος χαρακτήρας
+note-sticky	Αυτοκόλλητη σημείωση
+notes-medical	Ιατρικές σημειώσεις
+notion	Notion
+npm	Npm
+ns8	Ns8
+nutritionix	Nutritionix
+o	O
+object-group	Ομαδοποίηση αντικειμένων
+object-ungroup	Κατάργηση ομαδοποίησης
+obs-studio	Obs Studio
+obsidian	Obsidian
+octagon	Οκτάγωνο
+octopus-deploy	Octopus Deploy
+odnoklassniki	Odnoklassniki
+odysee	Odysee
+oil-can	Δοχείο λαδιού
+oil-well	Πετρελαιοπηγή
+old-republic	Old Republic
+om	Ομ
+openai	Openai
+opencart	Opencart
+openid	Openid
+openstreetmap	Openstreetmap
+opensuse	Opensuse
+opera	Opera
+optin-monster	Optin Monster
+orcid	Orcid
+osi	Osi
+otter	Βίδρα
+outdent	Μείωση εσοχής
+p	P
+padlet	Padlet
+page4	Page4
+pagelines	Pagelines
+pager	Τηλεειδοποιητής
+paint-roller	Ρολό βαψίματος
+paintbrush	Πινέλο
+palette	Παλέτα χρωμάτων
+palfed	Palfed
+pallet	Παλέτα φορτίου
+pandora	Pandora
+panorama	Πανόραμα
+paper-plane	Χάρτινο αεροπλάνο
+paperclip	Συνδετήρας
+parachute-box	Κουτί με αλεξίπτωτο
+paragraph	Παράγραφος
+passport	Διαβατήριο
+paste	Επικόλληση
+patreon	Patreon
+pause	Παύση
+paw	Πατούσα
+paypal	Paypal
+peace	Ειρήνη
+pen	Στυλό
+pen-clip	Στυλό με κλιπ
+pen-fancy	Πένα
+pen-nib	Μύτη πένας
+pen-ruler	Στυλό και χάρακας
+pen-to-square	Στυλό σε τετράγωνο
+pencil	Μολύβι
+pentagon	Πεντάγωνο
+people-arrows	Άτομα με βέλη
+people-carry-box	Άτομα με κιβώτιο
+people-group	Ομάδα ατόμων
+people-line	Άτομα στη σειρά
+people-pulling	Άτομα που τραβούν
+people-robbery	Ληστεία
+people-roof	Άτομα υπό στέγη
+pepper-hot	Καυτερή πιπεριά
+perbyte	Perbyte
+percent	Ποσοστό
+periscope	Periscope
+person	Άτομο
+person-arrow-down-to-line	Άτομο με βέλος κάτω
+person-arrow-up-from-line	Άτομο με βέλος πάνω
+person-biking	Άτομο με ποδήλατο
+person-booth	Άτομο σε θάλαμο
+person-breastfeeding	Άτομο που θηλάζει
+person-burst	Άτομο σε έκρηξη
+person-cane	Άτομο με μπαστούνι
+person-chalkboard	Άτομο σε πίνακα
+person-circle-check	Άτομο με επιβεβαίωση
+person-circle-exclamation	Άτομο με θαυμαστικό
+person-circle-minus	Άτομο με πλην
+person-circle-plus	Άτομο με συν
+person-circle-question	Άτομο με ερωτηματικό
+person-circle-xmark	Άτομο με X
+person-digging	Άτομο που σκάβει
+person-dots-from-line	Άτομο σε διάγνωση
+person-dress	Άτομο με φόρεμα
+person-dress-burst	Άτομο με φόρεμα σε έκρηξη
+person-drowning	Άτομο που πνίγεται
+person-falling	Άτομο που πέφτει
+person-falling-burst	Άτομο που πέφτει σε έκρηξη
+person-half-dress	Άτομο με μισό φόρεμα
+person-harassing	Άτομο που παρενοχλεί
+person-hiking	Άτομο σε πεζοπορία
+person-military-pointing	Στρατιωτικός που δείχνει
+person-military-rifle	Στρατιωτικός με τουφέκι
+person-military-to-person	Στρατιωτικός προς άτομο
+person-praying	Άτομο που προσεύχεται
+person-pregnant	Άτομο σε εγκυμοσύνη
+person-rays	Άτομο με ακτίνες
+person-rifle	Άτομο με τουφέκι
+person-running	Άτομο που τρέχει
+person-shelter	Άτομο σε καταφύγιο
+person-skating	Άτομο σε πατινάζ
+person-skiing	Άτομο σε σκι
+person-skiing-nordic	Άτομο σε σκι αντοχής
+person-snowboarding	Άτομο σε σνόουμπορντ
+person-swimming	Άτομο που κολυμπά
+person-through-window	Άτομο μέσα από παράθυρο
+person-walking	Άτομο που περπατά
+person-walking-arrow-loop-left	Άτομο με βέλος επιστροφής
+person-walking-arrow-right	Άτομο με βέλος δεξιά
+person-walking-dashed-line-arrow-right	Άτομο που διασχίζει γραμμή
+person-walking-luggage	Άτομο με αποσκευές
+person-walking-with-cane	Άτομο που περπατά με μπαστούνι
+peseta-sign	Σύμβολο πεσέτας
+peso-sign	Σύμβολο πέσο
+phabricator	Phabricator
+phoenix-framework	Phoenix Framework
+phoenix-squadron	Phoenix Squadron
+phone	Τηλέφωνο
+phone-flip	Τηλέφωνο ανεστραμμένο
+phone-slash	Τηλέφωνο διαγραμμένο
+phone-volume	Τηλέφωνο με ήχο
+photo-film	Φωτογραφία και φιλμ
+php	Php
+picture-in-picture	Εικόνα σε εικόνα
+pied-piper	Pied Piper
+pied-piper-alt	Pied Piper Alt
+pied-piper-hat	Pied Piper Hat
+pied-piper-pp	Pied Piper Pp
+piggy-bank	Κουμπαράς
+pills	Χάπια
+pinterest	Pinterest
+pinterest-p	Pinterest P
+pisces	Ιχθύες
+pix	Pix
+pixelfed	Pixelfed
+pixiv	Pixiv
+pizza-slice	Κομμάτι πίτσας
+place-of-worship	Χώρος λατρείας
+plane	Αεροπλάνο
+plane-arrival	Άφιξη αεροπλάνου
+plane-circle-check	Αεροπλάνο με επιβεβαίωση
+plane-circle-exclamation	Αεροπλάνο με θαυμαστικό
+plane-circle-xmark	Αεροπλάνο με X
+plane-departure	Αναχώρηση αεροπλάνου
+plane-lock	Αεροπλάνο με λουκέτο
+plane-slash	Αεροπλάνο διαγραμμένο
+plane-up	Αεροπλάνο προς τα πάνω
+plant-wilt	Μαραμένο φυτό
+plate-wheat	Πιάτο με σιτάρι
+play	Αναπαραγωγή
+playstation	Playstation
+plug	Φις
+plug-circle-bolt	Φις με κεραυνό
+plug-circle-check	Φις με επιβεβαίωση
+plug-circle-exclamation	Φις με θαυμαστικό
+plug-circle-minus	Φις με πλην
+plug-circle-plus	Φις με συν
+plug-circle-xmark	Φις με X
+plus	Συν
+plus-minus	Συν πλην
+podcast	Podcast
+poo	Κακάκι
+poo-storm	Καταιγίδα με κακάκι
+poop	Περιττώματα
+postgresql	Postgresql
+power-off	Απενεργοποίηση
+prescription	Ιατρική συνταγή
+prescription-bottle	Μπουκαλάκι φαρμάκων
+prescription-bottle-medical	Μπουκαλάκι φαρμάκων με σταυρό
+print	Εκτύπωση
+product-hunt	Product Hunt
+pump-medical	Αντλία αντισηπτικού
+pump-soap	Αντλία σαπουνιού
+pushed	Pushed
+puzzle-piece	Κομμάτι παζλ
+python	Python
+q	Q
+qq	Qq
+qrcode	Κωδικός QR
+question	Ερωτηματικό
+quinscape	Quinscape
+quora	Quora
+quote-left	Εισαγωγικά αριστερά
+quote-right	Εισαγωγικά δεξιά
+r	R
+r-project	R Project
+radiation	Ακτινοβολία
+radio	Ραδιόφωνο
+rainbow	Ουράνιο τόξο
+ranking-star	Κατάταξη με αστέρι
+raspberry-pi	Raspberry Pi
+ravelry	Ravelry
+react	React
+reacteurope	Reacteurope
+readme	Readme
+rebel	Rebel
+receipt	Απόδειξη
+record-vinyl	Δίσκος βινυλίου
+rectangle-ad	Διαφήμιση σε ορθογώνιο
+rectangle-list	Λίστα σε ορθογώνιο
+rectangle-xmark	Ορθογώνιο με X
+recycle	Ανακύκλωση
+red-river	Red River
+reddit	Reddit
+reddit-alien	Reddit Alien
+redhat	Redhat
+registered	Καταχωρισμένο σήμα
+renren	Renren
+repeat	Επανάληψη
+reply	Απάντηση
+reply-all	Απάντηση σε όλους
+replyd	Replyd
+republican	Ρεπουμπλικανικό κόμμα
+researchgate	Researchgate
+resolving	Resolving
+restroom	Τουαλέτες
+retweet	Αναδημοσίευση
+rev	Rev
+ribbon	Κορδέλα
+right-from-bracket	Βέλος δεξιά από πλαίσιο
+right-left	Βέλη δεξιά-αριστερά
+right-long	Βέλος δεξιά μακρύ
+right-to-bracket	Βέλος δεξιά σε πλαίσιο
+ring	Δαχτυλίδι
+road	Δρόμος
+road-barrier	Δρόμος με φράγμα
+road-bridge	Δρόμος με γέφυρα
+road-circle-check	Δρόμος με επιβεβαίωση
+road-circle-exclamation	Δρόμος με θαυμαστικό
+road-circle-xmark	Δρόμος με X
+road-lock	Δρόμος με λουκέτο
+road-spikes	Δρόμος με καρφιά
+roblox-creator-studio	Roblox Creator Studio
+robot	Ρομπότ
+rocket	Πύραυλος
+rocketchat	Rocketchat
+rockrms	Rockrms
+ror	Ror
+rotate	Περιστροφή
+rotate-left	Περιστροφή αριστερά
+rotate-right	Περιστροφή δεξιά
+route	Διαδρομή
+rss	RSS
+ruble-sign	Σύμβολο ρουβλίου
+rug	Χαλί
+ruler	Χάρακας
+ruler-combined	Χάρακας συνδυασμένος
+ruler-horizontal	Χάρακας οριζόντιος
+ruler-vertical	Χάρακας κάθετος
+rupee-sign	Σύμβολο ρουπίας
+rupiah-sign	Σύμβολο ρουπίας Ινδονησίας
+rust	Rust
+s	S
+sack-dollar	Σάκος με δολάριο
+sack-xmark	Σάκος με X
+safari	Safari
+sagittarius	Τοξότης
+sailboat	Ιστιοφόρο
+salesforce	Salesforce
+sass	Sass
+satellite	Δορυφόρος
+satellite-dish	Δορυφορικό πιάτο
+scale-balanced	Ζυγαριά σε ισορροπία
+scale-unbalanced	Ζυγαριά εκτός ισορροπίας
+scale-unbalanced-flip	Ζυγαριά εκτός ισορροπίας ανεστραμμένη
+scaleway	Scaleway
+schlix	Schlix
+school	Σχολείο
+school-circle-check	Σχολείο με επιβεβαίωση
+school-circle-exclamation	Σχολείο με θαυμαστικό
+school-circle-xmark	Σχολείο με X
+school-flag	Σχολείο με σημαία
+school-lock	Σχολείο με λουκέτο
+scissors	Ψαλίδι
+scorpio	Σκορπιός
+screenpal	Screenpal
+screwdriver	Κατσαβίδι
+screwdriver-wrench	Κατσαβίδι και κλειδί
+scribd	Scribd
+scroll	Πάπυρος
+scroll-torah	Πάπυρος Τορά
+sd-card	Κάρτα SD
+searchengin	Searchengin
+section	Σύμβολο ενότητας
+seedling	Βλαστός
+sellcast	Sellcast
+sellsy	Sellsy
+septagon	Επτάγωνο
+server	Διακομιστής
+servicestack	Servicestack
+shapes	Σχήματα
+share	Κοινοποίηση
+share-from-square	Κοινοποίηση από τετράγωνο
+share-nodes	Κοινοποίηση με κόμβους
+sheet-plastic	Πλαστικό φύλλο
+shekel-sign	Σύμβολο σέκελ
+shield	Ασπίδα
+shield-cat	Ασπίδα με γάτα
+shield-dog	Ασπίδα με σκύλο
+shield-halved	Ασπίδα διχοτομημένη
+shield-heart	Ασπίδα με καρδιά
+shield-virus	Ασπίδα κατά ιών
+ship	Πλοίο
+shirt	Μπλουζάκι
+shirtsinbulk	Shirtsinbulk
+shoe-prints	Πατημασιές
+shoelace	Shoelace
+shop	Κατάστημα
+shop-lock	Κατάστημα με λουκέτο
+shop-slash	Κατάστημα διαγραμμένο
+shopify	Shopify
+shopware	Shopware
+shower	Ντους
+shrimp	Γαρίδα
+shuffle	Τυχαία αναπαραγωγή
+shuttle-space	Διαστημικό λεωφορείο
+sign-hanging	Κρεμαστή πινακίδα
+signal	Σήμα
+signal-messenger	Signal Messenger
+signature	Υπογραφή
+signs-post	Πινακίδες κατεύθυνσης
+sim-card	Κάρτα SIM
+simplybuilt	Simplybuilt
+single-quote-left	Μονό εισαγωγικό αριστερό
+single-quote-right	Μονό εισαγωγικό δεξί
+sink	Νιπτήρας
+sistrix	Sistrix
+sitemap	Χάρτης ιστότοπου
+sith	Sith
+sitrox	Sitrox
+sketch	Sketch
+skull	Κρανίο
+skull-crossbones	Νεκροκεφαλή
+skyatlas	Skyatlas
+skype	Skype
+slack	Slack
+slash	Πλάγια γραμμή
+sleigh	Έλκηθρο
+sliders	Ρυθμιστικά
+slideshare	Slideshare
+smog	Αιθαλομίχλη
+smoking	Κάπνισμα
+snapchat	Snapchat
+snowflake	Νιφάδα χιονιού
+snowman	Χιονάνθρωπος
+snowplow	Εκχιονιστικό
+soap	Σαπούνι
+socks	Κάλτσες
+solana	Solana
+solar-panel	Ηλιακό πάνελ
+sort	Ταξινόμηση
+sort-down	Ταξινόμηση κάτω
+sort-up	Ταξινόμηση πάνω
+soundcloud	Soundcloud
+sourcetree	Sourcetree
+spa	Σπα
+space-awesome	Space Awesome
+spaghetti-monster-flying	Ιπτάμενο Μακαρονοτέρας
+speakap	Speakap
+speaker-deck	Speaker Deck
+spell-check	Ορθογραφικός έλεγχος
+spider	Αράχνη
+spinner	Ένδειξη φόρτωσης
+spiral	Σπείρα
+splotch	Κηλίδα
+spoon	Κουτάλι
+spotify	Spotify
+spray-can	Σπρέι
+spray-can-sparkles	Σπρέι με λάμψη
+square	Τετράγωνο
+square-arrow-up-right	Βέλος πάνω δεξιά σε τετράγωνο
+square-behance	Square Behance
+square-binary	Δυαδικός κώδικας σε τετράγωνο
+square-bluesky	Square Bluesky
+square-build-awesome-stroke	Square Build Awesome Stroke
+square-caret-down	Βελάκι κάτω σε τετράγωνο
+square-caret-left	Βελάκι αριστερά σε τετράγωνο
+square-caret-right	Βελάκι δεξιά σε τετράγωνο
+square-caret-up	Βελάκι πάνω σε τετράγωνο
+square-check	Σημάδι επιλογής σε τετράγωνο
+square-deskpro	Square Deskpro
+square-dribbble	Square Dribbble
+square-envelope	Φάκελος σε τετράγωνο
+square-facebook	Square Facebook
+square-figma	Square Figma
+square-font-awesome	Square Font Awesome
+square-font-awesome-stroke	Square Font Awesome Stroke
+square-full	Τετράγωνο γεμάτο
+square-git	Square Git
+square-github	Square Github
+square-gitlab	Square Gitlab
+square-google-plus	Square Google Plus
+square-h	H σε τετράγωνο
+square-hacker-news	Square Hacker News
+square-instagram	Square Instagram
+square-js	Square Js
+square-lastfm	Square Lastfm
+square-letterboxd	Square Letterboxd
+square-linkedin	Square Linkedin
+square-minus	Πλην σε τετράγωνο
+square-nfi	NFI σε τετράγωνο
+square-odnoklassniki	Square Odnoklassniki
+square-parking	Στάθμευση σε τετράγωνο
+square-pen	Στυλό σε τετράγωνο
+square-person-confined	Άτομο σε περιορισμό
+square-phone	Τηλέφωνο σε τετράγωνο
+square-phone-flip	Τηλέφωνο ανεστραμμένο σε τετράγωνο
+square-pied-piper	Square Pied Piper
+square-pinterest	Square Pinterest
+square-plus	Συν σε τετράγωνο
+square-poll-horizontal	Δημοσκόπηση οριζόντια σε τετράγωνο
+square-poll-vertical	Δημοσκόπηση κάθετη σε τετράγωνο
+square-reddit	Square Reddit
+square-root-variable	Τετραγωνική ρίζα μεταβλητής
+square-rss	RSS σε τετράγωνο
+square-share-nodes	Κοινοποίηση σε τετράγωνο
+square-snapchat	Square Snapchat
+square-steam	Square Steam
+square-threads	Square Threads
+square-tumblr	Square Tumblr
+square-twitter	Square Twitter
+square-up-right	Πάνω δεξιά σε τετράγωνο
+square-upwork	Square Upwork
+square-viadeo	Square Viadeo
+square-vimeo	Square Vimeo
+square-virus	Ιός σε τετράγωνο
+square-web-awesome	Square Web Awesome
+square-web-awesome-stroke	Square Web Awesome Stroke
+square-whatsapp	Square Whatsapp
+square-x-twitter	Square X Twitter
+square-xing	Square Xing
+square-xmark	X σε τετράγωνο
+square-youtube	Square Youtube
+squarespace	Squarespace
+stack-exchange	Stack Exchange
+stack-overflow	Stack Overflow
+stackpath	Stackpath
+staff-snake	Ράβδος του Ασκληπιού
+stairs	Σκάλες
+stamp	Σφραγίδα
+stapler	Συρραπτικό
+star	Αστέρι
+star-and-crescent	Αστέρι και ημισέληνος
+star-half	Αστέρι μισό
+star-half-stroke	Αστέρι μισό με περίγραμμα
+star-of-david	Αστέρι του Δαβίδ
+star-of-life	Αστέρι της ζωής
+staylinked	Staylinked
+steam	Steam
+steam-symbol	Steam Symbol
+sterling-sign	Σύμβολο λίρας στερλίνας
+stethoscope	Στηθοσκόπιο
+sticker-mule	Sticker Mule
+stop	Διακοπή
+stopwatch	Χρονόμετρο
+stopwatch-20	Χρονόμετρο 20
+store	Κατάστημα
+store-slash	Κατάστημα διαγραμμένο
+storybook	Storybook
+strava	Strava
+street-view	Προβολή δρόμου
+strikethrough	Διαγράμμιση
+stripe	Stripe
+stripe-s	Stripe S
+stroopwafel	Βάφλα σιροπιού
+stubber	Stubber
+studiovinari	Studiovinari
+stumbleupon	Stumbleupon
+stumbleupon-circle	Stumbleupon Circle
+subscript	Δείκτης
+substack	Substack
+suitcase	Βαλίτσα
+suitcase-medical	Βαλίτσα πρώτων βοηθειών
+suitcase-rolling	Βαλίτσα με ροδάκια
+sun	Ήλιος
+sun-plant-wilt	Ξηρασία
+superpowers	Superpowers
+superscript	Εκθέτης
+supple	Supple
+supportnow	Supportnow
+suse	Suse
+svelte	Svelte
+swatchbook	Δειγματολόγιο χρωμάτων
+swift	Swift
+symfony	Symfony
+symfonycasts	Symfonycasts
+synagogue	Συναγωγή
+syringe	Σύριγγα
+t	T
+table	Πίνακας
+table-cells	Πίνακας με κελιά
+table-cells-column-lock	Πίνακας με κλειδωμένη στήλη
+table-cells-large	Πίνακας με μεγάλα κελιά
+table-cells-row-lock	Πίνακας με κλειδωμένη γραμμή
+table-cells-row-unlock	Πίνακας με ξεκλείδωτη γραμμή
+table-columns	Πίνακας με στήλες
+table-list	Πίνακας με λίστα
+table-tennis-paddle-ball	Πινγκ πονγκ
+tablet	Τάμπλετ
+tablet-button	Τάμπλετ με κουμπί
+tablet-screen-button	Τάμπλετ με κουμπί οθόνης
+tablets	Δισκία
+tachograph-digital	Ψηφιακός ταχογράφος
+tag	Ετικέτα
+tags	Ετικέτες
+tailwind-css	Tailwind Css
+tape	Κολλητική ταινία
+tarp	Μουσαμάς
+tarp-droplet	Μουσαμάς με σταγόνα
+taurus	Ταύρος
+taxi	Ταξί
+teamspeak	Teamspeak
+teeth	Δόντια
+teeth-open	Δόντια ανοιχτά
+telegram	Telegram
+temperature-arrow-down	Θερμοκρασία με βέλος κάτω
+temperature-arrow-up	Θερμοκρασία με βέλος πάνω
+temperature-empty	Θερμοκρασία άδεια
+temperature-full	Θερμοκρασία γεμάτη
+temperature-half	Θερμοκρασία μισή
+temperature-high	Θερμοκρασία υψηλή
+temperature-low	Θερμοκρασία χαμηλή
+temperature-quarter	Θερμοκρασία ένα τέταρτο
+temperature-three-quarters	Θερμοκρασία τρία τέταρτα
+tencent-weibo	Tencent Weibo
+tenge-sign	Σύμβολο τένγκε
+tent	Σκηνή
+tent-arrow-down-to-line	Σκηνή βέλος σε γραμμή
+tent-arrow-left-right	Σκηνή βέλος αριστερά-δεξιά
+tent-arrow-turn-left	Σκηνή βέλος στροφής αριστερά
+tent-arrows-down	Σκηνή με βέλη κάτω
+tents	Σκηνές
+terminal	Τερματικό
+tesla	Tesla
+tex	Tex
+text-height	Ύψος κειμένου
+text-slash	Κείμενο διαγραμμένο
+text-width	Πλάτος κειμένου
+the-red-yeti	The Red Yeti
+themeco	Themeco
+themeisle	Themeisle
+thermometer	Θερμόμετρο
+think-peaks	Think Peaks
+threads	Threads
+threema	Threema
+thumbs-down	Αντίχειρας κάτω
+thumbs-up	Αντίχειρας πάνω
+thumbtack	Πινέζα
+thumbtack-slash	Πινέζα διαγραμμένη
+ticket	Εισιτήριο
+ticket-simple	Εισιτήριο απλό
+tidal	Tidal
+tiktok	Tiktok
+timeline	Χρονολόγιο
+toggle-off	Διακόπτης ανενεργός
+toggle-on	Διακόπτης ενεργός
+toilet	Τουαλέτα
+toilet-paper	Χαρτί υγείας
+toilet-paper-slash	Χαρτί υγείας διαγραμμένο
+toilet-portable	Τουαλέτα φορητή
+toilets-portable	Τουαλέτες φορητές
+toolbox	Εργαλειοθήκη
+tooth	Δόντι
+tor-browser	Tor Browser
+torii-gate	Πύλη τορίι
+tornado	Ανεμοστρόβιλος
+tower-broadcast	Πύργος εκπομπής
+tower-cell	Πύργος κινητής
+tower-observation	Πύργος παρατήρησης
+tractor	Τρακτέρ
+trade-federation	Trade Federation
+trademark	Εμπορικό σήμα
+traffic-light	Φανάρι κυκλοφορίας
+trailer	Ρυμουλκούμενο
+train	Τρένο
+train-subway	Μετρό
+train-tram	Τραμ
+transgender	Διεμφυλικός
+trash	Κάδος
+trash-arrow-up	Κάδος με βέλος πάνω
+trash-can	Κάδος απορριμμάτων
+trash-can-arrow-up	Κάδος απορριμμάτων βέλος πάνω
+tree	Δέντρο
+tree-city	Πόλη με δέντρα
+trello	Trello
+triangle-exclamation	Τρίγωνο με θαυμαστικό
+trophy	Τρόπαιο
+trowel	Μυστρί
+trowel-bricks	Μυστρί και τούβλα
+truck	Φορτηγό
+truck-arrow-right	Φορτηγό με βέλος δεξιά
+truck-droplet	Φορτηγό με σταγόνα
+truck-fast	Φορτηγό ταχείας μεταφοράς
+truck-field	Φορτηγό πεδίου
+truck-field-un	Φορτηγό πεδίου ΟΗΕ
+truck-front	Φορτηγό μπροστινή όψη
+truck-medical	Ασθενοφόρο
+truck-monster	Φορτηγό τέρας
+truck-moving	Φορτηγό μετακόμισης
+truck-pickup	Φορτηγό αγροτικό
+truck-plane	Φορτηγό και αεροπλάνο
+truck-ramp-box	Φορτηγό με ράμπα
+tty	Τηλετυπία (TTY)
+tumblr	Tumblr
+turkish-lira-sign	Σύμβολο τουρκικής λίρας
+turn-down	Στροφή κάτω
+turn-up	Στροφή πάνω
+tv	Τηλεόραση
+twitch	Twitch
+twitter	Twitter
+typescript	Typescript
+typo3	Typo3
+u	U
+uber	Uber
+ubuntu	Ubuntu
+uikit	Uikit
+ultralytics	Ultralytics
+ultralytics-hub	Ultralytics Hub
+ultralytics-yolo	Ultralytics Yolo
+umbraco	Umbraco
+umbrella	Ομπρέλα
+umbrella-beach	Ομπρέλα παραλίας
+uncharted	Uncharted
+underline	Υπογράμμιση
+uniregistry	Uniregistry
+unison	Unison
+unity	Unity
+universal-access	Καθολική πρόσβαση
+unlock	Ξεκλείδωμα
+unlock-keyhole	Ξεκλείδωμα με κλειδαρότρυπα
+unreal-engine	Unreal Engine
+unsplash	Unsplash
+untappd	Untappd
+up-down	Βέλος πάνω-κάτω
+up-down-left-right	Βέλη τεσσάρων κατευθύνσεων
+up-long	Βέλος πάνω μακρύ
+up-right-and-down-left-from-center	Βέλη επέκτασης διαγώνια
+up-right-from-square	Βέλος έξω από τετράγωνο
+upload	Μεταφόρτωση
+ups	Ups
+upwork	Upwork
+usb	Usb
+user	Χρήστης
+user-astronaut	Χρήστης αστροναύτης
+user-check	Χρήστης με επιβεβαίωση
+user-clock	Χρήστης με ρολόι
+user-doctor	Χρήστης γιατρός
+user-gear	Χρήστης με γρανάζι
+user-graduate	Χρήστης απόφοιτος
+user-group	Ομάδα χρηστών
+user-injured	Χρήστης με τραυματισμό
+user-lock	Χρήστης με λουκέτο
+user-minus	Χρήστης πλην
+user-ninja	Χρήστης νίντζα
+user-nurse	Χρήστης νοσηλευτής
+user-pen	Χρήστης με στυλό
+user-plus	Χρήστης συν
+user-secret	Μυστικός χρήστης
+user-shield	Χρήστης με ασπίδα
+user-slash	Χρήστης διαγραμμένος
+user-tag	Χρήστης με ετικέτα
+user-tie	Χρήστης με γραβάτα
+user-xmark	Χρήστης με X
+users	Χρήστες
+users-between-lines	Χρήστες ανάμεσα σε γραμμές
+users-gear	Χρήστες με γρανάζι
+users-line	Χρήστες σε σειρά
+users-rays	Χρήστες με ακτίνες
+users-rectangle	Χρήστες σε ορθογώνιο
+users-slash	Χρήστες διαγραμμένοι
+users-viewfinder	Χρήστες σε σκόπευτρο
+usps	Usps
+ussunnah	Ussunnah
+utensils	Μαχαιροπίρουνα
+v	V
+vaadin	Vaadin
+van-shuttle	Βαν μεταφοράς
+vault	Θησαυροφυλάκιο
+venmo	Venmo
+venmo-v	Venmo V
+venus	Αφροδίτη
+venus-double	Διπλή Αφροδίτη
+venus-mars	Αφροδίτη και Άρης
+vest	Γιλέκο
+vest-patches	Γιλέκο με μπαλώματα
+viacoin	Viacoin
+viadeo	Viadeo
+vial	Φιαλίδιο
+vial-circle-check	Φιαλίδιο με επιβεβαίωση
+vial-virus	Φιαλίδιο με ιό
+vials	Φιαλίδια
+viber	Viber
+video	Βίντεο
+video-slash	Βίντεο διαγραμμένο
+vihara	Βιχάρα
+vim	Vim
+vimeo	Vimeo
+vimeo-v	Vimeo V
+vine	Vine
+virgo	Παρθένος
+virus	Ιός
+virus-covid	Ιός COVID
+virus-covid-slash	Ιός COVID διαγραμμένος
+virus-slash	Ιός διαγραμμένος
+viruses	Ιοί
+visual-studio	Visual Studio
+vk	Vk
+vnv	Vnv
+voicemail	Τηλεφωνητής
+volcano	Ηφαίστειο
+volleyball	Βόλεϊ
+volume	Ένταση ήχου
+volume-high	Ένταση ήχου υψηλή
+volume-low	Ένταση ήχου χαμηλή
+volume-off	Ένταση ήχου κλειστή
+volume-xmark	Ένταση ήχου με X
+vr-cardboard	Γυαλιά VR
+vsco	Vsco
+vuejs	Vuejs
+w	W
+w3c	W3c
+walkie-talkie	Ασύρματος
+wallet	Πορτοφόλι
+wand-magic	Μαγικό ραβδί
+wand-magic-sparkles	Μαγικό ραβδί με λάμψεις
+wand-sparkles	Ραβδί με λάμψεις
+warehouse	Αποθήκη
+watchman-monitoring	Watchman Monitoring
+water	Νερό
+water-ladder	Σκάλα πισίνας
+wave-square	Τετραγωνικό κύμα
+waze	Waze
+web-awesome	Web Awesome
+webflow	Webflow
+weebly	Weebly
+weibo	Weibo
+weight-hanging	Κρεμαστό βάρος
+weight-scale	Ζυγαριά
+weixin	Weixin
+whatsapp	Whatsapp
+wheat-awn	Στάχυ
+wheat-awn-circle-exclamation	Στάχυ με θαυμαστικό
+wheelchair	Αναπηρικό αμαξίδιο
+wheelchair-move	Αναπηρικό αμαξίδιο σε κίνηση
+whiskey-glass	Ποτήρι ουίσκι
+whmcs	Whmcs
+wifi	Wi-Fi
+wikipedia-w	Wikipedia W
+wind	Άνεμος
+window-maximize	Μεγιστοποίηση παραθύρου
+window-minimize	Ελαχιστοποίηση παραθύρου
+window-restore	Επαναφορά παραθύρου
+windows	Windows
+wine-bottle	Μπουκάλι κρασιού
+wine-glass	Ποτήρι κρασιού
+wine-glass-empty	Ποτήρι κρασιού άδειο
+wirsindhandwerk	Wirsindhandwerk
+wix	Wix
+wizards-of-the-coast	Wizards Of The Coast
+wodu	Wodu
+wolf-pack-battalion	Wolf Pack Battalion
+won-sign	Σύμβολο γουόν
+wordpress	Wordpress
+wordpress-simple	Wordpress Simple
+worm	Σκουλήκι
+wpbeginner	Wpbeginner
+wpexplorer	Wpexplorer
+wpforms	Wpforms
+wpressr	Wpressr
+wrench	Γαλλικό κλειδί
+x	X
+x-ray	Ακτινογραφία
+x-twitter	X Twitter
+xbox	Xbox
+xing	Xing
+xmark	Κλείσιμο
+xmarks-lines	Γραμμές με X
+xmpp	Xmpp
+xrp	Xrp
+xrpl	Xrpl
+y	Y
+y-combinator	Y Combinator
+yahoo	Yahoo
+yammer	Yammer
+yandex	Yandex
+yandex-international	Yandex International
+yarn	Yarn
+yelp	Yelp
+yen-sign	Σύμβολο γιεν
+yin-yang	Γιν γιανγκ
+yoast	Yoast
+youtube	Youtube
+youtube-shorts	Youtube Shorts
+z	Z
+zhihu	Zhihu
+zoom	Zoom
+zulip	Zulip

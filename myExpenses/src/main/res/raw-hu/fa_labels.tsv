@@ -1,0 +1,2063 @@
+# Font Awesome Free 7.3.1
+# Locale: hu
+# Format: key<TAB>label (category labels are prefixed with 'category:')
+category:accessibility	Akadálymentesség
+category:alert	Riasztás
+category:alphabet	Ábécé
+category:animals	Állatok
+category:arrows	Nyilak
+category:astronomy	Csillagászat
+category:automotive	Gépjárművek
+category:buildings	Épületek
+category:business	Üzlet
+category:camping	Kempingezés
+category:charity	Jótékonyság
+category:charts-diagrams	Grafikonok és diagramok
+category:childhood	Gyermekkor
+category:clothing-fashion	Ruházat és divat
+category:coding	Programozás
+category:communication	Kommunikáció
+category:connectivity	Kapcsolódás
+category:construction	Építkezés
+category:design	Dizájn
+category:devices-hardware	Eszközök és hardver
+category:disaster	Katasztrófa és válság
+category:editing	Szerkesztés
+category:education	Oktatás
+category:emoji	Hangulatjelek
+category:energy	Energia
+category:files	Fájlok
+category:film-video	Film és videó
+category:food-beverage	Étel és ital
+category:fruits-vegetables	Gyümölcsök és zöldségek
+category:gaming	Játékok
+category:gender	Nemek
+category:halloween	Halloween
+category:hands	Kezek
+category:holidays	Ünnepek
+category:household	Háztartás
+category:humanitarian	Humanitárius
+category:logistics	Logisztika
+category:maps	Térképek
+category:maritime	Hajózás
+category:marketing	Marketing
+category:mathematics	Matematika
+category:media-playback	Médialejátszás
+category:medical-health	Orvoslás és egészség
+category:money	Pénz
+category:moving	Költözés
+category:music-audio	Zene és hang
+category:nature	Természet
+category:numbers	Számok
+category:photos-images	Fotók és képek
+category:political	Politika
+category:punctuation-symbols	Írásjelek és szimbólumok
+category:religion	Vallás
+category:science	Tudomány
+category:science-fiction	Sci-fi
+category:security	Biztonság
+category:shapes	Alakzatok
+category:shopping	Vásárlás
+category:social	Közösségi
+category:spinners	Töltésjelzők
+category:sports-fitness	Sport és fitnesz
+category:text-formatting	Szövegformázás
+category:time	Idő
+category:toggle	Kapcsolók
+category:transportation	Közlekedés
+category:travel-hotel	Utazás és szállás
+category:users-people	Felhasználók és emberek
+category:weather	Időjárás
+category:writing	Írás
+0	0
+1	1
+2	2
+3	3
+4	4
+5	5
+6	6
+7	7
+8	8
+9	9
+42-group	42 Group
+500px	500px
+a	A
+a11y-project	A11y Project
+accessible-icon	Accessible Icon
+accusoft	Accusoft
+address-book	Címjegyzék
+address-card	Névjegykártya
+adn	Adn
+adversal	Adversal
+affiliatetheme	Affiliatetheme
+airbnb	Airbnb
+alarm-clock	Ébresztőóra
+algolia	Algolia
+align-center	Igazítás középre
+align-justify	Igazítás sorkizárva
+align-left	Igazítás balra
+align-right	Igazítás jobbra
+alipay	Alipay
+amazon	Amazon
+amazon-pay	Amazon Pay
+amilia	Amilia
+anchor	Horgony
+anchor-circle-check	Horgony körben pipával
+anchor-circle-exclamation	Horgony körben felkiáltójellel
+anchor-circle-xmark	Horgony körben X-szel
+anchor-lock	Horgony lakattal
+android	Android
+angellist	Angellist
+angle-down	Szögjel le
+angle-left	Szögjel balra
+angle-right	Szögjel jobbra
+angle-up	Szögjel fel
+angles-down	Szögjelek le
+angles-left	Szögjelek balra
+angles-right	Szögjelek jobbra
+angles-up	Szögjelek fel
+angrycreative	Angrycreative
+angular	Angular
+ankh	Ankh
+app-store	App Store
+app-store-ios	App Store Ios
+apper	Apper
+apple	Apple
+apple-pay	Apple Pay
+apple-whole	Alma
+aquarius	Vízöntő
+arch-linux	Arch Linux
+archway	Boltív
+aries	Kos
+arrow-down	Nyíl le
+arrow-down-1-9	Nyíl le 1-9
+arrow-down-9-1	Nyíl le 9-1
+arrow-down-a-z	Nyíl le A-Z
+arrow-down-long	Nyíl le hosszú
+arrow-down-short-wide	Nyíl le rövid-széles
+arrow-down-up-across-line	Nyíl le-fel vonalon át
+arrow-down-up-lock	Nyíl le-fel lakattal
+arrow-down-wide-short	Nyíl le széles-rövid
+arrow-down-z-a	Nyíl le Z-A
+arrow-left	Nyíl balra
+arrow-left-long	Nyíl balra hosszú
+arrow-pointer	Nyíl mutató
+arrow-right	Nyíl jobbra
+arrow-right-arrow-left	Nyíl jobbra-balra
+arrow-right-from-bracket	Nyíl jobbra zárójelből
+arrow-right-long	Nyíl jobbra hosszú
+arrow-right-to-bracket	Nyíl jobbra zárójelbe
+arrow-right-to-city	Nyíl jobbra városba
+arrow-rotate-left	Nyíl forgatás balra
+arrow-rotate-right	Nyíl forgatás jobbra
+arrow-trend-down	Nyíl csökkenő trend
+arrow-trend-up	Nyíl emelkedő trend
+arrow-turn-down	Nyíl fordulás le
+arrow-turn-up	Nyíl fordulás fel
+arrow-up	Nyíl fel
+arrow-up-1-9	Nyíl fel 1-9
+arrow-up-9-1	Nyíl fel 9-1
+arrow-up-a-z	Nyíl fel A-Z
+arrow-up-from-bracket	Nyíl fel zárójelből
+arrow-up-from-ground-water	Nyíl fel talajvízből
+arrow-up-from-water-pump	Nyíl fel vízpumpából
+arrow-up-long	Nyíl fel hosszú
+arrow-up-right-dots	Nyíl fel-jobbra pontokkal
+arrow-up-right-from-square	Nyíl fel-jobbra négyzetből
+arrow-up-short-wide	Nyíl fel rövid-széles
+arrow-up-wide-short	Nyíl fel széles-rövid
+arrow-up-z-a	Nyíl fel Z-A
+arrows-down-to-line	Nyilak le vonalhoz
+arrows-down-to-people	Nyilak le emberekhez
+arrows-left-right	Nyilak balra-jobbra
+arrows-left-right-to-line	Nyilak balra-jobbra vonalhoz
+arrows-rotate	Nyilak forgatás
+arrows-spin	Nyilak pörgés
+arrows-split-up-and-left	Nyilak elágazás fel-balra
+arrows-to-circle	Nyilak kör felé
+arrows-to-dot	Nyilak pont felé
+arrows-to-eye	Nyilak szem felé
+arrows-turn-right	Nyilak fordulás jobbra
+arrows-turn-to-dots	Nyilak fordulás pontokhoz
+arrows-up-down	Nyilak fel-le
+arrows-up-down-left-right	Nyilak négy irányba
+arrows-up-to-line	Nyilak fel vonalhoz
+artstation	Artstation
+asterisk	Csillagjel
+asymmetrik	Asymmetrik
+at	Kukac
+atlassian	Atlassian
+atom	Atom
+audible	Audible
+audio-description	Audionarráció
+austral-sign	Austral jel
+autoprefixer	Autoprefixer
+avianex	Avianex
+aviato	Aviato
+award	Díj
+aws	Aws
+b	B
+baby	Baba
+baby-carriage	Babakocsi
+backward	Visszatekerés
+backward-fast	Visszatekerés gyorsan
+backward-step	Visszalépés
+bacon	Szalonna
+bacteria	Baktériumok
+bacterium	Baktérium
+bag-shopping	Bevásárlótáska
+bahai	Bahá'í
+baht-sign	Baht jel
+ban	Tiltás
+ban-smoking	Dohányzás tilos
+bandage	Sebtapasz
+bandcamp	Bandcamp
+bangladeshi-taka-sign	Bangladesi taka jel
+barcode	Vonalkód
+bars	Sávok
+bars-progress	Folyamatsávok
+bars-staggered	Lépcsőzetes sávok
+baseball	Baseball
+baseball-bat-ball	Baseballütő és labda
+basket-shopping	Bevásárlókosár
+basketball	Kosárlabda
+bath	Fürdőkád
+battery-empty	Akkumulátor üres
+battery-full	Akkumulátor tele
+battery-half	Akkumulátor félig
+battery-quarter	Akkumulátor negyedig
+battery-three-quarters	Akkumulátor háromnegyedig
+battle-net	Battle Net
+bed	Ágy
+bed-pulse	Ágy pulzussal
+beer-mug-empty	Üres söröskorsó
+behance	Behance
+bell	Csengő
+bell-concierge	Recepciós csengő
+bell-slash	Csengő áthúzva
+bezier-curve	Bézier-görbe
+bicycle	Kerékpár
+bilibili	Bilibili
+bimobject	Bimobject
+binoculars	Távcső
+biohazard	Biológiai veszély
+bitbucket	Bitbucket
+bitcoin	Bitcoin
+bitcoin-sign	Bitcoin jel
+bity	Bity
+black-tie	Black Tie
+blackberry	Blackberry
+blender	Turmixgép
+blender-phone	Turmixgép telefonnal
+blog	Blog
+blogger	Blogger
+blogger-b	Blogger B
+bluesky	Bluesky
+bluetooth	Bluetooth
+bluetooth-b	Bluetooth B
+board-game-geek	Board Game Geek
+bold	Félkövér
+bolt	Villám
+bolt-lightning	Villámcsapás
+bomb	Bomba
+bone	Csont
+bong	Bong
+book	Könyv
+book-atlas	Atlasz
+book-bible	Biblia
+book-bookmark	Könyv könyvjelzővel
+book-journal-whills	Whillek naplója
+book-medical	Orvosi könyv
+book-open	Nyitott könyv
+book-open-reader	Könyvet olvasó
+book-quran	Korán
+book-skull	Koponyás könyv
+book-tanakh	Tanah
+bookmark	Könyvjelző
+bootstrap	Bootstrap
+border-all	Szegély mindenütt
+border-none	Szegély nélkül
+border-top-left	Szegély felül és balra
+bore-hole	Fúrólyuk
+bots	Bots
+bottle-droplet	Palack cseppel
+bottle-water	Vizespalack
+bowl-food	Tál étellel
+bowl-rice	Tál rizzsel
+bowling-ball	Bowlinggolyó
+box	Doboz
+box-archive	Archív doboz
+box-open	Nyitott doboz
+box-tissue	Zsebkendődoboz
+boxes-packing	Csomagolódobozok
+boxes-stacked	Dobozok halomban
+braille	Braille-írás
+brain	Agy
+brave	Brave
+brave-reverse	Brave Reverse
+brazilian-real-sign	Brazil reál jel
+bread-slice	Kenyérszelet
+bridge	Híd
+bridge-circle-check	Híd pipával
+bridge-circle-exclamation	Híd felkiáltójellel
+bridge-circle-xmark	Híd X-szel
+bridge-lock	Híd lakattal
+bridge-water	Híd víz felett
+briefcase	Aktatáska
+briefcase-medical	Orvosi táska
+broom	Seprű
+broom-ball	Seprűlabda
+brush	Ecset
+btc	Btc
+bucket	Vödör
+buffer	Buffer
+bug	Bogár
+bug-slash	Bogár áthúzva
+bugs	Bogarak
+build-awesome	Build Awesome
+building	Épület
+building-circle-arrow-right	Épület jobbra nyíllal
+building-circle-check	Épület pipával
+building-circle-exclamation	Épület felkiáltójellel
+building-circle-xmark	Épület X-szel
+building-columns	Épület oszlopokkal
+building-flag	Épület zászlóval
+building-lock	Épület lakattal
+building-ngo	Épület (NGO)
+building-shield	Épület pajzzsal
+building-un	Épület (ENSZ)
+building-user	Épület felhasználóval
+building-wheat	Épület búzakalásszal
+bullhorn	Megafon
+bullseye	Céltábla
+burger	Hamburger
+buromobelexperte	Buromobelexperte
+burst	Robbanás
+bus	Busz
+bus-side	Busz oldalról
+bus-simple	Busz (egyszerű)
+business-time	Munkaidő
+buy-n-large	Buy N Large
+buysellads	Buysellads
+c	C
+cable-car	Felvonó
+cake-candles	Születésnapi torta
+calculator	Számológép
+calendar	Naptár
+calendar-check	Naptár pipával
+calendar-day	Naptár (nap)
+calendar-days	Naptár (napok)
+calendar-minus	Naptár mínusz
+calendar-plus	Naptár plusz
+calendar-week	Naptár (hét)
+calendar-xmark	Naptár X-szel
+camera	Fényképezőgép
+camera-retro	Fényképezőgép (retró)
+camera-rotate	Fényképezőgép forgatása
+campground	Kemping
+canadian-maple-leaf	Canadian Maple Leaf
+cancer	Rák csillagjegy
+candy-cane	Cukorpálca
+cannabis	Kannabisz
+capricorn	Bak csillagjegy
+capsules	Kapszulák
+car	Autó
+car-battery	Autóakkumulátor
+car-burst	Autóbaleset
+car-on	Autó bekapcsolva
+car-rear	Autó hátulról
+car-side	Autó oldalról
+car-tunnel	Autó alagútban
+caravan	Lakókocsi
+caret-down	Nyílhegy le
+caret-left	Nyílhegy balra
+caret-right	Nyílhegy jobbra
+caret-up	Nyílhegy fel
+carrot	Sárgarépa
+cart-arrow-down	Bevásárlókosár nyíl le
+cart-flatbed	Szállítókocsi
+cart-flatbed-suitcase	Poggyászkocsi
+cart-plus	Bevásárlókosár plusz
+cart-shopping	Bevásárlókosár
+cash-app	Cash App
+cash-register	Pénztárgép
+cat	Macska
+cc-amazon-pay	Cc Amazon Pay
+cc-amex	Cc Amex
+cc-apple-pay	Cc Apple Pay
+cc-diners-club	Cc Diners Club
+cc-discover	Cc Discover
+cc-jcb	Cc Jcb
+cc-mastercard	Cc Mastercard
+cc-paypal	Cc Paypal
+cc-stripe	Cc Stripe
+cc-visa	Cc Visa
+cedi-sign	Cedi jel
+cent-sign	Cent jel
+centercode	Centercode
+centos	Centos
+certificate	Tanúsítvány
+chair	Szék
+chalkboard	Krétatábla
+chalkboard-user	Tanár táblánál
+champagne-glasses	Pezsgőspoharak
+charging-station	Töltőállomás
+chart-area	Területdiagram
+chart-bar	Sávdiagram
+chart-column	Oszlopdiagram
+chart-diagram	Folyamatábra
+chart-gantt	Gantt-diagram
+chart-line	Vonaldiagram
+chart-pie	Kördiagram
+chart-simple	Egyszerű diagram
+check	Pipa
+check-double	Dupla pipa
+check-to-slot	Szavazóurna
+cheese	Sajt
+chess	Sakk
+chess-bishop	Sakk futó
+chess-board	Sakktábla
+chess-king	Sakk király
+chess-knight	Sakk huszár
+chess-pawn	Sakk gyalog
+chess-queen	Sakk vezér
+chess-rook	Sakk bástya
+chevron-down	Szögnyíl le
+chevron-left	Szögnyíl balra
+chevron-right	Szögnyíl jobbra
+chevron-up	Szögnyíl fel
+child	Gyermek
+child-combatant	Gyermekkatona
+child-dress	Gyermek ruhában
+child-reaching	Gyermek nyújtózva
+children	Gyermekek
+chrome	Chrome
+chromecast	Chromecast
+church	Templom
+circle	Kör
+circle-arrow-down	Nyíl le körben
+circle-arrow-left	Nyíl balra körben
+circle-arrow-right	Nyíl jobbra körben
+circle-arrow-up	Nyíl fel körben
+circle-check	Pipa körben
+circle-chevron-down	Szögnyíl le körben
+circle-chevron-left	Szögnyíl balra körben
+circle-chevron-right	Szögnyíl jobbra körben
+circle-chevron-up	Szögnyíl fel körben
+circle-dollar-to-slot	Adományozás
+circle-dot	Pont körben
+circle-down	Lefelé körben
+circle-exclamation	Felkiáltójel körben
+circle-h	H körben
+circle-half-stroke	Félig kitöltött kör
+circle-info	Információ körben
+circle-left	Balra körben
+circle-minus	Mínusz körben
+circle-nodes	Hálózati csomópontok
+circle-notch	Töltésjelző kör
+circle-pause	Szünet körben
+circle-play	Lejátszás körben
+circle-plus	Plusz körben
+circle-question	Kérdőjel körben
+circle-radiation	Sugárzás körben
+circle-right	Nyíl jobbra körben
+circle-stop	Leállítás körben
+circle-up	Nyíl fel körben
+circle-user	Felhasználó körben
+circle-xmark	X körben
+circle-zulip	Circle Zulip
+city	Város
+clapperboard	Filmcsapó
+claude	Claude
+clipboard	Vágólap
+clipboard-check	Vágólap pipával
+clipboard-list	Vágólap listával
+clipboard-question	Vágólap kérdőjellel
+clipboard-user	Vágólap felhasználóval
+clock	Óra
+clock-rotate-left	Óra balra forgatva
+clone	Klónozás
+closed-captioning	Feliratozás
+closed-captioning-slash	Feliratozás áthúzva
+cloud	Felhő
+cloud-arrow-down	Felhő lefelé nyíllal
+cloud-arrow-up	Felhő felfelé nyíllal
+cloud-bolt	Felhő villámmal
+cloud-meatball	Felhő húsgolyókkal
+cloud-moon	Felhő holddal
+cloud-moon-rain	Felhő holddal és esővel
+cloud-rain	Felhő esővel
+cloud-showers-heavy	Felhő erős záporral
+cloud-showers-water	Felhő záporral és vízzel
+cloud-sun	Felhő nappal
+cloud-sun-rain	Felhő nappal és esővel
+cloudflare	Cloudflare
+cloudscale	Cloudscale
+cloudsmith	Cloudsmith
+cloudversify	Cloudversify
+clover	Lóhere
+cmplid	Cmplid
+code	Kód
+code-branch	Kód elágazás
+code-commit	Kód véglegesítés
+code-compare	Kód összehasonlítás
+code-fork	Kód fork
+code-merge	Kód egyesítés
+code-pull-request	Kód pull request
+codeberg	Codeberg
+codepen	Codepen
+codiepie	Codiepie
+coins	Érmék
+colon-sign	Colón jel
+comment	Megjegyzés
+comment-dollar	Megjegyzés dollárral
+comment-dots	Megjegyzés pontokkal
+comment-medical	Megjegyzés orvosi jellel
+comment-nodes	Megjegyzés csomópontokkal
+comment-slash	Megjegyzés áthúzva
+comment-sms	Megjegyzés SMS
+comments	Megjegyzések
+comments-dollar	Megjegyzések dollárral
+compact-disc	CD-lemez
+compass	Iránytű
+compass-drafting	Körző
+compress	Tömörítés
+computer	Számítógép
+computer-mouse	Számítógépes egér
+confluence	Confluence
+connectdevelop	Connectdevelop
+contao	Contao
+cookie	Süti
+cookie-bite	Beleharapott süti
+copilot	Copilot
+copy	Másolás
+copyright	Szerzői jog
+cotton-bureau	Cotton Bureau
+couch	Kanapé
+cow	Tehén
+cpanel	Cpanel
+creative-commons	Creative Commons
+creative-commons-by	Creative Commons By
+creative-commons-nc	Creative Commons Nc
+creative-commons-nc-eu	Creative Commons Nc Eu
+creative-commons-nc-jp	Creative Commons Nc Jp
+creative-commons-nd	Creative Commons Nd
+creative-commons-pd	Creative Commons Pd
+creative-commons-pd-alt	Creative Commons Pd Alt
+creative-commons-remix	Creative Commons Remix
+creative-commons-sa	Creative Commons Sa
+creative-commons-sampling	Creative Commons Sampling
+creative-commons-sampling-plus	Creative Commons Sampling Plus
+creative-commons-share	Creative Commons Share
+creative-commons-zero	Creative Commons Zero
+credit-card	Hitelkártya
+critical-role	Critical Role
+crop	Körülvágás
+crop-simple	Körülvágás egyszerű
+cross	Kereszt
+crosshairs	Célkereszt
+crow	Varjú
+crown	Korona
+crutch	Mankó
+cruzeiro-sign	Cruzeiro jel
+css	Css
+css3	Css3
+css3-alt	Css3 Alt
+cube	Kocka
+cubes	Kockák
+cubes-stacked	Kockák egymáson
+cuttlefish	Cuttlefish
+d	D
+d-and-d	D And D
+d-and-d-beyond	D And D Beyond
+dailymotion	Dailymotion
+dart-lang	Dart Lang
+dashcube	Dashcube
+database	Adatbázis
+debian	Debian
+deezer	Deezer
+delete-left	Törlés balra
+delicious	Delicious
+democrat	Demokrata
+deploydog	Deploydog
+deskpro	Deskpro
+desktop	Asztali számítógép
+dev	Dev
+deviantart	Deviantart
+devpost	Devpost
+dharmachakra	Dharmacsakra
+dhl	Dhl
+diagram-next	Diagram következő
+diagram-predecessor	Diagram előd
+diagram-project	Diagram projekt
+diagram-successor	Diagram utód
+diamond	Rombusz
+diamond-turn-right	Jobbra kanyarodás
+diaspora	Diaspora
+dice	Dobókocka
+dice-d20	Dobókocka D20
+dice-d6	Dobókocka D6
+dice-five	Dobókocka ötös
+dice-four	Dobókocka négyes
+dice-one	Dobókocka egyes
+dice-six	Dobókocka hatos
+dice-three	Dobókocka hármas
+dice-two	Dobókocka kettes
+digg	Digg
+digital-ocean	Digital Ocean
+discord	Discord
+discourse	Discourse
+disease	Betegség
+display	Kijelző
+disqus	Disqus
+divide	Osztás
+dna	DNS
+dochub	Dochub
+docker	Docker
+dog	Kutya
+dolibarr	Dolibarr
+dollar-sign	Dollárjel
+dolly	Molnárkocsi
+dong-sign	Dong jel
+door-closed	Ajtó zárva
+door-open	Ajtó nyitva
+dove	Galamb
+down-left-and-up-right-to-center	Összecsukás középre
+down-long	Nyíl le (hosszú)
+download	Letöltés
+draft2digital	Draft2digital
+dragon	Sárkány
+draw-polygon	Sokszög rajzolása
+dribbble	Dribbble
+dropbox	Dropbox
+droplet	Csepp
+droplet-slash	Csepp áthúzva
+drum	Dob
+drum-steelpan	Acéldob
+drumstick-bite	Csirkecomb
+drupal	Drupal
+dumbbell	Súlyzó
+dumpster	Szemeteskonténer
+dumpster-fire	Égő szemeteskonténer
+dungeon	Kazamata
+duolingo	Duolingo
+dyalog	Dyalog
+e	E
+ear-deaf	Fül (hallássérült)
+ear-listen	Fül (hallás)
+earlybirds	Earlybirds
+earth-africa	Föld (Afrika)
+earth-americas	Föld (Amerika)
+earth-asia	Föld (Ázsia)
+earth-europe	Föld (Európa)
+earth-oceania	Föld (Óceánia)
+ebay	Ebay
+edge	Edge
+edge-legacy	Edge Legacy
+egg	Tojás
+eject	Kiadás
+elementor	Elementor
+elevator	Lift
+eleventy	Eleventy
+ellipsis	Három pont
+ellipsis-vertical	Három pont függőlegesen
+ello	Ello
+ember	Ember
+empire	Empire
+envelope	Boríték
+envelope-circle-check	Boríték körben pipával
+envelope-open	Boríték nyitva
+envelope-open-text	Boríték nyitva szöveggel
+envelopes-bulk	Borítékok (tömeges)
+envira	Envira
+equals	Egyenlőségjel
+eraser	Radír
+erlang	Erlang
+ethereum	Ethereum
+ethernet	Ethernet
+etsy	Etsy
+euro-sign	Eurójel
+evernote	Evernote
+exclamation	Felkiáltójel
+expand	Kibontás
+expeditedssl	Expeditedssl
+explosion	Robbanás
+eye	Szem
+eye-dropper	Pipetta
+eye-low-vision	Szem (gyengénlátó)
+eye-slash	Szem áthúzva
+f	F
+face-angry	Mérges arc
+face-dizzy	Szédülő arc
+face-flushed	Elpirult arc
+face-frown	Szomorú arc
+face-frown-open	Szomorú arc (nyitott száj)
+face-grimace	Grimaszoló arc
+face-grin	Vigyorgó arc
+face-grin-beam	Vigyorgó arc (sugárzó)
+face-grin-beam-sweat	Vigyorgó arc (izzadó)
+face-grin-hearts	Vigyorgó arc (szívecskés)
+face-grin-squint	Vigyorgó arc (hunyorgó)
+face-grin-squint-tears	Vigyorgó arc (könnyező, hunyorgó)
+face-grin-stars	Vigyorgó arc (csillagszemű)
+face-grin-tears	Vigyorgó arc (könnyező)
+face-grin-tongue	Vigyorgó arc (nyelvet öltő)
+face-grin-tongue-squint	Vigyorgó arc (hunyorgó, nyelvvel)
+face-grin-tongue-wink	Vigyorgó arc (kacsintó, nyelvvel)
+face-grin-wide	Vigyorgó arc (széles)
+face-grin-wink	Vigyorgó arc (kacsintó)
+face-kiss	Puszit dobó arc
+face-kiss-beam	Puszit dobó arc (mosolygós)
+face-kiss-wink-heart	Puszit dobó arc szívvel
+face-laugh	Nevető arc
+face-laugh-beam	Nevető arc (sugárzó)
+face-laugh-squint	Nevető arc (hunyorgó)
+face-laugh-wink	Nevető arc (kacsintó)
+face-meh	Közömbös arc
+face-meh-blank	Közömbös arc (szótlan)
+face-rolling-eyes	Szemet forgató arc
+face-sad-cry	Síró arc
+face-sad-tear	Könnyező arc
+face-smile	Mosolygó arc
+face-smile-beam	Mosolygó arc (sugárzó)
+face-smile-wink	Mosolygó arc (kacsintó)
+face-surprise	Meglepett arc
+face-tired	Fáradt arc
+facebook	Facebook
+facebook-f	Facebook F
+facebook-messenger	Facebook Messenger
+fan	Ventilátor
+fantasy-flight-games	Fantasy Flight Games
+faucet	Vízcsap
+faucet-drip	Csepegő vízcsap
+fax	Fax
+feather	Madártoll
+feather-pointed	Madártoll (hegyes)
+fedex	Fedex
+fediverse	Fediverse
+fedora	Fedora
+ferry	Komp
+figma	Figma
+file	Fájl
+file-arrow-down	Fájl (nyíl le)
+file-arrow-up	Fájl (nyíl fel)
+file-audio	Hangfájl
+file-circle-check	Fájl körben pipával
+file-circle-exclamation	Fájl körben felkiáltójellel
+file-circle-minus	Fájl körben mínusszal
+file-circle-plus	Fájl körben plusszal
+file-circle-question	Fájl kérdőjellel körben
+file-circle-xmark	Fájl X-szel körben
+file-code	Kódfájl
+file-contract	Fájl szerződéssel
+file-csv	CSV-fájl
+file-excel	Excel-fájl
+file-export	Fájl exportálása
+file-fragment	Fájltöredék
+file-half-dashed	Fájl félig szaggatott
+file-image	Képfájl
+file-import	Fájl importálása
+file-invoice	Számlafájl
+file-invoice-dollar	Számlafájl dollárral
+file-lines	Fájl sorokkal
+file-medical	Orvosi fájl
+file-pdf	PDF-fájl
+file-pen	Fájl tollal
+file-powerpoint	PowerPoint-fájl
+file-prescription	Fájl recepttel
+file-shield	Fájl pajzzsal
+file-signature	Fájl aláírással
+file-video	Videófájl
+file-waveform	Fájl hullámformával
+file-word	Word-fájl
+file-zipper	Tömörített fájl
+files-pinwheel	Files Pinwheel
+fill	Kitöltés
+fill-drip	Kitöltés cseppel
+film	Film
+filter	Szűrő
+filter-circle-dollar	Szűrő dollárral körben
+filter-circle-xmark	Szűrő X-szel körben
+fingerprint	Ujjlenyomat
+fire	Tűz
+fire-burner	Gázrózsa
+fire-extinguisher	Tűzoltó készülék
+fire-flame-curved	Ívelt láng
+fire-flame-simple	Egyszerű láng
+firefox	Firefox
+firefox-browser	Firefox Browser
+first-order	First Order
+first-order-alt	First Order Alt
+firstdraft	Firstdraft
+fish	Hal
+fish-fins	Hal uszonyokkal
+flag	Zászló
+flag-checkered	Kockás zászló
+flag-usa	USA-zászló
+flask	Lombik
+flask-vial	Lombik és fiola
+flickr	Flickr
+flipboard	Flipboard
+floppy-disk	Floppy lemez
+florin-sign	Florin jel
+flutter	Flutter
+fly	Fly
+folder	Mappa
+folder-closed	Mappa zárva
+folder-minus	Mappa mínusz
+folder-open	Mappa nyitva
+folder-plus	Mappa plusz
+folder-tree	Mappafa
+font	Betűtípus
+font-awesome	Font Awesome
+fonticons	Fonticons
+fonticons-fi	Fonticons Fi
+football	Amerikai futball
+forgejo	Forgejo
+fort-awesome	Fort Awesome
+fort-awesome-alt	Fort Awesome Alt
+forumbee	Forumbee
+forward	Előretekerés
+forward-fast	Gyors előretekerés
+forward-step	Lépés előre
+foursquare	Foursquare
+franc-sign	Frank jel
+free-code-camp	Free Code Camp
+freebsd	Freebsd
+frog	Béka
+fulcrum	Fulcrum
+futbol	Focilabda
+g	G
+galactic-republic	Galactic Republic
+galactic-senate	Galactic Senate
+gamepad	Játékvezérlő
+gas-pump	Benzinkút
+gauge	Mérőóra
+gauge-high	Mérőóra, magas
+gauge-simple	Mérőóra, egyszerű
+gauge-simple-high	Mérőóra, egyszerű magas
+gavel	Bírói kalapács
+gear	Fogaskerék
+gears	Fogaskerekek
+gem	Drágakő
+gemini	Ikrek
+genderless	Nem nélküli
+get-pocket	Get Pocket
+gg	Gg
+gg-circle	Gg Circle
+ghost	Szellem
+gift	Ajándék
+gifts	Ajándékok
+git	Git
+git-alt	Git Alt
+gitee	Gitee
+github	Github
+github-alt	Github Alt
+gitkraken	Gitkraken
+gitlab	Gitlab
+gitter	Gitter
+glass-water	Pohár víz
+glass-water-droplet	Pohár víz cseppel
+glasses	Szemüveg
+glide	Glide
+glide-g	Glide G
+globaleaks	Globaleaks
+globe	Földgömb
+gofore	Gofore
+golang	Golang
+golf-ball-tee	Golflabda tartón
+goodreads	Goodreads
+goodreads-g	Goodreads G
+google	Google
+google-drive	Google Drive
+google-pay	Google Pay
+google-play	Google Play
+google-plus	Google Plus
+google-plus-g	Google Plus G
+google-scholar	Google Scholar
+google-wallet	Google Wallet
+gopuram	Gopuram
+graduation-cap	Diplomakalap
+gratipay	Gratipay
+grav	Grav
+greater-than	Nagyobb jel
+greater-than-equal	Nagyobb vagy egyenlő
+grip	Fogantyú
+grip-lines	Fogantyú vonalakkal
+grip-lines-vertical	Fogantyú függőleges vonalakkal
+grip-vertical	Fogantyú függőlegesen
+gripfire	Gripfire
+group-arrows-rotate	Csoport forgó nyilakkal
+grunt	Grunt
+guarani-sign	Guaraní jel
+guilded	Guilded
+guitar	Gitár
+gulp	Gulp
+gun	Pisztoly
+h	H
+hacker-news	Hacker News
+hackerrank	Hackerrank
+hammer	Kalapács
+hamsa	Hamsza
+hand	Kéz
+hand-back-fist	Ököl hátulról
+hand-dots	Kéz pöttyökkel
+hand-fist	Felemelt ököl
+hand-holding	Tartó kéz
+hand-holding-dollar	Tartó kéz dollárral
+hand-holding-droplet	Kéz cseppel
+hand-holding-hand	Kéz kézben
+hand-holding-heart	Kéz szívvel
+hand-holding-medical	Kéz orvosi kereszttel
+hand-lizard	Kéz gyík
+hand-middle-finger	Kéz középső ujj
+hand-peace	Kéz békejel
+hand-point-down	Kéz lefelé mutat
+hand-point-left	Kéz balra mutat
+hand-point-right	Kéz jobbra mutat
+hand-point-up	Kéz felfelé mutat
+hand-pointer	Kéz mutató
+hand-scissors	Kéz olló
+hand-sparkles	Kéz csillogással
+hand-spock	Kéz Spock
+handcuffs	Bilincs
+hands	Kezek
+hands-asl-interpreting	Jelnyelvi tolmácsolás
+hands-bound	Kezek megkötözve
+hands-bubbles	Kézmosás
+hands-clapping	Tapsoló kezek
+hands-holding	Tartó kezek
+hands-holding-child	Kezek gyermekkel
+hands-holding-circle	Kezek körrel
+hands-praying	Imádkozó kezek
+handshake	Kézfogás
+handshake-angle	Kézfogás szögben
+handshake-slash	Kézfogás áthúzva
+hanukiah	Hanukia
+hard-drive	Merevlemez
+hashnode	Hashnode
+hashtag	Hashtag
+hat-cowboy	Cowboykalap
+hat-cowboy-side	Cowboykalap oldalról
+hat-wizard	Varázslókalap
+head-side-cough	Fej köhögéssel
+head-side-cough-slash	Fej köhögéssel áthúzva
+head-side-mask	Fej maszkkal
+head-side-virus	Fej vírussal
+heading	Címsor
+headphones	Fejhallgató
+headset	Headset
+heart	Szív
+heart-circle-bolt	Szív villámmal körben
+heart-circle-check	Szív pipával körben
+heart-circle-exclamation	Szív felkiáltójellel körben
+heart-circle-minus	Szív mínusszal körben
+heart-circle-plus	Szív plusszal körben
+heart-circle-xmark	Szív X-szel körben
+heart-crack	Törött szív
+heart-pulse	Szívverés
+helicopter	Helikopter
+helicopter-symbol	Helikopter szimbólum
+helmet-safety	Védősisak
+helmet-un	ENSZ-sisak
+hexagon	Hatszög
+hexagon-nodes	Hatszög csomópontokkal
+hexagon-nodes-bolt	Hatszög csomópontokkal és villámmal
+highlighter	Szövegkiemelő
+hill-avalanche	Lavina
+hill-rockslide	Sziklaomlás
+hippo	Víziló
+hips	Hips
+hire-a-helper	Hire A Helper
+hive	Hive
+hockey-puck	Hokikorong
+holly-berry	Magyalbogyó
+hooli	Hooli
+hornbill	Hornbill
+horse	Ló
+horse-head	Lófej
+hospital	Kórház
+hospital-user	Kórház felhasználóval
+hot-tub-person	Pezsgőfürdő személlyel
+hotdog	Hot dog
+hotel	Szálloda
+hotjar	Hotjar
+hourglass	Homokóra
+hourglass-end	Homokóra vége
+hourglass-half	Homokóra félig
+hourglass-start	Homokóra eleje
+house	Ház
+house-chimney	Ház kéménnyel
+house-chimney-crack	Ház kéménnyel és repedéssel
+house-chimney-medical	Orvosi ház kéménnyel
+house-chimney-user	Ház kéménnyel és felhasználóval
+house-chimney-window	Ház kéménnyel és ablakkal
+house-circle-check	Ház pipával körben
+house-circle-exclamation	Ház felkiáltójellel körben
+house-circle-xmark	Ház X-szel körben
+house-crack	Ház repedéssel
+house-fire	Ház tűzzel
+house-flag	Ház zászlóval
+house-flood-water	Ház árvízben
+house-flood-water-circle-arrow-right	Ház árvízben, nyíl jobbra
+house-laptop	Ház laptoppal
+house-lock	Ház lakattal
+house-medical	Orvosi ház
+house-medical-circle-check	Orvosi ház pipával körben
+house-medical-circle-exclamation	Orvosi ház felkiáltójellel körben
+house-medical-circle-xmark	Orvosi ház X-szel körben
+house-medical-flag	Orvosi ház zászlóval
+house-signal	Ház hálózati jellel
+house-tsunami	Ház cunamival
+house-user	Ház felhasználóval
+houzz	Houzz
+hryvnia-sign	Hrivnya jel
+html5	Html5
+hubspot	Hubspot
+hugging-face	Hugging Face
+hurricane	Hurrikán
+i	I
+i-cursor	I-kurzor
+ice-cream	Fagylalt
+icicles	Jégcsapok
+icons	Ikonok
+id-badge	Igazolványkitűző
+id-card	Igazolvány
+id-card-clip	Igazolvány csipesszel
+ideal	Ideal
+igloo	Iglu
+image	Kép
+image-portrait	Portrékép
+images	Képek
+imdb	Imdb
+inbox	Beérkező
+indent	Behúzás
+indian-rupee-sign	Indiai rúpia jel
+industry	Ipar
+infinity	Végtelen
+info	Információ
+instagram	Instagram
+instalod	Instalod
+intercom	Intercom
+internet-archive	Internet Archive
+internet-explorer	Internet Explorer
+invision	Invision
+ioxhost	Ioxhost
+italic	Dőlt
+itch-io	Itch Io
+itunes	Itunes
+itunes-note	Itunes Note
+j	J
+jar	Befőttesüveg
+jar-wheat	Befőttesüveg búzával
+java	Java
+jedi	Jedi
+jedi-order	Jedi Order
+jenkins	Jenkins
+jet-fighter	Vadászrepülő
+jet-fighter-up	Vadászrepülő fel
+jira	Jira
+joget	Joget
+joint	Joint
+joomla	Joomla
+js	Js
+jsfiddle	Jsfiddle
+jug-detergent	Mosószeres flakon
+julia	Julia
+jxl	Jxl
+k	K
+kaaba	Kába
+kaggle	Kaggle
+kakao-talk	Kakao Talk
+key	Kulcs
+keybase	Keybase
+keyboard	Billentyűzet
+keycdn	Keycdn
+khanda	Khanda
+kickstarter	Kickstarter
+kickstarter-k	Kickstarter K
+kip-sign	Kip jel
+kit-medical	Elsősegélydoboz
+kitchen-set	Konyhai készlet
+kiwi-bird	Kivimadár
+ko-fi	Ko Fi
+korvue	Korvue
+kubernetes	Kubernetes
+l	L
+land-mine-on	Aktív taposóakna
+landmark	Műemlék
+landmark-dome	Műemlék kupolával
+landmark-flag	Műemlék zászlóval
+language	Nyelv
+laptop	Laptop
+laptop-code	Laptop kóddal
+laptop-file	Laptop fájllal
+laptop-medical	Laptop orvosi jellel
+laravel	Laravel
+lari-sign	Lari jel
+lastfm	Lastfm
+layer-group	Rétegcsoport
+leaf	Falevél
+leanpub	Leanpub
+leetcode	Leetcode
+left-long	Nyíl balra (hosszú)
+left-right	Nyíl balra-jobbra
+lemon	Citrom
+leo	Oroszlán (csillagjegy)
+less	Less
+less-than	Kisebb jel
+less-than-equal	Kisebb vagy egyenlő
+lets-encrypt	Lets Encrypt
+letterboxd	Letterboxd
+libra	Mérleg (csillagjegy)
+life-ring	Mentőöv
+lightbulb	Villanykörte
+line	Line
+lines-leaning	Dőlt vonalak
+link	Hivatkozás
+link-slash	Hivatkozás áthúzva
+linkedin	Linkedin
+linkedin-in	Linkedin In
+linktree	Linktree
+linode	Linode
+linux	Linux
+lira-sign	Líra jel
+list	Lista
+list-check	Lista pipával
+list-ol	Lista (számozott)
+list-ul	Lista (felsorolás)
+litecoin-sign	Litecoin jel
+location-arrow	Helyzetjelző nyíl
+location-crosshairs	Helyzetjelző célkereszt
+location-dot	Helyzetjelző pont
+location-pin	Helyzetjelző tű
+location-pin-lock	Helyzetjelző tű lakattal
+lock	Lakat
+lock-open	Lakat nyitva
+locust	Sáska
+lumon	Lumon
+lumon-drop	Lumon Drop
+lungs	Tüdő
+lungs-virus	Tüdő vírussal
+lyft	Lyft
+m	M
+magento	Magento
+magnet	Mágnes
+magnifying-glass	Nagyító
+magnifying-glass-arrow-right	Nagyító jobbra nyíllal
+magnifying-glass-chart	Nagyító diagrammal
+magnifying-glass-dollar	Nagyító dollárral
+magnifying-glass-location	Nagyító helyzetjelzővel
+magnifying-glass-minus	Nagyító mínusz
+magnifying-glass-plus	Nagyító plusz
+mailchimp	Mailchimp
+manat-sign	Manat jel
+mandalorian	Mandalorian
+map	Térkép
+map-location	Térkép helyzetjelzővel
+map-location-dot	Térkép helyzetjelző ponttal
+map-pin	Térképtű
+markdown	Markdown
+marker	Filctoll
+mars	Mars
+mars-and-venus	Mars és Vénusz
+mars-and-venus-burst	Mars és Vénusz robbanással
+mars-double	Mars dupla
+mars-stroke	Mars vonallal
+mars-stroke-right	Mars vonallal jobbra
+mars-stroke-up	Mars vonallal fel
+martini-glass	Martinispohár
+martini-glass-citrus	Martinispohár citrussal
+martini-glass-empty	Martinispohár (üres)
+mask	Maszk
+mask-face	Arcmaszk
+mask-ventilator	Lélegeztetőmaszk
+masks-theater	Színházi maszkok
+mastodon	Mastodon
+matrix	Matrix
+mattermost	Mattermost
+mattress-pillow	Matrac és párna
+maxcdn	Maxcdn
+maximize	Maximalizálás
+mdb	Mdb
+medal	Érem
+medapps	Medapps
+medium	Medium
+medrt	Medrt
+meetup	Meetup
+megaport	Megaport
+memory	Memória
+mendeley	Mendeley
+menorah	Menóra
+mercury	Merkúr
+message	Üzenet
+meta	Meta
+meteor	Meteor
+microblog	Microblog
+microchip	Mikrochip
+microphone	Mikrofon
+microphone-lines	Mikrofon csíkokkal
+microphone-lines-slash	Mikrofon csíkokkal áthúzva
+microphone-slash	Mikrofon áthúzva
+microscope	Mikroszkóp
+microsoft	Microsoft
+mill-sign	Mill jel
+minimize	Minimalizálás
+mintbit	Mintbit
+minus	Mínusz
+mitten	Egyujjas kesztyű
+mix	Mix
+mixcloud	Mixcloud
+mixer	Mixer
+mizuni	Mizuni
+mobile	Mobiltelefon
+mobile-button	Mobiltelefon gombbal
+mobile-retro	Mobiltelefon retró
+mobile-screen	Mobiltelefon kijelzővel
+mobile-screen-button	Mobiltelefon kijelzővel és gombbal
+mobile-vibrate	Mobiltelefon rezgés
+modx	Modx
+monero	Monero
+money-bill	Bankjegy
+money-bill-1	Bankjegy 1
+money-bill-1-wave	Bankjegy 1 hullámos
+money-bill-transfer	Bankjegy átutalás
+money-bill-trend-up	Bankjegy emelkedő trend
+money-bill-wave	Bankjegy hullámos
+money-bill-wheat	Bankjegy búzával
+money-bills	Bankjegyek
+money-check	Csekk
+money-check-dollar	Csekk dollárral
+monument	Emlékmű
+moon	Hold
+mortar-pestle	Mozsár és mozsártörő
+mosque	Mecset
+mosquito	Szúnyog
+mosquito-net	Szúnyogháló
+motorcycle	Motorkerékpár
+mound	Földhalom
+mountain	Hegy
+mountain-city	Hegyi város
+mountain-sun	Hegy és nap
+mug-hot	Forró bögre
+mug-saucer	Csésze csészealjjal
+music	Zene
+n	N
+naira-sign	Naira jel
+napster	Napster
+neos	Neos
+network-wired	Vezetékes hálózat
+neuter	Semleges nem
+newspaper	Újság
+nextcloud	Nextcloud
+nfc-directional	Nfc Directional
+nfc-symbol	Nfc Symbol
+nimblr	Nimblr
+node	Node
+node-js	Node Js
+non-binary	Nem bináris
+not-equal	Nem egyenlő
+notdef	Hiányzó karakter
+note-sticky	Öntapadós jegyzet
+notes-medical	Orvosi jegyzetek
+notion	Notion
+npm	Npm
+ns8	Ns8
+nutritionix	Nutritionix
+o	O
+object-group	Objektumok csoportosítása
+object-ungroup	Objektumok szétbontása
+obs-studio	Obs Studio
+obsidian	Obsidian
+octagon	Nyolcszög
+octopus-deploy	Octopus Deploy
+odnoklassniki	Odnoklassniki
+odysee	Odysee
+oil-can	Olajozókanna
+oil-well	Olajkút
+old-republic	Old Republic
+om	Om
+openai	Openai
+opencart	Opencart
+openid	Openid
+openstreetmap	Openstreetmap
+opensuse	Opensuse
+opera	Opera
+optin-monster	Optin Monster
+orcid	Orcid
+osi	Osi
+otter	Vidra
+outdent	Behúzás csökkentése
+p	P
+padlet	Padlet
+page4	Page4
+pagelines	Pagelines
+pager	Személyhívó
+paint-roller	Festőhenger
+paintbrush	Ecset
+palette	Paletta
+palfed	Palfed
+pallet	Raklap
+pandora	Pandora
+panorama	Panoráma
+paper-plane	Papírrepülő
+paperclip	Gemkapocs
+parachute-box	Ejtőernyős csomag
+paragraph	Bekezdés
+passport	Útlevél
+paste	Beillesztés
+patreon	Patreon
+pause	Szünet
+paw	Mancs
+paypal	Paypal
+peace	Béke
+pen	Toll
+pen-clip	Toll csíptetővel
+pen-fancy	Töltőtoll
+pen-nib	Tollhegy
+pen-ruler	Toll és vonalzó
+pen-to-square	Toll négyzetben
+pencil	Ceruza
+pentagon	Ötszög
+people-arrows	Emberek nyilakkal
+people-carry-box	Emberek dobozzal
+people-group	Emberek csoportja
+people-line	Emberek sorban
+people-pulling	Emberek húzása
+people-robbery	Emberek rablás
+people-roof	Emberek tető alatt
+pepper-hot	Csípős paprika
+perbyte	Perbyte
+percent	Százalék
+periscope	Periscope
+person	Személy
+person-arrow-down-to-line	Személy nyíl le vonalhoz
+person-arrow-up-from-line	Személy, nyíl vonalból fel
+person-biking	Személy kerékpáron
+person-booth	Személy fülkében
+person-breastfeeding	Személy, szoptatás
+person-burst	Személy, robbanás
+person-cane	Személy bottal
+person-chalkboard	Személy táblánál
+person-circle-check	Személy, pipa körben
+person-circle-exclamation	Személy, felkiáltójel körben
+person-circle-minus	Személy, mínusz körben
+person-circle-plus	Személy, plusz körben
+person-circle-question	Személy, kérdőjel körben
+person-circle-xmark	Személy, X körben
+person-digging	Személy ásóval
+person-dots-from-line	Személy, pontok vonalból
+person-dress	Személy ruhában
+person-dress-burst	Személy ruhában, robbanás
+person-drowning	Személy, fulladás
+person-falling	Személy, esés
+person-falling-burst	Személy, esés és robbanás
+person-half-dress	Személy félig ruhában
+person-harassing	Személy, zaklatás
+person-hiking	Személy, túrázás
+person-military-pointing	Személy, mutató katona
+person-military-rifle	Személy, katona puskával
+person-military-to-person	Személy, katona és személy
+person-praying	Személy, imádkozás
+person-pregnant	Személy, várandós
+person-rays	Személy sugarakkal
+person-rifle	Személy puskával
+person-running	Személy, futás
+person-shelter	Személy menedékben
+person-skating	Személy, korcsolyázás
+person-skiing	Személy, síelés
+person-skiing-nordic	Személy, sífutás
+person-snowboarding	Személy, snowboardozás
+person-swimming	Személy, úszás
+person-through-window	Személy ablakon át
+person-walking	Személy, gyaloglás
+person-walking-arrow-loop-left	Személy, gyaloglás visszafordulva
+person-walking-arrow-right	Személy, gyaloglás jobbra nyíllal
+person-walking-dashed-line-arrow-right	Személy, gyaloglás szaggatott vonalon
+person-walking-luggage	Személy, gyaloglás bőrönddel
+person-walking-with-cane	Személy, gyaloglás bottal
+peseta-sign	Pezeta jel
+peso-sign	Peso jel
+phabricator	Phabricator
+phoenix-framework	Phoenix Framework
+phoenix-squadron	Phoenix Squadron
+phone	Telefon
+phone-flip	Telefon tükrözve
+phone-slash	Telefon áthúzva
+phone-volume	Telefon hangerővel
+photo-film	Fotó és film
+php	Php
+picture-in-picture	Kép a képben
+pied-piper	Pied Piper
+pied-piper-alt	Pied Piper Alt
+pied-piper-hat	Pied Piper Hat
+pied-piper-pp	Pied Piper Pp
+piggy-bank	Malacpersely
+pills	Tabletták
+pinterest	Pinterest
+pinterest-p	Pinterest P
+pisces	Halak csillagjegy
+pix	Pix
+pixelfed	Pixelfed
+pixiv	Pixiv
+pizza-slice	Pizzaszelet
+place-of-worship	Imahely
+plane	Repülőgép
+plane-arrival	Repülőgép, érkezés
+plane-circle-check	Repülőgép, pipa körben
+plane-circle-exclamation	Repülőgép, felkiáltójel körben
+plane-circle-xmark	Repülőgép, X körben
+plane-departure	Repülőgép, indulás
+plane-lock	Repülőgép lakattal
+plane-slash	Repülőgép áthúzva
+plane-up	Repülőgép felfelé
+plant-wilt	Hervadó növény
+plate-wheat	Tányér búzával
+play	Lejátszás
+playstation	Playstation
+plug	Villásdugó
+plug-circle-bolt	Villásdugó, villám körben
+plug-circle-check	Villásdugó, pipa körben
+plug-circle-exclamation	Villásdugó, felkiáltójel körben
+plug-circle-minus	Villásdugó, mínusz körben
+plug-circle-plus	Villásdugó, plusz körben
+plug-circle-xmark	Villásdugó, X körben
+plus	Plusz
+plus-minus	Plusz-mínusz
+podcast	Podcast
+poo	Kaki
+poo-storm	Kakivihar
+poop	Ürülék
+postgresql	Postgresql
+power-off	Kikapcsolás
+prescription	Orvosi vény
+prescription-bottle	Gyógyszeres üveg
+prescription-bottle-medical	Gyógyszeres üveg kereszttel
+print	Nyomtatás
+product-hunt	Product Hunt
+pump-medical	Pumpás fertőtlenítő
+pump-soap	Pumpás szappan
+pushed	Pushed
+puzzle-piece	Kirakódarab
+python	Python
+q	Q
+qq	Qq
+qrcode	QR-kód
+question	Kérdőjel
+quinscape	Quinscape
+quora	Quora
+quote-left	Idézőjel bal
+quote-right	Idézőjel jobb
+r	R
+r-project	R Project
+radiation	Sugárzás
+radio	Rádió
+rainbow	Szivárvány
+ranking-star	Rangsor csillaggal
+raspberry-pi	Raspberry Pi
+ravelry	Ravelry
+react	React
+reacteurope	Reacteurope
+readme	Readme
+rebel	Rebel
+receipt	Nyugta
+record-vinyl	Bakelitlemez
+rectangle-ad	Hirdetés téglalapban
+rectangle-list	Lista téglalapban
+rectangle-xmark	X téglalapban
+recycle	Újrahasznosítás
+red-river	Red River
+reddit	Reddit
+reddit-alien	Reddit Alien
+redhat	Redhat
+registered	Bejegyzett védjegy
+renren	Renren
+repeat	Ismétlés
+reply	Válasz
+reply-all	Válasz mindenkinek
+replyd	Replyd
+republican	Republikánus
+researchgate	Researchgate
+resolving	Resolving
+restroom	Mosdó
+retweet	Újramegosztás
+rev	Rev
+ribbon	Szalag
+right-from-bracket	Nyíl jobbra keretből
+right-left	Nyíl jobbra-balra
+right-long	Nyíl jobbra (hosszú)
+right-to-bracket	Nyíl jobbra keretbe
+ring	Gyűrű
+road	Út
+road-barrier	Útzár
+road-bridge	Közúti híd
+road-circle-check	Út pipával körben
+road-circle-exclamation	Út felkiáltójellel körben
+road-circle-xmark	Út X-szel körben
+road-lock	Út lakattal
+road-spikes	Szöges útzár
+roblox-creator-studio	Roblox Creator Studio
+robot	Robot
+rocket	Rakéta
+rocketchat	Rocketchat
+rockrms	Rockrms
+ror	Ror
+rotate	Forgatás
+rotate-left	Forgatás balra
+rotate-right	Forgatás jobbra
+route	Útvonal
+rss	RSS
+ruble-sign	Rubel jel
+rug	Szőnyeg
+ruler	Vonalzó
+ruler-combined	Vonalzó (kombinált)
+ruler-horizontal	Vonalzó (vízszintes)
+ruler-vertical	Vonalzó (függőleges)
+rupee-sign	Rúpia jel
+rupiah-sign	Indonéz rúpia jel
+rust	Rust
+s	S
+sack-dollar	Pénzeszsák
+sack-xmark	Zsák X-szel
+safari	Safari
+sagittarius	Nyilas
+sailboat	Vitorlás
+salesforce	Salesforce
+sass	Sass
+satellite	Műhold
+satellite-dish	Parabolaantenna
+scale-balanced	Mérleg egyensúlyban
+scale-unbalanced	Mérleg megbillenve
+scale-unbalanced-flip	Mérleg fordítva billenve
+scaleway	Scaleway
+schlix	Schlix
+school	Iskola
+school-circle-check	Iskola pipával körben
+school-circle-exclamation	Iskola felkiáltójellel körben
+school-circle-xmark	Iskola X-szel körben
+school-flag	Iskola zászlóval
+school-lock	Iskola lakattal
+scissors	Olló
+scorpio	Skorpió
+screenpal	Screenpal
+screwdriver	Csavarhúzó
+screwdriver-wrench	Csavarhúzó és villáskulcs
+scribd	Scribd
+scroll	Tekercs
+scroll-torah	Tóratekercs
+sd-card	SD-kártya
+searchengin	Searchengin
+section	Paragrafusjel
+seedling	Palánta
+sellcast	Sellcast
+sellsy	Sellsy
+septagon	Hétszög
+server	Szerver
+servicestack	Servicestack
+shapes	Alakzatok
+share	Megosztás
+share-from-square	Megosztás négyzetből
+share-nodes	Megosztás csomópontokkal
+sheet-plastic	Műanyag fólia
+shekel-sign	Sékel jel
+shield	Pajzs
+shield-cat	Pajzs macskával
+shield-dog	Pajzs kutyával
+shield-halved	Pajzs felezve
+shield-heart	Pajzs szívvel
+shield-virus	Pajzs vírussal
+ship	Hajó
+shirt	Póló
+shirtsinbulk	Shirtsinbulk
+shoe-prints	Cipőnyomok
+shoelace	Shoelace
+shop	Üzlet
+shop-lock	Üzlet lakattal
+shop-slash	Üzlet áthúzva
+shopify	Shopify
+shopware	Shopware
+shower	Zuhanyzó
+shrimp	Garnélarák
+shuffle	Keverés
+shuttle-space	Űrsikló
+sign-hanging	Függő tábla
+signal	Térerő
+signal-messenger	Signal Messenger
+signature	Aláírás
+signs-post	Útjelző tábla
+sim-card	SIM-kártya
+simplybuilt	Simplybuilt
+single-quote-left	Szimpla idézőjel (bal)
+single-quote-right	Szimpla idézőjel (jobb)
+sink	Mosogató
+sistrix	Sistrix
+sitemap	Oldaltérkép
+sith	Sith
+sitrox	Sitrox
+sketch	Sketch
+skull	Koponya
+skull-crossbones	Koponya csontokkal
+skyatlas	Skyatlas
+skype	Skype
+slack	Slack
+slash	Perjel
+sleigh	Szán
+sliders	Csúszkák
+slideshare	Slideshare
+smog	Szmog
+smoking	Dohányzás
+snapchat	Snapchat
+snowflake	Hópehely
+snowman	Hóember
+snowplow	Hókotró
+soap	Szappan
+socks	Zokni
+solana	Solana
+solar-panel	Napelem
+sort	Rendezés
+sort-down	Rendezés lefelé
+sort-up	Rendezés felfelé
+soundcloud	Soundcloud
+sourcetree	Sourcetree
+spa	Wellness
+space-awesome	Space Awesome
+spaghetti-monster-flying	Repülő Spagettiszörny
+speakap	Speakap
+speaker-deck	Speaker Deck
+spell-check	Helyesírás-ellenőrzés
+spider	Pók
+spinner	Töltésjelző
+spiral	Spirál
+splotch	Festékfolt
+spoon	Kanál
+spotify	Spotify
+spray-can	Festékszóró
+spray-can-sparkles	Spray csillogással
+square	Négyzet
+square-arrow-up-right	Nyíl jobbra fel négyzetben
+square-behance	Square Behance
+square-binary	Bináris kód négyzetben
+square-bluesky	Square Bluesky
+square-build-awesome-stroke	Square Build Awesome Stroke
+square-caret-down	Nyílhegy le négyzetben
+square-caret-left	Nyílhegy balra négyzetben
+square-caret-right	Nyílhegy jobbra négyzetben
+square-caret-up	Nyílhegy fel négyzetben
+square-check	Pipa négyzetben
+square-deskpro	Square Deskpro
+square-dribbble	Square Dribbble
+square-envelope	Boríték négyzetben
+square-facebook	Square Facebook
+square-figma	Square Figma
+square-font-awesome	Square Font Awesome
+square-font-awesome-stroke	Square Font Awesome Stroke
+square-full	Teli négyzet
+square-git	Square Git
+square-github	Square Github
+square-gitlab	Square Gitlab
+square-google-plus	Square Google Plus
+square-h	H betű négyzetben
+square-hacker-news	Square Hacker News
+square-instagram	Square Instagram
+square-js	Square Js
+square-lastfm	Square Lastfm
+square-letterboxd	Square Letterboxd
+square-linkedin	Square Linkedin
+square-minus	Mínusz négyzetben
+square-nfi	NFI négyzetben
+square-odnoklassniki	Square Odnoklassniki
+square-parking	Parkoló négyzetben
+square-pen	Toll négyzetben
+square-person-confined	Bezárt személy négyzetben
+square-phone	Telefon négyzetben
+square-phone-flip	Telefon négyzetben (tükrözött)
+square-pied-piper	Square Pied Piper
+square-pinterest	Square Pinterest
+square-plus	Plusz négyzetben
+square-poll-horizontal	Szavazás négyzetben (vízszintes)
+square-poll-vertical	Szavazás négyzetben (függőleges)
+square-reddit	Square Reddit
+square-root-variable	Négyzetgyök változóval
+square-rss	RSS négyzetben
+square-share-nodes	Megosztás négyzetben
+square-snapchat	Square Snapchat
+square-steam	Square Steam
+square-threads	Square Threads
+square-tumblr	Square Tumblr
+square-twitter	Square Twitter
+square-up-right	Jobbra fel négyzetben
+square-upwork	Square Upwork
+square-viadeo	Square Viadeo
+square-vimeo	Square Vimeo
+square-virus	Vírus négyzetben
+square-web-awesome	Square Web Awesome
+square-web-awesome-stroke	Square Web Awesome Stroke
+square-whatsapp	Square Whatsapp
+square-x-twitter	Square X Twitter
+square-xing	Square Xing
+square-xmark	X négyzetben
+square-youtube	Square Youtube
+squarespace	Squarespace
+stack-exchange	Stack Exchange
+stack-overflow	Stack Overflow
+stackpath	Stackpath
+staff-snake	Kígyós bot
+stairs	Lépcső
+stamp	Bélyegző
+stapler	Tűzőgép
+star	Csillag
+star-and-crescent	Félhold és csillag
+star-half	Fél csillag
+star-half-stroke	Fél csillag körvonallal
+star-of-david	Dávid-csillag
+star-of-life	Élet csillaga
+staylinked	Staylinked
+steam	Steam
+steam-symbol	Steam Symbol
+sterling-sign	Font jel
+stethoscope	Sztetoszkóp
+sticker-mule	Sticker Mule
+stop	Leállítás
+stopwatch	Stopperóra
+stopwatch-20	Stopperóra 20
+store	Üzlet
+store-slash	Üzlet áthúzva
+storybook	Storybook
+strava	Strava
+street-view	Utcakép
+strikethrough	Áthúzás
+stripe	Stripe
+stripe-s	Stripe S
+stroopwafel	Stroopwafel
+stubber	Stubber
+studiovinari	Studiovinari
+stumbleupon	Stumbleupon
+stumbleupon-circle	Stumbleupon Circle
+subscript	Alsó index
+substack	Substack
+suitcase	Bőrönd
+suitcase-medical	Orvosi táska
+suitcase-rolling	Gurulós bőrönd
+sun	Nap
+sun-plant-wilt	Aszály
+superpowers	Superpowers
+superscript	Felső index
+supple	Supple
+supportnow	Supportnow
+suse	Suse
+svelte	Svelte
+swatchbook	Színmintakönyv
+swift	Swift
+symfony	Symfony
+symfonycasts	Symfonycasts
+synagogue	Zsinagóga
+syringe	Fecskendő
+t	T
+table	Táblázat
+table-cells	Táblázatcellák
+table-cells-column-lock	Táblázatoszlop zárolva
+table-cells-large	Táblázatcellák (nagy)
+table-cells-row-lock	Táblázatsor zárolva
+table-cells-row-unlock	Táblázatsor feloldva
+table-columns	Táblázatoszlopok
+table-list	Táblázatos lista
+table-tennis-paddle-ball	Asztalitenisz
+tablet	Táblagép
+tablet-button	Táblagép gombbal
+tablet-screen-button	Táblagép képernyőgombbal
+tablets	Tabletták
+tachograph-digital	Digitális tachográf
+tag	Címke
+tags	Címkék
+tailwind-css	Tailwind Css
+tape	Ragasztószalag
+tarp	Ponyva
+tarp-droplet	Ponyva vízcseppel
+taurus	Bika csillagjegy
+taxi	Taxi
+teamspeak	Teamspeak
+teeth	Fogak
+teeth-open	Fogak nyitva
+telegram	Telegram
+temperature-arrow-down	Hőmérséklet, nyíl le
+temperature-arrow-up	Hőmérséklet, nyíl fel
+temperature-empty	Hőmérséklet, üres
+temperature-full	Hőmérséklet, tele
+temperature-half	Hőmérséklet, fél
+temperature-high	Hőmérséklet, magas
+temperature-low	Hőmérséklet, alacsony
+temperature-quarter	Hőmérséklet, negyed
+temperature-three-quarters	Hőmérséklet, háromnegyed
+tencent-weibo	Tencent Weibo
+tenge-sign	Tenge jel
+tent	Sátor
+tent-arrow-down-to-line	Sátor, nyíl le vonalig
+tent-arrow-left-right	Sátor, nyíl balra-jobbra
+tent-arrow-turn-left	Sátor, balra forduló nyíl
+tent-arrows-down	Sátor, nyilak le
+tents	Sátrak
+terminal	Terminál
+tesla	Tesla
+tex	Tex
+text-height	Szövegmagasság
+text-slash	Szöveg áthúzva
+text-width	Szövegszélesség
+the-red-yeti	The Red Yeti
+themeco	Themeco
+themeisle	Themeisle
+thermometer	Hőmérő
+think-peaks	Think Peaks
+threads	Threads
+threema	Threema
+thumbs-down	Hüvelykujj le
+thumbs-up	Hüvelykujj fel
+thumbtack	Rajzszög
+thumbtack-slash	Rajzszög áthúzva
+ticket	Jegy
+ticket-simple	Jegy (egyszerű)
+tidal	Tidal
+tiktok	Tiktok
+timeline	Idővonal
+toggle-off	Kapcsoló kikapcsolva
+toggle-on	Kapcsoló bekapcsolva
+toilet	WC
+toilet-paper	WC-papír
+toilet-paper-slash	WC-papír áthúzva
+toilet-portable	Mobil WC
+toilets-portable	Mobil WC-k
+toolbox	Szerszámosláda
+tooth	Fog
+tor-browser	Tor Browser
+torii-gate	Torii kapu
+tornado	Tornádó
+tower-broadcast	Adótorony
+tower-cell	Mobiltorony
+tower-observation	Megfigyelőtorony
+tractor	Traktor
+trade-federation	Trade Federation
+trademark	Védjegy
+traffic-light	Közlekedési lámpa
+trailer	Utánfutó
+train	Vonat
+train-subway	Metró
+train-tram	Villamos
+transgender	Transznemű
+trash	Kuka
+trash-arrow-up	Kuka, nyíl fel
+trash-can	Szemeteskuka
+trash-can-arrow-up	Szemeteskuka, nyíl fel
+tree	Fa
+tree-city	Város fákkal
+trello	Trello
+triangle-exclamation	Háromszög felkiáltójellel
+trophy	Trófea
+trowel	Kőműveskanál
+trowel-bricks	Kőműveskanál és téglák
+truck	Teherautó
+truck-arrow-right	Teherautó, nyíl jobbra
+truck-droplet	Teherautó cseppel
+truck-fast	Teherautó (gyors)
+truck-field	Teherautó (terep)
+truck-field-un	Teherautó (ENSZ)
+truck-front	Teherautó szemből
+truck-medical	Mentőautó
+truck-monster	Monster truck
+truck-moving	Költöztető teherautó
+truck-pickup	Pickup
+truck-plane	Teherautó és repülőgép
+truck-ramp-box	Teherautó rámpával
+tty	TTY
+tumblr	Tumblr
+turkish-lira-sign	Török líra jel
+turn-down	Forduló nyíl le
+turn-up	Forduló nyíl fel
+tv	TV
+twitch	Twitch
+twitter	Twitter
+typescript	Typescript
+typo3	Typo3
+u	U
+uber	Uber
+ubuntu	Ubuntu
+uikit	Uikit
+ultralytics	Ultralytics
+ultralytics-hub	Ultralytics Hub
+ultralytics-yolo	Ultralytics Yolo
+umbraco	Umbraco
+umbrella	Esernyő
+umbrella-beach	Napernyő
+uncharted	Uncharted
+underline	Aláhúzás
+uniregistry	Uniregistry
+unison	Unison
+unity	Unity
+universal-access	Akadálymentesség
+unlock	Lakat nyitva
+unlock-keyhole	Lakat nyitva (kulcslyukkal)
+unreal-engine	Unreal Engine
+unsplash	Unsplash
+untappd	Untappd
+up-down	Nyíl fel-le
+up-down-left-right	Nyíl négy irányba
+up-long	Nyíl fel (hosszú)
+up-right-and-down-left-from-center	Nyilak átlósan kifelé
+up-right-from-square	Nyíl négyzetből kifelé
+upload	Feltöltés
+ups	Ups
+upwork	Upwork
+usb	Usb
+user	Felhasználó
+user-astronaut	Felhasználó (űrhajós)
+user-check	Felhasználó pipával
+user-clock	Felhasználó órával
+user-doctor	Felhasználó (orvos)
+user-gear	Felhasználó fogaskerékkel
+user-graduate	Felhasználó (diplomás)
+user-group	Felhasználói csoport
+user-injured	Sérült felhasználó
+user-lock	Felhasználó lakattal
+user-minus	Felhasználó mínusz
+user-ninja	Nindzsa
+user-nurse	Ápoló
+user-pen	Felhasználó tollal
+user-plus	Felhasználó plusz
+user-secret	Titkos felhasználó
+user-shield	Felhasználó pajzzsal
+user-slash	Felhasználó áthúzva
+user-tag	Felhasználó címkével
+user-tie	Felhasználó nyakkendővel
+user-xmark	Felhasználó X-szel
+users	Felhasználók
+users-between-lines	Felhasználók vonalak között
+users-gear	Felhasználók fogaskerékkel
+users-line	Felhasználók sorban
+users-rays	Felhasználók sugarakkal
+users-rectangle	Felhasználók téglalapban
+users-slash	Felhasználók áthúzva
+users-viewfinder	Felhasználók keresőben
+usps	Usps
+ussunnah	Ussunnah
+utensils	Evőeszközök
+v	V
+vaadin	Vaadin
+van-shuttle	Kisbusz
+vault	Páncélterem
+venmo	Venmo
+venmo-v	Venmo V
+venus	Vénusz
+venus-double	Dupla Vénusz
+venus-mars	Vénusz és Mars
+vest	Mellény
+vest-patches	Mellény felvarrókkal
+viacoin	Viacoin
+viadeo	Viadeo
+vial	Fiola
+vial-circle-check	Fiola pipával körben
+vial-virus	Fiola vírussal
+vials	Fiolák
+viber	Viber
+video	Videó
+video-slash	Videó áthúzva
+vihara	Vihára
+vim	Vim
+vimeo	Vimeo
+vimeo-v	Vimeo V
+vine	Vine
+virgo	Szűz
+virus	Vírus
+virus-covid	Covid-vírus
+virus-covid-slash	Covid-vírus áthúzva
+virus-slash	Vírus áthúzva
+viruses	Vírusok
+visual-studio	Visual Studio
+vk	Vk
+vnv	Vnv
+voicemail	Hangposta
+volcano	Vulkán
+volleyball	Röplabda
+volume	Hangerő
+volume-high	Hangerő magas
+volume-low	Hangerő alacsony
+volume-off	Hangerő kikapcsolva
+volume-xmark	Hangerő X-szel
+vr-cardboard	VR-szemüveg
+vsco	Vsco
+vuejs	Vuejs
+w	W
+w3c	W3c
+walkie-talkie	Adóvevő
+wallet	Pénztárca
+wand-magic	Varázspálca
+wand-magic-sparkles	Varázspálca szikrákkal
+wand-sparkles	Pálca szikrákkal
+warehouse	Raktár
+watchman-monitoring	Watchman Monitoring
+water	Víz
+water-ladder	Medencelétra
+wave-square	Négyszöghullám
+waze	Waze
+web-awesome	Web Awesome
+webflow	Webflow
+weebly	Weebly
+weibo	Weibo
+weight-hanging	Függő súly
+weight-scale	Személymérleg
+weixin	Weixin
+whatsapp	Whatsapp
+wheat-awn	Búzakalász
+wheat-awn-circle-exclamation	Búzakalász felkiáltójellel körben
+wheelchair	Kerekesszék
+wheelchair-move	Kerekesszék mozgásban
+whiskey-glass	Whiskyspohár
+whmcs	Whmcs
+wifi	Wi-Fi
+wikipedia-w	Wikipedia W
+wind	Szél
+window-maximize	Ablak maximalizálása
+window-minimize	Ablak minimalizálása
+window-restore	Ablak visszaállítása
+windows	Windows
+wine-bottle	Borosüveg
+wine-glass	Borospohár
+wine-glass-empty	Borospohár üresen
+wirsindhandwerk	Wirsindhandwerk
+wix	Wix
+wizards-of-the-coast	Wizards Of The Coast
+wodu	Wodu
+wolf-pack-battalion	Wolf Pack Battalion
+won-sign	Von jel
+wordpress	Wordpress
+wordpress-simple	Wordpress Simple
+worm	Féreg
+wpbeginner	Wpbeginner
+wpexplorer	Wpexplorer
+wpforms	Wpforms
+wpressr	Wpressr
+wrench	Csavarkulcs
+x	X
+x-ray	Röntgen
+x-twitter	X Twitter
+xbox	Xbox
+xing	Xing
+xmark	X jel
+xmarks-lines	X jelek vonalakkal
+xmpp	Xmpp
+xrp	Xrp
+xrpl	Xrpl
+y	Y
+y-combinator	Y Combinator
+yahoo	Yahoo
+yammer	Yammer
+yandex	Yandex
+yandex-international	Yandex International
+yarn	Yarn
+yelp	Yelp
+yen-sign	Jen jel
+yin-yang	Jin-jang
+yoast	Yoast
+youtube	Youtube
+youtube-shorts	Youtube Shorts
+z	Z
+zhihu	Zhihu
+zoom	Zoom
+zulip	Zulip

@@ -1,0 +1,2063 @@
+# Font Awesome Free 7.3.1
+# Locale: ru
+# Format: key<TAB>label (category labels are prefixed with 'category:')
+category:accessibility	Доступность
+category:alert	Оповещения
+category:alphabet	Алфавит
+category:animals	Животные
+category:arrows	Стрелки
+category:astronomy	Астрономия
+category:automotive	Автомобили
+category:buildings	Здания
+category:business	Бизнес
+category:camping	Кемпинг
+category:charity	Благотворительность
+category:charts-diagrams	Графики и диаграммы
+category:childhood	Детство
+category:clothing-fashion	Одежда и мода
+category:coding	Программирование
+category:communication	Общение
+category:connectivity	Подключение
+category:construction	Строительство
+category:design	Дизайн
+category:devices-hardware	Устройства и техника
+category:disaster	Бедствия и кризисы
+category:editing	Редактирование
+category:education	Образование
+category:emoji	Эмодзи
+category:energy	Энергия
+category:files	Файлы
+category:film-video	Кино и видео
+category:food-beverage	Еда и напитки
+category:fruits-vegetables	Фрукты и овощи
+category:gaming	Игры
+category:gender	Гендеры
+category:halloween	Хэллоуин
+category:hands	Руки
+category:holidays	Праздники
+category:household	Дом и быт
+category:humanitarian	Гуманитарная помощь
+category:logistics	Логистика
+category:maps	Карты
+category:maritime	Море и флот
+category:marketing	Маркетинг
+category:mathematics	Математика
+category:media-playback	Воспроизведение медиа
+category:medical-health	Медицина и здоровье
+category:money	Деньги
+category:moving	Переезд
+category:music-audio	Музыка и аудио
+category:nature	Природа
+category:numbers	Числа
+category:photos-images	Фото и изображения
+category:political	Политика
+category:punctuation-symbols	Пунктуация и символы
+category:religion	Религия
+category:science	Наука
+category:science-fiction	Научная фантастика
+category:security	Безопасность
+category:shapes	Фигуры
+category:shopping	Покупки
+category:social	Соцсети
+category:spinners	Индикаторы загрузки
+category:sports-fitness	Спорт и фитнес
+category:text-formatting	Форматирование текста
+category:time	Время
+category:toggle	Переключатели
+category:transportation	Транспорт
+category:travel-hotel	Путешествия и отели
+category:users-people	Пользователи и люди
+category:weather	Погода
+category:writing	Письмо и текст
+0	0
+1	1
+2	2
+3	3
+4	4
+5	5
+6	6
+7	7
+8	8
+9	9
+42-group	42 Group
+500px	500px
+a	A
+a11y-project	A11y Project
+accessible-icon	Accessible Icon
+accusoft	Accusoft
+address-book	Адресная книга
+address-card	Адресная карточка
+adn	Adn
+adversal	Adversal
+affiliatetheme	Affiliatetheme
+airbnb	Airbnb
+alarm-clock	Будильник
+algolia	Algolia
+align-center	Выравнивание по центру
+align-justify	Выравнивание по ширине
+align-left	Выравнивание по левому краю
+align-right	Выравнивание по правому краю
+alipay	Alipay
+amazon	Amazon
+amazon-pay	Amazon Pay
+amilia	Amilia
+anchor	Якорь
+anchor-circle-check	Якорь с галочкой
+anchor-circle-exclamation	Якорь с восклицательным знаком
+anchor-circle-xmark	Якорь с крестиком
+anchor-lock	Якорь с замком
+android	Android
+angellist	Angellist
+angle-down	Уголок вниз
+angle-left	Уголок влево
+angle-right	Уголок вправо
+angle-up	Уголок вверх
+angles-down	Уголки вниз
+angles-left	Уголки влево
+angles-right	Уголки вправо
+angles-up	Уголки вверх
+angrycreative	Angrycreative
+angular	Angular
+ankh	Анкх
+app-store	App Store
+app-store-ios	App Store Ios
+apper	Apper
+apple	Apple
+apple-pay	Apple Pay
+apple-whole	Яблоко
+aquarius	Водолей
+arch-linux	Arch Linux
+archway	Арка
+aries	Овен
+arrow-down	Стрелка вниз
+arrow-down-1-9	Стрелка вниз 1-9
+arrow-down-9-1	Стрелка вниз 9-1
+arrow-down-a-z	Стрелка вниз A-Z
+arrow-down-long	Стрелка вниз длинная
+arrow-down-short-wide	Стрелка вниз по возрастанию
+arrow-down-up-across-line	Стрелки вверх-вниз через линию
+arrow-down-up-lock	Стрелки вверх-вниз с замком
+arrow-down-wide-short	Стрелка вниз по убыванию
+arrow-down-z-a	Стрелка вниз Z-A
+arrow-left	Стрелка влево
+arrow-left-long	Стрелка влево длинная
+arrow-pointer	Стрелка-указатель
+arrow-right	Стрелка вправо
+arrow-right-arrow-left	Стрелки вправо и влево
+arrow-right-from-bracket	Стрелка вправо из скобки
+arrow-right-long	Стрелка вправо длинная
+arrow-right-to-bracket	Стрелка вправо в скобку
+arrow-right-to-city	Стрелка вправо к городу
+arrow-rotate-left	Стрелка поворота влево
+arrow-rotate-right	Стрелка поворота вправо
+arrow-trend-down	Стрелка тренда вниз
+arrow-trend-up	Стрелка тренда вверх
+arrow-turn-down	Стрелка с поворотом вниз
+arrow-turn-up	Стрелка с поворотом вверх
+arrow-up	Стрелка вверх
+arrow-up-1-9	Стрелка вверх 1-9
+arrow-up-9-1	Стрелка вверх 9-1
+arrow-up-a-z	Стрелка вверх A-Z
+arrow-up-from-bracket	Стрелка вверх из скобки
+arrow-up-from-ground-water	Стрелка из грунтовых вод
+arrow-up-from-water-pump	Стрелка из водяного насоса
+arrow-up-long	Стрелка вверх длинная
+arrow-up-right-dots	Стрелка вверх-вправо и точки
+arrow-up-right-from-square	Стрелка вверх-вправо из квадрата
+arrow-up-short-wide	Стрелка вверх по возрастанию
+arrow-up-wide-short	Стрелка вверх по убыванию
+arrow-up-z-a	Стрелка вверх Z-A
+arrows-down-to-line	Стрелки вниз к линии
+arrows-down-to-people	Стрелки вниз к людям
+arrows-left-right	Стрелки влево-вправо
+arrows-left-right-to-line	Стрелки влево-вправо к линиям
+arrows-rotate	Стрелки обновления
+arrows-spin	Стрелки вращения
+arrows-split-up-and-left	Стрелки вверх и влево
+arrows-to-circle	Стрелки к кругу
+arrows-to-dot	Стрелки к точке
+arrows-to-eye	Стрелки к глазу
+arrows-turn-right	Стрелки с поворотом вправо
+arrows-turn-to-dots	Стрелки к точкам
+arrows-up-down	Стрелки вверх-вниз
+arrows-up-down-left-right	Стрелки во все стороны
+arrows-up-to-line	Стрелки вверх к линии
+artstation	Artstation
+asterisk	Звёздочка
+asymmetrik	Asymmetrik
+at	Символ @
+atlassian	Atlassian
+atom	Атом
+audible	Audible
+audio-description	Аудиодескрипция
+austral-sign	Знак аустраля
+autoprefixer	Autoprefixer
+avianex	Avianex
+aviato	Aviato
+award	Награда
+aws	Aws
+b	B
+baby	Младенец
+baby-carriage	Детская коляска
+backward	Перемотка назад
+backward-fast	Быстрая перемотка назад
+backward-step	Шаг назад
+bacon	Бекон
+bacteria	Бактерии
+bacterium	Бактерия
+bag-shopping	Сумка для покупок
+bahai	Бахаи
+baht-sign	Знак бата
+ban	Запрет
+ban-smoking	Курение запрещено
+bandage	Пластырь
+bandcamp	Bandcamp
+bangladeshi-taka-sign	Знак бангладешской таки
+barcode	Штрихкод
+bars	Полосы
+bars-progress	Полосы прогресса
+bars-staggered	Полосы со смещением
+baseball	Бейсбол
+baseball-bat-ball	Бейсбольная бита и мяч
+basket-shopping	Корзина для покупок
+basketball	Баскетбол
+bath	Ванна
+battery-empty	Батарея пустая
+battery-full	Батарея полная
+battery-half	Батарея наполовину
+battery-quarter	Батарея на четверть
+battery-three-quarters	Батарея на три четверти
+battle-net	Battle Net
+bed	Кровать
+bed-pulse	Кровать с пульсом
+beer-mug-empty	Пивная кружка пустая
+behance	Behance
+bell	Колокольчик
+bell-concierge	Колокольчик консьержа
+bell-slash	Колокольчик перечёркнутый
+bezier-curve	Кривая Безье
+bicycle	Велосипед
+bilibili	Bilibili
+bimobject	Bimobject
+binoculars	Бинокль
+biohazard	Биоопасность
+bitbucket	Bitbucket
+bitcoin	Bitcoin
+bitcoin-sign	Знак биткоина
+bity	Bity
+black-tie	Black Tie
+blackberry	Blackberry
+blender	Блендер
+blender-phone	Блендер-телефон
+blog	Блог
+blogger	Blogger
+blogger-b	Blogger B
+bluesky	Bluesky
+bluetooth	Bluetooth
+bluetooth-b	Bluetooth B
+board-game-geek	Board Game Geek
+bold	Полужирный
+bolt	Молния
+bolt-lightning	Молния грозовая
+bomb	Бомба
+bone	Кость
+bong	Бонг
+book	Книга
+book-atlas	Атлас
+book-bible	Библия
+book-bookmark	Книга с закладкой
+book-journal-whills	Журнал уиллов
+book-medical	Книга медицинская
+book-open	Книга открытая
+book-open-reader	Книга с читателем
+book-quran	Коран
+book-skull	Книга с черепом
+book-tanakh	Танах
+bookmark	Закладка
+bootstrap	Bootstrap
+border-all	Границы: все
+border-none	Границы: нет
+border-top-left	Границы: сверху и слева
+bore-hole	Скважина
+bots	Bots
+bottle-droplet	Бутылка с каплей
+bottle-water	Бутылка воды
+bowl-food	Миска с едой
+bowl-rice	Миска с рисом
+bowling-ball	Шар для боулинга
+box	Коробка
+box-archive	Коробка архивная
+box-open	Коробка открытая
+box-tissue	Коробка с салфетками
+boxes-packing	Коробки для упаковки
+boxes-stacked	Коробки стопкой
+braille	Шрифт Брайля
+brain	Мозг
+brave	Brave
+brave-reverse	Brave Reverse
+brazilian-real-sign	Знак бразильского реала
+bread-slice	Ломтик хлеба
+bridge	Мост
+bridge-circle-check	Мост с галочкой
+bridge-circle-exclamation	Мост с восклицательным знаком
+bridge-circle-xmark	Мост с крестиком
+bridge-lock	Мост с замком
+bridge-water	Мост над водой
+briefcase	Портфель
+briefcase-medical	Портфель медицинский
+broom	Метла
+broom-ball	Брумбол
+brush	Кисть
+btc	Btc
+bucket	Ведро
+buffer	Buffer
+bug	Жук
+bug-slash	Жук перечёркнутый
+bugs	Жуки
+build-awesome	Build Awesome
+building	Здание
+building-circle-arrow-right	Здание со стрелкой вправо
+building-circle-check	Здание с галочкой
+building-circle-exclamation	Здание с восклицательным знаком
+building-circle-xmark	Здание с крестиком
+building-columns	Здание с колоннами
+building-flag	Здание с флагом
+building-lock	Здание с замком
+building-ngo	Здание НКО
+building-shield	Здание со щитом
+building-un	Здание ООН
+building-user	Здание с пользователем
+building-wheat	Здание с пшеницей
+bullhorn	Рупор
+bullseye	Мишень
+burger	Бургер
+buromobelexperte	Buromobelexperte
+burst	Взрыв
+bus	Автобус
+bus-side	Автобус сбоку
+bus-simple	Автобус простой
+business-time	Рабочее время
+buy-n-large	Buy N Large
+buysellads	Buysellads
+c	C
+cable-car	Канатная дорога
+cake-candles	Торт со свечами
+calculator	Калькулятор
+calendar	Календарь
+calendar-check	Календарь с галочкой
+calendar-day	Календарь на день
+calendar-days	Календарь с датами
+calendar-minus	Календарь с минусом
+calendar-plus	Календарь с плюсом
+calendar-week	Календарь на неделю
+calendar-xmark	Календарь с крестиком
+camera	Камера
+camera-retro	Камера ретро
+camera-rotate	Поворот камеры
+campground	Кемпинг
+canadian-maple-leaf	Canadian Maple Leaf
+cancer	Рак
+candy-cane	Карамельная трость
+cannabis	Каннабис
+capricorn	Козерог
+capsules	Капсулы
+car	Автомобиль
+car-battery	Автомобильный аккумулятор
+car-burst	Автомобильная авария
+car-on	Автомобиль включён
+car-rear	Автомобиль сзади
+car-side	Автомобиль сбоку
+car-tunnel	Автомобильный туннель
+caravan	Дом на колёсах
+caret-down	Треугольник вниз
+caret-left	Треугольник влево
+caret-right	Треугольник вправо
+caret-up	Треугольник вверх
+carrot	Морковь
+cart-arrow-down	Корзина со стрелкой вниз
+cart-flatbed	Грузовая тележка
+cart-flatbed-suitcase	Тележка для багажа
+cart-plus	Корзина с плюсом
+cart-shopping	Корзина
+cash-app	Cash App
+cash-register	Кассовый аппарат
+cat	Кошка
+cc-amazon-pay	Cc Amazon Pay
+cc-amex	Cc Amex
+cc-apple-pay	Cc Apple Pay
+cc-diners-club	Cc Diners Club
+cc-discover	Cc Discover
+cc-jcb	Cc Jcb
+cc-mastercard	Cc Mastercard
+cc-paypal	Cc Paypal
+cc-stripe	Cc Stripe
+cc-visa	Cc Visa
+cedi-sign	Знак седи
+cent-sign	Знак цента
+centercode	Centercode
+centos	Centos
+certificate	Сертификат
+chair	Стул
+chalkboard	Школьная доска
+chalkboard-user	Учитель у доски
+champagne-glasses	Бокалы шампанского
+charging-station	Зарядная станция
+chart-area	Диаграмма с областями
+chart-bar	Линейчатая диаграмма
+chart-column	Столбчатая диаграмма
+chart-diagram	Блок-схема
+chart-gantt	Диаграмма Ганта
+chart-line	Линейный график
+chart-pie	Круговая диаграмма
+chart-simple	Простая диаграмма
+check	Галочка
+check-double	Двойная галочка
+check-to-slot	Урна для голосования
+cheese	Сыр
+chess	Шахматы
+chess-bishop	Шахматный слон
+chess-board	Шахматная доска
+chess-king	Шахматный король
+chess-knight	Шахматный конь
+chess-pawn	Шахматная пешка
+chess-queen	Шахматный ферзь
+chess-rook	Шахматная ладья
+chevron-down	Шеврон вниз
+chevron-left	Шеврон влево
+chevron-right	Шеврон вправо
+chevron-up	Шеврон вверх
+child	Ребёнок
+child-combatant	Ребёнок-солдат
+child-dress	Ребёнок в платье
+child-reaching	Ребёнок с поднятыми руками
+children	Дети
+chrome	Chrome
+chromecast	Chromecast
+church	Церковь
+circle	Круг
+circle-arrow-down	Стрелка вниз в круге
+circle-arrow-left	Стрелка влево в круге
+circle-arrow-right	Стрелка вправо в круге
+circle-arrow-up	Стрелка вверх в круге
+circle-check	Галочка в круге
+circle-chevron-down	Шеврон вниз в круге
+circle-chevron-left	Шеврон влево в круге
+circle-chevron-right	Шеврон вправо в круге
+circle-chevron-up	Шеврон вверх в круге
+circle-dollar-to-slot	Пожертвование
+circle-dot	Точка в круге
+circle-down	Круг со стрелкой вниз
+circle-exclamation	Восклицательный знак в круге
+circle-h	Буква H в круге
+circle-half-stroke	Полузакрашенный круг
+circle-info	Информация в круге
+circle-left	Круг со стрелкой влево
+circle-minus	Минус в круге
+circle-nodes	Связанные узлы
+circle-notch	Индикатор загрузки
+circle-pause	Пауза в круге
+circle-play	Воспроизведение в круге
+circle-plus	Плюс в круге
+circle-question	Вопрос в круге
+circle-radiation	Радиация в круге
+circle-right	Стрелка вправо в круге
+circle-stop	Стоп в круге
+circle-up	Стрелка вверх в круге
+circle-user	Пользователь в круге
+circle-xmark	Крестик в круге
+circle-zulip	Circle Zulip
+city	Город
+clapperboard	Кинохлопушка
+claude	Claude
+clipboard	Планшет с зажимом
+clipboard-check	Планшет с галочкой
+clipboard-list	Планшет со списком
+clipboard-question	Планшет с вопросом
+clipboard-user	Планшет с пользователем
+clock	Часы
+clock-rotate-left	Часы против часовой
+clone	Клонирование
+closed-captioning	Субтитры
+closed-captioning-slash	Субтитры перечёркнутые
+cloud	Облако
+cloud-arrow-down	Облако со стрелкой вниз
+cloud-arrow-up	Облако со стрелкой вверх
+cloud-bolt	Облако с молнией
+cloud-meatball	Облако с фрикадельками
+cloud-moon	Облако и луна
+cloud-moon-rain	Облако, луна и дождь
+cloud-rain	Облако с дождём
+cloud-showers-heavy	Облако с ливнем
+cloud-showers-water	Облако, ливень и вода
+cloud-sun	Облако и солнце
+cloud-sun-rain	Облако, солнце и дождь
+cloudflare	Cloudflare
+cloudscale	Cloudscale
+cloudsmith	Cloudsmith
+cloudversify	Cloudversify
+clover	Клевер
+cmplid	Cmplid
+code	Код
+code-branch	Ветка кода
+code-commit	Коммит кода
+code-compare	Сравнение кода
+code-fork	Форк кода
+code-merge	Слияние кода
+code-pull-request	Запрос на слияние
+codeberg	Codeberg
+codepen	Codepen
+codiepie	Codiepie
+coins	Монеты
+colon-sign	Знак колона
+comment	Комментарий
+comment-dollar	Комментарий с долларом
+comment-dots	Комментарий с точками
+comment-medical	Комментарий медицинский
+comment-nodes	Комментарий с узлами
+comment-slash	Комментарий перечёркнутый
+comment-sms	Комментарий SMS
+comments	Комментарии
+comments-dollar	Комментарии с долларом
+compact-disc	Компакт-диск
+compass	Компас
+compass-drafting	Циркуль
+compress	Сжать
+computer	Компьютер
+computer-mouse	Компьютерная мышь
+confluence	Confluence
+connectdevelop	Connectdevelop
+contao	Contao
+cookie	Печенье
+cookie-bite	Надкушенное печенье
+copilot	Copilot
+copy	Копирование
+copyright	Авторское право
+cotton-bureau	Cotton Bureau
+couch	Диван
+cow	Корова
+cpanel	Cpanel
+creative-commons	Creative Commons
+creative-commons-by	Creative Commons By
+creative-commons-nc	Creative Commons Nc
+creative-commons-nc-eu	Creative Commons Nc Eu
+creative-commons-nc-jp	Creative Commons Nc Jp
+creative-commons-nd	Creative Commons Nd
+creative-commons-pd	Creative Commons Pd
+creative-commons-pd-alt	Creative Commons Pd Alt
+creative-commons-remix	Creative Commons Remix
+creative-commons-sa	Creative Commons Sa
+creative-commons-sampling	Creative Commons Sampling
+creative-commons-sampling-plus	Creative Commons Sampling Plus
+creative-commons-share	Creative Commons Share
+creative-commons-zero	Creative Commons Zero
+credit-card	Кредитная карта
+critical-role	Critical Role
+crop	Обрезка
+crop-simple	Обрезка простая
+cross	Крест
+crosshairs	Перекрестие
+crow	Ворона
+crown	Корона
+crutch	Костыль
+cruzeiro-sign	Знак крузейро
+css	Css
+css3	Css3
+css3-alt	Css3 Alt
+cube	Куб
+cubes	Кубы
+cubes-stacked	Кубы стопкой
+cuttlefish	Cuttlefish
+d	D
+d-and-d	D And D
+d-and-d-beyond	D And D Beyond
+dailymotion	Dailymotion
+dart-lang	Dart Lang
+dashcube	Dashcube
+database	База данных
+debian	Debian
+deezer	Deezer
+delete-left	Удалить слева
+delicious	Delicious
+democrat	Демократ
+deploydog	Deploydog
+deskpro	Deskpro
+desktop	Настольный компьютер
+dev	Dev
+deviantart	Deviantart
+devpost	Devpost
+dharmachakra	Дхармачакра
+dhl	Dhl
+diagram-next	Диаграмма: следующий
+diagram-predecessor	Диаграмма: предшественник
+diagram-project	Диаграмма проекта
+diagram-successor	Диаграмма: преемник
+diamond	Ромб
+diamond-turn-right	Знак поворота направо
+diaspora	Diaspora
+dice	Игральные кости
+dice-d20	Игральная кость D20
+dice-d6	Игральная кость D6
+dice-five	Игральная кость: 5
+dice-four	Игральная кость: 4
+dice-one	Игральная кость: 1
+dice-six	Игральная кость: 6
+dice-three	Игральная кость: 3
+dice-two	Игральная кость: 2
+digg	Digg
+digital-ocean	Digital Ocean
+discord	Discord
+discourse	Discourse
+disease	Болезнь
+display	Дисплей
+disqus	Disqus
+divide	Деление
+dna	ДНК
+dochub	Dochub
+docker	Docker
+dog	Собака
+dolibarr	Dolibarr
+dollar-sign	Знак доллара
+dolly	Грузовая тележка
+dong-sign	Знак донга
+door-closed	Дверь закрытая
+door-open	Дверь открытая
+dove	Голубь
+down-left-and-up-right-to-center	Стрелки к центру
+down-long	Стрелка вниз длинная
+download	Скачать
+draft2digital	Draft2digital
+dragon	Дракон
+draw-polygon	Многоугольник
+dribbble	Dribbble
+dropbox	Dropbox
+droplet	Капля
+droplet-slash	Капля перечёркнутая
+drum	Барабан
+drum-steelpan	Барабан стальной
+drumstick-bite	Куриная ножка
+drupal	Drupal
+dumbbell	Гантель
+dumpster	Мусорный контейнер
+dumpster-fire	Горящий контейнер
+dungeon	Подземелье
+duolingo	Duolingo
+dyalog	Dyalog
+e	E
+ear-deaf	Нарушение слуха
+ear-listen	Слуховая помощь
+earlybirds	Earlybirds
+earth-africa	Земля: Африка
+earth-americas	Земля: Америка
+earth-asia	Земля: Азия
+earth-europe	Земля: Европа
+earth-oceania	Земля: Океания
+ebay	Ebay
+edge	Edge
+edge-legacy	Edge Legacy
+egg	Яйцо
+eject	Извлечь
+elementor	Elementor
+elevator	Лифт
+eleventy	Eleventy
+ellipsis	Многоточие
+ellipsis-vertical	Многоточие вертикальное
+ello	Ello
+ember	Ember
+empire	Empire
+envelope	Конверт
+envelope-circle-check	Конверт с галочкой
+envelope-open	Конверт открытый
+envelope-open-text	Конверт с текстом
+envelopes-bulk	Массовая рассылка
+envira	Envira
+equals	Равно
+eraser	Ластик
+erlang	Erlang
+ethereum	Ethereum
+ethernet	Ethernet
+etsy	Etsy
+euro-sign	Знак евро
+evernote	Evernote
+exclamation	Восклицательный знак
+expand	Развернуть
+expeditedssl	Expeditedssl
+explosion	Взрыв
+eye	Глаз
+eye-dropper	Пипетка
+eye-low-vision	Слабое зрение
+eye-slash	Глаз перечёркнутый
+f	F
+face-angry	Смайл злой
+face-dizzy	Смайл с головокружением
+face-flushed	Смайл смущённый
+face-frown	Смайл грустный
+face-frown-open	Смайл огорчённый
+face-grimace	Смайл с гримасой
+face-grin	Смайл улыбающийся
+face-grin-beam	Смайл сияющий
+face-grin-beam-sweat	Смайл с капелькой пота
+face-grin-hearts	Смайл с сердечками
+face-grin-squint	Смайл с прищуром
+face-grin-squint-tears	Смайл хохочущий до слёз
+face-grin-stars	Смайл со звёздами
+face-grin-tears	Смайл со слезами радости
+face-grin-tongue	Смайл с языком
+face-grin-tongue-squint	Смайл жмурящийся с языком
+face-grin-tongue-wink	Смайл подмигивающий с языком
+face-grin-wide	Смайл с широкой улыбкой
+face-grin-wink	Смайл улыбающийся с подмигиванием
+face-kiss	Смайл целующий
+face-kiss-beam	Смайл нежно целующий
+face-kiss-wink-heart	Смайл с воздушным поцелуем
+face-laugh	Смайл смеющийся
+face-laugh-beam	Смайл весело смеющийся
+face-laugh-squint	Смайл хохочущий
+face-laugh-wink	Смайл смеющийся с подмигиванием
+face-meh	Смайл безразличный
+face-meh-blank	Смайл без рта
+face-rolling-eyes	Смайл закатывающий глаза
+face-sad-cry	Смайл плачущий
+face-sad-tear	Смайл со слезой
+face-smile	Смайл с улыбкой
+face-smile-beam	Смайл с тёплой улыбкой
+face-smile-wink	Смайл подмигивающий
+face-surprise	Смайл удивлённый
+face-tired	Смайл усталый
+facebook	Facebook
+facebook-f	Facebook F
+facebook-messenger	Facebook Messenger
+fan	Вентилятор
+fantasy-flight-games	Fantasy Flight Games
+faucet	Кран
+faucet-drip	Кран капающий
+fax	Факс
+feather	Перо
+feather-pointed	Перо заострённое
+fedex	Fedex
+fediverse	Fediverse
+fedora	Fedora
+ferry	Паром
+figma	Figma
+file	Файл
+file-arrow-down	Файл со стрелкой вниз
+file-arrow-up	Файл со стрелкой вверх
+file-audio	Аудиофайл
+file-circle-check	Файл с галочкой
+file-circle-exclamation	Файл с восклицательным знаком
+file-circle-minus	Файл с минусом
+file-circle-plus	Файл с плюсом
+file-circle-question	Файл с вопросом в круге
+file-circle-xmark	Файл с крестиком в круге
+file-code	Файл с кодом
+file-contract	Файл договора
+file-csv	Файл CSV
+file-excel	Файл Excel
+file-export	Экспорт файла
+file-fragment	Фрагмент файла
+file-half-dashed	Файл наполовину пунктирный
+file-image	Файл изображения
+file-import	Импорт файла
+file-invoice	Файл счёта
+file-invoice-dollar	Файл счёта с долларом
+file-lines	Файл с текстом
+file-medical	Медицинский файл
+file-pdf	Файл PDF
+file-pen	Файл с ручкой
+file-powerpoint	Файл PowerPoint
+file-prescription	Файл рецепта
+file-shield	Файл со щитом
+file-signature	Файл с подписью
+file-video	Файл видео
+file-waveform	Файл с кардиограммой
+file-word	Файл Word
+file-zipper	Файл архива
+files-pinwheel	Files Pinwheel
+fill	Заливка
+fill-drip	Заливка с каплей
+film	Киноплёнка
+filter	Фильтр
+filter-circle-dollar	Фильтр с долларом в круге
+filter-circle-xmark	Фильтр с крестиком в круге
+fingerprint	Отпечаток пальца
+fire	Огонь
+fire-burner	Конфорка
+fire-extinguisher	Огнетушитель
+fire-flame-curved	Пламя изогнутое
+fire-flame-simple	Пламя простое
+firefox	Firefox
+firefox-browser	Firefox Browser
+first-order	First Order
+first-order-alt	First Order Alt
+firstdraft	Firstdraft
+fish	Рыба
+fish-fins	Рыба с плавниками
+flag	Флаг
+flag-checkered	Флаг клетчатый
+flag-usa	Флаг США
+flask	Колба
+flask-vial	Колба и пробирка
+flickr	Flickr
+flipboard	Flipboard
+floppy-disk	Дискета
+florin-sign	Знак флорина
+flutter	Flutter
+fly	Fly
+folder	Папка
+folder-closed	Папка закрытая
+folder-minus	Папка минус
+folder-open	Папка открытая
+folder-plus	Папка плюс
+folder-tree	Дерево папок
+font	Шрифт
+font-awesome	Font Awesome
+fonticons	Fonticons
+fonticons-fi	Fonticons Fi
+football	Американский футбол
+forgejo	Forgejo
+fort-awesome	Fort Awesome
+fort-awesome-alt	Fort Awesome Alt
+forumbee	Forumbee
+forward	Перемотка вперёд
+forward-fast	Быстрая перемотка вперёд
+forward-step	Шаг вперёд
+foursquare	Foursquare
+franc-sign	Знак франка
+free-code-camp	Free Code Camp
+freebsd	Freebsd
+frog	Лягушка
+fulcrum	Fulcrum
+futbol	Футбольный мяч
+g	G
+galactic-republic	Galactic Republic
+galactic-senate	Galactic Senate
+gamepad	Геймпад
+gas-pump	Бензоколонка
+gauge	Спидометр
+gauge-high	Спидометр на максимуме
+gauge-simple	Спидометр простой
+gauge-simple-high	Спидометр простой на максимуме
+gavel	Молоток судьи
+gear	Шестерёнка
+gears	Шестерёнки
+gem	Драгоценный камень
+gemini	Близнецы
+genderless	Без пола
+get-pocket	Get Pocket
+gg	Gg
+gg-circle	Gg Circle
+ghost	Привидение
+gift	Подарок
+gifts	Подарки
+git	Git
+git-alt	Git Alt
+gitee	Gitee
+github	Github
+github-alt	Github Alt
+gitkraken	Gitkraken
+gitlab	Gitlab
+gitter	Gitter
+glass-water	Стакан воды
+glass-water-droplet	Стакан воды с каплей
+glasses	Очки
+glide	Glide
+glide-g	Glide G
+globaleaks	Globaleaks
+globe	Глобус
+gofore	Gofore
+golang	Golang
+golf-ball-tee	Мяч для гольфа
+goodreads	Goodreads
+goodreads-g	Goodreads G
+google	Google
+google-drive	Google Drive
+google-pay	Google Pay
+google-play	Google Play
+google-plus	Google Plus
+google-plus-g	Google Plus G
+google-scholar	Google Scholar
+google-wallet	Google Wallet
+gopuram	Гопурам
+graduation-cap	Академическая шапочка
+gratipay	Gratipay
+grav	Grav
+greater-than	Знак больше
+greater-than-equal	Больше или равно
+grip	Захват
+grip-lines	Захват линиями
+grip-lines-vertical	Захват вертикальными линиями
+grip-vertical	Захват вертикальный
+gripfire	Gripfire
+group-arrows-rotate	Группа со стрелками
+grunt	Grunt
+guarani-sign	Знак гуарани
+guilded	Guilded
+guitar	Гитара
+gulp	Gulp
+gun	Пистолет
+h	H
+hacker-news	Hacker News
+hackerrank	Hackerrank
+hammer	Молоток
+hamsa	Хамса
+hand	Рука
+hand-back-fist	Кулак тыльной стороной
+hand-dots	Рука с точками
+hand-fist	Кулак
+hand-holding	Рука держащая
+hand-holding-dollar	Рука с долларом
+hand-holding-droplet	Рука с каплей
+hand-holding-hand	Рука помощи
+hand-holding-heart	Рука с сердцем
+hand-holding-medical	Рука с медкрестом
+hand-lizard	Рука: ящерица
+hand-middle-finger	Рука: средний палец
+hand-peace	Рука: знак мира
+hand-point-down	Рука указывает вниз
+hand-point-left	Рука указывает влево
+hand-point-right	Рука указывает вправо
+hand-point-up	Рука указывает вверх
+hand-pointer	Рука-указатель
+hand-scissors	Рука: ножницы
+hand-sparkles	Рука с искрами
+hand-spock	Рука: жест Спока
+handcuffs	Наручники
+hands	Руки
+hands-asl-interpreting	Руки: сурдоперевод
+hands-bound	Руки связанные
+hands-bubbles	Руки с пеной
+hands-clapping	Руки хлопают
+hands-holding	Руки держащие
+hands-holding-child	Руки с ребёнком
+hands-holding-circle	Руки с кругом
+hands-praying	Руки в молитве
+handshake	Рукопожатие
+handshake-angle	Рукопожатие под углом
+handshake-slash	Рукопожатие перечёркнутое
+hanukiah	Ханукия
+hard-drive	Жёсткий диск
+hashnode	Hashnode
+hashtag	Хештег
+hat-cowboy	Шляпа ковбойская
+hat-cowboy-side	Шляпа ковбойская (сбоку)
+hat-wizard	Шляпа волшебника
+head-side-cough	Голова: кашель
+head-side-cough-slash	Голова: кашель перечёркнутый
+head-side-mask	Голова в маске
+head-side-virus	Голова с вирусом
+heading	Заголовок
+headphones	Наушники
+headset	Гарнитура
+heart	Сердце
+heart-circle-bolt	Сердце: молния в круге
+heart-circle-check	Сердце: галочка в круге
+heart-circle-exclamation	Сердце: восклицательный знак в круге
+heart-circle-minus	Сердце: минус в круге
+heart-circle-plus	Сердце: плюс в круге
+heart-circle-xmark	Сердце: крестик в круге
+heart-crack	Сердце разбитое
+heart-pulse	Сердце с пульсом
+helicopter	Вертолёт
+helicopter-symbol	Вертолётная площадка
+helmet-safety	Каска защитная
+helmet-un	Каска ООН
+hexagon	Шестиугольник
+hexagon-nodes	Шестиугольник с узлами
+hexagon-nodes-bolt	Шестиугольник с узлами и молнией
+highlighter	Текстовыделитель
+hill-avalanche	Лавина
+hill-rockslide	Камнепад
+hippo	Бегемот
+hips	Hips
+hire-a-helper	Hire A Helper
+hive	Hive
+hockey-puck	Хоккейная шайба
+holly-berry	Остролист
+hooli	Hooli
+hornbill	Hornbill
+horse	Лошадь
+horse-head	Лошадь (голова)
+hospital	Больница
+hospital-user	Больница и пациент
+hot-tub-person	Джакузи с человеком
+hotdog	Хот-дог
+hotel	Отель
+hotjar	Hotjar
+hourglass	Песочные часы
+hourglass-end	Песочные часы (конец)
+hourglass-half	Песочные часы (половина)
+hourglass-start	Песочные часы (начало)
+house	Дом
+house-chimney	Дом с трубой
+house-chimney-crack	Дом с трубой и трещиной
+house-chimney-medical	Дом с трубой медицинский
+house-chimney-user	Дом с трубой и человеком
+house-chimney-window	Дом с трубой и окном
+house-circle-check	Дом: галочка в круге
+house-circle-exclamation	Дом: восклицательный знак в круге
+house-circle-xmark	Дом: крестик в круге
+house-crack	Дом с трещиной
+house-fire	Дом в огне
+house-flag	Дом с флагом
+house-flood-water	Дом затопленный
+house-flood-water-circle-arrow-right	Дом затопленный: стрелка вправо в круге
+house-laptop	Дом с ноутбуком
+house-lock	Дом с замком
+house-medical	Дом медицинский
+house-medical-circle-check	Дом медицинский: галочка в круге
+house-medical-circle-exclamation	Дом медицинский: восклицательный знак в круге
+house-medical-circle-xmark	Дом медицинский: крестик в круге
+house-medical-flag	Дом медицинский с флагом
+house-signal	Дом с сигналом
+house-tsunami	Дом и цунами
+house-user	Дом с человеком
+houzz	Houzz
+hryvnia-sign	Знак гривны
+html5	Html5
+hubspot	Hubspot
+hugging-face	Hugging Face
+hurricane	Ураган
+i	I
+i-cursor	Текстовый курсор
+ice-cream	Мороженое
+icicles	Сосульки
+icons	Значки
+id-badge	Бейдж
+id-card	Удостоверение
+id-card-clip	Удостоверение на клипсе
+ideal	Ideal
+igloo	Иглу
+image	Изображение
+image-portrait	Портрет
+images	Изображения
+imdb	Imdb
+inbox	Входящие
+indent	Отступ
+indian-rupee-sign	Знак индийской рупии
+industry	Промышленность
+infinity	Бесконечность
+info	Информация
+instagram	Instagram
+instalod	Instalod
+intercom	Intercom
+internet-archive	Internet Archive
+internet-explorer	Internet Explorer
+invision	Invision
+ioxhost	Ioxhost
+italic	Курсив
+itch-io	Itch Io
+itunes	Itunes
+itunes-note	Itunes Note
+j	J
+jar	Банка
+jar-wheat	Банка с пшеницей
+java	Java
+jedi	Джедай
+jedi-order	Jedi Order
+jenkins	Jenkins
+jet-fighter	Истребитель
+jet-fighter-up	Истребитель вверх
+jira	Jira
+joget	Joget
+joint	Самокрутка
+joomla	Joomla
+js	Js
+jsfiddle	Jsfiddle
+jug-detergent	Моющее средство
+julia	Julia
+jxl	Jxl
+k	K
+kaaba	Кааба
+kaggle	Kaggle
+kakao-talk	Kakao Talk
+key	Ключ
+keybase	Keybase
+keyboard	Клавиатура
+keycdn	Keycdn
+khanda	Кханда
+kickstarter	Kickstarter
+kickstarter-k	Kickstarter K
+kip-sign	Знак кипа
+kit-medical	Аптечка
+kitchen-set	Кухонный набор
+kiwi-bird	Птица киви
+ko-fi	Ko Fi
+korvue	Korvue
+kubernetes	Kubernetes
+l	L
+land-mine-on	Наземная мина
+landmark	Достопримечательность
+landmark-dome	Здание с куполом
+landmark-flag	Здание с флагом
+language	Язык
+laptop	Ноутбук
+laptop-code	Ноутбук с кодом
+laptop-file	Ноутбук с файлом
+laptop-medical	Ноутбук медицинский
+laravel	Laravel
+lari-sign	Знак лари
+lastfm	Lastfm
+layer-group	Группа слоёв
+leaf	Лист
+leanpub	Leanpub
+leetcode	Leetcode
+left-long	Стрелка влево длинная
+left-right	Стрелка влево-вправо
+lemon	Лимон
+leo	Лев
+less	Less
+less-than	Меньше
+less-than-equal	Меньше или равно
+lets-encrypt	Lets Encrypt
+letterboxd	Letterboxd
+libra	Весы
+life-ring	Спасательный круг
+lightbulb	Лампочка
+line	Line
+lines-leaning	Наклонные линии
+link	Ссылка
+link-slash	Ссылка перечёркнутая
+linkedin	Linkedin
+linkedin-in	Linkedin In
+linktree	Linktree
+linode	Linode
+linux	Linux
+lira-sign	Знак лиры
+list	Список
+list-check	Список с галочкой
+list-ol	Список нумерованный
+list-ul	Список маркированный
+litecoin-sign	Знак лайткоина
+location-arrow	Стрелка геолокации
+location-crosshairs	Прицел геолокации
+location-dot	Геометка с точкой
+location-pin	Геометка
+location-pin-lock	Геометка с замком
+lock	Замок
+lock-open	Замок открытый
+locust	Саранча
+lumon	Lumon
+lumon-drop	Lumon Drop
+lungs	Лёгкие
+lungs-virus	Лёгкие с вирусом
+lyft	Lyft
+m	M
+magento	Magento
+magnet	Магнит
+magnifying-glass	Лупа
+magnifying-glass-arrow-right	Лупа со стрелкой вправо
+magnifying-glass-chart	Лупа с графиком
+magnifying-glass-dollar	Лупа с долларом
+magnifying-glass-location	Лупа с геометкой
+magnifying-glass-minus	Лупа минус
+magnifying-glass-plus	Лупа плюс
+mailchimp	Mailchimp
+manat-sign	Знак маната
+mandalorian	Mandalorian
+map	Карта
+map-location	Карта с меткой
+map-location-dot	Карта с меткой и точкой
+map-pin	Булавка на карте
+markdown	Markdown
+marker	Маркер
+mars	Марс
+mars-and-venus	Марс и Венера
+mars-and-venus-burst	Марс и Венера со вспышкой
+mars-double	Марс двойной
+mars-stroke	Марс со штрихом
+mars-stroke-right	Марс со штрихом вправо
+mars-stroke-up	Марс со штрихом вверх
+martini-glass	Бокал мартини
+martini-glass-citrus	Бокал мартини с цитрусом
+martini-glass-empty	Бокал мартини пустой
+mask	Маска
+mask-face	Маска медицинская
+mask-ventilator	Маска ИВЛ
+masks-theater	Театральные маски
+mastodon	Mastodon
+matrix	Matrix
+mattermost	Mattermost
+mattress-pillow	Матрас и подушка
+maxcdn	Maxcdn
+maximize	Развернуть
+mdb	Mdb
+medal	Медаль
+medapps	Medapps
+medium	Medium
+medrt	Medrt
+meetup	Meetup
+megaport	Megaport
+memory	Модуль памяти
+mendeley	Mendeley
+menorah	Менора
+mercury	Меркурий
+message	Сообщение
+meta	Meta
+meteor	Метеор
+microblog	Microblog
+microchip	Микрочип
+microphone	Микрофон
+microphone-lines	Микрофон с полосками
+microphone-lines-slash	Микрофон с полосками перечёркнутый
+microphone-slash	Микрофон перечёркнутый
+microscope	Микроскоп
+microsoft	Microsoft
+mill-sign	Знак милля
+minimize	Свернуть
+mintbit	Mintbit
+minus	Минус
+mitten	Варежка
+mix	Mix
+mixcloud	Mixcloud
+mixer	Mixer
+mizuni	Mizuni
+mobile	Мобильный телефон
+mobile-button	Мобильный с кнопкой
+mobile-retro	Мобильный ретро
+mobile-screen	Мобильный с экраном
+mobile-screen-button	Мобильный с экраном и кнопкой
+mobile-vibrate	Мобильный с вибрацией
+modx	Modx
+monero	Monero
+money-bill	Банкнота
+money-bill-1	Банкнота 1
+money-bill-1-wave	Банкнота 1 волной
+money-bill-transfer	Денежный перевод
+money-bill-trend-up	Банкнота и тренд вверх
+money-bill-wave	Банкнота волной
+money-bill-wheat	Банкнота и пшеница
+money-bills	Банкноты
+money-check	Банковский чек
+money-check-dollar	Банковский чек с долларом
+monument	Монумент
+moon	Луна
+mortar-pestle	Ступка и пестик
+mosque	Мечеть
+mosquito	Комар
+mosquito-net	Москитная сетка
+motorcycle	Мотоцикл
+mound	Насыпь
+mountain	Гора
+mountain-city	Город в горах
+mountain-sun	Горы и солнце
+mug-hot	Кружка с горячим напитком
+mug-saucer	Кружка с блюдцем
+music	Музыка
+n	N
+naira-sign	Знак найры
+napster	Napster
+neos	Neos
+network-wired	Проводная сеть
+neuter	Нейтральный пол
+newspaper	Газета
+nextcloud	Nextcloud
+nfc-directional	Nfc Directional
+nfc-symbol	Nfc Symbol
+nimblr	Nimblr
+node	Node
+node-js	Node Js
+non-binary	Небинарный
+not-equal	Не равно
+notdef	Неизвестный символ
+note-sticky	Заметка-стикер
+notes-medical	Медицинские заметки
+notion	Notion
+npm	Npm
+ns8	Ns8
+nutritionix	Nutritionix
+o	O
+object-group	Группировать объекты
+object-ungroup	Разгруппировать объекты
+obs-studio	Obs Studio
+obsidian	Obsidian
+octagon	Восьмиугольник
+octopus-deploy	Octopus Deploy
+odnoklassniki	Odnoklassniki
+odysee	Odysee
+oil-can	Маслёнка
+oil-well	Нефтяная скважина
+old-republic	Old Republic
+om	Ом
+openai	Openai
+opencart	Opencart
+openid	Openid
+openstreetmap	Openstreetmap
+opensuse	Opensuse
+opera	Opera
+optin-monster	Optin Monster
+orcid	Orcid
+osi	Osi
+otter	Выдра
+outdent	Уменьшить отступ
+p	P
+padlet	Padlet
+page4	Page4
+pagelines	Pagelines
+pager	Пейджер
+paint-roller	Малярный валик
+paintbrush	Кисть
+palette	Палитра
+palfed	Palfed
+pallet	Поддон
+pandora	Pandora
+panorama	Панорама
+paper-plane	Бумажный самолётик
+paperclip	Скрепка
+parachute-box	Коробка с парашютом
+paragraph	Абзац
+passport	Паспорт
+paste	Вставить
+patreon	Patreon
+pause	Пауза
+paw	Лапа
+paypal	Paypal
+peace	Символ мира
+pen	Ручка
+pen-clip	Ручка с зажимом
+pen-fancy	Перьевая ручка
+pen-nib	Перо ручки
+pen-ruler	Ручка и линейка
+pen-to-square	Редактировать
+pencil	Карандаш
+pentagon	Пятиугольник
+people-arrows	Люди со стрелками
+people-carry-box	Люди несут коробку
+people-group	Группа людей
+people-line	Люди в ряд
+people-pulling	Люди тянут
+people-robbery	Ограбление
+people-roof	Люди под крышей
+pepper-hot	Острый перец
+perbyte	Perbyte
+percent	Процент
+periscope	Periscope
+person	Человек
+person-arrow-down-to-line	Человек со стрелкой вниз
+person-arrow-up-from-line	Человек со стрелкой вверх
+person-biking	Велосипедист
+person-booth	Человек в кабинке
+person-breastfeeding	Грудное вскармливание
+person-burst	Человек при взрыве
+person-cane	Человек с тростью
+person-chalkboard	Человек у доски
+person-circle-check	Человек с галочкой
+person-circle-exclamation	Человек с восклицанием
+person-circle-minus	Человек с минусом
+person-circle-plus	Человек с плюсом
+person-circle-question	Человек с вопросом
+person-circle-xmark	Человек с крестиком
+person-digging	Человек с лопатой
+person-dots-from-line	Человек на осмотре
+person-dress	Женщина
+person-dress-burst	Женщина при взрыве
+person-drowning	Тонущий человек
+person-falling	Падающий человек
+person-falling-burst	Падающий человек (взрыв)
+person-half-dress	Человек в полуплатье
+person-harassing	Притеснение
+person-hiking	Человек в походе
+person-military-pointing	Военный указывает
+person-military-rifle	Военный с винтовкой
+person-military-to-person	Военный и гражданский
+person-praying	Молящийся человек
+person-pregnant	Беременная женщина
+person-rays	Человек в лучах
+person-rifle	Человек с винтовкой
+person-running	Бегун
+person-shelter	Человек в укрытии
+person-skating	Конькобежец
+person-skiing	Горнолыжник
+person-skiing-nordic	Лыжник
+person-snowboarding	Сноубордист
+person-swimming	Пловец
+person-through-window	Человек в окне
+person-walking	Пешеход
+person-walking-arrow-loop-left	Пешеход: возвращение
+person-walking-arrow-right	Пешеход: стрелка вправо
+person-walking-dashed-line-arrow-right	Пешеход: переход линии
+person-walking-luggage	Пешеход с багажом
+person-walking-with-cane	Пешеход с тростью
+peseta-sign	Знак песеты
+peso-sign	Знак песо
+phabricator	Phabricator
+phoenix-framework	Phoenix Framework
+phoenix-squadron	Phoenix Squadron
+phone	Телефон
+phone-flip	Телефон (отражённый)
+phone-slash	Телефон перечёркнутый
+phone-volume	Телефон со звуком
+photo-film	Фото и видео
+php	Php
+picture-in-picture	Картинка в картинке
+pied-piper	Pied Piper
+pied-piper-alt	Pied Piper Alt
+pied-piper-hat	Pied Piper Hat
+pied-piper-pp	Pied Piper Pp
+piggy-bank	Копилка
+pills	Таблетки
+pinterest	Pinterest
+pinterest-p	Pinterest P
+pisces	Рыбы
+pix	Pix
+pixelfed	Pixelfed
+pixiv	Pixiv
+pizza-slice	Кусок пиццы
+place-of-worship	Храм
+plane	Самолёт
+plane-arrival	Самолёт: прилёт
+plane-circle-check	Самолёт с галочкой
+plane-circle-exclamation	Самолёт с восклицанием
+plane-circle-xmark	Самолёт с крестиком
+plane-departure	Самолёт: вылет
+plane-lock	Самолёт с замком
+plane-slash	Самолёт перечёркнутый
+plane-up	Самолёт вверх
+plant-wilt	Увядшее растение
+plate-wheat	Тарелка с пшеницей
+play	Воспроизведение
+playstation	Playstation
+plug	Электровилка
+plug-circle-bolt	Электровилка с молнией
+plug-circle-check	Электровилка с галочкой
+plug-circle-exclamation	Электровилка с восклицанием
+plug-circle-minus	Электровилка с минусом
+plug-circle-plus	Электровилка с плюсом
+plug-circle-xmark	Электровилка с крестиком
+plus	Плюс
+plus-minus	Плюс-минус
+podcast	Подкаст
+poo	Какашка
+poo-storm	Гроза с какашкой
+poop	Экскременты
+postgresql	Postgresql
+power-off	Питание
+prescription	Медицинский рецепт
+prescription-bottle	Флакон с лекарством
+prescription-bottle-medical	Флакон с крестом
+print	Печать
+product-hunt	Product Hunt
+pump-medical	Дозатор антисептика
+pump-soap	Дозатор мыла
+pushed	Pushed
+puzzle-piece	Пазл
+python	Python
+q	Q
+qq	Qq
+qrcode	QR-код
+question	Вопрос
+quinscape	Quinscape
+quora	Quora
+quote-left	Кавычка левая
+quote-right	Кавычка правая
+r	R
+r-project	R Project
+radiation	Радиация
+radio	Радио
+rainbow	Радуга
+ranking-star	Рейтинг
+raspberry-pi	Raspberry Pi
+ravelry	Ravelry
+react	React
+reacteurope	Reacteurope
+readme	Readme
+rebel	Rebel
+receipt	Чек
+record-vinyl	Виниловая пластинка
+rectangle-ad	Реклама в прямоугольнике
+rectangle-list	Список в прямоугольнике
+rectangle-xmark	Крестик в прямоугольнике
+recycle	Переработка
+red-river	Red River
+reddit	Reddit
+reddit-alien	Reddit Alien
+redhat	Redhat
+registered	Зарегистрированный знак
+renren	Renren
+repeat	Повтор
+reply	Ответить
+reply-all	Ответить всем
+replyd	Replyd
+republican	Республиканец
+researchgate	Researchgate
+resolving	Resolving
+restroom	Туалет
+retweet	Ретвит
+rev	Rev
+ribbon	Лента
+right-from-bracket	Стрелка вправо из скобки
+right-left	Стрелки вправо и влево
+right-long	Стрелка вправо длинная
+right-to-bracket	Стрелка вправо в скобку
+ring	Кольцо
+road	Дорога
+road-barrier	Дорожное ограждение
+road-bridge	Дорожный мост
+road-circle-check	Дорога с галочкой
+road-circle-exclamation	Дорога с восклицательным знаком
+road-circle-xmark	Дорога с крестиком
+road-lock	Дорога с замком
+road-spikes	Дорожные шипы
+roblox-creator-studio	Roblox Creator Studio
+robot	Робот
+rocket	Ракета
+rocketchat	Rocketchat
+rockrms	Rockrms
+ror	Ror
+rotate	Поворот
+rotate-left	Поворот влево
+rotate-right	Поворот вправо
+route	Маршрут
+rss	RSS
+ruble-sign	Знак рубля
+rug	Ковёр
+ruler	Линейка
+ruler-combined	Линейка комбинированная
+ruler-horizontal	Линейка горизонтальная
+ruler-vertical	Линейка вертикальная
+rupee-sign	Знак рупии
+rupiah-sign	Знак индонезийской рупии
+rust	Rust
+s	S
+sack-dollar	Мешок с деньгами
+sack-xmark	Мешок с крестиком
+safari	Safari
+sagittarius	Стрелец
+sailboat	Парусник
+salesforce	Salesforce
+sass	Sass
+satellite	Спутник
+satellite-dish	Спутниковая антенна
+scale-balanced	Весы в равновесии
+scale-unbalanced	Весы не в равновесии
+scale-unbalanced-flip	Весы не в равновесии (зеркально)
+scaleway	Scaleway
+schlix	Schlix
+school	Школа
+school-circle-check	Школа с галочкой
+school-circle-exclamation	Школа с восклицательным знаком
+school-circle-xmark	Школа с крестиком
+school-flag	Школа с флагом
+school-lock	Школа с замком
+scissors	Ножницы
+scorpio	Скорпион
+screenpal	Screenpal
+screwdriver	Отвёртка
+screwdriver-wrench	Отвёртка и гаечный ключ
+scribd	Scribd
+scroll	Свиток
+scroll-torah	Свиток Торы
+sd-card	SD-карта
+searchengin	Searchengin
+section	Знак параграфа
+seedling	Росток
+sellcast	Sellcast
+sellsy	Sellsy
+septagon	Семиугольник
+server	Сервер
+servicestack	Servicestack
+shapes	Фигуры
+share	Поделиться
+share-from-square	Поделиться из квадрата
+share-nodes	Поделиться (узлы)
+sheet-plastic	Пластиковая плёнка
+shekel-sign	Знак шекеля
+shield	Щит
+shield-cat	Щит с кошкой
+shield-dog	Щит с собакой
+shield-halved	Щит разделённый
+shield-heart	Щит с сердцем
+shield-virus	Щит от вируса
+ship	Корабль
+shirt	Футболка
+shirtsinbulk	Shirtsinbulk
+shoe-prints	Следы обуви
+shoelace	Shoelace
+shop	Магазин
+shop-lock	Магазин с замком
+shop-slash	Магазин перечёркнутый
+shopify	Shopify
+shopware	Shopware
+shower	Душ
+shrimp	Креветка
+shuffle	Перемешать
+shuttle-space	Космический шаттл
+sign-hanging	Подвесная вывеска
+signal	Сигнал
+signal-messenger	Signal Messenger
+signature	Подпись
+signs-post	Указатель
+sim-card	SIM-карта
+simplybuilt	Simplybuilt
+single-quote-left	Одинарная кавычка левая
+single-quote-right	Одинарная кавычка правая
+sink	Раковина
+sistrix	Sistrix
+sitemap	Карта сайта
+sith	Sith
+sitrox	Sitrox
+sketch	Sketch
+skull	Череп
+skull-crossbones	Череп и кости
+skyatlas	Skyatlas
+skype	Skype
+slack	Slack
+slash	Косая черта
+sleigh	Сани
+sliders	Ползунки
+slideshare	Slideshare
+smog	Смог
+smoking	Курение
+snapchat	Snapchat
+snowflake	Снежинка
+snowman	Снеговик
+snowplow	Снегоочиститель
+soap	Мыло
+socks	Носки
+solana	Solana
+solar-panel	Солнечная панель
+sort	Сортировка
+sort-down	Сортировка вниз
+sort-up	Сортировка вверх
+soundcloud	Soundcloud
+sourcetree	Sourcetree
+spa	Спа
+space-awesome	Space Awesome
+spaghetti-monster-flying	Летающий макаронный монстр
+speakap	Speakap
+speaker-deck	Speaker Deck
+spell-check	Проверка орфографии
+spider	Паук
+spinner	Индикатор загрузки
+spiral	Спираль
+splotch	Клякса
+spoon	Ложка
+spotify	Spotify
+spray-can	Аэрозольный баллончик
+spray-can-sparkles	Аэрозоль с искрами
+square	Квадрат
+square-arrow-up-right	Стрелка вправо-вверх в квадрате
+square-behance	Square Behance
+square-binary	Двоичный код в квадрате
+square-bluesky	Square Bluesky
+square-build-awesome-stroke	Square Build Awesome Stroke
+square-caret-down	Указатель вниз в квадрате
+square-caret-left	Указатель влево в квадрате
+square-caret-right	Указатель вправо в квадрате
+square-caret-up	Указатель вверх в квадрате
+square-check	Галочка в квадрате
+square-deskpro	Square Deskpro
+square-dribbble	Square Dribbble
+square-envelope	Конверт в квадрате
+square-facebook	Square Facebook
+square-figma	Square Figma
+square-font-awesome	Square Font Awesome
+square-font-awesome-stroke	Square Font Awesome Stroke
+square-full	Квадрат заполненный
+square-git	Square Git
+square-github	Square Github
+square-gitlab	Square Gitlab
+square-google-plus	Square Google Plus
+square-h	H в квадрате
+square-hacker-news	Square Hacker News
+square-instagram	Square Instagram
+square-js	Square Js
+square-lastfm	Square Lastfm
+square-letterboxd	Square Letterboxd
+square-linkedin	Square Linkedin
+square-minus	Минус в квадрате
+square-nfi	NFI в квадрате
+square-odnoklassniki	Square Odnoklassniki
+square-parking	Парковка в квадрате
+square-pen	Ручка в квадрате
+square-person-confined	Человек взаперти
+square-phone	Телефон в квадрате
+square-phone-flip	Телефон в квадрате (отражённый)
+square-pied-piper	Square Pied Piper
+square-pinterest	Square Pinterest
+square-plus	Плюс в квадрате
+square-poll-horizontal	Опрос горизонтальный в квадрате
+square-poll-vertical	Опрос вертикальный в квадрате
+square-reddit	Square Reddit
+square-root-variable	Квадратный корень с переменной
+square-rss	RSS в квадрате
+square-share-nodes	Поделиться в квадрате
+square-snapchat	Square Snapchat
+square-steam	Square Steam
+square-threads	Square Threads
+square-tumblr	Square Tumblr
+square-twitter	Square Twitter
+square-up-right	Вправо-вверх в квадрате
+square-upwork	Square Upwork
+square-viadeo	Square Viadeo
+square-vimeo	Square Vimeo
+square-virus	Вирус в квадрате
+square-web-awesome	Square Web Awesome
+square-web-awesome-stroke	Square Web Awesome Stroke
+square-whatsapp	Square Whatsapp
+square-x-twitter	Square X Twitter
+square-xing	Square Xing
+square-xmark	Крестик в квадрате
+square-youtube	Square Youtube
+squarespace	Squarespace
+stack-exchange	Stack Exchange
+stack-overflow	Stack Overflow
+stackpath	Stackpath
+staff-snake	Посох Асклепия
+stairs	Лестница
+stamp	Штамп
+stapler	Степлер
+star	Звезда
+star-and-crescent	Звезда и полумесяц
+star-half	Звезда наполовину
+star-half-stroke	Звезда наполовину (контур)
+star-of-david	Звезда Давида
+star-of-life	Звезда жизни
+staylinked	Staylinked
+steam	Steam
+steam-symbol	Steam Symbol
+sterling-sign	Знак фунта
+stethoscope	Стетоскоп
+sticker-mule	Sticker Mule
+stop	Стоп
+stopwatch	Секундомер
+stopwatch-20	Секундомер 20
+store	Магазин
+store-slash	Магазин перечёркнутый
+storybook	Storybook
+strava	Strava
+street-view	Просмотр улиц
+strikethrough	Зачёркнутый текст
+stripe	Stripe
+stripe-s	Stripe S
+stroopwafel	Голландская вафля
+stubber	Stubber
+studiovinari	Studiovinari
+stumbleupon	Stumbleupon
+stumbleupon-circle	Stumbleupon Circle
+subscript	Нижний индекс
+substack	Substack
+suitcase	Чемодан
+suitcase-medical	Аптечка
+suitcase-rolling	Чемодан на колёсах
+sun	Солнце
+sun-plant-wilt	Засуха
+superpowers	Superpowers
+superscript	Верхний индекс
+supple	Supple
+supportnow	Supportnow
+suse	Suse
+svelte	Svelte
+swatchbook	Палитра образцов
+swift	Swift
+symfony	Symfony
+symfonycasts	Symfonycasts
+synagogue	Синагога
+syringe	Шприц
+t	T
+table	Таблица
+table-cells	Ячейки таблицы
+table-cells-column-lock	Столбец таблицы с замком
+table-cells-large	Ячейки таблицы крупные
+table-cells-row-lock	Строка таблицы с замком
+table-cells-row-unlock	Строка таблицы разблокирована
+table-columns	Столбцы таблицы
+table-list	Таблица со списком
+table-tennis-paddle-ball	Настольный теннис
+tablet	Планшет
+tablet-button	Планшет с кнопкой
+tablet-screen-button	Планшет с экранной кнопкой
+tablets	Таблетки
+tachograph-digital	Цифровой тахограф
+tag	Метка
+tags	Метки
+tailwind-css	Tailwind Css
+tape	Скотч
+tarp	Тент
+tarp-droplet	Тент с каплей
+taurus	Телец
+taxi	Такси
+teamspeak	Teamspeak
+teeth	Зубы
+teeth-open	Зубы (открытый рот)
+telegram	Telegram
+temperature-arrow-down	Температура со стрелкой вниз
+temperature-arrow-up	Температура со стрелкой вверх
+temperature-empty	Температура (пустая)
+temperature-full	Температура (полная)
+temperature-half	Температура (половина)
+temperature-high	Температура высокая
+temperature-low	Температура низкая
+temperature-quarter	Температура (четверть)
+temperature-three-quarters	Температура (три четверти)
+tencent-weibo	Tencent Weibo
+tenge-sign	Знак тенге
+tent	Палатка
+tent-arrow-down-to-line	Палатка (стрелка к линии)
+tent-arrow-left-right	Палатка (стрелка влево-вправо)
+tent-arrow-turn-left	Палатка (поворот влево)
+tent-arrows-down	Палатка (стрелки вниз)
+tents	Палатки
+terminal	Терминал
+tesla	Tesla
+tex	Tex
+text-height	Высота текста
+text-slash	Текст перечёркнутый
+text-width	Ширина текста
+the-red-yeti	The Red Yeti
+themeco	Themeco
+themeisle	Themeisle
+thermometer	Термометр
+think-peaks	Think Peaks
+threads	Threads
+threema	Threema
+thumbs-down	Палец вниз
+thumbs-up	Палец вверх
+thumbtack	Канцелярская кнопка
+thumbtack-slash	Канцелярская кнопка перечёркнутая
+ticket	Билет
+ticket-simple	Билет простой
+tidal	Tidal
+tiktok	Tiktok
+timeline	Временная шкала
+toggle-off	Переключатель выключен
+toggle-on	Переключатель включён
+toilet	Туалет
+toilet-paper	Туалетная бумага
+toilet-paper-slash	Туалетная бумага перечёркнутая
+toilet-portable	Туалет переносной
+toilets-portable	Туалеты переносные
+toolbox	Ящик для инструментов
+tooth	Зуб
+tor-browser	Tor Browser
+torii-gate	Ворота тории
+tornado	Торнадо
+tower-broadcast	Вышка радиовещания
+tower-cell	Вышка сотовой связи
+tower-observation	Вышка наблюдательная
+tractor	Трактор
+trade-federation	Trade Federation
+trademark	Товарный знак
+traffic-light	Светофор
+trailer	Прицеп
+train	Поезд
+train-subway	Поезд метро
+train-tram	Трамвай
+transgender	Трансгендер
+trash	Корзина
+trash-arrow-up	Корзина со стрелкой вверх
+trash-can	Мусорный бак
+trash-can-arrow-up	Мусорный бак со стрелкой вверх
+tree	Дерево
+tree-city	Город с деревьями
+trello	Trello
+triangle-exclamation	Восклицательный знак в треугольнике
+trophy	Кубок
+trowel	Мастерок
+trowel-bricks	Мастерок и кирпичи
+truck	Грузовик
+truck-arrow-right	Грузовик со стрелкой вправо
+truck-droplet	Грузовик с каплей
+truck-fast	Грузовик (быстрая доставка)
+truck-field	Грузовик полевой
+truck-field-un	Грузовик полевой ООН
+truck-front	Грузовик (вид спереди)
+truck-medical	Скорая помощь
+truck-monster	Монстр-трак
+truck-moving	Грузовик для переезда
+truck-pickup	Пикап
+truck-plane	Грузовик и самолёт
+truck-ramp-box	Грузовик (погрузка)
+tty	Телетайп (TTY)
+tumblr	Tumblr
+turkish-lira-sign	Знак турецкой лиры
+turn-down	Поворот вниз
+turn-up	Поворот вверх
+tv	Телевизор
+twitch	Twitch
+twitter	Twitter
+typescript	Typescript
+typo3	Typo3
+u	U
+uber	Uber
+ubuntu	Ubuntu
+uikit	Uikit
+ultralytics	Ultralytics
+ultralytics-hub	Ultralytics Hub
+ultralytics-yolo	Ultralytics Yolo
+umbraco	Umbraco
+umbrella	Зонт
+umbrella-beach	Зонт пляжный
+uncharted	Uncharted
+underline	Подчёркивание
+uniregistry	Uniregistry
+unison	Unison
+unity	Unity
+universal-access	Универсальный доступ
+unlock	Открытый замок
+unlock-keyhole	Открытый замок со скважиной
+unreal-engine	Unreal Engine
+unsplash	Unsplash
+untappd	Untappd
+up-down	Стрелка вверх-вниз
+up-down-left-right	Стрелки во все стороны
+up-long	Стрелка вверх длинная
+up-right-and-down-left-from-center	Стрелки от центра
+up-right-from-square	Стрелка из квадрата
+upload	Выгрузка
+ups	Ups
+upwork	Upwork
+usb	Usb
+user	Пользователь
+user-astronaut	Космонавт
+user-check	Пользователь с галочкой
+user-clock	Пользователь с часами
+user-doctor	Врач
+user-gear	Пользователь с шестерёнкой
+user-graduate	Выпускник
+user-group	Группа пользователей
+user-injured	Пользователь с травмой
+user-lock	Пользователь с замком
+user-minus	Пользователь минус
+user-ninja	Ниндзя
+user-nurse	Медсестра
+user-pen	Пользователь с ручкой
+user-plus	Пользователь плюс
+user-secret	Пользователь инкогнито
+user-shield	Пользователь со щитом
+user-slash	Пользователь перечёркнутый
+user-tag	Пользователь с ярлыком
+user-tie	Пользователь в галстуке
+user-xmark	Пользователь с крестиком
+users	Пользователи
+users-between-lines	Пользователи между линиями
+users-gear	Пользователи с шестерёнкой
+users-line	Пользователи в ряд
+users-rays	Пользователи с лучами
+users-rectangle	Пользователи в рамке
+users-slash	Пользователи перечёркнутые
+users-viewfinder	Пользователи в видоискателе
+usps	Usps
+ussunnah	Ussunnah
+utensils	Столовые приборы
+v	V
+vaadin	Vaadin
+van-shuttle	Микроавтобус
+vault	Сейф
+venmo	Venmo
+venmo-v	Venmo V
+venus	Знак Венеры
+venus-double	Знак Венеры двойной
+venus-mars	Знак Венеры и Марса
+vest	Жилет
+vest-patches	Жилет с нашивками
+viacoin	Viacoin
+viadeo	Viadeo
+vial	Пробирка
+vial-circle-check	Пробирка с галочкой в круге
+vial-virus	Пробирка с вирусом
+vials	Пробирки
+viber	Viber
+video	Видео
+video-slash	Видео перечёркнутое
+vihara	Вихара
+vim	Vim
+vimeo	Vimeo
+vimeo-v	Vimeo V
+vine	Vine
+virgo	Дева
+virus	Вирус
+virus-covid	Вирус COVID
+virus-covid-slash	Вирус COVID перечёркнутый
+virus-slash	Вирус перечёркнутый
+viruses	Вирусы
+visual-studio	Visual Studio
+vk	Vk
+vnv	Vnv
+voicemail	Голосовая почта
+volcano	Вулкан
+volleyball	Волейбол
+volume	Громкость
+volume-high	Громкость высокая
+volume-low	Громкость низкая
+volume-off	Громкость выключена
+volume-xmark	Громкость с крестиком
+vr-cardboard	VR-очки
+vsco	Vsco
+vuejs	Vuejs
+w	W
+w3c	W3c
+walkie-talkie	Рация
+wallet	Кошелёк
+wand-magic	Волшебная палочка
+wand-magic-sparkles	Волшебная палочка с искрами
+wand-sparkles	Палочка с искрами
+warehouse	Склад
+watchman-monitoring	Watchman Monitoring
+water	Вода
+water-ladder	Лестница в бассейн
+wave-square	Прямоугольная волна
+waze	Waze
+web-awesome	Web Awesome
+webflow	Webflow
+weebly	Weebly
+weibo	Weibo
+weight-hanging	Гиря
+weight-scale	Весы напольные
+weixin	Weixin
+whatsapp	Whatsapp
+wheat-awn	Колос пшеницы
+wheat-awn-circle-exclamation	Колос с предупреждением
+wheelchair	Инвалидная коляска
+wheelchair-move	Инвалидная коляска в движении
+whiskey-glass	Стакан для виски
+whmcs	Whmcs
+wifi	Wi-Fi
+wikipedia-w	Wikipedia W
+wind	Ветер
+window-maximize	Развернуть окно
+window-minimize	Свернуть окно
+window-restore	Восстановить окно
+windows	Windows
+wine-bottle	Бутылка вина
+wine-glass	Бокал вина
+wine-glass-empty	Бокал вина пустой
+wirsindhandwerk	Wirsindhandwerk
+wix	Wix
+wizards-of-the-coast	Wizards Of The Coast
+wodu	Wodu
+wolf-pack-battalion	Wolf Pack Battalion
+won-sign	Знак воны
+wordpress	Wordpress
+wordpress-simple	Wordpress Simple
+worm	Червь
+wpbeginner	Wpbeginner
+wpexplorer	Wpexplorer
+wpforms	Wpforms
+wpressr	Wpressr
+wrench	Гаечный ключ
+x	X
+x-ray	Рентген
+x-twitter	X Twitter
+xbox	Xbox
+xing	Xing
+xmark	Крестик
+xmarks-lines	Линии с крестиками
+xmpp	Xmpp
+xrp	Xrp
+xrpl	Xrpl
+y	Y
+y-combinator	Y Combinator
+yahoo	Yahoo
+yammer	Yammer
+yandex	Yandex
+yandex-international	Yandex International
+yarn	Yarn
+yelp	Yelp
+yen-sign	Знак иены
+yin-yang	Инь-ян
+yoast	Yoast
+youtube	Youtube
+youtube-shorts	Youtube Shorts
+z	Z
+zhihu	Zhihu
+zoom	Zoom
+zulip	Zulip
