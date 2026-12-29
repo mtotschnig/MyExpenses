@@ -60,7 +60,7 @@ class DropboxBackendProvider internal constructor(context: Context, folderName: 
         }
 
     private fun setupClient(accountManager: AccountManager, account: android.accounts.Account) {
-        val userLocale = Locale.getDefault().toString()
+        val userLocale = Locale.getDefault().stripExtensions().toString()
         val requestConfig =
             DbxRequestConfig.newBuilder(BuildConfig.APPLICATION_ID).withUserLocale(userLocale)
                 .build()

@@ -40,7 +40,9 @@ import org.totschnig.myexpenses.util.ShortcutHelper.ID_TRANSACTION
 import org.totschnig.myexpenses.util.ShortcutHelper.ID_TRANSFER
 import org.totschnig.myexpenses.util.Utils
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
+import org.totschnig.myexpenses.util.digitSystem
 import org.totschnig.myexpenses.util.getLocale
+import org.totschnig.myexpenses.util.withDigitSystem
 import timber.log.Timber
 
 @Keep
@@ -292,9 +294,15 @@ class PreferenceUiFragment : BasePreferenceFragment() {
         // that might get set in ListPreference onRestoreInstanceState, when activity is recreated
         // due to user changing app language in Android 13 system settings
         findPreference<ListPreference>(PrefKey.UI_LANGUAGE)?.apply {
-            entries = requireContext().getLocaleArray()
-            value = AppCompatDelegate.getApplicationLocales()[0]?.toLanguageTag()
+            val currentLanguage = AppCompatDelegate.getApplicationLocales()[0]
+                ?.withDigitSystem(MyApplication.DEFAULT_LANGUAGE)?.toLanguageTag()
                 ?: MyApplication.DEFAULT_LANGUAGE
+            // the current locale can have a region that is not part of our list, e.g. ar-EG
+            val languages = resources.getStringArray(R.array.pref_ui_language_values).toList()
+                .let { if (currentLanguage in it) it else it + currentLanguage }
+            entries = languages.map { requireContext().getLocaleDisplayName(it) }.toTypedArray()
+            entryValues = languages.toTypedArray()
+            value = currentLanguage
             onPreferenceChangeListener =
                 Preference.OnPreferenceChangeListener { _, newValue ->
                     val newLocale = newValue as String
@@ -309,12 +317,18 @@ class PreferenceUiFragment : BasePreferenceFragment() {
                     false
                 }
         }
+        findPreference<ListPreference>(PrefKey.DIGIT_SYSTEM)?.apply {
+            value = AppCompatDelegate.getApplicationLocales()[0]?.digitSystem
+                ?.takeIf { it in entryValues }
+                ?: MyApplication.DEFAULT_LANGUAGE
+            onPreferenceChangeListener =
+                Preference.OnPreferenceChangeListener { _, newValue ->
+                    preferenceActivity.setDigitSystem(newValue as String)
+                    value = newValue
+                    false
+                }
+        }
     }
-
-    private fun Context.getLocaleArray() =
-        resources.getStringArray(R.array.pref_ui_language_values)
-            .map { getLocaleDisplayName(it) }
-            .toTypedArray()
 
     companion object {
         fun Context.compactItemRendererTitle() =
