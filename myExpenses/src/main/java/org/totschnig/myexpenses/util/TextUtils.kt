@@ -127,3 +127,9 @@ fun Context.localizedQuote(input: String) = "$quotationStart$input$quotationEnd"
  *
  */
 fun isolateText(text: String) = "\u2068$text\u2069"
+
+fun String.normalizeDecimalSeparators(decimalSeparator: Char): String = buildString(length) {
+    for (c in this@normalizeDecimalSeparators) {
+        append(if (c == '.' || c == ',' || c == '\u066B') decimalSeparator else c)
+    }
+}

@@ -3,11 +3,11 @@ package org.totschnig.myexpenses.ui
 import android.text.InputFilter
 import android.text.Spanned
 import android.text.TextUtils
+import org.totschnig.myexpenses.util.normalizeDecimalSeparators
 import timber.log.Timber
 
 class FractionDigitsInputFilter(
     private val decimalSeparator: Char,
-    private val otherSeparator: Char,
     private val fractionDigits: Int
 ) : InputFilter {
 
@@ -27,7 +27,7 @@ class FractionDigitsInputFilter(
     ): CharSequence {
         val v = CharArray(end - start)
         TextUtils.getChars(source, start, end, v, 0)
-        var input: String = String(v).replace(otherSeparator, decimalSeparator)
+        var input: String = String(v).normalizeDecimalSeparators(decimalSeparator)
         val lastSeparatorIndex = input.lastIndexOf(decimalSeparator)
         input = if (fractionDigits == 0 && lastSeparatorIndex > -1) {
             input.substring(0, lastSeparatorIndex).filter { it.isDigit() }

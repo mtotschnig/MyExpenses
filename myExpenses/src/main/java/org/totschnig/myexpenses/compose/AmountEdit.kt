@@ -29,6 +29,7 @@ import java.math.BigDecimal
 import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols
 import org.totschnig.myexpenses.util.Utils
+import org.totschnig.myexpenses.util.normalizeDecimalSeparators
 
 @Composable
 fun AmountEdit(
@@ -43,8 +44,6 @@ fun AmountEdit(
     trailingIcon: @Composable (() -> Unit)? = null
 ) {
     val decimalSeparator = remember { Utils.getDefaultDecimalSeparator() }
-    // TODO we should take into account the arab separator as well
-    val otherSeparator = remember { if (decimalSeparator == '.') ',' else '.' }
 
     val numberFormat = remember(fractionDigits) {
         val symbols = DecimalFormatSymbols()
@@ -76,7 +75,7 @@ fun AmountEdit(
     DenseTextField(
         value = text,
         onValueChange = { newValue ->
-            val input = newValue.replace(otherSeparator, decimalSeparator)
+            val input = newValue.normalizeDecimalSeparators(decimalSeparator)
             val decimalSeparatorCount = input.count { it == decimalSeparator }
             if (
                 input.all {
