@@ -23,6 +23,18 @@
 -keep,allowobfuscation,allowshrinking class io.netty.handler.codec.http2.** { *; }
 -keep,allowobfuscation,allowshrinking class io.netty.handler.codec.http.** { *; }
 
+# Netty hardcodes javaVersion = 6 on Android, so its VarHandle paths are always unreachable.
+# Stripping them prevents R8 horizontal class merging from pulling VarHandle invoke-polymorphic
+# bytecode into unrelated classes (causing ART VerifyError on API < 33).
+-assumevalues class io.netty.util.internal.PlatformDependent {
+    private static final boolean VAR_HANDLE return false;
+    public static boolean hasVarHandle() return false;
+    static boolean hasJctoolsVarHandle() return false;
+    public static boolean useVarHandleForMultiByteAccess() return false;
+}
+# RefCnt switches on REF_CNT_IMPL in {0, 2}, which R8 models as range [0..2], keeping
+# VarHandleRefCnt reachable; keep it isolated so R8 cannot merge it into another class.
+-keep,allowobfuscation,allowshrinking class io.netty.util.internal.RefCnt$VarHandleRefCnt { *; }
 
 -keep,allowobfuscation,allowshrinking class io.ktor.** { *; }
 
