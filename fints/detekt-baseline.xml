@@ -8,7 +8,7 @@
     <ID>CyclomaticComplexMethod:Banking.kt:@Composable fun AccountRow</ID>
     <ID>CyclomaticComplexMethod:Banking.kt:@Composable internal fun AccountSelectionContent</ID>
     <ID>CyclomaticComplexMethod:Banking.kt:Banking$@Composable private fun SetupDialog</ID>
-    <ID>CyclomaticComplexMethod:Banking.kt:Banking$@OptIn(ExperimentalMaterial3Api::class) override fun onCreate</ID>
+    <ID>CyclomaticComplexMethod:Banking.kt:Banking$override fun onCreate</ID>
     <ID>CyclomaticComplexMethod:BankingViewModel.kt:BankingViewModel$fun addBank</ID>
     <ID>CyclomaticComplexMethod:BankingViewModel.kt:BankingViewModel$fun importAccounts</ID>
     <ID>CyclomaticComplexMethod:BankingViewModel.kt:BankingViewModel$fun syncAccount</ID>
@@ -16,7 +16,7 @@
     <ID>CyclomaticComplexMethod:Composables.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun ColumnScope.BankingCredentials</ID>
     <ID>CyclomaticComplexMethod:HbciConverter.kt:HbciConverter$fun UmsLine.toTransaction: Pair&lt;Transaction, Map&lt;out Attribute, String&gt;&gt;</ID>
     <ID>LargeClass:BankingViewModel.kt:BankingViewModel : ContentResolvingAndroidViewModel</ID>
-    <ID>LongMethod:Banking.kt:Banking$@OptIn(ExperimentalMaterial3Api::class) override fun onCreate</ID>
+    <ID>LongMethod:Banking.kt:Banking$override fun onCreate</ID>
     <ID>LongMethod:BankingViewModel.kt:BankingViewModel$fun addBank</ID>
     <ID>LongMethod:BankingViewModel.kt:BankingViewModel$fun importAccounts</ID>
     <ID>LongMethod:BankingViewModel.kt:BankingViewModel$fun syncAccount</ID>
