@@ -35,7 +35,7 @@ import org.totschnig.myexpenses.sync.json.TransactionChange
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import timber.log.Timber
 
-const val DATABASE_VERSION = 194
+const val DATABASE_VERSION = 195
 
 private const val RAISE_UPDATE_SEALED_DEBT = "SELECT RAISE (FAIL, 'attempt to update sealed debt');"
 private const val RAISE_INCONSISTENT_CATEGORY_HIERARCHY =
@@ -499,7 +499,7 @@ const val ACCOUNTS_TRIGGER_CREATE =
     "CREATE TRIGGER sort_key_default AFTER INSERT ON $TABLE_ACCOUNTS BEGIN UPDATE $TABLE_ACCOUNTS SET $KEY_SORT_KEY = (SELECT coalesce(max($KEY_SORT_KEY),0) FROM $TABLE_ACCOUNTS) + 1 WHERE $KEY_ROWID = NEW.$KEY_ROWID; END"
 
 const val UPDATE_ACCOUNT_METADATA_TRIGGER =
-    """CREATE TRIGGER update_account_metadata AFTER UPDATE OF $KEY_LABEL,$KEY_OPENING_BALANCE,$KEY_DESCRIPTION,$KEY_CURRENCY,$KEY_TYPE,$KEY_COLOR,$KEY_EXCLUDE_FROM_TOTALS,$KEY_CRITERION ON $TABLE_ACCOUNTS 
+    """CREATE TRIGGER update_account_metadata AFTER UPDATE OF $KEY_LABEL,$KEY_OPENING_BALANCE,$KEY_DESCRIPTION,$KEY_CURRENCY,$KEY_TYPE,$KEY_COLOR,$KEY_EXCLUDE_FROM_TOTALS,$KEY_CRITERION,$KEY_DYNAMIC ON $TABLE_ACCOUNTS
        WHEN new.$KEY_SYNC_ACCOUNT_NAME IS NOT NULL AND new.$KEY_SYNC_SEQUENCE_LOCAL > 0 AND NOT EXISTS (SELECT 1 FROM $TABLE_SYNC_STATE)
        BEGIN INSERT INTO $TABLE_CHANGES ($KEY_TYPE, $KEY_UUID, $KEY_ACCOUNTID, $KEY_SYNC_SEQUENCE_LOCAL) VALUES ('metadata', '_ignored_', new.$KEY_ROWID, new.$KEY_SYNC_SEQUENCE_LOCAL); END;
 """
@@ -1529,6 +1529,10 @@ abstract class BaseTransactionDatabase(
     fun SupportSQLiteDatabase.upgradeTo194() {
         execSQL("DROP TRIGGER IF EXISTS update_change_log")
         execSQL(TRANSACTIONS_UPDATE_TRIGGER_CREATE)
+    }
+
+    fun SupportSQLiteDatabase.upgradeTo195() {
+        createOrRefreshAccountMetadataTrigger()
     }
 
     protected fun SupportSQLiteDatabase.createOrRefreshAccountTriggers() {

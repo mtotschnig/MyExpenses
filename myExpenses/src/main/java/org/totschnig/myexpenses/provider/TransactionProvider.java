@@ -1089,7 +1089,7 @@ public class TransactionProvider extends BaseTransactionProvider {
         try {
           id = MoreDbUtilsKt.insert(db, TABLE_TRANSACTIONS, values);
           if (equivalentAmount != null) {
-            insertEquivalentAmount(db, id, equivalentAmount);
+            insertEquivalentAmount(db, id, equivalentAmount, callerIsNotSyncAdapter(uri));
           }
           saveTransactionTags(db, id, tagList, true);
           db.setTransactionSuccessful();
@@ -1473,7 +1473,16 @@ public class TransactionProvider extends BaseTransactionProvider {
             count = 0;
           }
           if (hasEquivalentAmount) {
-            count = insertOrReplaceEquivalentAmount(db, equivalentAmount, where, whereArgs);
+            int equivalentCount = insertOrReplaceEquivalentAmount(
+                db,
+                equivalentAmount,
+                where,
+                whereArgs,
+                callerIsNotSyncAdapter(uri)
+            );
+            if (count == 0) {
+              count = equivalentCount;
+            }
           }
           db.setTransactionSuccessful();
         } finally {
@@ -1498,7 +1507,15 @@ public class TransactionProvider extends BaseTransactionProvider {
             count = 0;
           }
           if (hasEquivalentAmount) {
-            count = insertOrReplaceEquivalentAmount(db, id, equivalentAmount);
+            int equivalentCount = insertOrReplaceEquivalentAmount(
+                db,
+                id,
+                equivalentAmount,
+                callerIsNotSyncAdapter(uri)
+            );
+            if (count == 0) {
+              count = equivalentCount;
+            }
           }
           saveTransactionTags(db, id, tagList, true);
           db.setTransactionSuccessful();

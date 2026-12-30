@@ -1,6 +1,7 @@
 package org.totschnig.myexpenses.repository
 
 import android.content.ContentUris
+import androidx.datastore.preferences.core.edit
 import com.google.common.truth.Truth
 import com.google.common.truth.Truth.assertThat
 import java.time.LocalDate
@@ -33,6 +34,7 @@ import org.totschnig.myexpenses.db2.writeTag
 import org.totschnig.myexpenses.model.CurrencyUnit
 import org.totschnig.myexpenses.model.PreDefinedPaymentMethod
 import org.totschnig.myexpenses.model.generateUuid
+import org.totschnig.myexpenses.preference.dynamicExchangeRatesDefaultKey
 import org.totschnig.myexpenses.provider.CalendarProviderProxy.calculateId
 import org.totschnig.myexpenses.provider.SPLIT_CATID
 import org.totschnig.myexpenses.provider.TransactionProvider.TEMPLATES_URI
@@ -422,6 +424,46 @@ class TemplateTest : BaseTestWithRepository() {
         val template = repository.loadTemplateForPlanIfInstanceIsOpen(planId, instanceId)
         assertThat(template).isNotNull()
         assertThat(template!!.tags!!.map { it.id }).containsExactly(tagId)
+    }
+
+    @Test
+    fun instantiateHomeCurrencyTemplateWithGlobalDynamicExchangeRates() = runTest {
+        val homeCurrency = currencyContext.homeCurrencyString
+        val foreignCurrency = if (homeCurrency == "USD") "EUR" else "USD"
+        val homeAccountId = insertAccount(label = "HomeAccount", currency = homeCurrency)
+        val foreignAccountId = insertAccount(label = "ForeignAccount", currency = foreignCurrency)
+
+        dataStore.edit {
+            it[dynamicExchangeRatesDefaultKey] = "DYNAMIC"
+        }
+        try {
+            val homeTemplate = repository.insertTemplate(
+                accountId = homeAccountId,
+                amount = -1000,
+                title = "Home Template"
+            )
+            val foreignTemplate = repository.insertTemplate(
+                accountId = foreignAccountId,
+                amount = -1000,
+                title = "Foreign Template"
+            )
+
+            assertThat(repository.loadTemplate(homeTemplate.id)!!.data.dynamic).isFalse()
+            assertThat(repository.loadTemplate(foreignTemplate.id)!!.data.dynamic).isTrue()
+
+            val created = repository.instantiateTemplate(
+                exchangeRateHandler,
+                PlanInstanceInfo(templateId = homeTemplate.id),
+                currencyContext
+            ).getOrThrow()
+
+            assertThat(created.data.equivalentAmount).isNull()
+            assertThat(repository.loadTransaction(created.id).data.equivalentAmount).isNull()
+        } finally {
+            dataStore.edit {
+                it.remove(dynamicExchangeRatesDefaultKey)
+            }
+        }
     }
 
     private fun buildTransactionTemplate() = repository.insertTemplate(

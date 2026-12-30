@@ -2523,9 +2523,11 @@ abstract class BaseTransactionProvider : ContentProvider() {
             it.simpleQueryForLong() > 0L
         }
 
+    @JvmOverloads
     fun SupportSQLiteDatabase.insertEquivalentAmount(
         transactionId: Long,
-        equivalentAmount: Long
+        equivalentAmount: Long,
+        reportIfIneligible: Boolean = true
     ) {
         if (isEligibleForEquivalentAmount(transactionId)) {
             insert(
@@ -2536,7 +2538,7 @@ abstract class BaseTransactionProvider : ContentProvider() {
                     put(KEY_CURRENCY, homeCurrency)
                 }
             )
-        } else {
+        } else if (reportIfIneligible) {
             CrashHandler.throwOrReport(
                 IllegalArgumentException("Trying to insert unnecessary equivalent amount")
             )
@@ -2579,7 +2581,7 @@ abstract class BaseTransactionProvider : ContentProvider() {
             add(KEY_COLOR)
             add(KEY_CURRENCY)
             add(KEY_METHOD_LABEL)
-            add("$dynamicExchangeRatesDefault AS $KEY_DYNAMIC")
+            add("$KEY_CURRENCY != '$homeCurrency' AND $dynamicExchangeRatesDefault AS $KEY_DYNAMIC")
             add(
                 "${
                     checkForSealedAccount(
@@ -2593,9 +2595,11 @@ abstract class BaseTransactionProvider : ContentProvider() {
         }
     }.toTypedArray()
 
+    @JvmOverloads
     fun SupportSQLiteDatabase.insertOrReplaceEquivalentAmount(
         transactionId: Long,
-        equivalentAmount: Long?
+        equivalentAmount: Long?,
+        reportIfIneligible: Boolean = true
     ) = if (equivalentAmount == null || isEligibleForEquivalentAmount(transactionId)) {
         val whereClause = "$KEY_TRANSACTIONID = ? AND $KEY_CURRENCY = ?"
         val whereArgs = arrayOf<Any>(transactionId, homeCurrency)
@@ -2616,21 +2620,25 @@ abstract class BaseTransactionProvider : ContentProvider() {
                 whereClause,
                 whereArgs
             ).takeIf { it != 0 } ?: run {
-                insertEquivalentAmount(transactionId, equivalentAmount)
+                insertEquivalentAmount(transactionId, equivalentAmount, reportIfIneligible)
                 1
             }
         }
     } else {
-        CrashHandler.throwOrReport(
-            IllegalArgumentException("Trying to insert unnecessary equivalent amount")
-        )
+        if (reportIfIneligible) {
+            CrashHandler.throwOrReport(
+                IllegalArgumentException("Trying to insert unnecessary equivalent amount")
+            )
+        }
         0
     }
 
+    @JvmOverloads
     fun SupportSQLiteDatabase.insertOrReplaceEquivalentAmount(
         equivalentAmount: Long?,
         where: String?,
-        whereArgs: Array<Any>?
+        whereArgs: Array<Any>?,
+        reportIfIneligible: Boolean = true
     ) = query(
         table = TABLE_TRANSACTIONS,
         columns = arrayOf(KEY_ROWID),
@@ -2640,7 +2648,11 @@ abstract class BaseTransactionProvider : ContentProvider() {
         if (it.moveToFirst()) {
             var count = 0
             do {
-                count += insertOrReplaceEquivalentAmount(it.getLong(0), equivalentAmount)
+                count += insertOrReplaceEquivalentAmount(
+                    it.getLong(0),
+                    equivalentAmount,
+                    reportIfIneligible
+                )
             } while (it.moveToNext())
             count
         } else {

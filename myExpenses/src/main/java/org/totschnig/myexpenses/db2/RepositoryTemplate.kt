@@ -506,7 +506,9 @@ suspend fun Repository.instantiateTemplate(
     createTransaction(
         template.instantiate(currencyContext, exchangeRateHandler, planInstanceInfo)
             .let { transaction ->
-                if (template.data.dynamic) {
+                if (template.data.dynamic &&
+                    account.currency != currencyContext.homeCurrencyString
+                ) {
                     val homeCurrency = currencyContext.homeCurrencyUnit
 
                     val currency = currencyContext[account.currency]

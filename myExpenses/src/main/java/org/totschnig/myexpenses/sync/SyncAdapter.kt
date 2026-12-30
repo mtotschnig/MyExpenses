@@ -50,6 +50,7 @@ import org.totschnig.myexpenses.provider.KEY_COLOR
 import org.totschnig.myexpenses.provider.KEY_CRITERION
 import org.totschnig.myexpenses.provider.KEY_CURRENCY
 import org.totschnig.myexpenses.provider.KEY_DESCRIPTION
+import org.totschnig.myexpenses.provider.KEY_DYNAMIC
 import org.totschnig.myexpenses.provider.KEY_EXCHANGE_RATE
 import org.totschnig.myexpenses.provider.KEY_EXCLUDE_FROM_TOTALS
 import org.totschnig.myexpenses.provider.KEY_KEY
@@ -598,6 +599,7 @@ class SyncAdapter @JvmOverloads constructor(
         values.put(KEY_TYPE, repository.requireAccountTypeForSync(accountMetaData.type).id)
         values.put(KEY_COLOR, accountMetaData.color)
         values.put(KEY_EXCLUDE_FROM_TOTALS, accountMetaData.excludeFromTotals)
+        values.put(KEY_DYNAMIC, accountMetaData.dynamicExchangeRates)
         if (accountMetaData.criterion != 0L) {
             values.put(KEY_CRITERION, accountMetaData.criterion)
         }
