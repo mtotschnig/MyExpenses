@@ -31,6 +31,8 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
+import androidx.work.Configuration as WorkConfiguration
+import androidx.work.WorkManager
 import java.io.IOException
 import java.util.Locale
 import java.util.function.Consumer
@@ -96,7 +98,8 @@ inline val supportsSqlCryptRecovery: Boolean
 open class MyApplication :
     Application(),
     SharedPreferences.OnSharedPreferenceChangeListener,
-    DefaultLifecycleObserver {
+    DefaultLifecycleObserver,
+    WorkConfiguration.Provider {
     lateinit var appComponent: AppComponent
 
     @Inject
@@ -186,6 +189,7 @@ open class MyApplication :
             settings.registerOnSharedPreferenceChangeListener(this)
             appComponent.securePreferenceDataStore().registerOnSharedPreferenceChangeListener(this)
             register(this)
+            initWorkManager()
         }
         licenceHandler.init()
         appComponent.ocrFeature()?.init(this)
@@ -274,6 +278,19 @@ open class MyApplication :
         appComponent.inject(this)
         featureManager.initApplication(this)
         crashHandler.onAttachBaseContext(this)
+    }
+
+    override val workManagerConfiguration: WorkConfiguration
+        get() = WorkConfiguration.Builder().build()
+
+    protected open fun initWorkManager() {
+        MainScope().launch(Dispatchers.IO) {
+            try {
+                WorkManager.getInstance(this@MyApplication)
+            } catch (e: Exception) {
+                report(e)
+            }
+        }
     }
 
     protected open fun buildAppComponent(): AppComponent = DaggerAppComponent.builder()

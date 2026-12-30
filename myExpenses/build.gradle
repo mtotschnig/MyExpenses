@@ -266,7 +266,9 @@ dependencies {
     implementation libs.androidx.core.remoteviews
     implementation libs.kotlin.reflect
 
-    implementation libs.androidx.work.runtime.ktx
+    // dynamic feature module compilation fails with
+    // Cannot access 'androidx.work.Configuration.Provider' which is a supertype of 'org.totschnig.myexpenses.MyApplication'
+    api libs.androidx.work.runtime.ktx
 
     implementation libs.email.intent.builder
 

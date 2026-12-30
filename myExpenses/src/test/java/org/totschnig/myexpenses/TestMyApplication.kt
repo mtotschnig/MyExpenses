@@ -30,6 +30,8 @@ class TestMyApplication : MyApplication() {
     var featureManagerDelegate: FeatureManager? = null
     var bankingFeatureDelegate: BankingFeature? = null
 
+    override fun initWorkManager() {}
+
     override fun buildAppComponent(): AppComponent = DaggerAppComponent.builder()
         .licenceModule(MockLicenceModule(Clock.systemUTC()))
         .applicationContext(this)
