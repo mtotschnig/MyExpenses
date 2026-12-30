@@ -76,6 +76,7 @@ import org.totschnig.myexpenses.viewmodel.SumInfo
 import org.totschnig.myexpenses.viewmodel.data.AggregateAccount
 import org.totschnig.myexpenses.viewmodel.data.BaseAccount
 import org.totschnig.myexpenses.viewmodel.data.FullAccount
+import org.totschnig.myexpenses.viewmodel.data.HeaderData
 import org.totschnig.myexpenses.viewmodel.data.PageAccount
 import timber.log.Timber
 
@@ -224,13 +225,29 @@ class MyExpensesV2 :
                     }
 
                     else -> {
+                        val accountList = viewModel.accountList.collectAsState().value
                         val selectedAccountIdFromState =
                             viewModel.selectedAccountId.collectAsState().value
+                        val activeFilter = viewModel.activeFilter.collectAsState().value
+                        val currentAccountFromState =
+                            accountList.find { it.id == selectedAccountIdFromState }
+                        val currentPageAccount =
+                            currentAccountFromState?.toPageAccount(this@MyExpensesV2)
+                        val currentHeaderDataState = remember(
+                            currentPageAccount?.queryKey,
+                            currentPageAccount?.openingBalance,
+                            currentPageAccount?.currency,
+                            currentPageAccount?.isPortfolio
+                        ) {
+                            currentPageAccount?.takeIf { !it.isPortfolio }?.let {
+                                viewModel.headerData(it)
+                            }
+                        }?.collectAsState()
                         LaunchedEffect(
-                            viewModel.accountList.collectAsState().value.isNotEmpty(),
+                            accountList.isNotEmpty(),
                             selectedAccountIdFromState,
                             // reloading when filter changes, because aggregate accounts have same id (0)
-                            viewModel.activeFilter.collectAsState().value
+                            activeFilter
                         ) {
                             with(currentAccount) {
                                 if (this != null) {
@@ -480,7 +497,10 @@ class MyExpensesV2 :
                                 }
                             },
                             onPrepareMenuItem = { itemId ->
-                                currentAccount.isMenuItemVisible(itemId)
+                                val hasMatchingItems =
+                                    (currentHeaderDataState?.value as? HeaderData)
+                                        ?.groups?.isNotEmpty() == true
+                                currentAccountFromState.isMenuItemVisible(itemId, hasMatchingItems)
                             },
                             flags = viewModel.accountFlags.collectAsState(emptyList()).value,
                             adView = { isLoadedState ->
@@ -503,8 +523,7 @@ class MyExpensesV2 :
                                 Page(
                                     pageAccount,
                                     accounts.size,
-                                    isCurrent,
-                                    v2 = true
+                                    isCurrent
                                 )
                             }
                         }

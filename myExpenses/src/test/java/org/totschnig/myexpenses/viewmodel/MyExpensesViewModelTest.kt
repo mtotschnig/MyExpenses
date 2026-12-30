@@ -667,6 +667,26 @@ class MyExpensesViewModelTest : BaseViewModelTest() {
         assertThat(viewModel.canLinkSelection()).isFalse()
     }
 
+    @Test
+    fun headerDataIsCachedPerQueryKeyAndOpeningBalance() {
+        insertData()
+        val pageAccount = PageAccount(
+            id = account1.id,
+            currencyUnit = CurrencyUnit.DebugInstance,
+            openingBalance = openingBalance,
+            label = account1.label
+        )
+        val sameKeyDifferentBalance = pageAccount.copy(currentBalance = 999L)
+        val differentOpeningBalance = pageAccount.copy(openingBalance = openingBalance + 1)
+
+        val first = viewModel.headerData(pageAccount)
+        val second = viewModel.headerData(sameKeyDifferentBalance)
+        val third = viewModel.headerData(differentOpeningBalance)
+
+        assertThat(first).isSameInstanceAs(second)
+        assertThat(first).isNotSameInstanceAs(third)
+    }
+
     companion object {
         const val TEST_CAT = "TestCat"
     }

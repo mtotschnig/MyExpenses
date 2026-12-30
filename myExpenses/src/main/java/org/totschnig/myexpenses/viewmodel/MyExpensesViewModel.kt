@@ -171,6 +171,7 @@ import org.totschnig.myexpenses.viewmodel.data.FullAccount.Companion.partitionBy
 import org.totschnig.myexpenses.viewmodel.data.HeaderData
 import org.totschnig.myexpenses.viewmodel.data.HeaderDataEmpty
 import org.totschnig.myexpenses.viewmodel.data.HeaderDataError
+import org.totschnig.myexpenses.viewmodel.data.HeaderDataResult
 import org.totschnig.myexpenses.viewmodel.data.PageAccount
 import org.totschnig.myexpenses.viewmodel.data.Tag
 import org.totschnig.myexpenses.viewmodel.data.Transaction2
@@ -435,11 +436,18 @@ open class MyExpensesViewModel(
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribedWithTimeout, SumInfo.EMPTY)
     }
 
+    private data class HeaderDataKey(
+        val queryKey: Any,
+        val openingBalance: Long,
+        val currency: String
+    )
+
+    private val headerDataCache = mutableMapOf<HeaderDataKey, StateFlow<HeaderDataResult>>()
+
     @OptIn(ExperimentalCoroutinesApi::class)
-    private fun buildHeaderData(account: PageAccount, v2: Boolean = false) =
+    private fun buildHeaderData(account: PageAccount) =
         filterPersistence.getValue(account.id).whereFilter.flatMapLatest { filter ->
-            val groupingQuery =
-                if (v2) account.groupingQueryV2(filter) else account.groupingQuery(filter)
+            val groupingQuery = account.groupingQuery(filter)
             contentResolver.observeQuery(
                 uri = groupingQuery.first.build(),
                 selection = groupingQuery.second,
@@ -592,7 +600,12 @@ open class MyExpensesViewModel(
             this
         }
 
-    fun headerData(account: PageAccount, v2: Boolean) = buildHeaderData(account, v2)
+    fun headerData(account: PageAccount): StateFlow<HeaderDataResult> =
+        headerDataCache.getOrPut(
+            HeaderDataKey(account.queryKey, account.openingBalance, account.currency)
+        ) {
+            buildHeaderData(account)
+        }
 
     fun budgetData(account: PageAccount): Flow<BudgetData?> =
         if (licenceHandler.hasTrialAccessTo(ContribFeature.BUDGET)) {

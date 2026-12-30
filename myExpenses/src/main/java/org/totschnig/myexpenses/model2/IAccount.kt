@@ -45,14 +45,11 @@ interface AccountInfoWithGrouping : IAccount {
     val isAggregate get() = isAggregate(accountId)
 
     fun groupingQuery(filter: Criterion?): Triple<Uri.Builder, String?, Array<String>?> {
-        if (accountId == 0L) return groupingQueryV2(filter)
         val selection = filter?.getSelectionForParts()
         val args = filter?.getSelectionArgs(true)
         return Triple(
             BaseTransactionProvider.groupingUriBuilder(grouping).apply {
-                queryParameter?.let {
-                    appendQueryParameter(it.first, it.second)
-                }
+                appendQueryParameter(accountId, currency, typeId, flagId, accountGrouping)
             },
             selection,
             args
@@ -65,18 +62,6 @@ interface AccountInfoWithGrouping : IAccount {
         } else {
             DataBaseAccount.queryParameter(accountId, currency, typeId, flagId, accountGrouping)
         }
-
-    fun groupingQueryV2(filter: Criterion?): Triple<Uri.Builder, String?, Array<String>?> {
-        val selection = filter?.getSelectionForParts()
-        val args = filter?.getSelectionArgs(true)
-        return Triple(
-            BaseTransactionProvider.groupingUriBuilder(grouping).apply {
-                appendQueryParameter(accountId, currency, typeId, flagId, accountGrouping)
-            },
-            selection,
-            args
-        )
-    }
 
     // Pair of Uri / projection
     fun loadingInfo(prefHandler: PrefHandler): Pair<Uri, Array<String>> =
