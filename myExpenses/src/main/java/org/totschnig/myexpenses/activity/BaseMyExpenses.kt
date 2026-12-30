@@ -8,11 +8,9 @@ import android.os.Parcelable
 import android.view.View
 import android.widget.Toast
 import androidx.activity.viewModels
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
@@ -43,7 +41,6 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.totschnig.myexpenses.R
-import org.totschnig.myexpenses.compose.conditional
 import org.totschnig.myexpenses.compose.filter.FilterCard
 import org.totschnig.myexpenses.compose.filter.FilterDialog
 import org.totschnig.myexpenses.compose.filter.FilterHandler
@@ -151,6 +148,7 @@ import org.totschnig.myexpenses.viewmodel.UpgradeHandlerViewModel
 import org.totschnig.myexpenses.viewmodel.data.AggregateAccount
 import org.totschnig.myexpenses.viewmodel.data.BaseAccount
 import org.totschnig.myexpenses.viewmodel.data.FullAccount
+import org.totschnig.myexpenses.viewmodel.data.HeaderData
 import org.totschnig.myexpenses.viewmodel.data.HeaderDataEmpty
 import org.totschnig.myexpenses.viewmodel.data.HeaderRow
 import org.totschnig.myexpenses.viewmodel.data.PageAccount
@@ -1223,7 +1221,10 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> :
         }
     }
 
-    fun BaseAccount?.isMenuItemVisible(itemId: Int): Boolean = when (itemId) {
+    fun BaseAccount?.isMenuItemVisible(
+        itemId: Int,
+        hasMatchingItems: Boolean = hasItems
+    ): Boolean = when (itemId) {
         R.id.SEARCH_COMMAND -> hasItems
 
         R.id.DISTRIBUTION_COMMAND -> sumInfo.value.mappedCategories
@@ -1240,7 +1241,8 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> :
                 when (itemId) {
                     R.id.SYNC_COMMAND -> fullAccount?.syncAccountName != null
 
-                    R.id.HISTORY_COMMAND, R.id.RESET_COMMAND, R.id.PRINT_COMMAND -> hasItems
+                    R.id.HISTORY_COMMAND, R.id.RESET_COMMAND, R.id.PRINT_COMMAND ->
+                        hasItems && hasMatchingItems
 
                     R.id.DISTRIBUTION_COMMAND -> sumInfo.value.mappedCategories
 
@@ -1627,8 +1629,7 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> :
     fun Page(
         account: PageAccount,
         accountCount: Int,
-        isCurrentPage: Boolean,
-        v2: Boolean = false
+        isCurrentPage: Boolean
     ) {
         val coroutineScope = rememberCoroutineScope()
         val preferredSearchType =
@@ -1679,16 +1680,12 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> :
         }
 
         val headerData =
-            remember(account.queryKey, account.openingBalance) { viewModel.headerData(account, v2) }
+            remember(account.headerDataKey) { viewModel.headerData(account) }
 
         val isProcessingFilter = remember { mutableStateOf(false) }
 
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .conditional(!v2) {
-                    background(MaterialTheme.colorScheme.background)
-                }
+            modifier = Modifier.fillMaxSize()
         ) {
             val persistence =
                 remember(account.id) { viewModel.filterPersistence.getValue(account.id) }
@@ -1782,7 +1779,8 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> :
                     TransactionList(
                         modifier = Modifier.weight(1f),
                         lazyPagingItems = lazyPagingItems,
-                        headerData = headerData,
+                        headerData = (headerData as? HeaderData)?.copy(account = account)
+                            ?: headerData,
                         budgetData = remember(account.grouping) { viewModel.budgetData(account) }
                             .collectAsState(null),
                         selectionHandler = if (modificationAllowed) {

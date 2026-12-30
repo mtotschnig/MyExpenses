@@ -476,4 +476,7 @@ data class PageAccount(
 
     val queryKey: Any
         get() = Tuple4(stableId, sortBy, sortDirection, grouping)
+
+    val headerDataKey: Any
+        get() = Triple(queryKey, openingBalance, currencyUnit)
 }

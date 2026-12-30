@@ -19,6 +19,7 @@ import org.totschnig.myexpenses.db2.FLAG_INCOME
 import org.totschnig.myexpenses.db2.FLAG_NEUTRAL
 import org.totschnig.myexpenses.db2.FLAG_TRANSFER
 import org.totschnig.myexpenses.db2.tagMap
+import org.totschnig.myexpenses.exception.NothingToPrintException
 import org.totschnig.myexpenses.export.createFileFailure
 import org.totschnig.myexpenses.model.CrStatus
 import org.totschnig.myexpenses.model.CurrencyContext
@@ -365,8 +366,6 @@ class PdfPrinter @Inject constructor(
         colorSource: ColorSource
     ): Pair<Uri, String> {
         val fileName = account.label.replace("\\W".toRegex(), "")
-        val outputFile = timeStampedFile(destDir, fileName, "application/pdf", "pdf")
-            ?: throw createFileFailure(context, destDir, fileName)
 
         val uri = account.uriForTransactionList(shortenComment = false, extended = true)
         val projection = Transaction2.projection(account.isAggregate, account.grouping, prefHandler)
@@ -389,7 +388,15 @@ class PdfPrinter @Inject constructor(
             selectionArgs,
             "$sortBy ${account.sortDirection}"
         )!!.use { cursor ->
-            if (cursor.count == 0) error("No data")
+            if (cursor.count == 0) {
+                throw NothingToPrintException(
+                    context.getString(
+                        if (filter != null) R.string.no_matches_found else R.string.no_expenses
+                    )
+                )
+            }
+            val outputFile = timeStampedFile(destDir, fileName, "application/pdf", "pdf")
+                ?: throw createFileFailure(context, destDir, fileName)
             val locale = context.resources.configuration.locales[0] ?: Locale.getDefault()
             NativePdfWriter.fromPreferences(context, prefHandler, locale).use { writer ->
                 addHeader(

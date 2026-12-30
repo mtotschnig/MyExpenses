@@ -110,6 +110,7 @@ import org.totschnig.myexpenses.dialog.MessageDialogFragment
 import org.totschnig.myexpenses.dialog.ProgressDialogFragment
 import org.totschnig.myexpenses.dialog.TransactionDetailFragment
 import org.totschnig.myexpenses.dialog.VersionDialogFragment
+import org.totschnig.myexpenses.exception.NothingToPrintException
 import org.totschnig.myexpenses.feature.BankingFeature
 import org.totschnig.myexpenses.feature.Feature
 import org.totschnig.myexpenses.feature.FeatureManager
@@ -1872,7 +1873,9 @@ abstract class BaseActivity :
                         cancellable = false
                     )
                 }.onFailure {
-                    report(it)
+                    if (it !is NothingToPrintException) {
+                        report(it)
+                    }
                     showSnackBar(it.safeMessage)
                 }
                 onPdfResultProcessed()
