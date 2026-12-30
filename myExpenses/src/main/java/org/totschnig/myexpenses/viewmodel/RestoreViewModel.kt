@@ -18,6 +18,7 @@ import java.io.File
 import java.io.IOException
 import java.io.PushbackInputStream
 import java.security.GeneralSecurityException
+import java.util.concurrent.atomic.AtomicReference
 import javax.inject.Inject
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -71,10 +72,17 @@ class RestoreViewModel(application: Application) : ContentResolvingAndroidViewMo
 
     private val _permissionRequested = MutableLiveData<Unit?>(null)
     val permissionRequested: LiveData<Unit?> = _permissionRequested
-    var permissionRequestFuture: CompletableDeferred<Boolean>? = null
+    private val permissionRequestFuture = AtomicReference<CompletableDeferred<Boolean>?>(null)
 
-    fun submitPermissionRequestResult(granted: Boolean) {
-        permissionRequestFuture?.complete(granted)
+    val isWaitingForPermissionResult: Boolean
+        get() = permissionRequestFuture.get() != null
+
+    fun submitPermissionRequestResult(granted: Boolean): Boolean =
+        permissionRequestFuture.getAndSet(null)?.complete(granted) ?: false
+
+    @androidx.annotation.VisibleForTesting
+    internal fun setPermissionRequestFutureForTest(deferred: CompletableDeferred<Boolean>) {
+        permissionRequestFuture.set(deferred)
     }
 
     @Inject
@@ -232,11 +240,15 @@ class RestoreViewModel(application: Application) : ContentResolvingAndroidViewMo
                     .getString(prefHandler.getKey(PrefKey.PLANNER_CALENDAR_PATH), "")
                 if (!(calendarId == "-1" || calendarPath == "")) {
                     if (!PermissionHelper.hasCalendarPermission(getApplication())) {
+                        val deferred = CompletableDeferred<Boolean>()
+                        permissionRequestFuture.set(deferred)
                         _permissionRequested.postValue(Unit)
-                        val granted = CompletableDeferred<Boolean>().also {
-                            permissionRequestFuture = it
-                        }.await()
-                        _permissionRequested.postValue(null)
+                        val granted = try {
+                            deferred.await()
+                        } finally {
+                            permissionRequestFuture.compareAndSet(deferred, null)
+                            _permissionRequested.postValue(null)
+                        }
                         if (!granted) {
                             failureResult(
                                 Utils.getTextWithAppName(

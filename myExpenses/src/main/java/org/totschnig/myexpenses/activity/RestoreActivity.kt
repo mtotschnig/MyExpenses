@@ -52,10 +52,17 @@ abstract class RestoreActivity : ProtectedFragmentActivity() {
     }
 
     override fun onPermissionsGranted(requestCode: Int, perms: List<String>) {
-        super.onPermissionsGranted(requestCode, perms)
-        if (requestCode == PermissionHelper.PERMISSIONS_REQUEST_WRITE_CALENDAR) {
-            restoreViewModel.submitPermissionRequestResult(true)
+        if (requestCode == PermissionHelper.PERMISSIONS_REQUEST_WRITE_CALENDAR &&
+            restoreViewModel.isWaitingForPermissionResult
+        ) {
+            if (PermissionHelper.hasCalendarPermission(this) ||
+                perms.containsAll(PermissionHelper.PermissionGroup.CALENDAR.androidPermissions)
+            ) {
+                restoreViewModel.submitPermissionRequestResult(true)
+            }
+            return
         }
+        super.onPermissionsGranted(requestCode, perms)
     }
 
     protected fun requireSqlCrypt() {
@@ -155,10 +162,12 @@ abstract class RestoreActivity : ProtectedFragmentActivity() {
     }
 
     override fun onPermissionsDenied(requestCode: Int, perms: List<String>) {
-        super.onPermissionsDenied(requestCode, perms)
-        if (requestCode == PermissionHelper.PERMISSIONS_REQUEST_WRITE_CALENDAR) {
+        if (requestCode == PermissionHelper.PERMISSIONS_REQUEST_WRITE_CALENDAR &&
+            restoreViewModel.isWaitingForPermissionResult
+        ) {
             restoreViewModel.submitPermissionRequestResult(false)
         }
+        super.onPermissionsDenied(requestCode, perms)
     }
 
     companion object {

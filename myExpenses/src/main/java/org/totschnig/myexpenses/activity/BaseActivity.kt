@@ -236,7 +236,7 @@ abstract class BaseActivity :
         toolbar.setSubtitleTextColor(getAmountColor(sign))
     }
 
-    fun enqueuePlanner(forceImmediate: Boolean) {
+    open fun enqueuePlanner(forceImmediate: Boolean) {
         lifecycleScope.launch {
             withContext(Dispatchers.IO) {
                 enqueueSelf(this@BaseActivity, prefHandler, forceImmediate)
