@@ -1,6 +1,5 @@
 package org.totschnig.myexpenses.activity
 
-import android.content.Context
 import android.os.Bundle
 import android.util.SparseArray
 import android.view.GestureDetector
@@ -96,8 +95,6 @@ class DistributionActivity :
     DistributionBaseActivity<DistributionViewModel>(),
     OnDialogResultListener {
     override val viewModel: DistributionViewModel by viewModels()
-    private lateinit var chart: PieChart
-    private lateinit var innerChart: PieChart
     private var mDetector: GestureDetector? = null
 
     override val showChartPrefKey = PrefKey.DISTRIBUTION_SHOW_CHART
@@ -274,12 +271,8 @@ class DistributionActivity :
                 }.value
 
                 LaunchedEffect(categoryTree.value, selectionState.value?.id) {
-                    if (::chart.isInitialized) {
-                        onSelectionChanged(chart, incomeTree, listState)
-                    }
-                    if (::innerChart.isInitialized) {
-                        onSelectionChanged(innerChart, expenseTree, listState)
-                    }
+                    scrollToSelection(incomeTree, listState)
+                    scrollToSelection(expenseTree, listState)
                 }
                 val choiceMode =
                     ChoiceMode.SingleChoiceMode(selectionState, mainOnly = true, selectTree = true)
@@ -354,18 +347,13 @@ class DistributionActivity :
         }
     }
 
-    private suspend fun onSelectionChanged(
-        chart: PieChart,
+    private suspend fun scrollToSelection(
         tree: Category,
         listState: LazyListState
     ) {
         val position = tree.children.indexOf(selectionState.value)
         if (position > -1) {
-            chart.highlightValue(position.toFloat(), 0)
             listState.scrollToPositionIfNotVisible(position)
-        } else {
-            chart.highlightValue(null)
-            chart.centerText = null
         }
     }
 
@@ -411,9 +399,7 @@ class DistributionActivity :
         }
 
         LaunchedEffect(chartCategoryTree.value, selectionState.value?.id) {
-            if (::chart.isInitialized) {
-                onSelectionChanged(chart, chartCategoryTree.value, listState)
-            }
+            scrollToSelection(chartCategoryTree.value, listState)
         }
         val choiceMode = ChoiceMode.SingleChoiceMode(selectionState)
         val expansionMode = object : ExpansionMode.Single(expansionState) {
@@ -592,14 +578,6 @@ class DistributionActivity :
         )
     }
 
-    private fun requireChart(context: Context, inner: Boolean) = PieChart(context).also {
-        if (inner) {
-            innerChart = it
-        } else {
-            chart = it
-        }
-    }
-
     @Composable
     fun RenderSumLine(
         accountInfo: DistributionAccountInfo,
@@ -726,7 +704,7 @@ class DistributionActivity :
     ) {
         PieChartCompose(
             modifier = modifier,
-            factory = { ctx -> requireChart(ctx, inner) },
+            factory = ::PieChart,
             angle = angle,
             holeRadius = if (inner) 75f else 85f,
             data = categories.map { category ->
@@ -739,9 +717,14 @@ class DistributionActivity :
             onValueSelected = { index ->
                 select(index?.let { categories.getOrNull(it) })
             }
-        ) {
-            if (selectionState.value == null) {
-                select(categories.firstOrNull())
+        ) { chart ->
+            val selected = selectionState.value ?: categories.firstOrNull()?.also { select(it) }
+            val position = selected?.let { categories.indexOf(it) } ?: -1
+            if (position > -1) {
+                chart.highlightValue(position.toFloat(), 0)
+            } else {
+                chart.highlightValue(null)
+                chart.centerText = null
             }
         }
     }
