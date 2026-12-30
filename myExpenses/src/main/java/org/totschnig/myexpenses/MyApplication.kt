@@ -95,6 +95,7 @@ import timber.log.Timber
 inline val supportsSqlCryptRecovery: Boolean
     get() = BuildConfig.DEBUG || BuildConfig.DISTRIBUTION == "PLAY"
 
+@Suppress("TooManyFunctions")
 open class MyApplication :
     Application(),
     SharedPreferences.OnSharedPreferenceChangeListener,

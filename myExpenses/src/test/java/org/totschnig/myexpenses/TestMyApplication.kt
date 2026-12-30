@@ -30,7 +30,9 @@ class TestMyApplication : MyApplication() {
     var featureManagerDelegate: FeatureManager? = null
     var bankingFeatureDelegate: BankingFeature? = null
 
-    override fun initWorkManager() {}
+    override fun initWorkManager() {
+        // Robolectric tests initialize WorkManager via WorkManagerTestInitHelper
+    }
 
     override fun buildAppComponent(): AppComponent = DaggerAppComponent.builder()
         .licenceModule(MockLicenceModule(Clock.systemUTC()))
