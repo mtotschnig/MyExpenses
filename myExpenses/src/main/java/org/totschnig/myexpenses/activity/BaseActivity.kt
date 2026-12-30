@@ -110,6 +110,7 @@ import org.totschnig.myexpenses.dialog.MessageDialogFragment
 import org.totschnig.myexpenses.dialog.ProgressDialogFragment
 import org.totschnig.myexpenses.dialog.TransactionDetailFragment
 import org.totschnig.myexpenses.dialog.VersionDialogFragment
+import org.totschnig.myexpenses.exception.AppRestartRequiredException
 import org.totschnig.myexpenses.feature.BankingFeature
 import org.totschnig.myexpenses.feature.Feature
 import org.totschnig.myexpenses.feature.FeatureManager
@@ -1674,7 +1675,15 @@ abstract class BaseActivity :
             }
         }.onFailure {
             report(it)
-            Toast.makeText(this, it.message, Toast.LENGTH_LONG).show()
+            Toast.makeText(
+                this,
+                if (it is AppRestartRequiredException) {
+                    getString(R.string.app_restart_required)
+                } else {
+                    it.message
+                },
+                Toast.LENGTH_LONG
+            ).show()
         }
     }
 

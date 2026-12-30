@@ -5,6 +5,8 @@ import java.io.IOException
 
 class ExternalStorageNotAvailableException : IllegalStateException()
 
+class AppRestartRequiredException(cause: Throwable? = null) : IllegalStateException(cause)
+
 class UnknownPictureSaveException(var pictureUri: Uri, var homeUri: Uri, e: IOException) :
     java.lang.IllegalStateException(e)
 
