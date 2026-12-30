@@ -60,16 +60,16 @@ class PreferencesWebUiFragment : BasePreferenceFragment() {
 
     override fun onStart() {
         super.onStart()
-        if (featureManager.isFeatureInstalled(Feature.WEBUI, requireContext())) {
+        if (featureManager.isFeatureInstalled(Feature.WEBUI, requireContext()) &&
+            WebUiViewModel.isWebUiClassAvailable
+        ) {
             bindToWebUiService()
         }
     }
 
     override fun onStop() {
         super.onStop()
-        if (featureManager.isFeatureInstalled(Feature.WEBUI, requireContext())) {
-            webUiViewModel.unbind(requireContext())
-        }
+        webUiViewModel.unbind(requireContext())
     }
 
     override fun onPreferenceTreeClick(preference: Preference) = when {
@@ -121,7 +121,13 @@ class PreferencesWebUiFragment : BasePreferenceFragment() {
 
     fun bindToWebUiService() {
         webUiViewModel.bind(requireContext()).onFailure {
-            preferenceActivity.showSnackBar(it.safeMessageWithClassName)
+            preferenceActivity.showSnackBar(
+                if (it is ClassNotFoundException) {
+                    getString(R.string.app_restart_required)
+                } else {
+                    it.safeMessageWithClassName
+                }
+            )
         }
     }
 }

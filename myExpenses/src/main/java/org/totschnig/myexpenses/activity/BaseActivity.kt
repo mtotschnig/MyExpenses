@@ -160,6 +160,7 @@ import org.totschnig.myexpenses.util.withDigitSystem
 import org.totschnig.myexpenses.viewmodel.BaseFunctionalityViewModel
 import org.totschnig.myexpenses.viewmodel.FeatureViewModel
 import org.totschnig.myexpenses.viewmodel.OcrViewModel
+import org.totschnig.myexpenses.viewmodel.WebUiViewModel
 import org.totschnig.myexpenses.viewmodel.data.EventObserver
 import org.totschnig.myexpenses.widget.EXTRA_START_FROM_WIDGET_DATA_ENTRY
 
@@ -340,6 +341,10 @@ abstract class BaseActivity :
     }
 
     fun activateWebUi() {
+        if (!WebUiViewModel.isWebUiClassAvailable) {
+            showSnackBar(R.string.app_restart_required)
+            return
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
             !NotificationManagerCompat.from(this).areNotificationsEnabled()
         ) {

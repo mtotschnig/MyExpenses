@@ -61,11 +61,25 @@ class WebUiViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     companion object {
+        private const val WEB_INPUT_SERVICE_CLASS = "org.totschnig.webui.WebInputService"
+
+        val isWebUiClassAvailable: Boolean
+            get() = try {
+                Class.forName(
+                    WEB_INPUT_SERVICE_CLASS,
+                    false,
+                    WebUiViewModel::class.java.classLoader
+                )
+                true
+            } catch (_: ClassNotFoundException) {
+                false
+            }
+
         fun getServiceIntent(require: Boolean = true): Result<Intent> = runCatching {
             Intent().apply {
                 setClassName(
                     BuildConfig.APPLICATION_ID,
-                    Class.forName("org.totschnig.webui.WebInputService").name
+                    Class.forName(WEB_INPUT_SERVICE_CLASS).name
                 )
             }
         }.onFailure {
