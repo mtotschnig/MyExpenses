@@ -19,6 +19,7 @@ import org.totschnig.myexpenses.model.ContribFeature
 import org.totschnig.myexpenses.model.CurrencyContext
 import org.totschnig.myexpenses.model.Money
 import org.totschnig.myexpenses.model.generateUuid
+import org.totschnig.myexpenses.model2.Account
 import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.provider.CalendarProviderProxy
 import org.totschnig.myexpenses.provider.KEY_ACCOUNTID
@@ -506,32 +507,16 @@ suspend fun Repository.instantiateTemplate(
     createTransaction(
         template.instantiate(currencyContext, exchangeRateHandler, planInstanceInfo)
             .let { transaction ->
-                if (template.data.dynamic &&
-                    account.currency != currencyContext.homeCurrencyString
-                ) {
-                    val homeCurrency = currencyContext.homeCurrencyUnit
-
-                    val currency = currencyContext[account.currency]
-                    val amount = Money(currency, template.data.amount)
+                if (template.data.dynamic) {
                     transaction.copy(
                         data = transaction.data.copy(
-                            equivalentAmount = try {
-                                val date = planInstanceInfo.date?.let {
-                                    epoch2LocalDate(it / 1000)
-                                } ?: LocalDate.now()
-                                val rate = exchangeRateHandler.loadExchangeRate(
-                                    currency,
-                                    homeCurrency,
-                                    date
-                                )
-                                Money.buildWithMajor(
-                                    homeCurrency,
-                                    amount.amountMajor.multiply(rate)
-                                )
-                                    .getOrThrow().amountMinor
-                            } catch (_: Exception) {
-                                (amount.amountMinor * account.exchangeRate).roundToLong()
-                            }
+                            equivalentAmount = calculateEquivalentAmount(
+                                account,
+                                template.data.amount,
+                                planInstanceInfo.date,
+                                currencyContext,
+                                exchangeRateHandler
+                            )
                         )
                     )
                 } else {
@@ -550,6 +535,26 @@ suspend fun Repository.instantiateTemplate(
 }.onFailure {
     if (it is CancellationException) throw it
     CrashHandler.report(it)
+}
+
+private suspend fun calculateEquivalentAmount(
+    account: Account,
+    amountMinor: Long,
+    dateMillis: Long?,
+    currencyContext: CurrencyContext,
+    exchangeRateHandler: ExchangeRateHandler
+): Long {
+    val homeCurrency = currencyContext.homeCurrencyUnit
+    val currency = currencyContext[account.currency]
+    val amount = Money(currency, amountMinor)
+    return try {
+        val date = dateMillis?.let { epoch2LocalDate(it / 1000) } ?: LocalDate.now()
+        val rate = exchangeRateHandler.loadExchangeRate(currency, homeCurrency, date)
+        Money.buildWithMajor(homeCurrency, amount.amountMajor.multiply(rate))
+            .getOrThrow().amountMinor
+    } catch (_: Exception) {
+        (amount.amountMinor * account.exchangeRate).roundToLong()
+    }
 }
 
 fun Repository.updateNewPlanEnabled(licenceHandler: LicenceHandler) {
