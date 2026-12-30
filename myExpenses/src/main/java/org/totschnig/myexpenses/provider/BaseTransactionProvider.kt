@@ -6,6 +6,7 @@ import android.content.ContentUris.appendId
 import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
+import android.content.SharedPreferences
 import android.database.Cursor
 import android.database.MatrixCursor
 import android.database.sqlite.SQLiteConstraintException
@@ -163,6 +164,9 @@ abstract class BaseTransactionProvider : ContentProvider() {
 
     @Inject
     lateinit var prefHandler: PrefHandler
+
+    @Inject
+    lateinit var sharedPreferences: SharedPreferences
 
     @Inject
     lateinit var currencyContext: CurrencyContext
@@ -1097,38 +1101,18 @@ abstract class BaseTransactionProvider : ContentProvider() {
     private fun backupPreferences(context: Context, backupDir: File) {
         val backupPrefFile = getBackupPrefFile(backupDir)
         val backupDataStoreFile = getBackupDataStoreFile(backupDir)
-        // Samsung has special path on some devices
-        // http://stackoverflow.com/questions/5531289/copy-the-shared-preferences-xml-file-from-data-on-samsung-device-failed
-        val sharedPrefPath = "/shared_prefs/" + context.packageName + "_preferences.xml"
-        var sharedPrefFile =
-            File("/dbdata/databases/" + context.packageName + sharedPrefPath)
-        if (!sharedPrefFile.exists()) {
-            sharedPrefFile = File(getInternalAppDir().path + sharedPrefPath)
-            log(sharedPrefFile.path)
-            if (!sharedPrefFile.exists()) {
-                val message = "Unable to find shared preference file at " +
-                    sharedPrefFile.path
-                report(message)
-                throw Throwable(message)
-            }
-        }
-        val copyPrefSuccess = FileCopyUtils.copy(sharedPrefFile, backupPrefFile)
+        writePreferencesToXml(sharedPreferences.all, backupPrefFile)
         val preferencesDataStoreFile =
             context.preferencesDataStoreFile(uiSettingsDataStoreName)
-        dirty = if (copyPrefSuccess &&
-            (
-                !preferencesDataStoreFile.exists() ||
-                    FileCopyUtils.copy(preferencesDataStoreFile, backupDataStoreFile)
-                )
+        dirty = if (!preferencesDataStoreFile.exists() ||
+            FileCopyUtils.copy(preferencesDataStoreFile, backupDataStoreFile)
         ) {
             prefHandler.putBoolean(PrefKey.AUTO_BACKUP_DIRTY, false)
             false
         } else {
-            val path1 =
-                (if (copyPrefSuccess) preferencesDataStoreFile else sharedPrefFile).path
-            val path2 =
-                (if (copyPrefSuccess) backupDataStoreFile else backupPrefFile).path
-            throw Throwable("Unable to copy file from $path1 to $path2")
+            throw IOException(
+                "Unable to copy file from ${preferencesDataStoreFile.path} to ${backupDataStoreFile.path}"
+            )
         }
     }
 

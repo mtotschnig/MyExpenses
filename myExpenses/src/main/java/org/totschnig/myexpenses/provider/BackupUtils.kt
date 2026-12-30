@@ -4,6 +4,7 @@ import android.content.ContentResolver
 import android.content.Context
 import android.os.Bundle
 import android.text.TextUtils
+import android.util.Xml
 import androidx.documentfile.provider.DocumentFile
 import java.io.File
 import java.text.SimpleDateFormat
@@ -20,6 +21,7 @@ import org.totschnig.myexpenses.util.AppDirHelper
 import org.totschnig.myexpenses.util.ZipUtils
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import org.totschnig.myexpenses.util.localizedThrowable
+import timber.log.Timber
 
 const val BACKUP_DB_FILE_NAME = "BACKUP"
 const val BACKUP_PREF_FILE_NAME = "BACKUP_PREF"
@@ -143,3 +145,62 @@ fun getBackupDbFile(backupDir: File?) = File(backupDir, BACKUP_DB_FILE_NAME)
 fun getBackupPrefFile(backupDir: File?) = File(backupDir, BACKUP_PREF_FILE_NAME)
 
 fun getBackupDataStoreFile(backupDir: File?) = File(backupDir, BACKUP_DATASTORE_FILE_NAME)
+
+/**
+ * Serializes an in-memory snapshot of [android.content.SharedPreferences.getAll] into Android's
+ * standard SharedPreferences XML (`<map>`) format so backups never race with
+ * `SharedPreferencesImpl.writeToFile()` renaming or rewriting the live file on disk.
+ */
+fun writePreferencesToXml(preferences: Map<String, *>, outputFile: File) {
+    outputFile.outputStream().buffered().use { out ->
+        val serializer = Xml.newSerializer()
+        serializer.setOutput(out, Charsets.UTF_8.name())
+        serializer.startDocument(Charsets.UTF_8.name(), true)
+        serializer.setFeature("http://xmlpull.org/v1/doc/features.html#indent-output", true)
+        serializer.startTag(null, "map")
+        for ((key, value) in preferences) {
+            when (value) {
+                null -> continue
+
+                is String -> {
+                    serializer.startTag(null, "string")
+                    serializer.attribute(null, "name", key)
+                    serializer.text(value)
+                    serializer.endTag(null, "string")
+                }
+
+                is Int, is Long, is Float, is Boolean -> {
+                    val tag = when (value) {
+                        is Int -> "int"
+                        is Long -> "long"
+                        is Float -> "float"
+                        else -> "boolean"
+                    }
+                    serializer.startTag(null, tag)
+                    serializer.attribute(null, "name", key)
+                    serializer.attribute(null, "value", value.toString())
+                    serializer.endTag(null, tag)
+                }
+
+                is Set<*> -> {
+                    serializer.startTag(null, "set")
+                    serializer.attribute(null, "name", key)
+                    value.filterIsInstance<String>().forEach { item ->
+                        serializer.startTag(null, "string")
+                        serializer.text(item)
+                        serializer.endTag(null, "string")
+                    }
+                    serializer.endTag(null, "set")
+                }
+
+                else -> Timber.w(
+                    "Skipping unsupported preference type %s for key %s",
+                    value.javaClass.name,
+                    key
+                )
+            }
+        }
+        serializer.endTag(null, "map")
+        serializer.endDocument()
+    }
+}

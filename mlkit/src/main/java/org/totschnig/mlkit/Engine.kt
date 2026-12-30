@@ -3,7 +3,9 @@ package org.totschnig.mlkit
 import android.content.Context
 import android.graphics.BitmapFactory
 import android.net.Uri
+import android.os.RemoteException
 import androidx.annotation.Keep
+import com.google.mlkit.common.MlKitException
 import org.totschnig.ocr.initMlKit
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.TextRecognition
@@ -15,6 +17,7 @@ import kotlin.coroutines.suspendCoroutine
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.totschnig.myexpenses.R
+import org.totschnig.myexpenses.exception.AppRestartRequiredException
 import org.totschnig.myexpenses.feature.Script
 import org.totschnig.myexpenses.feature.getUserConfiguredMlkitScript
 import org.totschnig.myexpenses.preference.PrefHandler
@@ -69,7 +72,16 @@ object Engine : org.totschnig.ocr.MlkitEngine {
                             cont.resume(texts.wrap())
                         }
                         .addOnFailureListener { e ->
-                            cont.resumeWithException(e as Throwable)
+                            cont.resumeWithException(
+                                if (e is MlKitException &&
+                                    e.errorCode == MlKitException.INTERNAL &&
+                                    e.cause is RemoteException
+                                ) {
+                                    AppRestartRequiredException(e)
+                                } else {
+                                    e
+                                }
+                            )
                         }
                 }
             }
