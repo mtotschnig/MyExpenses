@@ -2,6 +2,8 @@ package org.totschnig.myexpenses.viewmodel
 
 import android.app.Application
 import android.content.Context
+import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.IntentSenderRequest
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
@@ -34,6 +36,10 @@ class FeatureViewModel(application: Application) : AndroidViewModel(application)
                 postAsEvent(FeatureState.LanguageLoading(displayLanguage))
             }
 
+            override fun onConfirmationRequired(sessionId: Int, feature: Feature?) {
+                postAsEvent(FeatureState.ConfirmationRequired(sessionId, feature))
+            }
+
             override fun onError(throwable: Throwable, feature: Feature?) {
                 postAsEvent(FeatureState.Error(throwable, feature))
             }
@@ -48,8 +54,20 @@ class FeatureViewModel(application: Application) : AndroidViewModel(application)
         featureManager.unregister()
     }
 
+    fun startConfirmationDialog(
+        sessionId: Int,
+        launcher: ActivityResultLauncher<IntentSenderRequest>
+    ): Boolean = featureManager.startConfirmationDialog(sessionId, launcher)
+
+    fun onConfirmationResult(confirmed: Boolean) {
+        featureManager.onConfirmationResult(confirmed)
+    }
+
     sealed class FeatureState {
         class Error(val throwable: Throwable, val feature: Feature? = null) : FeatureState()
+
+        class ConfirmationRequired(val sessionId: Int, val feature: Feature? = null) :
+            FeatureState()
 
         class FeatureLoading(val feature: Feature) : FeatureState()
 

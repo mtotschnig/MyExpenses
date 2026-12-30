@@ -2,6 +2,8 @@ package org.totschnig.myexpenses.feature
 
 import android.app.Activity
 import android.content.Context
+import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.IntentSenderRequest
 import androidx.annotation.StringRes
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
@@ -292,6 +294,13 @@ abstract class FeatureManager {
         callback = null
     }
 
+    open fun startConfirmationDialog(
+        sessionId: Int,
+        launcher: ActivityResultLauncher<IntentSenderRequest>
+    ): Boolean = false
+
+    open fun onConfirmationResult(confirmed: Boolean) {}
+
     open fun allowsUninstall() = false
 
     open suspend fun installedModules(
@@ -316,6 +325,8 @@ interface Callback {
     fun onAsyncStartedFeature(feature: Feature) {}
 
     fun onAsyncStartedLanguage(displayLanguage: String) {}
+
+    fun onConfirmationRequired(sessionId: Int, feature: Feature? = null) {}
 
     fun onError(throwable: Throwable, feature: Feature? = null) {}
 }

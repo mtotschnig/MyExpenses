@@ -510,6 +510,13 @@ abstract class BaseActivity :
                         }
                     }
 
+                    is FeatureViewModel.FeatureState.ConfirmationRequired -> {
+                        featureViewModel.startConfirmationDialog(
+                            featureState.sessionId,
+                            featureInstallConfirmationLauncher
+                        )
+                    }
+
                     is FeatureViewModel.FeatureState.Error -> {
                         with(featureState.throwable) {
                             report(this)
@@ -1545,6 +1552,11 @@ abstract class BaseActivity :
     private val editLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             onEditTransactionResult(result.resultCode == RESULT_OK)
+        }
+
+    private val featureInstallConfirmationLauncher =
+        registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { result ->
+            featureViewModel.onConfirmationResult(result.resultCode == RESULT_OK)
         }
 
     protected val calledFromOnboarding: Boolean
