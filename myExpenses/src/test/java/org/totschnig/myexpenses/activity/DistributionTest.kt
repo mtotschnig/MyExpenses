@@ -34,7 +34,8 @@ import org.totschnig.myexpenses.provider.KEY_ACCOUNTID
 import org.totschnig.myexpenses.viewmodel.DistributionViewModel
 
 @Ignore(
-    "For unknown reason, testing for expense works, while testing for income fails. We run this test connected for the moment."
+    """For unknown reason, testing for expense works, while testing for income fails.
+        |We run this test connected for the moment."""
 )
 @RunWith(AndroidJUnit4::class)
 class DistributionTest : BaseTestWithRepository() {

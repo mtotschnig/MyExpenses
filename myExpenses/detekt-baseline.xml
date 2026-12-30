@@ -129,7 +129,6 @@
     <ID>CyclomaticComplexMethod:TransferDelegate.kt:TransferDelegate$override fun buildTransaction: TransactionEditData?</ID>
     <ID>CyclomaticComplexMethod:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$@Suppress("MagicNumber") fun upgrade</ID>
     <ID>CyclomaticComplexMethod:VersionInfo.kt:VersionInfo$fun getChanges: Array&lt;String&gt;?</ID>
-    <ID>EmptyDefaultConstructor:GroupedSpinnerAdapter.kt:SpinnerItem</ID>
     <ID>EmptyFunctionBlock:AbstractRemoteViewsFactory.kt:AbstractRemoteViewsFactory${}</ID>
     <ID>EmptyFunctionBlock:AccountEdit.kt:AccountEdit${}</ID>
     <ID>EmptyFunctionBlock:AccountList.kt:&lt;no name provided&gt;${ }</ID>
@@ -537,11 +536,8 @@
     <ID>MatchingDeclarationName:RepositoryPlan.kt:CalendarIntegrationNotAvailableException : IllegalStateException</ID>
     <ID>MatchingDeclarationName:TradeList.kt:TradeEvent</ID>
     <ID>MatchingDeclarationName:TransactionScreen.kt:FabStyle</ID>
-    <ID>MatchingDeclarationName:prefHandler.kt:MyAbstractClass : PrefHandler</ID>
-    <ID>MaxLineLength:AccountSumTest.kt:AccountSumTest$hasLong(KEY_CURRENT_BALANCE, openingBalance + income1 + income2 - expense1 - expense2 + transferP - transferN)</ID>
     <ID>MaxLineLength:Archive.kt:"UPDATE $TABLE_TRANSACTIONS SET $KEY_PARENTID = null, $KEY_STATUS = $STATUS_NONE WHERE $KEY_PARENTID = $rowIdSubSelect "</ID>
     <ID>MaxLineLength:Archive.kt:// If we archive a cash account, where we find multiple states (which can happen when user updates account type),</ID>
-    <ID>MaxLineLength:BasePreferenceIOBRFragmentTest.kt:BasePreferenceIOBRFragmentTest$assertThat(BasePreferenceIOBRFragment.isHttpUrlWithoutCredentials("http://user:pass@example.com/upload")).isFalse()</ID>
     <ID>MaxLineLength:BaseTransactionDatabase.kt:BaseTransactionDatabase$" LEFT JOIN $TABLE_PLAN_INSTANCE_STATUS ON $tableName.$KEY_ROWID = $TABLE_PLAN_INSTANCE_STATUS.$KEY_TRANSACTIONID"</ID>
     <ID>MaxLineLength:BaseTransactionDatabase.kt:BaseTransactionDatabase$"""CREATE TABLE changes (account_id integer not null references accounts(_id) ON DELETE CASCADE,type text not null check (type in ('created','updated','deleted','unsplit','metadata','link')), sync_sequence_local integer, uuid text not null, timestamp datetime DEFAULT (strftime('%s','now')), parent_uuid text, comment text, date datetime, value_date datetime, amount integer, original_amount integer, original_currency text, equivalent_amount integer, cat_id integer references categories(_id) ON DELETE SET NULL, payee_id integer references payee(_id) ON DELETE SET NULL, transfer_account integer references accounts(_id) ON DELETE SET NULL,method_id integer references paymentmethods(_id) ON DELETE SET NULL,cr_status text check (cr_status in ('UNRECONCILED','CLEARED','RECONCILED','VOID')),number text)"""</ID>
     <ID>MaxLineLength:BaseTransactionDatabase.kt:BaseTransactionDatabase$"""CREATE TABLE transactions(_id integer primary key autoincrement, comment text, date datetime not null, value_date datetime not null, amount integer not null, cat_id integer references categories(_id), account_id integer not null references accounts(_id) ON DELETE CASCADE, payee_id integer references payee(_id), transfer_peer integer references transactions(_id), transfer_account integer references accounts(_id),method_id integer references paymentmethods(_id),parent_id integer references transactions(_id) ON DELETE CASCADE, status integer default 0, cr_status text not null check (cr_status in ('UNRECONCILED','CLEARED','RECONCILED','VOID')) default 'RECONCILED', number text, uuid text, original_amount integer, original_currency text, equivalent_amount integer, debt_id integer references debts(_id) ON DELETE SET NULL)"""</ID>
@@ -609,13 +605,8 @@
     <ID>MaxLineLength:BaseTransactionProvider.kt:BaseTransactionProvider$* @param transactionId When we edit a transaction, we want it to not be included into the debt sum, since it can be changed in the UI, and the variable amount will be calculated by the UI</ID>
     <ID>MaxLineLength:BaseTransactionProvider.kt:BaseTransactionProvider$// before the last type, assuming that in many cases the last type will be the Other assetes/liabilities type</ID>
     <ID>MaxLineLength:BaseTransactionProvider.kt:BaseTransactionProvider.Companion$"exists (SELECT 1 FROM $TABLE_TRANSACTIONS WHERE $KEY_PAYEEID=$tableName.$KEY_ROWID) AS $KEY_MAPPED_TRANSACTIONS"</ID>
-    <ID>MaxLineLength:CalculatorInputTest.kt:CalculatorInputTest$testHelper("10", R.id.b1, R.id.b0, R.id.b0, R.id.bMultiply, R.id.b1, R.id.b0, R.id.bPercent)</ID>
-    <ID>MaxLineLength:CalculatorInputTest.kt:CalculatorInputTest$testHelper("1000", R.id.b1, R.id.b0, R.id.b0, R.id.bDivide, R.id.b1, R.id.b0, R.id.bPercent)</ID>
-    <ID>MaxLineLength:CalculatorInputTest.kt:CalculatorInputTest$testHelper("110", R.id.b1, R.id.b0, R.id.b0, R.id.bAdd, R.id.b1, R.id.b0, R.id.bPercent)</ID>
-    <ID>MaxLineLength:CalculatorInputTest.kt:CalculatorInputTest$testHelper("90", R.id.b1, R.id.b0, R.id.b0, R.id.bSubtract, R.id.b1, R.id.b0, R.id.bPercent)</ID>
     <ID>MaxLineLength:ChangeLogTriggers.kt:*</ID>
     <ID>MaxLineLength:CriterionReachedDialogFragment.kt:CriterionInfo$* returns true if we are above the criterion, but if [onlyWhenChanged] is true only if startBalance was still below criterion</ID>
-    <ID>MaxLineLength:CurrencyFormatterTest.kt:CurrencyFormatterTest$assertThat(currencyFormatter.formatMoney(Money(eur, 150))).isEqualTo(if (javaVersion &gt;= 10) "1,50 €" else "1,50 €")</ID>
     <ID>MaxLineLength:DailyExchangeRateDownloadService.kt:DailyExchangeRateDownloadService$"${datastore.dynamicExchangeRates.first()} AND $KEY_CURRENCY != ? AND NOT EXISTS(SELECT 1 from $TABLE_PRICES where $KEY_COMMODITY = $TABLE_ACCOUNTS.$KEY_CURRENCY and $KEY_DATE = date('now'))"</ID>
     <ID>MaxLineLength:DataModule.kt:DataModule$"Updating from database schema version 132 or 133 is no longer supported. Please contact support@myexpenses.mobi for assistance."</ID>
     <ID>MaxLineLength:DatabaseConstants.kt:DatabaseConstants$// in sqlite julian days are calculated from noon, in order to make sure that the returned julian day matches the day we need, we set the time to noon.</ID>
@@ -628,8 +619,6 @@
     <ID>MaxLineLength:DbConstants.kt:"($KEY_OPENING_BALANCE + coalesce($KEY_TOTAL,0)) * CASE WHEN $KEY_CURRENCY = '$homeCurrency' THEN 1 WHEN $dynamicExpression THEN coalesce($CTE_LATEST_RATES.$KEY_VALUE,$KEY_EXCHANGE_RATE) ELSE $KEY_EXCHANGE_RATE END AS $KEY_EQUIVALENT_TOTAL"</ID>
     <ID>MaxLineLength:DbConstants.kt:",count(CASE WHEN $KEY_CATID &gt; 0 AND $WHERE_NOT_VOID AND effective_type != $FLAG_TRANSFER THEN 1 ELSE null END) as $KEY_MAPPED_CATEGORIES"</ID>
     <ID>MaxLineLength:DbConstants.kt:"CASE WHEN $KEY_CURRENCY = '$homeCurrency' THEN $KEY_OPENING_BALANCE ELSE $KEY_OPENING_BALANCE * $KEY_EXCHANGE_RATE END AS $KEY_EQUIVALENT_OPENING_BALANCE"</ID>
-    <ID>MaxLineLength:DistributionTest.kt:DistributionTest$@Ignore("For unknown reason, testing for expense works, while testing for income fails. We run this test connected for the moment.")</ID>
-    <ID>MaxLineLength:DistributionTest.kt:DistributionTest$assertThat(it.supportFragmentManager.findFragmentByTag(ProtectedFragmentActivity.EDIT_COLOR_DIALOG)).isNotNull()</ID>
     <ID>MaxLineLength:ExpenseEdit.kt:ExpenseEdit$// if we are editing the transaction the difference between the new and the old value define the delta, as long as user did not select a different account</ID>
     <ID>MaxLineLength:ExportTest.kt:ExportTest$"\"\",\"$date\",\"\",\"0,40\",\"0\",\"Main &gt; Sub\",\"Note for myself with \"\"quote\"\"\",\"\",\"\",\"\",\"\",\"\""</ID>
     <ID>MaxLineLength:ExportTest.kt:ExportTest$"\"\";\"$date\";\"\";\"0.40\";\"0\";\"Main &gt; Sub\";\"Note for myself with \"\"quote\"\"\";\"\";\"\";\"\";\"\";\"\""</ID>
@@ -640,8 +629,6 @@
     <ID>MaxLineLength:MoreDbUtils.kt:"""UPDATE $TABLE_TRANSACTIONS SET $KEY_TRANSFER_ACCOUNT = ?, $KEY_TRANSFER_PEER = ?, $KEY_METHODID = null, $KEY_CATID = coalesce($KEY_CATID, ?) WHERE $KEY_ROWID = ?"""</ID>
     <ID>MaxLineLength:MoreDbUtils.kt:"INSERT INTO $TABLE_CATEGORIES ($KEY_LABEL, $KEY_LABEL_NORMALIZED, $KEY_PARENTID, $KEY_COLOR, $KEY_ICON, $KEY_UUID, $KEY_TYPE) VALUES (?, ?, ?, ?, ?, ?, ?)"</ID>
     <ID>MaxLineLength:MyExpensesViewModel.kt:MyExpensesViewModel$*</ID>
-    <ID>MaxLineLength:PriceCalculationViewModelTest.kt:PriceCalculationViewModelTest$private suspend</ID>
-    <ID>MaxLineLength:PriceCalculationViewModelTest.kt:PriceCalculationViewModelTest$val transactionId = repository.insertTransaction(accountId, 100, date = LocalDateTime.now().minusDays(1), equivalentAmount = 190).id</ID>
     <ID>MaxLineLength:QifUtils.kt:QifUtils$*</ID>
     <ID>MaxLineLength:RepositoryPaymentMethod.kt:"(select count(*) from $TABLE_TRANSACTIONS WHERE $KEY_METHODID=$TABLE_METHODS.$KEY_ROWID) AS $KEY_MAPPED_TRANSACTIONS"</ID>
     <ID>MaxLineLength:RepositoryTransaction.kt:*</ID>
@@ -656,7 +643,6 @@
     <ID>MaxLineLength:SyncHandler.kt:SyncHandler$// if we find a split part that already exists, we need to assume that it has already been synced</ID>
     <ID>MaxLineLength:TextUtilsTest.kt:TextUtilsTest$/* @Test fun getDisplayNameForScript() { arrayOf("CN", "HK", "TW").forEach { //arrayOf("ar", "bg", "ca", "cs", "da", "de", "el", "es", "eu", "fr", "hr", "hu", "it", "iw", "ja", "km", "kn", "ko", "ms", "pl", "pt", "ro", "ru", "si", "ta", "te", "tr", "uk", "vi").forEach { val locale= Locale("zh", it) //val locale = Locale(it) println() println(it) println() arrayOf("Latn", "Han", "Deva", "Jpan", "Kore").forEach { println( "&lt;string name=\"title_mlkit_${it.lowercase(Locale.ROOT)}\"&gt;ML Kit ${ getDisplayNameForScript( locale, it ) }&lt;/string&gt;" ) } } }*/</ID>
     <ID>MaxLineLength:TransactionList.kt:// paging library requires a stable number of items in order to keep up with refreshes in the middle of the list</ID>
-    <ID>MaxLineLength:TransferTest.kt:TransferTest$TransactionProvider.TRANSACTIONS_URI.buildUpon().appendPath(TransactionProvider.URI_SEGMENT_UNLINK_TRANSFER)</ID>
     <ID>MaxLineLength:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$"Expected one budget for ${entry.key} to be updated, but updateCount is $updateCount"</ID>
     <ID>MaxLineLength:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$/* if (fromVersion &lt; 354 &amp;&amp; GenericAccountService.getAccounts(getApplication()) .isNotEmpty() ) { upgradeInfoList.add(getString(R.string.upgrade_information_cloud_sync_storage_format)) }*/</ID>
     <ID>MaxLineLength:UpgradeHandlerViewModel.kt:UpgradeHandlerViewModel$/* upgradeInfoList.add( getString( R.string.upgrade_info_557, getString(R.string.pref_category_title_ui), "${getString(R.string.help_MyExpenses_title)} -&gt; ${localizedContext.compactItemRendererTitle()}" ) )*/</ID>
@@ -690,66 +676,6 @@
     <ID>NestedBlockDepth:TemplatesList.kt:TemplatesList$override fun onLoadFinished</ID>
     <ID>NestedBlockDepth:TransactionDelegate.kt:TransactionDelegate$open fun syncStateAndValidate: TransactionEditData?</ID>
     <ID>NestedBlockDepth:TransactionDelegate.kt:TransactionDelegate$override fun onItemSelected</ID>
-    <ID>NewLineAtEndOfFile:AccountFutureCriterionTest.kt:org.totschnig.myexpenses.provider.AccountFutureCriterionTest.kt</ID>
-    <ID>NewLineAtEndOfFile:AccountSumTest.kt:org.totschnig.myexpenses.provider.AccountSumTest.kt</ID>
-    <ID>NewLineAtEndOfFile:AccountsMinimalTest.kt:org.totschnig.myexpenses.provider.AccountsMinimalTest.kt</ID>
-    <ID>NewLineAtEndOfFile:AdditionalHelpTest.kt:org.totschnig.myexpenses.util.AdditionalHelpTest.kt</ID>
-    <ID>NewLineAtEndOfFile:AmountCriterionTransformationTest.kt:org.totschnig.myexpenses.provider.filter.AmountCriterionTransformationTest.kt</ID>
-    <ID>NewLineAtEndOfFile:ArchiveTest.kt:org.totschnig.myexpenses.provider.ArchiveTest.kt</ID>
-    <ID>NewLineAtEndOfFile:BaseHelpTest.kt:org.totschnig.myexpenses.util.BaseHelpTest.kt</ID>
-    <ID>NewLineAtEndOfFile:BaseTestWithRepository.kt:org.totschnig.myexpenses.BaseTestWithRepository.kt</ID>
-    <ID>NewLineAtEndOfFile:BaseViewModelTest.kt:org.totschnig.myexpenses.viewmodel.BaseViewModelTest.kt</ID>
-    <ID>NewLineAtEndOfFile:CategoryInfoSubject.kt:org.totschnig.myexpenses.CategoryInfoSubject.kt</ID>
-    <ID>NewLineAtEndOfFile:CategoryNaturalSortTest.kt:org.totschnig.myexpenses.viewmodel.data.CategoryNaturalSortTest.kt</ID>
-    <ID>NewLineAtEndOfFile:CategoryRecursiveSortTest.kt:org.totschnig.myexpenses.viewmodel.data.CategoryRecursiveSortTest.kt</ID>
-    <ID>NewLineAtEndOfFile:CategoryTreeTest.kt:org.totschnig.myexpenses.provider.CategoryTreeTest.kt</ID>
-    <ID>NewLineAtEndOfFile:CategoryTreeTest.kt:org.totschnig.myexpenses.viewmodel.data.CategoryTreeTest.kt</ID>
-    <ID>NewLineAtEndOfFile:CategoryViewModelTest.kt:org.totschnig.myexpenses.viewmodel.CategoryViewModelTest.kt</ID>
-    <ID>NewLineAtEndOfFile:CollectionUtilsTest.kt:org.totschnig.myexpenses.util.CollectionUtilsTest.kt</ID>
-    <ID>NewLineAtEndOfFile:CriteriaSerializationTest.kt:org.totschnig.myexpenses.provider.filter.CriteriaSerializationTest.kt</ID>
-    <ID>NewLineAtEndOfFile:CurrencyFormatterTest.kt:org.totschnig.myexpenses.util.CurrencyFormatterTest.kt</ID>
-    <ID>NewLineAtEndOfFile:DateTime.kt:org.totschnig.myexpenses.util.DateTime.kt</ID>
-    <ID>NewLineAtEndOfFile:DistributionHelperTest.kt:org.totschnig.myexpenses.util.DistributionHelperTest.kt</ID>
-    <ID>NewLineAtEndOfFile:DistributionTest.kt:org.totschnig.myexpenses.activity.DistributionTest.kt</ID>
-    <ID>NewLineAtEndOfFile:DynamicCurrenciesTest.kt:org.totschnig.myexpenses.provider.DynamicCurrenciesTest.kt</ID>
-    <ID>NewLineAtEndOfFile:ExchangeRateTest.kt:org.totschnig.myexpenses.util.ExchangeRateTest.kt</ID>
-    <ID>NewLineAtEndOfFile:FeatureTest.kt:org.totschnig.myexpenses.feature.FeatureTest.kt</ID>
-    <ID>NewLineAtEndOfFile:FractionDigitsInputFilterTest.kt:org.totschnig.myexpenses.ui.FractionDigitsInputFilterTest.kt</ID>
-    <ID>NewLineAtEndOfFile:HelpDialogHelperTest.kt:org.totschnig.myexpenses.util.HelpDialogHelperTest.kt</ID>
-    <ID>NewLineAtEndOfFile:LicenceKeyDialogFragmentTest.kt:org.totschnig.myexpenses.fragment.LicenceKeyDialogFragmentTest.kt</ID>
-    <ID>NewLineAtEndOfFile:OperationTest.kt:org.totschnig.myexpenses.provider.filter.OperationTest.kt</ID>
-    <ID>NewLineAtEndOfFile:PackageTest.kt:org.totschnig.myexpenses.util.licence.PackageTest.kt</ID>
-    <ID>NewLineAtEndOfFile:PartyListViewModelTest.kt:org.totschnig.myexpenses.viewmodel.PartyListViewModelTest.kt</ID>
-    <ID>NewLineAtEndOfFile:PartyTest.kt:org.totschnig.myexpenses.repository.PartyTest.kt</ID>
-    <ID>NewLineAtEndOfFile:PaymentMethodTest.kt:org.totschnig.myexpenses.repository.PaymentMethodTest.kt</ID>
-    <ID>NewLineAtEndOfFile:PlanInfoCursorWrapperTest.kt:org.totschnig.myexpenses.provider.PlanInfoCursorWrapperTest.kt</ID>
-    <ID>NewLineAtEndOfFile:PriceCalculationViewModelTest.kt:org.totschnig.myexpenses.viewmodel.PriceCalculationViewModelTest.kt</ID>
-    <ID>NewLineAtEndOfFile:PricesTest.kt:org.totschnig.myexpenses.provider.PricesTest.kt</ID>
-    <ID>NewLineAtEndOfFile:ProviderUtilsTest.kt:org.totschnig.myexpenses.provider.ProviderUtilsTest.kt</ID>
-    <ID>NewLineAtEndOfFile:QifDateFormatTest.kt:org.totschnig.myexpenses.export.qif.QifDateFormatTest.kt</ID>
-    <ID>NewLineAtEndOfFile:QifParserTest.kt:org.totschnig.myexpenses.util.QifParserTest.kt</ID>
-    <ID>NewLineAtEndOfFile:QifReduceTransfersTest.kt:org.totschnig.myexpenses.export.qif.QifReduceTransfersTest.kt</ID>
-    <ID>NewLineAtEndOfFile:QifUtilTwoSidesOfTheSameTransferTest.kt:org.totschnig.myexpenses.export.qif.QifUtilTwoSidesOfTheSameTransferTest.kt</ID>
-    <ID>NewLineAtEndOfFile:RepositoryBudgetTest.kt:org.totschnig.myexpenses.db2.RepositoryBudgetTest.kt</ID>
-    <ID>NewLineAtEndOfFile:RepositoryCategoryTest.kt:org.totschnig.myexpenses.db2.RepositoryCategoryTest.kt</ID>
-    <ID>NewLineAtEndOfFile:RepositoryTagsTest.kt:org.totschnig.myexpenses.db2.RepositoryTagsTest.kt</ID>
-    <ID>NewLineAtEndOfFile:ResourceStorageTest.kt:org.totschnig.myexpenses.sync.ResourceStorageTest.kt</ID>
-    <ID>NewLineAtEndOfFile:ShareUtilsTest.kt:org.totschnig.myexpenses.util.ShareUtilsTest.kt</ID>
-    <ID>NewLineAtEndOfFile:SortTest.kt:org.totschnig.myexpenses.model.SortTest.kt</ID>
-    <ID>NewLineAtEndOfFile:SplitInfoTest.kt:org.totschnig.myexpenses.provider.SplitInfoTest.kt</ID>
-    <ID>NewLineAtEndOfFile:SumQueryTest.kt:org.totschnig.myexpenses.repository.SumQueryTest.kt</ID>
-    <ID>NewLineAtEndOfFile:SyncAdapterBaseTest.kt:org.totschnig.myexpenses.sync.SyncAdapterBaseTest.kt</ID>
-    <ID>NewLineAtEndOfFile:SyncAdapterMergeChangeSetsTest.kt:org.totschnig.myexpenses.sync.SyncAdapterMergeChangeSetsTest.kt</ID>
-    <ID>NewLineAtEndOfFile:SyncAdapterMergeUpdatesTest.kt:org.totschnig.myexpenses.sync.SyncAdapterMergeUpdatesTest.kt</ID>
-    <ID>NewLineAtEndOfFile:SyncAdapterWriteToDbTest.kt:org.totschnig.myexpenses.sync.SyncAdapterWriteToDbTest.kt</ID>
-    <ID>NewLineAtEndOfFile:SyncHandlerTest.kt:org.totschnig.myexpenses.provider.SyncHandlerTest.kt</ID>
-    <ID>NewLineAtEndOfFile:TextUtilsTest.kt:org.totschnig.myexpenses.util.TextUtilsTest.kt</ID>
-    <ID>NewLineAtEndOfFile:TimePreferenceTest.kt:org.totschnig.myexpenses.preference.TimePreferenceTest.kt</ID>
-    <ID>NewLineAtEndOfFile:TransactionProviderBaseTest.kt:org.totschnig.myexpenses.provider.TransactionProviderBaseTest.kt</ID>
-    <ID>NewLineAtEndOfFile:TransactionQueryTest.kt:org.totschnig.myexpenses.provider.TransactionQueryTest.kt</ID>
-    <ID>NewLineAtEndOfFile:TransactionTest.kt:org.totschnig.myexpenses.repository.TransactionTest.kt</ID>
-    <ID>NewLineAtEndOfFile:TransferTest.kt:org.totschnig.myexpenses.repository.TransferTest.kt</ID>
-    <ID>NewLineAtEndOfFile:UiUtilsDateModeTest.kt:org.totschnig.myexpenses.util.UiUtilsDateModeTest.kt</ID>
     <ID>ReturnCount:AbstractSyncSetup.kt:AbstractSyncSetup$override fun onResult: Boolean</ID>
     <ID>ReturnCount:AccountEdit.kt:AccountEdit$override fun saveState</ID>
     <ID>ReturnCount:AmountInputViewHolder.kt:AmountInputViewHolder$override fun validate: Boolean</ID>
@@ -975,11 +901,6 @@
     <ID>TooManyFunctions:TradeScreen.kt:org.totschnig.myexpenses.compose.transactions.TradeScreen.kt</ID>
     <ID>TooManyFunctions:TransactionDelegate.kt:TransactionDelegate : OnItemSelectedListener</ID>
     <ID>TooManyFunctions:TransactionEditViewModel.kt:TransactionEditViewModel : TagHandlingViewModel</ID>
-    <ID>TopLevelPropertyNaming:QifReduceTransfersTest.kt:const val account1 = "Konto 1"</ID>
-    <ID>TopLevelPropertyNaming:QifReduceTransfersTest.kt:const val account2 = "Konto 2"</ID>
     <ID>VariableNaming:BaseViewModel.kt:BaseViewModel$val SharingStarted.Companion.WhileSubscribedWithTimeout: SharingStarted get() = WhileSubscribed( stopTimeoutMillis = 5000 )</ID>
-    <ID>VariableNaming:QifUtilParseDateTest.kt:QifUtilParseDateTest$private val VERIFICATION_FORMAT = SimpleDateFormat("yyyy-MM-dd")</ID>
-    <ID>VariableNaming:QifUtilParseDateTest.kt:QifUtilParseDateTest$private val VERIFICATION_FORMAT_WITH_TIME = SimpleDateFormat("yyyy-MM-dd HH:mm:ss")</ID>
-    <ID>WildcardImport:PackageTest.kt:import org.junit.Assert.*</ID>
   </CurrentIssues>
 </SmellBaseline>

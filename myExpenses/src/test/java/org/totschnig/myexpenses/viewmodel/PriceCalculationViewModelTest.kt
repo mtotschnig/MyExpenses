@@ -38,6 +38,7 @@ class PriceCalculationViewModelTest : BaseTestWithRepository() {
         application.injector.inject(it)
     }
 
+    @Suppress("LongMethod")
     @Test
     fun reCalculatePrices() = runTest {
         // preparePrices
