@@ -131,6 +131,52 @@ class SqlCryptRecoveryTest {
     }
 
     @Test
+    fun expenseEditRedirectsToRecoveryWhenSqlCryptMissing() {
+        testApp.featureManagerDelegate = object : FeatureManager() {
+            override fun isFeatureInstalled(feature: Feature, context: Context) =
+                feature != Feature.SQLCRYPT
+        }
+        testApp.prefHandler.putInt(PrefKey.CURRENT_VERSION, 904)
+        testApp.prefHandler.isOnboardingCompleted = true
+        testApp.prefHandler.putBoolean(PrefKey.ENCRYPT_DATABASE, true)
+
+        val controller = Robolectric.buildActivity(
+            ExpenseEdit::class.java,
+            Intent(targetContext, ExpenseEdit::class.java).apply {
+                putExtra(EXTRA_START_FROM_WIDGET_DATA_ENTRY, true)
+            }
+        ).create()
+        val activity = controller.get()
+
+        val nextIntent = Shadows.shadowOf(activity).nextStartedActivity
+        assertThat(nextIntent).isNotNull()
+        assertThat(nextIntent.component?.className)
+            .isEqualTo(OnboardingActivity::class.java.name)
+        assertThat(nextIntent.getBooleanExtra(EXTRA_START_FROM_WIDGET_DATA_ENTRY, false)).isTrue()
+        assertThat(activity.isFinishing).isTrue()
+    }
+
+    @Test
+    fun manageTemplatesRedirectsToRecoveryWhenSqlCryptMissing() {
+        testApp.featureManagerDelegate = object : FeatureManager() {
+            override fun isFeatureInstalled(feature: Feature, context: Context) =
+                feature != Feature.SQLCRYPT
+        }
+        testApp.prefHandler.putInt(PrefKey.CURRENT_VERSION, 904)
+        testApp.prefHandler.isOnboardingCompleted = true
+        testApp.prefHandler.putBoolean(PrefKey.ENCRYPT_DATABASE, true)
+
+        val controller = Robolectric.buildActivity(ManageTemplates::class.java).create()
+        val activity = controller.get()
+
+        val nextIntent = Shadows.shadowOf(activity).nextStartedActivity
+        assertThat(nextIntent).isNotNull()
+        assertThat(nextIntent.component?.className)
+            .isEqualTo(OnboardingActivity::class.java.name)
+        assertThat(activity.isFinishing).isTrue()
+    }
+
+    @Test
     fun recoveryHandlesDownloadFailureAndCompletesWhenSqlCryptBecomesAvailable() {
         var sqlCryptInstalled = false
         var initActivityCalls = 0

@@ -26,6 +26,7 @@ import org.totschnig.myexpenses.dialog.ConfirmationDialogFragment.ConfirmationDi
 import org.totschnig.myexpenses.fragment.TemplatesList
 import org.totschnig.myexpenses.model.ContribFeature
 import org.totschnig.myexpenses.model.ContribPayload
+import org.totschnig.myexpenses.supportsSqlCryptRecovery
 import org.totschnig.myexpenses.util.PermissionHelper
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import org.totschnig.myexpenses.viewmodel.PlanInstanceInfo
@@ -43,6 +44,11 @@ class ManageTemplates : ProtectedFragmentActivity(), ConfirmationDialogListener,
 
     public override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (supportsSqlCryptRecovery && requireApplication().isMissingSqlCrypt) {
+            startActivity(OnboardingActivity.createSqlCryptRecoveryIntent(this))
+            finish()
+            return
+        }
         setHelpVariant(HELP_VARIANT_TEMPLATES, true)
         setupWithFragment(savedInstanceState == null) {
             TemplatesList()
