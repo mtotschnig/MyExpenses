@@ -526,6 +526,12 @@
     <string name="onboarding_step_sync_title">Изабери позадину у облаку</string>
     <string name="onboarding_sqlcrypt_download_title">Преузми модул за шифровање</string>
     <string name="onboarding_sqlcrypt_download_message">Шифровање базе података захтева преузимање модула за шифровање. Желите ли да га преузмете сада?</string>
+    <string name="sqlcrypt_recovery_title">Недостаје модул за шифровање</string>
+    <string name="sqlcrypt_recovery_message">Ваша база података је шифрована, али потребан модул за шифровање није инсталиран. Ваши подаци су безбедни и моћи ћете поново да им приступите чим се модул инсталира.</string>
+    <string name="sqlcrypt_recovery_third_party_installer_hint">Ова апликација је инсталирана или ажурирана ван Google Play-а (%s), што може изоставити модул за шифровање. Ажурирајте је или поново инсталирајте са Google Play-а, или користите самосталну верзију са GitHub-а или F-Droid-а.</string>
+    <string name="sqlcrypt_recovery_reinstall_hint">Ако преузимање није доступно, ажурирајте или поново инсталирајте апликацију са Google Play-а, или користите самосталну верзију са GitHub-а или F-Droid-а.</string>
+    <string name="sqlcrypt_recovery_open_store_button">Отвори у Google Play-у</string>
+    <string name="sqlcrypt_recovery_downloading">Преузимање модула за шифровање…</string>
     <string name="onboarding_no_backups_found">Нису пронађене резервне копије.</string>
     <string name="onboarding_sync_accounts_available">Доступни су налози за синхронизацију.</string>
     <string name="onboarding_no_sync_accounts_found">Нису пронађени налози за синхронизацију.</string>

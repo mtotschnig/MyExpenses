@@ -331,6 +331,12 @@
     <string name="onboarding_step_sync_title">เลือกบริการคลาวด์</string>
     <string name="onboarding_sqlcrypt_download_title">ดาวน์โหลดโมดูลการเข้ารหัส</string>
     <string name="onboarding_sqlcrypt_download_message">การเข้ารหัสฐานข้อมูลจำเป็นต้องดาวน์โหลดโมดูลการเข้ารหัส คุณต้องการดาวน์โหลดตอนนี้หรือไม่?</string>
+    <string name="sqlcrypt_recovery_title">ไม่พบโมดูลการเข้ารหัส</string>
+    <string name="sqlcrypt_recovery_message">ฐานข้อมูลของคุณถูกเข้ารหัสไว้ แต่ไม่ได้ติดตั้งโมดูลการเข้ารหัสที่จำเป็น ข้อมูลของคุณปลอดภัย และคุณจะสามารถเข้าถึงได้อีกครั้งเมื่อติดตั้งโมดูลแล้ว</string>
+    <string name="sqlcrypt_recovery_third_party_installer_hint">แอปนี้ได้รับการติดตั้งหรืออัปเดตจากภายนอก Google Play (%s) ซึ่งอาจทำให้ไม่มีโมดูลการเข้ารหัส โปรดอัปเดตหรือติดตั้งใหม่จาก Google Play หรือใช้เวอร์ชันแบบสแตนด์อโลนจาก GitHub หรือ F-Droid</string>
+    <string name="sqlcrypt_recovery_reinstall_hint">หากไม่สามารถดาวน์โหลดได้ โปรดอัปเดตหรือติดตั้งแอปใหม่จาก Google Play หรือใช้เวอร์ชันแบบสแตนด์อโลนจาก GitHub หรือ F-Droid</string>
+    <string name="sqlcrypt_recovery_open_store_button">เปิดใน Google Play</string>
+    <string name="sqlcrypt_recovery_downloading">กำลังดาวน์โหลดโมดูลการเข้ารหัส…</string>
     <string name="onboarding_no_backups_found">ไม่พบข้อมูลสำรอง</string>
     <string name="onboarding_sync_accounts_available">พบบัญชีสำหรับการซิงค์</string>
     <string name="onboarding_no_sync_accounts_found">ไม่พบบัญชีสำหรับการซิงค์</string>

@@ -513,6 +513,12 @@
     <string name="onboarding_step_sync_title">Chọn dịch vụ đám mây</string>
     <string name="onboarding_sqlcrypt_download_title">Tải xuống mô-đun mã hóa</string>
     <string name="onboarding_sqlcrypt_download_message">Mã hóa cơ sở dữ liệu yêu cầu tải xuống mô-đun mã hóa. Bạn có muốn tải xuống ngay bây giờ không?</string>
+    <string name="sqlcrypt_recovery_title">Thiếu mô-đun mã hóa</string>
+    <string name="sqlcrypt_recovery_message">Cơ sở dữ liệu của bạn đã được mã hóa, nhưng mô-đun mã hóa cần thiết chưa được cài đặt. Dữ liệu của bạn vẫn an toàn và bạn có thể truy cập lại sau khi mô-đun được cài đặt.</string>
+    <string name="sqlcrypt_recovery_third_party_installer_hint">Ứng dụng này được cài đặt hoặc cập nhật từ bên ngoài Google Play (%s), điều này có thể bỏ sót mô-đun mã hóa. Hãy cập nhật hoặc cài đặt lại từ Google Play, hoặc sử dụng bản độc lập từ GitHub hoặc F-Droid.</string>
+    <string name="sqlcrypt_recovery_reinstall_hint">Nếu không thể tải xuống, hãy cập nhật hoặc cài đặt lại ứng dụng từ Google Play, hoặc sử dụng bản độc lập từ GitHub hoặc F-Droid.</string>
+    <string name="sqlcrypt_recovery_open_store_button">Mở trong Google Play</string>
+    <string name="sqlcrypt_recovery_downloading">Đang tải xuống mô-đun mã hóa…</string>
     <string name="onboarding_no_backups_found">Không tìm thấy bản sao lưu nào.</string>
     <string name="onboarding_sync_accounts_available">Có sẵn tài khoản đồng bộ hóa.</string>
     <string name="onboarding_no_sync_accounts_found">Không tìm thấy tài khoản đồng bộ hóa nào.</string>

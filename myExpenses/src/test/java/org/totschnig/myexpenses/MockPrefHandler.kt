@@ -6,8 +6,8 @@ import org.mockito.kotlin.whenever
 import org.totschnig.myexpenses.preference.PrefHandler
 import org.totschnig.myexpenses.preference.PrefKey
 
-abstract class MyAbstractClass : PrefHandler
+abstract class MockPrefHandler : PrefHandler
 
-val prefHandler: PrefHandler = mock<MyAbstractClass>().apply {
+val prefHandler: PrefHandler = mock<MockPrefHandler>().apply {
     whenever(requireString(any<PrefKey>(), any())).thenCallRealMethod()
 }

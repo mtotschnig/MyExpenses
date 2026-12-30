@@ -515,6 +515,12 @@
     <string name="onboarding_step_sync_title">Επιλογή παρόχου σύννεφου</string>
     <string name="onboarding_sqlcrypt_download_title">Λήψη μονάδας κρυπτογράφησης</string>
     <string name="onboarding_sqlcrypt_download_message">Η κρυπτογράφηση της βάσης δεδομένων απαιτεί τη λήψη της μονάδας κρυπτογράφησης. Θέλετε να τη λάβετε τώρα;</string>
+    <string name="sqlcrypt_recovery_title">Λείπει η μονάδα κρυπτογράφησης</string>
+    <string name="sqlcrypt_recovery_message">Η βάση δεδομένων σας είναι κρυπτογραφημένη, αλλά η απαιτούμενη μονάδα κρυπτογράφησης δεν είναι εγκατεστημένη. Τα δεδομένα σας είναι ασφαλή και θα έχετε ξανά πρόσβαση μόλις εγκατασταθεί η μονάδα.</string>
+    <string name="sqlcrypt_recovery_third_party_installer_hint">Αυτή η εφαρμογή εγκαταστάθηκε ή ενημερώθηκε εκτός Google Play (%s), γεγονός που μπορεί να παραλείψει τη μονάδα κρυπτογράφησης. Ενημερώστε ή επανεγκαταστήστε την από το Google Play ή χρησιμοποιήστε την αυτόνομη έκδοση από το GitHub ή το F-Droid.</string>
+    <string name="sqlcrypt_recovery_reinstall_hint">Εάν η λήψη δεν είναι διαθέσιμη, ενημερώστε ή επανεγκαταστήστε την εφαρμογή από το Google Play ή χρησιμοποιήστε την αυτόνομη έκδοση από το GitHub ή το F-Droid.</string>
+    <string name="sqlcrypt_recovery_open_store_button">Άνοιγμα στο Google Play</string>
+    <string name="sqlcrypt_recovery_downloading">Λήψη μονάδας κρυπτογράφησης…</string>
     <string name="onboarding_no_backups_found">Δεν βρέθηκαν αντίγραφα ασφαλείας.</string>
     <string name="onboarding_sync_accounts_available">Υπάρχουν διαθέσιμοι λογαριασμοί συγχρονισμού.</string>
     <string name="onboarding_no_sync_accounts_found">Δεν βρέθηκαν λογαριασμοί συγχρονισμού.</string>

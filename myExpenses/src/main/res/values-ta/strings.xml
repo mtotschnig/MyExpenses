@@ -535,6 +535,12 @@
     <string name="onboarding_step_sync_title">மேகக்கணினி பின்தளத்தைத் தேர்ந்தெடு</string>
     <string name="onboarding_sqlcrypt_download_title">குறியாக்க தொகுதியைப் பதிவிறக்கவும்</string>
     <string name="onboarding_sqlcrypt_download_message">தரவுத்தளத்தை குறியாக்கம் செய்ய குறியாக்க தொகுதியைப் பதிவிறக்க வேண்டும். இப்போது பதிவிறக்க விரும்புகிறீர்களா?</string>
+    <string name="sqlcrypt_recovery_title">குறியாக்க தொகுதி இல்லை</string>
+    <string name="sqlcrypt_recovery_message">உங்கள் தரவுத்தளம் குறியாக்கம் செய்யப்பட்டுள்ளது, ஆனால் தேவையான குறியாக்க தொகுதி நிறுவப்படவில்லை. உங்கள் தரவு பாதுகாப்பாக உள்ளது, தொகுதி நிறுவப்பட்டதும் அதை மீண்டும் அணுகலாம்.</string>
+    <string name="sqlcrypt_recovery_third_party_installer_hint">இந்தச் செயலி Google Play (%s) வெளியே நிறுவப்பட்டது அல்லது புதுப்பிக்கப்பட்டது, இதனால் குறியாக்க தொகுதி விடுபட்டிருக்கலாம். Google Play இலிருந்து புதுப்பிக்கவும் அல்லது மீண்டும் நிறுவவும், அல்லது GitHub அல்லது F-Droid இலிருந்து தனித்து இயங்கும் பதிப்பைப் பயன்படுத்தவும்.</string>
+    <string name="sqlcrypt_recovery_reinstall_hint">பதிவிறக்கம் கிடைக்கவில்லை என்றால், Google Play இலிருந்து செயலியைப் புதுப்பிக்கவும் அல்லது மீண்டும் நிறுவவும், அல்லது GitHub அல்லது F-Droid இலிருந்து தனித்து இயங்கும் பதிப்பைப் பயன்படுத்தவும்.</string>
+    <string name="sqlcrypt_recovery_open_store_button">Google Play இல் திற</string>
+    <string name="sqlcrypt_recovery_downloading">குறியாக்க தொகுதி பதிவிறக்கப்படுகிறது…</string>
     <string name="onboarding_no_backups_found">காப்புப்பிரதிகள் எதுவும் கிடைக்கவில்லை.</string>
     <string name="onboarding_sync_accounts_available">ஒத்திசைவு கணக்குகள் உள்ளன.</string>
     <string name="onboarding_no_sync_accounts_found">ஒத்திசைவு கணக்குகள் எதுவும் கிடைக்கவில்லை.</string>

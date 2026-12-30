@@ -517,6 +517,12 @@
     <string name="onboarding_step_sync_title">Pilih bahagian belakang awan</string>
     <string name="onboarding_sqlcrypt_download_title">Muat turun modul penyulitan</string>
     <string name="onboarding_sqlcrypt_download_message">Menyulitkan pangkalan data memerlukan muat turun modul penyulitan. Adakah anda ingin memuat turunnya sekarang?</string>
+    <string name="sqlcrypt_recovery_title">Modul penyulitan tiada</string>
+    <string name="sqlcrypt_recovery_message">Pangkalan data anda disulitkan, tetapi modul penyulitan yang diperlukan tidak dipasang. Data anda selamat dan anda boleh mengaksesnya semula setelah modul dipasang.</string>
+    <string name="sqlcrypt_recovery_third_party_installer_hint">Aplikasi ini dipasang atau dikemas kini di luar Google Play (%s), yang mungkin mengecualikan modul penyulitan. Kemas kini atau pasang semula daripada Google Play, atau gunakan binaan kendiri daripada GitHub atau F-Droid.</string>
+    <string name="sqlcrypt_recovery_reinstall_hint">Jika muat turun tidak tersedia, kemas kini atau pasang semula aplikasi daripada Google Play, atau gunakan binaan kendiri daripada GitHub atau F-Droid.</string>
+    <string name="sqlcrypt_recovery_open_store_button">Buka di Google Play</string>
+    <string name="sqlcrypt_recovery_downloading">Memuat turun modul penyulitan…</string>
     <string name="onboarding_no_backups_found">Tiada sandaran ditemui.</string>
     <string name="onboarding_sync_accounts_available">Akaun penyegerakan tersedia.</string>
     <string name="onboarding_no_sync_accounts_found">Tiada akaun penyegerakan ditemui.</string>

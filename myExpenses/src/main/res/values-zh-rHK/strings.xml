@@ -494,6 +494,12 @@
     <string name="onboarding_step_sync_title">選擇雲端後端</string>
     <string name="onboarding_sqlcrypt_download_title">下載加密模組</string>
     <string name="onboarding_sqlcrypt_download_message">加密資料庫需要下載加密模組。您現在要下載嗎？</string>
+    <string name="sqlcrypt_recovery_title">缺少加密模組</string>
+    <string name="sqlcrypt_recovery_message">您的資料庫已加密，但未安裝所需的加密模組。您的資料安全無虞，安裝該模組後即可重新存取。</string>
+    <string name="sqlcrypt_recovery_third_party_installer_hint">此應用程式是從 Google Play 以外（%s）安裝或更新的，可能會遺漏加密模組。請從 Google Play 更新或重新安裝，或使用 GitHub 或 F-Droid 的獨立版本。</string>
+    <string name="sqlcrypt_recovery_reinstall_hint">如果無法下載，請從 Google Play 更新或重新安裝此應用程式，或使用 GitHub 或 F-Droid 的獨立版本。</string>
+    <string name="sqlcrypt_recovery_open_store_button">在 Google Play 中開啟</string>
+    <string name="sqlcrypt_recovery_downloading">正在下載加密模組…</string>
     <string name="onboarding_no_backups_found">找不到備份。</string>
     <string name="onboarding_sync_accounts_available">有可用的同步帳戶。</string>
     <string name="onboarding_no_sync_accounts_found">找不到同步帳戶。</string>

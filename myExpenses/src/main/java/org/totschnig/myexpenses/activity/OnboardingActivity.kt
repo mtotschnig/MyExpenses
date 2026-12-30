@@ -1,12 +1,16 @@
 package org.totschnig.myexpenses.activity
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.Menu
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.core.net.toUri
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -17,6 +21,9 @@ import org.totschnig.myexpenses.MyApplication
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.compose.AppTheme
 import org.totschnig.myexpenses.compose.onboarding.OnboardingScreen
+import org.totschnig.myexpenses.compose.onboarding.PLAY_STORE_PACKAGE
+import org.totschnig.myexpenses.compose.onboarding.SqlCryptRecoveryScreen
+import org.totschnig.myexpenses.compose.onboarding.getInstallerPackageNameCompat
 import org.totschnig.myexpenses.dialog.ConfirmationDialogFragment
 import org.totschnig.myexpenses.dialog.RestoreFromCloudDialogFragment
 import org.totschnig.myexpenses.feature.Feature
@@ -26,11 +33,14 @@ import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.preference.isOnboardingCompleted
 import org.totschnig.myexpenses.provider.KEY_PATH
 import org.totschnig.myexpenses.provider.KEY_SYNC_ACCOUNT_NAME
+import org.totschnig.myexpenses.supportsSqlCryptRecovery
 import org.totschnig.myexpenses.sync.BackendService
 import org.totschnig.myexpenses.sync.GenericAccountService.Companion.getAccountNames
 import org.totschnig.myexpenses.sync.json.AccountMetaData
 import org.totschnig.myexpenses.ui.SnackbarAction
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
+import org.totschnig.myexpenses.util.distrib.DistributionHelper
+import org.totschnig.myexpenses.util.distrib.DistributionHelper.marketSelfUri
 import org.totschnig.myexpenses.util.distrib.DistributionHelper.versionNumber
 import org.totschnig.myexpenses.util.safeMessage
 import org.totschnig.myexpenses.viewmodel.CurrencyViewModel
@@ -42,7 +52,10 @@ import org.totschnig.myexpenses.viewmodel.RestoreViewModel.Companion.KEY_ENCRYPT
 import org.totschnig.myexpenses.viewmodel.RestoreViewModel.Companion.KEY_PASSWORD
 import org.totschnig.myexpenses.viewmodel.SqlCryptContinuation
 import org.totschnig.myexpenses.viewmodel.SyncViewModel.SyncAccountData
+import org.totschnig.myexpenses.widget.EXTRA_START_FROM_WIDGET
+import org.totschnig.myexpenses.widget.EXTRA_START_FROM_WIDGET_DATA_ENTRY
 import org.totschnig.myexpenses.widget.updateAllWidgets
+import timber.log.Timber
 
 class OnboardingActivity : SyncBackendSetupActivity() {
     private val viewModel: OnboardingViewModel by viewModels()
@@ -52,6 +65,11 @@ class OnboardingActivity : SyncBackendSetupActivity() {
 
     private val syncAccounts = mutableStateOf<List<String>>(emptyList())
 
+    private var inSqlCryptRecovery = false
+    private var sqlCryptRecoveryDownloading by mutableStateOf(false)
+    private var sqlCryptRecoveryError by mutableStateOf<String?>(null)
+    private var sqlCryptRecoveryNavigated = false
+
     override val drawToTopEdge = true
 
     override val drawToBottomEdge = false
@@ -59,6 +77,10 @@ class OnboardingActivity : SyncBackendSetupActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (prefHandler.isOnboardingCompleted && !viewModel.isExecuting) {
+            if (supportsSqlCryptRecovery && requireApplication().isMissingSqlCrypt) {
+                enterSqlCryptRecovery(savedInstanceState)
+                return
+            }
             startActivity(Intent(this, MyExpensesV2::class.java))
             finish()
             return
@@ -276,6 +298,13 @@ class OnboardingActivity : SyncBackendSetupActivity() {
 
     override fun onResume() {
         super.onResume()
+        if (supportsSqlCryptRecovery && inSqlCryptRecovery) {
+            featureManager.initActivity(this)
+            if (!requireApplication().isMissingSqlCrypt) {
+                proceedFromSqlCryptRecovery()
+            }
+            return
+        }
         refreshSyncAccounts()
     }
 
@@ -404,7 +433,23 @@ class OnboardingActivity : SyncBackendSetupActivity() {
         )
     }
 
+    override fun onFeatureAvailable(feature: Feature) {
+        super.onFeatureAvailable(feature)
+        if (supportsSqlCryptRecovery && inSqlCryptRecovery && feature == Feature.SQLCRYPT) {
+            sqlCryptRecoveryDownloading = false
+            if (!requireApplication().isMissingSqlCrypt) {
+                proceedFromSqlCryptRecovery()
+            } else {
+                sqlCryptRecoveryError = getString(R.string.sqlcrypt_recovery_reinstall_hint)
+            }
+        }
+    }
+
     override fun onSqlCryptReady() {
+        if (supportsSqlCryptRecovery && inSqlCryptRecovery) {
+            proceedFromSqlCryptRecovery()
+            return
+        }
         viewModel.consumePendingSqlCryptContinuation()?.let { continuation ->
             featureManager.initActivity(this)
             when (continuation) {
@@ -428,8 +473,88 @@ class OnboardingActivity : SyncBackendSetupActivity() {
     override fun onFeatureError(throwable: Throwable, feature: Feature?) {
         super.onFeatureError(throwable, feature)
         if (feature == null || feature == Feature.SQLCRYPT) {
+            if (supportsSqlCryptRecovery && inSqlCryptRecovery) {
+                sqlCryptRecoveryDownloading = false
+                sqlCryptRecoveryError = throwable.safeMessage
+                return
+            }
             viewModel.clearPendingSqlCryptContinuation()
         }
+    }
+
+    private fun enterSqlCryptRecovery(savedInstanceState: Bundle?) {
+        inSqlCryptRecovery = true
+        val installer = getInstallerPackageNameCompat()
+        val isThirdPartyInstaller = installer != null && installer != PLAY_STORE_PACKAGE
+        if (savedInstanceState == null) {
+            Timber.w(
+                "SqlCrypt recovery opened: installer=%s, distribution=%s",
+                installer,
+                DistributionHelper.distribution
+            )
+        }
+        setContent {
+            AppTheme {
+                SqlCryptRecoveryScreen(
+                    installer = installer,
+                    isThirdPartyInstaller = isThirdPartyInstaller,
+                    isDownloading = sqlCryptRecoveryDownloading,
+                    errorMessage = sqlCryptRecoveryError,
+                    onDownloadClick = {
+                        if (!requireApplication().isMissingSqlCrypt) {
+                            proceedFromSqlCryptRecovery()
+                        } else {
+                            sqlCryptRecoveryDownloading = true
+                            sqlCryptRecoveryError = null
+                            featureManager.requestFeature(Feature.SQLCRYPT, this)
+                        }
+                    },
+                    onOpenStoreClick = {
+                        startActivity(
+                            Intent(Intent.ACTION_VIEW).apply {
+                                data = marketSelfUri.toUri()
+                            },
+                            R.string.error_accessing_market,
+                            null
+                        )
+                    },
+                    onCloseClick = ::finish
+                )
+            }
+        }
+    }
+
+    private fun proceedFromSqlCryptRecovery() {
+        if (sqlCryptRecoveryNavigated) return
+        sqlCryptRecoveryNavigated = true
+        featureManager.initActivity(this)
+        requireApplication().preloadCurrenciesIfReady()
+        val targetIntent = if (intent.getBooleanExtra(EXTRA_START_FROM_WIDGET_DATA_ENTRY, false)) {
+            Intent(this, ExpenseEdit::class.java).apply {
+                putExtra(ExpenseEdit.KEY_AUTOFILL_MAY_SET_ACCOUNT, true)
+                putExtra(EXTRA_START_FROM_WIDGET, true)
+                putExtra(EXTRA_START_FROM_WIDGET_DATA_ENTRY, true)
+            }
+        } else {
+            Intent(this, MyExpensesV2::class.java)
+        }
+        startActivity(
+            targetIntent.apply {
+                flags = Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
+            }
+        )
+        finish()
+    }
+
+    companion object {
+        fun createSqlCryptRecoveryIntent(context: Context, sourceIntent: Intent? = null): Intent =
+            Intent(context, OnboardingActivity::class.java).apply {
+                if (sourceIntent?.getBooleanExtra(EXTRA_START_FROM_WIDGET_DATA_ENTRY, false) ==
+                    true
+                ) {
+                    putExtra(EXTRA_START_FROM_WIDGET_DATA_ENTRY, true)
+                }
+            }
     }
 
     override fun onBeforeStartRestore(args: Bundle) {

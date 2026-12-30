@@ -461,6 +461,12 @@
     <string name="onboarding_step_sync_title">Välj molntjänst</string>
     <string name="onboarding_sqlcrypt_download_title">Ladda ner krypteringsmodul</string>
     <string name="onboarding_sqlcrypt_download_message">Kryptering av databasen kräver att krypteringsmodulen laddas ner. Vill du ladda ner den nu?</string>
+    <string name="sqlcrypt_recovery_title">Krypteringsmodul saknas</string>
+    <string name="sqlcrypt_recovery_message">Din databas är krypterad, men den nödvändiga krypteringsmodulen är inte installerad. Dina data är säkra och du kan komma åt dem igen när modulen är installerad.</string>
+    <string name="sqlcrypt_recovery_third_party_installer_hint">Den här appen installerades eller uppdaterades utanför Google Play (%s), vilket kan utelämna krypteringsmodulen. Uppdatera eller installera om från Google Play, eller använd den fristående versionen från GitHub eller F-Droid.</string>
+    <string name="sqlcrypt_recovery_reinstall_hint">Om nedladdningen inte är tillgänglig, uppdatera eller installera om appen från Google Play, eller använd den fristående versionen från GitHub eller F-Droid.</string>
+    <string name="sqlcrypt_recovery_open_store_button">Öppna i Google Play</string>
+    <string name="sqlcrypt_recovery_downloading">Laddar ner krypteringsmodul…</string>
     <string name="onboarding_no_backups_found">Inga säkerhetskopior hittades.</string>
     <string name="onboarding_sync_accounts_available">Synkroniseringskonton är tillgängliga.</string>
     <string name="onboarding_no_sync_accounts_found">Inga synkroniseringskonton hittades.</string>

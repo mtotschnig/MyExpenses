@@ -778,6 +778,12 @@
     <string name="onboarding_step_sync_title">انتخاب سرویس ابری</string>
     <string name="onboarding_sqlcrypt_download_title">دانلود ماژول رمزگذاری</string>
     <string name="onboarding_sqlcrypt_download_message">رمزگذاری پایگاه داده نیازمند دانلود ماژول رمزگذاری است. آیا می‌خواهید اکنون آن را دانلود کنید؟</string>
+    <string name="sqlcrypt_recovery_title">ماژول رمزگذاری موجود نیست</string>
+    <string name="sqlcrypt_recovery_message">پایگاه داده شما رمزگذاری شده است، اما ماژول رمزگذاری مورد نیاز نصب نیست. داده‌های شما در امان است و پس از نصب این ماژول می‌توانید دوباره به آن دسترسی داشته باشید.</string>
+    <string name="sqlcrypt_recovery_third_party_installer_hint">این برنامه از خارج از Google Play (%s) نصب یا به‌روزرسانی شده است، که ممکن است ماژول رمزگذاری را حذف کرده باشد. آن را از Google Play به‌روزرسانی یا دوباره نصب کنید، یا از نسخه مستقل در GitHub یا F-Droid استفاده کنید.</string>
+    <string name="sqlcrypt_recovery_reinstall_hint">اگر دانلود در دسترس نیست، برنامه را از Google Play به‌روزرسانی یا دوباره نصب کنید، یا از نسخه مستقل در GitHub یا F-Droid استفاده کنید.</string>
+    <string name="sqlcrypt_recovery_open_store_button">باز کردن در Google Play</string>
+    <string name="sqlcrypt_recovery_downloading">در حال دانلود ماژول رمزگذاری…</string>
     <string name="onboarding_no_backups_found">نسخه پشتیبانی یافت نشد.</string>
     <string name="onboarding_sync_accounts_available">حساب‌های همگام‌سازی در دسترس هستند.</string>
     <string name="onboarding_no_sync_accounts_found">حساب همگام‌سازی یافت نشد.</string>

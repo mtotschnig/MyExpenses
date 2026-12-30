@@ -505,6 +505,12 @@
     <string name="onboarding_step_sync_title">ជ្រើសរើសសេវាកម្មពពក</string>
     <string name="onboarding_sqlcrypt_download_title">ទាញយកម៉ូឌុលអ៊ិនគ្រីប</string>
     <string name="onboarding_sqlcrypt_download_message">ការអ៊ិនគ្រីបមូលដ្ឋានទិន្នន័យតម្រូវឱ្យទាញយកម៉ូឌុលអ៊ិនគ្រីប។ តើអ្នកចង់ទាញយកវាឥឡូវនេះទេ?</string>
+    <string name="sqlcrypt_recovery_title">បាត់ម៉ូឌុលអ៊ិនគ្រីប</string>
+    <string name="sqlcrypt_recovery_message">មូលដ្ឋានទិន្នន័យរបស់អ្នកត្រូវបានអ៊ិនគ្រីប ប៉ុន្តែម៉ូឌុលអ៊ិនគ្រីបដែលត្រូវការមិនត្រូវបានដំឡើងទេ។ ទិន្នន័យរបស់អ្នកមានសុវត្ថិភាព ហើយអ្នកអាចចូលប្រើវាម្ដងទៀតបាននៅពេលដំឡើងម៉ូឌុលរួច។</string>
+    <string name="sqlcrypt_recovery_third_party_installer_hint">កម្មវិធីនេះត្រូវបានដំឡើង ឬធ្វើបច្ចុប្បន្នភាពនៅក្រៅ Google Play (%s) ដែលអាចខ្វះម៉ូឌុលអ៊ិនគ្រីប។ សូមធ្វើបច្ចុប្បន្នភាព ឬដំឡើងឡើងវិញពី Google Play ឬប្រើកំណែឯករាជ្យពី GitHub ឬ F-Droid។</string>
+    <string name="sqlcrypt_recovery_reinstall_hint">ប្រសិនបើការទាញយកមិនអាចប្រើបានទេ សូមធ្វើបច្ចុប្បន្នភាព ឬដំឡើងកម្មវិធីឡើងវិញពី Google Play ឬប្រើកំណែឯករាជ្យពី GitHub ឬ F-Droid។</string>
+    <string name="sqlcrypt_recovery_open_store_button">បើកក្នុង Google Play</string>
+    <string name="sqlcrypt_recovery_downloading">កំពុងទាញយកម៉ូឌុលអ៊ិនគ្រីប…</string>
     <string name="onboarding_no_backups_found">រកមិនឃើញឯកសារបម្រុងទុកទេ។</string>
     <string name="onboarding_sync_accounts_available">មានគណនីសមកាលកម្ម។</string>
     <string name="onboarding_no_sync_accounts_found">រកមិនឃើញគណនីសមកាលកម្មទេ។</string>

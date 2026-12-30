@@ -532,6 +532,12 @@
     <string name="onboarding_step_sync_title">Cloud-Backend auswählen</string>
     <string name="onboarding_sqlcrypt_download_title">Verschlüsselungsmodul herunterladen</string>
     <string name="onboarding_sqlcrypt_download_message">Für die Verschlüsselung der Datenbank muss das Verschlüsselungsmodul heruntergeladen werden. Möchten Sie es jetzt herunterladen?</string>
+    <string name="sqlcrypt_recovery_title">Verschlüsselungsmodul fehlt</string>
+    <string name="sqlcrypt_recovery_message">Ihre Datenbank ist verschlüsselt, aber das erforderliche Verschlüsselungsmodul ist nicht installiert. Ihre Daten sind sicher und wieder zugänglich, sobald das Modul installiert ist.</string>
+    <string name="sqlcrypt_recovery_third_party_installer_hint">Diese App wurde außerhalb von Google Play (%s) installiert oder aktualisiert, wodurch das Verschlüsselungsmodul fehlen kann. Aktualisieren oder installieren Sie sie über Google Play neu, oder verwenden Sie die eigenständige Version von GitHub oder F-Droid.</string>
+    <string name="sqlcrypt_recovery_reinstall_hint">Falls der Download nicht verfügbar ist, aktualisieren oder installieren Sie die App über Google Play neu, oder verwenden Sie die eigenständige Version von GitHub oder F-Droid.</string>
+    <string name="sqlcrypt_recovery_open_store_button">In Google Play öffnen</string>
+    <string name="sqlcrypt_recovery_downloading">Verschlüsselungsmodul wird heruntergeladen…</string>
     <string name="onboarding_no_backups_found">Keine Sicherungen gefunden.</string>
     <string name="onboarding_sync_accounts_available">Synchronisationskonten sind verfügbar.</string>
     <string name="onboarding_no_sync_accounts_found">Keine Synchronisationskonten gefunden.</string>

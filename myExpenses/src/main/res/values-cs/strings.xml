@@ -553,6 +553,12 @@
     <string name="onboarding_step_sync_title">Vybrat cloudové úložiště</string>
     <string name="onboarding_sqlcrypt_download_title">Stáhnout šifrovací modul</string>
     <string name="onboarding_sqlcrypt_download_message">Šifrování databáze vyžaduje stažení šifrovacího modulu. Chcete jej nyní stáhnout?</string>
+    <string name="sqlcrypt_recovery_title">Chybí šifrovací modul</string>
+    <string name="sqlcrypt_recovery_message">Vaše databáze je zašifrovaná, ale požadovaný šifrovací modul není nainstalován. Vaše data jsou v bezpečí a po instalaci modulu k nim budete mít opět přístup.</string>
+    <string name="sqlcrypt_recovery_third_party_installer_hint">Tato aplikace byla nainstalována nebo aktualizována mimo Google Play (%s), což může šifrovací modul vynechat. Aktualizujte nebo přeinstalujte aplikaci z Google Play, případně použijte samostatnou verzi z GitHubu nebo F-Droidu.</string>
+    <string name="sqlcrypt_recovery_reinstall_hint">Pokud stažení není k dispozici, aktualizujte nebo přeinstalujte aplikaci z Google Play, případně použijte samostatnou verzi z GitHubu nebo F-Droidu.</string>
+    <string name="sqlcrypt_recovery_open_store_button">Otevřít v Google Play</string>
+    <string name="sqlcrypt_recovery_downloading">Stahování šifrovacího modulu…</string>
     <string name="onboarding_no_backups_found">Nebyly nalezeny žádné zálohy.</string>
     <string name="onboarding_sync_accounts_available">Jsou k dispozici účty synchronizace.</string>
     <string name="onboarding_no_sync_accounts_found">Nebyly nalezeny žádné účty synchronizace.</string>

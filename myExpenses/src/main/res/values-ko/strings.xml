@@ -491,6 +491,12 @@
     <string name="onboarding_step_sync_title">클라우드 백엔드 선택</string>
     <string name="onboarding_sqlcrypt_download_title">암호화 모듈 다운로드</string>
     <string name="onboarding_sqlcrypt_download_message">데이터베이스를 암호화하려면 암호화 모듈을 다운로드해야 합니다. 지금 다운로드하시겠습니까?</string>
+    <string name="sqlcrypt_recovery_title">암호화 모듈 없음</string>
+    <string name="sqlcrypt_recovery_message">데이터베이스가 암호화되어 있지만 필요한 암호화 모듈이 설치되어 있지 않습니다. 데이터는 안전하게 보관되어 있으며 모듈이 설치되면 다시 접근할 수 있습니다.</string>
+    <string name="sqlcrypt_recovery_third_party_installer_hint">이 앱은 Google Play 외부(%s)에서 설치되거나 업데이트되어 암호화 모듈이 누락되었을 수 있습니다. Google Play에서 업데이트하거나 다시 설치하거나 GitHub 또는 F-Droid의 독립 버전을 사용하세요.</string>
+    <string name="sqlcrypt_recovery_reinstall_hint">다운로드할 수 없는 경우 Google Play에서 앱을 업데이트하거나 다시 설치하거나 GitHub 또는 F-Droid의 독립 버전을 사용하세요.</string>
+    <string name="sqlcrypt_recovery_open_store_button">Google Play에서 열기</string>
+    <string name="sqlcrypt_recovery_downloading">암호화 모듈 다운로드 중…</string>
     <string name="onboarding_no_backups_found">백업을 찾을 수 없습니다.</string>
     <string name="onboarding_sync_accounts_available">동기화 계정을 사용할 수 있습니다.</string>
     <string name="onboarding_no_sync_accounts_found">동기화 계정을 찾을 수 없습니다.</string>

@@ -533,6 +533,12 @@
     <string name="onboarding_step_sync_title">Bulut arka ucu seçin</string>
     <string name="onboarding_sqlcrypt_download_title">Şifreleme modülünü indir</string>
     <string name="onboarding_sqlcrypt_download_message">Veri tabanını şifrelemek için şifreleme modülünün indirilmesi gerekir. Şimdi indirmek istiyor musunuz?</string>
+    <string name="sqlcrypt_recovery_title">Şifreleme modülü eksik</string>
+    <string name="sqlcrypt_recovery_message">Veri tabanınız şifrelenmiş, ancak gerekli şifreleme modülü yüklü değil. Verileriniz güvende ve modül yüklendiğinde tekrar erişebilirsiniz.</string>
+    <string name="sqlcrypt_recovery_third_party_installer_hint">Bu uygulama Google Play dışından (%s) yüklenmiş veya güncellenmiş, bu da şifreleme modülünün eksik olmasına yol açabilir. Google Play üzerinden güncelleyin veya yeniden yükleyin ya da GitHub veya F-Droid üzerindeki bağımsız sürümü kullanın.</string>
+    <string name="sqlcrypt_recovery_reinstall_hint">İndirme kullanılamıyorsa, uygulamayı Google Play üzerinden güncelleyin veya yeniden yükleyin ya da GitHub veya F-Droid üzerindeki bağımsız sürümü kullanın.</string>
+    <string name="sqlcrypt_recovery_open_store_button">Google Play\'de aç</string>
+    <string name="sqlcrypt_recovery_downloading">Şifreleme modülü indiriliyor…</string>
     <string name="onboarding_no_backups_found">Yedekleme bulunamadı.</string>
     <string name="onboarding_sync_accounts_available">Eşzamanlama hesapları mevcut.</string>
     <string name="onboarding_no_sync_accounts_found">Eşzamanlama hesabı bulunamadı.</string>

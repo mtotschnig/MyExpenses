@@ -537,6 +537,12 @@
     <string name="onboarding_step_sync_title">Scegli il servizio cloud</string>
     <string name="onboarding_sqlcrypt_download_title">Scarica modulo di crittografia</string>
     <string name="onboarding_sqlcrypt_download_message">Per crittografare il database è necessario scaricare il modulo di crittografia. Vuoi scaricarlo ora?</string>
+    <string name="sqlcrypt_recovery_title">Modulo di crittografia mancante</string>
+    <string name="sqlcrypt_recovery_message">Il tuo database è crittografato, ma il modulo di crittografia richiesto non è installato. I tuoi dati sono al sicuro e potrai accedervi di nuovo una volta installato il modulo.</string>
+    <string name="sqlcrypt_recovery_third_party_installer_hint">Questa app è stata installata o aggiornata al di fuori di Google Play (%s), il che potrebbe omettere il modulo di crittografia. Aggiornala o reinstallala da Google Play, oppure usa la versione autonoma da GitHub o F-Droid.</string>
+    <string name="sqlcrypt_recovery_reinstall_hint">Se il download non è disponibile, aggiorna o reinstalla l\'app da Google Play, oppure usa la versione autonoma da GitHub o F-Droid.</string>
+    <string name="sqlcrypt_recovery_open_store_button">Apri in Google Play</string>
+    <string name="sqlcrypt_recovery_downloading">Download del modulo di crittografia…</string>
     <string name="onboarding_no_backups_found">Nessun backup trovato.</string>
     <string name="onboarding_sync_accounts_available">Sono disponibili conti di sincronizzazione.</string>
     <string name="onboarding_no_sync_accounts_found">Nessun conto di sincronizzazione trovato.</string>

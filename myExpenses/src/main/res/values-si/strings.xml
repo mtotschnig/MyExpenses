@@ -379,6 +379,12 @@
     <string name="onboarding_step_sync_title">වලාකුළු සේවාව තෝරන්න</string>
     <string name="onboarding_sqlcrypt_download_title">සංකේතන මොඩියුලය බාගන්න</string>
     <string name="onboarding_sqlcrypt_download_message">දත්ත ගබඩාව සංකේතනය කිරීම සඳහා සංකේතන මොඩියුලය බාගැනීම අවශ්‍ය වේ. ඔබට එය දැන් බාගැනීමට අවශ්‍යද?</string>
+    <string name="sqlcrypt_recovery_title">සංකේතන මොඩියුලය අස්ථානගත වී ඇත</string>
+    <string name="sqlcrypt_recovery_message">ඔබගේ දත්ත ගබඩාව සංකේතනය කර ඇත, නමුත් අවශ්‍ය සංකේතන මොඩියුලය ස්ථාපනය කර නැත. ඔබගේ දත්ත ආරක්ෂිත වන අතර මොඩියුලය ස්ථාපනය කළ පසු ඔබට එයට නැවත ප්‍රවේශ විය හැකිය.</string>
+    <string name="sqlcrypt_recovery_third_party_installer_hint">මෙම යෙදුම Google Play (%s) පිටතින් ස්ථාපනය හෝ යාවත්කාලීන කර ඇති අතර එමඟින් සංකේතන මොඩියුලය ඉවත් වී තිබිය හැකිය. Google Play වෙතින් යාවත්කාලීන කරන්න හෝ නැවත ස්ථාපනය කරන්න, නැතහොත් GitHub හෝ F-Droid වෙතින් ස්වාධීන අනුවාදය භාවිතා කරන්න.</string>
+    <string name="sqlcrypt_recovery_reinstall_hint">බාගැනීම නොමැති නම්, Google Play වෙතින් යෙදුම යාවත්කාලීන කරන්න හෝ නැවත ස්ථාපනය කරන්න, නැතහොත් GitHub හෝ F-Droid වෙතින් ස්වාධීන අනුවාදය භාවිතා කරන්න.</string>
+    <string name="sqlcrypt_recovery_open_store_button">Google Play හි විවෘත කරන්න</string>
+    <string name="sqlcrypt_recovery_downloading">සංකේතන මොඩියුලය බාගනිමින්…</string>
     <string name="onboarding_no_backups_found">උපස්ථ කිසිවක් හමු නොවීය.</string>
     <string name="onboarding_sync_accounts_available">සමමුහුර්ත ගිණුම් තිබේ.</string>
     <string name="onboarding_no_sync_accounts_found">සමමුහුර්ත ගිණුම් කිසිවක් හමු නොවීය.</string>

@@ -423,6 +423,12 @@
     <string name="onboarding_step_sync_title">Kies cloudbackend</string>
     <string name="onboarding_sqlcrypt_download_title">Versleutelingsmodule downloaden</string>
     <string name="onboarding_sqlcrypt_download_message">Voor het versleutelen van de database moet de versleutelingsmodule worden gedownload. Wil je deze nu downloaden?</string>
+    <string name="sqlcrypt_recovery_title">Versleutelingsmodule ontbreekt</string>
+    <string name="sqlcrypt_recovery_message">Je database is versleuteld, maar de vereiste versleutelingsmodule is niet geïnstalleerd. Je gegevens zijn veilig en weer toegankelijk zodra de module is geïnstalleerd.</string>
+    <string name="sqlcrypt_recovery_third_party_installer_hint">Deze app is buiten Google Play (%s) geïnstalleerd of bijgewerkt, waardoor de versleutelingsmodule kan ontbreken. Werk de app bij of installeer deze opnieuw via Google Play, of gebruik de zelfstandige versie van GitHub of F-Droid.</string>
+    <string name="sqlcrypt_recovery_reinstall_hint">Als downloaden niet beschikbaar is, werk de app dan bij of installeer deze opnieuw via Google Play, of gebruik de zelfstandige versie van GitHub of F-Droid.</string>
+    <string name="sqlcrypt_recovery_open_store_button">Openen in Google Play</string>
+    <string name="sqlcrypt_recovery_downloading">Versleutelingsmodule downloaden…</string>
     <string name="onboarding_no_backups_found">Geen back-ups gevonden.</string>
     <string name="onboarding_sync_accounts_available">Synchronisatieaccounts zijn beschikbaar.</string>
     <string name="onboarding_no_sync_accounts_found">Geen synchronisatieaccounts gevonden.</string>

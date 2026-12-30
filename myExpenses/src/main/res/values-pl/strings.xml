@@ -546,6 +546,12 @@
     <string name="onboarding_step_sync_title">Wybierz usługę w chmurze</string>
     <string name="onboarding_sqlcrypt_download_title">Pobierz moduł szyfrowania</string>
     <string name="onboarding_sqlcrypt_download_message">Szyfrowanie bazy danych wymaga pobrania modułu szyfrowania. Czy chcesz go teraz pobrać?</string>
+    <string name="sqlcrypt_recovery_title">Brak modułu szyfrowania</string>
+    <string name="sqlcrypt_recovery_message">Twoja baza danych jest zaszyfrowana, ale wymagany moduł szyfrowania nie jest zainstalowany. Twoje dane są bezpieczne i odzyskasz do nich dostęp po zainstalowaniu modułu.</string>
+    <string name="sqlcrypt_recovery_third_party_installer_hint">Ta aplikacja została zainstalowana lub zaktualizowana spoza Google Play (%s), co mogło pominąć moduł szyfrowania. Zaktualizuj ją lub zainstaluj ponownie z Google Play albo użyj samodzielnej wersji z GitHub lub F-Droid.</string>
+    <string name="sqlcrypt_recovery_reinstall_hint">Jeśli pobieranie jest niedostępne, zaktualizuj lub zainstaluj ponownie aplikację z Google Play albo użyj samodzielnej wersji z GitHub lub F-Droid.</string>
+    <string name="sqlcrypt_recovery_open_store_button">Otwórz w Google Play</string>
+    <string name="sqlcrypt_recovery_downloading">Pobieranie modułu szyfrowania…</string>
     <string name="onboarding_no_backups_found">Nie znaleziono kopii zapasowych.</string>
     <string name="onboarding_sync_accounts_available">Dostępne są konta synchronizacji.</string>
     <string name="onboarding_no_sync_accounts_found">Nie znaleziono kont synchronizacji.</string>

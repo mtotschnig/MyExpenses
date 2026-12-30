@@ -11,7 +11,7 @@ abstract class BaseWidgetConfigure : ProtectedFragmentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        if (!prefHandler.isOnboardingCompleted) {
+        if (!prefHandler.isOnboardingCompleted || requireApplication().isMissingSqlCrypt) {
             startActivity(
                 Intent(this, SplashActivity::class.java).apply {
                     flags = Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or Intent.FLAG_ACTIVITY_CLEAR_TOP
