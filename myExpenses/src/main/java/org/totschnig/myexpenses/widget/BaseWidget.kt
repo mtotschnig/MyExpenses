@@ -10,6 +10,7 @@ import android.os.Bundle
 import android.widget.RemoteViews
 import androidx.appcompat.app.AppCompatDelegate
 import javax.inject.Inject
+import org.totschnig.myexpenses.MyApplication
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.activity.PreferenceActivity
 import org.totschnig.myexpenses.db2.Repository
@@ -17,6 +18,7 @@ import org.totschnig.myexpenses.model.CurrencyContext
 import org.totschnig.myexpenses.preference.PrefHandler
 import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.preference.isOnboardingCompleted
+import org.totschnig.myexpenses.supportsSqlCryptRecovery
 import org.totschnig.myexpenses.util.ExchangeRateHandler
 import org.totschnig.myexpenses.util.ICurrencyFormatter
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
@@ -99,28 +101,38 @@ abstract class BaseWidget(private val protectionKey: PrefKey) : AppWidgetProvide
         appWidgetManager: AppWidgetManager,
         appWidgetId: Int
     ) {
+        val isMissingSqlCrypt =
+            supportsSqlCryptRecovery &&
+                (context.applicationContext as? MyApplication)?.isMissingSqlCrypt == true
         when {
-            !prefHandler.isOnboardingCompleted -> appWidgetManager.updateAppWidget(
-                appWidgetId,
-                RemoteViews(context.packageName, R.layout.widget_locked).apply {
-                    setOnClickPendingIntent(
-                        R.id.text,
-                        PendingIntent.getActivity(
-                            context,
-                            appWidgetId,
-                            Intent(
+            !prefHandler.isOnboardingCompleted || isMissingSqlCrypt ->
+                appWidgetManager.updateAppWidget(
+                    appWidgetId,
+                    RemoteViews(context.packageName, R.layout.widget_locked).apply {
+                        setOnClickPendingIntent(
+                            R.id.text,
+                            PendingIntent.getActivity(
                                 context,
-                                org.totschnig.myexpenses.activity.SplashActivity::class.java
-                            ),
-                            PendingIntent.FLAG_IMMUTABLE
+                                appWidgetId,
+                                Intent(
+                                    context,
+                                    org.totschnig.myexpenses.activity.SplashActivity::class.java
+                                ),
+                                PendingIntent.FLAG_IMMUTABLE
+                            )
                         )
-                    )
-                    setTextViewText(
-                        R.id.text,
-                        context.getString(R.string.onboarding_get_started)
-                    )
-                }
-            )
+                        setTextViewText(
+                            R.id.text,
+                            context.getString(
+                                if (supportsSqlCryptRecovery && isMissingSqlCrypt) {
+                                    R.string.sqlcrypt_recovery_title
+                                } else {
+                                    R.string.onboarding_get_started
+                                }
+                            )
+                        )
+                    }
+                )
 
             isProtected() -> appWidgetManager.updateAppWidget(
                 appWidgetId,

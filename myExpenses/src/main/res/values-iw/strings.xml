@@ -543,6 +543,12 @@
     <string name="onboarding_step_sync_title">בחר שירות ענן</string>
     <string name="onboarding_sqlcrypt_download_title">הורדת מודול הצפנה</string>
     <string name="onboarding_sqlcrypt_download_message">הצפנת מסד הנתונים מחייבת הורדת מודול ההצפנה. האם ברצונך להוריד אותו כעת?</string>
+    <string name="sqlcrypt_recovery_title">מודול ההצפנה חסר</string>
+    <string name="sqlcrypt_recovery_message">מסד הנתונים שלך מוצפן, אך מודול ההצפנה הנדרש אינו מותקן. הנתונים שלך בטוחים ותוכל לגשת אליהם שוב לאחר התקנת המודול.</string>
+    <string name="sqlcrypt_recovery_third_party_installer_hint">אפליקציה זו הותקנה או עודכנה מחוץ ל-Google Play (%s), דבר שעלול להשמיט את מודול ההצפנה. עדכן או התקן מחדש מ-Google Play, או השתמש בגרסה העצמאית מ-GitHub או F-Droid.</string>
+    <string name="sqlcrypt_recovery_reinstall_hint">אם ההורדה אינה זמינה, עדכן או התקן מחדש את האפליקציה מ-Google Play, או השתמש בגרסה העצמאית מ-GitHub או F-Droid.</string>
+    <string name="sqlcrypt_recovery_open_store_button">פתיחה ב-Google Play</string>
+    <string name="sqlcrypt_recovery_downloading">מוריד את מודול ההצפנה…</string>
     <string name="onboarding_no_backups_found">לא נמצאו גיבויים.</string>
     <string name="onboarding_sync_accounts_available">חשבונות סנכרון זמינים.</string>
     <string name="onboarding_no_sync_accounts_found">לא נמצאו חשבונות סנכרון.</string>

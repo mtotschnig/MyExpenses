@@ -60,6 +60,12 @@
     <string name="onboarding_step_sync_title">Pilih backend cloud</string>
     <string name="onboarding_sqlcrypt_download_title">Unduh modul enkripsi</string>
     <string name="onboarding_sqlcrypt_download_message">Mengenkripsi database memerlukan pengunduhan modul enkripsi. Apakah Anda ingin mengunduhnya sekarang?</string>
+    <string name="sqlcrypt_recovery_title">Modul enkripsi tidak ada</string>
+    <string name="sqlcrypt_recovery_message">Database Anda dienkripsi, tetapi modul enkripsi yang diperlukan tidak terpasang. Data Anda aman, dan Anda dapat mengaksesnya kembali setelah modul terpasang.</string>
+    <string name="sqlcrypt_recovery_third_party_installer_hint">Aplikasi ini dipasang atau diperbarui di luar Google Play (%s), yang mungkin tidak menyertakan modul enkripsi. Perbarui atau pasang ulang dari Google Play, atau gunakan versi mandiri dari GitHub atau F-Droid.</string>
+    <string name="sqlcrypt_recovery_reinstall_hint">Jika unduhan tidak tersedia, perbarui atau pasang ulang aplikasi dari Google Play, atau gunakan versi mandiri dari GitHub atau F-Droid.</string>
+    <string name="sqlcrypt_recovery_open_store_button">Buka di Google Play</string>
+    <string name="sqlcrypt_recovery_downloading">Mengunduh modul enkripsi…</string>
     <string name="onboarding_no_backups_found">Tidak ada cadangan yang ditemukan.</string>
     <string name="onboarding_sync_accounts_available">Akun sinkronisasi tersedia.</string>
     <string name="onboarding_no_sync_accounts_found">Tidak ada akun sinkronisasi yang ditemukan.</string>

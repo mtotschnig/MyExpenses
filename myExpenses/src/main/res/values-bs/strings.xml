@@ -526,6 +526,12 @@
     <string name="onboarding_step_sync_title">Odaberi servis u oblaku</string>
     <string name="onboarding_sqlcrypt_download_title">Preuzmi modul za šifriranje</string>
     <string name="onboarding_sqlcrypt_download_message">Šifriranje baze podataka zahtijeva preuzimanje modula za šifriranje. Želite li ga preuzeti sada?</string>
+    <string name="sqlcrypt_recovery_title">Nedostaje modul za šifriranje</string>
+    <string name="sqlcrypt_recovery_message">Vaša baza podataka je šifrirana, ali potrebni modul za šifriranje nije instaliran. Vaši podaci su sigurni i moći ćete im ponovo pristupiti čim se modul instalira.</string>
+    <string name="sqlcrypt_recovery_third_party_installer_hint">Ova aplikacija je instalirana ili ažurirana izvan Google Playa (%s), što može izostaviti modul za šifriranje. Ažurirajte ili ponovo instalirajte putem Google Playa, ili koristite samostalnu verziju s GitHuba ili F-Droida.</string>
+    <string name="sqlcrypt_recovery_reinstall_hint">Ako preuzimanje nije dostupno, ažurirajte ili ponovo instalirajte aplikaciju putem Google Playa, ili koristite samostalnu verziju s GitHuba ili F-Droida.</string>
+    <string name="sqlcrypt_recovery_open_store_button">Otvori u Google Playu</string>
+    <string name="sqlcrypt_recovery_downloading">Preuzimanje modula za šifriranje…</string>
     <string name="onboarding_no_backups_found">Nisu pronađene sigurnosne kopije.</string>
     <string name="onboarding_sync_accounts_available">Dostupni su računi za sinhronizaciju.</string>
     <string name="onboarding_no_sync_accounts_found">Nisu pronađeni računi za sinhronizaciju.</string>

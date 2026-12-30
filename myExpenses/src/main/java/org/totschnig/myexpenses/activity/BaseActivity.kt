@@ -486,16 +486,21 @@ abstract class BaseActivity :
                     )
 
                     is FeatureViewModel.FeatureState.FeatureAvailable -> {
+                        featureManager.initActivity(this)
                         showSnackBar(
                             getString(
                                 R.string.feature_downloaded,
                                 getString(featureState.feature.labelResId)
                             )
                         )
-                        // after the dynamic feature module has been installed, we need to
-                        // check if data needed by the module (e.g. Tesseract) has been
-                        // downloaded
-                        featureViewModel.requireFeature(this, featureState.feature) {
+                        if (featureState.feature == Feature.OCR) {
+                            // after the dynamic feature module has been installed, we need to
+                            // check if data needed by the module (e.g. Tesseract) has been
+                            // downloaded
+                            featureViewModel.requireFeature(this, featureState.feature) {
+                                onFeatureAvailable(featureState.feature)
+                            }
+                        } else {
                             onFeatureAvailable(featureState.feature)
                         }
                     }

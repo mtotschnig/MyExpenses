@@ -531,6 +531,12 @@
     <string name="onboarding_step_sync_title">ಕ್ಲೌಡ್ ಬ್ಯಾಕೆಂಡ್ ಆಯ್ಕೆಮಾಡಿ</string>
     <string name="onboarding_sqlcrypt_download_title">ಎನ್‌ಕ್ರಿಪ್ಶನ್ ಮಾಡ್ಯೂಲ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ</string>
     <string name="onboarding_sqlcrypt_download_message">ಡೇಟಾಬೇಸ್ ಅನ್ನು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಲು ಎನ್‌ಕ್ರಿಪ್ಶನ್ ಮಾಡ್ಯೂಲ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡುವ ಅಗತ್ಯವಿದೆ. ನೀವು ಅದನ್ನು ಈಗಲೇ ಡೌನ್‌ಲೋಡ್ ಮಾಡಲು ಬಯಸುವಿರಾ?</string>
+    <string name="sqlcrypt_recovery_title">ಎನ್‌ಕ್ರಿಪ್ಶನ್ ಮಾಡ್ಯೂಲ್ ಕಾಣೆಯಾಗಿದೆ</string>
+    <string name="sqlcrypt_recovery_message">ನಿಮ್ಮ ಡೇಟಾಬೇಸ್ ಅನ್ನು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಲಾಗಿದೆ, ಆದರೆ ಅಗತ್ಯವಿರುವ ಎನ್‌ಕ್ರಿಪ್ಶನ್ ಮಾಡ್ಯೂಲ್ ಸ್ಥಾಪಿಸಲಾಗಿಲ್ಲ. ನಿಮ್ಮ ಡೇಟಾ ಸುರಕ್ಷಿತವಾಗಿದೆ ಮತ್ತು ಮಾಡ್ಯೂಲ್ ಸ್ಥಾಪಿಸಿದ ನಂತರ ನೀವು ಅದನ್ನು ಮತ್ತೆ ಪ್ರವೇಶಿಸಬಹುದು.</string>
+    <string name="sqlcrypt_recovery_third_party_installer_hint">ಈ ಆ್ಯಪ್ ಅನ್ನು Google Play (%s) ಹೊರಗಿನಿಂದ ಸ್ಥಾಪಿಸಲಾಗಿದೆ ಅಥವಾ ನವೀಕರಿಸಲಾಗಿದೆ, ಇದರಿಂದ ಎನ್‌ಕ್ರಿಪ್ಶನ್ ಮಾಡ್ಯೂಲ್ ಬಿಟ್ಟುಹೋಗಿರಬಹುದು. Google Play ನಿಂದ ನವೀಕರಿಸಿ ಅಥವಾ ಮರುಸ್ಥಾಪಿಸಿ, ಅಥವಾ GitHub ಅಥವಾ F-Droid ನಿಂದ ಸ್ವತಂತ್ರ ಆವೃತ್ತಿಯನ್ನು ಬಳಸಿ.</string>
+    <string name="sqlcrypt_recovery_reinstall_hint">ಡೌನ್‌ಲೋಡ್ ಲಭ್ಯವಿಲ್ಲದಿದ್ದರೆ, Google Play ನಿಂದ ಆ್ಯಪ್ ಅನ್ನು ನವೀಕರಿಸಿ ಅಥವಾ ಮರುಸ್ಥಾಪಿಸಿ, ಅಥವಾ GitHub ಅಥವಾ F-Droid ನಿಂದ ಸ್ವತಂತ್ರ ಆವೃತ್ತಿಯನ್ನು ಬಳಸಿ.</string>
+    <string name="sqlcrypt_recovery_open_store_button">Google Play ನಲ್ಲಿ ತೆರೆಯಿರಿ</string>
+    <string name="sqlcrypt_recovery_downloading">ಎನ್‌ಕ್ರಿಪ್ಶನ್ ಮಾಡ್ಯೂಲ್ ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ…</string>
     <string name="onboarding_no_backups_found">ಯಾವುದೇ ಬ್ಯಾಕಪ್‌ಗಳು ಕಂಡುಬಂದಿಲ್ಲ.</string>
     <string name="onboarding_sync_accounts_available">ಸಿಂಕ್ ಖಾತೆಗಳು ಲಭ್ಯವಿವೆ.</string>
     <string name="onboarding_no_sync_accounts_found">ಯಾವುದೇ ಸಿಂಕ್ ಖಾತೆಗಳು ಕಂಡುಬಂದಿಲ್ಲ.</string>

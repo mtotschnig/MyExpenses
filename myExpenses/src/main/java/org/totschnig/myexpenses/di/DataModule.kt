@@ -43,8 +43,19 @@ interface SqlCryptProvider {
 @Module
 open class DataModule {
     companion object {
+        private const val SQLCRYPT_FACTORY_CLASS =
+            "org.totschnig.sqlcrypt.SQLiteOpenHelperFactory"
+
+        val isSqlCryptClassAvailable: Boolean
+            get() = try {
+                Class.forName(SQLCRYPT_FACTORY_CLASS, false, DataModule::class.java.classLoader)
+                true
+            } catch (_: ClassNotFoundException) {
+                false
+            }
+
         val cryptProvider: SqlCryptProvider by lazy {
-            Class.forName("org.totschnig.sqlcrypt.SQLiteOpenHelperFactory")
+            Class.forName(SQLCRYPT_FACTORY_CLASS)
                 .getDeclaredConstructor().newInstance() as SqlCryptProvider
         }
     }

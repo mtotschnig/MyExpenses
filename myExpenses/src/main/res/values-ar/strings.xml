@@ -576,6 +576,12 @@
     <string name="onboarding_step_sync_title">اختيار مزود السحابة</string>
     <string name="onboarding_sqlcrypt_download_title">تنزيل وحدة التشفير</string>
     <string name="onboarding_sqlcrypt_download_message">يتطلب تشفير قاعدة البيانات تنزيل وحدة التشفير. هل تريد تنزيلها الآن؟</string>
+    <string name="sqlcrypt_recovery_title">وحدة التشفير مفقودة</string>
+    <string name="sqlcrypt_recovery_message">قاعدة بياناتك مشفرة، لكن وحدة التشفير المطلوبة غير مثبتة. بياناتك بأمان ويمكنك الوصول إليها مجددًا بمجرد تثبيت الوحدة.</string>
+    <string name="sqlcrypt_recovery_third_party_installer_hint">تم تثبيت هذا التطبيق أو تحديثه من خارج Google Play (%s)، مما قد يؤدي إلى استبعاد وحدة التشفير. قم بالتحديث أو إعادة التثبيت من Google Play، أو استخدم النسخة المستقلة من GitHub أو F-Droid.</string>
+    <string name="sqlcrypt_recovery_reinstall_hint">إذا كان التنزيل غير متاح، قم بتحديث التطبيق أو إعادة تثبيته من Google Play، أو استخدم النسخة المستقلة من GitHub أو F-Droid.</string>
+    <string name="sqlcrypt_recovery_open_store_button">فتح في Google Play</string>
+    <string name="sqlcrypt_recovery_downloading">جارٍ تنزيل وحدة التشفير…</string>
     <string name="onboarding_no_backups_found">لم يتم العثور على نسخ احتياطية.</string>
     <string name="onboarding_sync_accounts_available">تتوفر حسابات مزامنة.</string>
     <string name="onboarding_no_sync_accounts_found">لم يتم العثور على حسابات مزامنة.</string>

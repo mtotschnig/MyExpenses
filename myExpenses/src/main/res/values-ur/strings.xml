@@ -444,6 +444,12 @@
     <string name="onboarding_step_sync_title">کلاؤڈ بیک اینڈ منتخب کریں</string>
     <string name="onboarding_sqlcrypt_download_title">انکرپشن ماڈیول ڈاؤن لوڈ کریں</string>
     <string name="onboarding_sqlcrypt_download_message">ڈیٹا بیس کو انکرپٹ کرنے کے لیے انکرپشن ماڈیول ڈاؤن لوڈ کرنا ضروری ہے۔ کیا آپ اسے ابھی ڈاؤن لوڈ کرنا چاہتے ہیں؟</string>
+    <string name="sqlcrypt_recovery_title">انکرپشن ماڈیول موجود نہیں ہے</string>
+    <string name="sqlcrypt_recovery_message">آپ کا ڈیٹا بیس انکرپٹڈ ہے، لیکن مطلوبہ انکرپشن ماڈیول انسٹال نہیں ہے۔ آپ کا ڈیٹا محفوظ ہے اور ماڈیول انسٹال ہوتے ہی آپ اسے دوبارہ استعمال کر سکیں گے۔</string>
+    <string name="sqlcrypt_recovery_third_party_installer_hint">یہ ایپ Google Play (%s) کے باہر سے انسٹال یا اپ ڈیٹ کی گئی ہے، جس کی وجہ سے انکرپشن ماڈیول شامل نہ ہو سکا ہو۔ Google Play سے اپ ڈیٹ یا دوبارہ انسٹال کریں، یا GitHub یا F-Droid سے اسٹینڈ الون ورژن استعمال کریں۔</string>
+    <string name="sqlcrypt_recovery_reinstall_hint">اگر ڈاؤن لوڈ دستیاب نہیں ہے تو Google Play سے ایپ کو اپ ڈیٹ یا دوبارہ انسٹال کریں، یا GitHub یا F-Droid سے اسٹینڈ الون ورژن استعمال کریں۔</string>
+    <string name="sqlcrypt_recovery_open_store_button">Google Play میں کھولیں</string>
+    <string name="sqlcrypt_recovery_downloading">انکرپشن ماڈیول ڈاؤن لوڈ ہو رہا ہے…</string>
     <string name="onboarding_no_backups_found">کوئی بیک اپ نہیں ملا۔</string>
     <string name="onboarding_sync_accounts_available">مطابقت پذیری کے اکاؤنٹس دستیاب ہیں۔</string>
     <string name="onboarding_no_sync_accounts_found">مطابقت پذیری کا کوئی اکاؤنٹ نہیں ملا۔</string>

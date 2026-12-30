@@ -526,6 +526,12 @@
     <string name="onboarding_step_sync_title">Aukeratu hodeiko zerbitzua</string>
     <string name="onboarding_sqlcrypt_download_title">Deskargatu zifratze-modulua</string>
     <string name="onboarding_sqlcrypt_download_message">Datu-basea zifratzeko zifratze-modulua deskargatu behar da. Orain deskargatu nahi duzu?</string>
+    <string name="sqlcrypt_recovery_title">Zifratze-modulua falta da</string>
+    <string name="sqlcrypt_recovery_message">Zure datu-basea zifratuta dago, baina beharrezko zifratze-modulua ez dago instalatuta. Zure datuak seguru daude, eta modulua instalatutakoan berriro atzitu ahal izango dituzu.</string>
+    <string name="sqlcrypt_recovery_third_party_installer_hint">Aplikazio hau Google Play-tik kanpo instalatu edo eguneratu da (%s), eta horrek zifratze-modulua kanpoan utz dezake. Eguneratu edo berrinstalatu Google Play-tik, edo erabili GitHub edo F-Droid-eko bertsio autonomoa.</string>
+    <string name="sqlcrypt_recovery_reinstall_hint">Deskarga erabilgarri ez badago, eguneratu edo berrinstalatu aplikazioa Google Play-tik, edo erabili GitHub edo F-Droid-eko bertsio autonomoa.</string>
+    <string name="sqlcrypt_recovery_open_store_button">Ireki Google Play-n</string>
+    <string name="sqlcrypt_recovery_downloading">Zifratze-modulua deskargatzen…</string>
     <string name="onboarding_no_backups_found">Ez da babeskopiarik aurkitu.</string>
     <string name="onboarding_sync_accounts_available">Sinkronizazio-kontuak eskuragarri daude.</string>
     <string name="onboarding_no_sync_accounts_found">Ez da sinkronizazio-konturik aurkitu.</string>

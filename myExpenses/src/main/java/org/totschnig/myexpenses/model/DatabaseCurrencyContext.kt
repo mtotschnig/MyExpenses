@@ -54,7 +54,8 @@ open class DatabaseCurrencyContext(
     override val isDatabaseOpened: StateFlow<Boolean> = _isDatabaseOpened.asStateFlow()
 
     private val canQueryDatabase: Boolean
-        get() = prefHandler.isOnboardingCompleted || _isDatabaseOpened.value
+        get() = (prefHandler.isOnboardingCompleted && !application.isMissingSqlCrypt) ||
+            _isDatabaseOpened.value
 
     override fun onDatabaseOpened() {
         _isDatabaseOpened.value = true
@@ -222,7 +223,7 @@ open class DatabaseCurrencyContext(
         }
 
     override fun preload() {
-        if (prefHandler.isOnboardingCompleted) {
+        if (prefHandler.isOnboardingCompleted && !application.isMissingSqlCrypt) {
             scope.launch {
                 preloadCurrencies()
             }

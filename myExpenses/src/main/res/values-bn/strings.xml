@@ -550,6 +550,12 @@
     <string name="onboarding_step_sync_title">ক্লাউড ব্যাকএন্ড নির্বাচন করুন</string>
     <string name="onboarding_sqlcrypt_download_title">এনক্রিপশন মডিউল ডাউনলোড করুন</string>
     <string name="onboarding_sqlcrypt_download_message">ডাটাবেস এনক্রিপ্ট করার জন্য এনক্রিপশন মডিউল ডাউনলোড করা প্রয়োজন। আপনি কি এখনই এটি ডাউনলোড করতে চান?</string>
+    <string name="sqlcrypt_recovery_title">এনক্রিপশন মডিউল অনুপস্থিত</string>
+    <string name="sqlcrypt_recovery_message">আপনার ডাটাবেস এনক্রিপ্ট করা আছে, কিন্তু প্রয়োজনীয় এনক্রিপশন মডিউলটি ইনস্টল করা নেই। আপনার ডেটা নিরাপদ আছে, এবং মডিউলটি ইনস্টল করা হলে আপনি আবার এটি অ্যাক্সেস করতে পারবেন।</string>
+    <string name="sqlcrypt_recovery_third_party_installer_hint">এই অ্যাপটি Google Play (%s)-এর বাইরে থেকে ইনস্টল বা আপডেট করা হয়েছে, যার ফলে এনক্রিপশন মডিউলটি বাদ পড়ে থাকতে পারে। Google Play থেকে আপডেট বা পুনরায় ইনস্টল করুন, অথবা GitHub বা F-Droid থেকে স্বতন্ত্র সংস্করণ ব্যবহার করুন।</string>
+    <string name="sqlcrypt_recovery_reinstall_hint">ডাউনলোড উপলব্ধ না হলে, Google Play থেকে অ্যাপটি আপডেট বা পুনরায় ইনস্টল করুন, অথবা GitHub বা F-Droid থেকে স্বতন্ত্র সংস্করণ ব্যবহার করুন।</string>
+    <string name="sqlcrypt_recovery_open_store_button">Google Play-তে খুলুন</string>
+    <string name="sqlcrypt_recovery_downloading">এনক্রিপশন মডিউল ডাউনলোড হচ্ছে…</string>
     <string name="onboarding_no_backups_found">কোনো ব্যাকআপ পাওয়া যায়নি।</string>
     <string name="onboarding_sync_accounts_available">সিঙ্ক অ্যাকাউন্ট উপলব্ধ রয়েছে।</string>
     <string name="onboarding_no_sync_accounts_found">কোনো সিঙ্ক অ্যাকাউন্ট পাওয়া যায়নি।</string>

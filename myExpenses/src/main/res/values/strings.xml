@@ -560,6 +560,12 @@
     <string name="onboarding_step_sync_title">Choose cloud backend</string>
     <string name="onboarding_sqlcrypt_download_title">Download encryption module</string>
     <string name="onboarding_sqlcrypt_download_message">Encrypting the database requires downloading the encryption module. Do you want to download it now?</string>
+    <string name="sqlcrypt_recovery_title">Encryption module missing</string>
+    <string name="sqlcrypt_recovery_message">Your database is encrypted, but the required encryption module is not installed. Your data is safe, and you can access it again once the module is installed.</string>
+    <string name="sqlcrypt_recovery_third_party_installer_hint">This app was installed or updated outside Google Play (%s), which may omit the encryption module. Update or reinstall from Google Play, or use the standalone build from GitHub or F-Droid.</string>
+    <string name="sqlcrypt_recovery_reinstall_hint">If the download is unavailable, update or reinstall the app from Google Play, or use the standalone build from GitHub or F-Droid.</string>
+    <string name="sqlcrypt_recovery_open_store_button">Open in Google Play</string>
+    <string name="sqlcrypt_recovery_downloading">Downloading encryption module…</string>
     <string name="onboarding_no_backups_found">No backups found.</string>
     <!-- Appended after onboarding_no_backups_found when the selected cloud backend contains sync accounts instead of backups. -->
     <string name="onboarding_sync_accounts_available">Sync accounts are available.</string>

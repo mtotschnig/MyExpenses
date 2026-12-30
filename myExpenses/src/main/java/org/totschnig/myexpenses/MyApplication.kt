@@ -90,6 +90,9 @@ import org.totschnig.myexpenses.widget.WidgetObserver.Companion.register
 import org.totschnig.myexpenses.widget.onConfigurationChanged
 import timber.log.Timber
 
+inline val supportsSqlCryptRecovery: Boolean
+    get() = BuildConfig.DEBUG || BuildConfig.DISTRIBUTION == "PLAY"
+
 open class MyApplication :
     Application(),
     SharedPreferences.OnSharedPreferenceChangeListener,
@@ -189,9 +192,6 @@ open class MyApplication :
         val hasIncompleteOnboarding =
             prefHandler.getBoolean(PrefKey.ONBOARDING_COMPLETED, false) &&
                 prefHandler.getInt(PrefKey.CURRENT_VERSION, -1) == -1
-        val isMissingSqlCrypt =
-            prefHandler.encryptDatabase &&
-                !featureManager.isFeatureInstalled(Feature.SQLCRYPT, this)
         if (hasIncompleteOnboarding && isMissingSqlCrypt) {
             prefHandler.isOnboardingCompleted = false
         }
@@ -208,13 +208,21 @@ open class MyApplication :
         }
     }
 
+    val isMissingSqlCrypt: Boolean
+        get() = prefHandler.encryptDatabase &&
+            !featureManager.isFeatureInstalled(Feature.SQLCRYPT, this)
+
     private var currenciesPreloaded = false
 
-    override fun onStart(owner: LifecycleOwner) {
-        if (!currenciesPreloaded && prefHandler.isOnboardingCompleted) {
+    fun preloadCurrenciesIfReady() {
+        if (!currenciesPreloaded && prefHandler.isOnboardingCompleted && !isMissingSqlCrypt) {
             currenciesPreloaded = true
             currencyContext.preload()
         }
+    }
+
+    override fun onStart(owner: LifecycleOwner) {
+        preloadCurrenciesIfReady()
     }
 
     override fun onCreate(owner: LifecycleOwner) {

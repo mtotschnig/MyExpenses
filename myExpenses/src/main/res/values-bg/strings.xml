@@ -533,6 +533,12 @@
     <string name="onboarding_step_sync_title">Избор на облачно хранилище</string>
     <string name="onboarding_sqlcrypt_download_title">Изтегляне на модула за криптиране</string>
     <string name="onboarding_sqlcrypt_download_message">Криптирането на базата данни изисква изтегляне на модула за криптиране. Искате ли да го изтеглите сега?</string>
+    <string name="sqlcrypt_recovery_title">Липсва модулът за криптиране</string>
+    <string name="sqlcrypt_recovery_message">Базата ви данни е криптирана, но необходимият модул за криптиране не е инсталиран. Данните ви са в безопасност и ще можете да ги достъпите отново, след като модулът бъде инсталиран.</string>
+    <string name="sqlcrypt_recovery_third_party_installer_hint">Това приложение е инсталирано или актуализирано извън Google Play (%s), което може да пропусне модула за криптиране. Актуализирайте или преинсталирайте от Google Play, или използвайте самостоятелната версия от GitHub или F-Droid.</string>
+    <string name="sqlcrypt_recovery_reinstall_hint">Ако изтеглянето не е налично, актуализирайте или преинсталирайте приложението от Google Play, или използвайте самостоятелната версия от GitHub или F-Droid.</string>
+    <string name="sqlcrypt_recovery_open_store_button">Отваряне в Google Play</string>
+    <string name="sqlcrypt_recovery_downloading">Изтегляне на модула за криптиране…</string>
     <string name="onboarding_no_backups_found">Не са намерени архиви.</string>
     <string name="onboarding_sync_accounts_available">Налични са профили за синхронизация.</string>
     <string name="onboarding_no_sync_accounts_found">Не са намерени профили за синхронизация.</string>

@@ -11,6 +11,7 @@ import androidx.appcompat.app.AppCompatDelegate
 import androidx.appcompat.view.ContextThemeWrapper
 import javax.inject.Inject
 import kotlin.math.sign
+import org.totschnig.myexpenses.MyApplication
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.preference.PrefHandler
 import org.totschnig.myexpenses.preference.isOnboardingCompleted
@@ -51,7 +52,9 @@ abstract class AbstractRemoteViewsFactory(
 
     override fun onDataSetChanged() {
         cursor?.close()
-        if (!prefHandler.isOnboardingCompleted) {
+        if (!prefHandler.isOnboardingCompleted ||
+            (context.applicationContext as? MyApplication)?.isMissingSqlCrypt == true
+        ) {
             cursor = null
             return
         }

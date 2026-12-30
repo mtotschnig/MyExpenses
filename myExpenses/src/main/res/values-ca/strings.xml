@@ -399,6 +399,12 @@
     <string name="onboarding_step_sync_title">Tria el servidor al núvol</string>
     <string name="onboarding_sqlcrypt_download_title">Baixa el mòdul d\'encriptació</string>
     <string name="onboarding_sqlcrypt_download_message">Encriptar la base de dades requereix baixar el mòdul d\'encriptació. Voleu baixar-lo ara?</string>
+    <string name="sqlcrypt_recovery_title">Falta el mòdul d\'encriptació</string>
+    <string name="sqlcrypt_recovery_message">La base de dades està encriptada, però el mòdul d\'encriptació necessari no està instal·lat. Les vostres dades estan segures i hi podreu tornar a accedir un cop s\'instal·li el mòdul.</string>
+    <string name="sqlcrypt_recovery_third_party_installer_hint">Aquesta aplicació s\'ha instal·lat o actualitzat fora de Google Play (%s), cosa que pot ometre el mòdul d\'encriptació. Actualitzeu-la o reinstal·leu-la des de Google Play, o feu servir la versió independent de GitHub o F-Droid.</string>
+    <string name="sqlcrypt_recovery_reinstall_hint">Si la baixada no està disponible, actualitzeu o reinstal·leu l\'aplicació des de Google Play, o feu servir la versió independent de GitHub o F-Droid.</string>
+    <string name="sqlcrypt_recovery_open_store_button">Obre a Google Play</string>
+    <string name="sqlcrypt_recovery_downloading">S\'està baixant el mòdul d\'encriptació…</string>
     <string name="onboarding_no_backups_found">No s\'ha trobat cap còpia de seguretat.</string>
     <string name="onboarding_sync_accounts_available">Hi ha comptes de sincronització disponibles.</string>
     <string name="onboarding_no_sync_accounts_found">No s\'ha trobat cap compte de sincronització.</string>

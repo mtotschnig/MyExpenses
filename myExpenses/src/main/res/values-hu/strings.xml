@@ -533,6 +533,12 @@
     <string name="onboarding_step_sync_title">Felhőszolgáltatás kiválasztása</string>
     <string name="onboarding_sqlcrypt_download_title">Titkosítási modul letöltése</string>
     <string name="onboarding_sqlcrypt_download_message">Az adatbázis titkosításához le kell tölteni a titkosítási modult. Szeretné most letölteni?</string>
+    <string name="sqlcrypt_recovery_title">Hiányzik a titkosítási modul</string>
+    <string name="sqlcrypt_recovery_message">Az adatbázis titkosítva van, de a szükséges titkosítási modul nincs telepítve. Az adatai biztonságban vannak, és a modul telepítése után újra hozzáférhet hozzájuk.</string>
+    <string name="sqlcrypt_recovery_third_party_installer_hint">Ez az alkalmazás a Google Playen kívülről (%s) lett telepítve vagy frissítve, ami kihagyhatja a titkosítási modult. Frissítse vagy telepítse újra a Google Playről, vagy használja az önálló verziót a GitHubról vagy az F-Droidról.</string>
+    <string name="sqlcrypt_recovery_reinstall_hint">Ha a letöltés nem elérhető, frissítse vagy telepítse újra az alkalmazást a Google Playről, vagy használja az önálló verziót a GitHubról vagy az F-Droidról.</string>
+    <string name="sqlcrypt_recovery_open_store_button">Megnyitás a Google Playben</string>
+    <string name="sqlcrypt_recovery_downloading">Titkosítási modul letöltése…</string>
     <string name="onboarding_no_backups_found">Nem találhatók biztonsági mentések.</string>
     <string name="onboarding_sync_accounts_available">Szinkronizálási fiókok érhetők el.</string>
     <string name="onboarding_no_sync_accounts_found">Nem találhatók szinkronizálási fiókok.</string>

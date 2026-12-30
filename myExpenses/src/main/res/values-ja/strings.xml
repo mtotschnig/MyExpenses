@@ -520,6 +520,12 @@
     <string name="onboarding_step_sync_title">クラウドバックエンドを選択</string>
     <string name="onboarding_sqlcrypt_download_title">暗号化モジュールをダウンロード</string>
     <string name="onboarding_sqlcrypt_download_message">データベースを暗号化するには暗号化モジュールをダウンロードする必要があります。今すぐダウンロードしますか？</string>
+    <string name="sqlcrypt_recovery_title">暗号化モジュールがありません</string>
+    <string name="sqlcrypt_recovery_message">データベースは暗号化されていますが、必要な暗号化モジュールがインストールされていません。データは安全に保護されており、モジュールをインストールすると再びアクセスできます。</string>
+    <string name="sqlcrypt_recovery_third_party_installer_hint">このアプリは Google Play 以外 (%s) からインストールまたは更新されたため、暗号化モジュールが含まれていない可能性があります。Google Play から更新または再インストールするか、GitHub または F-Droid のスタンドアロン版をご利用ください。</string>
+    <string name="sqlcrypt_recovery_reinstall_hint">ダウンロードできない場合は、Google Play からアプリを更新または再インストールするか、GitHub または F-Droid のスタンドアロン版をご利用ください。</string>
+    <string name="sqlcrypt_recovery_open_store_button">Google Play で開く</string>
+    <string name="sqlcrypt_recovery_downloading">暗号化モジュールをダウンロード中…</string>
     <string name="onboarding_no_backups_found">バックアップが見つかりませんでした。</string>
     <string name="onboarding_sync_accounts_available">同期アカウントが利用可能です。</string>
     <string name="onboarding_no_sync_accounts_found">同期アカウントが見つかりませんでした。</string>

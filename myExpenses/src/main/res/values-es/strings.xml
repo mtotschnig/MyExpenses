@@ -539,6 +539,12 @@
     <string name="onboarding_step_sync_title">Elegir servicio en la nube</string>
     <string name="onboarding_sqlcrypt_download_title">Descargar módulo de encriptación</string>
     <string name="onboarding_sqlcrypt_download_message">Encriptar la base de datos requiere descargar el módulo de encriptación. ¿Quieres descargarlo ahora?</string>
+    <string name="sqlcrypt_recovery_title">Falta el módulo de encriptación</string>
+    <string name="sqlcrypt_recovery_message">Tu base de datos está encriptada, pero el módulo de encriptación requerido no está instalado. Tus datos están seguros y podrás volver a acceder a ellos una vez que se instale el módulo.</string>
+    <string name="sqlcrypt_recovery_third_party_installer_hint">Esta aplicación se instaló o actualizó fuera de Google Play (%s), lo que puede omitir el módulo de encriptación. Actualízala o reinstálala desde Google Play, o usa la versión independiente de GitHub o F-Droid.</string>
+    <string name="sqlcrypt_recovery_reinstall_hint">Si la descarga no está disponible, actualiza o reinstala la aplicación desde Google Play, o usa la versión independiente de GitHub o F-Droid.</string>
+    <string name="sqlcrypt_recovery_open_store_button">Abrir en Google Play</string>
+    <string name="sqlcrypt_recovery_downloading">Descargando módulo de encriptación…</string>
     <string name="onboarding_no_backups_found">No se encontraron copias de seguridad.</string>
     <string name="onboarding_sync_accounts_available">Hay cuentas de sincronización disponibles.</string>
     <string name="onboarding_no_sync_accounts_found">No se encontraron cuentas de sincronización.</string>

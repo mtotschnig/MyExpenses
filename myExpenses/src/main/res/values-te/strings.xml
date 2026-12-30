@@ -121,6 +121,12 @@
     <string name="onboarding_step_sync_title">క్లౌడ్ బ్యాకెండ్ ఎంచుకోండి</string>
     <string name="onboarding_sqlcrypt_download_title">ఎన్‌క్రిప్షన్ మాడ్యూల్‌ను డౌన్‌లోడ్ చేయండి</string>
     <string name="onboarding_sqlcrypt_download_message">డేటాబేస్‌ను ఎన్‌క్రిప్ట్ చేయడానికి ఎన్‌క్రిప్షన్ మాడ్యూల్‌ను డౌన్‌లోడ్ చేయడం అవసరం. మీరు దీన్ని ఇప్పుడే డౌన్‌లోడ్ చేయాలనుకుంటున్నారా?</string>
+    <string name="sqlcrypt_recovery_title">ఎన్‌క్రిప్షన్ మాడ్యూల్ లేదు</string>
+    <string name="sqlcrypt_recovery_message">మీ డేటాబేస్ ఎన్‌క్రిప్ట్ చేయబడింది, కానీ అవసరమైన ఎన్‌క్రిప్షన్ మాడ్యూల్ ఇన్‌స్టాల్ చేయబడలేదు. మీ డేటా సురక్షితంగా ఉంది, మాడ్యూల్ ఇన్‌స్టాల్ అయిన తర్వాత మీరు దాన్ని మళ్లీ యాక్సెస్ చేయవచ్చు.</string>
+    <string name="sqlcrypt_recovery_third_party_installer_hint">ఈ యాప్ Google Play (%s) వెలుపల నుండి ఇన్‌స్టాల్ చేయబడింది లేదా అప్‌డేట్ చేయబడింది, దీనివల్ల ఎన్‌క్రిప్షన్ మాడ్యూల్ లేకపోవచ్చు. Google Play నుండి అప్‌డేట్ చేయండి లేదా మళ్లీ ఇన్‌స్టాల్ చేయండి, లేదా GitHub లేదా F-Droid నుండి స్వతంత్ర వెర్షన్‌ను ఉపయోగించండి.</string>
+    <string name="sqlcrypt_recovery_reinstall_hint">డౌన్‌లోడ్ అందుబాటులో లేకపోతే, Google Play నుండి యాప్‌ను అప్‌డేట్ చేయండి లేదా మళ్లీ ఇన్‌స్టాల్ చేయండి, లేదా GitHub లేదా F-Droid నుండి స్వతంత్ర వెర్షన్‌ను ఉపయోగించండి.</string>
+    <string name="sqlcrypt_recovery_open_store_button">Google Playలో తెరవండి</string>
+    <string name="sqlcrypt_recovery_downloading">ఎన్‌క్రిప్షన్ మాడ్యూల్‌ను డౌన్‌లోడ్ చేస్తోంది…</string>
     <string name="onboarding_no_backups_found">బ్యాకప్‌లు ఏవీ కనుగొనబడలేదు.</string>
     <string name="onboarding_sync_accounts_available">సమకాలీకరణ ఖాతాలు అందుబాటులో ఉన్నాయి.</string>
     <string name="onboarding_no_sync_accounts_found">సమకాలీకరణ ఖాతాలు ఏవీ కనుగొనబడలేదు.</string>

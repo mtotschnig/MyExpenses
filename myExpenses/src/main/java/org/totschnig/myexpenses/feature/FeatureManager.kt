@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.first
 import org.totschnig.myexpenses.MyApplication
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.activity.BaseActivity
+import org.totschnig.myexpenses.di.DataModule
 import org.totschnig.myexpenses.preference.PrefHandler
 import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.preference.enumValueOrDefault
@@ -267,12 +268,11 @@ abstract class FeatureManager {
 
     open fun initActivity(activity: Activity) {}
 
-    open fun isFeatureInstalled(feature: Feature, context: Context) =
-        if (feature == Feature.OCR) {
-            ocrFeature?.isAvailable(context) ?: false
-        } else {
-            true
-        }
+    open fun isFeatureInstalled(feature: Feature, context: Context) = when (feature) {
+        Feature.OCR -> ocrFeature?.isAvailable(context) ?: false
+        Feature.SQLCRYPT -> DataModule.isSqlCryptClassAvailable
+        else -> true
+    }
 
     open fun requestFeature(feature: Feature, context: Context) {
         if (feature == Feature.OCR) {

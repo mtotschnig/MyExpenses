@@ -584,6 +584,12 @@
     <string name="onboarding_step_sync_title">Alegeți serviciul cloud</string>
     <string name="onboarding_sqlcrypt_download_title">Descărcați modulul de criptare</string>
     <string name="onboarding_sqlcrypt_download_message">Criptarea bazei de date necesită descărcarea modulului de criptare. Doriți să îl descărcați acum?</string>
+    <string name="sqlcrypt_recovery_title">Lipsește modulul de criptare</string>
+    <string name="sqlcrypt_recovery_message">Baza dvs. de date este criptată, dar modulul de criptare necesar nu este instalat. Datele dvs. sunt în siguranță și le puteți accesa din nou după instalarea modulului.</string>
+    <string name="sqlcrypt_recovery_third_party_installer_hint">Această aplicație a fost instalată sau actualizată din afara Google Play (%s), ceea ce poate omite modulul de criptare. Actualizați sau reinstalați din Google Play, ori folosiți versiunea independentă de pe GitHub sau F-Droid.</string>
+    <string name="sqlcrypt_recovery_reinstall_hint">Dacă descărcarea nu este disponibilă, actualizați sau reinstalați aplicația din Google Play, ori folosiți versiunea independentă de pe GitHub sau F-Droid.</string>
+    <string name="sqlcrypt_recovery_open_store_button">Deschideți în Google Play</string>
+    <string name="sqlcrypt_recovery_downloading">Se descarcă modulul de criptare…</string>
     <string name="onboarding_no_backups_found">Nu s-au găsit copii de rezervă.</string>
     <string name="onboarding_sync_accounts_available">Sunt disponibile conturi de sincronizare.</string>
     <string name="onboarding_no_sync_accounts_found">Nu s-au găsit conturi de sincronizare.</string>

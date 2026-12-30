@@ -148,4 +148,23 @@ class DatabaseCurrencyContextTest {
             anyOrNull()
         )
     }
+
+    @Test
+    fun skipsDatabaseQueriesWhenSqlCryptIsMissing() {
+        whenever(prefHandler.getInt(PrefKey.CURRENT_VERSION, -1)).thenReturn(904)
+        whenever(application.isMissingSqlCrypt).thenReturn(true)
+
+        currencyContext.preload()
+        val unit = currencyContext["USD"]
+
+        assertThat(unit.code).isEqualTo("USD")
+        assertThat(unit.databaseId).isEqualTo(-1L)
+        verify(contentResolver, never()).query(
+            any(),
+            anyOrNull(),
+            anyOrNull(),
+            anyOrNull(),
+            anyOrNull()
+        )
+    }
 }

@@ -67,6 +67,7 @@ import org.totschnig.myexpenses.model.CrStatus
 import org.totschnig.myexpenses.provider.KEY_COMMODITY
 import org.totschnig.myexpenses.provider.KEY_CURRENCY
 import org.totschnig.myexpenses.provider.KEY_SORT_KEY
+import org.totschnig.myexpenses.supportsSqlCryptRecovery
 import org.totschnig.myexpenses.util.ads.AdHandlerV2
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler.Companion.report
 import org.totschnig.myexpenses.viewmodel.CurrencyViewModel
@@ -157,6 +158,11 @@ class MyExpensesV2 :
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (supportsSqlCryptRecovery && requireApplication().isMissingSqlCrypt) {
+            startActivity(OnboardingActivity.createSqlCryptRecoveryIntent(this))
+            finish()
+            return
+        }
         initLocaleContext()
 
         viewModel = ViewModelProvider(this)[modelClass]

@@ -372,6 +372,12 @@
     <string name="onboarding_step_sync_title">Выбраць воблачнае сховішча</string>
     <string name="onboarding_sqlcrypt_download_title">Спампаваць модуль шыфравання</string>
     <string name="onboarding_sqlcrypt_download_message">Для шыфравання базы дадзеных неабходна спампаваць модуль шыфравання. Спампаваць яго зараз?</string>
+    <string name="sqlcrypt_recovery_title">Адсутнічае модуль шыфравання</string>
+    <string name="sqlcrypt_recovery_message">Ваша база дадзеных зашыфравана, але неабходны модуль шыфравання не ўсталяваны. Вашы дадзеныя ў бяспецы, і вы зможаце зноў атрымаць да іх доступ пасля ўсталявання модуля.</string>
+    <string name="sqlcrypt_recovery_third_party_installer_hint">Гэта праграма была ўсталявана або абноўлена па-за Google Play (%s), з-за чаго модуль шыфравання можа адсутнічаць. Абнавіце або пераўсталюйце праграму з Google Play, або выкарыстоўвайце аўтаномную зборку з GitHub ці F-Droid.</string>
+    <string name="sqlcrypt_recovery_reinstall_hint">Калі спампоўка недаступная, абнавіце або пераўсталюйце праграму з Google Play, або выкарыстоўвайце аўтаномную зборку з GitHub ці F-Droid.</string>
+    <string name="sqlcrypt_recovery_open_store_button">Адкрыць у Google Play</string>
+    <string name="sqlcrypt_recovery_downloading">Спампоўка модуля шыфравання…</string>
     <string name="onboarding_no_backups_found">Рэзервовыя копіі не знойдзены.</string>
     <string name="onboarding_sync_accounts_available">Даступныя ўліковыя запісы сінхранізацыі.</string>
     <string name="onboarding_no_sync_accounts_found">Уліковыя запісы сінхранізацыі не знойдзены.</string>

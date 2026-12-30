@@ -501,6 +501,12 @@
     <string name="onboarding_step_sync_title">Vælg skylager</string>
     <string name="onboarding_sqlcrypt_download_title">Download krypteringsmodul</string>
     <string name="onboarding_sqlcrypt_download_message">Kryptering af databasen kræver download af krypteringsmodulet. Vil du downloade det nu?</string>
+    <string name="sqlcrypt_recovery_title">Krypteringsmodul mangler</string>
+    <string name="sqlcrypt_recovery_message">Din database er krypteret, men det påkrævede krypteringsmodul er ikke installeret. Dine data er sikre, og du kan få adgang til dem igen, når modulet er installeret.</string>
+    <string name="sqlcrypt_recovery_third_party_installer_hint">Denne app blev installeret eller opdateret uden for Google Play (%s), hvilket kan udelade krypteringsmodulet. Opdater eller geninstaller fra Google Play, eller brug den selvstændige version fra GitHub eller F-Droid.</string>
+    <string name="sqlcrypt_recovery_reinstall_hint">Hvis download ikke er tilgængelig, skal du opdatere eller geninstallere appen fra Google Play, eller bruge den selvstændige version fra GitHub eller F-Droid.</string>
+    <string name="sqlcrypt_recovery_open_store_button">Åbn i Google Play</string>
+    <string name="sqlcrypt_recovery_downloading">Downloader krypteringsmodul…</string>
     <string name="onboarding_no_backups_found">Ingen sikkerhedskopier fundet.</string>
     <string name="onboarding_sync_accounts_available">Synkroniseringskonti er tilgængelige.</string>
     <string name="onboarding_no_sync_accounts_found">Ingen synkroniseringskonti fundet.</string>

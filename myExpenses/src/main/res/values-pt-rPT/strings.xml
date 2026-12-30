@@ -512,6 +512,12 @@
     <string name="onboarding_step_sync_title">Escolher serviço na nuvem</string>
     <string name="onboarding_sqlcrypt_download_title">Transferir módulo de encriptação</string>
     <string name="onboarding_sqlcrypt_download_message">Encriptar a base de dados requer transferir o módulo de encriptação. Pretende transferi-lo agora?</string>
+    <string name="sqlcrypt_recovery_title">Módulo de encriptação em falta</string>
+    <string name="sqlcrypt_recovery_message">A sua base de dados está encriptada, mas o módulo de encriptação necessário não está instalado. Os seus dados estão seguros e poderá voltar a aceder-lhes assim que o módulo for instalado.</string>
+    <string name="sqlcrypt_recovery_third_party_installer_hint">Esta aplicação foi instalada ou atualizada fora do Google Play (%s), o que pode omitir o módulo de encriptação. Atualize ou reinstale a partir do Google Play, ou utilize a versão autónoma do GitHub ou F-Droid.</string>
+    <string name="sqlcrypt_recovery_reinstall_hint">Se a transferência não estiver disponível, atualize ou reinstale a aplicação a partir do Google Play, ou utilize a versão autónoma do GitHub ou F-Droid.</string>
+    <string name="sqlcrypt_recovery_open_store_button">Abrir no Google Play</string>
+    <string name="sqlcrypt_recovery_downloading">A transferir o módulo de encriptação…</string>
     <string name="onboarding_no_backups_found">Nenhum backup encontrado.</string>
     <string name="onboarding_sync_accounts_available">Existem contas de sincronização disponíveis.</string>
     <string name="onboarding_no_sync_accounts_found">Nenhuma conta de sincronização encontrada.</string>

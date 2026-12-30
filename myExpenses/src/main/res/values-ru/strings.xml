@@ -551,6 +551,12 @@
     <string name="onboarding_step_sync_title">Выбрать облачное хранилище</string>
     <string name="onboarding_sqlcrypt_download_title">Загрузить модуль шифрования</string>
     <string name="onboarding_sqlcrypt_download_message">Для шифрования базы данных требуется загрузить модуль шифрования. Загрузить его сейчас?</string>
+    <string name="sqlcrypt_recovery_title">Отсутствует модуль шифрования</string>
+    <string name="sqlcrypt_recovery_message">Ваша база данных зашифрована, но необходимый модуль шифрования не установлен. Ваши данные в безопасности, и вы снова получите к ним доступ после установки модуля.</string>
+    <string name="sqlcrypt_recovery_third_party_installer_hint">Это приложение было установлено или обновлено вне Google Play (%s), из-за чего модуль шифрования может отсутствовать. Обновите или переустановите приложение из Google Play, либо используйте автономную сборку с GitHub или F-Droid.</string>
+    <string name="sqlcrypt_recovery_reinstall_hint">Если загрузка недоступна, обновите или переустановите приложение из Google Play, либо используйте автономную сборку с GitHub или F-Droid.</string>
+    <string name="sqlcrypt_recovery_open_store_button">Открыть в Google Play</string>
+    <string name="sqlcrypt_recovery_downloading">Загрузка модуля шифрования…</string>
     <string name="onboarding_no_backups_found">Резервные копии не найдены.</string>
     <string name="onboarding_sync_accounts_available">Доступны счета для синхронизации.</string>
     <string name="onboarding_no_sync_accounts_found">Счета для синхронизации не найдены.</string>
