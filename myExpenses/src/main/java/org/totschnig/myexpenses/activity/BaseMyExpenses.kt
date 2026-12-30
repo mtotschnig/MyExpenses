@@ -148,6 +148,7 @@ import org.totschnig.myexpenses.viewmodel.UpgradeHandlerViewModel
 import org.totschnig.myexpenses.viewmodel.data.AggregateAccount
 import org.totschnig.myexpenses.viewmodel.data.BaseAccount
 import org.totschnig.myexpenses.viewmodel.data.FullAccount
+import org.totschnig.myexpenses.viewmodel.data.HeaderData
 import org.totschnig.myexpenses.viewmodel.data.HeaderDataEmpty
 import org.totschnig.myexpenses.viewmodel.data.HeaderRow
 import org.totschnig.myexpenses.viewmodel.data.PageAccount
@@ -1679,7 +1680,7 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> :
         }
 
         val headerData =
-            remember(account.queryKey, account.openingBalance) { viewModel.headerData(account) }
+            remember(account.headerDataKey) { viewModel.headerData(account) }
 
         val isProcessingFilter = remember { mutableStateOf(false) }
 
@@ -1778,7 +1779,8 @@ abstract class BaseMyExpenses<T : MyExpensesViewModel> :
                     TransactionList(
                         modifier = Modifier.weight(1f),
                         lazyPagingItems = lazyPagingItems,
-                        headerData = headerData,
+                        headerData = (headerData as? HeaderData)?.copy(account = account)
+                            ?: headerData,
                         budgetData = remember(account.grouping) { viewModel.budgetData(account) }
                             .collectAsState(null),
                         selectionHandler = if (modificationAllowed) {

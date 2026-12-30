@@ -234,9 +234,7 @@ class MyExpensesV2 :
                         val currentPageAccount =
                             currentAccountFromState?.toPageAccount(this@MyExpensesV2)
                         val currentHeaderDataState = remember(
-                            currentPageAccount?.queryKey,
-                            currentPageAccount?.openingBalance,
-                            currentPageAccount?.currency,
+                            currentPageAccount?.headerDataKey,
                             currentPageAccount?.isPortfolio
                         ) {
                             currentPageAccount?.takeIf { !it.isPortfolio }?.let {

@@ -436,13 +436,7 @@ open class MyExpensesViewModel(
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribedWithTimeout, SumInfo.EMPTY)
     }
 
-    private data class HeaderDataKey(
-        val queryKey: Any,
-        val openingBalance: Long,
-        val currency: String
-    )
-
-    private val headerDataCache = mutableMapOf<HeaderDataKey, StateFlow<HeaderDataResult>>()
+    private val headerDataCache = mutableMapOf<Any, StateFlow<HeaderDataResult>>()
 
     @OptIn(ExperimentalCoroutinesApi::class)
     private fun buildHeaderData(account: PageAccount) =
@@ -601,9 +595,7 @@ open class MyExpensesViewModel(
         }
 
     fun headerData(account: PageAccount): StateFlow<HeaderDataResult> =
-        headerDataCache.getOrPut(
-            HeaderDataKey(account.queryKey, account.openingBalance, account.currency)
-        ) {
+        headerDataCache.getOrPut(account.headerDataKey) {
             buildHeaderData(account)
         }
 

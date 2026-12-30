@@ -678,13 +678,18 @@ class MyExpensesViewModelTest : BaseViewModelTest() {
         )
         val sameKeyDifferentBalance = pageAccount.copy(currentBalance = 999L)
         val differentOpeningBalance = pageAccount.copy(openingBalance = openingBalance + 1)
+        val differentCurrency = pageAccount.copy(
+            currencyUnit = CurrencyUnit("USD", "$", 2)
+        )
 
         val first = viewModel.headerData(pageAccount)
         val second = viewModel.headerData(sameKeyDifferentBalance)
         val third = viewModel.headerData(differentOpeningBalance)
+        val fourth = viewModel.headerData(differentCurrency)
 
         assertThat(first).isSameInstanceAs(second)
         assertThat(first).isNotSameInstanceAs(third)
+        assertThat(first).isNotSameInstanceAs(fourth)
     }
 
     companion object {
