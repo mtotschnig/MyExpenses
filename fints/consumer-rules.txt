@@ -22,6 +22,8 @@
 -keep class org.kapott.hbci.comm.FilterBase64 { *; }
 -keep class org.kapott.hbci.GV.GVKUmsAll { *; }
 -keep class org.kapott.hbci.GV.GVKUmsAllCamt { *; }
+-keep class org.kapott.hbci.GV.GVKreditkartenUmsatzDK { *; }
+-keep class org.kapott.hbci.GV.GVKreditkartenUmsatzHK { *; }
 -keep class org.kapott.hbci.GV.GVTAN2Step { *; }
 -keep class org.kapott.hbci.GV.parsers.** { *; }
 -keep class com.sun.xml.bind.** { *; }

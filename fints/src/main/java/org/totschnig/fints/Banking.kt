@@ -10,6 +10,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -38,7 +39,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FabPosition
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
@@ -101,10 +101,15 @@ import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 /**
  * Geschäftsvorfall
  */
-enum class GV(val jobName: String, val bpdName: String) {
+enum class GV(
+    val jobName: String,
+    val bpdName: String,
+    val isCreditCard: Boolean = false
+) {
     HKCAZ("KUmsAllCamt", "KUmsZeitCamt"),
     HKKAZ("KUmsAll", "KUmsZeit"),
-    DKKKU("KreditkartenUmsatz", "KreditkartenUmsatz")
+    HKKKU("KreditkartenUmsatzHK", "KreditkartenUmsatzHK", isCreditCard = true),
+    DKKKU("KreditkartenUmsatzDK", "KreditkartenUmsatzDK", isCreditCard = true)
 }
 
 @Parcelize
@@ -129,7 +134,6 @@ class Banking : ProtectedFragmentActivity() {
         Done
     }
 
-    @OptIn(ExperimentalMaterial3Api::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         DaggerFinTSComponent.builder().appComponent((application as MyApplication).appComponent)
@@ -402,6 +406,7 @@ class Banking : ProtectedFragmentActivity() {
             DialogState.CredentialsForFetch,
             DialogState.CredentialsForSync -> {
                 val autofillManager = LocalAutofillManager.current
+
                 fun onConfirm() {
                     autofillManager?.commit()
                     when (dialogState) {
@@ -590,10 +595,10 @@ internal fun AccountSelectionContent(
                 null
             } else {
                 val standardGV =
-                    if (supportedGvs.contains(GV.DKKKU) && account.first.isCreditCardAccount) {
-                        GV.DKKKU
+                    if (account.first.isCreditCardAccount) {
+                        supportedGvs.firstOrNull { it.isCreditCard } ?: supportedGvs.first()
                     } else {
-                        supportedGvs.first()
+                        supportedGvs.firstOrNull { !it.isCreditCard } ?: supportedGvs.first()
                     }
                 account.second?.let {
                     AccountImportConfig(
@@ -604,7 +609,7 @@ internal fun AccountSelectionContent(
                     AccountImportConfig(gv = standardGV)
                 }
             },
-            targetOptions = targetOptions.filter { (id) ->
+            targetOptions = targetOptions.filter { [id] ->
                 id == 0L ||
                     selectedAccounts.none { it.key != index && it.value.targetAccountId == id }
             }
@@ -868,16 +873,15 @@ fun AccountRow(
 
                         isSupported -> {
                             if (showAdvancedOptions) {
-                                Row(
+                                FlowRow(
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .selectableGroup(),
-                                    verticalAlignment = Alignment.CenterVertically
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                                 ) {
                                     supportedGvs.forEach { protocol ->
                                         Row(
                                             modifier = Modifier
-                                                .weight(1f)
                                                 .selectable(
                                                     selected = (protocol == config.gv),
                                                     onClick = {
@@ -893,10 +897,7 @@ fun AccountRow(
                                                 selected = (protocol == config.gv),
                                                 onClick = null
                                             )
-                                            Text(
-                                                text = protocol.name,
-                                                modifier = Modifier.weight(1f)
-                                            )
+                                            Text(text = protocol.name)
                                         }
                                     }
                                 }

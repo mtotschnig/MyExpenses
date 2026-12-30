@@ -542,7 +542,7 @@ class BankingViewModel(application: Application) : ContentResolvingAndroidViewMo
                             setParam("my", konto)
                             log("Setting my param to $konto")
                             setStartParam(accountInformation.lastSynced!!)
-                            if (gv == GV.DKKKU) {
+                            if (gv.isCreditCard) {
                                 if (!setCreditCardParameters(konto)) {
                                     error("Das Kreditkartenkonto besitzt keine Kartennummer")
                                     _workState.value = WorkState.Abort
@@ -665,7 +665,7 @@ class BankingViewModel(application: Application) : ContentResolvingAndroidViewMo
         GV.entries.filter { bpd.supports(it) }
 
     private fun Properties.supports(gv: GV) = stringPropertyNames().any {
-        it.matches(Regex("""Params[^.]*\.${gv.bpdName}[^.]*\.SegHead\.version"""))
+        it.matches(Regex("""Params[^.]*\.${gv.bpdName}Par[^.]*\.SegHead\.version"""))
     }
 
     fun importAccounts(
@@ -704,7 +704,7 @@ class BankingViewModel(application: Application) : ContentResolvingAndroidViewMo
                     umsatzJob.setParam("my", kontoParam)
 
                     startDate?.let { umsatzJob.setStartParam(startDate) }
-                    if (targetAccountConfig.gv == GV.DKKKU) {
+                    if (targetAccountConfig.gv.isCreditCard) {
                         if (!umsatzJob.setCreditCardParameters(konto)) {
                             error("Das Kreditkartenkonto besitzt keine Kartennummer")
                             return@doHBCI
@@ -752,7 +752,7 @@ class BankingViewModel(application: Application) : ContentResolvingAndroidViewMo
                             val accountType =
                                 repository.findAccountType(
                                     (
-                                        if (targetAccountConfig.gv == GV.DKKKU) {
+                                        if (targetAccountConfig.gv.isCreditCard) {
                                             AccountType.CCARD
                                         } else {
                                             AccountType.BANK
