@@ -5,11 +5,11 @@ import java.util.Date
 import org.totschnig.myexpenses.model.AccountType
 import org.totschnig.myexpenses.model.CurrencyUnit
 import org.totschnig.myexpenses.model.Money
-import org.totschnig.myexpenses.model.PREDEFINED_NAME_CASH
+import org.totschnig.myexpenses.model.PREDEFINED_NAME_BANK
 import org.totschnig.myexpenses.model2.Account
 
 data class ImportAccount(
-    val type: String? = PREDEFINED_NAME_CASH,
+    val type: String = PREDEFINED_NAME_BANK,
     val memo: String = "",
     val desc: String = "",
     val openingBalance: BigDecimal = BigDecimal.ZERO,
@@ -34,7 +34,9 @@ data class ImportAccount(
         private var transactions: MutableList<ImportTransaction.Builder> = mutableListOf()
 
         fun type(type: String) = apply {
-            this.type = AccountType.qif2Internal(type)
+            AccountType.qif2Internal(type)?.let {
+                this.type = it
+            }
         }
 
         fun typeInternal(type: String) = apply {
@@ -52,7 +54,7 @@ data class ImportAccount(
             apply { transactions.add(transaction) }
 
         fun build() = ImportAccount(
-            type = type,
+            type = type ?: PREDEFINED_NAME_BANK,
             memo = memo ?: "",
             desc = desc ?: "",
             openingBalance = openingBalance ?: BigDecimal.ZERO,

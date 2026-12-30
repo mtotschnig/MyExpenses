@@ -87,7 +87,13 @@ data class AccountType(
             qifToInternalMap["Oth L"] = PREDEFINED_NAME_LIABILITY
         }
 
-        fun qif2Internal(qifName: String) = qifToInternalMap[qifName]
+        fun qif2Internal(qifName: String): String? =
+            qifName.trim().let { trimmed ->
+                qifToInternalMap[trimmed]
+                    ?: qifToInternalMap.entries.find {
+                        it.key.equals(trimmed, ignoreCase = true)
+                    }?.value
+            }
 
         val CASH = AccountType(
             name = PREDEFINED_NAME_CASH,

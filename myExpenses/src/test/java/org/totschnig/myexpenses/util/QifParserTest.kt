@@ -807,6 +807,102 @@ class QifParserTest {
         )
     }
 
+    @Test
+    fun should_default_account_type_to_bank_when_missing() {
+        parseQif(
+            """
+                !Account
+                NMy Account
+                ^
+            """.trimIndent()
+        )
+        Assert.assertEquals(1, p.accounts.size.toLong())
+        Assert.assertEquals("My Account", p.accounts[0].memo)
+        p.accounts[0].assertAccountType(AccountType.BANK)
+    }
+
+    @Test
+    fun should_default_account_type_to_bank_for_unknown_type() {
+        parseQif(
+            """
+                !Account
+                NMy Checking
+                TChecking
+                ^
+            """.trimIndent()
+        )
+        Assert.assertEquals(1, p.accounts.size.toLong())
+        p.accounts[0].assertAccountType(AccountType.BANK)
+
+        parseQif(
+            """
+                !Type:Port
+                D08/02/2011
+                T10.00
+                ^
+            """.trimIndent()
+        )
+        Assert.assertEquals(1, p.accounts.size.toLong())
+        p.accounts[0].assertAccountType(AccountType.BANK)
+    }
+
+    @Test
+    fun should_use_transaction_section_type_when_account_type_is_unknown() {
+        parseQif(
+            """
+                !Account
+                NWallet
+                TUnknown
+                ^
+                !Type:Cash
+                D08/02/2011
+                T10.00
+                ^
+            """.trimIndent()
+        )
+        Assert.assertEquals(1, p.accounts.size.toLong())
+        p.accounts[0].assertAccountType(AccountType.CASH)
+    }
+
+    @Test
+    fun should_parse_account_types_case_insensitively() {
+        parseQif(
+            """
+                !Option:AutoSwitch
+                !Account
+                NAcc1
+                Tcash
+                ^
+                NAcc2
+                TBANK
+                ^
+                NAcc3
+                Tccard
+                ^
+                NAcc4
+                TINVST
+                ^
+                NAcc5
+                Toth a
+                ^
+                NAcc6
+                TOTH L
+                ^
+                NAcc7
+                ^
+                !Clear:AutoSwitch
+            """.trimIndent()
+        )
+        Assert.assertEquals(7, p.accounts.size.toLong())
+        p.accounts[0].assertAccountType(AccountType.CASH)
+        p.accounts[1].assertAccountType(AccountType.BANK)
+        p.accounts[2].assertAccountType(AccountType.CCARD)
+        p.accounts[3].assertAccountType(AccountType.INVESTMENT)
+        p.accounts[4].assertAccountType(AccountType.ASSET)
+        p.accounts[5].assertAccountType(AccountType.LIABILITY)
+        p.accounts[6].assertAccountType(AccountType.BANK)
+    }
+
     private fun parseQif(fileContent: String, dateFormat: QifDateFormat = QifDateFormat.EU) {
         val r = QifBufferedReader(
             BufferedReader(

@@ -64,7 +64,7 @@ class CSVParser(
         val columnIndexStatus = columnToFieldMap.indexOf(R.string.status)
         val columnIndexNumber = columnToFieldMap.indexOf(R.string.reference_number)
         val columnIndexSplit = columnToFieldMap.indexOf(R.string.split_transaction)
-        val defaultAccount = ImportAccount.Builder()
+        val defaultAccount = ImportAccount.Builder().typeInternal(type.name)
 
         var isSplitParent = false
         var isSplitPart = false
