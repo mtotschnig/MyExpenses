@@ -35,7 +35,7 @@ import org.totschnig.myexpenses.sync.json.TransactionChange
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import timber.log.Timber
 
-const val DATABASE_VERSION = 197
+const val DATABASE_VERSION = 198
 
 private const val RAISE_UPDATE_SEALED_DEBT = "SELECT RAISE (FAIL, 'attempt to update sealed debt');"
 private const val RAISE_INCONSISTENT_CATEGORY_HIERARCHY =
@@ -1562,6 +1562,31 @@ abstract class BaseTransactionDatabase(
 
     fun SupportSQLiteDatabase.upgradeTo197() {
         partyDebtSyncSchema().forEach { execSQL(it) }
+    }
+
+    fun SupportSQLiteDatabase.upgradeTo198(refreshTriggers: Boolean) {
+        if (refreshTriggers) {
+            partyDebtSyncSchema().filter { it.startsWith("CREATE TRIGGER ") }.forEach { sql ->
+                val name = sql.removePrefix("CREATE TRIGGER ").substringBefore(' ')
+                execSQL("DROP TRIGGER IF EXISTS $name")
+                execSQL(sql)
+            }
+        }
+        execSQL(
+            """CREATE TABLE party_debt_scope (
+                backend TEXT NOT NULL REFERENCES $TABLE_PARTY_DEBT_SYNC(backend) ON DELETE CASCADE,
+                kind TEXT NOT NULL,
+                uuid TEXT NOT NULL,
+                PRIMARY KEY (backend, kind, uuid)
+            )"""
+        )
+        execSQL(
+            """CREATE TRIGGER keep_edited_legacy_party AFTER UPDATE ON payee
+                WHEN NOT EXISTS (SELECT 1 FROM _sync_state)
+                BEGIN
+                    DELETE FROM party_debt_scope WHERE kind='legacy' AND uuid=new.party_uuid;
+                END"""
+        )
     }
 
     protected fun SupportSQLiteDatabase.createOrRefreshAccountTriggers() {

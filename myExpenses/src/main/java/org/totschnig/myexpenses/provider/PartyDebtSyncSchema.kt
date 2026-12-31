@@ -6,7 +6,9 @@ private const val NEW_UUID = """lower(hex(randomblob(4)) || '-' || hex(randomblo
     '-' || substr('89ab', 1 + (random() & 3), 1) || substr(hex(randomblob(2)), 2) ||
     '-' || hex(randomblob(6)))"""
 
-private const val LOCAL_EDIT = "NOT EXISTS (SELECT 1 FROM $TABLE_SYNC_STATE)"
+// Status 0 suppresses only account triggers during a local compound operation. A nested
+// incoming sync (status 1) must still suppress the shared journal.
+private const val LOCAL_EDIT = "NOT EXISTS (SELECT 1 FROM $TABLE_SYNC_STATE WHERE status IS NOT 0)"
 private const val TRACKING =
     "$LOCAL_EDIT AND EXISTS (SELECT 1 FROM $TABLE_PARTY_DEBT_SYNC WHERE enabled=1)"
 

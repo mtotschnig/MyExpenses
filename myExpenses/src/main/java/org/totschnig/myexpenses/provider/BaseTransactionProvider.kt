@@ -114,6 +114,7 @@ fun Uri.Builder.appendBooleanQueryParameter(key: String): Uri.Builder =
     appendQueryParameter(key, "1")
 
 object SyncContract {
+    const val METHOD_PARTY_DEBT = "partyDebtSync"
     const val METHOD_APPLY_CHANGES = "applyChangesFromFile"
     private const val FILE_NAME = "pending_sync.json"
 
@@ -2462,7 +2463,7 @@ abstract class BaseTransactionProvider : ContentProvider() {
 
         return try {
             beginTransaction()
-            pauseChangeTrigger(this)
+            val pause = pauseChangeTrigger(this, callerIsNotSyncAdapter)
             // set equivalent amounts based on parents rate
             execSQL(
                 """WITH parent AS (SELECT 1.0 * $KEY_EQUIVALENT_AMOUNT / $KEY_AMOUNT AS rate FROM $TABLE_TRANSACTIONS ${
@@ -2501,7 +2502,7 @@ abstract class BaseTransactionProvider : ContentProvider() {
             // parent is deleted
             val parentDeleteCount =
                 delete(TABLE_TRANSACTIONS, "$KEY_ROWID = ?", arrayOf(transactionId))
-            resumeChangeTrigger(this)
+            resumeChangeTrigger(this, pause)
             setTransactionSuccessful()
             partUpdateCount + parentDeleteCount
         } finally {
@@ -2983,8 +2984,10 @@ abstract class BaseTransactionProvider : ContentProvider() {
         db.beginTransaction()
         return try {
             pauseChangeTrigger(db)
-            changes.forEach {
-                applyBatch(handler.collectOperations(it))
+            db.withManagedDebts(accountId) {
+                changes.forEach {
+                    applyBatch(handler.collectOperations(it))
+                }
             }
             resumeChangeTrigger(db)
             db.setTransactionSuccessful()

@@ -30,7 +30,7 @@ fun SupportSQLiteDatabase.unarchive(
     val accountIdSubSelect = subSelectTemplate(KEY_ACCOUNTID)
 
     return safeUpdateWithSealed {
-        TransactionProvider.pauseChangeTrigger(this)
+        val pause = TransactionProvider.pauseChangeTrigger(this, callerIsNotSyncAdapter)
         // parts are promoted to independence
         execSQL(
             "UPDATE $TABLE_TRANSACTIONS SET $KEY_PARENTID = null, $KEY_STATUS = $STATUS_NONE WHERE $KEY_PARENTID = $rowIdSubSelect ",
@@ -50,7 +50,7 @@ fun SupportSQLiteDatabase.unarchive(
         }
         // parent is deleted
         val count = delete(TABLE_TRANSACTIONS, "$KEY_UUID = ?", arrayOf(uuid))
-        TransactionProvider.resumeChangeTrigger(this)
+        TransactionProvider.resumeChangeTrigger(this, pause)
         count
     }
 }

@@ -480,6 +480,7 @@ public class TransactionDatabase extends BaseTransactionDatabase {
 
     insertNullRows(db);
     upgradeTo197(db);
+    upgradeTo198(db, false);
 
     db.execSQL(PRICES_CREATE);
     db.execSQL(getPRIORITIZED_PRICES_CREATE());
@@ -2158,6 +2159,10 @@ public class TransactionDatabase extends BaseTransactionDatabase {
 
       if (oldVersion < 197) {
         upgradeTo197(db);
+      }
+
+      if (oldVersion < 198) {
+        upgradeTo198(db, oldVersion == 197);
       }
 
       TransactionProvider.resumeChangeTrigger(db);

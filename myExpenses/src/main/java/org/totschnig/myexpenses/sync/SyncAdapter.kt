@@ -65,6 +65,7 @@ import org.totschnig.myexpenses.provider.KEY_UUID
 import org.totschnig.myexpenses.provider.KEY_VALUE
 import org.totschnig.myexpenses.provider.NULL_CHANGE_INDICATOR
 import org.totschnig.myexpenses.provider.NULL_ROW_ID
+import org.totschnig.myexpenses.provider.PartyDebtPass
 import org.totschnig.myexpenses.provider.TABLE_TRANSACTIONS
 import org.totschnig.myexpenses.provider.TransactionProvider
 import org.totschnig.myexpenses.provider.appendBooleanQueryParameter
@@ -204,6 +205,11 @@ class SyncAdapter @JvmOverloads constructor(
                         )
                     ) {
                         return@runBlocking
+                    }
+                    val shared = if (extras.getBoolean(KEY_RESET_REMOTE_ACCOUNT)) {
+                        null
+                    } else {
+                        PartyDebtPass.start(account.name, backend.partyDebtStore, provider)
                     }
                     val selectionArgs: Array<String>
                     var selection = "$KEY_SYNC_ACCOUNT_NAME = ?"
@@ -569,8 +575,14 @@ class SyncAdapter @JvmOverloads constructor(
                                         break
                                     }
                                 }
+                                if (completedWithoutError) {
+                                    instanceFromDb.uuid?.let {
+                                        shared?.completed(it, lastSyncedRemote)
+                                    }
+                                }
                             } while (cursor.moveToNext())
                         }
+                        shared?.finish(cursor.count, context.cacheDir, syncResult)
                     }
                 }
             }
