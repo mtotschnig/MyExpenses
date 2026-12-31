@@ -1481,7 +1481,6 @@ fun Repository.groupToSplitTransaction(ids: LongArray): Result<Boolean> {
                     ContentProviderOperation.newUpdate(TRANSACTIONS_URI)
                         .withValues(
                             ContentValues().apply {
-                                put(KEY_CR_STATUS, CrStatus.UNRECONCILED.name)
                                 put(KEY_DATE, parent.date)
                                 putNull(KEY_PAYEEID)
                             }

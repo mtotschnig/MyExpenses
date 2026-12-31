@@ -205,7 +205,7 @@ abstract class ImportDataViewModel(application: Application) :
                 null
             },
             splitParts = splits?.map {
-                it.toTransaction(a, currencyUnit, autofill)
+                it.copy(status = status).toTransaction(a, currencyUnit, autofill)
             }
         )
     }

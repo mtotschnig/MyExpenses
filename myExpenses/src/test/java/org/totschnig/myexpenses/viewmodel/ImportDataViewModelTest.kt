@@ -322,15 +322,60 @@ class ImportDataViewModelTest : BaseTestWithRepository() {
             assertThat(
                 parts!!.count { (data, _, _) ->
                     data.amount == 500L && data.comment == "Comment 1" &&
-                        data.categoryId == category1
+                        data.categoryId == category1 && data.crStatus == CrStatus.RECONCILED
                 }
             ).isEqualTo(1)
             assertThat(
                 parts.count { (data, _, _) ->
                     data.amount == 500L && data.comment == "Comment 2" &&
-                        data.categoryId == category2
+                        data.categoryId == category2 && data.crStatus == CrStatus.RECONCILED
                 }
             ).isEqualTo(1)
+        }
+    }
+
+    @Test
+    fun insertSplitTransactionPropagatesParentStatusWhenPartsHaveNullStatus() {
+        val importAccounts = listOf(
+            ImportAccount.Builder()
+                .memo("test_null_split_status")
+                .addTransaction(
+                    ImportTransaction.Builder()
+                        .date(Date())
+                        .amount(BigDecimal.TEN)
+                        .memo("Split parent")
+                        .status("X")
+                        .addSplit(
+                            ImportTransaction.Builder()
+                                .amount(BigDecimal(6))
+                                .memo("Part 1")
+                                .category("Grocery")
+                        )
+                        .addSplit(
+                            ImportTransaction.Builder()
+                                .amount(BigDecimal(4))
+                                .memo("Part 2")
+                                .category("Sports")
+                        )
+                )
+                .build()
+        )
+
+        viewModel.insertAccounts(importAccounts, testCurrency, uri)
+        val account = repository.findAnyOpenByLabel("test_null_split_status")!!
+        runBlocking {
+            viewModel.insertCategories(
+                setOf(CategoryInfo("Grocery"), CategoryInfo("Sports")),
+                false
+            )
+            viewModel.insertTransactions(importAccounts, testCurrency, false)
+            val parent = repository.loadTransactions(account).single()
+            val splitTransaction = repository.loadTransaction(parent.id)
+            assertThat(splitTransaction.data.crStatus).isEqualTo(CrStatus.RECONCILED)
+            assertThat(splitTransaction.splitParts).hasSize(2)
+            splitTransaction.splitParts!!.forEach { part ->
+                assertThat(part.data.crStatus).isEqualTo(CrStatus.RECONCILED)
+            }
         }
     }
 

@@ -35,7 +35,7 @@ import org.totschnig.myexpenses.sync.json.TransactionChange
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import timber.log.Timber
 
-const val DATABASE_VERSION = 195
+const val DATABASE_VERSION = 196
 
 private const val RAISE_UPDATE_SEALED_DEBT = "SELECT RAISE (FAIL, 'attempt to update sealed debt');"
 private const val RAISE_INCONSISTENT_CATEGORY_HIERARCHY =
@@ -1533,6 +1533,31 @@ abstract class BaseTransactionDatabase(
 
     fun SupportSQLiteDatabase.upgradeTo195() {
         createOrRefreshAccountMetadataTrigger()
+    }
+
+    fun SupportSQLiteDatabase.upgradeTo196() {
+        repairWithSealedAccountsAndDebts {
+            execSQL(
+                """
+                UPDATE $TABLE_TRANSACTIONS
+                SET $KEY_CR_STATUS = (
+                    SELECT parent.$KEY_CR_STATUS
+                    FROM $TABLE_TRANSACTIONS parent
+                    WHERE parent.$KEY_ROWID = $TABLE_TRANSACTIONS.$KEY_PARENTID
+                )
+                WHERE $KEY_PARENTID IN (
+                    SELECT $KEY_ROWID
+                    FROM $TABLE_TRANSACTIONS
+                    WHERE $KEY_CATID = $SPLIT_CATID AND $KEY_STATUS != $STATUS_ARCHIVE
+                )
+                AND $KEY_CR_STATUS != (
+                    SELECT parent.$KEY_CR_STATUS
+                    FROM $TABLE_TRANSACTIONS parent
+                    WHERE parent.$KEY_ROWID = $TABLE_TRANSACTIONS.$KEY_PARENTID
+                )
+                """.trimIndent()
+            )
+        }
     }
 
     protected fun SupportSQLiteDatabase.createOrRefreshAccountTriggers() {

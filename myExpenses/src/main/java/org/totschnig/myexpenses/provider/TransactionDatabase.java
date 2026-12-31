@@ -2151,6 +2151,10 @@ public class TransactionDatabase extends BaseTransactionDatabase {
         upgradeTo195(db);
       }
 
+      if (oldVersion < 196) {
+        upgradeTo196(db);
+      }
+
       TransactionProvider.resumeChangeTrigger(db);
     } catch (SQLException e) {
       throw new SQLiteUpgradeFailedException(oldVersion, newVersion, e);
