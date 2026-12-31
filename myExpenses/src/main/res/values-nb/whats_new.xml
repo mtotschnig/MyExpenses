@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="whats_new_382">Funksjonen %1$s kan åpnes fra modulen %2$s.</string>
+    <string name="whats_new_384">Forenklet oppsett av sikkerhetskopiering til nettsky</string>
+    <string name="whats_new_386">Fordeling av utgifter og fordeling av inntekter kan vises sammen i et smultringdiagram med dobbel ring.</string>
+    <string name="whats_new_388">Transaksjoner kan arkiveres.</string>
+    <string name="whats_new_395">Eksporterte filer (PDF, sikkerhetskopi, QIF, CSV, JSON) kan lastes ned via nettgrensesnittet.</string>
+    <string name="whats_new_396">Forbedret håndtering av valutakontoer med automatiske oppdateringer av vekslingskurser og verdisporing i sanntid.</string>
+    <string name="whats_new_398">Se eiendeler, gjeld og nettoformue – alt på ett sted.</string>
+    <string name="whats_new_399">Forbedret oppsett for PDF-eksport, fullstendig tilpassbart med dra-og-slipp.</string>
+    <string name="whats_new_400_1">Kakediagram som viser fordelingen av penger mellom kontoer</string>
+    <string name="whats_new_400_2">Prishistorikk: Massenedlasting av manglende oppføringer</string>
+    <string name="whats_new_401">Transaksjonslisten viser nå flere detaljer for delte transaksjoner.</string>
+    <string name="whats_new_402">Kontotyper kan tilpasses</string>
+    <string name="whats_new_403">Kontoflagg utvider muligheten til å tilpasse synlighet og prioritering av kontoer.</string>
+    <string name="whats_new_407">Naturlig sortering for etiketter, kategorier, kontoer og parter.</string>
+    <string name="whats_new_411_1">Delte overføringer</string>
+    <string name="whats_new_411_2">Overføring av eiendeler mellom porteføljer</string>
+    <string name="whats_new_411_3">Historikkskjermen for samlekontoer gjenspeiler nå verdiendringer i utenlandske valutaer</string>
+    <string name="whats_new_415">Ukenummerering for ukentlig gruppering av transaksjoner følger nå regionale standarder (f.eks. ISO 8601).</string>
+    <string name="whats_new_416">Egendefinert startdato for årlig gruppering (f.eks. for regnskapsår).</string>
+    <string name="whats_new_417_1">Forbedret krypteringssikkerhet for passordbeskyttede sikkerhetskopier og skysynkronisering.</string>
+    <string name="whats_new_417_2">PDF-eksport bruker nå Androids innebygde PDF-motor for full støtte for skrifttyper, komplekse skriftsystemer og emojier.</string>
+    <string name="encryption_remediation_notice_title">Sikkerhetsoppdatering for kryptering</string>
+    <string name="encryption_remediation_notice_summary">Krypteringen for passordbeskyttede sikkerhetskopier og skysynkronisering ble styrket i versjon 4.1.7. Eksisterende sikkerhetskopier og synkroniseringstjenester fortsetter å fungere sømløst – bare sørg for at alle synkroniserte enheter kjører versjon 4.1.7 eller nyere. Hvis du har økte sikkerhetskrav eller tidligere brukte et svakt passord, kan du eventuelt erstatte sikkerhetskopier fra før 4.1.7 og sette opp en ny kryptert synkroniseringstjeneste før du fjerner de gamle.</string>
+    <string name="whats_new_419_1">Masseoppdatering av status: merk flere valgte transaksjoner som avklart eller uavstemt samtidig.</string>
+    <string name="whats_new_419_2">Masseendring av beløp: oppdater beløpet på flere valgte transaksjoner samtidig, med mulighet for kloning.</string>
+</resources>

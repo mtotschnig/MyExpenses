@@ -26,6 +26,7 @@
     <locale android:name="ko" />
     <locale android:name="mk" />
     <locale android:name="ms" />
+    <locale android:name="nb" />
     <locale android:name="nl" />
     <locale android:name="pl" />
     <locale android:name="pt-BR" />
