@@ -1,0 +1,280 @@
+<root>
+<en-US>
+• New translation: Norwegian (Bokmål).
+• Updated icons: Font Awesome 7.3.1 with faster loading.
+• Stability and bug fixes: Repaired FinTS credit card transactions, fixed crashes during backup restore, auto-backup, and QIF import, plus fixes for split statuses, distribution chart selection, and PDF export.
+</en-US>
+<ar>
+• ترجمة جديدة: النرويجية (بوكمول).
+• نظام الأرقام: اختر بين التلقائي حسب اللغة أو الأرقام الغربية (123) أو الأرقام العربية الهندية (١٢٣) في إعدادات واجهة المستخدم.
+• أيقونات محدّثة: Font Awesome 7.3.1 مع تحميل أسرع وبحث عن الأيقونات باللغة العربية.
+• الاستقرار وإصلاح الأخطاء: إصلاح الأعطال أثناء استعادة النسخ الاحتياطي والنسخ التلقائي واستيراد QIF، بالإضافة إلى إصلاحات لحالة المعاملات المقسّمة ومخطط التوزيع وتصدير PDF.
+</ar>
+<be>
+• Новы пераклад: нарвежская (букмол).
+• Абноўленыя значкі: Font Awesome 7.3.1 з больш хуткай загрузкай.
+• Стабільнасць і выпраўленні памылак: выпраўлены збоі пры аднаўленні рэзервовай копіі, аўтаматычным рэзервовым капіраванні і імпарце QIF, а таксама памылкі статусу падзеленых транзакцый, дыяграмы размеркавання і экспарту ў PDF.
+</be>
+<bg>
+• Нов превод: норвежки (букмол).
+• Обновени икони: Font Awesome 7.3.1 с по-бързо зареждане.
+• Стабилност и поправки: поправени сривове при възстановяване на резервно копие, автоматично архивиране и QIF импорт, както и корекции за статуса на разделени транзакции, избора в диаграмата на разпределение и PDF експорта.
+</bg>
+<bn-BD>
+• নতুন অনুবাদ: নরওয়েজিয়ান (বোকমাল)।
+• আপডেট করা আইকন: দ্রুত লোডিংসহ Font Awesome 7.3.1।
+• স্থিতিশীলতা এবং বাগ ফিক্স: ব্যাকআপ পুনরুদ্ধার, অটো-ব্যাকআপ এবং QIF ইমপোর্টের সময় ক্র্যাশ সমাধান করা হয়েছে, পাশাপাশি বিভক্ত লেনদেনের স্ট্যাটাস, বিতরণ চার্ট নির্বাচন এবং PDF এক্সপোর্টের সমস্যা ঠিক করা হয়েছে।
+</bn-BD>
+<ca>
+• Nova traducció: noruec (bokmål).
+• Icones actualitzades: Font Awesome 7.3.1 amb càrrega més ràpida.
+• Estabilitat i correccions d'errors: corregits bloquejos en restaurar còpies de seguretat, còpies automàtiques i importació QIF, així com correccions per a l'estat de transaccions dividides, la selecció al gràfic de distribució i l'exportació a PDF.
+</ca>
+<cs-CZ>
+• Nový překlad: norština (bokmål).
+• Aktualizované ikony: Font Awesome 7.3.1 s rychlejším načítáním.
+• Stabilita a opravy chyb: opraveny pády při obnovení zálohy, automatickém zálohování a importu QIF, a dále opravy stavu rozdělených transakcí, výběru v grafu rozdělení a exportu do PDF.
+</cs-CZ>
+<da-DK>
+• Ny oversættelse: norsk (bokmål).
+• Opdaterede ikoner: Font Awesome 7.3.1 med hurtigere indlæsning.
+• Stabilitet og fejlrettelser: rettede nedbrud ved gendannelse af sikkerhedskopi, automatisk sikkerhedskopiering og QIF-import, samt rettelser til status for opdelte transaktioner, valg i fordelingsdiagram og PDF-eksport.
+</da-DK>
+<de-DE>
+• Neue Übersetzung: Norwegisch (Bokmål).
+• Aktualisierte Symbole: Font Awesome 7.3.1 mit schnellerem Laden und deutschsprachiger Symbolsuche.
+• Stabilität und Fehlerbehebungen: FinTS-Kreditkartenumsätze repariert, Abstürze bei Backup-Wiederherstellung, automatischem Backup und QIF-Import behoben sowie Korrekturen für Split-Status, Verteilungsdiagramm und PDF-Export.
+</de-DE>
+<el-GR>
+• Νέα μετάφραση: Νορβηγικά (Bokmål).
+• Ενημερωμένα εικονίδια: Font Awesome 7.3.1 με ταχύτερη φόρτωση και αναζήτηση εικονιδίων στα ελληνικά.
+• Σταθερότητα και διορθώσεις σφαλμάτων: διορθώθηκαν σφάλματα κατά την επαναφορά αντιγράφου, το αυτόματο αντίγραφο ασφαλείας και την εισαγωγή QIF, καθώς και διορθώσεις για την κατάσταση διαιρεμένων συναλλαγών, το γράφημα κατανομής και την εξαγωγή PDF.
+</el-GR>
+<en-AU>
+• New translation: Norwegian (Bokmål).
+• Updated icons: Font Awesome 7.3.1 with faster loading.
+• Stability and bug fixes: Repaired FinTS credit card transactions, fixed crashes during backup restore, auto-backup, and QIF import, plus fixes for split statuses, distribution chart selection, and PDF export.
+</en-AU>
+<en-CA>
+• New translation: Norwegian (Bokmål).
+• Updated icons: Font Awesome 7.3.1 with faster loading.
+• Stability and bug fixes: Repaired FinTS credit card transactions, fixed crashes during backup restore, auto-backup, and QIF import, plus fixes for split statuses, distribution chart selection, and PDF export.
+</en-CA>
+<en-GB>
+• New translation: Norwegian (Bokmål).
+• Updated icons: Font Awesome 7.3.1 with faster loading.
+• Stability and bug fixes: Repaired FinTS credit card transactions, fixed crashes during backup restore, auto-backup, and QIF import, plus fixes for split statuses, distribution chart selection, and PDF export.
+</en-GB>
+<en-IN>
+• New translation: Norwegian (Bokmål).
+• Updated icons: Font Awesome 7.3.1 with faster loading.
+• Stability and bug fixes: Repaired FinTS credit card transactions, fixed crashes during backup restore, auto-backup, and QIF import, plus fixes for split statuses, distribution chart selection, and PDF export.
+</en-IN>
+<en-SG>
+• New translation: Norwegian (Bokmål).
+• Updated icons: Font Awesome 7.3.1 with faster loading.
+• Stability and bug fixes: Repaired FinTS credit card transactions, fixed crashes during backup restore, auto-backup, and QIF import, plus fixes for split statuses, distribution chart selection, and PDF export.
+</en-SG>
+<en-ZA>
+• New translation: Norwegian (Bokmål).
+• Updated icons: Font Awesome 7.3.1 with faster loading.
+• Stability and bug fixes: Repaired FinTS credit card transactions, fixed crashes during backup restore, auto-backup, and QIF import, plus fixes for split statuses, distribution chart selection, and PDF export.
+</en-ZA>
+<es-419>
+• Nueva traducción: noruego (bokmål).
+• Íconos actualizados: Font Awesome 7.3.1 con carga más rápida y búsqueda de íconos en español.
+• Estabilidad y correcciones: se corrigieron cierres inesperados al restaurar copias de seguridad, en copias automáticas y al importar QIF, además de correcciones en el estado de transacciones divididas, el gráfico de distribución y la exportación a PDF.
+</es-419>
+<es-ES>
+• Nueva traducción: noruego (bokmål).
+• Iconos actualizados: Font Awesome 7.3.1 con carga más rápida y búsqueda de iconos en español.
+• Estabilidad y correcciones: se corrigieron cierres inesperados al restaurar copias de seguridad, en copias automáticas y al importar QIF, además de correcciones en el estado de transacciones divididas, el gráfico de distribución y la exportación a PDF.
+</es-ES>
+<es-US>
+• Nueva traducción: noruego (bokmål).
+• Íconos actualizados: Font Awesome 7.3.1 con carga más rápida y búsqueda de íconos en español.
+• Estabilidad y correcciones: se corrigieron cierres inesperados al restaurar copias de seguridad, en copias automáticas y al importar QIF, además de correcciones en el estado de transacciones divididas, el gráfico de distribución y la exportación a PDF.
+</es-US>
+<eu-ES>
+• Itzulpen berria: norvegiera (bokmål).
+• Ikono eguneratuak: Font Awesome 7.3.1 karga azkarragoarekin.
+• Egonkortasuna eta akatsen konponketak: babeskopiak leheneratzean, babeskopia automatikoetan eta QIF inportazioan gertatzen ziren hutsegiteak konpondu dira, baita zatitutako transakzioen egoera, banaketa-grafikoaren hautapena eta PDF esportazioa ere.
+</eu-ES>
+<fa>
+• ترجمه جدید: نروژی (بوکمال).
+• سامانه ارقام: انتخاب بین پیش‌فرض زبان، ارقام لاتین (0-9) یا عربی در تنظیمات رابط کاربری.
+• آیکون‌های به‌روزشده: Font Awesome 7.3.1 با بارگذاری سریع‌تر.
+• پایداری و رفع اشکالات: رفع کرش هنگام بازیابی پشتیبان، پشتیبان‌گیری خودکار و واردسازی QIF، همراه با اصلاح وضعیت تراکنش‌های تفکیکی، نمودار توزیع و خروجی PDF.
+</fa>
+<fr-CA>
+• Nouvelle traduction : norvégien (bokmål).
+• Icônes mises à jour : Font Awesome 7.3.1 avec chargement plus rapide et recherche d'icônes en français.
+• Stabilité et correctifs : correction de plantages lors de la restauration de sauvegarde, de la sauvegarde automatique et de l'importation QIF, ainsi que des correctifs pour le statut des opérations ventilées, le graphique de répartition et l'exportation PDF.
+</fr-CA>
+<fr-FR>
+• Nouvelle traduction : norvégien (bokmål).
+• Icônes mises à jour : Font Awesome 7.3.1 avec chargement plus rapide et recherche d'icônes en français.
+• Stabilité et correctifs : correction de plantages lors de la restauration de sauvegarde, de la sauvegarde automatique et de l'importation QIF, ainsi que des correctifs pour le statut des opérations ventilées, le graphique de répartition et l'exportation PDF.
+</fr-FR>
+<hr>
+• Novi prijevod: norveški (bokmål).
+• Ažurirane ikone: Font Awesome 7.3.1 s bržim učitavanjem.
+• Stabilnost i ispravci grešaka: ispravljeni padovi pri vraćanju sigurnosne kopije, automatskoj sigurnosnoj kopiji i QIF uvozu, uz ispravke za status podijeljenih transakcija, odabir u grafikonu raspodjele i PDF izvoz.
+</hr>
+<hu-HU>
+• Új fordítás: norvég (bokmål).
+• Frissített ikonok: Font Awesome 7.3.1 gyorsabb betöltéssel és magyar nyelvű ikonkereséssel.
+• Stabilitás és hibajavítások: összeomlások javítása biztonsági mentés visszaállításakor, automatikus mentéskor és QIF-importáláskor, valamint javítások a megosztott tranzakciók állapotához, az eloszlási diagramhoz és a PDF-exportáláshoz.
+</hu-HU>
+<id>
+• Terjemahan baru: Norwegia (Bokmål).
+• Ikon diperbarui: Font Awesome 7.3.1 dengan pemuatan lebih cepat.
+• Stabilitas dan perbaikan bug: memperbaiki crash saat memulihkan cadangan, pencadangan otomatis, dan impor QIF, serta perbaikan untuk status transaksi terpisah, pemilihan diagram distribusi, dan ekspor PDF.
+</id>
+<it-IT>
+• Nuova traduzione: norvegese (bokmål).
+• Icone aggiornate: Font Awesome 7.3.1 con caricamento più rapido e ricerca delle icone in italiano.
+• Stabilità e correzioni: risolti arresti anomali durante il ripristino del backup, il backup automatico e l'importazione QIF, oltre a correzioni per lo stato delle transazioni suddivise, la selezione nel grafico di distribuzione e l'esportazione PDF.
+</it-IT>
+<iw-IL>
+• תרגום חדש: נורווגית (בוקמול).
+• סמלים מעודכנים: Font Awesome 7.3.1 עם טעינה מהירה יותר.
+• יציבות ותיקוני באגים: תוקנו קריסות בשחזור גיבוי, בגיבוי אוטומטי וביבוא QIF, וכן תיקונים למצב תנועות מפוצלות, בחירה בתרשים ההתפלגות וייצוא PDF.
+</iw-IL>
+<ja-JP>
+• 新規翻訳：ノルウェー語（ブークモール）。
+• アイコンの更新：Font Awesome 7.3.1 に対応し、読み込みを高速化しました。
+• 安定性の向上と不具合修正：バックアップ復元、自動バックアップ、QIFインポート時のクラッシュを修正し、分割取引のステータス、内訳グラフの選択、PDF出力の不具合を解消しました。
+</ja-JP>
+<km-KH>
+• ការបកប្រែថ្មី៖ ភាសាន័រវែស (Bokmål)។
+• រូបតំណាងថ្មី៖ Font Awesome 7.3.1 ជាមួយនឹងការផ្ទុកលឿនជាងមុន។
+• ស្ថេរភាព និងការកែកំហុស៖ កែបញ្ហាគាំងពេលស្ដារការបម្រុងទុក ការបម្រុងទុកស្វ័យប្រវត្តិ និងការនាំចូល QIF ព្រមទាំងកែបញ្ហាស្ថានភាពប្រតិបត្តិការបំបែក ការជ្រើសរើសក្នុងគំនូសតាងបែងចែក និងការនាំចេញ PDF។
+</km-KH>
+<kn-IN>
+• ಹೊಸ ಅನುವಾದ: ನಾರ್ವೇಜಿಯನ್ (ಬೊಕ್ಮಾಲ್).
+• ನವೀಕರಿಸಿದ ಐಕಾನ್‌ಗಳು: ವೇಗವಾದ ಲೋಡಿಂಗ್‌ನೊಂದಿಗೆ Font Awesome 7.3.1.
+• ಸ್ಥಿರತೆ ಮತ್ತು ದೋಷ ಪರಿಹಾರಗಳು: ಬ್ಯಾಕಪ್ ಮರುಸ್ಥಾಪನೆ, ಸ್ವಯಂ-ಬ್ಯಾಕಪ್ ಮತ್ತು QIF ಆಮದು ಸಮಯದ ಕ್ರ್ಯಾಶ್‌ಗಳನ್ನು ಸರಿಪಡಿಸಲಾಗಿದೆ, ಜೊತೆಗೆ ವಿಭಜಿತ ವಹಿವಾಟು ಸ್ಥಿತಿ, ವಿತರಣಾ ಚಾರ್ಟ್ ಆಯ್ಕೆ ಮತ್ತು PDF ರಫ್ತು ಸಮಸ್ಯೆಗಳನ್ನು ಪರಿಹರಿಸಲಾಗಿದೆ.
+</kn-IN>
+<ko-KR>
+• 새 번역: 노르웨이어(보크몰).
+• 아이콘 업데이트: 더 빠른 로딩을 지원하는 Font Awesome 7.3.1로 업그레이드했습니다.
+• 안정성 및 버그 수정: 백업 복원, 자동 백업, QIF 가져오기 중 발생하는 충돌을 수정하고, 분할 거래 상태, 분포 차트 선택 및 PDF 내보내기 오류를 해결했습니다.
+</ko-KR>
+<mk-MK>
+• Нов превод: норвешки (букмол).
+• Ажурирани икони: Font Awesome 7.3.1 со побрзо вчитување.
+• Стабилност и поправки на грешки: поправени падови при враќање резервна копија, автоматско бекапирање и QIF увоз, плус поправки за статусот на поделени трансакции, изборот во графиконот за распределба и PDF извозот.
+</mk-MK>
+<ms>
+• Terjemahan baharu: Norway (Bokmål).
+• Ikon dikemas kini: Font Awesome 7.3.1 dengan pemuatan lebih pantas.
+• Kestabilan dan pembaikan pepijat: membaiki ranap semasa pemulihan sandaran, sandaran automatik dan import QIF, serta pembaikan bagi status transaksi terpisah, pilihan carta taburan dan eksport PDF.
+</ms>
+<nl-NL>
+• Nieuwe vertaling: Noors (Bokmål).
+• Bijgewerkte pictogrammen: Font Awesome 7.3.1 met sneller laden.
+• Stabiliteit en foutoplossingen: crashes opgelost bij het terugzetten van back-ups, automatische back-ups en QIF-import, plus oplossingen voor de status van gesplitste transacties, selectie in het verdelingsdiagram en PDF-export.
+</nl-NL>
+<no-NO>
+• Ny oversettelse: norsk (bokmål).
+• Oppdaterte ikoner: Font Awesome 7.3.1 med raskere innlasting.
+• Stabilitet og feilrettinger: rettet krasj ved gjenoppretting av sikkerhetskopi, automatisk sikkerhetskopiering og QIF-import, samt rettelser for status på delte transaksjoner, valg i fordelingsdiagram og PDF-eksport.
+</no-NO>
+<pl-PL>
+• Nowe tłumaczenie: norweski (bokmål).
+• Zaktualizowane ikony: Font Awesome 7.3.1 z szybszym ładowaniem i wyszukiwaniem ikon po polsku.
+• Stabilność i poprawki błędów: naprawiono awarie podczas przywracania kopii zapasowej, automatycznej kopii i importu QIF, a także poprawiono statusy transakcji podzielonych, wybór na wykresie podziału i eksport PDF.
+</pl-PL>
+<pt-BR>
+• Nova tradução: norueguês (bokmål).
+• Ícones atualizados: Font Awesome 7.3.1 com carregamento mais rápido e busca de ícones em português.
+• Estabilidade e correções: corrigidos travamentos ao restaurar backup, no backup automático e na importação QIF, além de correções no status de transações divididas, na seleção do gráfico de distribuição e na exportação para PDF.
+</pt-BR>
+<pt-PT>
+• Nova tradução: norueguês (bokmål).
+• Ícones atualizados: Font Awesome 7.3.1 com carregamento mais rápido.
+• Estabilidade e correções: corrigidas falhas ao restaurar cópias de segurança, em cópias automáticas e na importação QIF, além de correções no estado de transações divididas, na seleção do gráfico de distribuição e na exportação para PDF.
+</pt-PT>
+<ro>
+• Traducere nouă: norvegiană (bokmål).
+• Pictograme actualizate: Font Awesome 7.3.1 cu încărcare mai rapidă.
+• Stabilitate și remedieri: remediate blocările la restaurarea copiilor de rezervă, backup automat și import QIF, precum și remedieri pentru starea tranzacțiilor împărțite, selecția din graficul de distribuție și exportul PDF.
+</ro>
+<ru-RU>
+• Новый перевод: норвежский (букмол).
+• Обновлённые значки: Font Awesome 7.3.1 с ускоренной загрузкой и поиском значков на русском языке.
+• Стабильность и исправления: устранены сбои при восстановлении резервной копии, авторезервировании и импорте QIF, а также исправлены статусы разделённых операций, выбор в диаграмме распределения и экспорт в PDF.
+</ru-RU>
+<si-LK>
+• නව පරිවර්තනය: නෝර්වීජියානු (බොක්මාල්).
+• යාවත්කාලීන කළ අයිකන: වේගවත් පූරණය සහිත Font Awesome 7.3.1.
+• ස්ථාවරත්වය සහ දෝෂ නිවැරදි කිරීම්: උපස්ථ ප්‍රතිසාධනය, ස්වයං-උපස්ථ සහ QIF ආනයනය අතරතුර සිදුවන බිඳවැටීම්, බෙදූ ගනුදෙනු තත්ත්වය, බෙදාහැරීමේ ප්‍රස්තාර තේරීම සහ PDF අපනයනයේ දෝෂ නිවැරදි කරන ලදී.
+</si-LK>
+<sk>
+• Nový preklad: nórčina (bokmål).
+• Aktualizované ikony: Font Awesome 7.3.1 s rýchlejším načítaním.
+• Stabilita a opravy chýb: opravené pády pri obnove zálohy, automatickom zálohovaní a importe QIF, ako aj opravy stavu rozdelených transakcií, výberu v grafe rozdelenia a exportu do PDF.
+</sk>
+<sr>
+• Нови превод: норвешки (букмол).
+• Ажуриране иконе: Font Awesome 7.3.1 са бржим учитавањем.
+• Стабилност и исправке грешака: исправљени падови при враћању резервне копије, аутоматском бекапу и QIF увозу, као и исправке за статус подељених трансакција, избор у графикону расподеле и PDF извоз.
+</sr>
+<sv-SE>
+• Ny översättning: norska (bokmål).
+• Uppdaterade ikoner: Font Awesome 7.3.1 med snabbare laddning.
+• Stabilitet och buggfixar: åtgärdade krascher vid återställning av säkerhetskopia, automatisk säkerhetskopiering och QIF-import, samt fixar för status på delade transaktioner, val i fördelningsdiagram och PDF-export.
+</sv-SE>
+<ta-IN>
+• புதிய மொழிபெயர்ப்பு: நார்வேஜியன் (போக்மால்).
+• புதுப்பிக்கப்பட்ட ஐகான்கள்: வேகமான ஏற்றத்துடன் Font Awesome 7.3.1.
+• நிலைத்தன்மை மற்றும் பிழை திருத்தங்கள்: காப்பு மீட்டெடுப்பு, தானியங்கி காப்பு மற்றும் QIF இறக்குமதியில் ஏற்பட்ட செயலிழப்புகள் சரி செய்யப்பட்டன; பிரிக்கப்பட்ட பரிவர்த்தனை நிலை, பகிர்வு விளக்கப்படத் தேர்வு மற்றும் PDF ஏற்றுமதி பிழைகளும் திருத்தப்பட்டன.
+</ta-IN>
+<te-IN>
+• కొత్త అనువాదం: నార్వేజియన్ (బోక్మాల్).
+• నవీకరించిన ఐకాన్‌లు: వేగవంతమైన లోడింగ్‌తో Font Awesome 7.3.1.
+• స్థిరత్వం మరియు బగ్ పరిష్కారాలు: బ్యాకప్ పునరుద్ధరణ, ఆటో-బ్యాకప్ మరియు QIF దిగుమతిలో క్రాష్‌లు పరిష్కరించబడ్డాయి; విభజించిన లావాదేవీ స్థితి, పంపిణీ చార్ట్ ఎంపిక మరియు PDF ఎగుమతి లోపాలు సవరించబడ్డాయి.
+</te-IN>
+<th>
+• คำแปลใหม่: ภาษานอร์เวย์ (บุ๊กมอล)
+• อัปเดตไอคอน: Font Awesome 7.3.1 ที่โหลดได้เร็วขึ้น
+• ความเสถียรและการแก้ไขข้อผิดพลาด: แก้ไขอาการแอปปิดตัวระหว่างกู้คืนข้อมูลสำรอง การสำรองข้อมูลอัตโนมัติ และการนำเข้า QIF พร้อมแก้ไขสถานะรายการแบบแยก การเลือกในแผนภูมิการกระจาย และการส่งออก PDF
+</th>
+<tr-TR>
+• Yeni çeviri: Norveççe (Bokmål).
+• Güncellenen simgeler: Daha hızlı yükleme ile Font Awesome 7.3.1.
+• Kararlılık ve hata düzeltmeleri: Yedek geri yükleme, otomatik yedekleme ve QIF içe aktarma sırasındaki çökmeler giderildi; bölünmüş işlem durumları, dağılım grafiği seçimi ve PDF dışa aktarma düzeltildi.
+</tr-TR>
+<uk>
+• Новий переклад: норвезька (букмол).
+• Оновлені значки: Font Awesome 7.3.1 зі швидшим завантаженням.
+• Стабільність і виправлення помилок: усунено збої під час відновлення резервної копії, авторезервування та імпорту QIF, а також виправлено статуси розділених транзакцій, вибір на діаграмі розподілу та експорт у PDF.
+</uk>
+<ur>
+• نیا ترجمہ: نارویجن (بوکمال)۔
+• اعداد کا نظام: یوزر انٹرفیس کی ترتیبات میں زبان کے ڈیفالٹ، لاطینی (0-9) یا عربی اعداد میں سے انتخاب کریں۔
+• اپ ڈیٹ شدہ آئیکنز: تیز تر لوڈنگ کے ساتھ Font Awesome 7.3.1۔
+• استحکام اور بگ فکسز: بیک اپ بحالی، آٹو بیک اپ اور QIF امپورٹ کے دوران کریش، نیز تقسیم شدہ لین دین کی حالت، تقسیم چارٹ اور PDF ایکسپورٹ کے مسائل حل کیے گئے۔
+</ur>
+<vi>
+• Bản dịch mới: Tiếng Na Uy (Bokmål).
+• Biểu tượng được cập nhật: Font Awesome 7.3.1 với tốc độ tải nhanh hơn.
+• Độ ổn định và sửa lỗi: khắc phục sự cố văng ứng dụng khi khôi phục sao lưu, sao lưu tự động và nhập QIF, đồng thời sửa lỗi trạng thái giao dịch tách, chọn trên biểu đồ phân bổ và xuất PDF.
+</vi>
+<zh-CN>
+• 新增翻译：挪威语（书面挪威语）。
+• 图标更新：升级至 Font Awesome 7.3.1，加载速度更快。
+• 稳定性与错误修复：修复了恢复备份、自动备份和 QIF 导入时的崩溃问题，并修复了拆分交易状态、分布图表选择及 PDF 导出的相关问题。
+</zh-CN>
+<zh-HK>
+• 新增翻譯：挪威語（書面挪威語）。
+• 圖示更新：升級至 Font Awesome 7.3.1，載入速度更快。
+• 穩定性與錯誤修復：修復了還原備份、自動備份及 QIF 匯入時的崩潰問題，並修復了分拆交易狀態、分佈圖表選擇及 PDF 匯出的相關問題。
+</zh-HK>
+<zh-TW>
+• 新增翻譯：挪威語（書面挪威語）。
+• 圖示更新：升級至 Font Awesome 7.3.1，載入速度更快。
+• 穩定性與錯誤修復：修復了還原備份、自動備份及 QIF 匯入時的閃退問題，並修復了分割交易狀態、分布圖表選取及 PDF 匯出的相關問題。
+</zh-TW>
+</root>

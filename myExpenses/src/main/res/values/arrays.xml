@@ -133,6 +133,12 @@
         <item>stojkovskistefan</item>
     </string-array>
 
+    <string-array name="contributors_420" tools:ignore="UnusedResources">
+        <item>jssrom</item>
+        <item />
+        <item>Allan Nordhøy</item>
+    </string-array>
+
     <string-array name="comparison_operator_entries">
         <item>@string/comparison_operator_equal</item>
         <item>@string/comparison_operator_greater_than</item>

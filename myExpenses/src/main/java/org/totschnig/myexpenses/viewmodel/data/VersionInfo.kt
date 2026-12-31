@@ -224,6 +224,28 @@ class VersionInfo(val code: Int, val name: String, val tickets: String? = null) 
                 "${t(R.string.pref_translation_title)} : ${Locale("bs").displayLanguage}"
             )
 
+            "420" -> {
+                val formatter = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    ListFormatter.getInstance(
+                        Locale.getDefault(),
+                        ListFormatter.Type.OR,
+                        ListFormatter.Width.WIDE
+                    )
+                } else {
+                    ListFormatter.getInstance()
+                }
+                arrayOf(
+                    t(R.string.pref_digit_system_title) + " : " + formatter.format(
+                        listOf(
+                            R.string.pref_digit_system_latin,
+                            R.string.pref_digit_system_arabic_indic
+                        ).map { t(it) }
+                    ),
+                    "Font Awesome 7.3.1",
+                    "${t(R.string.pref_translation_title)} : ${Locale("nb").displayLanguage}"
+                )
+            }
+
             else -> {
                 //noinspection DiscouragedApi
                 val resId = res.getIdentifier(
