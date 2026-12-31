@@ -67,13 +67,24 @@ class ArchiveDetailWithSearchTest : BaseMyExpensesTest() {
     @Test
     fun showDetailWithSearch() {
         launch(account.id)
+        assertListSize(1)
         selectFilter(R.string.amount) {
             onView(withId(R.id.amount1)).inRoot(isDialog()).perform(typeText("12"))
             closeSoftKeyboard()
             onView(withId(android.R.id.button1)).perform(click())
         }
+        composeTestRule.waitUntilAtLeastOneExists(
+            hasTestTag(TestTags.Dialog.FILTER_CARD),
+            timeoutMillis = 5_000
+        )
+        assertListSize(1)
         assertTextAtPosition((ARCHIVE_TOTAL.absoluteValue / 100).toString(), 0)
         clickContextItem(R.string.details)
+        composeTestRule.waitUntilNodeCount(
+            hasTestTag(TestTags.Transactions.PART_LIST) and hasRowCount(1),
+            count = 1,
+            timeoutMillis = 5_000
+        )
         composeTestRule.onNode(
             hasAnyAncestor(hasTestTag(TestTags.Dialog.ROOT)) and
                 hasTestTag(TestTags.Dialog.FILTER_CARD)
