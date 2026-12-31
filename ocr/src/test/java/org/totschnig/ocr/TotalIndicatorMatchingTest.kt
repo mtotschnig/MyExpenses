@@ -44,6 +44,9 @@ class TotalIndicatorMatchingTest {
         assertThat(OcrTotalIndicators.forLocale(Locale.UK)).contains("To Pay")
         assertThat(OcrTotalIndicators.forLocale(Locale.GERMANY)).contains("Zu zahlen")
         assertThat(OcrTotalIndicators.forLocale(Locale.CANADA_FRENCH)).contains("Montant dû")
+        assertThat(OcrTotalIndicators.forLocale(Locale.forLanguageTag("nb"))).contains("Å betale")
+        assertThat(OcrTotalIndicators.forLocale(Locale.forLanguageTag("nb-NO"))).contains("Totalt")
+        assertThat(OcrTotalIndicators.forLocale(Locale("no", "NO"))).contains("Totalbeløp")
         assertThat(
             OcrTotalIndicators.forLocale(Locale.forLanguageTag("xx"))
         ).contains("Grand Total")

@@ -164,6 +164,10 @@
         <item>Azizah</item>
     </string-array>
 
+    <string-array name="translators_nb">
+        <item>Allan Nordhøy</item>
+    </string-array>
+
     <string-array name="translators_nl">
         <item>Erik Paelman</item>
         <item>Birdibird</item>

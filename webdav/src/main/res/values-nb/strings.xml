@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hint_url">URL</string>
+    <string name="description_webdav_url">Skriv inn URL-en til en egen mappe på WebDAV-tjeneren din. {app_name} vil lagre sine data i denne mappen og ikke røre noe utenfor den.</string>
+    <string name="description_webdav_trust_certificate">Nettstedet bruker et sertifikat som ikke er klarert av Android.</string>
+    <string name="label_trust_certificate">Stol på dette sertifikatet</string>
+    <string name="label_client_certificate">Klientsertifikat (mTLS)</string>
+    <string name="label_client_certificate_selected">Sertifikat: %s</string>
+    <string name="label_client_certificate_not_selected">Intet klientsertifikat valgt</string>
+    <string name="label_select_certificate">Velg sertifikat</string>
+    <string name="error_client_cert_missing">Det konfigurerte klientsertifikatet er ikke lenger tilgjengelig på denne enheten. Konfigurer WebDAV på nytt og velg et nytt sertifikat.</string>
+    <string name="validate_error_webdav_invalid_certificate">Sertifikatet kunne ikke klareres. Det ser ut til å være ugyldig.</string>
+    <string name="validate_error_webdav_not_compliant">URL-en peker ikke til en WebDAV-ressurs.</string>
+    <string name="validate_error_webdav_404">URL-en finnes ikke på tjeneren.</string>
+    <string name="url_not_valid">Ugyldig URL</string>
+    <string name="no_client_cert_available">Intet klientsertifikat er tilgjengelig. Installer et i systemets påloggingsinformasjon.</string>
+</resources>

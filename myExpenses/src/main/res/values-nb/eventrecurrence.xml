@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="does_not_repeat">Engangshendelse</string>
+    <string name="endByDate">; til %s</string>
+    <plurals name="endByCount">
+        <item quantity="one">; én gang</item>
+        <item quantity="other">; %d ganger</item>
+    </plurals>
+    <plurals name="daily">
+        <item quantity="one">Daglig</item>
+        <item quantity="other">Hver %d. dag</item>
+    </plurals>
+    <string name="every_weekday">"Hver ukedag (man\u2013fre)"</string>
+    <plurals name="weekly">
+        <item quantity="one">Ukentlig på %2$s</item>
+        <item quantity="other">Hver %1$d. uke på %2$s</item>
+    </plurals>
+    <plurals name="monthly">
+        <item quantity="one">Månedlig</item>
+        <item quantity="other">Hver %d. måned</item>
+    </plurals>
+    <plurals name="yearly">
+        <item quantity="one">Årlig</item>
+        <item quantity="other">Hvert %d. år</item>
+    </plurals>
+    <string name="monthly_on_day">" (dag %s)"</string>
+    <string name="yearly_on_day">" (den %s)"</string>
+    <string name="yearly_plain">Årlig</string>
+    <string name="daily_plain">Daglig</string>
+    <string name="weekly_plain">Ukentlig</string>
+    <string name="monthly_plain">Månedlig</string>
+    <string-array name="repeat_by_nth_sun">
+        <item>hver første søndag</item>
+        <item>hver andre søndag</item>
+        <item>hver tredje søndag</item>
+        <item>hver fjerde søndag</item>
+        <item>hver siste søndag</item>
+    </string-array>
+    <string-array name="repeat_by_nth_mon">
+        <item>hver første mandag</item>
+        <item>hver andre mandag</item>
+        <item>hver tredje mandag</item>
+        <item>hver fjerde mandag</item>
+        <item>hver siste mandag</item>
+    </string-array>
+    <string-array name="repeat_by_nth_tues">
+        <item>hver første tirsdag</item>
+        <item>hver andre tirsdag</item>
+        <item>hver tredje tirsdag</item>
+        <item>hver fjerde tirsdag</item>
+        <item>hver siste tirsdag</item>
+    </string-array>
+    <string-array name="repeat_by_nth_wed">
+        <item>hver første onsdag</item>
+        <item>hver andre onsdag</item>
+        <item>hver tredje onsdag</item>
+        <item>hver fjerde onsdag</item>
+        <item>hver siste onsdag</item>
+    </string-array>
+    <string-array name="repeat_by_nth_thurs">
+        <item>hver første torsdag</item>
+        <item>hver andre torsdag</item>
+        <item>hver tredje torsdag</item>
+        <item>hver fjerde torsdag</item>
+        <item>hver siste torsdag</item>
+    </string-array>
+    <string-array name="repeat_by_nth_fri">
+        <item>hver første fredag</item>
+        <item>hver andre fredag</item>
+        <item>hver tredje fredag</item>
+        <item>hver fjerde fredag</item>
+        <item>hver siste fredag</item>
+    </string-array>
+    <string-array name="repeat_by_nth_sat">
+        <item>hver første lørdag</item>
+        <item>hver andre lørdag</item>
+        <item>hver tredje lørdag</item>
+        <item>hver fjerde lørdag</item>
+        <item>hver siste lørdag</item>
+    </string-array>
+</resources>

@@ -218,6 +218,14 @@ object OcrTotalIndicators {
             "Total",
             "Grand Total"
         ),
+        "nb" to listOf(
+            "Totalt",
+            "Sum",
+            "Å betale",
+            "Totalbeløp",
+            "Beløp",
+            "Total"
+        ),
         "nl" to listOf(
             "Totaal",
             "Te betalen",
@@ -400,6 +408,7 @@ object OcrTotalIndicators {
         val lang = when (val raw = locale.language.lowercase(Locale.ROOT)) {
             "iw" -> "he"
             "in" -> "id"
+            "no" -> "nb"
             else -> raw
         }
         val script = locale.script
