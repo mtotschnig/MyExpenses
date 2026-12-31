@@ -374,6 +374,12 @@ class WebDavClient(
         }
     }
 
+    internal fun conditionalRootFile(
+        name: String,
+        mimeType: String
+    ): org.totschnig.myexpenses.sync.partydebt.PartyDebtStore =
+        ConditionalRootFile(httpClient, buildResourceUri(name), mimeType)
+
     companion object {
         private val LOCK_TIMEOUT = String.format(Locale.ROOT, "Second-%d", 30 * 60)
         private const val NS_WEBDAV = "DAV:"
@@ -382,4 +388,4 @@ class WebDavClient(
 
 private fun IOException.isTimeout(): Boolean =
     this is SocketTimeoutException || this is InterruptedIOException ||
-            cause is SocketTimeoutException || cause is InterruptedIOException
+        cause is SocketTimeoutException || cause is InterruptedIOException

@@ -342,6 +342,9 @@ class WebDavBackendProvider @SuppressLint("MissingPermission") internal construc
             throw SyncParseException(e)
         }
     }
+
+    override fun conditionalRootFile(name: String, mimeType: String) =
+        webDavClient.conditionalRootFile(name, mimeType)
 }
 
 private fun IOException.isTimeout(): Boolean =

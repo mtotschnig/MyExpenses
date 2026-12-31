@@ -18,6 +18,9 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.totschnig.myexpenses.model2.Account
 import org.totschnig.myexpenses.sync.json.AccountMetaData
+import org.totschnig.myexpenses.sync.partydebt.MemoryStore
+import org.totschnig.myexpenses.sync.partydebt.example
+import org.totschnig.myexpenses.sync.partydebt.publish
 import org.totschnig.myexpenses.util.crypt.EncryptionHelper
 
 /**
@@ -39,6 +42,8 @@ class SyncEncryptionSaltTest {
         override val sharedPreferencesName = "in_memory_test"
         override val isEmpty: Boolean get() = files.isEmpty()
         override val remoteAccountList: List<Result<AccountMetaData>> = emptyList()
+
+        override fun conditionalRootFile(name: String, mimeType: String) = MemoryStore(files, name)
 
         private fun path(inAccountDir: Boolean, folder: String?, name: String) =
             listOfNotNull(if (inAccountDir) accountRes else null, folder, name).joinToString("/")
@@ -142,6 +147,33 @@ class SyncEncryptionSaltTest {
 
     private fun tokenSalt(files: Map<String, ByteArray>) =
         EncryptionHelper.extractSaltV2(Base64.getMimeDecoder().decode(files.getValue(TOKEN)))
+
+    @Test
+    fun sharedSnapshotUsesTheBackendEnvelopeAcrossSessions() {
+        val files = mutableMapOf<String, ByteArray>()
+        val first = setUp(files, password, create = true)
+        val snapshot = example()
+        requireNotNull(first.partyDebtStore).publish(null, snapshot)
+        val name = "parties-debts-v1.enc"
+        val contents = files.getValue(name)
+        assertThat(EncryptionHelper.extractSaltV2(contents)).isEqualTo(tokenSalt(files))
+        assertThat(contents.decodeToString()).doesNotContain("Equipment")
+        val second = requireNotNull(setUp(files, password).partyDebtStore)
+        assertThat(second.publish(snapshot, snapshot)).isEqualTo(snapshot)
+        files[name] = "invalid".encodeToByteArray()
+        assertThrows(IOException::class.java) { second.publish(snapshot, snapshot) }
+    }
+
+    @Test
+    fun readableSharedSnapshotUsesOnlyTheRootJsonFile() {
+        val files = mutableMapOf<String, ByteArray>()
+        val provider = setUp(files, null)
+        assertThat(files).isEmpty()
+        val snapshot = example()
+        requireNotNull(provider.partyDebtStore).publish(null, snapshot)
+        assertThat(files.keys).containsExactly("parties-debts-v1.json")
+        assertThat(files.values.single().decodeToString()).contains("Equipment")
+    }
 
     @Test
     fun newEncryptedBackend_writesV2Token_andFilesUseItsSalt() {
