@@ -225,6 +225,10 @@
     <string name="pref_app_dir_title">Yedekleme ve dışa aktarmalar için klasör</string>
     <string name="pref_auto_fill_summary">Aynı karşı taraf için verileri son muameleden doldur</string>
     <string name="pref_backup_summary">Veri tabanı ve tercihlerin bir yedeğini oluşturun.</string>
+    <string name="pref_digit_system_title">Rakam sistemi</string>
+    <string name="pref_digit_system_default">Dil varsayılanı</string>
+    <string name="pref_digit_system_latin">Latin (0-9)</string>
+    <string name="pref_digit_system_arabic_indic">Arap-Hint (٠\u200E-\u200E٩)</string>
     <string name="pref_sort_order_usages">Kullanım sayacı</string>
     <string name="pref_category_title_export">Dışa aktar</string>
     <string name="pref_category_title_import">İçe aktar</string>

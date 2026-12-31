@@ -142,6 +142,10 @@
     <string name="password_security_answer_not_valid">Fout antwoord. Probeer het opnieuw!</string>
     <string name="planner_create_calendar_success">Lokale planner-kalender met succes aangemaakt</string>
     <string name="pref_backup_summary">Maak een back-up van de database en voorkeuren.</string>
+    <string name="pref_digit_system_title">Cijfersysteem</string>
+    <string name="pref_digit_system_default">Standaard voor taal</string>
+    <string name="pref_digit_system_latin">Latijns (0-9)</string>
+    <string name="pref_digit_system_arabic_indic">Arabisch-Indisch (٠\u200E-\u200E٩)</string>
     <string name="pref_category_title_import">Importeren</string>
     <string name="qif_parse_result">Ontleed: %1$s rekeningen; %2$s categorieën en %3$s partijen</string>
     <string name="pref_share_target_title">Upload-URL</string>

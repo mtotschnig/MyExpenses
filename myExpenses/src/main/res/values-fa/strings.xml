@@ -206,6 +206,10 @@
     <string name="pref_app_dir_title">پوشه برای بک‌آپ‌ها و خروجی‌ها</string>
     <string name="pref_auto_fill_summary">اطلاعات مربوط به آخرین تراکنش را برای همان گیرنده / پرداخت کننده وجه پر کنید</string>
     <string name="pref_backup_summary">ساخت بک‌آپ از پایگاه داده و ترجیحات</string>
+    <string name="pref_digit_system_title">سامانه ارقام</string>
+    <string name="pref_digit_system_default">پیش‌فرض زبان</string>
+    <string name="pref_digit_system_latin">لاتین (0-9)</string>
+    <string name="pref_digit_system_arabic_indic">عربی-هندی (٠\u200E-\u200E٩)</string>
     <string name="pref_category_title_export">خروجی</string>
     <string name="pref_category_title_import">درون‌ریزی</string>
     <string name="pref_category_title_manage">مدیریت</string>

@@ -200,6 +200,10 @@
     <string name="pm_type_neutral">Neutralno</string>
     <string name="pref_app_dir_title">Mapa za sigurnosne kopije i izvoze</string>
     <string name="pref_backup_summary">Izradi sigurnosnu kopiju baze podataka i osobnih postavaka.</string>
+    <string name="pref_digit_system_title">Sustav znamenki</string>
+    <string name="pref_digit_system_default">Zadano za jezik</string>
+    <string name="pref_digit_system_latin">Latinične (0-9)</string>
+    <string name="pref_digit_system_arabic_indic">Arapsko-indijske (٠\u200E-\u200E٩)</string>
     <string name="pref_category_title_export">Izvezi</string>
     <string name="pref_category_title_import">Uvezi</string>
     <string name="pref_category_title_manage">Upravljaj</string>

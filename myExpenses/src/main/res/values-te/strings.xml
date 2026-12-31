@@ -405,6 +405,10 @@
     <string name="pref_sort_order_usages">ఉపయోగాల సంఖ్య</string>
     <string name="pref_auto_fill_summary">అదే చెల్లింపుదారు / చెల్లించేవారుకోసం చివరి లావాదేవీ నుండి డేటాను పూరించండి</string>
     <string name="pref_backup_summary">డేటాబేస్ మరియు ప్రాధాన్యతల బ్యాకప్‌ను సృష్టించండి.</string>
+    <string name="pref_digit_system_title">అంకెల వ్యవస్థ</string>
+    <string name="pref_digit_system_default">భాష డిఫాల్ట్</string>
+    <string name="pref_digit_system_latin">లాటిన్ (0-9)</string>
+    <string name="pref_digit_system_arabic_indic">అరబిక్-ఇండిక్ (٠\u200E-\u200E٩)</string>
     <string name="pref_app_dir_title">బ్యాకప్ మరియు ఎగుమతుల కోసం ఫోల్డర్</string>
     <string name="pm_type_neutral">తటస్థ</string>
     <string name="pm_type_debit">డెబిట్</string>

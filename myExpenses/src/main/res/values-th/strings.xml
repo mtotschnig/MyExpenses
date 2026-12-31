@@ -17,6 +17,10 @@
     <string name="pm_type_credit">เครดิต</string>
     <string name="pm_type_debit">เดบิต</string>
     <string name="pref_backup_summary">สร้างข้อมูลสำรองของฐานข้อมูลและการตั้งค่า</string>
+    <string name="pref_digit_system_title">ระบบตัวเลข</string>
+    <string name="pref_digit_system_default">ค่าเริ่มต้นตามภาษา</string>
+    <string name="pref_digit_system_latin">ละติน (0-9)</string>
+    <string name="pref_digit_system_arabic_indic">อาหรับ-อินดิก (٠\u200E-\u200E٩)</string>
     <string name="pref_category_title_ui">ส่วนติดต่อผู้ใช้</string>
     <string name="pref_import_from_grisbi_summary">นำเข้าหมวดหมู่และคู่สัญญาจากไฟล์ Grisbi XML</string>
     <string name="pref_manage_categories_summary">เพิ่ม แก้ไข หรือลบหมวดหมู</string>

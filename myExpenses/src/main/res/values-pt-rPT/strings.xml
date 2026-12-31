@@ -213,6 +213,10 @@
     <string name="pm_type_neutral">Neutro</string>
     <string name="pref_app_dir_title">Pasta para backups e exportações</string>
     <string name="pref_backup_summary">Cria um backup do banco de dados e das preferências.</string>
+    <string name="pref_digit_system_title">Sistema de dígitos</string>
+    <string name="pref_digit_system_default">Predefinição do idioma</string>
+    <string name="pref_digit_system_latin">Latinos (0-9)</string>
+    <string name="pref_digit_system_arabic_indic">Arábico-índicos (٠\u200E-\u200E٩)</string>
     <string name="pref_sort_order_usages">Contagem de usos</string>
     <string name="pref_category_title_export">Exportar</string>
     <string name="pref_category_title_import">Importar</string>

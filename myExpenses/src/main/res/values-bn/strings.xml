@@ -233,6 +233,10 @@
     <string name="pref_app_dir_title">ব্যাকআপ এবং এক্সপোর্টর জন্য ফোল্ডার</string>
     <string name="pref_auto_fill_summary">একই কাউন্টারপার্টির জন্য শেষ লেনদেনের ডেটা পূরণ করুন</string>
     <string name="pref_backup_summary">ডাটাবেস এবং পছন্দসমূহের একটি ব্যাকআপ তৈরি করুন।</string>
+    <string name="pref_digit_system_title">সংখ্যা পদ্ধতি</string>
+    <string name="pref_digit_system_default">ভাষার ডিফল্ট</string>
+    <string name="pref_digit_system_latin">লাতিন (0-9)</string>
+    <string name="pref_digit_system_arabic_indic">আরবি-ভারতীয় (٠\u200E-\u200E٩)</string>
     <string name="pref_sort_order_usages">ব্যবহারের সংখ্যা</string>
     <string name="pref_category_title_export">এক্সপোর্ট</string>
     <string name="pref_category_title_import">ইমপোর্ট</string>

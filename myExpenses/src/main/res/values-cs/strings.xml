@@ -229,6 +229,10 @@
     <string name="pref_app_dir_title">Složka pro zálohy a exporty</string>
     <string name="pref_auto_fill_summary">Vyplňte údaje z poslední transakce pro stejného příjemce/plátce</string>
     <string name="pref_backup_summary">Vytvořte zálohu databáze a preferencí na paměťovou kartu.</string>
+    <string name="pref_digit_system_title">Systém číslic</string>
+    <string name="pref_digit_system_default">Výchozí pro jazyk</string>
+    <string name="pref_digit_system_latin">Latinské (0-9)</string>
+    <string name="pref_digit_system_arabic_indic">Arabsko-indické (٠\u200E-\u200E٩)</string>
     <string name="pref_sort_order_usages">Počet použití</string>
     <string name="pref_category_title_export">Exportovat</string>
     <string name="pref_category_title_import">Importovat</string>

@@ -204,6 +204,10 @@
     <string name="pm_type_debit">Задолжување</string>
     <string name="pref_app_dir_title">Папка за резерви и извози</string>
     <string name="pref_backup_summary">Направете резерва на базата на податоци и поставките.</string>
+    <string name="pref_digit_system_title">Систем на цифри</string>
+    <string name="pref_digit_system_default">Стандардно за јазикот</string>
+    <string name="pref_digit_system_latin">Латинични (0-9)</string>
+    <string name="pref_digit_system_arabic_indic">Арапско-индиски (٠\u200E-\u200E٩)</string>
     <string name="pref_auto_fill_summary">Пополни ги податоците од последната трансакција со истиот плаќач/примач</string>
     <string name="pref_sort_order_usages">Број на користења</string>
     <string name="pref_category_title_manage">Управување</string>

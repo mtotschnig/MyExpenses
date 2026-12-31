@@ -217,6 +217,10 @@
     <string name="pref_app_dir_title">ថត​សម្រាប់​ឯកសារ​ដែល​រក្សាទុក និង​ដែលនាំចេញ</string>
     <string name="pref_auto_fill_summary">បំពេញទិន្នន័យពីប្រតិបត្តិការចុងក្រោយសម្រាប់ភាគីដូចគ្នា</string>
     <string name="pref_backup_summary">បង្កើតការបម្រុងទុក នៃមូលដ្ឋានទិន្នន័យ និងចំណង់​ចំណូល​ចិត្ត លើ sdcard នេះ។</string>
+    <string name="pref_digit_system_title">ប្រព័ន្ធលេខ</string>
+    <string name="pref_digit_system_default">លំនាំដើមតាមភាសា</string>
+    <string name="pref_digit_system_latin">ឡាតាំង (0-9)</string>
+    <string name="pref_digit_system_arabic_indic">អារ៉ាប់-ឥណ្ឌា (٠\u200E-\u200E٩)</string>
     <string name="pref_sort_order_usages">រាប់នៃការប្រើប្រាស់</string>
     <string name="pref_category_title_export">នាំចេញ</string>
     <string name="pref_category_title_import">នាំចូល</string>

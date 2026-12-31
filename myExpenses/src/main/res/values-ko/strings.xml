@@ -203,6 +203,10 @@
     <string name="pref_app_dir_title">백업 및 내보내기에 사용할 폴더</string>
     <string name="pref_auto_fill_summary">동일한 거래처의 마지막 거래 데이터로 자동 완성</string>
     <string name="pref_backup_summary">데이터베이스 및 환경설정의 백업을 만듭니다.</string>
+    <string name="pref_digit_system_title">숫자 체계</string>
+    <string name="pref_digit_system_default">언어 기본값</string>
+    <string name="pref_digit_system_latin">라틴 숫자 (0-9)</string>
+    <string name="pref_digit_system_arabic_indic">아라비아-인도 숫자 (٠\u200E-\u200E٩)</string>
     <string name="pref_sort_order_usages">사용 빈도</string>
     <string name="pref_category_title_export">내보내기</string>
     <string name="pref_category_title_import">가져오기</string>

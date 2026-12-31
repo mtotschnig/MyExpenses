@@ -223,6 +223,10 @@
     <string name="pref_app_dir_title">Priečinok pre zálohy a exporty</string>
     <string name="pref_auto_fill_summary">Vyplniť údaje z poslednej transakcie pre rovnakého partnera</string>
     <string name="pref_backup_summary">Vytvoriť zálohu databázy a nastavení.</string>
+    <string name="pref_digit_system_title">Systém číslic</string>
+    <string name="pref_digit_system_default">Predvolené pre jazyk</string>
+    <string name="pref_digit_system_latin">Latinské (0-9)</string>
+    <string name="pref_digit_system_arabic_indic">Arabsko-indické (٠\u200E-\u200E٩)</string>
     <string name="pref_sort_order_usages">Počet použití</string>
     <string name="pref_category_title_export">Export</string>
     <string name="pref_category_title_import">Import</string>

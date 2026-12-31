@@ -225,6 +225,10 @@
     <string name="pref_app_dir_title">Φάκελος για την δημιουργία αντιγράφων ασφαλείας και εξαγωγές</string>
     <string name="pref_auto_fill_summary">Συμπληρώστε τα δεδομένα από την τελευταία συναλλαγή για τον ίδιο αντισυμβαλλόμενο</string>
     <string name="pref_backup_summary">Δημιουργήστε ένα αντίγραφο ασφαλείας της βάσης δεδομένων και προτιμήσεις για την sdcard.</string>
+    <string name="pref_digit_system_title">Σύστημα ψηφίων</string>
+    <string name="pref_digit_system_default">Προεπιλογή γλώσσας</string>
+    <string name="pref_digit_system_latin">Λατινικά (0-9)</string>
+    <string name="pref_digit_system_arabic_indic">Αραβο-ινδικά (٠\u200E-\u200E٩)</string>
     <string name="pref_sort_order_usages">Άθροισμα χρήσεων</string>
     <string name="pref_category_title_export">Εξαγωγή</string>
     <string name="pref_category_title_import">Εισαγωγή</string>

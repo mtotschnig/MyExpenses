@@ -222,6 +222,10 @@
     <string name="pref_app_dir_title">Фасцикла за резервне копије и извоз</string>
     <string name="pref_auto_fill_summary">Попуни податке из последње трансакције за истог учесника</string>
     <string name="pref_backup_summary">Креирај резервну копију базе података и подешавања.</string>
+    <string name="pref_digit_system_title">Систем цифара</string>
+    <string name="pref_digit_system_default">Подразумевано за језик</string>
+    <string name="pref_digit_system_latin">Латиничне (0-9)</string>
+    <string name="pref_digit_system_arabic_indic">Арапско-индијске (٠\u200E-\u200E٩)</string>
     <string name="pref_sort_order_usages">Број коришћења</string>
     <string name="pref_category_title_export">Извоз</string>
     <string name="pref_category_title_import">Увоз</string>

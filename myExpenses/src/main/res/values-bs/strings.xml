@@ -222,6 +222,10 @@
     <string name="pref_app_dir_title">Folder za sigurnosne kopije i izvoz</string>
     <string name="pref_auto_fill_summary">Popuni podatke iz posljednje transakcije za istog učesnika</string>
     <string name="pref_backup_summary">Kreiraj sigurnosnu kopiju baze podataka i postavki.</string>
+    <string name="pref_digit_system_title">Sistem cifara</string>
+    <string name="pref_digit_system_default">Zadano za jezik</string>
+    <string name="pref_digit_system_latin">Latinične (0-9)</string>
+    <string name="pref_digit_system_arabic_indic">Arapsko-indijske (٠\u200E-\u200E٩)</string>
     <string name="pref_sort_order_usages">Broj korištenja</string>
     <string name="pref_category_title_export">Izvoz</string>
     <string name="pref_category_title_import">Uvoz</string>

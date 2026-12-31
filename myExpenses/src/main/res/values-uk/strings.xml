@@ -225,6 +225,10 @@
     <string name="pref_app_dir_title">Тека для резервних копій та експорту</string>
     <string name="pref_auto_fill_summary">Заповніть дані з останньої транзакції для того самого контрагента</string>
     <string name="pref_backup_summary">Створення резервної копії бази даних та налаштувань.</string>
+    <string name="pref_digit_system_title">Система цифр</string>
+    <string name="pref_digit_system_default">За замовчуванням для мови</string>
+    <string name="pref_digit_system_latin">Латинські (0-9)</string>
+    <string name="pref_digit_system_arabic_indic">Арабо-індійські (٠\u200E-\u200E٩)</string>
     <string name="pref_sort_order_usages">Кількість використань</string>
     <string name="pref_category_title_export">Експорт</string>
     <string name="pref_category_title_import">Імпорт</string>

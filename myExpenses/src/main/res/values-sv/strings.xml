@@ -500,6 +500,10 @@
     <string name="planner_create_calendar_failure">Kan inte skapa lokal planerarkalender</string>
     <string name="planner_create_calendar_success">Lokal planerarkalender framgångsrikt skapad</string>
     <string name="pref_backup_summary">Skapa en säkerhetskopia av databasen och inställningarna.</string>
+    <string name="pref_digit_system_title">Siffersystem</string>
+    <string name="pref_digit_system_default">Standard för språk</string>
+    <string name="pref_digit_system_latin">Latinska (0-9)</string>
+    <string name="pref_digit_system_arabic_indic">Arabisk-indiska (٠\u200E-\u200E٩)</string>
     <string name="pref_sort_order_usages">Antal användningar</string>
     <string name="pref_manage_sync_backends_title">Synkroniseringsbackends</string>
     <string name="pref_manage_sync_backends_summary">Lägg till backends för att synkronisera konton (%s).</string>

@@ -224,6 +224,10 @@
     <string name="pref_app_dir_title">ಬ್ಯಾಕಪ್‌ಗಳು ಮತ್ತು ರಫ್ತುಗಳಿಗಾಗಿ ಫೋಲ್ಡರ್</string>
     <string name="pref_auto_fill_summary">ಅದೇ ಪಾವತಿದಾರ / ಪಾವತಿಸುವವರಿಗೆ ಕೊನೆಯ ವಹಿವಾಟಿನಿಂದ ಡೇಟಾವನ್ನು ಭರ್ತಿ ಮಾಡಿ</string>
     <string name="pref_backup_summary">ಡೇಟಾಬೇಸ್ ಮತ್ತು ಆದ್ಯತೆಗಳ ಬ್ಯಾಕಪ್ ರಚಿಸಿ.</string>
+    <string name="pref_digit_system_title">ಅಂಕಿ ವ್ಯವಸ್ಥೆ</string>
+    <string name="pref_digit_system_default">ಭಾಷೆಯ ಡೀಫಾಲ್ಟ್</string>
+    <string name="pref_digit_system_latin">ಲ್ಯಾಟಿನ್ (0-9)</string>
+    <string name="pref_digit_system_arabic_indic">ಅರೇಬಿಕ್-ಇಂಡಿಕ್ (٠\u200E-\u200E٩)</string>
     <string name="pref_sort_order_usages">ಬಳಕೆಗಳ ಎಣಿಕೆ</string>
     <string name="pref_category_title_export">ರಫ್ತು ಮಾಡಿ</string>
     <string name="pref_category_title_import">ಆಮದು</string>
