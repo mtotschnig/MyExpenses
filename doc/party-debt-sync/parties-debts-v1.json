@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "documentUuid": "00000000-0000-4000-8000-000000000001",
+  "revision": 1,
+  "accounts": [
+    { "accountUuid": "10000000-0000-4000-8000-000000000001", "sequence": "0_1" },
+    { "accountUuid": "10000000-0000-4000-8000-000000000002", "sequence": "0_1" }
+  ],
+  "parties": [
+    {
+      "uuid": "20000000-0000-4000-8000-000000000001",
+      "name": "Sample Club",
+      "shortName": "Club",
+      "parentUuid": null
+    },
+    {
+      "uuid": "20000000-0000-4000-8000-000000000002",
+      "name": "Sample Member",
+      "shortName": null,
+      "parentUuid": null
+    }
+  ],
+  "debts": [
+    {
+      "uuid": "30000000-0000-4000-8000-000000000001",
+      "partyUuid": "20000000-0000-4000-8000-000000000001",
+      "label": "Equipment",
+      "description": "Repaid in two accounts",
+      "date": 1767268800,
+      "amount": 10000,
+      "currency": "PLN",
+      "fractionDigits": 2,
+      "equivalent": null,
+      "sealed": false,
+      "coverage": "complete"
+    },
+    {
+      "uuid": "30000000-0000-4000-8000-000000000002",
+      "partyUuid": "20000000-0000-4000-8000-000000000002",
+      "label": "Tickets",
+      "description": "",
+      "date": 1767268800,
+      "amount": -10000,
+      "currency": "PLN",
+      "fractionDigits": 2,
+      "equivalent": null,
+      "sealed": false,
+      "coverage": "complete"
+    },
+    {
+      "uuid": "30000000-0000-4000-8000-000000000003",
+      "partyUuid": "20000000-0000-4000-8000-000000000001",
+      "label": "Deposit",
+      "description": "No payments yet",
+      "date": 1767268800,
+      "amount": 900,
+      "currency": "EUR",
+      "fractionDigits": 2,
+      "equivalent": { "amount": 3600, "currency": "PLN", "fractionDigits": 2 },
+      "sealed": false,
+      "coverage": "complete"
+    }
+  ],
+  "links": [
+    {
+      "accountUuid": "10000000-0000-4000-8000-000000000001",
+      "transactionUuid": "40000000-0000-4000-8000-000000000001",
+      "partyUuid": "20000000-0000-4000-8000-000000000002",
+      "debtUuid": "30000000-0000-4000-8000-000000000001"
+    },
+    {
+      "accountUuid": "10000000-0000-4000-8000-000000000001",
+      "transactionUuid": "40000000-0000-4000-8000-000000000002",
+      "partyUuid": "20000000-0000-4000-8000-000000000002",
+      "debtUuid": "30000000-0000-4000-8000-000000000002"
+    },
+    {
+      "accountUuid": "10000000-0000-4000-8000-000000000002",
+      "transactionUuid": "40000000-0000-4000-8000-000000000004",
+      "debtUuid": "30000000-0000-4000-8000-000000000001",
+      "deduction": { "amount": 1000, "currency": "PLN", "fractionDigits": 2 }
+    }
+  ],
+  "tombstones": []
+}
