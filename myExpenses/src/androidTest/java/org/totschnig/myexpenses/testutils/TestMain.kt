@@ -1,7 +1,6 @@
 package org.totschnig.myexpenses.testutils
 
 import android.os.Build
-import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.filter
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
@@ -60,7 +59,6 @@ abstract class TestMain(locale: String?) : BaseMyExpensesTest() {
         scenario(scenario)
     }
 
-    @OptIn(ExperimentalTestApi::class)
     private fun scenario(scenario: String) {
         when (scenario) {
             "1" -> {
@@ -77,7 +75,7 @@ abstract class TestMain(locale: String?) : BaseMyExpensesTest() {
                 if (!isLarge) {
                     navigateToTransactions()
                     if (shouldTakeScreenShot) {
-                        Thread.sleep(1000)
+                        Thread.sleep(2000)
                     }
                     takeScreenshot("1_group")
                 }

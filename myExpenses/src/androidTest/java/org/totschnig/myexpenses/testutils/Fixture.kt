@@ -203,6 +203,8 @@ class Fixture(inst: Instrumentation) {
 
             "BAM" -> 2.34
 
+            "NOK" -> 12.72
+
             else -> throw IllegalArgumentException(
                 "Exchange rate missing for: ${defaultCurrency.code}"
             )
