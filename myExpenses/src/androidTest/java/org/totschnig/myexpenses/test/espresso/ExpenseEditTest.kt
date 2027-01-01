@@ -6,6 +6,7 @@ import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.action.ViewActions.click
 import androidx.test.espresso.action.ViewActions.scrollTo
 import androidx.test.espresso.assertion.ViewAssertions.matches
+import androidx.test.espresso.matcher.RootMatchers.isDialog
 import androidx.test.espresso.matcher.ViewMatchers.hasErrorText
 import androidx.test.espresso.matcher.ViewMatchers.isAssignableFrom
 import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
@@ -154,6 +155,7 @@ class ExpenseEditTest : BaseExpenseEditTest() {
         launch()
         clickMenuItem(R.id.HELP_COMMAND)
         onView(withText(containsString(getString(R.string.help_ExpenseEdit_transaction_title))))
+            .inRoot(isDialog())
             .check(matches(isDisplayed()))
         onView(
             allOf(
@@ -161,6 +163,7 @@ class ExpenseEditTest : BaseExpenseEditTest() {
                 withText(`is`(app.getString(android.R.string.ok)))
             )
         )
+            .inRoot(isDialog())
             .check(matches(isDisplayed()))
     }
 
