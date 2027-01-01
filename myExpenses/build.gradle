@@ -330,14 +330,16 @@ dependencies {
 
 def getDate() {
     def out = providers.exec {
-        commandLine 'git', 'show', '--no-patch', '--format=%cd', '--date=format-local:%Y,%-m,%-d,%-H,%-M'
+        commandLine 'git', 'show', '--no-patch', '--format=%ct'
     }.standardOutput.asText.map { it.trim() }.get()
 
     if (!out) {
         throw new IllegalStateException("Failed to query git commit date")
     }
 
-    return "java.time.LocalDateTime.of(${out})"
+    // Git for Windows rejects the %-m and %-d strftime modifiers.
+    def date = java.time.Instant.ofEpochSecond(out.toLong()).atZone(java.time.ZoneId.systemDefault())
+    return "java.time.LocalDateTime.of(${date.year},${date.monthValue},${date.dayOfMonth},${date.hour},${date.minute})"
 }
 
 //apply plugin: 'com.jakewharton.hugo'

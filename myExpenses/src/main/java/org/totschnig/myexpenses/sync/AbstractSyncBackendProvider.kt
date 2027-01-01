@@ -48,6 +48,8 @@ import org.totschnig.myexpenses.sync.json.AccountMetaData
 import org.totschnig.myexpenses.sync.json.ChangeSet
 import org.totschnig.myexpenses.sync.json.TransactionChange
 import org.totschnig.myexpenses.sync.json.Utils.getChanges
+import org.totschnig.myexpenses.sync.partydebt.EncryptedPartyDebtStore
+import org.totschnig.myexpenses.sync.partydebt.PartyDebtStore
 import org.totschnig.myexpenses.util.PictureDirHelper
 import org.totschnig.myexpenses.util.Utils
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
@@ -82,6 +84,12 @@ abstract class AbstractSyncBackendProvider<Res>(protected val context: Context) 
     override val extensionForData: String
         get() = if (isEncrypted) "enc" else "json"
 
+    final override var partyDebtStore: PartyDebtStore? = null
+        private set
+
+    // Constructing the capability must not access the network or imply consent.
+    protected open fun conditionalRootFile(name: String, mimeType: String): PartyDebtStore? = null
+
     abstract val accountRes: Res
 
     fun setAccountUuid(account: Account) {
@@ -102,6 +110,7 @@ abstract class AbstractSyncBackendProvider<Res>(protected val context: Context) 
         encryptionPassword: String?,
         create: Boolean
     ) {
+        partyDebtStore = null
         this.encryptionPassword = encryptionPassword
         this.syncSalt = null
         this.cachedSecretKey = null
@@ -145,6 +154,15 @@ abstract class AbstractSyncBackendProvider<Res>(protected val context: Context) 
                 } else {
                     throw notEncrypted(context)
                 }
+            }
+        }
+        val name = "parties-debts-v1.$extensionForData"
+        partyDebtStore = conditionalRootFile(name, mimeTypeForData)?.let { file ->
+            if (encryptionPassword == null) {
+                file
+            } else {
+                val [key, salt] = requireKeyAndSalt()
+                EncryptedPartyDebtStore(file, encryptionPassword, key, salt)
             }
         }
     }

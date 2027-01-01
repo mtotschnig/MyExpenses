@@ -11,6 +11,7 @@ import arrow.core.flatMap
 import com.evernote.android.state.State
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.dialog.ConfirmationDialogFragment
+import org.totschnig.myexpenses.dialog.PartyDebtSyncDialog
 import org.totschnig.myexpenses.dialog.SetupSyncDialogFragment
 import org.totschnig.myexpenses.fragment.SyncBackendList
 import org.totschnig.myexpenses.model.ContribFeature
@@ -104,7 +105,8 @@ class ManageSyncBackends : SyncBackendSetupActivity(), ContribIFace {
 
             R.id.SYNC_REMOVE_BACKEND_COMMAND -> {
                 val accountName = args.getString(KEY_SYNC_ACCOUNT_NAME)!!
-                if (syncViewModel.removeBackend(accountName)) {
+                syncViewModel.removeBackend(accountName).observe(this) { removed ->
+                    if (!removed) return@observe
                     listFragment.reloadAccountList()
                     if (prefHandler.cloudStorage == accountName) {
                         prefHandler.remove(PrefKey.AUTO_BACKUP_CLOUD)
@@ -158,6 +160,10 @@ class ManageSyncBackends : SyncBackendSetupActivity(), ContribIFace {
     private fun finishWithIncomingAccountDeleted() {
         setResult(RESULT_FIRST_USER)
         finish()
+    }
+
+    fun manageSharing(accountName: String) {
+        PartyDebtSyncDialog.newInstance(accountName).show(supportFragmentManager, "PARTY_DEBT")
     }
 
     override fun doHome() {

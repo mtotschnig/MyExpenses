@@ -945,8 +945,11 @@ public class TransactionProvider extends BaseTransactionProvider {
         String date = uri.getQueryParameter(KEY_DATE);
         String dateExpression = date != null ? "cast(strftime('%s', '" + date + "', 'localtime', 'start of day', '+1 day', '-1 second', 'utc') as integer)" : null;
         cte = amountCteForDebts(getHomeCurrency(), getDynamicExchangeRatesDefault(), dateExpression);
+        // Never show a stale or partial native balance while a shared payment is unresolved.
+        additionalWhere.append("NOT EXISTS (SELECT 1 FROM party_debt_scope s JOIN party_debt_sync b " +
+                "ON s.backend=b.backend WHERE b.enabled=1 AND s.kind='waiting' AND s.uuid=debts.debt_uuid)");
         if (dateExpression != null) {
-          additionalWhere.append(KEY_DATE).append(" <= ").append(dateExpression);
+          additionalWhere.append(" AND ").append(KEY_DATE).append(" <= ").append(dateExpression);
         }
         String transactionId = uri.getQueryParameter(KEY_TRANSACTIONID);
         if (projection == null) {
@@ -1300,7 +1303,7 @@ public class TransactionProvider extends BaseTransactionProvider {
       }
       default -> throw unknownUri(uri);
     }
-    notifyChange(uri, uriMatch == TRANSACTIONS && callerIsNotSyncAdapter(uri));
+    notifyChange(uri, (uriMatch == TRANSACTIONS || schedulesSharedSync(uriMatch)) && callerIsNotSyncAdapter(uri));
     //the accounts cursor contains aggregates about transactions
     //we need to notify it when transactions change
     if (uriMatch == TRANSACTIONS) {
@@ -1334,7 +1337,10 @@ public class TransactionProvider extends BaseTransactionProvider {
     int uriMatch = URI_MATCHER.match(uri);
     maybeSetDirty(uriMatch);
     switch (uriMatch) {
-      case TRANSACTIONS -> count = db.delete(TABLE_TRANSACTIONS, where, whereArgs);
+      case TRANSACTIONS -> {
+        PartyDebtStateKt.rememberRemovedPayments(db, where, whereArgs);
+        count = db.delete(TABLE_TRANSACTIONS, where, whereArgs);
+      }
       case TRANSACTION_ID -> count = deleteTransaction(db, uri);
       case TEMPLATES -> count = db.delete(TABLE_TEMPLATES, where, whereArgs);
       case TEMPLATE_ID -> count = db.delete(TABLE_TEMPLATES,
@@ -1444,7 +1450,7 @@ public class TransactionProvider extends BaseTransactionProvider {
         notifyChange(LATEST_PRICES_URI, false);
         notifyAccountChange();
       }
-      notifyChange(uri, uriMatch == TRANSACTION_ID);
+      notifyChange(uri, uriMatch == TRANSACTION_ID || (schedulesSharedSync(uriMatch) && callerIsNotSyncAdapter(uri)));
     }
     return count;
   }
@@ -1660,7 +1666,7 @@ public class TransactionProvider extends BaseTransactionProvider {
     } else if (
       //we do not need to refresh cursors on the usage counters
         uriMatch != TEMPLATES_INCREASE_USAGE) {
-      notifyChange(uri, false);
+      notifyChange(uri, schedulesSharedSync(uriMatch) && callerIsNotSyncAdapter(uri));
     }
     if (uriMatch == ACCOUNT_ID_GROUPING || uriMatch == ACCOUNT_ID_SORT) {
       notifyChange(ACCOUNTS_URI, false);
@@ -1740,9 +1746,20 @@ public class TransactionProvider extends BaseTransactionProvider {
     }
   }
 
+  private boolean schedulesSharedSync(int match) {
+    if (match != PAYEES && match != PAYEE_ID && match != DEBTS && match != DEBT_ID) return false;
+    try (Cursor cursor = getHelper().getReadableDatabase().query(
+            "SELECT 1 FROM party_debt_sync WHERE enabled=1 AND NOT EXISTS (SELECT 1 FROM _sync_state) LIMIT 1")) {
+      return cursor.moveToFirst();
+    }
+  }
+
   @Nullable
   @Override
   public Bundle call(@NonNull String method, @Nullable String arg, @Nullable Bundle extras) {
+    if (SyncContract.METHOD_PARTY_DEBT.equals(method)) {
+      return PartyDebtProviderKt.partyDebtCall(this, Objects.requireNonNull(arg), extras);
+    }
     log("Call method: %s, arg: %s, extras: %s", method, arg, extras);
     switch (method) {
       case METHOD_BULK_START -> setBulkInProgress(true);
@@ -1862,7 +1879,7 @@ public class TransactionProvider extends BaseTransactionProvider {
       }
       case METHOD_CLEANUP_UNUSED_PAYEES -> {
         cleanupUnusedPayees(getHelper().getWritableDatabase());
-        notifyChange(PAYEES_URI, false);
+        notifyChange(PAYEES_URI, schedulesSharedSync(PAYEES));
         return null;
       }
       case METHOD_APPLY_CHANGES ->  {
@@ -2010,8 +2027,16 @@ public class TransactionProvider extends BaseTransactionProvider {
   }
 
   static long pauseChangeTrigger(SupportSQLiteDatabase db) {
+    return pauseChangeTrigger(db, false);
+  }
+
+  static long pauseChangeTrigger(SupportSQLiteDatabase db, boolean localOperation) {
     ContentValues values = new ContentValues(1);
-    values.put(KEY_STATUS, "1");
+    values.put(KEY_STATUS, localOperation ? 0 : 1);
     return MoreDbUtilsKt.insert(db, TABLE_SYNC_STATE, values);
+  }
+
+  static void resumeChangeTrigger(SupportSQLiteDatabase db, long token) {
+    db.delete(TABLE_SYNC_STATE, "rowid=?", new Object[]{token});
   }
 }

@@ -133,7 +133,7 @@ fun linkTransfers(
 ): Int {
     db.beginTransaction()
     try {
-        pauseChangeTrigger(db)
+        val pause = pauseChangeTrigger(db, writeChange)
         // both transactions get uuid from first transaction
 
         val sql = """UPDATE $TABLE_TRANSACTIONS SET
@@ -178,7 +178,7 @@ fun linkTransfers(
                 it.execute()
             }
         }
-        resumeChangeTrigger(db)
+        resumeChangeTrigger(db, pause)
         db.setTransactionSuccessful()
     } finally {
         db.endTransaction()

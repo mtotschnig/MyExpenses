@@ -1,0 +1,72 @@
+[
+  {
+    "metadata": {
+      "uuid": "10000000-0000-4000-8000-000000000001",
+      "label": "Test PLN",
+      "description": "",
+      "type": "_CASH_",
+      "color": -1,
+      "currency": "PLN",
+      "openingBalance": 0
+    },
+    "changes": [
+      {
+        "type": "created",
+        "uuid": "40000000-0000-4000-8000-000000000001",
+        "timeStamp": 1767355200,
+        "date": 1767355200,
+        "amount": 2500,
+        "payeeName": "Sample Member"
+      },
+      {
+        "type": "created",
+        "uuid": "40000000-0000-4000-8000-000000000002",
+        "timeStamp": 1767355201,
+        "date": 1767355201,
+        "amount": -2500,
+        "payeeName": "Sample Member"
+      }
+    ]
+  },
+  {
+    "metadata": {
+      "uuid": "10000000-0000-4000-8000-000000000002",
+      "label": "Test EUR",
+      "description": "",
+      "type": "_CASH_",
+      "color": -1,
+      "currency": "EUR",
+      "openingBalance": 0,
+      "dynamicExchangeRates": true
+    },
+    "changes": [
+      {
+        "type": "created",
+        "uuid": "40000000-0000-4000-8000-000000000003",
+        "timeStamp": 1767355202,
+        "date": 1767355202,
+        "amount": 500,
+        "equivalentAmount": 2000,
+        "equivalentCurrency": "PLN",
+        "splitParts": [
+          {
+            "type": "created",
+            "uuid": "40000000-0000-4000-8000-000000000004",
+            "parentUuid": "40000000-0000-4000-8000-000000000003",
+            "timeStamp": 1767355202,
+            "date": 1767355202,
+            "amount": 250
+          },
+          {
+            "type": "created",
+            "uuid": "40000000-0000-4000-8000-000000000005",
+            "parentUuid": "40000000-0000-4000-8000-000000000003",
+            "timeStamp": 1767355202,
+            "date": 1767355202,
+            "amount": 250
+          }
+        ]
+      }
+    ]
+  }
+]

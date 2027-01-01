@@ -35,7 +35,7 @@ import org.totschnig.myexpenses.sync.json.TransactionChange
 import org.totschnig.myexpenses.util.crashreporting.CrashHandler
 import timber.log.Timber
 
-const val DATABASE_VERSION = 196
+const val DATABASE_VERSION = 199
 
 private const val RAISE_UPDATE_SEALED_DEBT = "SELECT RAISE (FAIL, 'attempt to update sealed debt');"
 private const val RAISE_INCONSISTENT_CATEGORY_HIERARCHY =
@@ -1556,6 +1556,78 @@ abstract class BaseTransactionDatabase(
                     WHERE parent.$KEY_ROWID = $TABLE_TRANSACTIONS.$KEY_PARENTID
                 )
                 """.trimIndent()
+            )
+        }
+    }
+
+    fun SupportSQLiteDatabase.upgradeTo197() {
+        partyDebtSyncSchema().forEach { execSQL(it) }
+    }
+
+    fun SupportSQLiteDatabase.upgradeTo198(refreshTriggers: Boolean) {
+        if (refreshTriggers) {
+            partyDebtSyncSchema().filter { it.startsWith("CREATE TRIGGER ") }.forEach { sql ->
+                val name = sql.removePrefix("CREATE TRIGGER ").substringBefore(' ')
+                execSQL("DROP TRIGGER IF EXISTS $name")
+                execSQL(sql)
+            }
+        }
+        execSQL(
+            """CREATE TABLE party_debt_scope (
+                backend TEXT NOT NULL REFERENCES $TABLE_PARTY_DEBT_SYNC(backend) ON DELETE CASCADE,
+                kind TEXT NOT NULL,
+                uuid TEXT NOT NULL,
+                PRIMARY KEY (backend, kind, uuid)
+            )"""
+        )
+        execSQL(
+            """CREATE TRIGGER keep_edited_legacy_party AFTER UPDATE ON payee
+                WHEN NOT EXISTS (SELECT 1 FROM _sync_state)
+                BEGIN
+                    DELETE FROM party_debt_scope WHERE kind='legacy' AND uuid=new.party_uuid;
+                END"""
+        )
+    }
+
+    fun SupportSQLiteDatabase.upgradeTo199() {
+        createPartyMatchSchema()
+        partyDebtSyncSchema().filter { it.startsWith("CREATE TRIGGER debt_payment_") }.forEach {
+            val name = it.removePrefix("CREATE TRIGGER ").substringBefore(' ')
+            execSQL("DROP TRIGGER IF EXISTS $name")
+            execSQL(it)
+        }
+        for (operation in listOf("INSERT", "UPDATE", "DELETE")) {
+            val row = if (operation == "DELETE") "old" else "new"
+            execSQL(
+                """CREATE TRIGGER IF NOT EXISTS debt_rate_$operation AFTER $operation ON account_exchangerates
+                    WHEN NOT EXISTS (SELECT 1 FROM _sync_state WHERE status IS NOT 0)
+                    BEGIN
+                        INSERT INTO party_debt_changes(backend,kind,uuid)
+                        SELECT DISTINCT backend,'debt',d.debt_uuid FROM party_debt_sync
+                        JOIN accounts a ON a.sync_account_name=backend
+                        JOIN transactions t ON t.account_id=a._id JOIN debts d ON t.debt_id=d._id
+                        WHERE enabled=1 AND a._id=$row.account_id AND t.status != $STATUS_UNCOMMITTED;
+                    END"""
+            )
+        }
+        // Earlier development builds have no proof of approval for the current Android account.
+        execSQL("UPDATE party_debt_sync SET enabled=0")
+        execSQL(
+            """CREATE TABLE party_debt_consent (
+                backend TEXT PRIMARY KEY NOT NULL REFERENCES party_debt_sync(backend) ON DELETE CASCADE,
+                grant_id TEXT NOT NULL,
+                status TEXT NOT NULL,
+                conflict_uuid TEXT
+            )"""
+        )
+        for (operation in listOf("DELETE", "UPDATE OF sync_account_name")) {
+            execSQL(
+                """CREATE TRIGGER IF NOT EXISTS pause_sharing_${operation.substringBefore(' ')}
+                    AFTER $operation ON accounts WHEN old.sync_account_name IS NOT NULL
+                    BEGIN
+                        UPDATE party_debt_sync SET enabled=0 WHERE backend=old.sync_account_name
+                            AND NOT EXISTS (SELECT 1 FROM accounts WHERE sync_account_name=backend);
+                    END"""
             )
         }
     }

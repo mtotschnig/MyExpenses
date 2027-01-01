@@ -154,6 +154,10 @@ class SyncBackendList :
             if (isSyncAvailable) {
                 menu.add(Menu.NONE, R.id.SYNC_COMMAND, 0, R.string.menu_sync_now)
             }
+            val name = syncBackendAdapter.getSyncAccountName(packedPosition)
+            if (BackendService.forAccount(name).getOrNull() == BackendService.WEBDAV) {
+                menu.add(Menu.NONE, R.id.SYNC_SHARING_COMMAND, 0, R.string.party_debt_sync)
+            }
             menu.add(Menu.NONE, R.id.SYNC_REMOVE_BACKEND_COMMAND, 0, R.string.remove)
             if (syncBackendAdapter.isEncrypted(packedPosition)) {
                 menu.add(Menu.NONE, R.id.SHOW_PASSWORD_COMMAND, 0, R.string.input_label_passphrase)
@@ -179,6 +183,12 @@ class SyncBackendList :
         val itemId = item.itemId
         manageSyncBackends.trackCommand(itemId)
         when (itemId) {
+            R.id.SYNC_SHARING_COMMAND -> {
+                val backend = syncBackendAdapter.getSyncAccountName(packedPosition)
+                manageSyncBackends.manageSharing(backend)
+                return true
+            }
+
             R.id.SYNC_COMMAND -> {
                 requestSync(packedPosition)
                 return true

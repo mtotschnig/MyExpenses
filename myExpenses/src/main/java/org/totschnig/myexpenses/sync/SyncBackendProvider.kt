@@ -14,8 +14,12 @@ import org.totschnig.myexpenses.model2.CategoryExport
 import org.totschnig.myexpenses.sync.json.AccountMetaData
 import org.totschnig.myexpenses.sync.json.ChangeSet
 import org.totschnig.myexpenses.sync.json.TransactionChange
+import org.totschnig.myexpenses.sync.partydebt.PartyDebtStore
 
 interface SyncBackendProvider {
+    /** Optional after setup. Only access for a backend with explicit party and debt consent. */
+    val partyDebtStore: PartyDebtStore? get() = null
+
     @Throws(IOException::class)
     fun withAccount(account: Account)
 

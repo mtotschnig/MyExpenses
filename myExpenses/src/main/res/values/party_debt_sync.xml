@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="party_debt_sync">Party and debt sync</string>
+    <string name="sharing_match">Local “%1$s” → shared “%2$s”</string>
+    <string name="sharing_confirm_matches">These are the same parties. Use the shared names and groups for all their local payments.</string>
+    <string name="sharing_backend">%1$s\nLinked accounts — %2$d</string>
+    <string name="link_first">Off. Link an account here to start sharing.</string>
+    <string name="sharing_disabled">Off. Turning on sync imports all parties and debts shared here.</string>
+    <string name="sharing_pending">Waiting for the next sync. Reopen this dialog to check progress.</string>
+    <string name="sharing_complete">Last sync completed.</string>
+    <string name="sharing_incomplete_debt">%1$s — incomplete balance</string>
+    <string name="sharing_incomplete">Some balances are unavailable. Sync all linked accounts on both devices and check currency settings. Payments in private accounts can leave balances incomplete.</string>
+    <string name="sharing_conflict">Changes conflict. Compare the records on both devices, make the edits agree and retry. For a deleted record, back up your edits before matching the deletion.</string>
+    <string name="sharing_identity">Possible duplicate. Check the names and amounts on both devices. Rename distinct records or remove the pending selection and reconcile local copies before retrying.</string>
+    <string name="sharing_history">The shared file is missing, replaced or older. Check the WebDAV folder and restore its latest original file before retrying.</string>
+    <string name="sharing_unsupported">This server or file version is unsupported. Check for app updates and WebDAV support for conditional writes. Account sync can continue.</string>
+    <string name="sharing_failed">Sync failed. Check your connection, WebDAV settings and account sync, then retry.</string>
+    <string name="sharing_encrypted">The shared file uses your sync encryption. Anyone with the passphrase and file can read it.</string>
+    <string name="sharing_readable">The shared file is unencrypted. Anyone with access to the folder can read it.</string>
+    <string name="sharing_details">Selected parties include names, short names and groups. Debts include their owner, notes, dates, amounts, currency, closed status and payment links for accounts synced here. Bank identifiers are excluded. Older apps sync accounts only.</string>
+    <string name="sharing_scope">Choose local records to add. Required parties are included automatically. Previously shared records stay selected. Turning sharing off leaves local and remote data in place.</string>
+    <string name="sharing_resume">Resuming sync also shares edits and deletions made while off. Only resume with the original WebDAV folder.</string>
+    <string name="sharing_party">Party — %1$s</string>
+    <string name="sharing_debt">Debt — %1$s (%2$s)</string>
+    <string name="sharing_problem_record">Check %1$s</string>
+    <string name="sharing_enable">Turn on and sync</string>
+    <string name="sharing_disable">Turn off</string>
+    <string name="sharing_retry">Save and sync</string>
+    <string name="sharing_settings_error">Could not update sharing settings. Check the backend and reopen this dialog.</string>
+</resources>

@@ -31,6 +31,7 @@ dependencies {
     implementation(libs.dav4android)
     implementation libs.androidx.appcompat
     implementation libs.okhttp
+    implementation libs.logging.interceptor
     ksp libs.dagger.compiler
     implementation libs.dagger
     testImplementation libs.junit
