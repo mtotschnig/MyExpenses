@@ -1,0 +1,6 @@
+• Nový překlad: norština (bokmål).
+• Aktualizované ikony: Font Awesome 7.3.1 s rychlejším načítáním.
+• Stabilita a opravy chyb: opraveny pády při obnovení zálohy, automatickém zálohování a importu QIF, a dále opravy stavu rozdělených transakcí, výběru v grafu rozdělení a exportu do PDF.
+
+https://github.com/users/mtotschnig/projects/206
+https://mastodon.social/@myexpenses/117882645669086913

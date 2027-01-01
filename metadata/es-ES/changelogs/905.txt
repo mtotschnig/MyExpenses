@@ -1,0 +1,6 @@
+• Nueva traducción: noruego (bokmål).
+• Iconos actualizados: Font Awesome 7.3.1 con carga más rápida y búsqueda de iconos en español.
+• Estabilidad y correcciones: se corrigieron cierres inesperados al restaurar copias de seguridad, en copias automáticas y al importar QIF, además de correcciones en el estado de transacciones divididas, el gráfico de distribución y la exportación a PDF.
+
+https://github.com/users/mtotschnig/projects/206
+https://mastodon.social/@myexpenses/117882645669086913

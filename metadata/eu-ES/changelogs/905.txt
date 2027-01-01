@@ -1,0 +1,6 @@
+• Itzulpen berria: norvegiera (bokmål).
+• Ikono eguneratuak: Font Awesome 7.3.1 karga azkarragoarekin.
+• Egonkortasuna eta akatsen konponketak: babeskopiak leheneratzean, babeskopia automatikoetan eta QIF inportazioan gertatzen ziren hutsegiteak konpondu dira, baita zatitutako transakzioen egoera, banaketa-grafikoaren hautapena eta PDF esportazioa ere.
+
+https://github.com/users/mtotschnig/projects/206
+https://mastodon.social/@myexpenses/117882645669086913

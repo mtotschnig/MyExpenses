@@ -1,0 +1,6 @@
+• Traducere nouă: norvegiană (bokmål).
+• Pictograme actualizate: Font Awesome 7.3.1 cu încărcare mai rapidă.
+• Stabilitate și remedieri: remediate blocările la restaurarea copiilor de rezervă, backup automat și import QIF, precum și remedieri pentru starea tranzacțiilor împărțite, selecția din graficul de distribuție și exportul PDF.
+
+https://github.com/users/mtotschnig/projects/206
+https://mastodon.social/@myexpenses/117882645669086913

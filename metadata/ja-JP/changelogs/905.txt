@@ -1,0 +1,6 @@
+• 新規翻訳：ノルウェー語（ブークモール）。
+• アイコンの更新：Font Awesome 7.3.1 に対応し、読み込みを高速化しました。
+• 安定性の向上と不具合修正：バックアップ復元、自動バックアップ、QIFインポート時のクラッシュを修正し、分割取引のステータス、内訳グラフの選択、PDF出力の不具合を解消しました。
+
+https://github.com/users/mtotschnig/projects/206
+https://mastodon.social/@myexpenses/117882645669086913

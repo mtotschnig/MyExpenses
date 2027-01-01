@@ -1,0 +1,6 @@
+• 새 번역: 노르웨이어(보크몰).
+• 아이콘 업데이트: 더 빠른 로딩을 지원하는 Font Awesome 7.3.1로 업그레이드했습니다.
+• 안정성 및 버그 수정: 백업 복원, 자동 백업, QIF 가져오기 중 발생하는 충돌을 수정하고, 분할 거래 상태, 분포 차트 선택 및 PDF 내보내기 오류를 해결했습니다.
+
+https://github.com/users/mtotschnig/projects/206
+https://mastodon.social/@myexpenses/117882645669086913

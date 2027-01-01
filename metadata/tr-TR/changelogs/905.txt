@@ -1,0 +1,6 @@
+• Yeni çeviri: Norveççe (Bokmål).
+• Güncellenen simgeler: Daha hızlı yükleme ile Font Awesome 7.3.1.
+• Kararlılık ve hata düzeltmeleri: Yedek geri yükleme, otomatik yedekleme ve QIF içe aktarma sırasındaki çökmeler giderildi; bölünmüş işlem durumları, dağılım grafiği seçimi ve PDF dışa aktarma düzeltildi.
+
+https://github.com/users/mtotschnig/projects/206
+https://mastodon.social/@myexpenses/117882645669086913

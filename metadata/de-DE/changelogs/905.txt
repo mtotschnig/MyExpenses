@@ -1,0 +1,6 @@
+• Neue Übersetzung: Norwegisch (Bokmål).
+• Aktualisierte Symbole: Font Awesome 7.3.1 mit schnellerem Laden und deutschsprachiger Symbolsuche.
+• Stabilität und Fehlerbehebungen: FinTS-Kreditkartenumsätze repariert, Abstürze bei Backup-Wiederherstellung, automatischem Backup und QIF-Import behoben sowie Korrekturen für Split-Status, Verteilungsdiagramm und PDF-Export.
+
+https://github.com/users/mtotschnig/projects/206
+https://mastodon.social/@myexpenses/117882645669086913

@@ -1,0 +1,6 @@
+• Novi prijevod: norveški (bokmål).
+• Ažurirane ikone: Font Awesome 7.3.1 s bržim učitavanjem.
+• Stabilnost i ispravci grešaka: ispravljeni padovi pri vraćanju sigurnosne kopije, automatskoj sigurnosnoj kopiji i QIF uvozu, uz ispravke za status podijeljenih transakcija, odabir u grafikonu raspodjele i PDF izvoz.
+
+https://github.com/users/mtotschnig/projects/206
+https://mastodon.social/@myexpenses/117882645669086913

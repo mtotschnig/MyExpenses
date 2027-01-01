@@ -1,0 +1,6 @@
+• New translation: Norwegian (Bokmål).
+• Updated icons: Font Awesome 7.3.1 with faster loading.
+• Stability and bug fixes: Repaired FinTS credit card transactions, fixed crashes during backup restore, auto-backup, and QIF import, plus fixes for split statuses, distribution chart selection, and PDF export.
+
+https://github.com/users/mtotschnig/projects/206
+https://mastodon.social/@myexpenses/117882645669086913

@@ -1,0 +1,6 @@
+• Terjemahan baharu: Norway (Bokmål).
+• Ikon dikemas kini: Font Awesome 7.3.1 dengan pemuatan lebih pantas.
+• Kestabilan dan pembaikan pepijat: membaiki ranap semasa pemulihan sandaran, sandaran automatik dan import QIF, serta pembaikan bagi status transaksi terpisah, pilihan carta taburan dan eksport PDF.
+
+https://github.com/users/mtotschnig/projects/206
+https://mastodon.social/@myexpenses/117882645669086913

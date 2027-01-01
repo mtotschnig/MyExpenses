@@ -1,0 +1,6 @@
+• 新增翻譯：挪威語（書面挪威語）。
+• 圖示更新：升級至 Font Awesome 7.3.1，載入速度更快。
+• 穩定性與錯誤修復：修復了還原備份、自動備份及 QIF 匯入時的閃退問題，並修復了分割交易狀態、分布圖表選取及 PDF 匯出的相關問題。
+
+https://github.com/users/mtotschnig/projects/206
+https://mastodon.social/@myexpenses/117882645669086913

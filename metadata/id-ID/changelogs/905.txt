@@ -1,0 +1,6 @@
+• Terjemahan baru: Norwegia (Bokmål).
+• Ikon diperbarui: Font Awesome 7.3.1 dengan pemuatan lebih cepat.
+• Stabilitas dan perbaikan bug: memperbaiki crash saat memulihkan cadangan, pencadangan otomatis, dan impor QIF, serta perbaikan untuk status transaksi terpisah, pemilihan diagram distribusi, dan ekspor PDF.
+
+https://github.com/users/mtotschnig/projects/206
+https://mastodon.social/@myexpenses/117882645669086913

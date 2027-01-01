@@ -1,0 +1,6 @@
+• Új fordítás: norvég (bokmål).
+• Frissített ikonok: Font Awesome 7.3.1 gyorsabb betöltéssel és magyar nyelvű ikonkereséssel.
+• Stabilitás és hibajavítások: összeomlások javítása biztonsági mentés visszaállításakor, automatikus mentéskor és QIF-importáláskor, valamint javítások a megosztott tranzakciók állapotához, az eloszlási diagramhoz és a PDF-exportáláshoz.
+
+https://github.com/users/mtotschnig/projects/206
+https://mastodon.social/@myexpenses/117882645669086913
