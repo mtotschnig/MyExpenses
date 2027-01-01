@@ -11,6 +11,7 @@ import java.net.HttpURLConnection.HTTP_UNAUTHORIZED
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
+import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient
@@ -38,7 +39,9 @@ class ConditionalRootFileTest {
         .addInterceptor(server)
         .build()
 
-    private fun store() = ConditionalRootFile(client, url, "application/json")
+    private val pauses = mutableListOf<Long>()
+
+    private fun store() = ConditionalRootFile(client, url, "application/json") { pauses.add(it) }
 
     @Test
     fun createsAndReplacesTheRootResourceWithoutLoggingOrUsingAccountLocks() {
@@ -87,6 +90,36 @@ class ConditionalRootFileTest {
     }
 
     @Test
+    fun tagThatIsWeakRightAfterAWriteIsReadAgainUntilStrong() {
+        server.weakReadsAfterWrite = 1
+        val file = store()
+        assertThat(file.write(null, original)).isTrue()
+        val saved = requireNotNull(file.read())
+        assertThat(saved.etag).doesNotContain("W/")
+        assertThat(saved.bytes).isEqualTo(original)
+        assertThat(file.write(saved.etag, updated)).isTrue()
+        assertThat(file.write(saved.etag, original)).isFalse()
+        assertThat(file.read()?.bytes).isEqualTo(updated)
+        assertThat(pauses).hasSize(4)
+    }
+
+    @Test
+    fun contentReplacedWhileWaitingIsReturnedWithItsOwnTag() {
+        val file = store()
+        file.write(null, original)
+        val first = requireNotNull(file.read()).etag
+        server.weakReadsAfterWrite = 1
+        file.write(first, original)
+        val waiting = ConditionalRootFile(client, url, "application/json") {
+            server.weakReadsAfterWrite = 0
+            server.replace(url, updated)
+        }
+        val current = requireNotNull(waiting.read())
+        assertThat(current.bytes).isEqualTo(updated)
+        assertThat(file.write(current.etag, original)).isTrue()
+    }
+
+    @Test
     fun authorizationErrorIsNotReportedAsAnAbsentDocument() {
         server.denied = true
         assertThrows(IOException::class.java) { store().read() }
@@ -124,7 +157,11 @@ class ConditionalRootFileTest {
         var ignored: String? = null
         var denied = false
         var tag: String? = "normal"
+        var weakReadsAfterWrite = 0
+        private var weakReads = 0
         private var revision = 0
+
+        fun replace(url: HttpUrl, bytes: ByteArray) = store(url.encodedPath, bytes)
 
         @Synchronized
         override fun intercept(chain: Interceptor.Chain): Response {
@@ -147,7 +184,8 @@ class ConditionalRootFileTest {
                 }
 
                 else -> {
-                    tag?.let { response.header("ETag", if (it == "normal") stored.etag else it) }
+                    val sent = if (tag == "normal") currentTag(stored) else tag
+                    sent?.let { response.header("ETag", it) }
                     response.body(stored.bytes.toResponseBody())
                     HTTP_OK
                 }
@@ -166,8 +204,16 @@ class ConditionalRootFileTest {
             val body = Buffer()
             requireNotNull(request.body).writeTo(body)
             val bytes = body.readByteArray()
-            files[request.url.encodedPath] = PartyDebtStore.Resource("\"${++revision}\"", bytes)
+            store(request.url.encodedPath, bytes)
             return if (stored == null) HTTP_CREATED else HTTP_NO_CONTENT
         }
+
+        private fun store(path: String, bytes: ByteArray) {
+            files[path] = PartyDebtStore.Resource("\"${++revision}\"", bytes)
+            weakReads = weakReadsAfterWrite
+        }
+
+        private fun currentTag(stored: PartyDebtStore.Resource) =
+            if (weakReads-- > 0) "W/${stored.etag}" else stored.etag
     }
 }

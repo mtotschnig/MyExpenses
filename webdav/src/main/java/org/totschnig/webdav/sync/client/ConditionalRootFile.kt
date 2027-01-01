@@ -23,7 +23,8 @@ import org.totschnig.myexpenses.sync.partydebt.PartyDebtStore
 internal class ConditionalRootFile(
     client: OkHttpClient,
     private val url: HttpUrl,
-    mimeType: String
+    mimeType: String,
+    private val pause: (Long) -> Unit = Thread::sleep
 ) : PartyDebtStore {
     private val mediaType = mimeType.toMediaType()
     private val http = client.newBuilder().apply {
@@ -56,13 +57,24 @@ internal class ConditionalRootFile(
         .header("Cache-Control", "no-cache, no-store")
         .header("Accept-Encoding", "identity")
 
-    private fun get(target: HttpUrl): PartyDebtStore.Resource? =
-        http.newCall(request(target).build()).execute().use { response ->
-            when (response.code) {
-                HTTP_NOT_FOUND -> null
-                HTTP_OK -> readResource(response)
-                else -> failed(response.code)
+    // Apache marks the ETag of a file as weak during the first second after it was modified.
+    private fun get(target: HttpUrl): PartyDebtStore.Resource? {
+        repeat(WEAK_TAG_RETRIES) {
+            http.newCall(request(target).build()).execute().use { response ->
+                if (!response.hasWeakTag()) return resourceOrNull(response)
             }
+            pause(WEAK_TAG_WAIT_MILLIS)
+        }
+        return http.newCall(request(target).build()).execute().use(::resourceOrNull)
+    }
+
+    private fun Response.hasWeakTag() = header("ETag")?.startsWith("W/") == true
+
+    private fun resourceOrNull(response: Response): PartyDebtStore.Resource? =
+        when (response.code) {
+            HTTP_NOT_FOUND -> null
+            HTTP_OK -> readResource(response)
+            else -> failed(response.code)
         }
 
     private fun readResource(response: Response): PartyDebtStore.Resource {
@@ -146,6 +158,8 @@ internal class ConditionalRootFile(
     }
 
     private companion object {
+        const val WEAK_TAG_RETRIES = 2
+        const val WEAK_TAG_WAIT_MILLIS = 1100L
         val strongTag = Regex("\"[!#-~]*\"")
     }
 }
