@@ -123,7 +123,11 @@ private fun MutableList<String>.addIdentity(
 }
 
 private fun MutableList<String>.addPaymentTriggers() {
-    val oldPayment = "old.$KEY_DEBT_ID IS NOT NULL AND old.$KEY_STATUS != $STATUS_UNCOMMITTED"
+    val managed = """EXISTS (SELECT 1 FROM party_debt_base b JOIN accounts a
+        ON a.uuid=b.account_uuid AND a.sync_account_name=b.backend
+        WHERE a._id=old.account_id AND b.kind='link' AND b.uuid=old.uuid)"""
+    val oldPayment =
+        "(old.$KEY_DEBT_ID IS NOT NULL OR $managed) AND old.$KEY_STATUS != $STATUS_UNCOMMITTED"
     val newPayment = "new.$KEY_DEBT_ID IS NOT NULL AND new.$KEY_STATUS != $STATUS_UNCOMMITTED"
     val moved = "old.$KEY_ACCOUNTID IS NOT new.$KEY_ACCOUNTID OR old.$KEY_UUID IS NOT new.$KEY_UUID"
     val changed = listOf(KEY_DEBT_ID, KEY_PAYEEID, KEY_AMOUNT, KEY_STATUS, KEY_PARENTID)

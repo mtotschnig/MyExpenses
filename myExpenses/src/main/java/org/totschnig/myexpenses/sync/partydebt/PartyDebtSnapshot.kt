@@ -12,6 +12,7 @@ import kotlinx.serialization.json.JsonEncoder
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.jsonPrimitive
+import org.totschnig.myexpenses.sync.SequenceNumber
 
 @Serializable
 internal data class PartyDebtSnapshot(
@@ -36,7 +37,17 @@ internal data class PartyDebtSnapshot(
 }
 
 @Serializable
-internal data class AccountDependency(val accountUuid: String, val sequence: String)
+internal data class AccountDependency(
+    val accountUuid: String,
+    val sequence: String,
+    val generation: Long = 0
+) {
+    fun precedes(other: AccountDependency): Boolean = if (generation == other.generation) {
+        SequenceNumber.max(number(), other.number()) != number()
+    } else {
+        generation < other.generation
+    }
+}
 
 @Serializable
 internal data class SharedParty(

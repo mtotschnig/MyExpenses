@@ -2,6 +2,7 @@ package org.totschnig.myexpenses.provider
 
 import android.content.ContentValues
 import androidx.sqlite.db.transaction
+import org.totschnig.myexpenses.sync.partydebt.Coverage
 import org.totschnig.myexpenses.sync.partydebt.PartyDebtSnapshot
 import org.totschnig.myexpenses.sync.partydebt.PaymentLink
 import org.totschnig.myexpenses.sync.partydebt.PendingDependencies
@@ -10,6 +11,7 @@ import org.totschnig.myexpenses.sync.partydebt.Reference
 import org.totschnig.myexpenses.sync.partydebt.SharedDebt
 import org.totschnig.myexpenses.sync.partydebt.SharedParty
 import org.totschnig.myexpenses.sync.partydebt.key
+import org.totschnig.myexpenses.sync.partydebt.mergeTargets
 import org.totschnig.myexpenses.sync.partydebt.pendingDependencies
 import org.totschnig.myexpenses.sync.partydebt.validate
 import org.totschnig.myexpenses.util.Utils
@@ -17,7 +19,8 @@ import org.totschnig.myexpenses.util.Utils
 /** The network runs outside this transaction. Never overwrite an edit made during the PUT. */
 internal fun PartyDebtProjection.applySnapshot(
     plan: PartyDebtPlan,
-    saved: PartyDebtSnapshot
+    saved: PartyDebtSnapshot,
+    changed: () -> Unit = {}
 ): Boolean = db.transaction {
     saved.validate()
     check(state.watermark() == plan.through && state.base() == plan.base)
@@ -32,20 +35,43 @@ internal fun PartyDebtProjection.applySnapshot(
     for (key in unresolved.links) {
         (old[key]?.debtUuid as? Reference.Set)?.let { waiting.add(it.uuid) }
     }
+    val complete = waiting.isEmpty() && unresolved.accounts.isEmpty() && unresolved.links.isEmpty()
+    val localOnly = rows.filterNot { it.shared }.mapNotNull { it.debt }.toSet()
+    val hidden = waiting - localOnly
+    if (plan.through == 0L && saved == plan.base && hidden == state.scope("waiting")) {
+        return@transaction complete
+    }
+
     val apply = PartyDebtApply(state, saved, shared)
+    changed()
     TransactionProvider.pauseChangeTrigger(db)
     try {
         db.safeUpdateWithSealed {
             apply.write(plan, waiting, unresolved.links)
         }
-        // The per-record base also stages unresolved links. Revisit them even on a no-op pass.
-        val localOnly = rows.filterNot { it.shared }.mapNotNull { it.debt }.toSet()
-        state.replaceWaiting(waiting - localOnly)
+        state.replaceWaiting(hidden)
+        db.delete("party_debt_scope", "backend=? AND kind='reset'", arrayOf(state.backend))
+        state.rememberPrivatePayments(plan, saved, localOnly)
         state.journal.acknowledge(saved.documentUuid, saved.revision, plan.through, saved.records())
     } finally {
         TransactionProvider.resumeChangeTrigger(db)
     }
-    waiting.isEmpty() && unresolved.accounts.isEmpty() && unresolved.links.isEmpty()
+    complete
+}
+
+private fun PartyDebtState.rememberPrivatePayments(
+    plan: PartyDebtPlan,
+    saved: PartyDebtSnapshot,
+    localOnly: Set<String>
+) {
+    val prior = plan.base?.debts.orEmpty().associateBy { it.uuid }
+    val reportedHere = scope("private")
+    val owned = saved.debts.filter {
+        it.uuid in localOnly && it.coverage == Coverage.INCOMPLETE &&
+            (it.uuid in reportedHere || prior[it.uuid]?.coverage != Coverage.INCOMPLETE)
+    }
+    db.delete("party_debt_scope", "backend=? AND kind='private'", arrayOf(backend))
+    owned.forEach { include("private", it.uuid) }
 }
 
 private fun PartyDebtProjection.pending(
@@ -76,6 +102,7 @@ private class PartyDebtApply(
     private val parties = mutableMapOf<String, Long>()
     private val debts = mutableMapOf<String, Long>()
     private val placeholders = state.scope("legacy")
+    private val matches = state.pendingMatches().mapTo(mutableSetOf()) { it.remote }
 
     fun write(plan: PartyDebtPlan, waiting: Set<String>, delayed: Set<RecordKey>) {
         val existing = plan.local.parties.associateBy { it.uuid }
@@ -107,8 +134,7 @@ private class PartyDebtApply(
         }
     }
 
-    // Only placeholders created by legacy account import and matched by the transaction's
-    // stable pair may be replaced. Unrelated names and private dependencies must survive.
+    // Only a stable payment key can identify a replaceable legacy placeholder.
     private fun displaceLegacyParties(delayed: Set<RecordKey>): Set<String> {
         val displaced = mutableSetOf<String>()
         for (link in saved.links.filter { it.partyUuid is Reference.Set }) {
@@ -129,7 +155,7 @@ private class PartyDebtApply(
     private fun saveParty(party: SharedParty, local: SharedParty?): Long {
         val id = find(TABLE_PAYEES, KEY_PARTY_UUID, party.uuid)
         if (id != null && party == local) return id
-        check(id == null || local != null)
+        check(id == null || local != null || party.uuid in matches)
         val values = ContentValues().apply {
             put(KEY_PAYEE_NAME, party.name)
             put(KEY_PAYEE_NAME_NORMALIZED, Utils.normalize(party.name))
@@ -181,7 +207,8 @@ private class PartyDebtApply(
     private fun applyLink(link: PaymentLink, before: PaymentLink?) {
         val row = rows.getValue(link.key)
         val values = ContentValues()
-        if (row.party in placeholders || row.party == null || before?.partyUuid is Reference.Set) {
+        val priorParty = (before?.partyUuid as? Reference.Set)?.uuid
+        if (row.party in placeholders || row.party == null || row.party == priorParty) {
             values.assign(KEY_PAYEEID, link.partyUuid, row.party, parties)
         } else if (link.partyUuid is Reference.Set) {
             check(row.party == link.partyUuid.uuid)
@@ -195,19 +222,6 @@ private class PartyDebtApply(
         if (values.size() > 0) db.update(TABLE_TRANSACTIONS, values, "_id=?", arrayOf(row.id))
     }
 
-    private fun ContentValues.assign(
-        column: String,
-        ref: Reference,
-        current: String?,
-        ids: Map<String, Long>
-    ) {
-        when (ref) {
-            is Reference.Set -> if (current != ref.uuid) put(column, ids.getValue(ref.uuid))
-            Reference.Clear -> if (current != null) putNull(column)
-            Reference.Unmanaged -> Unit
-        }
-    }
-
     private fun applyDeletions(plan: PartyDebtPlan) {
         val markers = saved.tombstones.mapTo(mutableSetOf()) { it.key }
         for (debt in plan.local.debts) {
@@ -215,8 +229,29 @@ private class PartyDebtApply(
                 db.delete(TABLE_DEBTS, "debt_uuid=?", arrayOf(debt.uuid))
             }
         }
+        val survivors = saved.mergeTargets()
         plan.local.parties.filter { it.key in markers }
-            .sortedBy { it.parentUuid == null }.forEach { deleteParty(it.uuid) }
+            .sortedBy { it.parentUuid == null }.forEach {
+                val target = survivors[it.uuid]?.takeIf { id -> id in parties }
+                if (target == null) deleteParty(it.uuid) else mergeParty(it.uuid, target)
+            }
+    }
+
+    private fun mergeParty(uuid: String, target: String) {
+        val old = find(TABLE_PAYEES, KEY_PARTY_UUID, uuid) ?: return
+        val survivor = parties.getValue(target)
+        for (table in listOf(TABLE_TRANSACTIONS, TABLE_TEMPLATES)) {
+            db.execSQL(
+                "UPDATE $table SET payee_id=? WHERE payee_id=?",
+                arrayOf(survivor, old)
+            )
+        }
+        if (referenced(TABLE_DEBTS, KEY_PAYEEID, old) ||
+            referenced(TABLE_PAYEES, KEY_PARENTID, old)
+        ) {
+            return
+        }
+        db.delete(TABLE_PAYEES, "_id=? AND iban IS NULL AND bic IS NULL", arrayOf(old))
     }
 
     private fun deleteParty(uuid: String) {
@@ -240,4 +275,17 @@ private class PartyDebtApply(
 
     private fun referenced(table: String, key: String, id: Long) =
         db.query("SELECT 1 FROM $table WHERE $key=? LIMIT 1", arrayOf(id)).use { it.moveToFirst() }
+}
+
+private fun ContentValues.assign(
+    column: String,
+    reference: Reference,
+    current: String?,
+    ids: Map<String, Long>
+) {
+    when (reference) {
+        is Reference.Set -> if (current != reference.uuid) put(column, ids.getValue(reference.uuid))
+        Reference.Clear -> if (current != null) putNull(column)
+        Reference.Unmanaged -> Unit
+    }
 }

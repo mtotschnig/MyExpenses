@@ -36,6 +36,16 @@ class PartyDebtStoreTest {
     private val changed = base.copy(debts = base.debts.map { it.copy(sealed = true) })
 
     @Test
+    fun losingConsentAfterReadingTheRemoteFileAbortsTheWrite() {
+        store.publish(null, base)
+        assertThrows(IllegalStateException::class.java) {
+            store.publish(base, changed) { error("Disabled") }
+        }
+        assertThat(store.writes).isEqualTo(1)
+        assertThat(store.publish(base, base)).isEqualTo(base)
+    }
+
+    @Test
     fun concurrentCreationRefetchesAndMergesAgainstTheWinner() {
         val other = base.copy(
             documentUuid = UUID.randomUUID().toString(),

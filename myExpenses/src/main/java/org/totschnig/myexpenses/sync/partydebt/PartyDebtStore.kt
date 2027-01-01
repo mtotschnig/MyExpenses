@@ -55,14 +55,17 @@ private const val MAX_WRITES = 3
  */
 internal fun PartyDebtStore.publish(
     base: PartyDebtSnapshot?,
-    local: PartyDebtSnapshot
+    local: PartyDebtSnapshot,
+    initial: PartyDebtStore.Resource? = read(),
+    beforeWrite: () -> Unit = {}
 ): PartyDebtSnapshot {
-    var resource = read()
+    var resource = initial
     var remote = resource?.let { PartyDebtCodec.decode(it.bytes) }
     repeat(MAX_WRITES) {
         val result = reconcile(base, local, remote)
         if (!result.needsWrite) return result.snapshot
         val bytes = PartyDebtCodec.encode(result.snapshot)
+        beforeWrite()
         val accepted = try {
             write(resource?.etag, bytes)
         } catch (_: InterruptedIOException) {

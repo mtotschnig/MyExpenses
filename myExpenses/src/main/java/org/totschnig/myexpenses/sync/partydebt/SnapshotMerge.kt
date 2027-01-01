@@ -1,7 +1,5 @@
 package org.totschnig.myexpenses.sync.partydebt
 
-import org.totschnig.myexpenses.sync.SequenceNumber
-
 internal enum class ConflictReason {
     MISSING_DOCUMENT,
     REPLACED_DOCUMENT,
@@ -103,8 +101,8 @@ private fun checkHistory(
 private fun checkStreams(base: PartyDebtSnapshot, snapshot: PartyDebtSnapshot) {
     val streams = snapshot.accounts.associateBy { it.accountUuid }
     for (stream in base.accounts) {
-        val current = streams[stream.accountUuid]?.number()
-        if (current == null || SequenceNumber.max(current, stream.number()) != current) {
+        val current = streams[stream.accountUuid]
+        if (current == null || current.precedes(stream)) {
             conflict(ConflictReason.LOST_HISTORY)
         }
     }
@@ -167,8 +165,8 @@ private class SnapshotMerge(
     private fun mergeAccounts(): List<AccountDependency> {
         val streams = remote.accounts.associateBy { it.accountUuid }.toMutableMap()
         for (account in local.accounts) {
-            val previous = streams[account.accountUuid]?.number()
-            if (previous == null || SequenceNumber.max(previous, account.number()) != previous) {
+            val previous = streams[account.accountUuid]
+            if (previous == null || previous.precedes(account)) {
                 streams[account.accountUuid] = account
             }
         }

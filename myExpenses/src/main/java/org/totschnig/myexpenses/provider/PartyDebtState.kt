@@ -90,8 +90,8 @@ internal fun PartyDebtSnapshot.records(): Sequence<BaseRecord> = sequence {
     for (a in accounts) yield(BaseRecord("account", a.accountUuid, Json.encodeToString(a)))
     for (p in parties) yield(BaseRecord("party", p.uuid, Json.encodeToString(p)))
     for (d in debts) yield(BaseRecord("debt", d.uuid, Json.encodeToString(d)))
-    for (l in links) {
-        yield(BaseRecord("link", l.transactionUuid, Json.encodeToString(l), l.accountUuid))
+    for (link in links) {
+        yield(BaseRecord("link", link.transactionUuid, Json.encodeToString(link), link.accountUuid))
     }
     for (t in tombstones) {
         val key = t.key

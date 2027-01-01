@@ -23,7 +23,7 @@ import org.totschnig.myexpenses.sync.partydebt.validate
 internal class PartyDebtProjection(
     val state: PartyDebtState,
     val currencies: CurrencyContext,
-    val dynamic: String,
+    private val dynamicRatesExpression: String,
     val streams: Map<String, SequenceNumber>
 ) {
     val db: SupportSQLiteDatabase get() = state.db
@@ -70,6 +70,8 @@ internal class PartyDebtProjection(
         changes: List<PartyDebtChange>
     ): List<SharedDebt> {
         val waiting = state.scope("waiting")
+        val reportedHere = state.scope("private")
+        val previousCoverage = previous.debts.associate { it.uuid to it.coverage }
         val edited = changes.filter { it.kind == "debt" }.mapTo(mutableSetOf()) { it.uuid }
         val allowed = state.scope("debt") + previous.debts.map { it.uuid }
         val staged = previous.debts.filter { it.uuid in waiting && it.uuid !in edited }
@@ -79,8 +81,9 @@ internal class PartyDebtProjection(
         ).use { cursor ->
             cursor.asSequence.filter { it.getString(KEY_DEBT_UUID) in read }.map {
                 val currency = it.getString(KEY_CURRENCY)
+                val uuid = it.getString(KEY_DEBT_UUID)
                 SharedDebt(
-                    uuid = it.getString(KEY_DEBT_UUID),
+                    uuid = uuid,
                     partyUuid = it.getString(KEY_PARTY_UUID),
                     label = it.getString(KEY_LABEL),
                     description = it.getString(KEY_DESCRIPTION),
@@ -90,7 +93,11 @@ internal class PartyDebtProjection(
                     fractionDigits = currencies[currency].fractionDigits,
                     equivalent = it.getLongOrNull(KEY_EQUIVALENT_AMOUNT)?.let(::homeAmount),
                     sealed = it.getBoolean(KEY_SEALED),
-                    coverage = Coverage.COMPLETE
+                    coverage = if (uuid in reportedHere) {
+                        Coverage.COMPLETE
+                    } else {
+                        previousCoverage[uuid] ?: Coverage.COMPLETE
+                    }
                 )
             }.toList()
         }
@@ -101,7 +108,7 @@ internal class PartyDebtProjection(
 
     // Use the native debt CTE, including the parent's conversion for a linked split child.
     fun payments(keys: Set<RecordKey>): List<LocalPayment> {
-        val sql = """WITH ${amountCteForDebts(home, dynamic)}
+        val sql = """WITH ${amountCteForDebts(home, dynamicRatesExpression)}
             SELECT t._id, t.uuid, a.uuid AS account_uuid, a.sync_account_name,
                 p.party_uuid, d.debt_uuid, v.currency, v.equivalent_amount
             FROM transactions t JOIN accounts a ON t.account_id=a._id
@@ -160,7 +167,21 @@ private class PaymentProjection(
     private val deleted = previous.tombstones.associateBy { it.key }.toMutableMap()
     private val privateDebts = mutableSetOf<String>()
 
+    private fun restartStreams() {
+        for (account in source.state.scope("reset")) {
+            if (account in accounts) {
+                val restarted = checkNotNull(source.streams[account])
+                accounts[account] = AccountDependency(
+                    account,
+                    restarted.toString(),
+                    previous.revision
+                )
+            }
+        }
+    }
+
     fun snapshot(changes: List<PartyDebtChange>): PartyDebtSnapshot {
+        restartStreams()
         val edits = changes.filter { it.kind == "link" }.associateBy {
             RecordKey(RecordKind.LINK, it.uuid, it.accountUuid)
         }
@@ -170,14 +191,19 @@ private class PaymentProjection(
         val seen = mutableSetOf<RecordKey>()
         for (row in rows) {
             if (row.shared) check(seen.add(row.key))
-            // Until the required account sequence arrives, a local row may still describe
-            // the previous link. Only a journalled local edit can supersede the staged value.
+            // Only a journalled local edit can supersede a staged payment.
             val staged = (links[row.key]?.debtUuid as? Reference.Set)?.uuid
             if ((row.debt in waiting || staged in waiting) && row.key !in edits) continue
             project(row, row.key in edits, row.debt in dirtyDebts)
         }
+        // A local account cascade cannot authorize deletion of another device's payment links.
+        val linked = source.db.query(
+            "SELECT uuid FROM accounts WHERE sync_account_name=?",
+            arrayOf(source.state.backend)
+        ).useAndMapToSet { it.getString(0) }
         edits.forEach { (key, edit) ->
-            if (edit.deleted && key !in seen && links.remove(key) != null) {
+            val removed = edit.deleted && key !in seen && key.account in linked
+            if (removed && links.remove(key) != null) {
                 val account = requireNotNull(key.account)
                 dependOn(account)
                 deleted[key] = Tombstone(
@@ -257,7 +283,8 @@ private class PaymentProjection(
         val number = checkNotNull(source.streams[account]) { "Account sync pending" }
         val old = accounts[account]?.number()
         check(old == null || SequenceNumber.max(old, number) == number)
-        accounts[account] = AccountDependency(account, number.toString())
+        val generation = accounts[account]?.generation ?: 0
+        accounts[account] = AccountDependency(account, number.toString(), generation)
     }
 
     private fun recordDeletions() {

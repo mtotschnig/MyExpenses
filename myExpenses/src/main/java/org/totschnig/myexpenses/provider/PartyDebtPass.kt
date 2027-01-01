@@ -10,30 +10,24 @@ import java.io.File
 import java.io.IOException
 import java.io.RandomAccessFile
 import kotlinx.serialization.ExperimentalSerializationApi
-import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.decodeFromStream
 import kotlinx.serialization.json.encodeToStream
 import org.totschnig.myexpenses.sync.SequenceNumber
-import org.totschnig.myexpenses.sync.partydebt.PartyDebtSnapshot
+import org.totschnig.myexpenses.sync.partydebt.ConflictReason
+import org.totschnig.myexpenses.sync.partydebt.PartyDebtCodec
 import org.totschnig.myexpenses.sync.partydebt.PartyDebtStore
 import org.totschnig.myexpenses.sync.partydebt.SnapshotConflict
+import org.totschnig.myexpenses.sync.partydebt.UnsupportedSnapshotVersion
 import org.totschnig.myexpenses.sync.partydebt.publish
-
-private const val THROUGH = "through"
-private const val APPLY = "apply"
-private const val FILE = "file"
-private const val STREAMS = "streams"
-
-@Serializable
-private data class ConfirmedSnapshot(val plan: PartyDebtPlan, val saved: PartyDebtSnapshot)
 
 /** One instance per backend pass. Incomplete account passes must not publish dependencies. */
 internal class PartyDebtPass private constructor(
     private val backend: String,
     private val store: PartyDebtStore,
     private val provider: ContentProviderClient,
-    private val through: Long
+    private var through: Long,
+    private val grant: String
 ) {
     private val streams = Bundle()
 
@@ -42,57 +36,103 @@ internal class PartyDebtPass private constructor(
     }
 
     fun finish(expected: Int, cache: File, result: SyncResult) {
-        if (streams.size() != expected || result.hasError()) return
-        try {
-            exchange(cache)
+        var conflict: String? = null
+        val status = try {
+            when {
+                streams.size() != expected || result.hasError() -> SharingStatus.FAILED
+                expected == 0 -> SharingStatus.INCOMPLETE
+                exchange(cache) -> SharingStatus.COMPLETE
+                else -> SharingStatus.INCOMPLETE
+            }
+        } catch (_: PartyDebtStore.Unsupported) {
+            SharingStatus.UNSUPPORTED
+        } catch (_: UnsupportedSnapshotVersion) {
+            SharingStatus.UNSUPPORTED
         } catch (_: IOException) {
             result.stats.numIoExceptions++
+            SharingStatus.FAILED
         } catch (_: RemoteException) {
             result.databaseError = true
+            SharingStatus.FAILED
         } catch (_: SQLiteException) {
             result.databaseError = true
-        } catch (_: SnapshotConflict) {
+            SharingStatus.FAILED
+        } catch (e: SnapshotConflict) {
             result.stats.numConflictDetectedExceptions++
+            conflict = e.key?.uuid
+            e.status()
         } catch (_: IllegalArgumentException) {
             result.stats.numParseExceptions++
+            SharingStatus.CONFLICT
         } catch (_: IllegalStateException) {
             result.stats.numConflictDetectedExceptions++
+            SharingStatus.CONFLICT
         }
+        report(provider, backend, grant, status, conflict)
     }
 
-    // The sync service runs in :sync. Keep large payloads out of Binder and unlink the
-    // app-private temporary file before writing so process death cannot leave a readable copy.
+    // Unlink before writing so process death cannot leave a readable copy on disk.
     @OptIn(ExperimentalSerializationApi::class)
-    private fun exchange(cache: File) {
+    private fun exchange(cache: File): Boolean {
         val temp = File.createTempFile("shared-", ".tmp", cache)
         RandomAccessFile(temp, "rw").use { file ->
             check(temp.delete())
-            call(file, false)
-            file.seek(0)
-            val plan = ParcelFileDescriptor.AutoCloseInputStream(
-                ParcelFileDescriptor.dup(file.fd)
-            ).use { Json.decodeFromStream<PartyDebtPlan>(it) }
-            val saved = store.publish(plan.base, plan.local)
+            val resource = store.read()
+            var plan = prepare(file)
+            if (plan.base == null && resource != null) {
+                val remote = PartyDebtCodec.decode(resource.bytes)
+                file.setLength(0)
+                file.write(resource.bytes)
+                file.seek(0)
+                val reply = call(file, apply = false, review = true)
+                when (reply.getString(STATUS)) {
+                    SharingStatus.IDENTITY.name -> throw SnapshotConflict(
+                        ConflictReason.AMBIGUOUS_IDENTITY
+                    )
+
+                    SharingStatus.PENDING.name -> {
+                        through = reply.getLong(THROUGH)
+                        plan = prepare(file)
+                        check(plan.base?.documentUuid == remote.documentUuid)
+                    }
+                }
+            }
+            val saved = store.publish(plan.base, plan.local, resource) {
+                check(watermark(provider, backend, grant) == through)
+            }
             file.setLength(0)
             file.seek(0)
             ParcelFileDescriptor.AutoCloseOutputStream(ParcelFileDescriptor.dup(file.fd)).use {
                 Json.encodeToStream(ConfirmedSnapshot(plan, saved), it)
             }
             file.seek(0)
-            call(file, true)
+            return call(file, true).getBoolean(COMPLETE)
         }
     }
 
-    private fun call(file: RandomAccessFile, apply: Boolean) {
+    @OptIn(ExperimentalSerializationApi::class)
+    private fun prepare(file: RandomAccessFile): PartyDebtPlan {
+        file.setLength(0)
+        call(file, false)
+        file.seek(0)
+        return ParcelFileDescriptor.AutoCloseInputStream(ParcelFileDescriptor.dup(file.fd)).use {
+            Json.decodeFromStream<PartyDebtPlan>(it)
+        }
+    }
+
+    private fun call(file: RandomAccessFile, apply: Boolean, review: Boolean = false): Bundle {
         ParcelFileDescriptor.dup(file.fd).use { descriptor ->
             val extras = Bundle().apply {
                 putParcelable(FILE, descriptor)
+                putString(GRANT, grant)
                 putBoolean(APPLY, apply)
+                putBoolean(REVIEW, review)
                 putLong(THROUGH, through)
                 putBundle(STREAMS, streams)
             }
             val reply = provider.call(SyncContract.METHOD_PARTY_DEBT, backend, extras)
-            check(reply?.getBoolean(SyncContract.KEY_RESULT) == true)
+            check(reply != null && reply.getBoolean(SyncContract.KEY_RESULT))
+            return reply
         }
     }
 
@@ -100,49 +140,76 @@ internal class PartyDebtPass private constructor(
         fun start(
             backend: String,
             store: PartyDebtStore?,
-            provider: ContentProviderClient
+            provider: ContentProviderClient,
+            grant: String?,
+            requestedAccount: String? = null
         ): PartyDebtPass? {
-            if (store == null) return null
-            val reply = try {
-                provider.call(SyncContract.METHOD_PARTY_DEBT, backend, null)
-            } catch (_: RemoteException) {
-                null
+            if (grant == null || requestedAccount != null) return null
+            val through = watermark(provider, backend, grant)
+            return when {
+                through < 0 -> null
+
+                store == null -> {
+                    report(provider, backend, grant, SharingStatus.UNSUPPORTED)
+                    null
+                }
+
+                else -> PartyDebtPass(backend, store, provider, through, grant)
             }
-            val through = reply?.getLong(THROUGH, -1) ?: -1
-            return if (through < 0) null else PartyDebtPass(backend, store, provider, through)
+        }
+
+        fun failed(provider: ContentProviderClient, backend: String, grant: String?) {
+            if (grant != null) report(provider, backend, grant, SharingStatus.FAILED)
+        }
+
+        fun streamReset(
+            provider: ContentProviderClient,
+            backend: String,
+            grant: String?,
+            account: String
+        ) {
+            if (grant == null) return
+            val extras = Bundle().apply {
+                putString(GRANT, grant)
+                putString(RESET_STREAM, account)
+            }
+            provider.call(SyncContract.METHOD_PARTY_DEBT, backend, extras)
         }
     }
 }
 
-@OptIn(ExperimentalSerializationApi::class)
-internal fun BaseTransactionProvider.partyDebtCall(backend: String, extras: Bundle?): Bundle {
-    val state = PartyDebtState(helper.writableDatabase, backend)
-    if (extras == null) return Bundle().apply { putLong(THROUGH, state.watermark()) }
-    val streams = requireNotNull(extras.getBundle(STREAMS))
-    val source = PartyDebtProjection(
-        state,
-        currencyContext,
-        dynamicExchangeRatesDefault,
-        streams.keySet().associateWith {
-            SequenceNumber.parse(requireNotNull(streams.getString(it)))
-        }
-    )
+internal fun SnapshotConflict.status() = when (reason) {
+    ConflictReason.MISSING_DOCUMENT, ConflictReason.REPLACED_DOCUMENT,
+    ConflictReason.STALE_REVISION, ConflictReason.LOST_HISTORY -> SharingStatus.HISTORY
 
-    @Suppress("DEPRECATION")
-    val file = requireNotNull(extras.getParcelable<ParcelFileDescriptor>(FILE))
-    if (extras.getBoolean(APPLY)) {
-        val confirmed = ParcelFileDescriptor.AutoCloseInputStream(file).use {
-            Json.decodeFromStream<ConfirmedSnapshot>(it)
-        }
-        source.applySnapshot(confirmed.plan, confirmed.saved)
-        dirty = true
-        notifyChange(TransactionProvider.PAYEES_URI, false)
-        notifyChange(TransactionProvider.DEBTS_URI, false)
-        notifyChange(TransactionProvider.TRANSACTIONS_URI, false)
-    } else {
-        ParcelFileDescriptor.AutoCloseOutputStream(file).use {
-            Json.encodeToStream(source.prepare(extras.getLong(THROUGH)), it)
-        }
+    ConflictReason.AMBIGUOUS_IDENTITY -> SharingStatus.IDENTITY
+
+    else -> SharingStatus.CONFLICT
+}
+
+private fun watermark(provider: ContentProviderClient, backend: String, grant: String) =
+    try {
+        val extras = Bundle().apply { putString(GRANT, grant) }
+        provider.call(SyncContract.METHOD_PARTY_DEBT, backend, extras)?.getLong(THROUGH, -1) ?: -1L
+    } catch (_: RemoteException) {
+        -1L
     }
-    return Bundle().apply { putBoolean(SyncContract.KEY_RESULT, true) }
+
+private fun report(
+    provider: ContentProviderClient,
+    backend: String,
+    grant: String,
+    status: SharingStatus,
+    conflict: String? = null
+) {
+    val extras = Bundle().apply {
+        putString(GRANT, grant)
+        putString(STATUS, status.name)
+        putString(CONFLICT, conflict)
+    }
+    try {
+        provider.call(SyncContract.METHOD_PARTY_DEBT, backend, extras)
+    } catch (_: RemoteException) {
+        // A later pass refreshes the status if the provider process went away.
+    }
 }

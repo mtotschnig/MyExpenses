@@ -138,6 +138,11 @@ open class SyncViewModel(application: Application) : ContentResolvingAndroidView
             val oldName = data.getString(KEY_ORIGINAL_ACCOUNT_NAME)!!
             var account = getAccount(oldName)
             val newName = data.getString(KEY_ACCOUNT_NAME)
+            val userData = data.getBundle(KEY_USERDATA)!!
+            val changed = listOf(KEY_SYNC_PROVIDER_URL, KEY_SYNC_PROVIDER_USERNAME).any {
+                accountManager.getUserData(account, it) != userData.getString(it)
+            }
+            if (oldName != newName || changed) pauseSharing(oldName)
             if (oldName != newName) {
                 val accountManagerFuture =
                     accountManager.renameAccount(account, newName, null, null)
@@ -157,21 +162,9 @@ open class SyncViewModel(application: Application) : ContentResolvingAndroidView
                 )
             }
             accountManager.setPassword(account, data.getString(KEY_PASSWORD))
-            val userData = data.getBundle(KEY_USERDATA)!!
-            accountManager.setUserData(
-                account,
-                KEY_SYNC_PROVIDER_URL,
-                userData.getString(KEY_SYNC_PROVIDER_URL)
-            )
-            accountManager.setUserData(
-                account,
-                KEY_SYNC_PROVIDER_USERNAME,
-                userData.getString(KEY_SYNC_PROVIDER_USERNAME)
-            )
-            userData.keySet().forEach { key ->
-                if (key != KEY_SYNC_PROVIDER_URL && key != KEY_SYNC_PROVIDER_USERNAME) {
-                    accountManager.setUserData(account, key, userData.getString(key))
-                }
+            val keys = userData.keySet() + KEY_SYNC_PROVIDER_URL + KEY_SYNC_PROVIDER_USERNAME
+            for (key in keys - GenericAccountService.KEY_SHARING_GRANT) {
+                accountManager.setUserData(account, key, userData.getString(key))
             }
             setOf(
                 GenericAccountService.KEY_WEB_DAV_CERTIFICATE,
@@ -421,8 +414,10 @@ open class SyncViewModel(application: Application) : ContentResolvingAndroidView
             )
         }
 
-    fun removeBackend(accountName: String) =
-        get(getApplication()).removeAccountExplicitly(getAccount(accountName))
+    fun removeBackend(accountName: String) = liveData(context = coroutineContext()) {
+        pauseSharing(accountName)
+        emit(get(getApplication()).removeAccountExplicitly(getAccount(accountName)))
+    }
 
     fun save(account: Account): LiveData<Result<Unit>> =
         liveData(context = coroutineContext()) {

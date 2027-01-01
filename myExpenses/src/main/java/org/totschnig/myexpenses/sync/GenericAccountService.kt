@@ -133,6 +133,7 @@ class GenericAccountService : Service() {
         private const val HOUR_IN_SECONDS = 3600L
         const val KEY_BROKEN = "broken"
         const val KEY_ENCRYPTED = "encrypted"
+        internal const val KEY_SHARING_GRANT = "party_debt_grant"
         const val KEY_WEB_DAV_CERTIFICATE = "webDavCertificate"
         const val KEY_WEB_DAV_FALLBACK_TO_CLASS1 = "fallbackToClass1"
         const val KEY_ALLOW_UNVERIFIED = "allow_unverified"

@@ -1,84 +1,22 @@
 package org.totschnig.myexpenses.provider
 
 import android.content.ContentValues
-import android.content.SyncResult
 import android.database.sqlite.SQLiteException
 import com.google.common.truth.Truth.assertThat
 import java.util.UUID
 import org.junit.Assert.assertThrows
-import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
-import org.totschnig.myexpenses.BaseTestWithRepository
 import org.totschnig.myexpenses.sync.SequenceNumber
 import org.totschnig.myexpenses.sync.partydebt.Coverage
-import org.totschnig.myexpenses.sync.partydebt.MemoryStore
-import org.totschnig.myexpenses.sync.partydebt.PartyDebtSnapshot
 import org.totschnig.myexpenses.sync.partydebt.RecordKind
 import org.totschnig.myexpenses.sync.partydebt.Reference
 import org.totschnig.myexpenses.sync.partydebt.Tombstone
-import org.totschnig.myexpenses.sync.partydebt.example
 import org.totschnig.myexpenses.sync.partydebt.publish
 
 @RunWith(RobolectricTestRunner::class)
-class PartyDebtIntegrationTest : BaseTestWithRepository() {
-    private val db by lazy {
-        contentResolver.acquireContentProviderClient(TransactionProvider.AUTHORITY)!!.use {
-            (it.localContentProvider as TransactionProvider).openHelperForTest.writableDatabase
-        }
-    }
-    private val state by lazy { PartyDebtState(db, "shared") }
-    private val store = MemoryStore()
-    private val sample = example()
-    private val party = sample.parties.first()
-    private val debt = sample.debts.first().copy(
-        currency = currencyContext.homeCurrencyString,
-        fractionDigits = currencyContext.homeCurrencyUnit.fractionDigits
-    )
-    private val account = sample.accounts.first()
-    private val payment = sample.links.first()
-    private var accountId = 0L
-    private val streams = mutableMapOf<String, SequenceNumber>()
-    private val projection by lazy { PartyDebtProjection(state, currencyContext, "1", streams) }
-
-    @Before
-    fun setup() {
-        accountId = insertAccount("Shared", syncAccountName = "shared")
-        db.execSQL(
-            "UPDATE accounts SET uuid=? WHERE _id=?",
-            arrayOf<Any>(account.accountUuid, accountId)
-        )
-        streams[account.accountUuid] = SequenceNumber(0, 1)
-        state.journal.setEnabled(true)
-    }
-
-    private fun scalar(sql: String) = db.query(sql).useAndMapToOne { it.getString(0) }
-
-    private fun addPayment(
-        accountId: Long = this.accountId,
-        uuid: String = payment.transactionUuid
-    ) {
-        db.execSQL(
-            """INSERT INTO transactions(account_id,uuid,amount,date,value_date)
-                VALUES (?, ?, 2500, 1767355200, 1767355200)""",
-            arrayOf<Any>(accountId, uuid)
-        )
-    }
-
-    private fun incoming(sealed: Boolean = false) = sample.copy(
-        accounts = listOf(account),
-        debts = listOf(debt.copy(sealed = sealed)),
-        links = listOf(payment)
-    )
-
-    private fun sync(): PartyDebtSnapshot {
-        val plan = projection.prepare(state.watermark())
-        val saved = store.publish(plan.base, plan.local)
-        projection.applySnapshot(plan, saved)
-        return saved
-    }
-
+internal class PartyDebtIntegrationTest : PartyDebtFixture() {
     @Test
     fun selectedOpeningAndLinkOnlyEditsRoundTripWithoutEcho() {
         db.execSQL("INSERT INTO payee (name,iban) VALUES ('Owner','private')")
@@ -383,26 +321,5 @@ class PartyDebtIntegrationTest : BaseTestWithRepository() {
         assertThat(moved.tombstones.single().accountUuid).isEqualTo(account.accountUuid)
         assertThat(balances()).containsExactly(7500L, -7500L)
         assertThat(sync()).isEqualTo(moved)
-    }
-
-    private fun balances() = contentResolver.query(
-        TransactionProvider.DEBTS_URI,
-        null,
-        null,
-        null,
-        null
-    )!!.useAndMapToList { it.getLong(KEY_AMOUNT) - it.getLong(KEY_SUM) }
-
-    @Test
-    fun disabledUnsupportedAndPartialAccountRunsNeverWrite() {
-        val provider = contentResolver.acquireContentProviderClient(TransactionProvider.AUTHORITY)!!
-        provider.use { client ->
-            assertThat(PartyDebtPass.start("other", store, client)).isNull()
-            assertThat(PartyDebtPass.start("shared", null, client)).isNull()
-            val pass = requireNotNull(PartyDebtPass.start("shared", store, client))
-            pass.completed(account.accountUuid, SequenceNumber(0, 1))
-            pass.finish(2, application.cacheDir, SyncResult())
-            assertThat(store.writes).isEqualTo(0)
-        }
     }
 }

@@ -154,6 +154,7 @@ class SyncAdapter @JvmOverloads constructor(
             return
         }
         val accountManager = AccountManager.get(context)
+        val grant = accountManager.getUserData(account, GenericAccountService.KEY_SHARING_GRANT)
         val missingFeature = syncDelegate.requireFeatureForAccount(context, account.name)
         if (missingFeature != null) {
             syncResult.stats.numIoExceptions++
@@ -172,6 +173,9 @@ class SyncAdapter @JvmOverloads constructor(
         try {
             runBlocking {
                 SyncBackendProviderFactory.get(context, account, false).onFailure { throwable ->
+                    if (!extras.getBoolean(KEY_AUTO_BACKUP_ONLY)) {
+                        PartyDebtPass.failed(provider, account.name, grant)
+                    }
                     if (throwable is SyncParseException || throwable is EncryptionException) {
                         syncResult.databaseError = true
                         (throwable as? SyncParseException)?.let { report(it) }
@@ -209,7 +213,13 @@ class SyncAdapter @JvmOverloads constructor(
                     val shared = if (extras.getBoolean(KEY_RESET_REMOTE_ACCOUNT)) {
                         null
                     } else {
-                        PartyDebtPass.start(account.name, backend.partyDebtStore, provider)
+                        PartyDebtPass.start(
+                            account.name,
+                            backend.partyDebtStore,
+                            provider,
+                            grant,
+                            uuidFromExtras
+                        )
                     }
                     val selectionArgs: Array<String>
                     var selection = "$KEY_SYNC_ACCOUNT_NAME = ?"
@@ -319,6 +329,12 @@ class SyncAdapter @JvmOverloads constructor(
                                 ) {
                                     try {
                                         backend.resetAccountData(uuidFromExtras)
+                                        PartyDebtPass.streamReset(
+                                            provider,
+                                            account.name,
+                                            grant,
+                                            uuidFromExtras
+                                        )
                                         appendToNotification(
                                             context.getString(
                                                 R.string.sync_success_reset_account_data,

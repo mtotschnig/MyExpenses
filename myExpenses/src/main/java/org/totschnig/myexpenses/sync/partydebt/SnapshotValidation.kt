@@ -34,6 +34,7 @@ internal fun PartyDebtSnapshot.validate() {
     val streams = mutableSetOf<String>()
     accounts.forEach {
         it.accountUuid.checkUuid()
+        require(it.generation in 0..revision)
         require(streams.add(it.accountUuid))
         it.number()
     }

@@ -1755,7 +1755,7 @@ public class TransactionProvider extends BaseTransactionProvider {
   @Override
   public Bundle call(@NonNull String method, @Nullable String arg, @Nullable Bundle extras) {
     if (SyncContract.METHOD_PARTY_DEBT.equals(method)) {
-      return PartyDebtPassKt.partyDebtCall(this, Objects.requireNonNull(arg), extras);
+      return PartyDebtProviderKt.partyDebtCall(this, Objects.requireNonNull(arg), extras);
     }
     log("Call method: %s, arg: %s, extras: %s", method, arg, extras);
     switch (method) {
