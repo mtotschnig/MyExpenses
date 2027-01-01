@@ -56,6 +56,7 @@ class SelectedSumTest : BaseMyExpensesTest() {
             )
         }
         launch(account.id)
+        assertListSize(6)
         runTheTest()
         pressBack()
         runTheTest()
