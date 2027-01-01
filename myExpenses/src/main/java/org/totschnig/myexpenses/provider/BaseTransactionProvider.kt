@@ -256,6 +256,10 @@ abstract class BaseTransactionProvider : ContentProvider() {
             // we delete the transaction, its children and its transfer peer, and transfer peers of its children
             val count =
                 if (uri.getQueryParameter(TransactionProvider.QUERY_PARAMETER_MARK_VOID) == null) {
+                    db.rememberRemovedPayments(
+                        WHERE_SELF_OR_RELATED,
+                        arrayOf(segment, segment, segment, segment)
+                    )
                     // we delete the parent separately, so that the changes trigger can correctly record the parent uuid
                     db.delete(
                         TABLE_TRANSACTIONS,
@@ -2499,6 +2503,7 @@ abstract class BaseTransactionProvider : ContentProvider() {
                     arrayOf<Any>(uuid, transactionId)
                 )
             }
+            rememberRemovedPayments("$KEY_ROWID = ?", arrayOf(transactionId.toString()))
             // parent is deleted
             val parentDeleteCount =
                 delete(TABLE_TRANSACTIONS, "$KEY_ROWID = ?", arrayOf(transactionId))

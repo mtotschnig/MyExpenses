@@ -157,7 +157,7 @@ private fun PartyDebtState.resumeDocument(remote: PartyDebtSnapshot): Boolean {
     }
     db.execSQL(
         """UPDATE OR IGNORE party_debt_scope SET backend=?
-            WHERE backend=? AND kind IN ('waiting','private','legacy')""",
+            WHERE backend=? AND kind IN ('waiting','private','legacy','removed')""",
         args
     )
     db.delete(TABLE_PARTY_DEBT_SYNC, "backend=?", arrayOf(previous))

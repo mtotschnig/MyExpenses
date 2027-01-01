@@ -1337,7 +1337,10 @@ public class TransactionProvider extends BaseTransactionProvider {
     int uriMatch = URI_MATCHER.match(uri);
     maybeSetDirty(uriMatch);
     switch (uriMatch) {
-      case TRANSACTIONS -> count = db.delete(TABLE_TRANSACTIONS, where, whereArgs);
+      case TRANSACTIONS -> {
+        PartyDebtStateKt.rememberRemovedPayments(db, where, whereArgs);
+        count = db.delete(TABLE_TRANSACTIONS, where, whereArgs);
+      }
       case TRANSACTION_ID -> count = deleteTransaction(db, uri);
       case TEMPLATES -> count = db.delete(TABLE_TEMPLATES, where, whereArgs);
       case TEMPLATE_ID -> count = db.delete(TABLE_TEMPLATES,

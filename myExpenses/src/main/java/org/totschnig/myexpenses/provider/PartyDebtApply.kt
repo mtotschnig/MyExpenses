@@ -50,7 +50,11 @@ internal fun PartyDebtProjection.applySnapshot(
             apply.write(plan, waiting, unresolved.links)
         }
         state.replaceWaiting(hidden)
-        db.delete("party_debt_scope", "backend=? AND kind='reset'", arrayOf(state.backend))
+        db.delete(
+            "party_debt_scope",
+            "backend=? AND kind IN ('reset','removed')",
+            arrayOf(state.backend)
+        )
         state.rememberPrivatePayments(plan, saved, localOnly)
         state.journal.acknowledge(saved.documentUuid, saved.revision, plan.through, saved.records())
     } finally {

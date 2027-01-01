@@ -1,5 +1,7 @@
 package org.totschnig.myexpenses.provider
 
+import android.content.ContentUris
+import android.content.ContentValues
 import android.content.SyncResult
 import com.google.common.truth.Truth.assertThat
 import java.util.UUID
@@ -51,6 +53,110 @@ internal class PartyDebtRecoveryTest : PartyDebtFixture() {
         assertThat(saved.debts.single().amount).isEqualTo(7000)
         assertThat(saved.links.single().debtUuid).isEqualTo(Reference.Clear)
         assertThat(sync()).isEqualTo(saved)
+    }
+
+    @Test
+    fun paymentDeletedByAnOlderClientRetiresItsLink() {
+        addPayment()
+        store.publish(null, incoming())
+        sync()
+        deleteIncoming(payment.transactionUuid)
+        assertThat(state.journal.pending()).isEmpty()
+        assertLinkRetired()
+    }
+
+    @Test
+    fun splitDeletedByAnOlderClientRetiresTheLinkOfItsPart() {
+        val parent = UUID.randomUUID().toString()
+        addSplit(parent, payment.transactionUuid)
+        store.publish(null, incoming())
+        sync()
+        deleteIncoming(parent)
+        assertLinkRetired()
+    }
+
+    @Test
+    fun splitUndoneByAnOlderClientRetiresTheLinkOfItsParent() {
+        addSplit(payment.transactionUuid, UUID.randomUUID().toString())
+        store.publish(null, incoming())
+        sync()
+        val change = ContentValues().apply {
+            put(KEY_UUID, payment.transactionUuid)
+            put(KEY_ACCOUNTID, accountId)
+        }
+        contentResolver.acquireContentProviderClient(TransactionProvider.AUTHORITY)!!.use {
+            val provider = it.localContentProvider as TransactionProvider
+            importChange { provider.run { db.unsplit(change, false) } }
+        }
+        assertLinkRetired()
+    }
+
+    @Test
+    fun paymentDeletedWhileSharingWasOffRetiresItsLinkAfterResuming() {
+        state.enableSharing("grant", emptySet())
+        addPayment()
+        store.publish(null, incoming())
+        sync()
+        state.disableSharing()
+        contentResolver.delete(transactionUri(payment.transactionUuid), null, null)
+        state.enableSharing("renewed", emptySet(), "grant")
+        assertLinkRetired()
+    }
+
+    @Test
+    fun splitPartRemovedWhileSharingWasOffRetiresItsLinkAfterResuming() {
+        state.enableSharing("grant", emptySet())
+        val parent = UUID.randomUUID().toString()
+        addSplit(parent, payment.transactionUuid)
+        store.publish(null, incoming())
+        sync()
+        state.disableSharing()
+        contentResolver.delete(
+            TransactionProvider.TRANSACTIONS_URI,
+            "$KEY_PARENTID = ?",
+            arrayOf(ContentUris.parseId(transactionUri(parent)).toString())
+        )
+        state.enableSharing("renewed", emptySet(), "grant")
+        assertLinkRetired()
+    }
+
+    private fun addSplit(parent: String, part: String) {
+        addPayment(uuid = parent)
+        addPayment(uuid = part)
+        db.execSQL(
+            """UPDATE transactions SET parent_id=(SELECT _id FROM transactions WHERE uuid=?)
+                WHERE uuid=?""",
+            arrayOf(parent, part)
+        )
+    }
+
+    private fun transactionUri(uuid: String) = ContentUris.withAppendedId(
+        TransactionProvider.TRANSACTIONS_URI,
+        scalar("SELECT _id FROM transactions WHERE uuid='$uuid'")!!.toLong()
+    )
+
+    private fun deleteIncoming(uuid: String) {
+        val uri = transactionUri(uuid).fromSyncAdapter()
+        importChange { contentResolver.delete(uri, null, null) }
+    }
+
+    private fun importChange(change: () -> Unit) {
+        TransactionProvider.pauseChangeTrigger(db)
+        db.withManagedDebts(accountId, change)
+        TransactionProvider.resumeChangeTrigger(db)
+        streams[account.accountUuid] = SequenceNumber(0, 2)
+    }
+
+    private fun assertLinkRetired() {
+        val saved = sync()
+        assertThat(saved.links).isEmpty()
+        assertThat(saved.tombstones.single().transactionUuid).isEqualTo(payment.transactionUuid)
+        assertThat(saved.accounts.single().sequence)
+            .isEqualTo(streams.getValue(account.accountUuid).toString())
+        assertThat(state.scope("waiting")).isEmpty()
+        assertThat(balances()).containsExactly(debt.amount)
+        assertThat(sync()).isEqualTo(saved)
+        assertThat(store.writes).isEqualTo(2)
     }
 
     @Test

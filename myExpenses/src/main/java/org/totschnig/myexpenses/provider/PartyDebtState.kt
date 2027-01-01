@@ -7,6 +7,7 @@ import org.totschnig.myexpenses.provider.PartyDebtJournal.BaseRecord
 import org.totschnig.myexpenses.sync.partydebt.AccountDependency
 import org.totschnig.myexpenses.sync.partydebt.PartyDebtSnapshot
 import org.totschnig.myexpenses.sync.partydebt.PaymentLink
+import org.totschnig.myexpenses.sync.partydebt.RecordKey
 import org.totschnig.myexpenses.sync.partydebt.SharedDebt
 import org.totschnig.myexpenses.sync.partydebt.SharedParty
 import org.totschnig.myexpenses.sync.partydebt.Tombstone
@@ -100,6 +101,19 @@ internal fun PartyDebtSnapshot.records(): Sequence<BaseRecord> = sequence {
         )
     }
 }
+
+internal fun RecordKey.removal() = "$account/$uuid"
+
+// The journal misses payments deleted by an older client or while sharing is off.
+internal fun SupportSQLiteDatabase.rememberRemovedPayments(where: String?, args: Array<String>?) =
+    execSQL(
+        """INSERT OR IGNORE INTO party_debt_scope (backend, kind, uuid)
+            SELECT b.backend, 'removed', b.account_uuid || '/' || b.uuid FROM party_debt_base b
+            JOIN accounts a ON a.uuid=b.account_uuid AND a.sync_account_name=b.backend
+            WHERE b.kind='link' AND b.uuid IN (
+                SELECT uuid FROM transactions WHERE account_id=a._id AND (${where ?: "1"}))""",
+        args.orEmpty()
+    )
 
 // Called only inside the provider's suppressed account import transaction. Remember parties
 // created by the legacy name lookup so a stable payment link can replace its own placeholder.

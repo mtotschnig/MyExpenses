@@ -201,9 +201,11 @@ private class PaymentProjection(
             "SELECT uuid FROM accounts WHERE sync_account_name=?",
             arrayOf(source.state.backend)
         ).useAndMapToSet { it.getString(0) }
-        edits.forEach { (key, edit) ->
-            val removed = edit.deleted && key !in seen && key.account in linked
-            if (removed && links.remove(key) != null) {
+        val removals = source.state.scope("removed")
+        val removed = edits.filterValues { it.deleted }.keys +
+            links.keys.filter { it.removal() in removals }
+        for (key in removed) {
+            if (key !in seen && key.account in linked && links.remove(key) != null) {
                 val account = requireNotNull(key.account)
                 dependOn(account)
                 deleted[key] = Tombstone(
