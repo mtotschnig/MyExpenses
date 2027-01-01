@@ -136,6 +136,98 @@ amazon:
   en: "www.amazon.com"
   pt: "www.amazon.com.br"
 versions:
+  -   - 4.2.0
+      - '2027-01-01'
+      - ar: 'نظام الأرقام : الأرقام الغربية (123) أو الأرقام العربية الهندية (١٢٣)
+          (تمت المساهمة بواسطة jssrom) Font Awesome 7.3.1 الترجمة : النرويجية بوكمال
+          (تمت المساهمة بواسطة Allan Nordhøy)'
+        bg: 'Система на цифрите : Латински (0-9) или Арабско-индийски (٠‎-‎٩) (Принос
+          чрез jssrom) Font Awesome 7.3.1 Превод : норвежки (букмол) (Принос чрез
+          Allan Nordhøy)'
+        ca: 'Sistema de dígits : Llatins (0-9) o Aràbigo-índics (٠‎-‎٩) (Contribució
+          de jssrom) Font Awesome 7.3.1 Traducció : noruec bokmål (Contribució de
+          Allan Nordhøy)'
+        cs: 'Systém číslic : Latinské (0-9) nebo Arabsko-indické (٠‎-‎٩) (Přispěno
+          jssrom) Font Awesome 7.3.1 Překlad : norština (bokmål) (Přispěno Allan Nordhøy)'
+        da: 'Ciffersystem : Latinske (0-9) eller Arabisk-indiske (٠‎-‎٩) (Bidraget
+          af jssrom) Font Awesome 7.3.1 Oversættelse : bokmål (Bidraget af Allan Nordhøy)'
+        de: 'Ziffernsystem : Lateinisch (0-9) oder Arabisch-Indisch (٠‎-‎٩) (Beigetragen
+          von jssrom) Font Awesome 7.3.1 Übersetzung : Norwegisch (Bokmål) (Beigetragen
+          von Allan Nordhøy)'
+        el: 'Σύστημα ψηφίων : Λατινικά (0-9) ή Αραβο-ινδικά (٠‎-‎٩) (Συνεισφορά από
+          jssrom) Font Awesome 7.3.1 Μετάφραση : Νορβηγικά Μποκμάλ (Συνεισφορά από
+          Allan Nordhøy)'
+        es: 'Sistema de dígitos : Latinos (0-9) o Arábigo-índicos (٠‎-‎٩) (Contribución
+          de jssrom) Font Awesome 7.3.1 Traducción : noruego bokmal (Contribución
+          de Allan Nordhøy)'
+        eu: 'Digitu-sistema : Latindarrak (0-9) edo Arabiar-indiarrak (٠‎-‎٩) (jssrom-(r)en
+          laguntzaz) Font Awesome 7.3.1 Itzulpena : bokmål (norvegiera) (Allan Nordhøy-(r)en
+          laguntzaz)'
+        fr: 'Système de chiffres : Latins (0-9) ou Arabo-indiens (٠‎-‎٩) (Contribution
+          de jssrom) Font Awesome 7.3.1 Traduction : norvégien bokmål (Contribution
+          de Allan Nordhøy)'
+        hr: 'Sustav znamenki : Latinične (0-9) ili Arapsko-indijske (٠‎-‎٩) (Doprinositelj:
+          jssrom) Font Awesome 7.3.1 Prijevod : norveški bokmål (Doprinositelj: Allan
+          Nordhøy)'
+        hu: 'Számjegyrendszer : Latin (0-9) vagy Arab-indiai (٠‎-‎٩) (jssrom közreműködésével)
+          Font Awesome 7.3.1 Fordítás : norvég (bokmål) (Allan Nordhøy közreműködésével)'
+        it: 'Sistema di cifre : Latine (0-9) o Arabo-indiane (٠‎-‎٩) (Contribuito
+          da jssrom) Font Awesome 7.3.1 Traduzione : norvegese bokmål (Contribuito
+          da Allan Nordhøy)'
+        iw: 'מערכת ספרות : לטיניות (0-9) או ערביות-הודיות (٠‎-‎٩) (נתרם על ידי jssrom)
+          Font Awesome 7.3.1 תרגום : נורווגית ספרותית (נתרם על ידי Allan Nordhøy)'
+        ja: '数字システム : ラテン数字 (0-9)またはアラビア・インド数字 (٠‎-‎٩) (貢献者 jssrom) Font Awesome 7.3.1
+          翻訳 : ノルウェー語(ブークモール) (貢献者 Allan Nordhøy)'
+        km: 'ប្រព័ន្ធលេខ : ឡាតាំង (0-9) ឬ អារ៉ាប់-ឥណ្ឌា (٠‎-‎٩) (រួមចំណែកដោយ jssrom)
+          Font Awesome 7.3.1 ការបកប្រែ : ន័រវែស បុកម៉ាល់ (រួមចំណែកដោយ Allan Nordhøy)'
+        kn: 'ಅಂಕಿ ವ್ಯವಸ್ಥೆ : ಲ್ಯಾಟಿನ್ (0-9) ಅಥವಾ ಅರೇಬಿಕ್-ಇಂಡಿಕ್ (٠‎-‎٩) (jssrom ಕೊಡುಗೆ
+          ನೀಡಿದೆ) Font Awesome 7.3.1 ಅನುವಾದ : ನಾರ್ವೆಜಿಯನ್ ಬೊಕ್ಮಲ್ (Allan Nordhøy ಕೊಡುಗೆ
+          ನೀಡಿದೆ)'
+        ko: '숫자 체계 : 라틴 숫자 (0-9) 또는 아라비아-인도 숫자 (٠‎-‎٩) (기여자: jssrom) Font Awesome
+          7.3.1 번역 : 노르웨이어(보크말) (기여자: Allan Nordhøy)'
+        ms: 'Sistem angka : Latin (0-9) atau Arab-India (٠‎-‎٩) (Disumbang oleh jssrom)
+          Font Awesome 7.3.1 Terjemahan : Bokmal Norway (Disumbang oleh Allan Nordhøy)'
+        nl: 'Cijfersysteem : Latijns (0-9) of Arabisch-Indisch (٠‎-‎٩) (Bijgedragen
+          door jssrom) Font Awesome 7.3.1 Vertaling : Noors - Bokmål (Bijgedragen
+          door Allan Nordhøy)'
+        pl: 'System cyfr : Łacińskie (0-9) lub Arabsko-indyjskie (٠‎-‎٩) (Wniesione
+          przez jssrom) Font Awesome 7.3.1 Tłumaczenie : norweski (bokmål) (Wniesione
+          przez Allan Nordhøy)'
+        pt: 'Sistema de dígitos : Latinos (0-9) ou Arábico-índicos (٠‎-‎٩) (Contribuído
+          por jssrom) Font Awesome 7.3.1 Tradução : bokmål norueguês (Contribuído
+          por Allan Nordhøy)'
+        ro: 'Sistem de cifre : Latine (0-9) sau Arabo-indice (٠‎-‎٩) (A contribuit
+          jssrom) Font Awesome 7.3.1 Traducere : norvegiană bokmål (A contribuit Allan
+          Nordhøy)'
+        ru: 'Система цифр : Латинские (0-9) или Арабо-индийские (٠‎-‎٩) (Вклад внесен
+          jssrom) Font Awesome 7.3.1 Перевод : норвежский букмол (Вклад внесен Allan
+          Nordhøy)'
+        si: 'ඉලක්කම් පද්ධතිය : ලතින් (0-9) හෝ අරාබි-ඉන්දියානු (٠‎-‎٩) (jssrom විසින්
+          දායක වන ලදී) Font Awesome 7.3.1 පරිවර්තනය : නෝර්වීජියානු බොක්මල් (Allan
+          Nordhøy විසින් දායක වන ලදී)'
+        ta: 'எண் முறை : லத்தீன் (0-9) அல்லது அரபு-இந்திய (٠‎-‎٩) (jssrom-ஆல் பங்களிக்கப்பட்டது)
+          Font Awesome 7.3.1 மொழிபெயர்ப்பு : நார்வேஜியன் பொக்மால் (Allan Nordhøy-ஆல்
+          பங்களிக்கப்பட்டது)'
+        te: 'అంకెల వ్యవస్థ : లాటిన్ (0-9) లేదా అరబిక్-ఇండిక్ (٠‎-‎٩) (jssrom తోడ్పడింది)
+          Font Awesome 7.3.1 అనువాదం : నార్వేజియన్ బొక్మాల్ (Allan Nordhøy తోడ్పడింది)'
+        tr: 'Rakam sistemi : Latin (0-9) veya Arap-Hint (٠‎-‎٩) (Katkıda bulunan:
+          jssrom) Font Awesome 7.3.1 Çeviri : Norveççe Bokmål (Katkıda bulunan: Allan
+          Nordhøy)'
+        uk: 'Система цифр : Латинські (0-9) або Арабо-індійські (٠‎-‎٩) (Внесок зроблено
+          jssrom) Font Awesome 7.3.1 Переклад : норвезька (букмол) (Внесок зроблено
+          Allan Nordhøy)'
+        vi: 'Hệ chữ số : Latinh (0-9) hoặc Ả Rập-Ấn Độ (٠‎-‎٩) (Đóng góp bởi jssrom)
+          Font Awesome 7.3.1 Dịch thuật : Tiếng Na Uy (Bokmål) (Đóng góp bởi Allan
+          Nordhøy)'
+        zh-CN: '数字系统 : 拉丁数字 (0-9)或阿拉伯-印度数字 (٠‎-‎٩) (由jssrom贡献) Font Awesome 7.3.1
+          翻译 : 书面挪威语 (由Allan Nordhøy贡献)'
+        zh-TW: '數字系統 : 拉丁數字 (0-9)或阿拉伯-印度數字 (٠‎-‎٩) (由jssrom貢獻) Font Awesome 7.3.1
+          翻譯 : 巴克摩挪威文 (由Allan Nordhøy貢獻)'
+        en: 'Digit system : Latin (0-9) or Arabic-Indic (٠‎-‎٩) (Contributed by jssrom)
+          Font Awesome 7.3.1 Translation : Norwegian Bokmål (Contributed by Allan
+          Nordhøy)'
+      - github2: '206'
+        mastodon: '117882645669086913'
   -   - 4.1.9
       - '2026-12-24'
       - ar: 'تحديثات الحالة الجماعية: تحديد عدة معاملات محددة كتمت تصفيتها أو لم تتم
@@ -451,7 +543,7 @@ versions:
           ಅನುವಾದ : ಮೆಸಿಡೋನಿಯನ್ (stojkovskistefan ಕೊಡುಗೆ ನೀಡಿದೆ)'
         ko: '연도별 그룹화를 위한 맞춤 시작일 설정(예: 회계 연도用). 번역 : 마케도니아어 (기여자: stojkovskistefan)'
         ms: 'Tarikh mula tersuai untuk pengumpulan tahunan (cth., untuk tahun kewangan).
-          Terjemahan : Macedonia (stojkovskistefanDisumbang oleh)'
+          Terjemahan : Macedonia (Disumbang oleh stojkovskistefan)'
         nl: 'Custom start date for yearly grouping (e.g., for fiscal years). Vertaling
           : Macedonisch (Bijgedragen door stojkovskistefan)'
         pl: 'Niestandardowa data rozpoczęcia grupowania rocznego (np. dla lat obrachunkowych).
@@ -824,7 +916,7 @@ versions:
         km: 'ការបកប្រែ : ឥណ្ឌូណេស៊ី (Contributed by Arif Budiman, Reza Almanda)'
         kn: 'ಅನುವಾದ : ಇಂಡೋನೇಶಿಯನ್ (Arif Budiman, Reza Almanda ಕೊಡುಗೆ ನೀಡಿದೆ)'
         ko: '번역 : 인도네시아어 (Contributed by Arif Budiman, Reza Almanda)'
-        ms: 'Terjemahan : Indonesia (Arif Budiman, Reza AlmandaDisumbang oleh)'
+        ms: 'Terjemahan : Indonesia (Disumbang oleh Arif Budiman, Reza Almanda)'
         nl: 'Vertaling : Indonesisch (Bijgedragen door Arif Budiman, Reza Almanda)'
         pl: 'Tłumaczenie : indonezyjski (Wniesione przez Arif Budiman, Reza Almanda)'
         pt: 'Tradução : indonésio (Contribuído por Arif Budiman, Reza Almanda)'
@@ -862,7 +954,7 @@ versions:
         km: 'ការបកប្រែ : ស៊ុយអែត (Contributed by Kristoffer Grundström, Joel A)'
         kn: 'ಅನುವಾದ : ಸ್ವೀಡಿಷ್ (Kristoffer Grundström, Joel A ಕೊಡುಗೆ ನೀಡಿದೆ)'
         ko: '번역 : 스웨덴어 (Contributed by Kristoffer Grundström, Joel A)'
-        ms: 'Terjemahan : Sweden (Kristoffer Grundström, Joel ADisumbang oleh)'
+        ms: 'Terjemahan : Sweden (Disumbang oleh Kristoffer Grundström, Joel A)'
         nl: 'Vertaling : Zweeds (Bijgedragen door Kristoffer Grundström, Joel A)'
         pl: 'Tłumaczenie : szwedzki (Wniesione przez Kristoffer Grundström, Joel A)'
         pt: 'Tradução : sueco (Contribuído por Kristoffer Grundström, Joel A)'
@@ -1217,8 +1309,8 @@ versions:
         ko: '계좌 간의 자금 분배를 보여주는 파이 차트. 가격 내역: 누락된 항목의 대량 다운로드. 번역 : 태국어 (Contributed
           by abotabl.). 번역 : 벨라루스어 (Contributed by keefeer)'
         ms: 'Carta pai menunjukkan pengagihan wang antara akaun. Sejarah Harga: Muat
-          turun pukal entri yang hilang. Terjemahan : Thai (abotabl.Disumbang oleh).
-          Terjemahan : Belarus (keefeerDisumbang oleh)'
+          turun pukal entri yang hilang. Terjemahan : Thai (Disumbang oleh abotabl.).
+          Terjemahan : Belarus (Disumbang oleh keefeer)'
         nl: 'Cirkeldiagram dat de verdeling van geld tussen rekeningen weergeeft.
           Prijsgeschiedenis: Bulkdownload van ontbrekende items. Vertaling : Thai
           (Bijgedragen door abotabl.). Vertaling : Belarussisch (Bijgedragen door
@@ -1292,7 +1384,7 @@ versions:
         ko: '향상된 PDF 내보내기 레이아웃, 드래그 앤 드롭으로 완전히 사용자 정의 할 수 있습니다. 번역 : 벵골어 (Contributed
           by Istiaque)'
         ms: 'Susun atur eksport PDF yang dipertingkatkan, boleh disesuaikan sepenuhnya
-          dengan seret dan lepas. Terjemahan : Benggali (IstiaqueDisumbang oleh)'
+          dengan seret dan lepas. Terjemahan : Benggali (Disumbang oleh Istiaque)'
         nl: 'Verbeterde PDF-exportindeling, volledig aanpasbaar met slepen en neerzetten.
           Vertaling : Bengaals (Bijgedragen door Istiaque)'
         pl: 'Ulepszony układ eksportu PDF, w pełni konfigurowalny za pomocą funkcji
