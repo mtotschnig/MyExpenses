@@ -158,7 +158,11 @@ abstract class DistributionBaseActivity<T : DistributionViewModelBase<*>> :
         expansionState.clear()
     }
 
-    suspend fun showTransactions(category: Category, incomeType: Boolean = false) {
+    suspend fun showTransactions(
+        category: Category,
+        incomeType: Boolean = false,
+        withNewButton: Boolean = false
+    ) {
         viewModel.accountInfo.value?.let { accountInfo ->
             TransactionListComposeDialogFragment.newInstance(
                 TransactionListViewModel.LoadingInfo(
@@ -187,7 +191,9 @@ abstract class DistributionBaseActivity<T : DistributionViewModelBase<*>> :
                     },
                     type = incomeType,
                     aggregateNeutral = viewModel.aggregateNeutral.first(),
-                    icon = category.icon
+                    icon = category.icon,
+                    withNewButton = withNewButton,
+                    color = accountInfo.color
                 )
             )
                 .show(supportFragmentManager, "List")

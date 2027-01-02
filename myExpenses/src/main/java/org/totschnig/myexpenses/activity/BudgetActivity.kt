@@ -87,6 +87,7 @@ import org.totschnig.myexpenses.util.buildAmountField
 import org.totschnig.myexpenses.util.populateWithSync
 import org.totschnig.myexpenses.util.setEnabledAndVisible
 import org.totschnig.myexpenses.viewmodel.BudgetViewModel2
+import org.totschnig.myexpenses.viewmodel.canCreateTransaction
 import org.totschnig.myexpenses.viewmodel.data.Budget
 import org.totschnig.myexpenses.viewmodel.data.Category
 import timber.log.Timber
@@ -287,7 +288,10 @@ class BudgetActivity : DistributionBaseActivity<BudgetViewModel2>(), OnDialogRes
                 },
                 onShowTransactions = {
                     lifecycleScope.launch {
-                        showTransactions(it)
+                        showTransactions(
+                            it,
+                            withNewButton = viewModel.canCreateTransaction(budget, it)
+                        )
                     }
                 },
                 hasRolloverNext = category.hasRolloverNext,

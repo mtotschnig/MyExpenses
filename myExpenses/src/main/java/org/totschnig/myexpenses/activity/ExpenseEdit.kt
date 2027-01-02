@@ -61,6 +61,7 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.totschnig.myexpenses.MyApplication
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.activity.ManageCategories.Companion.KEY_PROTECTION_INFO
@@ -73,12 +74,14 @@ import org.totschnig.myexpenses.databinding.DateEditBinding
 import org.totschnig.myexpenses.databinding.MethodRowBinding
 import org.totschnig.myexpenses.databinding.OneExpenseBinding
 import org.totschnig.myexpenses.db2.CalendarIntegrationNotAvailableException
+import org.totschnig.myexpenses.db2.DEFAULT_CATEGORY_PATH_SEPARATOR
 import org.totschnig.myexpenses.db2.FLAG_EXPENSE
 import org.totschnig.myexpenses.db2.FLAG_NEUTRAL
 import org.totschnig.myexpenses.db2.FLAG_TRANSFER
 import org.totschnig.myexpenses.db2.asCategoryType
 import org.totschnig.myexpenses.db2.entities.Recurrence
 import org.totschnig.myexpenses.db2.entities.Template
+import org.totschnig.myexpenses.db2.getCategoryInfoList
 import org.totschnig.myexpenses.delegate.CategoryDelegate
 import org.totschnig.myexpenses.delegate.MainDelegate
 import org.totschnig.myexpenses.delegate.SplitDelegate
@@ -116,6 +119,7 @@ import org.totschnig.myexpenses.preference.enableAutoFill
 import org.totschnig.myexpenses.preference.enumValueOrDefault
 import org.totschnig.myexpenses.provider.KEY_ACCOUNTID
 import org.totschnig.myexpenses.provider.KEY_AMOUNT
+import org.totschnig.myexpenses.provider.KEY_CATID
 import org.totschnig.myexpenses.provider.KEY_COLOR
 import org.totschnig.myexpenses.provider.KEY_CURRENCY
 import org.totschnig.myexpenses.provider.KEY_DATE
@@ -570,11 +574,32 @@ open class ExpenseEdit :
                                             0L
                                         )
                                     }
+                                    val catId = if (parentId == 0L) {
+                                        intent.getLongExtra(KEY_CATID, 0)
+                                    } else {
+                                        0L
+                                    }
                                     viewModel.newTransaction(
                                         accountId,
                                         currencyUnit,
                                         if (parentId != 0L) parentId else null
-                                    )
+                                    )?.let { transaction ->
+                                        if (catId > 0L) {
+                                            withContext(viewModel.coroutineDispatcher) {
+                                                viewModel.repository.getCategoryInfoList(catId)
+                                            }?.takeIf { it.isNotEmpty() }?.let { categoryInfo ->
+                                                transaction.copy(
+                                                    categoryId = catId,
+                                                    categoryPath = categoryInfo.joinToString(
+                                                        DEFAULT_CATEGORY_PATH_SEPARATOR
+                                                    ) { it.label },
+                                                    categoryIcon = categoryInfo.last().icon
+                                                )
+                                            } ?: transaction
+                                        } else {
+                                            transaction
+                                        }
+                                    }
                                 }
 
                                 TYPE_TRANSFER -> {
