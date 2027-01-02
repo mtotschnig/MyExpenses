@@ -9,10 +9,13 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
@@ -22,12 +25,14 @@ import java.text.SimpleDateFormat
 import javax.inject.Inject
 import kotlinx.coroutines.launch
 import org.totschnig.myexpenses.R
+import org.totschnig.myexpenses.activity.BudgetActivity
 import org.totschnig.myexpenses.activity.ExpenseEdit
 import org.totschnig.myexpenses.compose.transactions.CompactTransactionRenderer
 import org.totschnig.myexpenses.compose.transactions.DateTimeFormatInfo
 import org.totschnig.myexpenses.injector
 import org.totschnig.myexpenses.preference.PrefKey
 import org.totschnig.myexpenses.provider.KEY_ACCOUNTID
+import org.totschnig.myexpenses.provider.KEY_CATID
 import org.totschnig.myexpenses.provider.KEY_COLOR
 import org.totschnig.myexpenses.provider.KEY_CURRENCY
 import org.totschnig.myexpenses.util.ICurrencyFormatter
@@ -89,43 +94,66 @@ class TransactionListComposeDialogFragment :
 
     @Composable
     override fun BuildContent() {
-        val data = viewModel.transactions.collectAsState(initial = emptyList())
-        val renderer = CompactTransactionRenderer(
-            dateTimeFormatInfo = DateTimeFormatInfo(
-                (
-                    Utils.ensureDateFormatWithShortYear(
-                        context
-                    ) as SimpleDateFormat
-                    ).asDateTimeFormatter,
-                4.6f
-            ),
-            withCategoryIcon = false,
-            withOriginalAmount = prefHandler.getBoolean(
-                PrefKey.UI_ITEM_RENDERER_ORIGINAL_AMOUNT,
-                false
-            )
-        )
-        LazyColumn(
-            modifier = Modifier.padding(
-                top = dialogPadding,
-                start = dialogPadding,
-                end = dialogPadding
-            )
-        ) {
-            items(
-                items = data.value,
-                key = { it.id }
-            ) { transaction ->
-                Row(
-                    modifier = Modifier
-                        .padding(horizontal = 4.dp)
-                        .clickable {
-                            showDetails(transaction.parentId ?: transaction.id)
-                        },
-                    verticalAlignment = Alignment.CenterVertically
+        val data = remember(viewModel) { viewModel.transactions }
+            .collectAsState(initial = null).value
+        when {
+            data == null -> Unit
+            data.isEmpty() -> {
+                Text(
+                    modifier = Modifier.padding(
+                        top = dialogPadding,
+                        start = dialogPadding,
+                        end = dialogPadding
+                    ),
+                    text = stringResource(
+                        if (activity is BudgetActivity) {
+                            R.string.no_budget_transactions
+                        } else {
+                            R.string.no_matches_found
+                        }
+                    )
+                )
+            }
+
+            else -> {
+                val renderer = CompactTransactionRenderer(
+                    dateTimeFormatInfo = DateTimeFormatInfo(
+                        (
+                            Utils.ensureDateFormatWithShortYear(
+                                context
+                            ) as SimpleDateFormat
+                            ).asDateTimeFormatter,
+                        4.6f
+                    ),
+                    withCategoryIcon = false,
+                    withOriginalAmount = prefHandler.getBoolean(
+                        PrefKey.UI_ITEM_RENDERER_ORIGINAL_AMOUNT,
+                        false
+                    )
+                )
+                LazyColumn(
+                    modifier = Modifier.padding(
+                        top = dialogPadding,
+                        start = dialogPadding,
+                        end = dialogPadding
+                    )
                 ) {
-                    with(renderer) {
-                        RenderInner(transaction = transaction)
+                    items(
+                        items = data,
+                        key = { it.id }
+                    ) { transaction ->
+                        Row(
+                            modifier = Modifier
+                                .padding(horizontal = 4.dp)
+                                .clickable {
+                                    showDetails(transaction.parentId ?: transaction.id)
+                                },
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            with(renderer) {
+                                RenderInner(transaction = transaction)
+                            }
+                        }
                     }
                 }
             }
@@ -137,8 +165,11 @@ class TransactionListComposeDialogFragment :
             startActivity(
                 Intent(requireContext(), ExpenseEdit::class.java).apply {
                     putExtra(KEY_ACCOUNTID, accountId)
-                    putExtra(KEY_CURRENCY, currency)
-                    putExtra(KEY_COLOR, color)
+                    putExtra(KEY_CURRENCY, currency.code)
+                    if (catId != 0L) {
+                        putExtra(KEY_CATID, catId)
+                    }
+                    color?.let { putExtra(KEY_COLOR, it) }
                 }
             )
         }

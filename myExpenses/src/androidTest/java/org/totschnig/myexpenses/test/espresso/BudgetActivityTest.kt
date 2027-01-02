@@ -5,22 +5,31 @@ import android.content.ContentValues
 import android.content.Intent
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.filter
 import androidx.compose.ui.test.filterToOne
 import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onChildren
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeLeft
 import androidx.test.core.app.ActivityScenario
+import androidx.test.espresso.Espresso.closeSoftKeyboard
 import androidx.test.espresso.Espresso.onView
+import androidx.test.espresso.Espresso.pressBack
 import androidx.test.espresso.action.ViewActions.click
+import androidx.test.espresso.action.ViewActions.replaceText
+import androidx.test.espresso.action.ViewActions.scrollTo
 import androidx.test.espresso.assertion.ViewAssertions.matches
 import androidx.test.espresso.matcher.RootMatchers.isDialog
 import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
+import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.espresso.matcher.ViewMatchers.withText
 import java.time.LocalDate
 import kotlinx.coroutines.runBlocking
@@ -28,6 +37,7 @@ import org.hamcrest.CoreMatchers.allOf
 import org.hamcrest.CoreMatchers.containsString
 import org.junit.After
 import org.junit.Test
+import org.totschnig.myexpenses.R as AppR
 import org.totschnig.myexpenses.activity.BudgetActivity
 import org.totschnig.myexpenses.compose.TestTags
 import org.totschnig.myexpenses.db2.deleteAccount
@@ -47,6 +57,7 @@ import org.totschnig.myexpenses.test.R
 import org.totschnig.myexpenses.testutils.BaseComposeTest
 import org.totschnig.myexpenses.testutils.TestShard1
 import org.totschnig.myexpenses.testutils.cleanup
+import org.totschnig.myexpenses.testutils.withIdAndParent
 import org.totschnig.myexpenses.viewmodel.BudgetViewModel
 import timber.log.Timber
 
@@ -143,16 +154,111 @@ class BudgetActivityTest : BaseComposeTest<BudgetActivity>() {
     @Test
     fun testBudgetLoadWithFilter() {
         setup(true)
-        doTheTest(23000)
+        doTheTest(23000, withFilter = true)
     }
 
     @Test
     fun testBudgetLoadWithoutFilter() {
         setup(false)
-        doTheTest(35000)
+        doTheTest(35000, withFilter = false)
     }
 
-    private fun doTheTest(allocation: Long) {
+    @Test
+    fun testEmptySpentExplainsAndCreatesTransaction() {
+        setup(false)
+        composeTestRule.waitUntilAtLeastOneExists(
+            hasTestTag(TestTags.Budget.ROOT),
+            timeoutMillis = 5_000
+        )
+        composeTestRule.waitUntilAtLeastOneExists(
+            hasAnyAncestor(hasTestTag(TestTags.HEADER)) and
+                hasTestTag(TestTags.Budget.SPENT) and
+                hasAmount(0L).not(),
+            timeoutMillis = 5_000
+        )
+        composeTestRule
+            .onNodeWithTag(TestTags.Budget.ROOT)
+            .performTouchInput {
+                swipeLeft()
+            }
+        val rowBMatcher = hasTestTag(TestTags.ROW) and hasAnyDescendant(hasText("B"))
+        val spentBMatcher = hasAnyAncestor(rowBMatcher) and hasTestTag(TestTags.Budget.SPENT)
+        val emptyMessage =
+            "No transactions match this selection. Spent is calculated from recorded transactions."
+        listNode.onChildren()
+            .filterToOne(rowBMatcher)
+            .onChildren()
+            .filterToOne(hasTestTag(TestTags.Budget.SPENT))
+            .also {
+                it.assert(hasAmount(0L))
+                it.performClick()
+            }
+        onView(
+            allOf(
+                withText(containsString("B")),
+                withText(containsString("0"))
+            )
+        )
+            .inRoot(isDialog())
+            .check(matches(isDisplayed()))
+        composeTestRule.waitUntilAtLeastOneExists(
+            hasText(emptyMessage),
+            timeoutMillis = 5_000
+        )
+        composeTestRule.onNodeWithText(emptyMessage).assertIsDisplayed()
+        onView(withText(AppR.string.menu_create_transaction))
+            .inRoot(isDialog())
+            .perform(click())
+        checkAccount("Account")
+        onView(withId(AppR.id.Category)).check(matches(withText("B")))
+        onView(
+            withIdAndParent(
+                AppR.id.AmountEditText,
+                AppR.id.Amount
+            )
+        ).perform(
+            scrollTo(),
+            click(),
+            replaceText("45")
+        )
+        closeSoftKeyboard()
+        typeToAndCloseKeyBoard(AppR.id.Comment, "Budget expense")
+        clickFab()
+        composeTestRule.waitUntilAtLeastOneExists(
+            spentBMatcher and hasAmount(-4500L),
+            timeoutMillis = 5_000
+        )
+        composeTestRule
+            .onNodeWithTag(TestTags.Budget.ROOT)
+            .performTouchInput {
+                swipeLeft()
+            }
+        listNode.onChildren()
+            .filterToOne(rowBMatcher)
+            .onChildren()
+            .filterToOne(hasTestTag(TestTags.Budget.SPENT))
+            .also {
+                it.assert(hasAmount(-4500L))
+                it.performClick()
+            }
+        onView(
+            allOf(
+                withText(containsString("B")),
+                withText(containsString("45"))
+            )
+        )
+            .inRoot(isDialog())
+            .check(matches(isDisplayed()))
+        composeTestRule.waitUntilAtLeastOneExists(
+            hasText("Budget expense", substring = true),
+            timeoutMillis = 5_000
+        )
+        composeTestRule.onNodeWithText("Budget expense", substring = true).assertIsDisplayed()
+        composeTestRule.onNodeWithText(emptyMessage).assertDoesNotExist()
+        pressBack()
+    }
+
+    private fun doTheTest(allocation: Long, withFilter: Boolean) {
         composeTestRule.waitUntilAtLeastOneExists(
             hasTestTag(TestTags.Budget.ROOT),
             timeoutMillis = 5_000
@@ -169,14 +275,16 @@ class BudgetActivityTest : BaseComposeTest<BudgetActivity>() {
             200000,
             allocation,
             -12300,
-            "Account" to "123"
+            "Account" to "123",
+            withNewButton = false
         )
         testBudgetNumbers(
             onChildren.filter(hasTestTag(TestTags.ROW)).onFirst(),
             23000,
             null,
             -12300,
-            "A" to "123"
+            "A" to "123",
+            withNewButton = !withFilter
         )
     }
 
@@ -185,7 +293,8 @@ class BudgetActivityTest : BaseComposeTest<BudgetActivity>() {
         budget: Long,
         allocation: Long?,
         spent: Long,
-        dialogTitle: Pair<String, String>
+        dialogTitle: Pair<String, String>,
+        withNewButton: Boolean
     ) {
         // Hack: we scroll by large amount to make sure all numbers are visible
         composeTestRule
@@ -211,6 +320,15 @@ class BudgetActivityTest : BaseComposeTest<BudgetActivity>() {
         )
             .inRoot(isDialog())
             .check(matches(isDisplayed()))
-        onView(withText(android.R.string.ok)).perform(click())
+        if (withNewButton) {
+            onView(withText(AppR.string.menu_create_transaction))
+                .inRoot(isDialog())
+                .check(matches(isDisplayed()))
+            pressBack()
+        } else {
+            onView(withText(android.R.string.ok))
+                .inRoot(isDialog())
+                .perform(click())
+        }
     }
 }
