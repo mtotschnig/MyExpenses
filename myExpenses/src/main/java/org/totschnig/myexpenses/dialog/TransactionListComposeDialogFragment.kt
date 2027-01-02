@@ -98,6 +98,7 @@ class TransactionListComposeDialogFragment :
             .collectAsState(initial = null).value
         when {
             data == null -> Unit
+
             data.isEmpty() -> {
                 Text(
                     modifier = Modifier.padding(

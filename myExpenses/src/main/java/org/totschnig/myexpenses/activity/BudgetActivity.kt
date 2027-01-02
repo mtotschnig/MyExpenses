@@ -55,12 +55,10 @@ import eltos.simpledialogfragment.SimpleDialog.OnDialogResultListener
 import eltos.simpledialogfragment.form.AmountInputHostDialog
 import eltos.simpledialogfragment.form.Check
 import java.math.BigDecimal
-import java.time.LocalDate
 import kotlin.math.pow
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import org.totschnig.myexpenses.R
 import org.totschnig.myexpenses.compose.AppTheme
 import org.totschnig.myexpenses.compose.Budget
@@ -69,7 +67,6 @@ import org.totschnig.myexpenses.compose.ExpansionMode
 import org.totschnig.myexpenses.compose.TestTags
 import org.totschnig.myexpenses.compose.breakPoint
 import org.totschnig.myexpenses.compose.rememberMutableStateListOf
-import org.totschnig.myexpenses.db2.loadAccount
 import org.totschnig.myexpenses.injector
 import org.totschnig.myexpenses.model.ContribFeature
 import org.totschnig.myexpenses.model.CurrencyUnit
@@ -83,16 +80,14 @@ import org.totschnig.myexpenses.provider.KEY_ONE_TIME
 import org.totschnig.myexpenses.provider.KEY_ROWID
 import org.totschnig.myexpenses.provider.KEY_SECOND_GROUP
 import org.totschnig.myexpenses.provider.KEY_YEAR
-import org.totschnig.myexpenses.provider.PORTFOLIO_NONE
-import org.totschnig.myexpenses.provider.filter.asSet
 import org.totschnig.myexpenses.provider.filter.asSimpleList
 import org.totschnig.myexpenses.sync.GenericAccountService
-import org.totschnig.myexpenses.util.GroupingNavigator
 import org.totschnig.myexpenses.util.TextUtils.concatResStrings
 import org.totschnig.myexpenses.util.buildAmountField
 import org.totschnig.myexpenses.util.populateWithSync
 import org.totschnig.myexpenses.util.setEnabledAndVisible
 import org.totschnig.myexpenses.viewmodel.BudgetViewModel2
+import org.totschnig.myexpenses.viewmodel.canCreateTransaction
 import org.totschnig.myexpenses.viewmodel.data.Budget
 import org.totschnig.myexpenses.viewmodel.data.Category
 import timber.log.Timber
@@ -295,7 +290,7 @@ class BudgetActivity : DistributionBaseActivity<BudgetViewModel2>(), OnDialogRes
                     lifecycleScope.launch {
                         showTransactions(
                             it,
-                            withNewButton = canCreateTransaction(budget, it)
+                            withNewButton = viewModel.canCreateTransaction(budget, it)
                         )
                     }
                 },
@@ -315,37 +310,6 @@ class BudgetActivity : DistributionBaseActivity<BudgetViewModel2>(), OnDialogRes
                     PaddingValues(0.dp)
                 }
             )
-        }
-    }
-
-    private suspend fun canCreateTransaction(budget: Budget, category: Category): Boolean {
-        if (category.level == 0 || category.id <= 0L) return false
-        if (budget.accountId <= 0L) return false
-        if (viewModel.whereFilter.value.asSet.isNotEmpty()) return false
-        if (!isCurrentPeriod(budget)) return false
-        return withContext(viewModel.coroutineDispatcher) {
-            viewModel.repository.loadAccount(budget.accountId)?.let { account ->
-                !account.isSealed &&
-                    account.portfolioRole == PORTFOLIO_NONE &&
-                    account.parentId == null
-            } == true
-        }
-    }
-
-    private suspend fun isCurrentPeriod(budget: Budget): Boolean {
-        val groupingInfo = viewModel.groupingInfo ?: return false
-        return if (groupingInfo.grouping == Grouping.NONE) {
-            val today = LocalDate.now()
-            val start = budget.start
-            val end = budget.end
-            start != null && end != null && !today.isBefore(start) && !today.isAfter(end)
-        } else {
-            val current = GroupingNavigator.current(
-                groupingInfo.grouping,
-                viewModel.dateInfo.first()
-            )
-            groupingInfo.year == current.year &&
-                (groupingInfo.grouping == Grouping.YEAR || groupingInfo.second == current.second)
         }
     }
 
